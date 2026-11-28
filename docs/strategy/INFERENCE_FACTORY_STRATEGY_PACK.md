@@ -179,3 +179,42 @@ Every run must include: task/run ID, base code SHA, model revision, tokenizer ha
 - [LMCache](https://github.com/LMCache/LMCache)
 
 Re-check all linked projects at implementation time. The list is a research shortlist, not blanket approval or proof of compatibility.
+
+
+## 8. Single-card feasibility: explicit research lane
+
+The project may pursue a single-accelerator MI355X path, but it must distinguish a model that can be *made to load* through host offload from a model that can sustain useful output throughput.
+
+Current vLLM recipe facts for DeepSeek-V4.1-Flash 1017:
+- The checkpoint is approximately 476 GiB; the Engram tables add approximately 183 GiB, with a further DSpark draft head.
+- The recipe records a 614 GB model-memory planning figure for its default 1017 profile.
+- MI355X TP2 is the documented tensor-parallel baseline. Engram is offloaded to pinned host memory because its TP2 per-rank footprint does not fit beside half the checkpoint in 288 GiB HBM. TP4 can keep Engram resident.
+- MI300X defaults to TP4. TP2 has been measured with negative available KV-cache memory on its 192 GB card and is not offered by the recipe.
+- A single MI355X has 288 GB HBM: the complete checkpoint is larger than that HBM, before accounting for Engram, runtime buffers or KV. There is no validated single-card MI355X TP1 deployment in the source reviewed for this strategy pack.
+
+This does **not** prove TP1 is impossible. It defines what must be researched:
+1. Test whether vLLM/ROCm supports a stable TP1 path for the exact MI355X image and 1017 checkpoint.
+2. Evaluate Engram CPU offload and selective routed-expert weight offload through supported host-memory/UVA paths.
+3. Measure host DRAM capacity, NUMA locality, memory bandwidth, transfer latency and PCIe/Infinity Fabric topology.
+4. Quantify how often decode needs offloaded expert weights and how that affects output TPOT and aggregate output TPS.
+5. Compare a TP1/offload replica against the supported TP2 baseline using the same workload, context lengths, model revision and quality gate.
+6. If TP1 cannot meet the memory/quality/performance gates, keep the single-card target as a negative result and use TP2/TP4/DEP/DP scale-out.
+
+A useful architectural precedent exists on a different platform: the vLLM recipe documents one GB300 Grace system serving this checkpoint with Engram plus 60 GiB of routed experts offloaded to host memory. That is evidence that single-GPU-plus-host-memory serving can be engineered, not evidence that the same offload path or speed transfers to MI355X.
+
+### Recalibrating the headline target
+
+The target ladder in this document is arithmetic. It is not a forecast. A single physical MI355X must first establish a real output-only baseline with the exact checkpoint. Treat 20M/h as an initial stretch gate, 100M/h as a stronger research gate, 500M/h as an extreme target, and 1.2B/h or 2B/h as long-range hypotheses until independently reproduced.
+
+A public InferenceX page lists 252,490 tokens/s per MI355X at one interactivity point, but labels the metric as **total throughput (input + output)**. Its page also says the sweep spans different engines and includes prefill-disaggregated and multi-node deployments; its mirror warns that it is unofficial and data may be modified or stale. That number therefore cannot be multiplied by 3,600 and described as committed output tokens per hour on one physical GPU.
+
+Use AgentX's explicit formulas:
+- output token throughput = total output sequence length / benchmark duration;
+- total token throughput = (total input sequence length + total output sequence length) / benchmark duration.
+
+The factory must publish both metrics, plus cached-input and uncached-prefill counters, and may promote a headline only from sustained committed output.
+
+References:
+- [Official vLLM model recipe](https://github.com/vllm-project/recipes/blob/main/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml)
+- [AgentX metric definitions](https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md)
+- [Public InferenceX model page (unofficial mirror notice applies)](https://inferencex.semianalysis.com/zh/run/deepseek-v41-flash-on-mi355x)
