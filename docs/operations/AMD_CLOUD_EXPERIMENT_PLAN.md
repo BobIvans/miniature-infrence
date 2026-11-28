@@ -129,3 +129,19 @@ The first $100-credit experiment should produce:
 - [DeepSeek-V4.1-Flash model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)
 - [vLLM DeepSeek-V4.1-Flash recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
 - [vLLM ROCm performance RFC](https://github.com/vllm-project/vllm/issues/56506)
+
+
+## 8. Single-card MI355X is a research experiment, not the $100-credit assumption
+
+The current AMD complimentary credit applies to MI300X instances. It does not provide an MI355X single-card test bed. The documented 1× MI300X instance has 192 GB HBM and 240 GB system RAM; the documented DeepSeek-V4.1-Flash path for MI300X is TP4. Use this instance first for diagnostics, container, telemetry, control-plane and smaller-model validation.
+
+The 8× MI300X instance may support a TP4 1017 experiment if the provider's actual billed rate, remaining credit and storage charges fit the budget. The instance SKU and dashboard price must be checked before launch.
+
+For a later MI355X TP1 experiment:
+- First reproduce the documented MI355X TP2 path.
+- Then test one-card host offload of Engram and selected routed experts, with exact ROCm/vLLM commits.
+- Record host DRAM capacity/bandwidth, NUMA locality, interconnect and offload latency.
+- Report output TPS, not merely loaded model status or total-token counters.
+- Stop the TP1 lane if it cannot load reliably, retain enough KV for the target context, or pass the same quality and latency gates as the TP2 baseline.
+
+Do not infer that remote Web3 RAM, another provider's GPU HBM or a CXL-capable host is available to this instance. Verify the physical topology and transport first.
