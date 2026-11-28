@@ -34,7 +34,7 @@ For scale, 1.2B committed output tokens/hour requires 333,333 output tokens/seco
 
 The AMD Developer Cloud page currently describes complimentary $100 credits for MI300X instances, with a 1-GPU configuration (192 GB GPU memory, 240 GB system memory) and an 8-GPU configuration. Credit terms state a 30-day expiry unless the confirmation email says otherwise; the cloud page also states charges continue while an instance is powered off until it is destroyed.
 
-The current vLLM DeepSeek-V4.1-Flash recipe defaults to TP2 on MI355X with Engram CPU offload. Its MI300X path uses TP4 because TP2 does not leave a usable KV-cache pool. Therefore, a single MI300X should not be assumed to run the full 1017 model by simply turning on FP4.
+The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tables (and a DSpark draft head). Its MI355X reference path uses TP2 with Engram offloaded to pinned host memory; its MI300X path uses TP4 because TP2 leaves no usable KV-cache pool. One MI355X has 288 GB HBM, so the complete 1017 checkpoint cannot be kept resident on one card. A TP1 design using host offload is a research task, not a validated AMD deployment or a throughput claim.
 
 ## Status
 
