@@ -18,6 +18,7 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 2. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
 3. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
 4. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
+5. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
 
 ## Non-negotiable measurement rule
 
