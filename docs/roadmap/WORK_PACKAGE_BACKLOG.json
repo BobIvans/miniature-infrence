@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0.0",
+  "project": "amd-inference-factory",
+  "objective": "Build a reproducible AMD inference stack and coordinated multi-agent coding workspace, maximizing quality-qualified committed output and verified engineering work per dollar.",
+  "metric_contract": "docs/benchmarking/BENCHMARK_CONTRACT.md",
+  "agent_protocol": "docs/architecture/AGENT_WORKSPACE_PROTOCOL.md",
+  "policy": {
+    "one_accountable_owner_per_task": true,
+    "isolated_worktree_per_implementation_worker": true,
+    "independent_evaluator_required": true,
+    "no_parallel_edits_to_same_canonical_owner": true,
+    "no_paid_cloud_work_without_budget_authorization": true,
+    "no_implementation_pr_merge_without_human_approval": true,
+    "output_tps_separate_from_total_tps": true,
+    "optimization_requires_quality_and_cost_evidence": true
+  },
+  "work_packages": [
+    {
+      "id": "INF-001",
+      "title": "Hardware, model and runtime compatibility dossier",
+      "owner_role": "research",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [],
+      "deliverables": [
+        "Pinned SKU/model/engine/ROCm support matrix, source and license evidence."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-002",
+      "title": "Benchmark schema and result receipt validator",
+      "owner_role": "evaluation",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001"
+      ],
+      "deliverables": [
+        "Versioned receipt schema; output/total/cache/prefill/code counters; fail-closed validation."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-003",
+      "title": "ROCm host and device fingerprint diagnostics",
+      "owner_role": "runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001"
+      ],
+      "deliverables": [
+        "Machine-readable GPU, CPU, RAM, NUMA, NVMe, network, driver and ROCm report."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-004",
+      "title": "Pinned AMD inference container and runtime launcher",
+      "owner_role": "runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001",
+        "INF-003"
+      ],
+      "deliverables": [
+        "Reproducible image, pinned dependencies, health checks and explicit launch profiles."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-005",
+      "title": "Baseline DeepSeek-V4.1-Flash serving lane",
+      "owner_role": "runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002",
+        "INF-004"
+      ],
+      "deliverables": [
+        "Pinned vLLM/ROCm reference, warmup, single-stream and concurrency measurements."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-006",
+      "title": "Engine comparison harness: vLLM, SGLang and ATOM",
+      "owner_role": "runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005"
+      ],
+      "deliverables": [
+        "Separate engine lanes with common workloads and comparable receipts."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-007",
+      "title": "AITER and AMD kernel backend ablation",
+      "owner_role": "gpu-kernel",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005"
+      ],
+      "deliverables": [
+        "Correctness, microbench and end-to-end evaluation of attention, MoE and GEMM backends."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-008",
+      "title": "Precision and KV-cache quality/performance matrix",
+      "owner_role": "model-precision",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005"
+      ],
+      "deliverables": [
+        "FP4/MXFP4/FP8/BF16 and KV/indexer format comparison with task quality."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-009",
+      "title": "Native DSpark/MTP and adaptive speculation",
+      "owner_role": "model-precision",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005",
+        "INF-008"
+      ],
+      "deliverables": [
+        "Acceptance telemetry, adaptive draft length and committed-token accounting."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-010",
+      "title": "Batching, prefill scheduling and parallelism matrix",
+      "owner_role": "scheduler-distributed",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005"
+      ],
+      "deliverables": [
+        "Continuous batching, chunked prefill and TP/EP/DP/DEP/CP comparison."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-011",
+      "title": "KV cache, prefix reuse and tiered-memory adapters",
+      "owner_role": "memory-cache",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005",
+        "INF-010"
+      ],
+      "deliverables": [
+        "HBM/host DRAM/RDMA/NVMe policy; separate MoRI UMBP, Mooncake and LMCache tests."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-012",
+      "title": "Agent control plane: task ledger, DAG and leases",
+      "owner_role": "agent-systems",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002"
+      ],
+      "deliverables": [
+        "Durable task state, atomic claims, dependency gates, leases, retries and audit trail."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-013",
+      "title": "Worker runtime, isolated worktrees and artifact exchange",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012"
+      ],
+      "deliverables": [
+        "Worker lifecycle, scoped branch/worktree, typed events, content-addressed artifacts."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-014",
+      "title": "Repository intelligence and context-efficient retrieval",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012"
+      ],
+      "deliverables": [
+        "Deterministic repo manifest, symbol/dependency graph, exact source-range retrieval."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-015",
+      "title": "Independent evaluator and real coding-task replay",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002",
+        "INF-013",
+        "INF-014"
+      ],
+      "deliverables": [
+        "Pinned Studious Pancake tasks, hidden tests, patch verification and cost per accepted task."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-016",
+      "title": "Telemetry and immutable experiment registry",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002",
+        "INF-005"
+      ],
+      "deliverables": [
+        "Correlated metrics/logs/traces, raw artifact hashes and experiment receipts."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-017",
+      "title": "Provider economics, spend guard and interruption recovery",
+      "owner_role": "economics-operations",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-003",
+        "INF-016"
+      ],
+      "deliverables": [
+        "SKU capability registry, full TCO, hard budgets, spot/provider interruption tests."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-018",
+      "title": "Security and reliability qualification",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-004",
+        "INF-012",
+        "INF-013"
+      ],
+      "deliverables": [
+        "Threat model, least privilege, secret handling, quotas and fault recovery."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-019",
+      "title": "End-to-end optimization campaign and target qualification",
+      "owner_role": "integration-release",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-006",
+        "INF-007",
+        "INF-008",
+        "INF-009",
+        "INF-010",
+        "INF-011",
+        "INF-015",
+        "INF-016",
+        "INF-017",
+        "INF-018"
+      ],
+      "deliverables": [
+        "Ablation/interaction runner and sustained single-card versus cluster output-only qualification."
+      ],
+      "acceptance": [
+        "Exact code, model, hardware and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output-token throughput separated from total-token throughput",
+        "Quality and cost per useful result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    }
+  ]
+}
