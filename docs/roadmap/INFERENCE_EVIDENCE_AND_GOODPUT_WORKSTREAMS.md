@@ -80,17 +80,18 @@ Test multi-session task continuity under context pressure, compaction, handoffs,
 
 Deliver a local-first CLI/API, with a dashboard only if justified, to inspect goals, task DAGs, leases, budgets, traces, evidence and integration status. Provide audited, idempotent pause/resume/cancel/retry/escalation and show approval, halt, budget, evaluation and stale-lease state. The interface must be a thin adapter over the one canonical scheduler/ledger and must not bypass capability, spend, evaluation, merge or financial-action gates.
 
-### INF-083..INF-089 — Inkling-2-Mini / MI300X-specific qualification
+### INF-083..INF-090 — Inkling-2-Mini / MI300X-specific qualification
 
 These are the model-specific follow-ons to the generic control-plane and evidence packages above. Their precise deliverables, owners and dependency edges are defined in the canonical [active work-package backlog](WORK_PACKAGE_BACKLOG.json) and the [Inkling-2-Mini execution plan](INKLING_2_MINI_MI300X_EXECUTION_PLAN.md):
 
 - **INF-083:** prove or block the full Inkling-2-Mini + SGLang + gfx942 compatibility path.
 - **INF-084:** qualify candidate gfx942 kernel patches against Mini's actual NVFP4/MXFP8 shapes and numerical correctness.
 - **INF-085:** qualify native SGLang DSpark and acceptance-aware scheduling.
-- **INF-086:** measure Unified Radix Cache and conditional HiCache/KV offload; keep LMCache+ATOM a separate vLLM lane.
-- **INF-087:** context-aware admission, session/cache affinity, decode fairness and prefill-saturation circuit breaker.
+- **INF-086:** measure Unified Radix Cache, HiCache and the SGLang LMCache MP standalone-server path; keep ATOM's plugin as a separate vLLM lane; CPU DRAM before optional NVMe.
+- **INF-087:** context-aware logical queues, session/cache affinity (SAAR-inspired), decode fairness and prefill-saturation circuit breaker.
 - **INF-088:** optional sequential llama.cpp/ROCmFPX comparison with the gfx942 NVFP4 scale fix.
 - **INF-089:** optional same-card prefill/decode process isolation, only after profiling demonstrates a useful hypothesis.
+- **INF-090:** streaming output-integrity watchdog, reasoning/tool-loop detection, bounded cancellation and profile-scoped quarantine.
 
 INF-079 remains in the backlog as a superseded historical target and must not be dispatched.
  
@@ -112,6 +113,11 @@ Do not reactivate MI355X, TP4/TP2 multi-card, EP/DP/DeepEP, remote RDMA/CXL, Moo
 - [Thinking Machines Inkling-2-Mini model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
 - [SGLang Inkling-2-Mini cookbook](https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Mini)
 - [SGLang Inkling 2 day-0 support post](https://www.sglang.io/blog/inkling-2-small-day0-support)
+- [SGLang LMCache Unified Radix Cache integration PR #38652](https://github.com/sgl-project/sglang/pull/38652)
+- [LMCache UnifiedLMCacheMPConnector PR #4828](https://github.com/LMCache/LMCache/pull/4828)
+- [ROCm/ATOM LMCache recipe](https://github.com/ROCm/ATOM/blob/main/recipes/Agentic-Kimi-K3.md)
+- [Semantic Router SAAR PR #1989](https://github.com/vllm-project/semantic-router/pull/1989)
+- [REPOMIND AITER correctness regression report](https://devcommunity.amd.com/t/repomind-open-source-repo-scale-coding-agent-on-a-single-mi300x-256k-context-fp8-31-31x-concurrency-verified/505)
 - [AMD MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300x.html)
 - [Inkling-2-Mini MI300X execution plan](INKLING_2_MINI_MI300X_EXECUTION_PLAN.md)
 
