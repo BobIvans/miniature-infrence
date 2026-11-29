@@ -1,179 +1,180 @@
-# TASK 002 — Build the Single-MI300X Credit-Optimized Inference Factory
+# TASK 002 — Build the Single-MI300X Inkling-2-Mini Inference Factory
 
 **Owner:** Principal AMD Inference Runtime Engineer  
 **Status:** next implementation assignment; depends on Task 001 control-plane interfaces  
 **Hardware:** exactly one physical AMD Instinct MI300X (gfx942)  
-**Credit:** AMD Developer Cloud $100 MI300X-only credit; owner approval required before any instance launch  
-**Primary model target:** DeepSeek-V4.1-Flash-1017 (FP8 1017)  
-**Primary runtime lane:** vLLM + ROCm + AITER
+**Credit:** AMD Developer Cloud $100 MI300X-only credit; explicit owner approval required before any instance launch  
+**Primary model target:** `thinkingmachines/Inkling-2-Mini` (exact immutable revision and mixed-precision weight hashes required)  
+**Preferred engine candidate:** SGLang + ROCm/HIP; **MI300X/gfx942 Mini support is currently UNQUALIFIED**  
+**Performance target:** 30,000,000 committed output tokens/hour (8,333.33 output tokens/sec sustained), UNQUALIFIED research target
 
 ## Mission
 
-Build and qualify the best reproducible **single-MI300X inference service that the available memory and runtime actually support**, while integrating with the Task 001 agent shell.
+Build the fastest reproducible, quality-preserving **single-MI300X serving lane for Inkling-2-Mini that the actual hardware, runtime and kernels support**. Integrate it with Task 001's generic inference-admission boundary.
 
-Optimize for:
-1. committed output tokens/sec and code-output tokens/sec;
-2. quality-adjusted reasoning/code goodput;
-3. verified task success per GPU-second and per dollar;
-4. stable, well-controlled concurrency and latency;
-5. maximum useful work from the $100 credit.
+Optimize in this order:
 
-The 500M committed output tokens/hour target is a stretch research target, not a predicted or achieved baseline and not a Definition-of-Done requirement.
+1. independently verified useful coding/research work and accepted tasks per dollar;
+2. quality-qualified committed output tokens/sec;
+3. stable concurrency, TTFT/TPOT, reliability and cache reuse;
+4. 30M committed output tokens/hour as a research frontier, not a forecast or Definition-of-Done promise.
 
-## 1. Hardware and model reality — fail closed
+## 1. Exact model identity and compute shape
 
-AMD documents MI300X with 192 GB HBM3 and peak theoretical memory bandwidth of 5.3 TB/s. The current vLLM DeepSeek V4.1 recipe gives a full 1017 checkpoint footprint of approximately 476 GiB and uses TP4 on MI300X. The recipe does not establish TP1 on one MI300X. Engram pinned-host offload alone does not make the remaining model and runtime memory fit proven.
+The current official model/SGLang descriptions identify Inkling-2-Mini as a looped MoE model with approximately 26B total and 5.4B effective active parameters per token, 24 physical layers, a 12-layer core repeated three times (48 layer applications per token), 128 routed experts with top-8 routing, and an approximately 18 GB mixed-precision checkpoint. Its routed experts are documented as NVFP4 in layers 0–19 and MXFP8 in layers 20–23. A three-layer DSpark draft head is bundled. The public context limit is up to 1M tokens; this does not mean a 1M-token request is a reasonable default or that the full KV state fits on one MI300X.
 
-Consequently:
+At every run, pin:
+- HF model ID, immutable revision, config, processor, tokenizer and chat-template revisions;
+- every weight/shard digest and the exact NVFP4/MXFP8 variant;
+- model-specific loop configuration (normally three passes; do not silently reduce loop passes);
+- exact runtime commit, ROCm/driver/compiler versions, container digest, kernel commits and environment;
+- physical GPU count and device identity (must be exactly one MI300X/gfx942 for a target claim).
 
-- The default resolver must return BLOCKED_UNQUALIFIED for full 1017 TP1 unless a versioned, independently tested profile is added.
-- Do not attempt repeated full-model loads as a substitute for byte-accurate feasibility analysis.
-- Do not report LOAD_ONLY as SERVING_SUPPORTED.
-- Do not use TP4 results, multi-GPU throughput divided by GPU count, or MI355X numbers as one-card results.
-- Do not silently substitute FP8 (0909), V4-0731, a smaller model, an Unsloth GGUF or another checkpoint. Label platform control models exactly.
-- If selective expert-weight or Engram offload is researched, distinguish HBM from host RAM and measure the actual PCIe/NUMA data path, expert locality, stalls and end-to-end output throughput. This is an experimental path, not the default.
+## 2. First gate — prove SGLang Inkling-2-Mini on gfx942
 
-The first GPU smoke test may use a smaller ROCm-compatible model or a previously documented MI300X control model. Its results qualify the platform/runtime path only, not 1017.
+**Do not assume the current SGLang recipe works on MI300X.** The current official SGLang Inkling-2-Mini cookbook lists MI350X/MI355X (gfx950) for AMD and explicitly says other ROCm GPUs refuse at launch. The merged SGLang #51926 adds the Mini architecture. The open #52751 adds Mini AMD support for MI350X/MI355X (gfx950), not gfx942. The separate open #53100 targets Inkling-2-Small on gfx942, not Mini.
 
-## 2. Single-engine policy
+First perform a read-only source audit and produce a compatibility matrix for:
+- model registration and looped-core paths;
+- ROCm/HIP architecture gates;
+- attention and sliding-window kernels;
+- router/top-k and expert GEMM paths;
+- NVFP4 and MXFP8 expert execution;
+- loop message mixing and residual kernels;
+- graph capture, deterministic inference, cache and DSpark verification;
+- test registration and actual hardware coverage.
 
-- Primary lane: pinned vLLM + ROCm + AITER build.
-- One active serving engine/replica on the card during each benchmark.
-- SGLang is a separate comparison lane only after the baseline is stable; do not combine serving engines.
-- ATOM, TileRT and additional runtimes are deferred unless an exact model/hardware compatibility case is demonstrated.
-- Pin container digest, driver, ROCm, PyTorch, vLLM, AITER and all kernel/toolchain commits.
-- Record actual GPU architecture, HBM bytes, host RAM, NUMA, PCIe and device identity at launch.
-- No latest tags or unpinned nightly dependencies in benchmark receipts.
+Do not infer compatibility from an `is_gfx942_supported()` helper alone. The helper is only one capability predicate; it does not prove that the Mini model's complete kernel, quantization, attention, graph and speculative paths work.
 
-## 3. Optimization order for one MI300X
+**Gate outcome:** `SUPPORTED`, `SUPPORTED_WITH_PINNED_PATCHES`, or `BLOCKED_UNQUALIFIED`. A launch-gate patch or successful model load is not enough. Require correct text/tool output, numerical checks, sustained serving and failure recovery before promotion. No GPU or cloud experiment is authorized until the owner approves its exact instance, price, spend cap, duration and teardown.
 
-### P0 — safe foundations
+## 3. Runtime and upstream patch intake
 
-1. Continuous batching and bounded admission.
-2. Prefix/Automatic Prefix Caching using exact compatible cache identity.
-3. Chunked prefill and prefill fairness so large prompts do not starve decode.
-4. Tune max-num-seqs, max-num-batched-tokens, scheduler interval and graph buckets with matched workload sweeps.
-5. Warmup and cache supported kernels; prevent serving-time JIT recompilation where possible.
-6. Use supported attention, paged KV and official model-native cache formats.
-7. Use structured tool calling and stable tool schemas; cache deterministic tool results only with correct invalidation and provenance.
-8. Separate GPU decode concurrency from the number of logical agent sessions waiting on tools/tests.
+Use one serving engine per experiment. SGLang is the preferred candidate; vLLM and llama.cpp/ROCmFPX are sequential fallback/comparison lanes, not concurrent servers.
 
-### P1 — measured execution acceleration
+| Upstream reference | What it actually covers | How Task 002 must treat it |
+|---|---|---|
+| [SGLang #51926](https://github.com/sgl-project/sglang/pull/51926) | Merged Inkling-2-Mini architecture/model support | Base model support only; it does not establish MI300X support |
+| [SGLang #52751](https://github.com/sgl-project/sglang/pull/52751) | Open Mini AMD support for MI350X/MI355X (gfx950) | Not a gfx942 patch; inspect exact source and current status before use |
+| [SGLang #53100](https://github.com/sgl-project/sglang/pull/53100) | Open Inkling-2-Small gfx942 launch compatibility | Different checkpoint; never label it Mini support |
+| [SGLang #52790](https://github.com/sgl-project/sglang/pull/52790) | gfx942 prefill expert-GEMM retile; reported on 8× MI300X, TP8/EP8, Inkling-2-Small-MXFP8 | Candidate only; verify Mini's 128-expert/NVFP4/MXFP8 shapes and remeasure on one card |
+| [SGLang #52789](https://github.com/sgl-project/sglang/pull/52789) | 13-bit fused MoE preprocess position pack; reported 1.89× kernel microbenchmark at a particular gfx942 shape | Candidate only; verify Mini's routing shapes, correctness and end-to-end effect |
+| [SGLang #53875](https://github.com/sgl-project/sglang/pull/53875) | Prevents out-of-range router top-k IDs on NaN rows; fault was observed in a long 8× MI300X Inkling-2 ROCm run | Correctness candidate; test the exact Mini route/graph path and crash reproduction |
+| [SGLang #51746](https://github.com/sgl-project/sglang/pull/51746) | Dense block-FP8 CK bpreshuffle path; reported on Qwen3.5 multi-GPU MI300X workloads | Not an Inkling Mini result; only evaluate if Mini has matching dense FP8 shapes |
+| [AITER #5583](https://github.com/ROCm/aiter/pull/5583) | Merged gfx942 MXFP4 A16W4 decode support through a FlyDSL path | MXFP4 is not NVFP4; do not assume this directly accelerates Mini's native expert weights |
+| [llama.cpp #32855 / commit](https://github.com/ggml-org/llama.cpp/commit/396ed2ccea7dc5e02adde8f154261b9f6d1047f0) | Reorders Inkling Mini `mix()` matmul operands; commit reports 14–18% prefill improvement on MI300X | Alternative-runtime candidate; pin and reproduce on exact model/workload |
+| [llama.cpp #32790](https://github.com/ggml-org/llama.cpp/pull/32790) | Merged fix for double-halved NVFP4 scales on gfx942/CDNA3 | Required in any llama.cpp revision used for NVFP4 Mini; run backend-op and perplexity/correctness tests |
+| [ATOM #890](https://github.com/ROCm/ATOM/pull/890) | Merged LMCache recipe for ATOM's vLLM plugin; the reported trace benchmark used 2× MI300X and MiniMax-M2.5 | Conditional vLLM/ATOM lane, not evidence for SGLang, Inkling Mini or one MI300X |
 
-1. HIP graph / supported ROCm graph capture for the eligible decode path.
-2. AITER kernel configuration/selection for the exact gfx942 dtype and tensor shapes.
-3. Profile-guided Triton/Gluon/CK/FlyDSL alternatives only for identified hot operations and only when licensed, pinned and numerically qualified.
-4. Scheduler and cache-affinity tuning under realistic coding-agent replay traces.
-5. CPU frontend/tokenization improvements only where CPU-side time is a measured bottleneck.
+For every patch candidate, record exact base/head SHA, merged/open state, dependencies, license, changed files/symbols, checkpoint compatibility, test hardware, correctness result, benchmark shape, single-card result and rollback. Never apply a patch because its PR title contains “Inkling” or “gfx942”.
 
-### P2 — model-specific speculative decoding
+### Primary engine details
 
-For exact 1017, investigate only the checkpoint-native DSpark path and the exact ROCm/vLLM compatibility. Keep adaptive verification disabled unless the exact build passes startup, correctness, stress and quality gates. Measure draft acceptance length/rate, verification overhead and committed output throughput.
+- Start from the exact SGLang model support commit and ROCm image digest, not `latest` or an unpinned nightly.
+- The official SGLang Mini AMD recipe currently uses MI350X/MI355X and a Triton attention backend with `ROCM_QUICK_REDUCE_QUANTIZATION=NONE`; treat its gfx950-specific flags as clues to investigate, not as gfx942 defaults.
+- Determine the real source locations and gates from the pinned tree. Do not assume file paths or function names copied from an older PR remain current after refactors.
+- Test default and opt-in graph modes separately. In particular, test long prefill, decode, tool cycles, NaN/error rows and restart under sustained load.
+- If SGLang cannot pass the gfx942 compatibility gate without an unsafe or unbounded port, stop that lane and present the exact blocker plus a pinned vLLM or llama.cpp alternative for owner approval.
 
-Do not assume legacy MTP, EAGLE-3, Medusa or DFlash is compatible with 1017. Do not infer DSpark results from another checkpoint.
+## 4. DSpark speculative decoding
 
-### P3 — optional memory and experimental optimization
+Inkling-2-Mini bundles a three-layer DSpark draft head. In SGLang, the documented algorithm selector is `--speculative-algorithm DSPARK`; the vLLM JSON argument `--speculative-config '{"method":"dspark",...}'` is a different engine's interface and must not be copied into SGLang.
 
-- Engram/weight offload only where a full byte-level profile shows it is necessary and the transfer path is measured.
-- LMCache or other host KV tier only if KV/prefix-cache eviction is shown to be the limiting resource.
-- INT4/3-bit KV, TurboQuant, ContextForge and similar codecs remain quarantined until exact-model correctness and quality evaluation is complete.
-- Monokernels, persistent kernels and custom fused paths are benchmark candidates, not assumed multipliers.
-- Do not build CXL, remote RDMA KV, MoRI/Mooncake multi-node memory, NVMe active-KV, P/D disaggregation or EP/DP multi-GPU support for the $100 single-card phase.
+- Derive all other DSpark flags, default draft count and graph requirements from the exact pinned SGLang recipe. Do not assume the vLLM setting of seven drafts transfers.
+- Compare no speculation against the supported DSpark configuration; where the pinned SGLang version permits, sweep draft counts (including 7 and 8) under fixed workload and quality.
+- Measure proposed, accepted and rejected drafts, mean accepted length, verification overhead, committed output TPS and per-user TPOT at concurrency 1, 2, 4, 8, 16 and higher only where memory permits.
+- Re-test acceptance at the intended concurrency; do not use simulated acceptance as a measured result.
+- Keep the model's default three loop passes for the reference. Reduced loop passes or shared loop KV are separate quality-changing experiments and cannot be enabled by default without task-class quality evidence.
 
-No expected speedups may be added or multiplied as though independent. Every improvement must be measured end-to-end against the same baseline, workload and hardware.
+## 5. Memory, cache and prefill/decode scheduling
 
-## 4. Upstream reuse rules
+### Cache hierarchy
 
-Inspect and pin upstream sources before adapting:
+1. Start with SGLang's Unified Radix Cache / prefix caching and exact cache identity.
+2. Add HiCache host-DRAM L2 only if traces show HBM KV eviction or repeated prefill is a material bottleneck. Measure host RAM footprint, pinning, PCIe traffic, reload latency and correctness.
+3. Defer Mooncake/network L3 and NVMe L3 for the single-$100 campaign unless a specific experiment is approved and the simpler L1/L2 result justifies it.
+4. LMCache plus ATOM is a separate vLLM-plugin comparison path. Do not treat it as an SGLang plugin. Build LMCache with `BUILD_WITH_HIP=1` only if that path is selected; apply `PYTHONHASHSEED=0` only where the pinned LMCache version's ROCm recipe requires it. Verify real cache hits and exact-prefix equivalence.
 
-- vLLM for model/runtime/scheduler/API;
-- ROCm AITER for AMD kernels;
-- Triton/Gluon/CK/FlyDSL for architecture-compatible kernel candidates;
-- optional MI300X-specific research repositories only as candidates, not production dependencies.
+Cache hit rate is not output throughput. Report cache reads, avoided prefill, capacity, evictions, HBM/host bytes and committed output separately.
 
-For every candidate record repository, license, commit, file/symbol, dependency closure, model/hardware support, test evidence, original benchmark shape, measured local delta, end-to-end delta and rollback. Never import an entire competing orchestrator or serving engine to obtain one kernel.
+### Context-aware scheduling
 
-## 5. Quality contract
+- Add request classes using estimated context length and prefill work. Initial experiment buckets: 8K–32K short, 32K–128K medium, and 128K+ heavy; tune from actual coding traces rather than hard-coding these as permanent thresholds.
+- Protect decode streams from long-prefill head-of-line blocking with chunked prefill and prefill/decode fairness. Start with a conservative chunk candidate such as 8K only after confirming the exact SGLang flag and profile; sweep under quality and latency gates.
+- Maintain stable session affinity and cache locality across agent turns. Use a session ID and cache/backend identity in the request receipt. A routing policy must respect tool-loop continuity and may not move a live stateful session to a backend without a safe handoff.
+- Implement admission/backpressure using prefill queue depth, decode TPOT, HBM/KV pressure, cache hit/eviction and output goodput. When prefill saturation is detected, stop admitting additional heavy-prefill requests and drain fairly.
+- Keep agent-task scheduling distinct from GPU request admission. Many logical agents may wait on tools/tests; only a measured bounded set of requests may decode on the one GPU.
 
-Preserve the exact checkpoint and its native precision as the reference. Do not apply unvalidated aggressive weight quantization, pruning, early exit, sparse-attention approximations or reduced reasoning effort.
+### Process-level prefill/decode split
 
-Define a pinned baseline coding/agent evaluation suite with:
-- task completion and test pass rate;
-- patch correctness and regression rate;
-- tool-call/structured-output correctness;
-- long-context retrieval and multi-turn consistency;
-- reasoning tokens, code-output tokens and total committed output;
-- human/independent evaluator score.
+True physical prefill/decode disaggregation is out of scope on one physical GPU. A same-card two-process split is only a P2 experiment: it can duplicate model residency, compete for HBM and require KV transfer. Do not implement or claim a benefit unless profiling demonstrates a bottleneck and a safe shared-memory/KV handoff with lower end-to-end cost.
 
-A candidate optimization is promotable only if it preserves the agreed quality floor (initial target: at least 99% relative score to the pinned reference, with per-category hard floors) and yields a reproducible net performance or cost improvement. If the baseline model cannot run on one MI300X, do not claim a 1017 quality score from a substitute model.
+## 6. Kernel and serving optimization order
 
-## 6. Benchmark contract
+**P0 — establish a valid baseline**
+- One physical MI300X; exact model and image hashes; supported ROCm/driver/toolchain; startup, health and unload.
+- Text-only coding tasks first; multimodal requests are a separate workload and must be recorded independently.
+- Continuous batching, bounded sequence/decode admission, stable prefix cache and chunked prefill.
+- Numerically correct attention, router, expert GEMM, loop mixing and deterministic outputs.
+- Warm kernels and prevent serving-time JIT recompilation where supported.
 
-For every test, record:
-- exact model ID/revision and checkpoint/tokenizer hashes;
-- physical GPU count and exact SKU (1 × MI300X for this task);
-- image/container digest, driver, ROCm, PyTorch, vLLM, AITER and kernel commits;
-- precision, attention, expert and KV formats;
-- batch rows, active decode streams, admitted agent sessions and queue depth;
-- prompt length, uncached prefill tokens, cache-read tokens and output length;
-- committed output tokens, code-output tokens, reasoning-output tokens and rejected speculative drafts separately;
-- output TPS, total TPS, prefill TPS, TTFT, TPOT/ITL and p50/p90/p95/p99;
-- HBM, host RAM, PCIe/NUMA bandwidth, cache hit/eviction and JIT compile stalls;
-- quality receipt, task-success rate, cost and GPU-hours.
+**P1 — evidence-backed accelerations**
+- DSpark and acceptance-aware scheduling.
+- AITER/FlyDSL/CK/Triton candidates for the exact NVFP4/MXFP8/Mini shapes.
+- The gfx942 upstream candidates in Section 3, only after matching shape and test-path analysis.
+- Supported ROCm graph capture and graph bucket tuning.
+- Radix/HiCache and session affinity when cache-pressure evidence supports them.
 
-Test at minimum concurrency 1, 2, 4, 8, 16, 32 and 64 where memory permits, with single-stream and throughput-oriented modes. Include short, medium and long prompts and actual repository/task traces. Report peak bursts separately from sustained soak.
+**P2 — optional comparisons**
+- vLLM + ATOM/LMCache, if exact Inkling Mini ROCm support and a one-card recipe can be established.
+- llama.cpp/ROCmFPX using a pinned version with #32790 and Inkling-2-Mini #32855; compare exact model quality, format, prompt rendering, tool calling and throughput.
+- Same-card process-level prefill/decode experiment, only after the P1 baseline and a profile-backed hypothesis.
 
-## 7. 500M output tokens/hour — honest qualification
+Do not multiply published speedups or expected gains. Every change is an isolated ablation first and a combined configuration only after each individual effect is understood.
 
-500,000,000 committed output tokens/hour equals approximately **138,889 committed output tokens/second** sustained. AMD's published 5.3 TB/s is a theoretical hardware bandwidth figure, not an application throughput promise. No current evidence in this repository qualifies 138,889 output TPS on one MI300X for exact 1017.
+## 7. Benchmark contract and 30M/hour target
 
-A first-order compute sanity check is stronger than the bandwidth comparison alone: the current vLLM recipe reports 16B active parameters per generated token. At the conventional two-FLOP-per-parameter estimate, 138,889 output TPS would require about 4.44 PFLOP/s. AMD specifies 2.61 PFLOP/s peak FP8 for one MI300X before actual serving losses. The 5.22 PFLOP/s structured-sparsity figure must not be used unless the exact 1017 kernels are shown to map to that hardware mode; MoE expert sparsity does not prove that mapping. See [the full 500M/hour feasibility note](../benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md).
+30,000,000 committed output tokens/hour equals **8,333.33 committed output tokens/second** sustained. It is a research target, not a predicted or achieved result. Count only committed target-model output. Report code-output and reasoning-output as subsets; exclude input, cache-read, prefill and rejected speculative tokens.
 
-The task must:
-- retain 500M/hour as a north-star experiment;
-- compute the required measured TPS exactly;
-- produce roofline and bottleneck calculations using actual active-weight, KV and transfer traffic;
-- show the best achieved single-card result and confidence interval;
-- classify the target as NOT_MEASURED, NOT_FEASIBLE_UNDER_PROFILE, EXPERIMENTAL, or QUALIFIED;
-- never market it as likely or realistic without exact one-card measurements.
+For each run, capture:
+- exact model revision, weight/tokenizer/processor hashes and quantization mix;
+- exactly one physical MI300X/gfx942, device telemetry and host CPU/RAM/NUMA/PCIe/NVMe;
+- container digest, ROCm, driver, PyTorch, SGLang/vLLM/llama.cpp revision and kernel/toolchain commits;
+- text-only vs multimodal, actual context-length distribution, prompt/output limits and workload-manifest SHA;
+- concurrency, offered and achieved load, active decode streams, session queue and cache affinity;
+- DSpark draft count, acceptance distribution and verification overhead;
+- input, cached-input, uncached-prefill, committed output, code output, reasoning output, proposed/accepted/rejected draft tokens separately;
+- output TPS, TTFT, TPOT/ITL, p50/p90/p95/p99, queue delay, errors, retries and cancellation;
+- HBM, host RAM, PCIe/NUMA bytes, KV pool, cache hit/eviction, JIT stalls, clocks/power/thermal events where exposed;
+- independent quality result, accepted coding-task rate, cost and GPU-hours.
 
+Use deterministic workload manifests and both open-loop and closed-loop load. Report offered load separately from achieved throughput and avoid coordinated omission. Include short/medium/long contexts, realistic tool cycles, cache hit/miss, bursts and sustained soaks. Test concurrency 1, 2, 4, 8, 16, 32 and 64 only where safe; the target may require concurrency but no concurrency value is presumed optimal.
 
-
-### Research-only coding-output stretch target: 300M/hour
-
-Track this separately from the existing 500M committed-output/hour north star and from the 300M aggregate coding-token allowance defined in the [budget playbook](../operations/300M_TOKEN_BUDGET_PLAYBOOK.md), now present on `main`.
-
-The requested target is **300,000,000 committed code-output tokens/hour** on exactly one physical MI300X, or **83,333.33 code-output tokens/second sustained**. Code-output tokens are a classified subset of committed model output; reasoning output must be reported separately. Input, cached input, prefill and rejected speculative drafts do not count.
-
-Using the model card's 16B active decode parameters and the conventional 2-FLOP-per-parameter estimate gives a first-order requirement of approximately **2.67 PFLOP/s**. AMD specifies 2.61 PFLOP/s peak dense FP8 for MI300X. This simplified comparison is a strong feasibility warning, not a complete roofline for the model's mixed FP8/FP4 kernels: the structured-sparsity peak is not assumed to apply, and the exact gfx942 FP4 expert path must be profiled. Classify the target as UNQUALIFIED until a sustained, quality-preserving, single-card measurement proves it. Do not use it as Definition of Done or a forecast.
-
-The benchmark must publish three separate counters: committed output tokens/hour, committed code-output tokens/hour and committed reasoning-output tokens/hour. Never relabel one as another.
-
-See [the inference evidence and goodput workstreams](INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md), especially INF-074 through INF-076 and the separate INF-079 code-output qualification package.
+The minimum quality rule is the existing pinned-reference floor (at least 99% relative score with per-category hard floors), plus no critical tool-call, syntax, patch correctness or safety regression. Use independent evaluation and sealed holdouts. If SGLang gfx942 cannot preserve quality, performance is irrelevant.
 
 ## 8. Credit and cloud safety
 
 Before any cloud launch, the owner must explicitly approve:
-- the instance SKU and exact GPU count;
-- displayed hourly rate and credit balance;
-- maximum permitted spend and planned runtime;
-- storage/network charges and teardown method.
+- the instance SKU and exact physical GPU count (one MI300X);
+- displayed hourly rate and actual remaining credit;
+- maximum spend and planned runtime;
+- storage/network charges, shutdown and teardown method.
 
-The agent must not create, power on, or modify cloud instances without this approval. A powered-off instance may remain billable; destroy it when the approved experiment ends. No GPU work is authorized merely by this task document.
+No GPU launch, model download, public endpoint, paid provider or external spend is authorized merely by this task document. Begin with local source audit, static compatibility analysis and offline replay. Stop if exact MI300X support is absent or the estimated experiment cannot fit the approved budget.
 
 ## 9. Definition of Done
 
-- Single-MI300X capability fingerprint and fail-closed profile resolver.
-- Reproducible, pinned ROCm serving image and one-engine launcher.
-- Successful platform smoke with an explicitly named compatible control model.
-- Exact 1017 memory/TP1 feasibility verdict with full accounting; no substituted-model result is called 1017.
-- P0 batching, prefix cache, chunked prefill and inference-admission controls implemented and independently tested.
-- Kernel/speculative candidates versioned behind feature flags and accepted only through quality/performance gates.
-- Benchmark receipts separate committed output, cached input, prefill and speculative work.
-- 500M committed output/hour and the separate 300M code-output/hour stretch target remain unqualified unless exact one-card evidence proves otherwise.
-- Reproducible workload replay, profiler-backed bottleneck attribution and end-to-end coding goodput evidence exist before broad optimization promotion (INF-074..INF-076).
-- No cloud spend, model download, serving endpoint or deployment without owner approval.
+- Exact Inkling-2-Mini model, tokenizer, processor, weight and quantization identities are pinned.
+- The SGLang-on-gfx942 compatibility verdict is explicit: SUPPORTED, SUPPORTED_WITH_PINNED_PATCHES or BLOCKED_UNQUALIFIED.
+- If supported, a reproducible one-MI300X SGLang image/launcher and capability-gated profile are validated; if not, an owner-reviewed alternative-engine recommendation is delivered.
+- Numerical and task-level quality tests cover the exact Mini loop, router, attention, NVFP4/MXFP8 experts, tool calling and DSpark paths.
+- Continuous batching, context-aware admission, Radix caching and prefill fairness have reproducible measurements.
+- DSpark is enabled only with the pinned SGLang CLI and measured acceptance/verification overhead.
+- Any HiCache, LMCache, AITER, FlyDSL, CK, Triton or llama.cpp optimization has exact compatibility evidence, rollback and independent quality/performance receipts.
+- The best sustained one-card committed output result and the quality/cost frontier are reported honestly. 30M/hour remains UNQUALIFIED unless sustained exact-model one-card measurements prove it.
+- No multi-GPU normalized results are represented as single-card results.
+- No cloud spend, model download, public serving endpoint or deployment occurs without prospective owner approval.
 
 ## 10. Handoff
 
-Return the exact branch/commit, changed files, reproducible local commands, pinned versions, test receipts, remaining blockers, exact one-card feasibility verdict and the next highest-value experiment. Do not merge.
+Return exact branch/commit, changed files, reproducible commands, pinned versions, test receipts, hardware/model compatibility matrix, achieved sustained throughput, quality/cost frontier, unresolved blockers, rollback instructions and next highest-value experiment. Do not merge.
