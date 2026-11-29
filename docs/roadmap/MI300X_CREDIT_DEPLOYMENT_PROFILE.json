@@ -70,7 +70,12 @@
     "hicache_host_dram_l2_only_after_measured_kv_eviction_or_prefill_recompute",
     "lmcache_atom_only_as_separate_vllm_plugin_comparison_if_model_support_is_verified",
     "same_card_process_level_prefill_decode_split_only_after_profile_proves_benefit",
-    "llama_cpp_rocmfpx_only_after_pinned_nvfp4_numerical_tests"
+    "llama_cpp_rocmfpx_only_after_pinned_nvfp4_numerical_tests",
+    "sglang_lmcache_unified_radix_mp_standalone_server_only_after_rocm_qualification",
+    "lmcache_nvme_filesystem_tier_only_after_cpu_dram_and_restore_latency_qualification",
+    "atom_vllm_lmcache_plugin_as_a_separate_engine_lane_only",
+    "session_aware_cache_affinity_policy_inside_canonical_admission_scheduler",
+    "streaming_output_integrity_watchdog_and_profile_scoped_quarantine"
   ],
   "prohibited_by_default": [
     "unqualified_inkling2_mini_gfx942_launch",
@@ -118,7 +123,17 @@
     "gpu_clocks_temperature_power",
     "quality_score",
     "accepted_tasks",
-    "cost_usd"
+    "cost_usd",
+    "lmcache_hit_rate",
+    "lmcache_bytes_loaded_stored",
+    "cache_restore_latency",
+    "cache_server_restarts",
+    "cache_key_consistency",
+    "output_integrity_trip_count",
+    "reasoning_loop_trip_count",
+    "backend_profile_quarantine_count",
+    "invalid_uncommitted_output_tokens",
+    "watchdog_false_positive_rate"
   ],
   "stretch_targets": {
     "committed_output_tokens_per_hour": 30000000,
