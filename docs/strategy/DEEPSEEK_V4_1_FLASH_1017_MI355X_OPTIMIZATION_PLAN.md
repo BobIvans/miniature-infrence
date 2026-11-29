@@ -293,7 +293,7 @@ Do not describe InferenceX per-GPU-normalized AgentX throughput as one-card perf
 
 ## 9. Four read-only research workstreams
 
-The machine-readable briefs are in [DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json](../roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json). They cover both MI300X/gfx942 and MI355X/gfx950, with four independent read-only tracks: model/runtime compatibility, kernels/decode, memory/KV and scheduler/quality. They do not authorize runtime changes, paid infrastructure or upstream merges.
+The machine-readable briefs are in [DEEPSEEK_1017_DUAL_SKU_RESEARCH_ASSIGNMENTS.json](../roadmap/DEEPSEEK_1017_DUAL_SKU_RESEARCH_ASSIGNMENTS.json). They cover both MI300X/gfx942 and MI355X/gfx950, with four independent read-only tracks: model/runtime compatibility, kernels/decode, memory/KV and scheduler/quality. They do not authorize runtime changes, paid infrastructure or upstream merges.
 
 ## 10. Related factory contracts
 
