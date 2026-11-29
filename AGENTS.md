@@ -1,0 +1,85 @@
+# Coding-agent operating contract
+
+This repository is intended to be developed by a coordinated engineering team of coding agents. Read this file before changing files.
+
+## Start protocol
+
+1. Read README.md and all four documents linked in its "Read this first" section.
+2. Fetch the latest main SHA, open PRs, CI state and worktree state. Record the exact base SHA in the task receipt.
+3. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
+4. Select one task from the task graph. Check ownership and dependencies before editing.
+5. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
+6. Submit one narrow, reviewable PR per independently verifiable task.
+
+## Agent roles
+
+| Role | Responsibility |
+|---|---|
+| Architecture / coordinator | Freeze interfaces, task graph, ownership, integration order and global capacity policy |
+| Research | Verify official documentation, papers, repositories, licenses, hardware support and version drift |
+| Runtime / engine | vLLM, SGLang, ATOM, serving API, health and lifecycle |
+| GPU kernel | AITER, Composable Kernel, Triton/Gluon, FlyDSL, TileLang and custom kernels |
+| Model / precision | Checkpoint, tokenizer, quantization, DSpark/MTP, draft models and quality drift |
+| Memory / cache | HBM, host DRAM, UVA, KV cache, prefix reuse, MoRI UMBP, remote cache and NVMe |
+| Scheduler / distributed systems | Batching, TP/EP/DP/DEP/CP, prefill/decode, routing and transport |
+| Agent systems / repository intelligence | Task DAG, leases, durable state, tools, repo graph, retrieval and agent memory |
+| Evaluation (independent) | Benchmark design, hidden tests, replay, quality gates and reproduction |
+| Security / reliability | Sandbox, permissions, supply chain, fault recovery, data isolation and secrets |
+| Economics / operations | Provider SKU/pricing, budget, GPU utilization, egress, cost per useful output and rollback |
+| Integration / release | Resolve cross-branch conflicts, verify full system, package evidence and prepare release |
+
+One agent may temporarily cover several roles. For every material optimization, however, implementation and independent evaluation must remain separate.
+
+## Task states and ownership
+
+Use this lifecycle:
+
+**PROPOSED → RESEARCHED → READY → CLAIMED → IMPLEMENTING → REVIEW → EVALUATING → ACCEPTED / REJECTED / BLOCKED**
+
+Every task must have:
+- stable task ID and one accountable owner;
+- parent objective and dependency IDs;
+- exact repository base SHA and branch/worktree;
+- files and interfaces owned;
+- hypothesis and expected measurable effect;
+- acceptance tests and independent evaluator;
+- artifacts, logs and benchmark receipt;
+- cost/time budget and rollback plan.
+
+Claims must be lease-based so crashed agents do not permanently reserve work. A worker renews its lease while active. Expired claims return to the queue only after the coordinator checks for an existing branch or partial result.
+
+## Coordination rules
+
+- The coordinator owns the durable task ledger and dependency DAG.
+- Agents exchange typed status messages and immutable artifact references, not entire prompts, full repository dumps or token-by-token chatter.
+- Store large outputs (patches, test logs, benchmark JSON, traces) as immutable artifacts and pass their IDs and hashes.
+- Use a low-latency event bus for task transitions and a durable store for task state. NATS/JetStream, Redis Streams and PostgreSQL are candidates, not mandatory dependencies. Benchmark the simplest viable combination.
+- Route work to the agent with the required capability and current context. Use shared repository indexes, symbol/dependency graphs and targeted retrieval to avoid repeated full-tree reads.
+- Detect overlapping file ownership and dependency conflicts before dispatch. Shared canonical interfaces are changed serially by the designated owner.
+- Keep per-agent context local. Reuse shared model prefix/KV caches only when supported by the selected serving engine and when cache identity is exact.
+- Agents may help each other by reviewing artifacts, reproducing failures or preparing dependent work, but only the task owner edits the owned implementation surface.
+- A failed worker must leave a durable status, branch reference and artifact pointer so another worker can resume rather than restart the research blindly.
+
+## Required PR receipt
+
+Every implementation PR must include:
+1. exact base and head SHA;
+2. changed paths and ownership;
+3. hypothesis, prior baseline and measured before/after;
+4. source/version/license pins for new external components;
+5. positive, negative, regression and offline replay tests;
+6. output TPS and total TPS reported separately;
+7. quality/correctness results and cost per useful result;
+8. failure modes, known limitations and rollback instructions.
+
+Do not claim a benchmark gain from synthetic acceptance data, a cached-input counter, a short peak-only run or a different GPU count.
+
+## Safety and merge policy
+
+- No cloud spend, paid deployment, public exposure, provider enablement or credential access without an explicit budget and permission.
+- No secrets in prompts, source files, logs, artifacts or benchmark traces.
+- Run workloads in isolated, non-privileged containers where possible.
+- Pin container image digests, packages, ROCm versions, model revisions and benchmark datasets.
+- Fail closed on missing model/runtime capabilities; never silently fall back to CPU or another precision and still report the run as the intended configuration.
+- Do not merge implementation PRs without explicit human approval.
+- The evaluation agent owns its test set and scorecard. It must not implement the optimization it evaluates or modify hidden evaluation cases.
