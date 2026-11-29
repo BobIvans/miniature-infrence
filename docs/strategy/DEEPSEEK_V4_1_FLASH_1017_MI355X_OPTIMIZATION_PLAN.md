@@ -1,3 +1,5 @@
+> **ARCHIVED / NOT ACTIVE (2026-11-29).** This is the historical dual-SKU and MI355X research plan. The active execution envelope is one physical MI300X under the $100 credit. Do not dispatch these tasks or rent MI355X. See [archive index](../archive/MI355X_DUAL_SKU_AND_MULTI_GPU_ROADMAP_ARCHIVE.md) and [active MI300X scope](../roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md).
+
 # DeepSeek V4.1-Flash-1017: Dual-SKU MI300X/gfx942 + MI355X/gfx950 Optimization Plan
 
 **Review date:** 2026-11-29  
