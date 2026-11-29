@@ -203,6 +203,8 @@ These are living trackers; re-check the issue and every linked PR's current stat
 
 ### vLLM / ROCm tracker
 
+The currently reviewed trackers below are gfx950/MI355X-specific. They are not a gfx942/MI300X optimization ledger; every candidate must be checked independently for MI300X compatibility.
+
 - [vLLM MI355X/gfx950 DeepSeek V4.1 tracker #66587](https://github.com/vllm-project/vllm/issues/66587), last updated in the captured issue body on 2026-11-16.
 - Notable rows in the tracker include:
   - #65421: assembly decode layers for 17–256 rows, 1.14–1.45× lower median TPOT than mono alone in the reported TP4 8k/200k context c32–c128 sweep.
@@ -232,14 +234,14 @@ All tracker gains above are leads for reproduction, not guaranteed factory speed
 
 ## 7. Benchmark and acceptance matrix
 
-At minimum, test the exact 1017 checkpoint across:
+At minimum, test the exact 1017 checkpoint across both supported reference families, MI300X/gfx942 TP4 and MI355X/gfx950 TP2, plus approved alternatives:
 
 - Context lengths: 1k, 8k, 64k, 128k, 256k, 512k and 1M where the selected profile supports them.
 - Modalities: text-only coding/reasoning and multimodal image prompts as a separate lane.
 - Concurrency: 1, 2, 4, 8, 16, 32, 64 and 128 admitted sequences where memory permits.
 - Workloads: code generation, repository analysis, debugging, test writing, tool calling, adversarial review and multi-step coding tasks.
 - DSpark: disabled vs native 5-token configuration; adaptive verification only if explicitly qualified.
-- Serving layouts: TP2 reference; TP4 reference/throughput; TP1 experimental; do not represent DP/DEP or per-GPU-normalized cluster results as single-card.
+- Serving layouts: MI300X TP4 reference; MI355X TP2 reference; MI355X TP4 alternative; TP1 experimental on either SKU; never represent DP/DEP or per-GPU-normalized cluster results as single-card.
 
 Each run must record model revision and all shard hashes, tokenizer/processor, engine commit, AITER commit, ROCm/driver/container digest, GPU count/topology, exact command/env, precision, KV formats, DSpark settings, batch/graph settings, host memory/NUMA, cache state, warmup and repetitions.
 
@@ -253,34 +255,12 @@ Report:
 - HBM/host DRAM bandwidth and capacity, GPU utilization/clocks/power, kernel compile events and transfer time;
 - task quality, accepted patch rate, regression rate and cost per verified task.
 
-A headline throughput result requires at least three measured repetitions after warmup and a sustained soak, independent result validation and exact artifact receipts. Peak and total-token figures remain exploratory metrics, not production output goodput.
+A headline throughput result requires at least three measured repetitions after warmup and a sustained soak, independent result validation and exact artifact receipts. Each result must identify MI300X/gfx942 or MI355X/gfx950 and physical GPU count. Peak and total-token figures remain exploratory metrics, not production output goodput.
 
-Target arithmetic: 500,000,000 committed output tokens/hour requires about 138,889 committed output tokens/sec. At 100 output tokens/sec per continuously decoding stream, that requires about 1,389 streams decoding concurrently. If agent sessions decode 30% of wall time, about 4,630 admitted sessions would be needed before queueing/headroom. This is arithmetic only; no current public evidence reviewed here establishes that output rate on one MI355X running the exact 1017 checkpoint.
-
-## 13. Four read-only research workstreams
-
-The machine-readable briefs are in [DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json](../roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json). Each workstream initially returns a source-backed dossier and does not edit runtime code, start paid infrastructure or modify upstream repositories. The fourth track is the scheduler/benchmark lane inferred from the mission because the supplied assignment text ended during section C.
-
-## 14. Related factory contracts
-
-- [Strategy pack](INFERENCE_FACTORY_STRATEGY_PACK.md)
-- [Benchmark contract](../benchmarking/BENCHMARK_CONTRACT.md)
-- [Agent workspace protocol](../architecture/AGENT_WORKSPACE_PROTOCOL.md)
-- [Resource and context governor](../operations/RESOURCE_AND_CONTEXT_GOVERNOR.md) (in the self-evolving swarm PR)
-- [ChangeIntent protocol](../architecture/CHANGE_INTENT_AND_COMMITMENT_PROTOCOL.md) (in the self-evolving swarm PR)
-
-## 10. Automated experiment search
-
-Create a versioned DeploymentProfile for each exact combination of checkpoint, GPU count, TP, engine, ROCm/vLLM/AITER revision, quantization, KV dtype, Engram/offload, DSpark, graph mode and modality. Validate each profile against a compatibility registry before starting any experiment. Reject unsupported flag/backend/model combinations. Keep last-known-good profiles immutable and rollbackable.
-
-The experiment planner begins with one-factor-at-a-time tests to establish each variable's direction and variance. Only then run bounded interaction or fractional-factorial studies; Bayesian or other adaptive search may be used for follow-up, but it must operate only over the validated configuration space. Deduplicate identical configurations and stop early on correctness, memory or safety failures. Choose candidates from a Pareto frontier across committed output TPS, code/task quality, p99 latency, HBM/host pressure, reliability and cost. Never multiply unrelated kernel or benchmark speedups. The evaluator's hidden tasks and gates remain sealed from the optimizer.
-
-## 11. Decision rule
-
-Do not optimize a component because it appears in a benchmark tracker or has an impressive isolated kernel number. Promote only when the exact 1017/gfx950 lane demonstrates reproducible end-to-end improvement with no quality, correctness, memory-stability or reliability regression. Maintain the last known-good profile and reversible feature flags. The goal is maximal useful intelligence generation, not maximal raw token counter.
+Target arithmetic: 500,000,000 committed output tokens/hour requires about 138,889 committed output tokens/sec. At 100 output tokens/sec per continuously decoding stream, that requires about 1,389 streams decoding concurrently. If agent sessions decode 30% of wall time, about 4,630 admitted sessions would be needed before queueing/headroom. This is arithmetic only; no current public evidence reviewed here establishes that output rate on one physical MI300X or MI355X running the exact 1017 checkpoint.
 
 
-## 12. MI300X / gfx942 reference profile and dual-SKU portability
+## 8. Dual-SKU MI300X / gfx942 and MI355X / gfx950 reference profiles and portability
 
 The same exact 1017 checkpoint must be supported by the same inference-factory codebase on MI300X/gfx942 and MI355X/gfx950. Do not share incompatible launch flags or assume ROCm implies identical kernel capabilities.
 
@@ -311,3 +291,27 @@ Implement a deterministic `HardwareCapabilityProfile` resolver using the actual 
 
 Do not describe InferenceX per-GPU-normalized AgentX throughput as one-card performance. MI300X public frontier numbers are also per-GPU values from a multi-GPU model-serving deployment, with the current official recipe using TP4.
 
+## 9. Four read-only research workstreams
+
+The machine-readable briefs are in [DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json](../roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json). They cover both MI300X/gfx942 and MI355X/gfx950, with four independent read-only tracks: model/runtime compatibility, kernels/decode, memory/KV and scheduler/quality. They do not authorize runtime changes, paid infrastructure or upstream merges.
+
+## 10. Related factory contracts
+
+- [Dual-SKU portability contract](DUAL_SKU_MI300X_MI355X_PORTABILITY.md)
+- [Task 003 implementation assignment](../roadmap/TASK_003_DUAL_SKU_INFERENCE_FACTORY_IMPLEMENTATION.md)
+- [Deployment profile matrix](../roadmap/DUAL_SKU_1017_DEPLOYMENT_PROFILES.json)
+- [Strategy pack](INFERENCE_FACTORY_STRATEGY_PACK.md)
+- [Benchmark contract](../benchmarking/BENCHMARK_CONTRACT.md)
+- [Agent workspace protocol](../architecture/AGENT_WORKSPACE_PROTOCOL.md)
+- [Resource and context governor](../operations/RESOURCE_AND_CONTEXT_GOVERNOR.md) (in the self-evolving swarm PR)
+- [ChangeIntent protocol](../architecture/CHANGE_INTENT_AND_COMMITMENT_PROTOCOL.md) (in the self-evolving swarm PR)
+
+## 11. Automated experiment search
+
+Create a versioned DeploymentProfile for each exact combination of checkpoint, GPU count, TP, engine, ROCm/vLLM/AITER revision, quantization, KV dtype, Engram/offload, DSpark, graph mode and modality. Validate each profile against a compatibility registry before starting any experiment. Reject unsupported flag/backend/model combinations. Keep last-known-good profiles immutable and rollbackable.
+
+The experiment planner begins with one-factor-at-a-time tests to establish each variable's direction and variance. Only then run bounded interaction or fractional-factorial studies; Bayesian or other adaptive search may be used for follow-up, but it must operate only over the validated configuration space. Deduplicate identical configurations and stop early on correctness, memory or safety failures. Choose candidates from a Pareto frontier across committed output TPS, code/task quality, p99 latency, HBM/host pressure, reliability and cost. Never multiply unrelated kernel or benchmark speedups. The evaluator's hidden tasks and gates remain sealed from the optimizer.
+
+## 12. Decision rule
+
+Do not optimize a component because it appears in a benchmark tracker or has an impressive isolated kernel number. Promote only when the exact 1017/gfx942 or 1017/gfx950 lane demonstrates reproducible end-to-end improvement with no quality, correctness, memory-stability or reliability regression. Maintain the last known-good per-SKU profile and reversible feature flags. The goal is maximal useful intelligence generation, not maximal raw token counter.
