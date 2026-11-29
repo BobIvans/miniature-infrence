@@ -137,3 +137,35 @@ Report:
 - dollars per verified task/accepted patch.
 
 A provider's advertised starting price is not a complete quote for a compatible multi-GPU node. Record actual instance SKU, region, interconnect and billed unit.
+
+
+## 10. Cache-aware and long-horizon agent accounting
+
+A benchmark must optimize cost per accepted result, not prompt length in isolation. Record, where exposed by the engine/provider:
+- logical input tokens;
+- cached input tokens and cache-hit ratio;
+- uncached input/prefill tokens;
+- output and code-output tokens;
+- KV blocks reused, evicted, transferred and recomputed;
+- session-to-replica affinity and cache identity;
+- compaction events, tokens saved, cache disruption and foreground stall time;
+- model/tool call count after compression or retrieval;
+- accepted task/patch outcome and total elapsed time.
+
+Do not infer a 1:1 mapping between provider prompt-cache accounting and a self-hosted engine's GPU KV-cache residency. Report each layer independently.
+
+## 11. Matched experiments for token-saving changes
+
+For context compression, repository graph retrieval, tool-schema selection, code primitives, model routing and asynchronous compaction:
+1. pin the task set, repository SHA, model/runtime, tool versions and budget;
+2. compare against a no-change baseline;
+3. preserve or report exact prefix-cache behavior;
+4. measure whether the intervention changes the number of model/tool turns;
+5. grade the accepted result with the same independent evaluator;
+6. report total cost, time, regressions and quality, not just tokens removed.
+
+A method is promoted only when it reduces cost or time per accepted result without violating quality or safety. A 40% smaller prompt that triggers more model turns or destroys cache reuse is not a successful optimization.
+
+## 12. Persistent-session evaluation
+
+Include dependent tasks against the same evolving repository, with realistic tool/test output growth and repeated compaction events. Evaluate retrieval of old decisions, source attribution, stale facts, constraint preservation and context recovery after worker restart. Short one-shot tasks are insufficient to qualify long-horizon compaction or memory strategies.
