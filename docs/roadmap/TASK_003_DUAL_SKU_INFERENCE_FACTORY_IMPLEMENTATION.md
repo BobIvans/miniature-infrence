@@ -1,3 +1,5 @@
+> **ARCHIVED / SUPERSEDED (2026-11-29).** This was the old dual-SKU runtime assignment. It is not the first implementation task and must not be dispatched under the $100 credit campaign. Use [Task 001 — Agent Shell](TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md) first, then [Task 002 — Single-MI300X Inference Factory](TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md). Keep this document only as a future MI355X/dual-SKU reference.
+
 # TASK 003 — Implement the dual-SKU DeepSeek 1017 inference factory baseline
 
 **Owner:** Principal AMD Inference Runtime Engineer  
