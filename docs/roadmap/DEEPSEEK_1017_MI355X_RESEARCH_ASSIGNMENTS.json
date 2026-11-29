@@ -4,7 +4,10 @@
   "review_date": "2026-11-29",
   "mission": {
     "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "hardware": "AMD Instinct MI355X",
+    "hardware": [
+      "AMD Instinct MI300X (gfx942)",
+      "AMD Instinct MI355X (gfx950)"
+    ],
     "architecture": "gfx950",
     "primary_engine": "vLLM + ROCm + AITER",
     "comparison_engine": "SGLang (separate serving lane)",
@@ -14,7 +17,8 @@
       "quality-adjusted reasoning and code-generation throughput",
       "verified tasks per GPU-second and per dollar",
       "useful admitted agent concurrency"
-    ]
+    ],
+    "portability_policy": "One codebase, deterministic architecture-specific profiles. MI300X reference TP4; MI355X reference TP2. TP1 on either device is experimental/unverified."
   },
   "dispatch_policy": {
     "initial_mode": "read_only_research",
@@ -45,7 +49,29 @@
       "multi-GPU or normalized-per-GPU measurements as single-MI355X results",
       "load-only TP1 success as sustained serving qualification"
     ],
-    "checkpoint_evidence_caveat": "The current vLLM recipe says the 1017 weight update shares config/tokenizer/prompt encoding and footprint with 0909, but the verified hardware badges and measured numbers in the recipe were taken on 0909 and have not been separately rerun on 1017. Tracker gains are not 1017 evidence until remeasured."
+    "checkpoint_evidence_caveat": "The current vLLM recipe says the 1017 weight update shares config/tokenizer/prompt encoding and footprint with 0909, but the verified hardware badges and measured numbers in the recipe were taken on 0909 and have not been separately rerun on 1017. Tracker gains are not 1017 evidence until remeasured.",
+    "hardware_profiles": [
+      {
+        "sku": "MI300X",
+        "arch": "gfx942",
+        "reference_tp": 4,
+        "physical_gpus": 4,
+        "host_offload": "Engram pinned-host",
+        "graph": "FULL_DECODE_ONLY; breakable off; eager prefill",
+        "expert_kernels": "Triton MXFP4; no FP4 MFMA",
+        "single_gpu_full_1017": "not supported by current recipe"
+      },
+      {
+        "sku": "MI355X",
+        "arch": "gfx950",
+        "reference_tp": 2,
+        "physical_gpus": 2,
+        "host_offload": "Engram pinned-host",
+        "graph": "gfx950 breakable profile",
+        "expert_kernels": "AITER/CK/Triton capability matrix",
+        "single_gpu_full_1017": "TP1 experimental/unverified"
+      }
+    ]
   },
   "agents": [
     {
@@ -56,7 +82,9 @@
         "deepseek-ai/DeepSeek-V4.1-Flash-1017 model repository",
         "vLLM DeepSeek V4.1 recipe",
         "vLLM MI355X/gfx950 support and issue tracker",
-        "ROCm driver/runtime and MI355X hardware compatibility sources"
+        "ROCm driver/runtime and MI355X hardware compatibility sources",
+        "MI300X/gfx942 recipe and model support",
+        "MI355X/gfx950 recipe and model support"
       ],
       "research_questions": [
         "Resolve exact model repo revision, config revision, tokenizer/processor revision and every checkpoint shard digest.",
@@ -64,7 +92,9 @@
         "Reconcile checkpoint size, Engram, DSpark, vision, scales, runtime buffers, graph memory, KV and actual HBM bytes.",
         "Record the exact TP2 baseline launch profile and its vLLM, ROCm, AITER and container pins.",
         "Evaluate TP1 feasibility with Engram offload alone and with selective routed-expert weight offload; label unsupported or untested paths honestly.",
-        "Produce text-only and multimodal profiles with separate resource estimates."
+        "Produce text-only and multimodal profiles with separate resource estimates.",
+        "Compare official MI300X TP4 and MI355X TP2 memory, graph, kernel and offload requirements for the same exact 1017 checkpoint.",
+        "Create separate TP1 feasibility verdicts for MI300X and MI355X; do not inherit one chip's offload/kernel assumptions to the other."
       ],
       "required_outputs": [
         "1017 model and artifact provenance manifest",
@@ -94,7 +124,9 @@
         "vllm-project/vllm issue #66587 and linked PRs",
         "sgl-project/sglang issue #49327 and linked PRs",
         "ROCm/aiter and sgl-amd-mono dependencies",
-        "gfx950-specific MLA, indexer, MoE, GEMM and decode kernel implementations"
+        "gfx950-specific MLA, indexer, MoE, GEMM and decode kernel implementations",
+        "gfx942 MI300X kernel paths and Triton MXFP4 expert fallback",
+        "gfx950 MI355X AITER/CK/FlyDSL/mono paths"
       ],
       "research_questions": [
         "Build a dependency-aware ledger of merged/open/draft upstream PRs with a fresh status check.",
@@ -104,7 +136,9 @@
         "Identify late JIT compilation, shape specialization and warmup regressions.",
         "Resolve adaptive-verification support contradictions on ROCm before proposing activation.",
         "For each vLLM/SGLang tracker row, verify whether its model identity is FP8 (0909) or FP8 (1017); the current vLLM recipe states its published MI355X benchmark badges/numbers were not separately rerun on 1017.",
-        "Label every tracker result as code candidate, 0909 measurement, exact-1017 measurement or unverified; prepare an explicit 1017 requalification matrix."
+        "Label every tracker result as code candidate, 0909 measurement, exact-1017 measurement or unverified; prepare an explicit 1017 requalification matrix.",
+        "Identify which upstream kernel PRs are gfx950-only, gfx942-compatible or architecture-neutral; require separate test/build evidence.",
+        "Include MI300X Triton expert path and full-decode-only graph workaround; do not apply MI355X monokernel/graph flags automatically."
       ],
       "required_outputs": [
         "gfx950 kernel/backend compatibility matrix",
@@ -134,7 +168,9 @@
         "MI355X host/NUMA/PCIe memory topology",
         "Engram CPU offload, UVA and prefetch backends",
         "global KV, indexer KV, SWA replay and DSpark state",
-        "MoRI UMBP, Mooncake and LMCache compatibility evidence"
+        "MoRI UMBP, Mooncake and LMCache compatibility evidence",
+        "MI300X 192GB + 240GB host-memory topology",
+        "MI355X 288GB-class HBM + host-memory topology"
       ],
       "research_questions": [
         "Create separate byte-accurate budgets for weights, Engram, global KV, indexer KV, SWA replay, DSpark, graph buffers and session state.",
@@ -142,7 +178,9 @@
         "Test on paper whether selective expert UVA or prefetch offload could make 1017 TP1 fit; identify ROCm support gaps.",
         "Quantify host bandwidth, NUMA locality, PCIe transfer and expert access costs required for the TP1 path.",
         "Define lifecycle-aware HBM/host cache retention and predictive prefetch for active, tool-waiting, suspended and resumed agents.",
-        "Assess remote/shared KV backends separately from single-card memory."
+        "Assess remote/shared KV backends separately from single-card memory.",
+        "Compare Engram and selective expert offload feasibility on one MI300X and one MI355X, including actual available host RAM and bandwidth.",
+        "Mark AMD Developer Cloud single-MI300X as a platform smoke target, not a complete 1017 baseline; full model uses TP4 in the current MI300X recipe."
       ],
       "required_outputs": [
         "Model memory budget by data class",
@@ -180,7 +218,9 @@
         "Design GPU-aware admission and priority scheduling so a large logical swarm does not overload decode.",
         "Measure reasoning-effort 25/60/80/100 trade-offs on matched coding and reasoning tasks.",
         "Evaluate Rust frontend, tokenizer/fastokens, tool-call parsing and long-prompt CPU bottlenecks.",
-        "Define quality-adjusted goodput and independent evaluation for solo-versus-swarm trials."
+        "Define quality-adjusted goodput and independent evaluation for solo-versus-swarm trials.",
+        "Design one scheduler interface with separate gfx942/gfx950 limits and one benchmark suite that does not confuse hardware-specific configurations.",
+        "Estimate AMD $100 credit test plan: single MI300X platform smoke first; optional short TP4 on 8-GPU node only after displayed cost/credit check."
       ],
       "required_outputs": [
         "1017 benchmark workload manifest",
