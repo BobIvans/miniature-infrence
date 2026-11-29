@@ -1,5 +1,8 @@
 # External Repository Evidence Ledger
 
+> **Agent-shell execution addendum (2026-11-29):** see [Agent Runtime Brick Qualification](AGENT_RUNTIME_BRICK_QUALIFICATION.md) for immutable candidate pins, current license/platform evidence, active-vs-unwired security controls, and the explicit one-scheduler/one-ledger adoption gate. No new candidate is a production dependency until that gate passes.
+
+
 Reviewed: 2026-11-29. This is a shortlist and adoption decision record, not blanket approval. Upstream repositories change; every implementation task must re-check the exact commit, license, security posture, supported APIs, model/backend compatibility and tests before pinning.
 
 ## 1. Selected references and decisions

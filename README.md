@@ -10,7 +10,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 2. **[Task 002 — Single-MI300X Credit-Optimized Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. Establish a pinned one-card ROCm serving lane and a truthful exact-1017 feasibility verdict.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
 4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Full 1017 TP1 is BLOCKED_UNQUALIFIED by default.
-5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-082; the dependency DAG is validated.
+5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-089; the dependency DAG is validated.
 6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
 7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.
 
@@ -25,6 +25,8 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [Agent-shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A and observability boundaries.
 - [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware execution, evidence and security.
 - [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-082 for replay, profiling, accepted coding work, capability governance, security, memory fidelity and operator control.
+- [Agent Shell Execution Blueprint](docs/roadmap/AGENT_SHELL_EXECUTION_BLUEPRINT.md) — the exact first mock-worker vertical slice, implementation PR sequence, file layout, role ownership and acceptance gates.
+- [Agent Runtime Brick Qualification](docs/integrations/AGENT_RUNTIME_BRICK_QUALIFICATION.md) — pinned source audit of Vibey, Paperclip, Orchestrator.inc, multi-agents, AgentSync, Nexum Graph and trace/harness candidates.
 
 
 ## Hardware and model reality
