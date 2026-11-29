@@ -705,7 +705,7 @@
   ],
   "performance_targets": {
     "metric_semantics": {
-      "aggregate_coding_token_allowance": "The 300M allowance described in docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md is an aggregate coding-service resource budget, not a per-hour MI300X throughput claim.",
+      "aggregate_coding_token_allowance": "PR #2's docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md describes an aggregate coding-service resource budget, not a per-hour MI300X throughput claim; PR #2 is a separate, currently unmerged documentation branch.",
       "committed_output_tokens": "Accepted model output tokens only; report code-output and reasoning-output subsets separately. Exclude input, cached-input, prefill, rejected speculative drafts and tool payload bytes.",
       "code_output_tokens": "Committed output tokens classified as code by the versioned benchmark parser; do not infer code-output volume from total model output."
     },
