@@ -409,12 +409,14 @@
       "deliverables": [
         "Exact conversion of 500M output tokens/hour to 138,889 committed output TPS.",
         "Measured one-card roofline using active-weight, KV and transfer traffic.",
-        "Sustained benchmark and quality-adjusted useful-task results with confidence intervals."
+        "Sustained benchmark and quality-adjusted useful-task results with confidence intervals.",
+        "Link and reconcile the first-order compute feasibility analysis in docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md; retain the explicit assumption and do not call it a measured ceiling."
       ],
       "acceptance": [
         "500M/hour remains UNQUALIFIED unless exact single-card evidence meets the threshold in a sustained run.",
         "Multi-GPU normalized values, total-token values and cache-hit counts are excluded.",
-        "Report includes actual physical GPU, exact model, runtime, workload and quality receipt."
+        "Report includes actual physical GPU, exact model, runtime, workload and quality receipt.",
+        "500M/hour is not forecast as achievable on one MI300X for exact 1017 unless exact operator profiling and sustained committed-output evidence overturn the documented arithmetic blocker."
       ]
     },
     {
