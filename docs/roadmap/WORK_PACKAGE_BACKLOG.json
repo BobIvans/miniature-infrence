@@ -383,7 +383,8 @@
         "INF-084",
         "INF-085",
         "INF-086",
-        "INF-087"
+        "INF-087",
+        "INF-090"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -425,7 +426,8 @@
         "INF-075",
         "INF-076",
         "INF-083",
-        "INF-085"
+        "INF-085",
+        "INF-090"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -1059,5 +1061,5 @@
       "note": "Do not dispatch these targets for the active campaign."
     }
   },
-  "validation_note": "INF-058..INF-090 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. INF-090 supplies the streaming output-integrity/loop watchdog absent from the earlier plan. The active throughput frontier is 30M committed output tokens/hour on one MI300X; all cache and scheduler tiers are conditional on measured model-specific evidence."
+  "validation_note": "INF-058..INF-090 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. INF-086 includes SGLang LMCache MP and conditional CPU-DRAM/NVMe tiers; INF-087 covers context-aware admission/session affinity/prefill circuit breaking; INF-090 supplies the streaming output-integrity/loop watchdog. The 30M/hour target remains unqualified."
 }
