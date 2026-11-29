@@ -25,6 +25,7 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 9. [Agent roles and workflow](docs/agents/ROLE_ASSIGNMENT_PLAYBOOK.md) — accountable roles, task contract, planning and independent evaluation.
 10. [300M token budget playbook](docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md) — aggregate-token efficiency and evaluation reserve.
 11. [MVP build playbook](docs/operations/MVP_BUILD_PLAYBOOK.md) and [machine-readable MVP workstreams](docs/roadmap/MVP_WORKSTREAMS.json) — implementation sequence and acceptance gates.
+12. [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware agent execution, self-improvement and security contracts.
 
 ## Non-negotiable measurement rule
 
@@ -55,6 +56,7 @@ The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tabl
 - [ ] Implement the vLLM/AITER baseline and AMD hardware fingerprint.
 - [ ] Implement the Studious repo-intelligence adapter and AgentSync/multi-agents bridges.
 - [ ] Qualify independent evaluation, single-queue integration and component lifecycle.
+- [ ] Integrate the advanced swarm architecture index and its security, evidence, replay and efficiency contracts.
 
 ## Source starting points
 
