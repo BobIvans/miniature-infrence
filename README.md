@@ -33,6 +33,8 @@ Use bounded worker fan-out, capability-aware placement, durable leases, fencing 
 
 MCP is a tool adapter, A2A is a possible external-agent interoperability adapter, OpenTelemetry is for correlated traces, and Temporal is only a durable-execution candidate behind an ADR. None may become a competing scheduler or ledger.
 
+- [500M/hour feasibility note](docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md) — first-order MI300X compute bound and model-fit blockers.
+
 ## Performance language
 
 The stretch goal of **500M committed output tokens/hour** requires approximately **138,889 committed output tokens/second** sustained. It is an unqualified research north star, not an expectation or Definition-of-Done promise. Every result must specify exact model, physical GPU count, runtime, precision, workload, concurrency, quality and sustained duration. Cached prompt tokens, prefill tokens, rejected drafts and total-token counts are not committed output.
