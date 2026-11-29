@@ -309,3 +309,58 @@ The factory's product metric is **verified useful work under a measured resource
 - median and tail latency from task admission to accepted result.
 
 Run paired solo-versus-swarm trials on the same frozen tasks, model/runtime, context, tools, budget and evaluation set. A swarm configuration is promoted only when its quality/cost or throughput advantage is reproduced without weakening safety, correctness or integration gates. No agent count or token-volume figure is a substitute for this evidence.
+
+
+## 16. Token economy, cache-aware execution and reusable code
+
+The objective is **lowest measured cost per independently accepted result**, not the shortest prompt or fewest visible tokens in one request. Input tokens, cached input, uncached prefill, output, tool work, GPU residency and the number of subsequent agent steps all contribute to end-to-end cost.
+
+### 16.1 Preserve cache value before compressing context
+
+- Keep stable, versioned policy, role instructions and common tool metadata in a stable prefix when the serving/provider cache supports exact-prefix reuse.
+- Put per-task and per-turn data in a variable suffix. Avoid needlessly reordering or regenerating the common prefix on every turn.
+- Route a long-lived session to a replica with reusable KV state when the measured transfer/recomputation trade-off justifies affinity.
+- Treat prompt caching, in-process KV reuse and remote/shared KV transfer as different mechanisms with different security and accounting.
+- Never assume that shorter prompts are cheaper. Measure cached and uncached input separately and count all extra tool/model turns caused by compression.
+- Tool discovery should use progressive disclosure: a small stable capability index, then the selected tool's full schema only when required. Keep high-frequency schemas stable when prefix reuse wins; do not rewrite the catalog every turn merely to reduce its nominal size.
+
+### 16.2 Asynchronous progressive compaction
+
+Synchronous whole-history replacement can stall the agent and invalidate reusable prefix state. Evaluate a background compactor that:
+1. selects completed trajectory segments, not the live in-progress tail;
+2. writes indexed summaries with exact source/artifact references;
+3. verifies coverage, preservation and faithfulness;
+4. appends a versioned summary segment without rewriting protected policy;
+5. leaves the active tail and authoritative task/intent/budget state intact.
+
+The CompactionBench/APEC work is a research pattern to reproduce, not a dependency or a universal guaranteed saving. Compare no compaction, synchronous compaction and asynchronous progressive compaction on persistent repository-evolution tasks. Measure task quality, output and cached/uncached input, KV reuse/evictions, foreground latency and total accepted-task cost.
+
+### 16.3 Agent-native code primitives, not just repository summaries
+
+A repo skill explains how to use a tool or codebase. A reusable code primitive is stronger: executable implementation plus a typed interface, dependency closure, licence/provenance, supported versions, tests, permissions and known failure modes.
+
+Build a searchable primitive catalogue from the components we actually qualify. Retrieval should return a small capability record first; fetch the code and dependency closure only for a task that needs it. Adapt a primitive to the target repository and resolve interface conflicts under tests. Do not copy or vendor a component just because it was retrieved.
+
+The LEGO/CodeFace paper is a research blueprint for this pipeline; the numerical improvements in its paper are not assumed to transfer to this repository. No production-ready CodeFace dependency is selected by this strategy.
+
+### 16.4 Counterfactual role and stage value
+
+Measure the incremental value of a role or workflow stage using matched task replay, leave-one-role-out trials or carefully selected counterfactual skips. This identifies redundant agents and expensive steps that do not improve acceptance.
+
+Use the evidence to optimize role composition and optional low-risk stages. Do not skip required tests, security reviews, independent evaluation, protected policy checks or integration gates based on an LLM's confidence. Contribution scores inform routing and staffing; they do not grant permissions or create a token/reward economy.
+
+### 16.5 Memory and toolchain integrity
+
+Before memory consolidation, verify coverage, preservation and faithfulness against source-backed records. Preserve speaker/source attribution, timestamps, hashes and unresolved conflicts. A candidate memory update that adds unsupported content or loses protected facts is rejected.
+
+For local integration feedback, nektos/act may replay supported GitHub Actions workflows in Docker. It is an acceleration for developer feedback, not proof of equivalence to every hosted GitHub runner. Canonical CI and clean-checkout evaluator results remain required.
+
+### 16.6 Model routing without single-GPU thrashing
+
+Route deterministic or mechanical operations to scripts and static analysis first. Choose model strength by measured task class, expected quality uplift, remaining budget and latency. Escalate after concrete triggers such as failed tests, unresolved reviewer disagreement or missing evidence.
+
+On a single accelerator, do not load/swap several large models per task without measuring weight residency, cold-start, lost KV cache and throughput. Start with one pinned serving lane; add model tiers only when a controlled experiment shows a lower cost per accepted result.
+
+### 16.7 External-agent trust
+
+Internal worker identity is issued by the factory control plane. External A2A agents require authenticated transport, verified server identity, signed AgentCard where used, capability-bound short-lived grants, endpoint validation, revocation and adversarial protocol tests. Blockchain identity/reputation is optional for an open external agent marketplace, not a requirement for a private worker fleet.
