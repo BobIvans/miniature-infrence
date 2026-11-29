@@ -1,83 +1,77 @@
-# Active Execution Scope — AMD $100 MI300X Credit Campaign
+# Active Execution Scope — AMD $100 MI300X / Inkling-2-Mini Campaign
 
 **Effective:** 2026-11-29  
 **State:** ACTIVE  
-**Hardware budget:** one physical MI300X (gfx942) only  
+**Hardware budget:** exactly one physical MI300X (gfx942)  
 **Cloud credit:** AMD Developer Cloud $100 MI300X credit; no spend until explicit owner approval
 
 ## Objective
 
-Use the limited MI300X credit to establish a reproducible single-card inference platform while first building the control plane that can safely coordinate many long-running and parallel engineering agents.
+First build a reliable universal agent control plane locally. Then qualify Inkling-2-Mini on one MI300X and maximize independently verified useful work and quality-adjusted committed output per dollar.
 
-Primary business metric: independently verified useful tasks/accepted patches per dollar.  
-Primary inference metric: committed output tokens/sec, with code output and reasoning output broken out.  
-500M committed output tokens/hour is an exploratory north star, not an estimate or acceptance promise.
+**Primary model:** `thinkingmachines/Inkling-2-Mini`  
+**Preferred runtime:** SGLang + ROCm/HIP, but exact MI300X/gfx942 support is UNQUALIFIED  
+**Stretch output target:** 30,000,000 committed output tokens/hour = 8,333.33 committed output tokens/second sustained. This is a research target, not a forecast or Definition-of-Done promise.
+
+The 300M coding-token allowance described in the budget playbook is an aggregate resource allowance; it is not a tokens/hour target. The previous DeepSeek 500M/hour and 300M code-output/hour goals are superseded and are not active campaign goals.
 
 ## Active execution sequence
 
-1. **Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane.** Local-only. Build the goal/task authority, durable ledger, bounded DAG, worker capability registry, leases/fencing, isolated worktrees, ChangeIntent, integration gate, independent evaluator, hierarchical budgets, inference-admission boundary, telemetry, crash recovery and mock scale harness.
-2. **Task 002 — Single-MI300X Credit-Optimized Inference Factory.** One gfx942 card; pinned vLLM + ROCm + AITER as the primary lane; platform smoke on an explicitly identified compatible model; exact 1017 TP1 feasibility remains blocked/research-only until proven.
-3. **Optimization campaigns.** Continuous batching, prefix caching, chunked prefill, inference admission, AITER/kernel selection, supported graph capture, then exact-checkpoint-compatible speculative decoding. Every experiment must be a matched ablation with quality/cost receipts.
-4. **Promotion.** Promote only independently reproduced improvements that meet correctness, quality, latency, reliability and budget gates.
+1. **Task 001 — Universal Agent Shell.** Local-only. Build the goal/task authority, durable ledger, bounded DAG, worker capability registry, leases/fencing, isolated worktrees, ChangeIntent, integration gate, independent evaluator, hierarchical budgets, generic inference-admission contract, telemetry, crash recovery and mock scale harness. No GPU, cloud, model download or paid inference.
+2. **Task 002 — Inkling-2-Mini Single-MI300X Inference Factory.** First establish the precise model/runtime compatibility matrix. SGLang is preferred, but official Mini AMD instructions currently list MI350X/MI355X (gfx950), not MI300X (gfx942). Do not presume gfx942 support from an Inkling-2-Small PR. Any GPU experiment needs prospective owner approval.
+3. **Evidence-first optimization.** Workload replay, SGLang Radix/HiCache, conditional SGLang LMCache multi-process host-DRAM offload, DSpark, context-aware admission, chunked prefill, session/cache affinity, streaming output-integrity safeguards and profile-qualified kernel/graph tuning. Every change is a matched ablation with correctness, quality, latency, throughput and cost receipts.
+4. **Promotion.** Promote only independently reproduced improvements that meet correctness, model-quality, safety, reliability, latency and budget gates.
 
-## Single-card truth
+## Model and serving truth
 
-The current official DeepSeek V4.1 vLLM recipe records a checkpoint footprint of approximately 476 GiB and MI300X reference layout TP4. It does not establish full 1017 TP1 on one MI300X. Therefore the profile registry must reject full-model TP1 by default. A successful small-model or V4-0731 smoke qualifies platform bring-up only; it is not 1017 qualification.
+Inkling-2-Mini is documented as a 26.4B-total / 3.4B base-active-parameter looped MoE; its three-pass loop yields approximately 5.4B effective active parameters per token. It has 128 routed experts, mixed NVFP4/MXFP8 expert weights, a three-layer DSpark draft head and up to 1M context. The SGLang cookbook describes an approximately 18 GB checkpoint. The full runtime footprint includes much more than weight bytes: allocator/workspace, loop caches, graphs, multimodal state and KV must be measured.
 
-Do not confuse one physical MI300X with:
-- an 8× MI300X node;
-- four-GPU TP4 or any per-GPU-normalized result;
-- an MI355X/gfx950 TP1/TP2/TP4 profile;
-- total-token throughput or cached prompt tokens;
-- speculative draft tokens that were not committed.
+The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and says other ROCm GPUs refuse at launch. SGLang #52751 is Mini on gfx950; #53100 is Inkling-2-Small on gfx942. Neither proves Mini on one MI300X. The exact target runtime profile remains **BLOCKED_UNQUALIFIED** until independently proven.
 
 ## Active optimization rules
 
-### Enable / prioritize
-- one runtime per benchmark; vLLM + ROCm + AITER first;
-- continuous batching and bounded decode admission;
-- exact-prefix/automatic prefix caching;
-- chunked prefill and prefill/decode fairness;
-- graph capture only in the supported gfx942/model path;
-- warmup, JIT-cache management and pinned dependencies;
-- AITER and compatible Triton/Gluon/CK kernel ablations;
-- real coding-agent trace replay and quality-adjusted goodput;
-- structured tool invocation, deterministic result cache with invalidation;
-- hierarchical resource governor and scheduler backpressure.
+### Prioritize after a valid one-card baseline
+- One SGLang server per benchmark, with exact commit and container digest.
+- Continuous batching and bounded inference admission.
+- SGLang Unified Radix Cache / exact-prefix reuse.
+- Context-length-aware admission; initial test buckets 8K–32K, 32K–128K and 128K+ are hypotheses, not fixed limits.
+- Chunked prefill and decode fairness; tune chunk size from a conservative baseline using the exact runtime flag.
+- Native DSpark only through the pinned SGLang interface and measured acceptance/verification overhead.
+- Session/cache affinity, stable tool schemas and deterministic tool-result caching with invalidation.
+- AITER/FlyDSL/CK/Triton kernel changes only for the exact Mini NVFP4/MXFP8 shapes and after numerical verification.
+- Independent task quality and accepted-work goodput alongside raw committed output.
 
 ### Conditional experiments
-- native 1017 DSpark only after exact AMD compatibility;
-- host-memory Engram/weight offload only with byte-level accounting and measured PCIe/NUMA stalls;
-- LMCache/host KV only if measurements show KV pressure is the bottleneck;
-- custom persistent/monokernels only after a profiler shows launch/dispatch bottleneck and memory headroom exists;
-- alternative runtime only as separate matched comparison server.
+- HiCache host-DRAM L2 only after measured KV eviction or repeated prefill is the bottleneck.
+- LMCache's SGLang Unified Radix Cache integration (SGLang #38652 + LMCache #4828) may be tested in multi-process standalone-server mode only, after exact ROCm/gfx942 qualification; CPU DRAM first, filesystem/NVMe as a colder tier only if measured.
+- ATOM's LMCache plugin remains a separate vLLM-only comparison lane; its published two-MI300X MiniMax result is not single-card Inkling evidence.
+- `PYTHONHASHSEED=0` is set before process launch only where the pinned cache path requires it, and every cache configuration must pass cross-process key-consistency and real-hit tests.
+- llama.cpp/ROCmFPX as a sequential alternative; pin the Inkling Mini `mix()` optimization and the merged gfx942 NVFP4 scale fix, then reproduce all backend-op and task-quality tests.
+- Same-card process-level prefill/decode separation only if profile evidence justifies the extra process/memory/KV transfer complexity.
 
-### Parked / archived
-- MI355X/gfx950 implementation and cloud rental;
-- MI300X TP4 full-model qualification or 8× node use;
-- all multi-GPU TP/EP/DP/DeepEP/collective tuning;
-- P/D disaggregation across GPUs;
-- CXL, RDMA, remote HBM, MoRI/Mooncake and multi-node KV;
-- NVMe active-KV tiering and remote cache orchestration;
-- broad ATOM/SGLang/TileRT bake-offs before baseline;
-- speculative methods not natively supported by exact 1017;
-- aggressive KV compression, pruning, early exit and unvalidated quantization;
-- GPU agent spawning or optimization sweeps without explicit per-run budget authorization.
-
-Archived material is retained at docs/archive/ for later reactivation; it is not an active task queue.
+### Parked / prohibited by default
+- MI350X/MI355X rental, multiple MI300X cards, TP/EP/DP multi-GPU or per-GPU-normalized results.
+- Multi-node Mooncake, RDMA/CXL, remote HBM and hot/active NVMe KV tiers. A colder LMCache filesystem/NVMe persistence experiment remains conditional, after DRAM-only qualification and owner approval.
+- Multiple serving engines sharing one GPU at once.
+- Blindly applying SGLang Small-specific patches to Mini.
+- Treating MXFP4 kernels as NVFP4 support.
+- Unvalidated quantization, reducing loop passes, skipping reasoning or speculative-acceptance simulations as real output.
+- Serving output without the streaming integrity watchdog, bounded cancellation, profile-scoped quarantine and independent quality gates.
+- GPU experiments without explicit per-run budget authorization.
 
 ## Agent-scale architecture rule
 
-The shell may coordinate thousands of logical tasks and many agent-hours through bounded queues and durable leases. It must not equate logical agent count with simultaneous MI300X decode concurrency. The agent task scheduler and GPU inference admission scheduler are separate, with one control authority, one durable task ledger, one serialized integration writer and one independent evaluator.
+The shell may coordinate thousands of logical tasks and many agent-hours through bounded queues and durable leases. This does not imply thousands of concurrent model generations. The agent task scheduler and GPU inference admission scheduler remain separate, with one control authority, one durable task ledger, one serialized integration writer and one independent evaluator.
 
 ## Release gates
 
 No campaign advances unless:
 - local schema, graph, migration and unit tests pass;
 - exact source/model/runtime identity is recorded;
+- exact model/gfx942 compatibility is established or explicitly BLOCKED;
 - independent quality checks pass;
 - actual diff matches the admitted ChangeIntent;
 - budgets and safety policies are still valid;
-- no unresolved blocker is hidden by a model/provider substitution.
+- no unverified model/provider/kernel substitution is hidden.
 
 Cloud and GPU operations require prospective owner authorization.

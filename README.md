@@ -1,16 +1,16 @@
-# AMD Inference Factory — $100 MI300X Campaign
+# Inkling-2-Mini Inference Factory — $100 MI300X Campaign
 
-A portable, evidence-driven inference factory and universal agent shell. The active execution target is **one physical AMD Instinct MI300X (gfx942)** under AMD Developer Cloud's $100 MI300X credit. Work for MI355X, multi-GPU and remote-memory systems is preserved in the archive and is not active.
+A portable, evidence-driven inference factory and universal agent shell. The active inference target is **Thinking Machines Inkling-2-Mini on one physical AMD Instinct MI300X (gfx942)** under AMD Developer Cloud's $100 MI300X credit. Exact SGLang/Inkling-Mini/gfx942 compatibility is not yet qualified; MI350X/MI355X and multi-GPU work are not active.
 
 The first objective is not to maximize raw token counts or agent count. It is to maximize independently verified useful work and quality-adjusted committed output per dollar.
 
 ## Current execution order
 
 1. **[Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane](docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md)** — first coding-agent assignment. Build one durable control plane for bounded long-running parallel work: goal/task graph, task ledger, leases/fencing, isolated worktrees, ChangeIntent, evaluator, budget governor, inference admission, telemetry, recovery and local scale simulation. No GPU/cloud spend.
-2. **[Task 002 — Single-MI300X Credit-Optimized Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. Establish a pinned one-card ROCm serving lane and a truthful exact-1017 feasibility verdict.
+2. **[Task 002 — Single-MI300X Inkling-2-Mini Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. First qualify SGLang/ROCm/HIP support for the exact Mini model on gfx942; do not assume MI350X/MI355X or Small-model support transfers.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
-4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Full 1017 TP1 is BLOCKED_UNQUALIFIED by default.
-5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-082; the dependency DAG is validated.
+4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Inkling-2-Mini on SGLang/gfx942 is BLOCKED_UNQUALIFIED until the exact model/runtime path is tested.
+5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-090 (INF-079 superseded); the dependency DAG is validated.
 6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
 7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.
 
@@ -24,19 +24,17 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [300M aggregate coding-token budget](docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md) — budget allocation and token-efficiency rules.
 - [Agent-shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A and observability boundaries.
 - [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware execution, evidence and security.
-- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-082 for replay, profiling, accepted coding work, capability governance, security, memory fidelity and operator control.
+- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-090 for replay, profiling, accepted coding work, security, memory fidelity, operator control, Inkling-specific serving qualification and the streaming integrity watchdog. INF-079 is superseded and non-dispatchable.
+- [Inkling-2-Mini MI300X execution plan](docs/roadmap/INKLING_2_MINI_MI300X_EXECUTION_PLAN.md) — compatibility gate, upstream patch evidence, DSpark, caching, scheduling and the 30M/hour target. It includes SGLang LMCache multi-process qualification, session continuity, and runtime output-degeneration/loop safeguards.
 
 
 ## Hardware and model reality
 
-AMD documents MI300X with 192 GB HBM3 and peak theoretical memory bandwidth of 5.3 TB/s. The current vLLM DeepSeek V4.1 recipe records approximately 476 GiB of checkpoint data and uses TP4 across four physical MI300X cards. It does not establish a full-model TP1 deployment on one card. Engram offload alone does not prove that the remaining model, runtime buffers, graph memory and KV can be served.
+Inkling-2-Mini is documented as a 26.4B-total / 3.4B base-active-parameter looped MoE with 128 routed experts, a three-pass loop core, mixed NVFP4/MXFP8 experts, bundled DSpark draft and up to 1M context. The SGLang cookbook describes an approximately 18 GB checkpoint. The exact model/quantization and working memory must be measured.
 
-Therefore:
-- Exact DeepSeek V4.1-Flash-1017 remains the target checkpoint.
-- Full 1017 on one MI300X is BLOCKED_UNQUALIFIED until a versioned, independently tested profile proves it.
-- A smaller model or V4-0731 can be used only as a clearly named platform control; it is not 1017 evidence.
-- Do not silently substitute FP8 (0909), V4-0731, a derivative quantization or a multi-GPU/per-GPU-normalized result.
-- One physical GPU is the active budget envelope. No MI355X rental or 8× MI300X node is part of this campaign.
+The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and says other ROCm GPUs refuse at launch. SGLang #52751 is Mini on gfx950; #53100 is Inkling-2-Small on gfx942. Neither proves Mini on one MI300X. The exact target runtime profile remains BLOCKED_UNQUALIFIED until proven.
+
+The active stretch goal is **30M committed output tokens/hour**, requiring 8,333.33 sustained committed output tokens/second. It is an unqualified research target, not a forecast or Definition-of-Done promise. Report code and reasoning output as subsets. The 300M aggregate coding-token allowance is a separate resource budget; the old DeepSeek 500M/hour and 300M code-output/hour goals are historical/superseded.
 
 ## Agent-scale architecture
 
@@ -46,16 +44,15 @@ Use bounded worker fan-out, capability-aware placement, durable leases, fencing 
 
 MCP is a tool adapter, A2A is a possible external-agent interoperability adapter, OpenTelemetry is for correlated traces, and Temporal is only a durable-execution candidate behind an ADR. None may become a competing scheduler or ledger.
 
-- [500M/hour feasibility note](docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md) — first-order MI300X compute bound and model-fit blockers.
+- [Historical DeepSeek 500M/hour feasibility note](docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md) — retained for audit only; superseded by the Inkling-2-Mini 30M/hour plan.
 
 ## Performance language
 
-The stretch goal of **500M committed output tokens/hour** requires approximately **138,889 committed output tokens/second** sustained. It is an unqualified research north star, not an expectation or Definition-of-Done promise. Every result must specify exact model, physical GPU count, runtime, precision, workload, concurrency, quality and sustained duration. Cached prompt tokens, prefill tokens, rejected drafts and total-token counts are not committed output.
-
+The active target is **30M committed output tokens/hour**, or **8,333.33 committed output tokens/second** sustained on one physical MI300X. It is UNQUALIFIED and is not a forecast or Definition-of-Done promise. Code and reasoning are reported as output subsets. The 300M aggregate coding-token allowance in the budget playbook is a separate token resource budget. The previous DeepSeek 500M/hour and 300M code-output/hour goals are superseded. See [the Inkling-2-Mini MI300X execution plan](docs/roadmap/INKLING_2_MINI_MI300X_EXECUTION_PLAN.md) and [inference evidence/goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md).
 
 ## 300M metrics: keep the units separate
 
-The 300M aggregate coding-token allowance in the budget playbook is a cumulative resource envelope. The 300M committed **code-output tokens/hour** target is a separate single-MI300X research metric and remains UNQUALIFIED. The 500M committed **total output tokens/hour** north star is a third, distinct metric. None is a forecast or an automatic acceptance target.
+The 300M aggregate coding-token allowance is a cumulative resource envelope. It is not a 300M/hour generation target. The active 30M/hour figure is committed output from the target model; report code-output and reasoning-output subsets separately. The former 300M code-output/hour and DeepSeek 500M total-output/hour goals are superseded.
 
 ## Archived — do not dispatch
 
@@ -67,12 +64,17 @@ Historical dual-SKU files remain for source preservation but have archive banner
 
 ## Source starting points
 
+- [Inkling-2-Mini model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+- [SGLang Inkling-2-Mini cookbook](https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Mini)
+- [SGLang Inkling 2 day-0 support notes](https://www.sglang.io/blog/inkling-2-small-day0-support)
 - [AMD MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300x.html)
-- [AMD ROCm workload optimization](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/workload-optimization.html)
-- [DeepSeek V4.1-Flash-1017 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
-- [vLLM DeepSeek V4.1 recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
-- [vLLM](https://github.com/vllm-project/vllm)
+- [SGLang](https://github.com/sgl-project/sglang)
 - [ROCm AITER](https://github.com/ROCm/aiter)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [SGLang LMCache Unified Radix Cache integration](https://github.com/sgl-project/sglang/pull/38652)
+- [LMCache](https://github.com/LMCache/LMCache)
+- [Semantic Router session-aware routing](https://github.com/vllm-project/semantic-router/pull/1989)
+- [REPOMIND AITER output-integrity regression evidence](https://devcommunity.amd.com/t/repomind-open-source-repo-scale-coding-agent-on-a-single-mi300x-256k-context-fp8-31-31x-concurrency-verified/505)
 - [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)
 - [A2A protocol 1.0](https://a2a-protocol.org/v1.0.0/)
 - [OpenTelemetry GenAI agent conventions](https://github.com/open-telemetry/semantic-conventions-genai)

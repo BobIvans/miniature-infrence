@@ -3,11 +3,11 @@
 **Role:** Principal Agent-Systems Architect / Lead Integrator  
 **Priority:** P0 — first implementation task  
 **Execution mode:** local-first; no GPU/cloud provisioning and no paid inference  
-**Documentation-branch prerequisite:** this assignment currently lives on PR #5 branch `docs/mi300x-credit-agent-shell-v1`, stacked on PR #4. PRs #1–#5 are not yet integrated into `main`. The agent may perform the read-only audit immediately from this branch, but must not create an implementation branch or write runtime code until the documentation stack is integrated into `main` or the maintainer explicitly authorizes an implementation branch from the exact current docs-branch SHA.
+**Repository prerequisite (updated 2026-11-29):** PRs #1, #2, #3, #5 and #6 are integrated into `main`; PR #4 was closed without merge and remains historical material. Re-fetch the current `main` SHA, `AGENTS.md`, open PRs and CI state at task start. The agent may perform the read-only audit immediately. It must not create an implementation branch or write runtime code until the maintainer explicitly authorizes the implementation branch from the exact audited SHA.
 
 **Current resource envelope:** one AMD Instinct MI300X, 192 GB HBM, AMD Developer Cloud $100 credit  
-**Primary inference target:** exact DeepSeek-V4.1-Flash-1017, subject to explicit single-card feasibility gates  
-**Primary inference lane for the next task:** vLLM + ROCm + AITER  
+**Primary inference target:** `thinkingmachines/Inkling-2-Mini`; 30M committed output tokens/hour on one MI300X is an unqualified research target, not a forecast  
+**Primary runtime candidate for the next task:** SGLang + ROCm/HIP + model-specific gfx942 qualification; MI300X support is not yet established  
 **Repository:** BobIvans/miniature-infrence
 
 ## 0. Mission
@@ -42,23 +42,39 @@ A thousand logical tasks or many thousands of agent-hours may be scheduled over 
 - Provider-neutral worker/model adapters, but no mandatory external provider spend.
 - Local fixtures, mocked workers and deterministic simulations before any GPU work.
 
-### Model boundary
+### Model boundary and active inference target
 
-The exact 1017 checkpoint is the desired model, but the current official vLLM recipe does **not** establish a full-model TP1 deployment on one MI300X. Its reference MI300X layout is TP4 across four physical cards; the full checkpoint is approximately 476 GiB, including approximately 183.1 GiB of Engram tables. One MI300X has 192 GB HBM. Engram offload alone does not establish that the remaining model, workspaces, graphs, allocator headroom and KV can be served on one card.
+The active model is **Thinking Machines `thinkingmachines/Inkling-2-Mini`**, not DeepSeek V4.1-Flash-1017. The published SGLang cookbook describes approximately 26B total parameters, 5.4B effective active parameters per token, 128 routed experts (top-8), a three-pass loop core (48 layer applications per token), an approximately 18 GB mixed-precision checkpoint, and a 1M-token maximum context. Its expert weights are described as NVFP4 in layers 0–19 and MXFP8 in layers 20–23. Re-fetch the exact model card, processor/tokenizer, model revision and weight hashes at implementation time.
 
-Therefore:
+The requested performance target is **30,000,000 committed output tokens/hour**, equivalent to **8,333.33 committed output tokens/second sustained**. It is UNQUALIFIED. Count only target-model output tokens committed to the final response; report code-output and reasoning-output subsets separately. Do not count input, cached-input, prefill, rejected speculative drafts or tool payload bytes. The target is not a Definition-of-Done promise for Task 001.
 
-- Treat full 1017 on one MI300X as **BLOCKED / RESEARCH_ONLY until proven**, not as a ready-to-run profile.
-- Do not quietly substitute FP8 (0909), V4-0731, a smaller model or a quantized third-party derivative and report it as 1017.
-- Smaller compatible models or the 0731 single-card implementation may be used for platform bring-up only, with model identity visible in every receipt.
-- Do not spend the credit trying random load configurations. First produce a byte-accurate feasibility report and an explicit owner-approved experiment.
-- If a one-card 1017 path cannot be qualified, preserve the single-MI300X factory and report the model limitation honestly. Do not silently expand to 4/8 GPUs.
+### Runtime support truth — fail closed
 
-### Deferred hardware and serving lanes
+SGLang is the preferred runtime candidate, but **Inkling-2-Mini on one MI300X/gfx942 is not yet an officially qualified profile**. The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and says other ROCm GPUs refuse at launch. SGLang PR #52751 is an open Mini-on-MI35x/gfx950 change; it is not MI300X evidence. PR #53100 adds gfx942 support for **Inkling-2-Small**, not Mini. Do not conflate the two checkpoints or claim Mini support from the Small PR.
 
-MI355X/gfx950, MI300X TP4, MI355X TP2/TP4, DP/EP multi-GPU, DeepEP multi-GPU, P/D disaggregation, remote RDMA/CXL memory, multi-node Mooncake, NVMe active-KV hierarchy, ATOM and broad SGLang bake-offs are **ARCHIVED / NOT ACTIVE** for this credit campaign. Keep their source material for later reactivation; do not create active implementation tasks or parallel agent work for them.
+The upstream references below are leads for read-only audit and later qualification, not permission to cherry-pick or assume measured gains transfer:
+- SGLang #51926: merged model architecture support for Inkling-2-Mini.
+- SGLang #52751: open Mini AMD support for MI350X/MI355X (gfx950), not gfx942.
+- SGLang #53100: open gfx942 launch compatibility for Inkling-2-Small, not Mini.
+- SGLang #52790 and #52789: gfx942 MoE optimization candidates whose reported shapes/workloads must be compared with Mini's 128-expert geometry before reuse.
+- SGLang #53875: router NaN/top-k correctness candidate; test the exact Mini code path.
+- SGLang #51746: dense block-FP8 CK bpreshuffle work measured on Qwen3.5 multi-GPU, not Mini.
+- AITER #5583: merged gfx942 MXFP4 A16W4 support; Mini's native NVFP4/MXFP8 formats are not interchangeable with MXFP4.
+- llama.cpp commit `396ed2ccea7dc5e02adde8f154261b9f6d1047f0` (#32855): upstream Inkling-2-Mini `mix()` prefill optimization, claimed by its commit message at 14–18% on MI300X; remeasure on the exact build and workload.
+- llama.cpp #32790: merged correction for NVFP4 scale decoding on CDNA3/gfx942; any llama.cpp candidate must pin a revision containing the fix and pass backend numerical tests.
 
-SGLang may be investigated later as a separate comparison server, not combined with the primary vLLM replica. ATOM is also a separate candidate, not an in-process plugin assumed to be compatible.
+A separate serving-engine comparison must be sequential, one engine per run. Do not launch competing SGLang/vLLM/ATOM/llama.cpp servers on the one card. The next task may evaluate vLLM or llama.cpp/ROCmFPX as alternatives if the SGLang gfx942 gate fails, but results must keep exact engine, fork, checkpoint, quantization and physical GPU identity.
+
+### Serving and optimization boundaries
+
+- One physical MI300X/gfx942 only; no TP4/TP8, MI350X/MI355X, multi-node or per-GPU-normalized result may be represented as one-card evidence.
+- Task 001 must build a provider-neutral inference-admission contract only. It must not build the SGLang runtime, port upstream kernels, download Inkling weights or launch a GPU.
+- The inference contract must be able to carry context length, estimated prefill tokens, output-token budget, priority/deadline, session identity, cache-affinity key, cancellation, model/runtime profile and per-request budget.
+- SGLang Radix/Unified Radix Cache and DSpark are candidates for Task 002. The SGLang DSpark CLI syntax is `--speculative-algorithm DSPARK`; do not copy vLLM's JSON `--speculative-config` argument into SGLang. The exact draft-token flag/default must come from the pinned SGLang recipe.
+- Begin with co-located prefill/decode and fair chunked prefill. Process-level prefill/decode splitting on one physical GPU is an optional experiment only if memory, transfer and end-to-end measurements justify it.
+- Treat 8K–32K as an initial short-context workload bucket and 128K+ as a heavy-context bucket to test, not hard-coded policy. The scheduler must learn the actual prefill saturation point, queue pressure and quality/cost curve.
+- Prefer SGLang's native Radix cache first. Consider HiCache host-DRAM L2 only after measured HBM KV eviction/prefix recomputation. LMCache also has a distinct SGLang Unified Radix Cache integration (multi-process standalone-server mode only, SGLang #38652 + LMCache #4828); qualify it separately on ROCm/gfx942 before use. ATOM's LMCache plugin remains a separate vLLM lane. Mooncake/NVMe L3 is conditional and not part of the first implementation slice.
+- The 300M aggregate coding-token allowance in the budget playbook is a resource budget, not an hourly inference target. The previous DeepSeek 500M/hour and 300M code-output/hour goals are superseded and are not active targets.
 
 ## 2. First-principles architecture: one authority, explicit boundaries
 
@@ -223,7 +239,9 @@ Create a provider-neutral model interface and one inference-admission boundary:
 - serving engine handles batching/KV/kernel execution;
 - all responses are correlated to goal/task/agent/attempt/request IDs.
 
-The inference admission API should support priority, deadline, max input/output tokens, estimated cost, latency class, cancellation, queue state and cache-affinity hints. It must enforce global and per-goal budgets.
+The inference admission API should support priority, deadline, context length, estimated prefill tokens, max input/output tokens, estimated cost, latency class, cancellation, queue state, stable session identity, cache-affinity hints and a versioned model/runtime profile. It must enforce global and per-goal budgets. Task 001 implements the generic contract and deterministic mock admission only; Task 002 owns SGLang/ROCm/DSpark behavior.
+
+The control-plane contract must also accept typed runtime-integrity events (for example: output-degeneration, reasoning-loop, repeated-tool-cycle, malformed-tool-call, backend-quarantine and cache-integrity failure). It must be able to cancel the active generation, mark partial output as non-committed, persist the evidence/trace and stop unbounded retries. Task 001 implements only the generic event, cancellation, audit and policy hooks with mock workers; model/token/channel-specific detectors and backend quarantine logic belong to Task 002. A worker cannot override a runtime integrity failure by claiming success.
 
 For the initial credit campaign, allow one active MI300X inference service at a time. Do not launch multiple competing replicas or engines on the same GPU. Non-GPU worker providers may be plugged in later behind an adapter, subject to owner-authorized credentials and spending limits.
 
@@ -363,15 +381,15 @@ This is a simulation of scale and control correctness, not a claim that 1,000 pa
 
 A reviewer can start the shell locally, create a constrained root goal, validate and decompose it, dispatch mock workers, recover from worker crashes, enforce leases and budgets, isolate worktrees, admit and verify changes, evaluate outputs independently, observe causal traces, pause/revoke activity and reproduce the results from durable receipts.
 
-The implementation has no second orchestrator or competing task ledger. Its inference admission API is ready to connect to the single-MI300X serving runtime in Task 002. It has not spent the AMD credit or claimed that full 1017 runs on one GPU. Critical concurrency and authorization invariants have model-based or equivalent executable verification evidence.
+The implementation has no second orchestrator or competing task ledger. Its inference admission API is ready to connect to the Inkling-2-Mini serving runtime qualified by Task 002, without assuming SGLang/gfx942 compatibility. It has not spent the AMD credit, downloaded the model or claimed that 30M output tokens/hour has been achieved. Critical concurrency and authorization invariants have model-based or equivalent executable verification evidence.
 
 ## 17. First action for the agent
 
-1. Inspect the repository, PR #1–#5, the current branch/base SHA, existing AGENTS instructions and RepoIntel/Studious Pancake graph. Do not assume previous branch state is still current.
+1. Inspect the current `main` SHA, PR #1–#9 status/history, open PRs, current `AGENTS.md` and RepoIntel/Studious Pancake graph. Re-fetch upstream SGLang Inkling-2-Mini support evidence from the execution-plan document; do not assume a prior branch or recipe is current. Audit active documentation for residual DeepSeek 1017, vLLM-first, 500M/hour and 300M code-output/hour assumptions; distinguish historical/archive records from active instructions and report exact stale references for reconciliation.
 2. Produce a read-only architecture map, file ownership map, dependency graph, risk register and list of existing reusable components.
 3. Identify gaps against this assignment and propose a bounded work plan with exact file scopes, contracts, test commands and budget.
 4. Create no more than four initial read-only specialist reviews; do not let researchers modify canonical files.
-5. Submit the ChangeIntent for the first implementation slice. Wait for admission before writing.
+5. Submit the ChangeIntent for the first implementation slice. Its scope is the local mock-worker/control-plane vertical slice only. Explicitly exclude SGLang, ROCm, AITER/FlyDSL, DSpark, LMCache/ATOM, llama.cpp, model files, GPU/cloud and paid-provider changes. Wait for admission before writing.
 6. Build one end-to-end mock-worker vertical slice before broad parallel implementation.
 7. Return exact commit SHA, changed-file list, test receipts, unimplemented items and risks. Do not merge.
 

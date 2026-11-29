@@ -1,3 +1,5 @@
+> **SUPERSEDED / HISTORICAL (2026-11-29):** This note analyzes the retired DeepSeek V4.1-Flash-1017 / 500M-output-token campaign. The active target is now Inkling-2-Mini, 30M committed output tokens/hour, on one MI300X/gfx942. Do not use this note as the active model or target specification. See [TASK 002](../roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md), [active scope](../roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md) and [Inkling-2-Mini MI300X execution plan](../roadmap/INKLING_2_MINI_MI300X_EXECUTION_PLAN.md).
+
 # Can One MI300X Produce 500M DeepSeek V4.1-Flash-1017 Output Tokens per Hour?
 
 **Review date:** 2026-11-29  
