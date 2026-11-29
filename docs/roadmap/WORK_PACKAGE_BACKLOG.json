@@ -493,7 +493,9 @@
         "INF-047",
         "INF-048",
         "INF-049",
-        "INF-050"
+        "INF-050",
+        "INF-051",
+        "INF-052"
       ],
       "deliverables": [
         "Ablation/interaction runner and sustained single-card versus cluster output-only qualification."
@@ -1337,6 +1339,62 @@
         "No serving-time fallback or tokenizer mismatch is hidden.",
         "The selected frontend is pinned and rollbackable."
       ]
+    },
+    {
+      "id": "INF-051",
+      "title": "Versioned 1017 deployment profile and capability compatibility registry",
+      "owner_role": "runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001",
+        "INF-004",
+        "INF-005",
+        "INF-043"
+      ],
+      "deliverables": [
+        "Machine-readable profile manifests for exact 1017 MI355X TP2 reference, TP1 experimental, TP4 reference and text-only/multimodal modes.",
+        "Schema validates model revision, GPU count, gfx architecture, ROCm/vLLM/AITER versions, precision, KV formats, Engram/offload, DSpark, graph and kernel feature dependencies.",
+        "Profile renderer produces exact launch command/environment; unsupported flag/backend combinations are rejected.",
+        "Last-known-good profile registry with immutable versions and rollback."
+      ],
+      "acceptance": [
+        "A profile cannot be activated without exact model/runtime/hardware compatibility evidence.",
+        "TP1 is labelled experimental until independently qualified; TP2 physical GPU count is explicit.",
+        "0909 cannot satisfy 1017 profile identity.",
+        "Schema validation and negative compatibility tests fail closed on unsupported or missing fields."
+      ]
+    },
+    {
+      "id": "INF-052",
+      "title": "Automated inference experiment planner, sweep runner and Pareto optimizer",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002",
+        "INF-005",
+        "INF-007",
+        "INF-008",
+        "INF-009",
+        "INF-010",
+        "INF-016",
+        "INF-048",
+        "INF-051"
+      ],
+      "deliverables": [
+        "Declarative experiment matrix with constraints and reproducible one-factor-at-a-time baselines before interaction sweeps.",
+        "Sweep runner for batch, concurrency, prefill budget, graph buckets, DSpark, kernel, KV, offload and reasoning-effort dimensions.",
+        "Constrained optimizer (grid/random/Bayesian or other justified search) that cannot choose unsupported profiles or alter evaluator-owned gates.",
+        "Experiment deduplication, early stop on correctness/resource failure, Pareto frontier and promotion/rollback receipts."
+      ],
+      "acceptance": [
+        "Each trial pins exact 1017 revision, hardware scope, container/runtime profile, workload and random seed.",
+        "Search never crosses declared compatibility constraints or human spend limits.",
+        "One-factor results and interaction results remain distinguishable; speedups are not multiplied.",
+        "Selection considers output TPS, p99 latency, task quality, HBM/host pressure, failure rate and cost per accepted task.",
+        "Candidate promotion is reproducible and reversible; sealed evaluator results cannot be read or altered by the optimizer."
+      ]
     }
   ],
   "strategy_extensions": {
@@ -1373,6 +1431,7 @@
     "vllm": "https://github.com/vllm-project/vllm/issues/66587",
     "sglang": "https://github.com/sgl-project/sglang/issues/49327",
     "reviewed_at": "2026-11-29",
-    "recheck_linked_pr_status_before_pinning": true
+    "recheck_linked_pr_status_before_pinning": true,
+    "sglang_release_note": "DeepSeek V4.1 Flash is documented in SGLang cookbook but the page states it has not shipped in an SGLang release; use the documented preview Docker path for comparison and pin image digest."
   }
 }
