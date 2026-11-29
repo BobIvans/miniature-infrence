@@ -101,8 +101,8 @@ Cache hit rate is not output throughput. Report cache reads, avoided prefill, ca
 
 - Add request classes using estimated context length and prefill work. Initial experiment buckets: 8K–32K short, 32K–128K medium, and 128K+ heavy; tune from actual coding traces rather than hard-coding these as permanent thresholds.
 - Protect decode streams from long-prefill head-of-line blocking with chunked prefill and prefill/decode fairness. Start with a conservative chunk candidate such as 8K only after confirming the exact SGLang flag and profile; sweep under quality and latency gates.
-- Maintain stable session affinity and cache locality across agent turns. Use a session ID and cache/backend identity in the request receipt. A routing policy must respect tool-loop continuity and may not move a live stateful session to a backend without a safe handoff.
-- Implement admission/backpressure using prefill queue depth, decode TPOT, HBM/KV pressure, cache hit/eviction and output goodput. When prefill saturation is detected, stop admitting additional heavy-prefill requests and drain fairly.
+- Maintain stable session affinity and cache locality across agent turns. Use a session ID and cache/backend identity in the request receipt. A routing policy must respect tool-loop continuity and may not move a live stateful session to a backend without a safe handoff. Implement this as part of the one canonical inference-admission scheduler; do not install a competing session router/SAAR scheduler that bypasses the agent shell's budgets, leases or observability.
+- Implement admission/backpressure using prefill queue depth, decode TPOT, HBM/KV pressure, cache hit/eviction and output goodput. When prefill saturation is detected, stop admitting additional heavy-prefill requests and drain fairly. Use a hysteresis-based prefill-saturation circuit breaker: when the prefill queue grows while decode TPOT/output goodput degrades, pause admission of new heavy-prefill work, drain the queue, then resume only after the measured recovery threshold is met. Record every trip, duration and admission decision.
 - Keep agent-task scheduling distinct from GPU request admission. Many logical agents may wait on tools/tests; only a measured bounded set of requests may decode on the one GPU.
 
 ### Process-level prefill/decode split
@@ -120,7 +120,7 @@ True physical prefill/decode disaggregation is out of scope on one physical GPU.
 
 **P1 — evidence-backed accelerations**
 - DSpark and acceptance-aware scheduling.
-- AITER/FlyDSL/CK/Triton candidates for the exact NVFP4/MXFP8/Mini shapes.
+- AITER/FlyDSL/CK/Triton candidates for the exact NVFP4/MXFP8/Mini shapes. Do not enable a faster attention backend solely from a throughput result: run long-soak and task-level quality checks for output degeneration, repeated-token/punctuation collapse, NaNs, invalid expert IDs and tool-call corruption at every intended concurrency.
 - The gfx942 upstream candidates in Section 3, only after matching shape and test-path analysis.
 - Supported ROCm graph capture and graph bucket tuning.
 - Radix/HiCache and session affinity when cache-pressure evidence supports them.
