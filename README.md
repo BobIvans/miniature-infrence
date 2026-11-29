@@ -19,7 +19,12 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 3. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
 4. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
 5. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
-6. [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware agent execution, self-improvement and security contracts.
+6. [Repository brick matrix](docs/integrations/REPOSITORY_BRICK_MATRIX.md) — selected upstream projects, exact review pins, licences and deferred alternatives.
+7. [MVP shell design](docs/architecture/MVP_SHELL_DESIGN.md) — the three-plane design: inference, agent control and repository knowledge.
+8. [Studious Pancake gap map](docs/integrations/STUDIOUS_PANCAKE_GAP_MAP.md) — what already exists and what the factory must add without duplicating owners.
+9. [Agent roles and workflow](docs/agents/ROLE_ASSIGNMENT_PLAYBOOK.md) — accountable roles, task contract, planning and independent evaluation.
+10. [300M token budget playbook](docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md) — aggregate-token efficiency and evaluation reserve.
+11. [MVP build playbook](docs/operations/MVP_BUILD_PLAYBOOK.md) and [machine-readable MVP workstreams](docs/roadmap/MVP_WORKSTREAMS.json) — implementation sequence and acceptance gates.
 
 ## Non-negotiable measurement rule
 
@@ -46,6 +51,11 @@ The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tabl
 - [ ] Add automated benchmark runners and machine-readable result receipts.
 - [ ] Implement optimization candidates behind feature flags and controlled ablations.
 - [ ] Qualify a multi-agent coding workload with correctness and cost gates.
+- [x] Define the first MVP repository assembly and Studious integration map.
+- [ ] Implement the vLLM/AITER baseline and AMD hardware fingerprint.
+- [ ] Implement the Studious repo-intelligence adapter and AgentSync/multi-agents bridges.
+- [ ] Qualify independent evaluation, single-queue integration and component lifecycle.
+- [ ] Integrate the advanced swarm architecture index and its security, evidence, replay and efficiency contracts.
 
 ## Source starting points
 
