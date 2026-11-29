@@ -1,4 +1,4 @@
-# DeepSeek V4.1-Flash-1017 on MI355X (gfx950): Optimization and Qualification Plan
+# DeepSeek V4.1-Flash-1017: Dual-SKU MI300X/gfx942 + MI355X/gfx950 Optimization Plan
 
 **Review date:** 2026-11-29  
 **Status:** evidence-backed research plan; not an implementation, benchmark result, or one-GPU capability claim.
@@ -8,7 +8,7 @@
 Qualify the highest-performing software stack for the exact checkpoint:
 
 - Model: `deepseek-ai/DeepSeek-V4.1-Flash-1017` (the recommended FP8 1017 weight update).
-- Accelerator: AMD Instinct MI355X, architecture `gfx950`.
+- Hardware: AMD Instinct MI300X (`gfx942`) and MI355X (`gfx950`) through one shared codebase and separate capability profiles.
 - Primary serving lane: vLLM + ROCm + AITER.
 - Comparison lane: SGLang, measured as a separate server/stack. Its current V4.1 cookbook says the model has not shipped in an SGLang release; use the documented preview Docker image, pin its digest and treat the lane as preview-only.
 - ATOM: investigate only after exact 1017 architecture, quantization, tokenizer, DSpark and gfx950 support is evidenced.
@@ -22,7 +22,7 @@ Optimize in this order:
 
 Output TPS, code-output TPS, total-token TPS, cached-input TPS and uncached prefill TPS are separate measurements. Rejected DSpark drafts, input tokens and cache reads are never counted as committed output.
 
-**Single-card objective:** investigate TP1 on one physical MI355X. It is experimental and unverified. Retain the official MI355X TP2 (two-GPU) lane as the reproducible reference until a TP1 run has independently passed load, correctness, sustained-output, quality and soak gates. TP2/TP4/TP8 or per-GPU-normalized cluster figures are not one-card results.
+**Single-card objective:** investigate TP1 separately on one physical MI300X and one MI355X. Neither has a qualified full-1017 single-card profile. Retain the official MI300X TP4 (four-GPU) and MI355X TP2 (two-GPU) lanes as distinct reproducible references until a corresponding TP1 run independently passes load, correctness, sustained-output, quality and soak gates. TP2/TP4/TP8 or per-GPU-normalized cluster figures are not one-card results.
 
 ## 2. Current model facts to pin
 
@@ -257,11 +257,11 @@ A headline throughput result requires at least three measured repetitions after 
 
 Target arithmetic: 500,000,000 committed output tokens/hour requires about 138,889 committed output tokens/sec. At 100 output tokens/sec per continuously decoding stream, that requires about 1,389 streams decoding concurrently. If agent sessions decode 30% of wall time, about 4,630 admitted sessions would be needed before queueing/headroom. This is arithmetic only; no current public evidence reviewed here establishes that output rate on one MI355X running the exact 1017 checkpoint.
 
-## 8. Four read-only research workstreams
+## 13. Four read-only research workstreams
 
 The machine-readable briefs are in [DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json](../roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json). Each workstream initially returns a source-backed dossier and does not edit runtime code, start paid infrastructure or modify upstream repositories. The fourth track is the scheduler/benchmark lane inferred from the mission because the supplied assignment text ended during section C.
 
-## 9. Related factory contracts
+## 14. Related factory contracts
 
 - [Strategy pack](INFERENCE_FACTORY_STRATEGY_PACK.md)
 - [Benchmark contract](../benchmarking/BENCHMARK_CONTRACT.md)
@@ -278,3 +278,36 @@ The experiment planner begins with one-factor-at-a-time tests to establish each 
 ## 11. Decision rule
 
 Do not optimize a component because it appears in a benchmark tracker or has an impressive isolated kernel number. Promote only when the exact 1017/gfx950 lane demonstrates reproducible end-to-end improvement with no quality, correctness, memory-stability or reliability regression. Maintain the last known-good profile and reversible feature flags. The goal is maximal useful intelligence generation, not maximal raw token counter.
+
+
+## 12. MI300X / gfx942 reference profile and dual-SKU portability
+
+The same exact 1017 checkpoint must be supported by the same inference-factory codebase on MI300X/gfx942 and MI355X/gfx950. Do not share incompatible launch flags or assume ROCm implies identical kernel capabilities.
+
+### MI300X / gfx942
+
+- HBM: 192 GB per GPU.
+- Reference serving layout: TP4 across four physical MI300X GPUs.
+- Engram is offloaded to pinned host memory.
+- gfx942 has no FP4 MFMA; the MXFP4 expert path uses Triton.
+- Disable breakable/piecewise CUDA graphs with `VLLM_USE_BREAKABLE_CUDAGRAPH=0`.
+- Use full decode capture only: `--compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY"}'`; prefill eager.
+- The current recipe explicitly says TP2 does not fit: a measured run reported -13.51 GiB available KV cache. TP1 is not supported by the current complete-model recipe.
+- Verify the vLLM offload fix in PR #57491 and set CPU offload explicitly.
+
+### MI355X / gfx950
+
+- HBM: 288 GB/GiB class; probe actual device-reported bytes.
+- Reference serving layout: TP2 across two physical MI355X GPUs with Engram CPU offload.
+- TP4 is an alternative; the recipe can keep Engram resident.
+- Use gfx950-validated AITER/CK/Triton and sparse MLA/indexer kernels.
+- Breakable graph profile is available on the pinned supported build.
+- Monokernel handles decode steps up to 48 rows in the current recipe; larger batches fall back to regular decode.
+- TP1 remains experimental/unverified.
+
+### Portability rule
+
+Implement a deterministic `HardwareCapabilityProfile` resolver using the actual ROCm/HIP device architecture, physical GPU count, HBM bytes, runtime build and verified feature set. It must choose the correct DeploymentProfile or fail closed. Common serving API, model manifest, task scheduler interface, benchmark schema and telemetry stay shared; kernels, graph mode, dtype support, host offload and TP constraints are per-profile.
+
+Do not describe InferenceX per-GPU-normalized AgentX throughput as one-card performance. MI300X public frontier numbers are also per-GPU values from a multi-GPU model-serving deployment, with the current official recipe using TP4.
+
