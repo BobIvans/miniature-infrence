@@ -24,7 +24,8 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [300M aggregate coding-token budget](docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md) — budget allocation and token-efficiency rules.
 - [Agent-shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A and observability boundaries.
 - [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware execution, evidence and security.
-- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-082 for replay, profiling, accepted coding work, capability governance, security, memory fidelity and operator control.
+- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-089 for replay, profiling, accepted coding work, security, memory fidelity, operator control and Inkling-specific serving qualification. INF-079 is superseded and non-dispatchable.
+- [Inkling-2-Mini MI300X execution plan](docs/roadmap/INKLING_2_MINI_MI300X_EXECUTION_PLAN.md) — compatibility gate, upstream patch evidence, DSpark, caching, scheduling and the 30M/hour target.
 
 
 ## Hardware and model reality
@@ -43,7 +44,7 @@ Use bounded worker fan-out, capability-aware placement, durable leases, fencing 
 
 MCP is a tool adapter, A2A is a possible external-agent interoperability adapter, OpenTelemetry is for correlated traces, and Temporal is only a durable-execution candidate behind an ADR. None may become a competing scheduler or ledger.
 
-- [500M/hour feasibility note](docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md) — first-order MI300X compute bound and model-fit blockers.
+- [Historical DeepSeek 500M/hour feasibility note](docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md) — retained for audit only; superseded by the Inkling-2-Mini 30M/hour plan.
 
 ## Performance language
 
