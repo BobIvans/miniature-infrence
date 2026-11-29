@@ -2,7 +2,7 @@
 
 A portable, evidence-driven software factory for serving large models on AMD accelerators and coordinating many coding agents against a shared repository.
 
-The intended first model target is **DeepSeek-V4.1-Flash 1017**. The first accelerator path is AMD Instinct, beginning with the MI300X access currently documented for AMD Developer Cloud and treating MI355X as a separate higher-performance target.
+The intended first model target is **DeepSeek-V4.1-Flash 1017**. The codebase targets both AMD Instinct MI300X (gfx942) and MI355X (gfx950) through one shared runtime and separate hardware capability profiles. AMD Developer Cloud's $100 credit applies to MI300X; MI355X remains a separately rented/qualified target.
 
 This repository is initially a **strategy and execution shell**, not a claim that the full runtime has already been implemented.
 
@@ -15,12 +15,14 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 ## Read this first
 
 1. [Strategy pack](docs/strategy/INFERENCE_FACTORY_STRATEGY_PACK.md) — optimization layers, architecture options and sequencing.
-2. [DeepSeek V4.1-Flash-1017 MI355X optimization plan](docs/strategy/DEEPSEEK_V4_1_FLASH_1017_MI355X_OPTIMIZATION_PLAN.md) — exact 1017/gfx950 recipe, TP1 feasibility, kernel/decode, memory, scheduler and quality workstreams.
-3. [Read-only research assignments](docs/roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json) — four focused model/runtime, kernel/decode, memory and scheduler/quality research tracks.
-4. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
-5. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
-6. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
-7. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
+2. [DeepSeek V4.1-Flash-1017 dual-SKU optimization plan](docs/strategy/DEEPSEEK_V4_1_FLASH_1017_MI355X_OPTIMIZATION_PLAN.md) — shared codebase with MI300X/gfx942 and MI355X/gfx950 profiles, TP4/TP2 references, TP1 feasibility, kernels, memory and scheduling.
+3. [Dual-SKU portability contract](docs/strategy/DUAL_SKU_MI300X_MI355X_PORTABILITY.md) — architecture differences, capability resolver, upstream reuse and $100 cloud plan.
+4. [Task 003 implementation assignment](docs/roadmap/TASK_003_DUAL_SKU_INFERENCE_FACTORY_IMPLEMENTATION.md) — next coding-agent execution task.
+5. [Read-only research assignments](docs/roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json) — four focused model/runtime, kernel/decode, memory and scheduler/quality research tracks.
+6. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
+7. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
+8. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
+9. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
 
 ## Non-negotiable measurement rule
 
