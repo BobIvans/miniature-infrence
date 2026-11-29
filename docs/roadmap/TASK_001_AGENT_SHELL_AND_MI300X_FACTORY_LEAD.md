@@ -277,13 +277,13 @@ Reuse the existing RepoIntel/Studious Pancake repository graph as the canonical 
 Begin with read-only audit and architecture validation. Then use isolated worktrees for bounded parallel implementation:
 
 **W1 — Control-plane contracts and persistence**
-- GoalContract, typed task graph, state machine, schema/migrations, append-only ledger, transactional claims/outbox, lease/fencing semantics.
+- GoalContract, typed task graph, state machine, schema/migrations, append-only ledger, transactional claims/outbox, lease/fencing semantics. Add a small TLA+/PlusCal or equivalent executable state model for leases, fencing, budget inheritance, serialized integration and halt/revocation.
 
 **W2 — Worker and workspace runtime**
 - capability registry, worker adapter API, isolated worktree lifecycle, sandbox boundary, artifact exchange, ChangeIntent admission and post-diff verification.
 
 **W3 — Evaluation and quality**
-- evaluator API, holdout ownership, test runner, mutation/property tests, artifact/result provenance and promotion/rollback contract.
+- evaluator API, holdout ownership, test runner, mutation/property tests, artifact/result provenance and promotion/rollback contract. Capture successful and failed trajectories as evidence; define a versioned skill/reusable-primitive contract, but promote skills only after repeated independent evaluation.
 
 **W4 — Resource/economics and inference boundary**
 - hierarchical quotas, provider adapters, inference admission API, MI300X GPU queue/backpressure, cost/latency/quality counters.
@@ -313,6 +313,8 @@ Do not begin with five agents editing shared core files. First agree and version
 13. Mock-worker load/fault harness and reproducible local test suite.
 14. Updated active work-package backlog with explicit dependencies and archive references.
 15. Operator runbook: start, resume, inspect, pause, revoke, recover, evaluate and roll back.
+16. Model-check or equivalent state-machine evidence for lease/fencing, budget inheritance, integration serialization and halt/revocation invariants.
+17. Versioned experience/skill and offline harness-evolution extension contracts; do not activate self-modifying prompts, policies or worker routing in the initial shell.
 
 ## 14. Scale and fault-injection acceptance
 
@@ -339,7 +341,8 @@ Acceptance:
 - integration remains serialized;
 - evaluator backlog causes backpressure;
 - the shell recovers and reconstructs state from durable records;
-- all test results have machine-readable receipts.
+- all test results have machine-readable receipts;
+- formal/model-based checks cover the critical concurrency and authorization state transitions, or the exact unavailable-tool blocker and an equivalent executable property-test plan is recorded.
 
 This is a simulation of scale and control correctness, not a claim that 1,000 paid AI agents have been run. A subsequent soak test must use explicit worker/provider/GPU budgets and progressively increase concurrency.
 
@@ -358,7 +361,7 @@ This is a simulation of scale and control correctness, not a claim that 1,000 pa
 
 A reviewer can start the shell locally, create a constrained root goal, validate and decompose it, dispatch mock workers, recover from worker crashes, enforce leases and budgets, isolate worktrees, admit and verify changes, evaluate outputs independently, observe causal traces, pause/revoke activity and reproduce the results from durable receipts.
 
-The implementation has no second orchestrator or competing task ledger. Its inference admission API is ready to connect to the single-MI300X serving runtime in Task 002. It has not spent the AMD credit or claimed that full 1017 runs on one GPU.
+The implementation has no second orchestrator or competing task ledger. Its inference admission API is ready to connect to the single-MI300X serving runtime in Task 002. It has not spent the AMD credit or claimed that full 1017 runs on one GPU. Critical concurrency and authorization invariants have model-based or equivalent executable verification evidence.
 
 ## 17. First action for the agent
 
