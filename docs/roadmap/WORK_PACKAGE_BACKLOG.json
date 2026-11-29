@@ -822,13 +822,15 @@
       "deliverables": [
         "Compatibility and shape audit for SGLang #52790, #52789, #53875, #51746 and AITER #5583 against Mini's actual 128-expert NVFP4/MXFP8 path.",
         "Exact AITER/FlyDSL/CK/Triton candidate matrix with version pins, architecture guards, fallback behavior and rollback.",
-        "Kernel-level and end-to-end numerical tests for router, expert GEMM, dense linears, loop mixing and graph-captured paths."
+        "Kernel-level and end-to-end numerical tests for router, expert GEMM, dense linears, loop mixing and graph-captured paths.",
+        "AITER attention/kernel regression matrix including repeated-punctuation collapse, n-gram degeneration, NaNs, invalid routing IDs and structured tool-call corruption at concurrency; treat known REPOMIND Qwen FP8-KV evidence as a targeted test hypothesis, not a universal Inkling failure."
       ],
       "acceptance": [
         "No MXFP4 path is represented as NVFP4 support.",
         "Small/Qwen/multi-GPU benchmark gains are not attributed to one-card Mini.",
         "Every candidate passes exact-shape numerical, model-output and task-quality checks before performance is considered.",
-        "Unsupported shapes fail closed to a correct fallback or BLOCKED status."
+        "Unsupported shapes fail closed to a correct fallback or BLOCKED status.",
+        "AITER is enabled only per exact model × backend × KV-dtype × concurrency configuration that passes independent task-quality and long-soak checks; otherwise use the qualified safe backend."
       ]
     },
     {
@@ -857,7 +859,7 @@
     },
     {
       "id": "INF-086",
-      "title": "Inkling-2-Mini Radix cache, HiCache and conditional KV offload qualification",
+      "title": "Inkling-2-Mini multi-tier KV cache: Radix, HiCache, LMCache MP and conditional NVMe",
       "owner_role": "memory-cache-engineering",
       "priority": "P1",
       "status": "proposed",
@@ -868,20 +870,26 @@
       ],
       "source_task": "TASK_002",
       "deliverables": [
-        "Baseline SGLang Unified Radix Cache/prefix reuse measurements on real multi-turn coding traces.",
+        "Baseline SGLang Unified Radix Cache/prefix reuse measurements on real multi-turn coding traces, with hit/miss/eviction and avoided-prefill receipts.",
         "Conditional HiCache host-DRAM L2 experiment with host memory, PCIe/NUMA, eviction, reload and correctness receipts.",
-        "Separate compatibility decision for LMCache+ATOM through vLLM; no assumption that the plugin composes with SGLang."
+        "Conditional LMCache integration with SGLang Unified Radix Cache using the documented multi-process standalone-server mode; pin SGLang #38652 and LMCache #4828-compatible revisions and qualify exact ROCm/gfx942 behavior.",
+        "CPU DRAM first-tier qualification, then optional LMCache filesystem/NVMe persistence experiments with restore latency, bandwidth, recovery and cost measurements.",
+        "Separate ATOM/vLLM LMCache plugin compatibility decision; no assumption that ATOM's plugin is the SGLang integration.",
+        "Hash-determinism self-test across SGLang/LMCache processes. Set PYTHONHASHSEED=0 before process start when required by the pinned backend/recipe (explicit in ATOM #890's LMCache path)."
       ],
       "acceptance": [
-        "Cache hits, avoided prefill, output throughput and latency are reported as distinct measures.",
-        "HiCache is enabled only when KV eviction/recomputation is measured as a bottleneck.",
+        "Cache hits, avoided prefill, cache read bandwidth, output throughput and latency are distinct measures.",
+        "HiCache and LMCache are benchmarked separately and then combined only if there is evidence that their tiers compose without duplicate storage or extra overhead.",
+        "SGLang LMCache MP is considered unqualified on ROCm/Inkling until exact pinned version tests pass; in-process SGLang LMCache mode is not assumed.",
+        "Every cross-process cache test proves identical prefix keys and actual cache hits after worker restart; hash seed is fixed at startup when required.",
+        "NVMe is not promoted as a hot KV tier unless its foreground latency/throughput and recovery outperform DRAM-only under the measured workload.",
         "LMCache+ATOM results from two-GPU MiniMax workloads are not treated as single-card Inkling evidence.",
-        "NVMe/Mooncake L3 remains deferred unless separately authorized."
+        "NVMe/Mooncake L3 remains conditional and owner-approved; no multi-GPU inference."
       ]
     },
     {
       "id": "INF-087",
-      "title": "Context-length-aware inference admission, decode fairness and session affinity",
+      "title": "Context-aware admission, session-aware cache affinity, decode fairness and prefill circuit breaker",
       "owner_role": "scheduler-economics",
       "priority": "P1",
       "status": "proposed",
@@ -896,14 +904,20 @@
         "Versioned context/prefill cost classes and dynamic admission thresholds based on measured saturation.",
         "Session/cache affinity contract that preserves tool-loop continuity and backend cache identity.",
         "Chunked-prefill, heavy-context backpressure and decode-priority policies measured on replayable agent traces.",
-        "Hysteresis-based prefill-saturation circuit breaker: pause new heavy-prefill admissions when queue growth coincides with decode TPOT/goodput degradation; resume after measured recovery."
+        "Hysteresis-based prefill-saturation circuit breaker: pause new heavy-prefill admissions when queue growth coincides with decode TPOT/goodput degradation; resume after measured recovery.",
+        "Logical short/medium/heavy request classes sharing one MI300X service, with measurement-driven per-class prefill concurrency, token budgets, queue fairness and protected decode capacity.",
+        "Session-continuity policy inspired by SAAR (tool-loop hard lock, context portability, prefix-cache switch cost and decision trace), implemented inside the canonical inference-admission owner rather than a second router.",
+        "Version-pinned vLLM-only scheduler reference for fallback evaluation; no copying vLLM flags/source into SGLang."
       ],
       "acceptance": [
         "8K–32K and 128K+ are initial workload buckets only; final thresholds are measurement-driven.",
         "Long-prefill work cannot starve active decode without an explicit priority/deadline decision.",
         "Logical agent sessions are distinct from active model requests and GPU decode streams.",
         "Session movement requires safe KV/state handoff or a measured cache-miss cost; no second scheduler/router is created.",
-        "Circuit-breaker thresholds, trips, pause duration, drain behavior and recovery are recorded and tested; no oscillating or permanently starved queue."
+        "Circuit-breaker thresholds, trips, pause duration, drain behavior and recovery are recorded and tested; no oscillating or permanently starved queue.",
+        "The single-card design does not launch separate model pools/replicas per context class; it uses bounded logical queues and one shared GPU admission authority.",
+        "SAAR/Aibrix concepts are reused selectively; no second scheduler, gateway, Redis dependency or routing control plane is introduced for a single serving process.",
+        "Any context-class concurrency limits are calibrated on Inkling-2-Mini traces and are not borrowed from REPOMIND/Qwen/DeepSeek benchmarks."
       ]
     },
     {
@@ -952,6 +966,36 @@
         "The experiment is not dispatched unless profiling identifies an actionable bottleneck.",
         "It is rejected if memory duplication or KV movement costs more than the interference it removes.",
         "No expected multi-GPU MORI/Mooncake speedup is attributed to the single-card experiment."
+      ]
+    },
+    {
+      "id": "INF-090",
+      "title": "Streaming output-integrity watchdog and bounded reasoning/tool-loop protection",
+      "owner_role": "inference-runtime-safety",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-064",
+        "INF-083",
+        "INF-085"
+      ],
+      "source_task": "TASK_001_AND_TASK_002",
+      "deliverables": [
+        "A model/runtime-neutral GenerationIntegrityEvent contract and cancellation/evidence hooks in the canonical shell.",
+        "Streaming watchdog for repeated token n-grams/spans, punctuation collapse, low-diversity/entropy collapse when logprobs are exposed, malformed structured tool calls and identical repeated tool actions.",
+        "Reasoning-channel (`<think>` when exposed) loop detector using bounded sliding windows, normalized repeated-span signatures, turn budgets and unchanged-state tool-cycle detection.",
+        "Profile-scoped quarantine and bounded retry policy: cancel, mark output non-committed, preserve evidence and retry only through a previously qualified safe profile when state is portable.",
+        "A labeled positive/negative corpus and stress/soak eval covering code, JSON, markdown, natural-language repetition, punctuation-heavy tests and long reasoning."
+      ],
+      "acceptance": [
+        "No partial output from a tripped attempt is counted as committed output or passed to tool execution.",
+        "Detector thresholds are task/channel-aware and evaluated for both false positives and false negatives; repeated syntax in code/JSON is not automatically treated as degeneration.",
+        "Cancellation propagates to the serving engine and worker; no unbounded retry loop is possible.",
+        "The exact model/runtime/backend/KV profile that tripped is quarantined with an auditable reason; global backend quarantine occurs only after cross-request evidence or operator policy.",
+        "Safe fallback is used only if the alternate profile is independently qualified for the exact model/precision and session state can be resumed safely; otherwise fail closed.",
+        "The watchdog does not add material throughput/latency overhead beyond the agreed budget, measured via matched ablation.",
+        "The evaluator independently verifies output quality and accepted-task goodput; raw TPS alone cannot pass."
       ]
     }
   ],
@@ -1015,5 +1059,5 @@
       "note": "Do not dispatch these targets for the active campaign."
     }
   },
-  "validation_note": "INF-058..INF-088 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-089 is optional and profile-gated. The active model target is Inkling-2-Mini and the only active throughput frontier is 30M committed output tokens/hour on one MI300X. All work must extend existing single-authority and RepoIntel owners."
+  "validation_note": "INF-058..INF-090 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. INF-090 supplies the streaming output-integrity/loop watchdog absent from the earlier plan. The active throughput frontier is 30M committed output tokens/hour on one MI300X; all cache and scheduler tiers are conditional on measured model-specific evidence."
 }
