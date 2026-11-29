@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "profile_id": "mi300x-single-card-credit-platform-v1",
+  "profile_id": "mi300x-inkling2-mini-single-card-v2",
   "lifecycle": "ACTIVE",
   "hardware": {
     "sku": "AMD Instinct MI300X",
@@ -12,67 +12,75 @@
   },
   "model_targets": [
     {
-      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "variant": "FP8 (1017)",
-      "serving_status": "BLOCKED_UNQUALIFIED",
-      "reason": "Current official vLLM recipe uses MI300X TP4; full checkpoint footprint is approximately 476 GiB. No full-model TP1 profile is established.",
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "variant": "official mixed NVFP4/MXFP8 checkpoint; immutable revision required",
+      "serving_status": "BLOCKED_UNQUALIFIED_ON_GFX942",
+      "reason": "The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and states other ROCm GPUs refuse at launch. SGLang #52751 is Mini on gfx950; #53100 is Small on gfx942. No exact Mini/gfx942 one-card profile is established.",
       "allow_default_launch": false,
       "allow_override": false,
       "qualification_required": [
-        "byte_accurate_weight_and_runtime_memory_accounting",
-        "exact_checkpoint_and_shard_hashes",
-        "model_load_and_stable_serving",
-        "committed_output_benchmark",
-        "independent_quality_gate",
-        "sustained_soak_and_failure_recovery"
+        "exact_model_revision_config_tokenizer_processor_and_weight_hashes",
+        "complete_model_loop_nvfp4_mxfp8_kernel_compatibility",
+        "byte_accurate_hbm_workspace_graph_loop_state_and_kv_accounting",
+        "stable_single_physical_mi300x_serving",
+        "numerical_router_attention_expert_and_loop_correctness",
+        "dspark_acceptance_and_verification_qualification",
+        "independent_task_quality_gate",
+        "sustained_committed_output_benchmark",
+        "soak_and_failure_recovery"
       ]
     },
     {
       "model_id": "explicitly_pinned_platform_control_model",
-      "variant": "must_be_named_in_run_receipt",
+      "variant": "must be named in every run receipt",
       "serving_status": "CANDIDATE",
-      "reason": "Used only to validate ROCm/container/runtime and benchmark harness on one MI300X. Results never count as 1017 qualification.",
+      "reason": "Used only to validate ROCm/container/runtime and harness when the owner authorizes a platform smoke. It never counts as Inkling-2-Mini evidence.",
       "allow_default_launch": false,
       "allow_override": true
     }
   ],
   "runtime": {
-    "primary_engine": "vLLM",
-    "accelerator_stack": "ROCm + AITER",
+    "primary_engine_candidate": "SGLang",
+    "accelerator_stack": "ROCm + HIP + exact gfx942-qualified kernel set",
+    "mi300x_model_support_status": "UNQUALIFIED; official SGLang Inkling-2-Mini cookbook currently lists MI350X/MI355X, not MI300X",
     "one_engine_per_benchmark": true,
     "container_digest_required": true,
     "nightly_or_latest_tags_forbidden_in_receipts": true,
     "alternatives": {
-      "sglang": "DEFERRED_SEPARATE_COMPARISON_LANE",
-      "atom": "ARCHIVED_NOT_ACTIVE",
-      "tensorrt_or_cuda_only": "UNSUPPORTED"
+      "vllm": "SEQUENTIAL_COMPARISON_ONLY; exact Inkling-2-Mini gfx942 support must be verified",
+      "llama_cpp_rocmfpx": "SEQUENTIAL_COMPARISON_ONLY; pin upstream Inkling mix optimization and merged gfx942 NVFP4 scale fix",
+      "atom_lmcache": "CONDITIONAL_VLLM_PLUGIN_LANE_ONLY; not an SGLang plugin and published trace results are not single-card Inkling evidence",
+      "multiple_engines": "NEVER_RUN_CONCURRENTLY_ON_THE_ONE_GPU"
     }
   },
   "active_optimizations": [
     "continuous_batching",
-    "bounded_inference_admission",
-    "exact_prefix_caching",
-    "chunked_prefill",
-    "supported_gfx942_decode_graphs",
+    "bounded_context_aware_inference_admission",
+    "session_and_prefix_cache_affinity",
+    "sglang_unified_radix_cache",
+    "chunked_prefill_and_decode_fairness",
+    "native_dspark_after_gfx942_and_quality_qualification",
+    "supported_gfx942_graph_capture_after_model_specific_tests",
     "kernel_warmup_and_jit_cache",
-    "aiter_kernel_selection",
-    "profile_guided_triton_ck_kernel_ablation",
+    "exact_shape_aiter_flydsl_ck_triton_ablation_after_numerical_validation",
     "structured_tool_calls",
-    "quality_cost_benchmarking"
+    "quality_cost_and_accepted_task_benchmarking"
   ],
   "conditional_optimizations": [
-    "native_1017_dspark_after_exact_amd_qualification",
-    "host_offload_only_after_transfer_bottleneck_measurement",
-    "lmcache_only_if_kv_pressure_is_measured",
-    "custom_persistent_kernels_only_after_profiler_evidence"
+    "hicache_host_dram_l2_only_after_measured_kv_eviction_or_prefill_recompute",
+    "lmcache_atom_only_as_separate_vllm_plugin_comparison_if_model_support_is_verified",
+    "same_card_process_level_prefill_decode_split_only_after_profile_proves_benefit",
+    "llama_cpp_rocmfpx_only_after_pinned_nvfp4_numerical_tests"
   ],
   "prohibited_by_default": [
-    "unsupported_full_1017_tp1",
-    "unverified_weight_quantization",
-    "legacy_mtp_eagle_dflash_assumptions",
-    "multi_gpu_tp_ep_dp",
-    "remote_rdma_cxl_mooncake",
-    "nvme_active_kv",
+    "unqualified_inkling2_mini_gfx942_launch",
+    "unvalidated_quantization_or_weight_format_substitution",
+    "reduced_loop_passes_without_independent_quality_gate",
+    "unmeasured_dspark_acceptance_as_real_output",
+    "applying_inkling2_small_gfx942_patch_as_proof_of_mini_support",
+    "treating_mxfp4_kernel_support_as_nvfp4_support",
+    "multi_gpu_tp_ep_dp_or_per_gpu_normalization",
+    "remote_rdma_cxl_mooncake_or_nvme_l3",
     "unbounded_multi_engine_serving",
     "unbounded_agent_to_gpu_concurrency"
   ],
@@ -87,8 +95,11 @@
     "committed_output_tokens",
     "code_output_tokens",
     "reasoning_output_tokens",
-    "uncached_prefill_tokens",
+    "input_tokens",
     "cached_input_tokens",
+    "uncached_prefill_tokens",
+    "proposed_speculative_tokens",
+    "accepted_speculative_tokens",
     "rejected_speculative_tokens",
     "output_tps",
     "prefill_tps",
@@ -96,17 +107,26 @@
     "tpot",
     "active_decode_streams",
     "logical_agent_sessions",
+    "context_length_bucket",
+    "prefill_queue_depth",
+    "radix_cache_hit_rate",
+    "hicache_hit_rate",
+    "kv_evictions",
     "hbm_bytes",
     "host_ram_bytes",
     "pcie_numa_transfer_bytes",
+    "gpu_clocks_temperature_power",
     "quality_score",
     "accepted_tasks",
     "cost_usd"
   ],
   "stretch_targets": {
-    "output_tokens_per_hour": 500000000,
-    "required_sustained_output_tps": 138889,
-    "status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
-    "definition_of_done_requirement": false
+    "committed_output_tokens_per_hour": 30000000,
+    "required_sustained_output_tps": 8333.333333,
+    "status": "UNQUALIFIED_RESEARCH_TARGET",
+    "definition_of_done_requirement": false,
+    "hardware": "exactly 1 physical AMD MI300X (gfx942)",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "note": "Report code-output and reasoning-output separately as subsets. Exclude input, cache reads, prefill and rejected speculative drafts. No multi-GPU-normalized results."
   }
 }
