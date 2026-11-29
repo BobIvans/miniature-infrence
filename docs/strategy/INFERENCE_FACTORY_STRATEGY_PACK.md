@@ -1,3 +1,5 @@
+> **ACTIVE-SCOPE OVERRIDE (2026-11-29).** The broad and dual-SKU strategies in this historical pack are not all active. Execute only the one-MI300X $100 plan in [ACTIVE_SCOPE_MI300X_CREDIT_100.md](../roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md). MI355X, multi-GPU, remote-memory and broad multi-engine work is archived. The universal agent-shell direction remains active through Task 001.
+
 # Inference Factory Strategy Pack
 
 Version: 1.0  
