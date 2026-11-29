@@ -15,10 +15,12 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 ## Read this first
 
 1. [Strategy pack](docs/strategy/INFERENCE_FACTORY_STRATEGY_PACK.md) — optimization layers, architecture options and sequencing.
-2. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
-3. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
-4. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
-5. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
+2. [DeepSeek V4.1-Flash-1017 MI355X optimization plan](docs/strategy/DEEPSEEK_V4_1_FLASH_1017_MI355X_OPTIMIZATION_PLAN.md) — exact 1017/gfx950 recipe, TP1 feasibility, kernel/decode, memory, scheduler and quality workstreams.
+3. [Read-only research assignments](docs/roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json) — four focused model/runtime, kernel/decode, memory and scheduler/quality research tracks.
+4. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
+5. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
+6. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
+7. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
 
 ## Non-negotiable measurement rule
 
@@ -27,6 +29,7 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 - **Code output throughput** = committed code tokens, reported separately from reasoning and other generated text.
 - A per-GPU-normalized result from a multi-GPU TP/EP/DP deployment is not proof that one physical GPU can run the same model or achieve that result.
 - Synthetic speculative acceptance, cached prompt replay, or prefill tokens must never be reported as newly generated output.
+- FP8 (0909) benchmark results are comparison-only and must never be substituted for exact FP8 (1017) results.
 
 For scale, 1.2B committed output tokens/hour requires 333,333 output tokens/second continuously. See the benchmark contract before comparing this number with any vendor leaderboard.
 
@@ -34,7 +37,7 @@ For scale, 1.2B committed output tokens/hour requires 333,333 output tokens/seco
 
 The AMD Developer Cloud page currently describes complimentary $100 credits for MI300X instances, with a 1-GPU configuration (192 GB GPU memory, 240 GB system memory) and an 8-GPU configuration. Credit terms state a 30-day expiry unless the confirmation email says otherwise; the cloud page also states charges continue while an instance is powered off until it is destroyed.
 
-The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tables (and a DSpark draft head). Its MI355X reference path uses TP2 with Engram offloaded to pinned host memory; its MI300X path uses TP4 because TP2 leaves no usable KV-cache pool. One MI355X has 288 GB HBM, so the complete 1017 checkpoint cannot be kept resident on one card. A TP1 design using host offload is a research task, not a validated AMD deployment or a throughput claim.
+The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tables (and a DSpark draft head). Its MI355X reference path uses TP2 with Engram offloaded to pinned host memory. One MI355X has 288 GB HBM, so a TP1 design requires additional model-weight offload or another exact-model memory strategy; it is a research task, not a validated AMD deployment or a throughput claim. The TP2 reference remains mandatory until TP1 is independently demonstrated.
 
 ## Status
 
@@ -48,8 +51,10 @@ The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tabl
 
 ## Source starting points
 
-- [DeepSeek-V4.1-Flash model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)
+- [DeepSeek-V4.1-Flash-1017 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
 - [vLLM model recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
+- [vLLM MI355X/gfx950 optimization tracker](https://github.com/vllm-project/vllm/issues/66587)
+- [SGLang MI355X/gfx950 optimization tracker](https://github.com/sgl-project/sglang/issues/49327)
 - [vLLM repository](https://github.com/vllm-project/vllm)
 - [ROCm AITER](https://github.com/ROCm/aiter)
 - [ROCm MoRI](https://github.com/ROCm/mori)
