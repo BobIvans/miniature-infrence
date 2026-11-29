@@ -218,3 +218,94 @@ References:
 - [Official vLLM model recipe](https://github.com/vllm-project/recipes/blob/main/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml)
 - [AgentX metric definitions](https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md)
 - [Public InferenceX model page (unofficial mirror notice applies)](https://inferencex.semianalysis.com/zh/run/deepseek-v41-flash-on-mi355x)
+
+
+## 9. Goal graph and bounded recursive orchestration
+
+A task DAG answers **how to execute a known objective**. It does not decide which objective matters next. Add a separate, evidence-driven goal graph above the task DAG.
+
+Every goal node must declare:
+- desired state and measurable outcome;
+- current baseline, success threshold and deadline;
+- parent goal, accountable owner and dependency evidence;
+- permitted tools, data scopes and action classes;
+- token, runtime, monetary and accelerator budgets;
+- stop, escalation and rollback conditions.
+
+The goal controller may propose new goals when measured signals change (for example, a regression in accepted-task rate or a new reliability failure). A deterministic validator must reject duplicate, cyclic, underspecified, out-of-scope or over-budget proposals before they enter the task DAG. LLMs propose and explain; the control plane admits, schedules and records.
+
+Recursive orchestration is useful only when bounded. The root coordinator may create an epic coordinator, which may create task workers; it must not create an unbounded hierarchy. Enforce maximum recursion depth, fan-out, total live workers, retry count, lifetime, and a shared root budget. Child coordinators inherit constraints and cannot enlarge authority, spending or concurrency. A goal is not complete because an agent says it is complete; it is complete when its acceptance evidence is recorded.
+
+Team self-assembly must use a versioned capability registry: role, supported tools, model/runtime compatibility, measured task quality, latency, cost, resource requirements and permissions. Select the smallest sufficient team, then expand only when a measured bottleneck or missing capability justifies it.
+
+## 10. Pre-write intent, commitment and conflict resolution
+
+Communication and file-scope warnings are not sufficient protection against concurrent edits. Before a worker can mutate a repository, require a versioned **ChangeIntent** bound to an exact base commit. It declares the task and goal, paths and symbols in scope, expected dependencies, operation classes, allowed tools, required tests, budget, expiry and accountable owner.
+
+A deterministic admission service returns one of: **ADMITTED_PARALLEL**, **ADMITTED_SERIAL**, **DENIED**, or **NEEDS_REPLAN**. Unknown ownership, stale base state, unresolved overlap, missing code intelligence or authority ambiguity must fail closed. Scope growth requires a new intent version and fresh admission. At integration, verify the actual staged diff against the admitted intent; never trust the worker's self-reported changed-file list.
+
+Use isolated worktrees and a single-writer integration queue in the first version. Same-file parallelism is a later optimization: allow it only where a structural analyzer and tests provide evidence that the resource regions are independent. A dependency edge is not automatically a write conflict, but semantic independence must be demonstrated rather than assumed.
+
+Decisions, approvals, intent amendments, rejected alternatives and invalidations belong in an append-only commitment ledger. Do not implement consensus as an LLM vote or last-writer-wins. Resolve facts by provenance tier and explicit policy; preserve losing and unresolved claims as audit rows. Suggested precedence is: human-approved policy/decision, independently reproduced test or measurement, source-verified fact, then agent assertion. Recency alone must not overrule stronger evidence.
+
+## 11. Experience learning and harness evolution
+
+Separate four kinds of durable state:
+1. **Working context:** current task prompt, active decode state and short-lived tool results.
+2. **Semantic/code knowledge:** repository symbols, dependencies, exact source ranges and strategy ownership. Reuse the canonical Studious Pancake graph; do not create a second code graph.
+3. **Episodic evidence:** plans, intent decisions, patches, failures, test results, reviewer findings, telemetry and accepted outcomes, all bound to hashes and provenance.
+4. **Procedural skills:** reusable, versioned workflows promoted only after repeated success and independent evaluation.
+
+A successful trajectory is a candidate lesson, not automatically a new skill. Promotion requires a clear applicability scope, reproducible steps, input/output contract, tests, provenance, maintainer and rollback path. Failed approaches should be retained with typed failure reasons so they are not rediscovered as if they were new.
+
+Treat harness self-improvement as an offline experiment loop: **PROPOSE → ISOLATE → PROBE → COMPARE → PROMOTE or REJECT**. Candidate changes to prompts, role definitions, tools, context policies, routing or orchestration run in a disposable branch/environment. The candidate must beat the pinned baseline on a development set, preserve all protected invariants, and pass an evaluator-owned sealed holdout. The optimizer must never read or rewrite the sealed holdout. Every promotion is versioned and reversible. Never let a worker rewrite the active safety policy, evaluator, budget governor or shutdown path.
+
+## 12. Context integrity, containment and halt authority
+
+Context compaction is a lossy transformation, not a policy store. Keep immutable system constraints, task intent, tool permissions, approval state and financial safety rules outside the compactable conversation history. Re-inject the relevant constraints at every tool/action boundary and have a deterministic policy gate enforce them. Summaries must retain source references and hashes; any dropped or uncertain safety constraint blocks the affected action.
+
+A trajectory-level coherence monitor may flag contradictions such as an agent identifying a blocker and proceeding anyway. Treat this as a risk signal for review or escalation, not as the security boundary and not as an autonomous override.
+
+Halt authority must live outside worker processes and outside the recursive agent hierarchy. An external supervisor must be able to stop new dispatch, revoke worker/tool credentials, block egress and terminate isolated workers without asking agents to cooperate. High-impact actions require prospective authorization before the side effect, not a check after it. A worker cannot edit, disable or broaden the authority of the supervisor.
+
+Keep workers least-privileged and isolated. Never place production signing keys or unrestricted financial credentials in model context, worker containers or ordinary tool environments. A human-in-the-loop checkbox is not a control: approval must be enforced at the service that performs the sensitive action.
+
+## 13. Budget, observability and useful-work economics
+
+Budget is a hierarchy: root objective → epic → task → agent → model/tool call. Reserve capacity for independent evaluation, integration, incident recovery and final verification before allocating the rest to implementation. A deterministic governor enforces hard limits for tokens, wall time, concurrency, GPU time, API spend and tool calls. It may reallocate genuinely unused budget using measured priority and marginal accepted-task yield, but never by trusting an agent's self-reported confidence alone.
+
+Track input, cached-input, output, reasoning, code-output and tool tokens separately. Record per-task and per-agent compute time, queue time, retries, cost and accepted outcome. Stop dispatch when a hard limit is reached; do not rely on agents voluntarily stopping.
+
+Use correlated traces and durable events. At minimum, connect run_id, goal_id, task_id, parent_task_id, agent_id, intent_version, model_id, tool-call ID, repository base/head SHA, artifact hashes and evaluator receipt. Capture causal parent/child relationships across coordinator, worker, model, retrieval, tool, reviewer and integration spans. Redact secrets and avoid exporting raw prompts/tool payloads by default.
+
+OpenTelemetry GenAI agent conventions are a useful evolving vocabulary, not yet a substitute for our versioned event schema. Deterministic replay means replaying recorded tool/environment outputs and decisions. Re-running a stochastic hosted model is not guaranteed to reproduce the same completion; label recorded-response replay separately from model re-execution.
+
+Do not optimize for the number of spawned agents. One GPU is a shared decode bottleneck: admitted sessions, active decode streams, queue time and useful-task completion are different measures. Report quality-qualified tasks/patches per hour and per dollar alongside output TPS, code-output TPS, accepted-task rate, regression rate and p90/p99 latency. More agents are beneficial only while their additional accepted work exceeds contention, context duplication and integration cost.
+
+## 14. Web3 and flashloan-specific qualification
+
+The general coding swarm and the financial execution system are separate trust domains. The swarm may inspect, test, simulate and propose changes. The canonical Studious Pancake strategy, evidence, simulation and lifecycle owners remain authoritative; do not create a second market database, strategy graph, execution engine or signer.
+
+For every DeFi strategy, the evaluation plan must cover at least:
+- protocol and token semantics, decimals, fee-on-transfer/rebasing behavior and rounding;
+- flashloan callback/authentication, repayment and reentrancy invariants;
+- oracle manipulation, stale data, liquidity and lender/venue availability;
+- quote-to-inclusion drift, slippage, gas, priority fees, revert cost and nonce contention;
+- adversarial ordering/MEV competition, private/public order-flow assumptions and block inclusion latency;
+- chain reorgs, stale RPC state, provider disagreement and replay/duplicate submission;
+- bridge, upgrade, pause, access-control and dependency failure modes where applicable.
+
+Test against pinned local forks, deterministic offline replay and adversarial execution scenarios before any paper qualification. Profitability must be net of gas, lender fees, tips, failures and realistic execution latency; a successful simulation is not proof of executable profit. The current safety boundary remains read-only research and simulation: no autonomous signing, sending, borrowing, deployment, withdrawal, spending or live-trading authority.
+
+## 15. Acceptance objective: useful work, not swarm size
+
+The factory's product metric is **verified useful work under a measured resource budget**. Report separately:
+- sustained committed output TPS and committed code-output TPS;
+- active decode concurrency and total admitted sessions;
+- accepted tasks and accepted patches per hour;
+- first-pass acceptance, regression and rework rates;
+- independent-evaluator pass rate and reproducibility;
+- cost and GPU seconds per accepted task/patch;
+- median and tail latency from task admission to accepted result.
+
+Run paired solo-versus-swarm trials on the same frozen tasks, model/runtime, context, tools, budget and evaluation set. A swarm configuration is promoted only when its quality/cost or throughput advantage is reproduced without weakening safety, correctness or integration gates. No agent count or token-volume figure is a substitute for this evidence.
