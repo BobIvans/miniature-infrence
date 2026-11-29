@@ -27,7 +27,7 @@ Presence, leases, file claims and sandbox capabilities are different concepts. A
 
 ## 3. Donor selection before implementation
 
-Complete INF-083 before selecting the runtime core. Read [Agent Runtime Brick Qualification](../integrations/AGENT_RUNTIME_BRICK_QUALIFICATION.md).
+Complete INF-083 before selecting the runtime core. INF-083 is read-only. Once its single-owner ADR is accepted, the first code PR is the implementation of INF-084 (contracts/schemas and deterministic plan validation). Do not start ledger, worker or parallel agent execution PRs until that contract PR is merged and its conformance tests pass. Read [Agent Runtime Brick Qualification](../integrations/AGENT_RUNTIME_BRICK_QUALIFICATION.md).
 
 The intended short list is:
 - Control-plane alternatives: Vibey, Paperclip, and Orchestrator.inc. Compare them as **alternatives**, not layers.
@@ -118,7 +118,7 @@ Create separate, reviewable implementation PRs against the latest main. Do not c
 | 6 | feat/agent-shell-repointer-v1 | Read-only Studious RepoIntel adapter and optional Nexum comparison | Second canonical graph |
 | 7 | feat/agent-shell-hardening-scale-v1 | Adversarial sandbox tests, TLA+/model checks, mock scale/fault harness, operator runbook | Live provider/GPU spend |
 
-PR 1 must land before multiple implementation agents edit shared runtime interfaces. PR 2 freezes persistence and event contracts. PR 3 and PR 4 can then be split by disjoint file ownership. Every later PR is based on the latest main and records its exact base SHA.
+INF-084 is the first code PR after the INF-083 donor ADR. It freezes the shared runtime interfaces. Only then should separate implementation agents take the ledger, worker/sandbox and evaluator/iteration slices; PR 2 freezes persistence/outbox semantics, and worker/evaluator PRs may then be split by disjoint file ownership. Every later PR is based on the latest main and records its exact base SHA.
 
 ## 7. Coordination design: fast notification, durable truth
 

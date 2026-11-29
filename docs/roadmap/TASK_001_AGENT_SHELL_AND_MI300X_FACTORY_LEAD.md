@@ -375,6 +375,6 @@ The implementation has no second orchestrator or competing task ledger. Its infe
 6. Build one end-to-end mock-worker vertical slice before broad parallel implementation.
 7. Return exact commit SHA, changed-file list, test receipts, unimplemented items and risks. Do not merge.
 
-**Execution update:** build the mock-worker vertical slice in the order defined by `AGENT_SHELL_EXECUTION_BLUEPRINT.md`. A worktree alone is not a sandbox; untrusted workers require a wired OS-level sandbox. AgentSync claims are awareness only, not a lock or admission service. The first implementation PR must not start until INF-083 has selected the single canonical control plane and INF-084 has frozen shared contracts.
+**Execution update:** build the mock-worker vertical slice in the order defined by `AGENT_SHELL_EXECUTION_BLUEPRINT.md`. A worktree alone is not a sandbox; untrusted workers require a wired OS-level sandbox. AgentSync claims are awareness only, not a lock or admission service. The first code PR is INF-084 itself and may start only after the INF-083 donor ADR selects the single canonical control-plane approach. No ledger/worker/evaluator parallel implementation may start until INF-084 schemas and conformance tests are merged.
 
 **Do not ask the owner to restate constraints already in this assignment. If the repository conflicts with this assignment, stop the affected workstream and report the exact conflict instead of silently overriding it.**
