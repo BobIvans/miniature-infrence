@@ -57,13 +57,17 @@ SGLang's Mini interface uses `--speculative-algorithm DSPARK`. Do not use vLLM's
 
 Start with one serving engine and exact pinned SGLang commit/container digest. The current AMD Mini recipe is gfx950-specific and uses Triton attention with `ROCM_QUICK_REDUCE_QUANTIZATION=NONE`; those flags are clues to investigate, not gfx942 defaults. The default prefill graph backend must be tested before opt-in breakable graph variants.
 
-### SGLang Radix and HiCache
+### SGLang Radix, HiCache and LMCache
 
-Begin with the Unified Radix Cache and exact-prefix identity. Add HiCache host-DRAM L2 only if traces show HBM KV eviction or repeated prefill is a material bottleneck. Measure host RAM footprint, pinning, PCIe traffic, reload latency, eviction, and log-probability/output equivalence. Mooncake/network L3 and NVMe L3 are deferred for the single-$100 campaign unless separately approved.
+Begin with the Unified Radix Cache and exact-prefix identity. Add HiCache host-DRAM L2 only if traces show HBM KV eviction or repeated prefill is a material bottleneck. Measure host RAM footprint, pinning, PCIe traffic, reload latency, eviction and output/log-probability equivalence.
 
-### vLLM / ATOM / LMCache
+A separate SGLang/LMCache path now exists: [SGLang #38652](https://github.com/sgl-project/sglang/pull/38652) integrates LMCache with Unified Radix Cache, with the connector in [LMCache #4828](https://github.com/LMCache/LMCache/pull/4828). Current LMCache docs state that SGLang integration is **multi-process only**: LMCache runs as a standalone server; in-process mode is not supported. Pin compatible commits and qualify the exact ROCm/gfx942 + Inkling path before use.
 
-ATOM #890 composes LMCache with ATOM's vLLM plugin using CPU DRAM and optionally NVMe. Its reported workload was MiniMax-M2.5 on 2× MI300X, not Inkling-2-Mini on one card. It is not a plugin to SGLang. Evaluate only as a separate vLLM alternative if the exact Mini/ROCm/gfx942 model path is supported. Build LMCache with `BUILD_WITH_HIP=1` only if that path is selected; apply `PYTHONHASHSEED=0` only when required by the pinned version and verify real cache hits.
+Test CPU DRAM first. Only test LMCache filesystem/NVMe persistence after DRAM reuse is proven; NVMe is a colder tier, not automatically a hot KV tier. Test cache-key consistency across processes, restart, server loss, stale/corrupt entries, partial writes and safe recomputation. The ATOM ROCm recipe explicitly sets `PYTHONHASHSEED=0` when LMCache is enabled. For any chosen backend, inspect whether Python's randomized hash is involved; set the seed before process startup where required and prove identical keys/cache hits across processes. A fixed seed alone is not proof of working cache reuse.
+
+### Separate vLLM / ATOM / LMCache lane
+
+ATOM #890 composes LMCache with ATOM's vLLM plugin using CPU DRAM and optionally NVMe. Its published trace workload was MiniMax-M2.5 on 2× MI300X, not Inkling-2-Mini on one card. This is separate from the SGLang MP integration; compare sequentially only if SGLang gfx942 remains blocked or a measured reason justifies it. Build LMCache with `BUILD_WITH_HIP=1` only when the pinned ROCm path requires it.
 
 ### llama.cpp / ROCmFPX
 
@@ -73,18 +77,39 @@ The upstream Inkling Mini `mix()` change is commit `396ed2ccea7dc5e02adde8f15426
 
 The application-level scheduler should classify work by expected prefill cost and context length, not by agent count alone.
 
-Initial workload classes to test:
+Initial logical workload classes to test:
 - short: 8K–32K;
 - medium: 32K–128K;
 - heavy: 128K+.
 
-These are starting bins, not permanent thresholds. The actual admission policy must learn the prefill saturation point. Use chunked prefill and decode fairness so heavy prefill cannot starve active decode streams. Begin with a conservative chunk size after checking the exact SGLang version/flag. Do not copy a 131072-token chunk from an unrelated DeepSeek-R1 setup.
+These are starting bins, not permanent thresholds. Keep them as **logical queues inside one canonical inference scheduler**, not separate model replicas/pools on one GPU. Reserve decode capacity, cap simultaneous heavy prefill, track both context size and uncached prefill tokens, and use age/fairness so heavy work is delayed rather than starved. The actual admission policy must learn the Inkling prefill saturation point. Use chunked prefill and decode fairness; begin with a conservative chunk size after checking the exact SGLang version/flag. Do not copy a 131072-token chunk from an unrelated DeepSeek-R1 setup.
 
-Every request receipt should include session ID, context length, estimated prefill, output budget, priority, deadline, cache identity, model/runtime profile and cancellation state. Maintain stable session/cache affinity across tool turns; switching a stateful session requires an explicit safe handoff or a measured cold-cache penalty.
+Use a hysteresis-based prefill circuit breaker: if prefill queue depth/age rises while decode TPOT worsens or output goodput falls, pause additional heavy-prefill admissions, drain the queue fairly, and resume only after the measured recovery threshold is met. Log each trip/recovery and test for oscillation and starvation.
+
+Every request receipt should include session ID, context length, estimated uncached prefill, output budget, priority, deadline, cache identity, model/runtime profile and cancellation state. Maintain stable session/cache affinity across tool turns; switching a stateful session requires an explicit safe handoff or a measured cold-cache penalty.
+
+Use the session-continuity concepts in [Semantic Router SAAR #1989](https://github.com/vllm-project/semantic-router/pull/1989)—tool-loop hard locks, context portability, prefix-cache switch cost and auditable decision traces—but implement the policy inside the existing canonical inference-admission authority. Do not deploy a second router/scheduler for the single local model service. [Aibrix #2765](https://github.com/vllm-project/aibrix/pull/2765) fixes an atomic Redis SET-NX claim for multi-gateway deployments; defer it unless multiple gateway replicas are introduced.
+
+For a **vLLM-only** fallback comparison, current source has `long_prefill_token_threshold`, adaptive thresholding, `max_num_queued_reqs` and `max_num_queued_tokens`; [vLLM #49445](https://github.com/vllm-project/vllm/pull/49445) adds early queue admission caps. Current code paths include `vllm/config/scheduler.py` and `vllm/v1/core/sched/scheduler.py`. These are vLLM-specific; do not copy them into SGLang. Proposed older names such as `max_num_partial_prefills` and `max_long_partial_prefills` were not found in current main and must not be blindly prescribed.
 
 The agent task scheduler and GPU inference scheduler are distinct. Tool/CI-waiting sessions are not active decode streams. Use queue backpressure based on prefill queue depth, decode TPOT, HBM/KV pressure, cache eviction and quality-adjusted committed output.
 
 True physical prefill/decode disaggregation is out of scope. Same-card two-process splitting is an optional P2 experiment only after profiling; it may duplicate weights, consume HBM and add KV transfer overhead.
+
+
+## 6A. Streaming output-integrity and agent-loop safety layer
+
+Run a low-overhead guard on streaming output before the worker can execute a tool call or commit a repository change. Candidate signals include:
+- repeated token n-grams and repeated spans in a sliding window;
+- punctuation-only or extremely low-diversity degeneration;
+- repeated reasoning phrases/loops in a separately exposed `<think>` channel;
+- malformed structured tool calls and repeated identical tool+argument cycles without relevant state change;
+- token entropy/logprob collapse where the serving engine exposes reliable values.
+
+Thresholds must be task/channel-aware: code, JSON, markdown, tables and punctuation-heavy source tests legitimately repeat syntax. Evaluate false positives and false negatives on a labeled corpus; do not stop output on a single repeated bracket or common phrase.
+
+On a confirmed trip, cancel generation, mark that attempt uncommitted, prevent tool/repo side effects, persist evidence and quarantine the exact model/runtime/backend/KV tuple. Allow at most a bounded retry through a previously qualified safe profile when session state is portable; otherwise fail closed. A watchdog is not a substitute for the independent evaluator. The REPOMIND AITER failure was measured on Qwen3-Coder-Next-FP8 with FP8 KV cache, so it motivates adversarial tests rather than a blanket AITER ban.
+
 
 ## 7. 30M/hour metric and evidence contract
 
