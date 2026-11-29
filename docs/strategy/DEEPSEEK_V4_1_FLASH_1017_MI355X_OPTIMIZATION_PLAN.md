@@ -195,6 +195,10 @@ Use dynamic reasoning only when the task class/evaluator supports it. Keep a hig
 
 ## 6. Upstream trackers to ingest
 
+### Checkpoint-identity caveat for both trackers
+
+The tracker issue names link to `deepseek-ai/DeepSeek-V4.1-Flash`, the FP8 (0909) launch checkpoint. The current vLLM recipe identifies `deepseek-ai/DeepSeek-V4.1-Flash-1017` as the FP8 (1017) default and says its config/tokenizer/prompt encoding and footprint are unchanged, but also explicitly says the verified hardware badges and measured numbers below were taken on 0909 and have not been separately rerun on 1017. Therefore, tracker PRs are valuable code/dependency candidates, not 1017 performance evidence. Every candidate patch set must be rebuilt and remeasured on exact 1017 before any gain is attributed to the target checkpoint.
+
 These are living trackers; re-check the issue and every linked PR's current state before pinning or cherry-picking. Tracker entries may be multi-GPU and shape-specific.
 
 ### vLLM / ROCm tracker
