@@ -88,14 +88,18 @@ Inkling-2-Mini bundles a three-layer DSpark draft head. In SGLang, the documente
 
 ## 5. Memory, cache and prefill/decode scheduling
 
-### Cache hierarchy
+### Cache hierarchy and offload tiers
 
-1. Start with SGLang's Unified Radix Cache / prefix caching and exact cache identity.
-2. Add HiCache host-DRAM L2 only if traces show HBM KV eviction or repeated prefill is a material bottleneck. Measure host RAM footprint, pinning, PCIe traffic, reload latency and correctness.
-3. Defer Mooncake/network L3 and NVMe L3 for the single-$100 campaign unless a specific experiment is approved and the simpler L1/L2 result justifies it.
-4. LMCache plus ATOM is a separate vLLM-plugin comparison path. Do not treat it as an SGLang plugin. Build LMCache with `BUILD_WITH_HIP=1` only if that path is selected; apply `PYTHONHASHSEED=0` only where the pinned LMCache version's ROCm recipe requires it. Verify real cache hits and exact-prefix equivalence.
+Treat KV cache as a measured hierarchy, not as a single HBM switch. Add tiers only when the preceding tier is demonstrated to be the limiting resource.
 
-Cache hit rate is not output throughput. Report cache reads, avoided prefill, capacity, evictions, HBM/host bytes and committed output separately.
+1. **L1 — GPU HBM / Unified Radix Cache.** Establish exact prefix identity, hit/miss counters, eviction and reuse baseline. Do not claim cache-hit tokens as generated output.
+2. **L2 — host CPU DRAM.** First test SGLang HiCache (native host tier). Separately qualify LMCache's SGLang Unified Radix Cache integration described by [SGLang #38652](https://github.com/sgl-project/sglang/pull/38652) and [LMCache #4828](https://github.com/LMCache/LMCache/pull/4828). Current LMCache documentation says its SGLang integration is **multi-process only**: LMCache must run as a standalone server; in-process mode is not supported. Pin compatible SGLang/LMCache revisions and test on exact ROCm/gfx942 before use. This is a legitimate SGLang candidate, not an already qualified Inkling path.
+3. **L3 — NVMe / filesystem persistence.** Consider as a cold or overflow tier only after CPU DRAM proves useful. Measure read/write latency, queueing, bandwidth, restore time, eviction, data integrity and cost. NVMe is not automatically suitable as a hot KV tier; it may worsen foreground latency.
+4. **Separate ATOM/vLLM path.** [ATOM #890](https://github.com/ROCm/ATOM/pull/890) remains a vLLM plugin recipe using LMCache; it is not the SGLang integration. Published trace numbers were MiniMax-M2.5 on 2× MI300X, not Inkling-2-Mini on one card. Keep it as a sequential fallback/comparison lane only.
+5. **Hash/key determinism.** Where the pinned LMCache/ATOM path relies on Python's process-randomized hash, set `PYTHONHASHSEED=0` **before** starting the LMCache server, SGLang/vLLM workers and relevant clients. The ATOM recipe sets it when LMCache is enabled. Do not assume it is universally required by every SGLang backend; inspect the pinned path. In all cases require a cross-process identical-prefix key-consistency self-test and measured cache-hit verification after restart.
+6. **Recovery.** Test cold-start, warm restart, LMCache server loss/reconnect, DRAM pressure, NVMe unavailability, partial cache writes, corrupt/stale cache entries and fallback to recomputation. Cache failure must never return wrong KV or silently corrupt output.
+
+Published LMCache/ATOM benefits are motivation for an experiment, not a promised multiplier. Measure on this model, exact hardware, exact agent traces and actual cache tier. Cache hit rate, avoided prefill, cache-read bandwidth and committed output throughput remain separate counters.
 
 ### Context-aware scheduling
 
@@ -104,6 +108,14 @@ Cache hit rate is not output throughput. Report cache reads, avoided prefill, ca
 - Maintain stable session affinity and cache locality across agent turns. Use a session ID and cache/backend identity in the request receipt. A routing policy must respect tool-loop continuity and may not move a live stateful session to a backend without a safe handoff. Implement this as part of the one canonical inference-admission scheduler; do not install a competing session router/SAAR scheduler that bypasses the agent shell's budgets, leases or observability.
 - Implement admission/backpressure using prefill queue depth, decode TPOT, HBM/KV pressure, cache hit/eviction and output goodput. When prefill saturation is detected, stop admitting additional heavy-prefill requests and drain fairly. Use a hysteresis-based prefill-saturation circuit breaker: when the prefill queue grows while decode TPOT/output goodput degrades, pause admission of new heavy-prefill work, drain the queue, then resume only after the measured recovery threshold is met. Record every trip, duration and admission decision.
 - Keep agent-task scheduling distinct from GPU request admission. Many logical agents may wait on tools/tests; only a measured bounded set of requests may decode on the one GPU.
+
+- Maintain **logical context classes** inside the one canonical scheduler: short 8K–32K, medium 32K–128K and heavy 128K+ are initial bins to validate. Do not launch separate model replicas/pools on the same GPU. Use explicit class budgets, max concurrent heavy-prefill requests, queue-age fairness and reserved decode capacity; tune thresholds from Inkling traces, not from unrelated model results.
+- The scheduler must use both actual uncached prefill tokens and total context length; cached prefix tokens lower work but do not make a long context free.
+- A circuit breaker must use hysteresis and measured signals: prefill queue depth/age, decode TPOT/ITL, output goodput, HBM/KV pressure and evictions. Pause new heavy-prefill admissions when queue growth coincides with decode degradation; drain fairly and resume only after recovery. Record each trip/recovery and prove it does not oscillate or starve heavy work indefinitely.
+- Reference material for the **vLLM fallback only**: current vLLM has `long_prefill_token_threshold`, adaptive thresholding, `max_num_queued_reqs` and `max_num_queued_tokens`; PR [vLLM #49445](https://github.com/vllm-project/vllm/pull/49445) adds early queue admission caps. These are vLLM controls, not SGLang flags. Some proposed names such as `max_num_partial_prefills` / `max_long_partial_prefills` are version-dependent and were not found in the current `vllm/config/scheduler.py`; verify the pinned release before prescribing them. Never transplant vLLM scheduler code/flags into SGLang.
+- Preserve session continuity using a stable session ID, cache identity, active tool-loop state, context portability and explicit handoff economics. [Semantic Router SAAR #1989](https://github.com/vllm-project/semantic-router/pull/1989) is a useful design/reference implementation for tool-loop hard locks, cache-aware switch cost and session decision traces. Reuse its policy concepts behind the **existing canonical inference-admission boundary**; do not install another scheduler/router that bypasses Task 001 budgets, leases or observability.
+- [Aibrix #2765](https://github.com/vllm-project/aibrix/pull/2765) fixes an atomic Redis `SET NX` initial claim for multi-gateway session affinity. This is relevant only if a future multi-replica gateway is introduced; it is not required for one local MI300X serving process. Do not add Redis solely for the current single-card profile.
+- Logical agent queues, active inference requests and active decode streams remain distinct counters. Tool/CI-waiting agents do not consume decode slots.
 
 ### Process-level prefill/decode split
 
@@ -123,6 +135,9 @@ True physical prefill/decode disaggregation is out of scope on one physical GPU.
 - AITER/FlyDSL/CK/Triton candidates for the exact NVFP4/MXFP8/Mini shapes. Do not enable a faster attention backend solely from a throughput result: run long-soak and task-level quality checks for output degeneration, repeated-token/punctuation collapse, NaNs, invalid expert IDs and tool-call corruption at every intended concurrency.
 - The gfx942 upstream candidates in Section 3, only after matching shape and test-path analysis.
 - Supported ROCm graph capture and graph bucket tuning.
+- Runtime output-integrity watchdog (separate from the post-hoc evaluator): inspect streaming text/reasoning/tool output for sustained repeated n-grams, repeated punctuation, degenerate token distributions when logprobs are available, malformed structured tool calls and repeated identical tool actions. Use task/channel-aware thresholds to avoid false positives on source code, JSON, tables and legitimate repeated syntax.
+- On a confirmed integrity violation: cancel the generation; mark the attempt failed and its text uncommitted; retain hashes, trace, model/backend/config identity and detector reason; quarantine the exact model/runtime/kernel/attention/KV profile that produced it; permit at most a bounded retry through a previously qualified safe profile if session state is portable. Otherwise fail closed and escalate. Never silently concatenate corrupt partial output or retry forever.
+- Reasoning-loop detection should use bounded sliding token n-grams/repeated-span checks and tool-cycle signatures (same normalized tool + arguments + unchanged relevant state). It must coordinate with task budgets, max-turn limits and the durable halt/cancel path.
 - Radix/HiCache and session affinity when cache-pressure evidence supports them.
 
 **P2 — optional comparisons**
@@ -168,6 +183,9 @@ No GPU launch, model download, public endpoint, paid provider or external spend 
 - The SGLang-on-gfx942 compatibility verdict is explicit: SUPPORTED, SUPPORTED_WITH_PINNED_PATCHES or BLOCKED_UNQUALIFIED.
 - If supported, a reproducible one-MI300X SGLang image/launcher and capability-gated profile are validated; if not, an owner-reviewed alternative-engine recommendation is delivered.
 - Numerical and task-level quality tests cover the exact Mini loop, router, attention, NVFP4/MXFP8 experts, tool calling and DSpark paths.
+- Streaming output-integrity and reasoning/tool-loop watchdogs have false-positive/false-negative evaluation, bounded cancellation, attempt accounting, profile quarantine and safe fallback receipts.
+- SGLang LMCache MP and HiCache are measured as separate host-DRAM cache candidates; LMCache NVMe persistence is promoted only if restore/queue latency and accepted-work results beat DRAM-only.
+- Session continuity and cache-affinity rules are implemented within the canonical admission authority; no second scheduler/router is required.
 - Continuous batching, context-aware admission, Radix caching and prefill fairness have reproducible measurements.
 - DSpark is enabled only with the pinned SGLang CLI and measured acceptance/verification overhead.
 - Any HiCache, LMCache, AITER, FlyDSL, CK, Triton or llama.cpp optimization has exact compatibility evidence, rollback and independent quality/performance receipts.
