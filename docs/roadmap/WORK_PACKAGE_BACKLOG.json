@@ -22,7 +22,15 @@
     "skill_promotion_requires_repeated_evidence": true,
     "append_only_decision_and_evidence_ledger": true,
     "no_agent_signing_or_live_financial_authority": true,
-    "component_promotion_requires_reproducible_quality_cost_evidence": true
+    "component_promotion_requires_reproducible_quality_cost_evidence": true,
+    "reusable_code_primitives_require_dependency_closure_and_test_evidence": true,
+    "cache_aware_scheduling_requires_matched_workload_measurement": true,
+    "context_compaction_must_preserve_prefix_and_protected_policy_state": true,
+    "external_agent_cards_and_capabilities_require_authentication_and_revocation": true,
+    "adaptive_workflow_skips_cannot_bypass_hard_quality_or_security_gates": true,
+    "memory_transitions_require_coverage_preservation_and_faithfulness_checks": true,
+    "model_routing_requires_sealed_holdout_and_cost_quality_evidence": true,
+    "hermetic_task_test_environments_required": true
   },
   "work_packages": [
     {
@@ -784,6 +792,235 @@
         "Quality, latency and cost per accepted result reported",
         "Independent evaluation and rollback plan provided"
       ]
+    },
+    {
+      "id": "INF-033",
+      "title": "Agent-native reusable code primitive registry and adaptation pipeline",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-014",
+        "INF-015",
+        "INF-018"
+      ],
+      "deliverables": [
+        "Versioned primitive records with typed interface contracts, dependency closures, license/provenance, tests, supported runtimes and permissions",
+        "Search and retrieval of task-relevant primitives before broad repository reads or new implementation",
+        "Sandboxed adaptation/installation flow with cross-component contract checks and test receipts"
+      ],
+      "acceptance": [
+        "Primitive cannot be activated without provenance, compatibility, license and dependency metadata",
+        "Adaptation is preferred over blind vendoring; original upstream code is not copied without license review",
+        "Every primitive passes target-repository contract, test and security checks",
+        "Studious Pancake remains canonical for its strategy/evidence/execution owners",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-034",
+      "title": "Prefix-cache-aware agent session scheduling and KV reuse",
+      "owner_role": "scheduler-distributed",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005",
+        "INF-010",
+        "INF-016"
+      ],
+      "deliverables": [
+        "Session affinity and admission policy using exact prefix/cache identity, active KV residency and estimated reuse value",
+        "KV-aware scheduling and eviction measurements under long-lived coding-agent traces",
+        "Separate accounting for cached input, uncached prefill, KV reuse/eviction/recompute, queueing and accepted-task latency"
+      ],
+      "acceptance": [
+        "Cache-affinity routing is benchmarked against non-affinity routing on identical task traces",
+        "No cross-user or cross-tenant cache reuse is permitted without explicit security and identity isolation",
+        "Cache hit rate alone is not used as a quality or cost proxy",
+        "Output TPS, cache-read TPS, uncached prefill and total cost remain distinct",
+        "Policy retains fair scheduling and bounded starvation for evaluation/control-plane sessions",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-035",
+      "title": "Asynchronous progressive context compaction and long-horizon evaluation",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-016",
+        "INF-026",
+        "INF-029"
+      ],
+      "deliverables": [
+        "Persistent multi-turn repository-evolution evaluation set that naturally grows context across dependent tasks",
+        "Background progressive compaction with indexed source-backed segments and an intact recent execution tail",
+        "Compaction comparison capturing quality, cost, foreground stalls, prefix-cache continuity and safety-constraint preservation"
+      ],
+      "acceptance": [
+        "Compaction is compared against no-compaction and synchronous-compaction baselines",
+        "Summaries preserve artifact/source hashes, task state, dependencies and unresolved issues",
+        "Protected constraints and permissions remain outside compactable context",
+        "Compaction tests include repeated events and subsequent tasks that need old details",
+        "Cache effects and foreground latency are measured, not assumed",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-036",
+      "title": "External agent identity, capability binding and A2A protocol security",
+      "owner_role": "security-reliability",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-018",
+        "INF-029",
+        "INF-031"
+      ],
+      "deliverables": [
+        "Internal worker identity and capability credentials issued by the control plane",
+        "Optional A2A AgentCard verification, TLS/JWS authentication, scoped grants, revocation and endpoint validation",
+        "Protocol threat model and A2ASecBench-inspired conformance/security suite"
+      ],
+      "acceptance": [
+        "Internal worker identity does not depend on blockchain registration",
+        "Spoofed cards, capability cloaking, SSRF, artifact-triggered script injection, delegation cycles and task flooding are tested",
+        "External grants are scoped, expiring, revocable and cannot escalate local privileges",
+        "No on-chain identity/reputation integration is required for internal workers",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-037",
+      "title": "Counterfactual contribution measurement and evidence-gated workflow skipping",
+      "owner_role": "evaluation",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-016",
+        "INF-028",
+        "INF-029"
+      ],
+      "deliverables": [
+        "Paired leave-one-role/agent-out and component-skip experiments on frozen coding tasks",
+        "Measured marginal contribution of planner, implementer, reviewer, specialist and tools",
+        "Optional-stage policy that skips only redundant low-risk work when deterministic evidence permits"
+      ],
+      "acceptance": [
+        "Contribution estimates use matched task, model, context, budget and evaluator controls",
+        "Role attribution distinguishes correlation from causal contribution and records uncertainty",
+        "Critical tests, security gates, protected evaluation and required reviews cannot be skipped by an LLM",
+        "Stage skipping is compared against the full workflow for quality, regressions, cost and latency",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-038",
+      "title": "Hermetic task sandbox, local CI replay and artifact supply-chain verification",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-013",
+        "INF-015",
+        "INF-018"
+      ],
+      "deliverables": [
+        "Disposable, non-privileged per-task test environments with pinned images, dependencies and scoped writable paths",
+        "Optional local GitHub Actions replay using nektos/act for supported workflows, plus canonical remote CI",
+        "Artifact/plugin SBOM, digest, license, source provenance and signature/attestation checks"
+      ],
+      "acceptance": [
+        "Concurrent workers cannot contaminate each other's build/test caches or protected evaluator files",
+        "Local CI differences from hosted GitHub runners are documented and remote CI remains authoritative",
+        "Untrusted artifacts are scanned before execution or installation",
+        "Tests are reproducible from a clean checkout and pinned environment",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-039",
+      "title": "Trustworthy memory-transition verification and delayed consolidation",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-025",
+        "INF-027",
+        "INF-028"
+      ],
+      "deliverables": [
+        "Memory Transition Verifier checking coverage, preservation and faithfulness before durable memory updates",
+        "Candidate memory buffer with delayed promotion, source attribution and deduplication",
+        "Regression set for false memory insertion, omission, contradiction, stale facts and retrieval attribution"
+      ],
+      "acceptance": [
+        "Every durable memory write carries source, author, timestamps, provenance and artifact references",
+        "Memory transitions cannot silently drop a protected fact or invent unsupported content",
+        "Conflicting facts are retained as unresolved until evidence-policy resolution",
+        "Memory promotion is reversible and evaluator-approved",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-040",
+      "title": "Quality-cost model routing and deterministic fast-path policy",
+      "owner_role": "scheduler-distributed",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002",
+        "INF-005",
+        "INF-015",
+        "INF-023"
+      ],
+      "deliverables": [
+        "Task-class router that prefers deterministic tools for mechanical work and chooses a model/runtime by measured quality, latency, context needs and cost",
+        "Escalation policy from low-cost route to stronger route after uncertainty, failed tests or reviewer disagreement",
+        "Model residency and cache-aware batching policy that avoids expensive weight swapping on a single accelerator"
+      ],
+      "acceptance": [
+        "Routing policy is trained/tuned only on development tasks and evaluated on sealed holdouts",
+        "A stronger model is selected only when expected quality gain exceeds measured compute/latency cost",
+        "Single-GPU deployment does not thrash model weights or destroy reusable KV state",
+        "Failed or low-confidence route decisions leave a durable reason and bounded escalation count",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
     }
   ],
   "strategy_extensions": {
@@ -795,6 +1032,12 @@
     "memory_integrity": "Protected constraints outside lossy context compaction; provenance-tiered conflicts",
     "economics": "Hierarchical budgets and measured marginal accepted-task yield",
     "observability": "Causal traces linked to append-only events and replayable artifacts",
-    "domain": "DeFi threat-specific adversarial testing; no autonomous signing or live-trading authority"
+    "domain": "DeFi threat-specific adversarial testing; no autonomous signing or live-trading authority",
+    "token_economics": "Cache-aware context and KV scheduling; stable prefixes; asynchronous progressive compaction; cost per accepted task rather than prompt length alone",
+    "code_reuse": "Typed, provenance-bearing, tested reusable code primitives with dependency closures and sandboxed adaptation",
+    "quality_efficiency": "Counterfactual contribution measurement and evidence-gated skipping of optional redundant workflow stages",
+    "memory_reliability": "Memory-transition verification for coverage, preservation and faithfulness before consolidation",
+    "interoperability_security": "Authenticated agent identity, capability binding, grant revocation and A2A protocol security tests",
+    "execution_reproducibility": "Hermetic worker sandboxes, local workflow replay plus authoritative remote CI, and artifact supply-chain verification"
   }
 }
