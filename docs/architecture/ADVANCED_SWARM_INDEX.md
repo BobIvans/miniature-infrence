@@ -14,6 +14,12 @@ This document set deepens the strategy pack into operational contracts. It delib
 | [Causal Tracing and Replay](../observability/CAUSAL_TRACING_AND_REPLAY.md) | Agent causality, audit events, telemetry privacy and reproducible replay |
 | [External Repository Evidence Ledger](../integrations/EXTERNAL_REPOSITORY_EVIDENCE_LEDGER.md) | What to reuse, what to benchmark, what to defer and what not to trust as evidence |
 
+| [Reusable Code Primitive Registry](CODE_PRIMITIVE_REGISTRY.md) | Tested executable building blocks with contracts, dependency closures and provenance |
+| [Cache-Aware Agent Execution](../operations/CACHE_AWARE_AGENT_EXECUTION.md) | Prefix/KV-aware scheduling, progressive tool disclosure and asynchronous compaction |
+| [Counterfactual Agent Contribution](../evaluation/COUNTERFACTUAL_AGENT_CONTRIBUTION.md) | Measure marginal role value and safely gate optional stages |
+| [External Agent Interoperability Security](../security/AGENT_INTEROPERABILITY_THREAT_MODEL.md) | Internal identity, A2A capabilities, grants, revocation and protocol attacks |
+| [Hermetic Testing and Supply Chain](../operations/HERMETIC_TEST_AND_SUPPLY_CHAIN.md) | Isolated test sandboxes, local CI replay and artifact/plugin provenance |
+
 ## Architectural rule
 
 The model may propose goals, plans, skills and candidate harness changes. Deterministic services and human policy own admission, permissions, budgets, evaluation, merge and sensitive actions. A probabilistic agent never grants itself authority.
@@ -28,8 +34,3 @@ The model may propose goals, plans, skills and candidate harness changes. Determ
 6. Only then add skill/harness evolution and DeFi-specific specialist workflows.
 
 No document in this set deploys a service, downloads a model, starts a cloud GPU, spends credits, changes Studious Pancake or grants financial execution permission.
-| [Reusable Code Primitive Registry](CODE_PRIMITIVE_REGISTRY.md) | Tested executable building blocks with contracts, dependency closures and provenance |
-| [Cache-Aware Agent Execution](../operations/CACHE_AWARE_AGENT_EXECUTION.md) | Prefix/KV-aware scheduling, progressive tool disclosure and asynchronous compaction |
-| [Counterfactual Agent Contribution](../evaluation/COUNTERFACTUAL_AGENT_CONTRIBUTION.md) | Measure marginal role value and safely gate optional stages |
-| [External Agent Interoperability Security](../security/AGENT_INTEROPERABILITY_THREAT_MODEL.md) | Internal identity, A2A capabilities, grants, revocation and protocol attacks |
-| [Hermetic Testing and Supply Chain](../operations/HERMETIC_TEST_AND_SUPPLY_CHAIN.md) | Isolated test sandboxes, local CI replay and artifact/plugin provenance |
