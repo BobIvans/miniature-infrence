@@ -125,3 +125,14 @@ The review did not independently verify maintained primary implementations or re
 - automatic production-grade "no-glue" composition from repository-to-skill converters.
 
 These remain prompts for further research, not requirements or measured gains.
+
+## 9. Formal verification and evaluator test quality
+
+| Reference | What was verified | Decision |
+|---|---|---|
+| [tlaplus/tlaplus](https://github.com/tlaplus/tlaplus) | Official MIT-licensed TLA+ tools repository; TLC is the explicit-state model checker for TLA+ specifications | Use TLC to model-check bounded control-plane protocols. Do not claim model checking proves the whole implementation; pair it with runtime conformance and fault-injection tests. |
+| [TestSuiteBench](https://arxiv.org/abs/2610.13065) | 2026 study of repository-scale test-suite generation with structured specs, reference implementations and mutated variants; reports that evaluated agents struggled to produce strong test suites | Add evaluator-owned mutation testing; do not treat agent-generated tests or line coverage as sufficient validation. |
+| [SWE-Mutation](https://aclanthology.org/2026.findings-acl.1976/) | 2026 benchmark of LLM-generated tests against systematically mutated solutions | Use mutation-based test adequacy as an evaluation dimension; adapt its fault classes to our languages and domains. |
+| [Test coverage analysis of agentic pull requests](https://people.cs.gmu.edu/~winglam/publications/2026/DipongkorETAL26.pdf) | Empirical study of changed-line coverage in agent-generated pull requests; highlights untested changes and weak error-path coverage | Require coverage of changed executable lines, error paths and protected invariants, not only a green suite. |
+
+TLA+ models, mutation operators and hidden test cases are evaluator-owned. The implementation agent must not edit the evaluator or choose only the mutants it can kill.
