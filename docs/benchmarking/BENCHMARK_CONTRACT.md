@@ -1,4 +1,5 @@
-> **CURRENT HARDWARE SCOPE (2026-11-29).** Active benchmark campaigns use exactly one physical MI300X (gfx942). Full DeepSeek 1017 TP1 is BLOCKED_UNQUALIFIED until proven. The 500M output-token/hour goal is an unqualified research target. Never report multi-GPU normalized, total-token, cached-input or speculative-draft counters as single-card committed output.
+> **CURRENT HARDWARE SCOPE (2026-11-29).** Active benchmark campaigns target exactly one physical MI300X (gfx942) and `thinkingmachines/Inkling-2-Mini`. The exact SGLang/Mini/gfx942 profile is BLOCKED_UNQUALIFIED until proven. The active stretch target is 30M committed output tokens/hour (8,333.33 output TPS), UNQUALIFIED. Never report multi-GPU-normalized, total-token, cached-input or rejected speculative-draft counters as committed single-card output.
+
 
 # Benchmark Contract
 
@@ -62,7 +63,7 @@ Run at least these classes:
 2. **Throughput sweep:** concurrency sweep from low to saturation; report output TPS and total TPS separately.
 3. **AgentX-style replay:** preserve arrival timing, context length, tool gaps, prefix reuse and burstiness.
 4. **Repository coding replay:** real, pinned Studious Pancake tasks with deterministic test suites; output code and task success are scored.
-5. **Long-context matrix:** populated context buckets at 300K, 400K, 500K, 700K and 1M tokens; vary distribution and report actual populated length, not only max-model-len.
+5. **Context-length matrix:** populated context buckets at 8K, 16K, 32K, 64K, 128K, 256K, 512K and (only where safe) 1M tokens; vary distribution and report actual populated length, not only max-model-len. Treat 8K–32K as a likely short/high-throughput class and 128K+ as a heavy class to measure, not a permanent admission policy.
 6. **Mixed agent population:** mix active coding, research, reviewers, tool-waiting sessions and dormant sessions.
 7. **Memory pressure:** HBM-only, host-offload, shared-DRAM cache and cold-resume experiments.
 8. **Soak/recovery:** sustained run, controlled process restart, worker interruption, provider interruption and cache rebuild.
@@ -116,16 +117,17 @@ Use peak results for research exploration, never as the production headline. The
 
 ## 8. Target math
 
-| Output tokens/hour | Required output TPS |
+| Output tokens/hour | Required committed output TPS |
 |---:|---:|
+| 5,000,000 | 1,388.9 |
+| 10,000,000 | 2,777.8 |
 | 20,000,000 | 5,555.6 |
-| 100,000,000 | 27,777.8 |
-| 300,000,000 | 83,333.3 |
-| 500,000,000 | 138,888.9 |
-| 1,200,000,000 | 333,333.3 |
-| 2,000,000,000 | 555,555.6 |
+| **30,000,000 (active stretch target)** | **8,333.3** |
+| 40,000,000 | 11,111.1 |
+| 50,000,000 | 13,888.9 |
 
 These are arithmetic requirements, not expected throughput. For per-agent stream rate r, continuously decoding streams are target_output_tps / r. If decode duty cycle is d, admitted session capacity is approximately target_output_tps / (r × d), before queueing and safety headroom.
+
 
 ## 9. Cost accounting
 
@@ -188,29 +190,23 @@ A passing test suite is not adequate merely because all tests pass. Mutations sh
 A TLC pass applies to the bounded formal model and stated assumptions; it is not proof of the complete runtime. Pair formal specifications with runtime conformance tests, concurrent stress tests and failure injection.
 
 
-## 14. DeepSeek V4.1-Flash-1017 dual-SKU identity and hardware-scope gate
+## 14. Inkling-2-Mini identity and MI300X/gfx942 qualification gate
 
-For results claimed against the target deployment, the exact model identifier is `deepseek-ai/DeepSeek-V4.1-Flash-1017` (FP8 1017 weight update). Record the immutable model revision, every checkpoint shard digest, model config, tokenizer and processor revisions. The older `deepseek-ai/DeepSeek-V4.1-Flash` FP8 0909 checkpoint is a distinct artifact: its numbers may be retained as a historical/control comparison, but must never be relabelled as 1017 results.
+For results claimed against the active target, the exact model ID is `thinkingmachines/Inkling-2-Mini`. Record immutable revision, checkpoint/shard digests, config, tokenizer, processor and chat-template revisions. The documented model uses mixed NVFP4/MXFP8 routed experts; do not relabel MXFP4, generic Q4 or a third-party GGUF as the exact HF checkpoint.
 
-The same inference-factory codebase must support two separate hardware profiles:
+The current official SGLang Mini cookbook lists MI350X/MI355X (gfx950) for AMD and states that other ROCm GPUs refuse at launch. SGLang #52751 is Mini on gfx950; #53100 is Inkling-2-Small on gfx942. These do not establish Mini on MI300X. A target run is blocked until an exact pinned one-card gfx942 profile passes launch, numerical and task-quality tests.
 
-| SKU | Architecture | Reference TP | Physical GPUs | Key profile constraints |
-|---|---|---:|---:|---|
-| MI300X | gfx942 | TP4 | 4 | Engram pinned-host offload; Triton MXFP4 experts (no FP4 MFMA); FULL_DECODE_ONLY graphs; breakable off; eager prefill |
-| MI355X | gfx950 | TP2 | 2 | Engram pinned-host offload; gfx950 AITER/CK/Triton capability profile; supported breakable-graph path |
+Every Inkling-2-Mini run must record:
+- exact model/tokenizer/processor/config revisions and file hashes;
+- NVFP4/MXFP8 layer map and backend/kernel path for each expert class;
+- loop pass count (three-pass reference), loop KV/cache settings and any non-default loop changes;
+- DSpark algorithm, draft count, acceptance distribution, accepted/rejected drafts and verifier overhead;
+- runtime and engine SHA, container digest, ROCm/driver/compiler, SGLang/vLLM/llama.cpp fork and all kernel commits;
+- one physical MI300X/gfx942 identity, HBM bytes, CPU/RAM/NUMA/PCIe/NVMe topology, clocks and temperature where exposed;
+- attention backend, router, expert GEMM, loop-mixing and graph-capture settings;
+- actual context-length distribution, prefill chunk size, concurrency, cache identity, Radix/HiCache/LMCache configuration;
+- model-resident HBM, workspace/graph/allocator, loop state, KV pool, host cache and all offload buffers.
 
-The current vLLM recipe states MI300X TP2 has negative available KV-cache memory and does not offer that profile. MI355X TP4 is an alternative; MI355X TP1 is experimental. A complete one-physical-GPU 1017 serving profile is not established by the current AMD recipe on either SKU.
+A valid 30M/hour headline requires **8,333.33 committed output tokens/sec sustained** from exactly one physical MI300X. The headline includes committed reasoning and code output, with code/reasoning reported as separate subsets. It excludes input, cache reads, prefill, rejected drafts and tool payload bytes. It is not established by MI350X/MI355X, 8× MI300X, TP4/EP4, a multi-GPU-normalized figure, a short peak burst or simulated DSpark acceptance.
 
-For every 1017 run, record separately:
-
-- Model/checkpoint bytes, model-resident HBM, Engram offload, DSpark state, vision encoder/aligner, scale tensors, indexer buffers, graph/workspace memory, global KV, indexer KV and SWA replay.
-- Actual device-reported HBM bytes and units (GB vs GiB); do not copy rounded marketing/recipe units into the device memory ledger without checking.
-- Exact vLLM, ROCm, driver, AITER and container versions/digests, plus the full serving command and environment.
-- Hardware profile: MI300X/gfx942 or MI355X/gfx950, physical GPU count, TP size, topology, graph mode and expert/attention kernel family.
-- Text-only (`--language-model-only`) vs multimodal profile. They are separate workloads and cannot share a headline result.
-- Native DSpark configuration and draft/accepted/rejected counters. DeepSeek V4.1-Flash-1017 uses DSpark; do not assume legacy MTP/EAGLE/DFlash compatibility. Count only committed output tokens.
-- TP size and actual physical GPU count. Report MI300X TP4 and MI355X TP2 reference qualifications separately from TP1 experiments.
-
-MI300X-specific graph and kernel workarounds must not be forced onto MI355X; gfx950-only kernel/mono flags must not be enabled on MI300X without a separate gfx942 qualification.
-
-A 500M committed-output-token/hour headline requires at least 138,888.9 committed output tokens/sec from one explicitly declared physical scope. The claim is not established by total-token TPS, cached-input TPS, accepted synthetic drafts, multi-GPU normalized TPS or a TP2/TP4 benchmark.
+The previous DeepSeek 500M/hour and 300M code-output/hour targets are historical/superseded for this campaign. The 300M aggregate coding-token budget is unrelated to inference throughput.
