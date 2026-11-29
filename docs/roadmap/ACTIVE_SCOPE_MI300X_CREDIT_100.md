@@ -19,7 +19,7 @@ The 300M coding-token allowance described in the budget playbook is an aggregate
 
 1. **Task 001 — Universal Agent Shell.** Local-only. Build the goal/task authority, durable ledger, bounded DAG, worker capability registry, leases/fencing, isolated worktrees, ChangeIntent, integration gate, independent evaluator, hierarchical budgets, generic inference-admission contract, telemetry, crash recovery and mock scale harness. No GPU, cloud, model download or paid inference.
 2. **Task 002 — Inkling-2-Mini Single-MI300X Inference Factory.** First establish the precise model/runtime compatibility matrix. SGLang is preferred, but official Mini AMD instructions currently list MI350X/MI355X (gfx950), not MI300X (gfx942). Do not presume gfx942 support from an Inkling-2-Small PR. Any GPU experiment needs prospective owner approval.
-3. **Evidence-first optimization.** Workload replay, SGLang Radix/HiCache (if supported), DSpark, context-aware admission, chunked prefill, kernel/graph tuning and optional engine comparisons. Every change is a matched ablation with correctness, quality, latency, throughput and cost receipts.
+3. **Evidence-first optimization.** Workload replay, SGLang Radix/HiCache, conditional SGLang LMCache multi-process host-DRAM offload, DSpark, context-aware admission, chunked prefill, session/cache affinity, streaming output-integrity safeguards and profile-qualified kernel/graph tuning. Every change is a matched ablation with correctness, quality, latency, throughput and cost receipts.
 4. **Promotion.** Promote only independently reproduced improvements that meet correctness, model-quality, safety, reliability, latency and budget gates.
 
 ## Model and serving truth
@@ -43,17 +43,20 @@ The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not 
 
 ### Conditional experiments
 - HiCache host-DRAM L2 only after measured KV eviction or repeated prefill is the bottleneck.
-- LMCache + ATOM only as a separate vLLM-plugin lane if Inkling Mini ROCm support is established; its published two-MI300X MiniMax result is not single-card Inkling evidence.
+- LMCache's SGLang Unified Radix Cache integration (SGLang #38652 + LMCache #4828) may be tested in multi-process standalone-server mode only, after exact ROCm/gfx942 qualification; CPU DRAM first, filesystem/NVMe as a colder tier only if measured.
+- ATOM's LMCache plugin remains a separate vLLM-only comparison lane; its published two-MI300X MiniMax result is not single-card Inkling evidence.
+- `PYTHONHASHSEED=0` is set before process launch only where the pinned cache path requires it, and every cache configuration must pass cross-process key-consistency and real-hit tests.
 - llama.cpp/ROCmFPX as a sequential alternative; pin the Inkling Mini `mix()` optimization and the merged gfx942 NVFP4 scale fix, then reproduce all backend-op and task-quality tests.
 - Same-card process-level prefill/decode separation only if profile evidence justifies the extra process/memory/KV transfer complexity.
 
 ### Parked / prohibited by default
 - MI350X/MI355X rental, multiple MI300X cards, TP/EP/DP multi-GPU or per-GPU-normalized results.
-- Multi-node Mooncake, RDMA/CXL, remote HBM and NVMe L3.
+- Multi-node Mooncake, RDMA/CXL, remote HBM and hot/active NVMe KV tiers. A colder LMCache filesystem/NVMe persistence experiment remains conditional, after DRAM-only qualification and owner approval.
 - Multiple serving engines sharing one GPU at once.
 - Blindly applying SGLang Small-specific patches to Mini.
 - Treating MXFP4 kernels as NVFP4 support.
 - Unvalidated quantization, reducing loop passes, skipping reasoning or speculative-acceptance simulations as real output.
+- Serving output without the streaming integrity watchdog, bounded cancellation, profile-scoped quarantine and independent quality gates.
 - GPU experiments without explicit per-run budget authorization.
 
 ## Agent-scale architecture rule
