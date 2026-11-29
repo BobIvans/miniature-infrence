@@ -10,7 +10,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 2. **[Task 002 — Single-MI300X Credit-Optimized Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. Establish a pinned one-card ROCm serving lane and a truthful exact-1017 feasibility verdict.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
 4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Full 1017 TP1 is BLOCKED_UNQUALIFIED by default.
-5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058 onward; all dependencies validated.
+5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-078; the dependency DAG is validated.
 6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
 7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.
 
@@ -68,3 +68,5 @@ This branch is documentation and task re-scoping only. No runtime implementation
 
 
 6. [Agent shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A, OpenTelemetry and the single-authority rule.
+
+- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — reproducible workload replay, bottleneck attribution, accepted coding work and strategy/repository capability governance.
