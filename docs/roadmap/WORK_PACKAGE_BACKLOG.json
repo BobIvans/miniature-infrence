@@ -40,30 +40,34 @@
     "speculative_draft_tokens_excluded_from_committed_output": true,
     "adaptive_verification_requires_exact_rocm_qualification": true,
     "offloaded_memory_never_counted_as_local_hbm": true,
-    "one_gpu_tp1_remains_unverified_until_independent_sustained_test": true
+    "one_gpu_tp1_remains_unverified_until_independent_sustained_test": true,
+    "dual_sku_same_codebase_required": true,
+    "per_architecture_kernel_and_graph_profile_required": true,
+    "mi300x_1017_reference_requires_tp4": true,
+    "mi355x_1017_reference_requires_tp2": true,
+    "single_gpu_full_1017_requires_separate_proof": true,
+    "amd_developer_cloud_100_credit_is_mi300x_only": true
   },
   "work_packages": [
     {
       "id": "INF-001",
-      "title": "Hardware, model and runtime compatibility dossier",
+      "title": "Dual-SKU hardware, model and runtime compatibility dossier",
       "owner_role": "research",
       "priority": "P0",
       "status": "proposed",
       "depends_on": [],
       "deliverables": [
-        "Exact deepseek-ai/DeepSeek-V4.1-Flash-1017 model revision, config/tokenizer/processor revisions and per-shard hashes.",
-        "Separate FP8 (1017) from FP8 (0909); pin vLLM/ROCm/AITER/container and MI355X gfx950 support evidence.",
-        "Byte-accurate checkpoint, Engram, DSpark, vision, scale, runtime-buffer and KV memory accounting.",
-        "Official TP2 recipe and experimental TP1/TP4 profile compatibility matrix."
+        "Pinned MI300X/gfx942 and MI355X/gfx950 GPU/ROCm/host topology compatibility matrix.",
+        "Exact 1017 model revision, config/tokenizer/processor revisions and per-shard hashes; keep 0909 separate.",
+        "Official MI300X TP4 and MI355X TP2 reference recipes, graph and kernel differences, and TP1 feasibility labels.",
+        "Byte-accurate checkpoint, Engram, DSpark, vision, scale, runtime-buffer and KV accounting for both SKUs."
       ],
       "acceptance": [
-        "1017 model and every artifact hash are recorded; 0909 is never used as a substitute.",
-        "Exact code, model, hardware and configuration provenance recorded.",
-        "Physical HBM bytes and GiB/GB units are verified from the actual device.",
-        "Positive, negative and regression tests included.",
-        "Output-token throughput separated from total-token throughput.",
-        "Quality and cost per useful result reported.",
-        "Independent evaluation and rollback plan provided."
+        "Exact model, hardware, engine, runtime and configuration provenance recorded for both gfx942 and gfx950.",
+        "TP and physical GPU count are explicit; MI300X TP4 and MI355X TP2 are separate profiles.",
+        "Unsupported TP2 on MI300X and unqualified single-GPU profiles are not presented as supported.",
+        "0909 and 1017 are not conflated.",
+        "Output TPS separated from total-token throughput and quality evaluated."
       ]
     },
     {
@@ -117,7 +121,9 @@
         "INF-003"
       ],
       "deliverables": [
-        "Reproducible image, pinned dependencies, health checks and explicit launch profiles."
+        "Pinned ROCm container/runtime launcher supporting gfx942 and gfx950 via capability-specific profiles.",
+        "Profile-specific graph, kernel, offload and environment settings; no global flag assumptions.",
+        "Hardware/ROCm detection, health checks, supported launch manifests and rollback."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -129,7 +135,7 @@
     },
     {
       "id": "INF-005",
-      "title": "Baseline DeepSeek-V4.1-Flash-1017 MI355X serving lane",
+      "title": "Exact 1017 vLLM/AITER baseline on MI300X TP4 and MI355X TP2",
       "owner_role": "runtime",
       "priority": "P0",
       "status": "proposed",
@@ -138,22 +144,22 @@
         "INF-004"
       ],
       "deliverables": [
-        "Pinned vLLM/ROCm/AITER TP2 reference profile using deepseek-ai/DeepSeek-V4.1-Flash-1017 and Engram CPU offload.",
-        "Text-only coding profile plus separate multimodal smoke/benchmark profile.",
-        "Warmup, single-stream, DSpark-disabled/enabled and concurrency measurements.",
-        "Exact model, container, ROCm, vLLM, AITER and tokenizer provenance."
+        "MI300X/gfx942 TP4 reference profile with pinned-host Engram offload, Triton MXFP4 experts, FULL_DECODE_ONLY graph mode and eager prefill.",
+        "MI355X/gfx950 TP2 reference profile with pinned-host Engram offload and exact sparse MLA/indexer KV/AITER settings.",
+        "Separate text-only and multimodal profile validation.",
+        "Exact 1017 checkpoint hashes, warmup, single-stream, concurrency and sustained measurements on each supported reference."
       ],
       "acceptance": [
-        "Exact FP8 (1017) checkpoint is served; FP8 (0909) results are labelled comparison-only.",
-        "Supported MI355X TP2 profile starts and passes text correctness; multimodal path is tested separately.",
-        "Actual flags and versions are pinned; no floating latest/nightly dependency.",
-        "Output TPS, code-output TPS, total TPS, prefill and cache read are distinct.",
-        "Independent evaluator reproduces the baseline receipt."
+        "Exact FP8 (1017) weights run on each reference profile; 0909 is control-only.",
+        "MI300X profile is TP4/four physical GPUs; MI355X profile is TP2/two physical GPUs.",
+        "Same codebase resolves the correct profile from actual gfx architecture and GPU count.",
+        "GPU launch/quality evidence is separately reported; unrun tests are NOT RUN.",
+        "No single-card claim is inferred from TP4/TP2 results."
       ]
     },
     {
       "id": "INF-006",
-      "title": "Exact-1017 engine comparison: vLLM reference vs SGLang/ATOM lanes",
+      "title": "Dual-SKU exact-1017 engine comparison: vLLM reference and qualified alternatives",
       "owner_role": "runtime",
       "priority": "P1",
       "status": "proposed",
@@ -161,10 +167,9 @@
         "INF-005"
       ],
       "deliverables": [
-        "Separate engine lanes with identical 1017 model revision and comparable workload receipts.",
-        "SGLang gfx950 tracker patch/dependency review and opt-in feature matrix.",
-        "ATOM compatibility gate for 1017 architecture, quantization, DSpark, Engram, tokenizer and gfx950.",
-        "Unsupported combinations explicitly marked BLOCKED rather than silently substituted."
+        "Separate vLLM, SGLang and ATOM lanes for each hardware profile only where exact 1017 and gfx support are proven.",
+        "SGLang gfx950 tracker patch/dependency review; gfx942 path requires independent qualification.",
+        "Unsupported engine/model/SKU pairs marked BLOCKED rather than silently substituted."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -176,7 +181,7 @@
     },
     {
       "id": "INF-007",
-      "title": "gfx950 model-specific AITER/CK/Triton/FlyDSL kernel backend ablation",
+      "title": "gfx942/gfx950 model-specific kernel backend ablation",
       "owner_role": "gpu-kernel",
       "priority": "P1",
       "status": "proposed",
@@ -184,10 +189,10 @@
         "INF-005"
       ],
       "deliverables": [
-        "Correctness and end-to-end comparisons of sparse MLA, indexer, MoE, shared expert, GEMM, mHC, RoPE and decode metadata kernels.",
-        "AITER Composable Kernel A8W4 vs Triton/Gluon MXFP4/W4A16 vs FlyDSL candidates for exact workload shapes.",
-        "Upstream PR/dependency ledger with commit, status, measured shape, TP and source receipt.",
-        "Kernel-level and end-to-end results reported separately."
+        "Separate kernel capability matrix and correctness/performance sweeps for MI300X/gfx942 and MI355X/gfx950.",
+        "gfx942 Triton MXFP4 expert path vs gfx950 AITER/CK/Triton candidates.",
+        "Attention/indexer/MoE/GEMM/mHC/decode kernel PR ledger with exact TP/shape/backend and end-to-end evidence.",
+        "Do not port gfx950-only kernels to gfx942 without a port, correctness suite and profile."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -246,7 +251,7 @@
     },
     {
       "id": "INF-010",
-      "title": "1017 batching, prefill/decode scheduling, graph and parallelism matrix",
+      "title": "Dual-SKU batching, graph, prefill/decode scheduling and parallelism matrix",
       "owner_role": "scheduler-distributed",
       "priority": "P1",
       "status": "proposed",
@@ -254,10 +259,9 @@
         "INF-005"
       ],
       "deliverables": [
-        "Continuous batching, chunked prefill, max-num-seqs, batched-token budget and prefill scheduling sweeps.",
-        "Graph-capture sizes accounting for DSpark draft/verify rows and graph memory.",
-        "TP1 experimental, TP2 reference and TP4 comparison profiles; EP/DP/DEP/CP only on matching multi-GPU hardware.",
-        "Separate prefill, decode, mixed-batch, text-only and multimodal profiles."
+        "Separate MI300X FULL_DECODE_ONLY/eager-prefill and MI355X breakable-graph tuning profiles.",
+        "Continuous batching, chunked prefill, max-num-seqs, batched-token budget and graph-capture sweeps per SKU.",
+        "TP4 MI300X and TP2 MI355X reference sweeps; other TP/EP/DP/DEP only on matching physical topologies."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -452,10 +456,9 @@
         "INF-011"
       ],
       "deliverables": [
-        "Reproducible MI355X TP1 load/serve experiment for the exact 1017 checkpoint.",
-        "Engram CPU offload plus selective routed-expert UVA offload candidate; investigate prefetch backend only if exact ROCm/model support is proven.",
-        "Measure actual HBM bytes, pinned host DRAM, NUMA, PCIe traffic, host-memory bandwidth, expert-access stalls, output TPS and quality.",
-        "Compare against the supported MI355X TP2 reference and classify TP1 verdict explicitly."
+        "Reproducible MI355X TP1 load/serve experiment for exact 1017.",
+        "Engram CPU offload plus selective expert offload and host-memory requirements.",
+        "Compare TP1 with MI355X TP2 two-GPU reference; explicitly classify result."
       ],
       "acceptance": [
         "Uses pinned ROCm, vLLM, AITER, model and container revisions.",
@@ -495,7 +498,10 @@
         "INF-049",
         "INF-050",
         "INF-051",
-        "INF-052"
+        "INF-052",
+        "INF-054",
+        "INF-055",
+        "INF-056"
       ],
       "deliverables": [
         "Ablation/interaction runner and sustained single-card versus cluster output-only qualification."
@@ -1150,9 +1156,8 @@
       ],
       "deliverables": [
         "Dependency-aware inventory of vLLM #66587, SGLang #49327 and linked AITER/sgl-amd-mono PRs.",
-        "Exact commit, current merged/open/draft/closed status, prerequisites, feature flags, model revision, TP, context, concurrency and measured gain for every candidate.",
-        "Pinned experimental patch-set manifests that can be rebuilt without changing the last-known-good baseline.",
-        "Checkpoint-identity note distinguishing tracker-linked FP8 (0909) from target FP8 (1017), with the exact-1017 requalification requirement."
+        "Separate gfx950 and gfx942 coverage; current tracker leads are gfx950-centric and must not be assumed portable.",
+        "Exact commit/status/dependency/model/TP/workload/gain ledger and pinned candidate patch sets."
       ],
       "acceptance": [
         "Every source and PR status is refreshed at report time; the two tracker issue bodies' last-update dates are disclosed.",
@@ -1218,7 +1223,7 @@
     },
     {
       "id": "INF-046",
-      "title": "NUMA-aware Engram and selective expert-weight offload qualification",
+      "title": "Per-SKU NUMA-aware Engram and selective expert-weight offload qualification",
       "owner_role": "runtime-memory-cache",
       "priority": "P1",
       "status": "proposed",
@@ -1230,10 +1235,10 @@
         "INF-020"
       ],
       "deliverables": [
-        "Engram pinned-host/UVA placement and WKV/decoder overlap profile.",
-        "Selective routed-expert weight offload via UVA; assess asynchronous prefetch only if ROCm and the exact model path support it.",
-        "NUMA binding, pinned-memory sizing, PCIe traffic, host bandwidth and page-fault/stall measurements.",
-        "TP1 and TP2 comparisons using identical model/workload profiles."
+        "Separate host-memory/NUMA/PCIe layouts for MI300X/gfx942 and MI355X/gfx950.",
+        "Engram pinned-host/UVA placement and WKV/decoder overlap profile on each supported reference.",
+        "Selective routed-expert weight offload for each TP1 feasibility experiment; no assumption one setting works for both.",
+        "Host bandwidth, pinning, transfer and output-quality/performance receipts."
       ],
       "acceptance": [
         "Engram and routed-expert offload are separate configurations and accounting categories.",
@@ -1307,10 +1312,9 @@
         "INF-034"
       ],
       "deliverables": [
-        "Separate agent-task admission from GPU inference-request admission.",
-        "Queue-aware controls for active decode, queued decode, prefill tokens, DSpark rows, KV pressure and latency class.",
-        "Priority/fairness policy reserving capacity for implementation, debugging, review and independent evaluation.",
-        "Mixed populations of active, tool-waiting, test-waiting and suspended sessions."
+        "Separate agent-task admission from GPU inference-request admission for both gfx942 and gfx950.",
+        "Profile-aware active decode/prefill/KV/graph limits and latency classes.",
+        "Common scheduling interface with hardware-specific safe limits and fail-closed profile constraints."
       ],
       "acceptance": [
         "Admitted sessions, active decode streams and queued requests are reported separately.",
@@ -1345,7 +1349,7 @@
     },
     {
       "id": "INF-051",
-      "title": "Versioned 1017 deployment profile and capability compatibility registry",
+      "title": "Versioned dual-SKU 1017 DeploymentProfiles and capability compatibility registry",
       "owner_role": "runtime",
       "priority": "P1",
       "status": "proposed",
@@ -1356,16 +1360,16 @@
         "INF-043"
       ],
       "deliverables": [
-        "Machine-readable profile manifests for exact 1017 MI355X TP2 reference, TP1 experimental, TP4 reference and text-only/multimodal modes.",
-        "Schema validates model revision, GPU count, gfx architecture, ROCm/vLLM/AITER versions, precision, KV formats, Engram/offload, DSpark, graph and kernel feature dependencies.",
-        "Profile renderer produces exact launch command/environment; unsupported flag/backend combinations are rejected.",
-        "Last-known-good profile registry with immutable versions and rollback."
+        "MI300X TP4, MI355X TP2, MI355X TP4 alternative and explicit TP1 experimental/blocked profiles.",
+        "Profile schema validates model/checkpoint, GPU architecture/count, ROCm/vLLM/AITER versions, dtype, KV, Engram, DSpark, graph and kernel feature dependencies.",
+        "Resolver renders exact commands and rejects unsupported gfx942/gfx950 feature combinations."
       ],
       "acceptance": [
-        "A profile cannot be activated without exact model/runtime/hardware compatibility evidence.",
-        "TP1 is labelled experimental until independently qualified; TP2 physical GPU count is explicit.",
-        "0909 cannot satisfy 1017 profile identity.",
-        "Schema validation and negative compatibility tests fail closed on unsupported or missing fields."
+        "MI300X and MI355X profiles are both covered by the same versioned schema and runtime interface.",
+        "TP1 remains unavailable to default profile selection until independently qualified.",
+        "TP2 on MI300X is rejected by current compatibility evidence.",
+        "No unsupported flag/backend combination is accepted.",
+        "Profile selection is reproducible and auditable."
       ]
     },
     {
@@ -1416,7 +1420,8 @@
         "Matched TP2 runs of FP8 (0909) and exact FP8 (1017) on the same MI355X host, ROCm/vLLM/AITER image and serving command where model identity is the only intended change.",
         "Checkpoint revision and all shard hashes, tokenizer/config identity, model load, memory footprint, output/code/reasoning counters and task-quality receipts.",
         "Requalify selected upstream tracker patch sets against exact 1017; keep every run's TP/context/concurrency/DSpark/precision/workload identity attached.",
-        "Separate model-quality delta, output-length delta, throughput delta, latency delta and cost-per-accepted-task delta."
+        "Separate model-quality delta, output-length delta, throughput delta, latency delta and cost-per-accepted-task delta.",
+        "Cross-SKU result matrix for MI300X/gfx942 and MI355X/gfx950; no 0909 data substituted for 1017."
       ],
       "acceptance": [
         "0909 and 1017 are never mixed within a measurement or labelled interchangeably.",
@@ -1424,7 +1429,104 @@
         "Output TPS and code-output TPS are measured separately from total TPS, cache reads and prefill.",
         "Independent evaluator scores both checkpoint variants using the same protected task suite.",
         "Every tracker optimization claimed for 1017 is retested on 1017; old 0909 numbers are not inherited.",
-        "No single-card result is claimed from the TP2 A/B run."
+        "No single-card result is claimed from the TP2 A/B run.",
+        "Direct model A/B and runtime profiles are executed separately on MI300X/gfx942 TP4 and MI355X/gfx950 TP2 when hardware access is available."
+      ]
+    },
+    {
+      "id": "INF-054",
+      "title": "Dual-SKU hardware fingerprint and gfx942/gfx950 capability resolver",
+      "owner_role": "runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001",
+        "INF-003",
+        "INF-004"
+      ],
+      "deliverables": [
+        "Hardware fingerprint for model, GPU count, architecture, actual HBM bytes, ROCm/driver, CPU/NUMA, host DRAM and PCIe topology.",
+        "Typed capability registry for gfx942 and gfx950 covering MFMA/dtypes, kernels, graph modes, offload and supported TP layouts.",
+        "Deterministic resolver returning a validated DeploymentProfile or explicit BLOCKED/UNSUPPORTED reason."
+      ],
+      "acceptance": [
+        "Same codebase correctly distinguishes gfx942 and gfx950 using runtime data rather than guessed SKU labels.",
+        "MI300X TP2 and unsupported feature combinations fail closed.",
+        "Offline fixture tests cover both devices and missing/contradictory capabilities.",
+        "Actual HBM bytes and GB/GiB units are recorded."
+      ]
+    },
+    {
+      "id": "INF-055",
+      "title": "Exact 1017 dual-SKU reference launch qualification: MI300X TP4 and MI355X TP2",
+      "owner_role": "runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005",
+        "INF-053",
+        "INF-054"
+      ],
+      "deliverables": [
+        "Runnable 1017 TP4 profile for four MI300X/gfx942 GPUs.",
+        "Runnable 1017 TP2 profile for two MI355X/gfx950 GPUs.",
+        "Separate text-only and multimodal smoke/evaluation receipts for each profile.",
+        "Matched output/quality/concurrency receipts with exact checkpoint and runtime hashes."
+      ],
+      "acceptance": [
+        "The exact 1017 checkpoint runs; 0909 is not substituted.",
+        "The full physical GPU count is declared for each serving result.",
+        "MI300X graph/kernel workarounds and MI355X graph/kernel capabilities are distinct.",
+        "Any profile not run is marked NOT RUN, not presumed supported."
+      ]
+    },
+    {
+      "id": "INF-056",
+      "title": "Upstream kernel/serving patch intake, minimal backport and provenance pipeline",
+      "owner_role": "gpu-kernel",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-043",
+        "INF-054",
+        "INF-055"
+      ],
+      "deliverables": [
+        "Registry for upstream functions/PRs with repo, commit, license, source symbols, dependency closure and hardware/model support.",
+        "Automation to fetch/inspect pinned candidate patches and prepare minimal local backports without importing whole frameworks.",
+        "Architecture-specific feature flags, tests, rollback and benchmark receipts."
+      ],
+      "acceptance": [
+        "No copied function lacks source attribution, compatible license and pinned dependency closure.",
+        "gfx950-only changes are never activated on gfx942 by default.",
+        "Every backport passes correctness/race/negative tests and exact-1017 benchmark before promotion.",
+        "Last-known-good runtime profile remains reproducible."
+      ]
+    },
+    {
+      "id": "INF-057",
+      "title": "MI300X single-card 1017 TP1 selective offload feasibility",
+      "owner_role": "runtime-memory-cache",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001",
+        "INF-005",
+        "INF-011",
+        "INF-046",
+        "INF-054",
+        "INF-055"
+      ],
+      "deliverables": [
+        "Byte-accurate MI300X single-card model/offload/KV feasibility assessment.",
+        "Engram and selective expert-weight host offload exploration with 240GB-host-memory AMD DevCloud constraints clearly represented.",
+        "Explicit NOT_FEASIBLE/BLOCKED/LOAD_ONLY/CORRECT_BUT_SLOW/SUSTAINED_SUPPORTED verdict."
+      ],
+      "acceptance": [
+        "The experiment does not weaken the supported MI300X TP4 default.",
+        "Memory fit alone does not count as inference qualification.",
+        "Any successful throughput result is measured on one physical MI300X using exact 1017 weights and committed output counters.",
+        "No paid GPU test occurs without explicit budget approval."
       ]
     }
   ],
@@ -1447,16 +1549,33 @@
   },
   "target_profile": {
     "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "model_variant": "FP8 (1017)",
-    "gpu_sku": "AMD Instinct MI355X",
-    "gpu_architecture": "gfx950",
+    "variant": "FP8 (1017)",
     "primary_engine": "vLLM + ROCm + AITER",
-    "comparison_engine": "SGLang (separate lane)",
-    "candidate_engine": "ATOM (only after exact 1017 compatibility proof)",
-    "reference_tensor_parallel_size": 2,
-    "experimental_single_card_tensor_parallel_size": 1,
-    "single_card_status": "experimental_unverified",
-    "checkpoint_0909_policy": "comparison_only; never substitute for an 1017 result"
+    "shared_codebase": true,
+    "hardware_profiles": [
+      {
+        "sku": "AMD Instinct MI300X",
+        "architecture": "gfx942",
+        "hbm_gb": 192,
+        "reference_tp": 4,
+        "physical_gpus": 4,
+        "graph_policy": "FULL_DECODE_ONLY; breakable off; eager prefill",
+        "expert_path": "Triton MXFP4; no FP4 MFMA",
+        "single_gpu": "not supported by current recipe"
+      },
+      {
+        "sku": "AMD Instinct MI355X",
+        "architecture": "gfx950",
+        "hbm_gb": 288,
+        "reference_tp": 2,
+        "physical_gpus": 2,
+        "graph_policy": "gfx950 breakable graph profile",
+        "expert_path": "gfx950 AITER/CK/Triton capabilities",
+        "single_gpu": "TP1 experimental/unverified"
+      }
+    ],
+    "single_codebase_policy": "Use runtime capability detection and per-SKU DeploymentProfiles; never share incompatible graph/kernel/TP flags.",
+    "checkpoint_0909_policy": "historical control only; never substitute for exact 1017 evidence"
   },
   "upstream_trackers": {
     "vllm": "https://github.com/vllm-project/vllm/issues/66587",
@@ -1464,5 +1583,26 @@
     "reviewed_at": "2026-11-29",
     "recheck_linked_pr_status_before_pinning": true,
     "sglang_release_note": "DeepSeek V4.1 Flash is documented in SGLang cookbook but the page states it has not shipped in an SGLang release; use the documented preview Docker path for comparison and pin image digest."
+  },
+  "cloud_credit": {
+    "provider": "AMD Developer Cloud",
+    "grant_usd": 100,
+    "eligible_gpu": "MI300X only",
+    "expiry_days": 30,
+    "instances": [
+      {
+        "gpu_count": 1,
+        "hbm_gb": 192,
+        "host_ram_gb": 240,
+        "purpose": "hardware/platform smoke tests; not full 1017"
+      },
+      {
+        "gpu_count": 8,
+        "hbm_gb": 1536,
+        "host_ram_gb": 1920,
+        "purpose": "TP4 full 1017 validation on four GPUs only if remaining credit and rate allow"
+      }
+    ],
+    "powered_off_still_billed": true
   }
 }
