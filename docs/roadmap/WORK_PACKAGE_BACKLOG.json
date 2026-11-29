@@ -101,13 +101,15 @@
       "deliverables": [
         "Transactional task state and append-only decision/event ledger.",
         "Atomic leases, heartbeats, expiry, fencing generations, idempotency and transactional outbox/inbox.",
-        "Crash recovery and deterministic state reconstruction."
+        "Crash recovery and deterministic state reconstruction.",
+        "Executable formal state model (TLA+/PlusCal or equivalent) for atomic leases, fencing generations, idempotent event handoff and recovery."
       ],
       "acceptance": [
         "At most one live lease per task; expired workers cannot commit with stale fencing tokens.",
         "At-least-once dispatch is idempotent; no exactly-once claim is made.",
         "Committed state cannot be detached from its dispatch event.",
-        "Fault injection covers worker crash, duplicate delivery, lost response and process restart."
+        "Fault injection covers worker crash, duplicate delivery, lost response and process restart.",
+        "Model checking or equivalent bounded-state verification finds no duplicate live lease, stale commit or lost transactional event under the declared state model."
       ]
     },
     {
@@ -163,13 +165,15 @@
         "Independent evaluator contract and protected holdout ownership.",
         "Hermetic task replay with pinned repository, tool responses and environment.",
         "Mutation/property/differential tests for control-plane invariants.",
-        "Quality, correctness and cost receipt format."
+        "Quality, correctness and cost receipt format.",
+        "Evidence capture for both successful and failed trajectories; a versioned skill/reusable-primitive evaluation contract."
       ],
       "acceptance": [
         "Implementer self-report is insufficient for acceptance.",
         "Evaluator owns and protects holdouts.",
         "Verdicts are persisted with artifact hashes and exact source revisions.",
-        "Mutation tests detect representative faults."
+        "Mutation tests detect representative faults.",
+        "No skill or reusable primitive is promoted based on a single success or implementer self-report."
       ]
     },
     {
@@ -223,13 +227,15 @@
       "deliverables": [
         "Scoped grants, revocation and human approval checks at side-effect boundaries.",
         "Independent halt supervisor to stop dispatch, revoke grants and terminate workers.",
-        "Security tests for prompt injection, poisoned tool output, stale grants and privilege escalation."
+        "Security tests for prompt injection, poisoned tool output, stale grants and privilege escalation.",
+        "Model-based authorization/halt state tests covering grant revocation, stale capabilities and concurrent in-flight workers."
       ],
       "acceptance": [
         "Worker prompts and MCP/A2A payloads cannot grant permissions.",
         "Workers cannot disable or edit supervisor policy.",
         "Sensitive actions require prospective service-level authorization.",
-        "Studious/financial integrations remain read-only."
+        "Studious/financial integrations remain read-only.",
+        "A revoked grant cannot authorize a subsequent side effect, and halt stops new dispatch independently of worker cooperation."
       ]
     },
     {
@@ -475,6 +481,64 @@
         "No competing repository code graph or duplicate canonical market/financial store is created.",
         "Retrieved content is untrusted and cannot grant tools or permissions.",
         "Context bundle is reproducible and references exact sources and commit hashes."
+      ]
+    },
+    {
+      "id": "INF-072",
+      "title": "Evidence-backed experience, reusable skill and code-primitive lifecycle",
+      "owner_role": "agent-learning-evaluation",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-064",
+        "INF-071"
+      ],
+      "source_task": "TASK_001",
+      "source_legacy_ids": [
+        "INF-027",
+        "INF-033",
+        "INF-039"
+      ],
+      "deliverables": [
+        "Capture successful and failed task trajectories with source, tool, model and outcome provenance while redacting sensitive payloads.",
+        "Versioned skill and reusable-code-primitive contracts: applicability, typed inputs/outputs, provenance, dependency closure, licence, tests, maintainer and rollback.",
+        "Discovery and ranking from independently evaluated task outcomes rather than agent claims."
+      ],
+      "acceptance": [
+        "A skill is promoted only after repeated independent results across its declared applicability set.",
+        "Retrieved skill content is untrusted data and cannot grant tools, permissions or budget.",
+        "Failed or stale skills can be quarantined and rolled back without erasing evidence."
+      ]
+    },
+    {
+      "id": "INF-073",
+      "title": "Offline agent-harness, team-composition and model-routing optimization",
+      "owner_role": "agent-harness-research",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-064",
+        "INF-065",
+        "INF-072"
+      ],
+      "source_task": "TASK_001",
+      "source_legacy_ids": [
+        "INF-028",
+        "INF-032",
+        "INF-037",
+        "INF-040"
+      ],
+      "deliverables": [
+        "Isolated experiment runner for prompts, role cards, workflow stages, context assembly, team composition and provider/model routing.",
+        "Counterfactual comparison of quality, accepted-task yield, latency and cost on evaluator-owned sealed holdouts.",
+        "Versioned candidate harness releases with reproducible replay, promotion and rollback records."
+      ],
+      "acceptance": [
+        "Candidate changes never modify the live harness or evaluator holdouts directly.",
+        "Promotion requires repeated statistically credible quality/cost improvement and hard per-category safety floors.",
+        "No optional stage is skipped and no reasoning budget is reduced without task-class-specific evidence."
       ]
     }
   ],
