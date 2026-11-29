@@ -28,3 +28,8 @@ The model may propose goals, plans, skills and candidate harness changes. Determ
 6. Only then add skill/harness evolution and DeFi-specific specialist workflows.
 
 No document in this set deploys a service, downloads a model, starts a cloud GPU, spends credits, changes Studious Pancake or grants financial execution permission.
+| [Reusable Code Primitive Registry](CODE_PRIMITIVE_REGISTRY.md) | Tested executable building blocks with contracts, dependency closures and provenance |
+| [Cache-Aware Agent Execution](../operations/CACHE_AWARE_AGENT_EXECUTION.md) | Prefix/KV-aware scheduling, progressive tool disclosure and asynchronous compaction |
+| [Counterfactual Agent Contribution](../evaluation/COUNTERFACTUAL_AGENT_CONTRIBUTION.md) | Measure marginal role value and safely gate optional stages |
+| [External Agent Interoperability Security](../security/AGENT_INTEROPERABILITY_THREAT_MODEL.md) | Internal identity, A2A capabilities, grants, revocation and protocol attacks |
+| [Hermetic Testing and Supply Chain](../operations/HERMETIC_TEST_AND_SUPPLY_CHAIN.md) | Isolated test sandboxes, local CI replay and artifact/plugin provenance |
