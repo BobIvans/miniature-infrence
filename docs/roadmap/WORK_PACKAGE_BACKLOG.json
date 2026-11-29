@@ -3,7 +3,7 @@
   "project": "amd-inference-factory",
   "lifecycle": "ACTIVE",
   "effective_date": "2026-11-29",
-  "objective": "Build a universal, bounded and durable agent shell, then use it to qualify the best safe single-MI300X inference factory within AMD's $100 credit. Optimize for independently verified useful work and quality-adjusted committed output per dollar.",
+  "objective": "Build a universal, bounded and durable agent shell, then use it to qualify the best safe single-MI300X inference factory within AMD's $100 credit. Optimize for independently verified useful work, accepted coding outcomes and quality-adjusted committed output per dollar.",
   "active_scope": {
     "hardware": [
       {
@@ -369,7 +369,9 @@
       "depends_on": [
         "INF-061",
         "INF-066",
-        "INF-067"
+        "INF-067",
+        "INF-074",
+        "INF-075"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -405,7 +407,9 @@
       "depends_on": [
         "INF-061",
         "INF-067",
-        "INF-068"
+        "INF-068",
+        "INF-075",
+        "INF-076"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -521,7 +525,8 @@
         "INF-061",
         "INF-064",
         "INF-065",
-        "INF-072"
+        "INF-072",
+        "INF-076"
       ],
       "source_task": "TASK_001",
       "source_legacy_ids": [
@@ -539,6 +544,233 @@
         "Candidate changes never modify the live harness or evaluator holdouts directly.",
         "Promotion requires repeated statistically credible quality/cost improvement and hard per-category safety floors.",
         "No optional stage is skipped and no reasoning budget is reduced without task-class-specific evidence."
+      ]
+    },
+    {
+      "id": "INF-074",
+      "title": "Reproducible coding workload corpus and inference load/replay harness",
+      "owner_role": "performance-evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-066"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Versioned, hash-pinned workload manifests for short/medium/long prompts, coding tasks, tool cycles, cache hit/miss, prefill/decode mix and long-horizon sessions.",
+        "Deterministic load generator supporting both open-loop arrival-rate and closed-loop concurrency tests, bursts, steady-state soaks, cancellation, deadlines and fixed seeds.",
+        "Replay receipts separating admitted sessions, active requests, output streams, committed code output, reasoning output, input/prefill/cache tokens, rejected drafts and tool-wait time.",
+        "Offline mock/replay mode so harness correctness is tested without GPU, cloud or model downloads."
+      ],
+      "acceptance": [
+        "The same pinned manifest and seed reproduce the same request sequence and accounting.",
+        "Open-loop tests account for coordinated omission; closed-loop tests report offered load and achieved load separately.",
+        "No cached input, prefill, rejected draft or tool payload is counted as committed output.",
+        "Every run records model/tokenizer, hardware, runtime, precision, workload SHA, concurrency, latency percentiles, quality and cost/unpriced status.",
+        "GPU execution remains disabled until the separate owner approval required by TASK_002."
+      ]
+    },
+    {
+      "id": "INF-075",
+      "title": "MI300X profile-guided bottleneck attribution, roofline and experiment control",
+      "owner_role": "inference-performance",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066",
+        "INF-067",
+        "INF-074"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "A profiler-backed stage and operator breakdown for queueing, tokenization, CPU scheduling, prefill, decode, MoE expert kernels, attention/indexing, KV/cache, Engram/host offload and artifact/tool overhead.",
+        "Byte-accurate HBM, host-memory, PCIe/NUMA and KV traffic accounting, plus active-parameter/dtype-aware compute estimates and a profile-specific roofline.",
+        "Capture GPU clocks, utilization, temperature, power/energy and throttling indicators where the provider exposes them.",
+        "A versioned experiment registry with baseline, single-variable ablations, environment pins, feature flags, quality results, statistical intervals and rollback."
+      ],
+      "acceptance": [
+        "Every promoted optimization is tied to a measured bottleneck and an end-to-end matched result.",
+        "No theoretical peak, structured-sparsity rate, kernel microbenchmark or predicted speedup is presented as achieved serving throughput.",
+        "No expected speedups are multiplied; combined changes are remeasured as a new configuration.",
+        "Unavailable profiler counters or provider telemetry are explicitly marked unavailable, never fabricated."
+      ]
+    },
+    {
+      "id": "INF-076",
+      "title": "Coding-agent end-to-end goodput and accepted-work frontier",
+      "owner_role": "coding-evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-064",
+        "INF-074"
+      ],
+      "source_task": "TASK_001_AND_TASK_002",
+      "deliverables": [
+        "A pinned, representative coding-task suite across repository understanding, research, implementation, tests, debugging, review and multi-step tool workflows.",
+        "A solo-versus-swarm and model/runtime comparison protocol using identical task snapshots, acceptance criteria, budgets and evaluation holdouts.",
+        "Metrics for accepted tasks/patches per hour, accepted outcomes per million aggregate tokens, cost per accepted task, regression/rollback rate, reviewer effort and time-to-integrated-result.",
+        "A quality-adjusted frontier that reports throughput, correctness, latency, reliability and cost together."
+      ],
+      "acceptance": [
+        "Worker self-reports and raw generated token counts cannot count as accepted work.",
+        "Only independently evaluated task outcomes count; hidden holdouts remain evaluator-owned.",
+        "Comparisons use matched tasks and report uncertainty, sample size and per-task-class results.",
+        "Swarm promotion requires measured marginal accepted-work lift over the solo baseline without violating quality or safety floors."
+      ]
+    },
+    {
+      "id": "INF-077",
+      "title": "Goal-conditioned strategy, tool and repository capability catalog contract",
+      "owner_role": "platform-architecture",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-058",
+        "INF-070",
+        "INF-071",
+        "INF-072"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Audit existing strategy packs, component manifests, worker capability registry and RepoIntel metadata before proposing any new schema.",
+        "If a gap remains, define versioned StrategySpec, ToolCapabilityRef and RepositoryCapabilityRef fields for applicability, prerequisites, source/license/version, owner, interfaces, risk, budgets, KPIs, evidence, lifecycle and rollback.",
+        "Bind strategy proposals to the existing GoalContract, task DAG, capability registry and evidence ledger; provide a deterministic compatibility/admission check.",
+        "Preserve active, conditional, deferred, archived and reactivation states without creating a second scheduler, strategy graph, repository graph or decision ledger."
+      ],
+      "acceptance": [
+        "The audit proves which current JSON/docs/manifests are canonical and lists exact missing fields before schema changes.",
+        "There is exactly one authoritative task/evidence source; strategy catalog entries are declarative inputs, not executable permissions.",
+        "Every strategy recommendation carries source provenance, applicable goal classes, measurable baseline, acceptance metric and stop/rollback condition.",
+        "Archived or incompatible components cannot be dispatched by the active plan."
+      ]
+    },
+    {
+      "id": "INF-078",
+      "title": "Cross-language RepoIntel coverage through the canonical parser interface",
+      "owner_role": "repo-intelligence",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Measure structural-index coverage for languages present in the actually selected target repositories.",
+        "Where a material gap blocks task scoping or impact analysis, add one parser adapter at a time behind the existing Studious Pancake parser contract (Tree-sitter is a candidate, not a mandated dependency).",
+        "Expose explicit supported, partial, unsupported, parse-error and stale states in context/impact receipts.",
+        "Extend dependency/test-impact evidence while retaining the existing canonical snapshot, manifest, history and graph owners."
+      ],
+      "acceptance": [
+        "No parallel repository graph or duplicate parser ownership is introduced.",
+        "Unsupported or partial language coverage is reported as unknown, not silently treated as a complete graph.",
+        "Parser changes have pinned versions, license review, corpus tests, malformed-file tests and before/after coverage receipts.",
+        "Implementation is dispatched only for languages actually required by an approved goal."
+      ]
+    },
+    {
+      "id": "INF-079",
+      "title": "300M committed code-output tokens/hour feasibility and quality frontier",
+      "owner_role": "performance-evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-068",
+        "INF-074",
+        "INF-075",
+        "INF-076"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Define and implement a receipt-backed metric for committed code-output tokens/hour, separate from total committed output, reasoning output, input/cache/prefill and rejected speculative drafts.",
+        "Run controlled single-physical-MI300X experiments across the qualified workload and runtime profiles; include sustained duration, quality and accepted coding-task outcomes.",
+        "Publish measured compute and memory rooflines, utilization, host-offload and kernel-path evidence, with explicit uncertainty and exact hardware/model/runtime identities.",
+        "Classify 300M code-output tokens/hour as QUALIFIED, EXPERIMENTAL, NOT_FEASIBLE_UNDER_PROFILE or UNQUALIFIED; retain it as a research target unless evidence supports promotion."
+      ],
+      "acceptance": [
+        "Every reported result uses exactly one physical MI300X (gfx942) and the exact named model/precision; no multi-GPU normalized result is presented as single-card evidence.",
+        "Code-output, reasoning-output and total committed output counters reconcile to the same run receipt and remain separate from aggregate coding-token allowance.",
+        "Quality, correctness, latency, memory safety and accepted-task goodput gates are met before any performance claim is promoted.",
+        "The 300M/hour stretch target is not a Definition-of-Done promise or forecast in the absence of reproducible sustained evidence."
+      ]
+    },
+    {
+      "id": "INF-080",
+      "title": "Adversarial security qualification for the governed agent swarm",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-063",
+        "INF-065",
+        "INF-070"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Build a local/mock adversarial test corpus for prompt injection through repositories, issues, web/tool outputs, agent messages and model-generated artifacts.",
+        "Exercise capability escalation, worktree/path escape, secret discovery/exfiltration, cross-task artifact confusion, worker impersonation, stale/revoked grants and A2A trust-boundary failures.",
+        "Test out-of-band halt, cancellation, lease fencing, audit integrity and protected-policy survival across context compaction and worker restarts.",
+        "Produce reproducible red-team receipts, severity-ranked findings and regression fixtures."
+      ],
+      "acceptance": [
+        "Untrusted content never grants permissions or overrides deterministic admission/policy services.",
+        "Workers cannot read unrelated secrets, escape scoped worktrees or mutate protected evaluator artifacts under tested threat scenarios.",
+        "Revocation and halt take effect independently of coordinator/worker model cooperation and survive restart/retry paths.",
+        "The security suite runs without live credentials, cloud provisioning, financial authority or external paid services."
+      ]
+    },
+    {
+      "id": "INF-081",
+      "title": "Long-horizon memory, context compaction and evidence-faithfulness qualification",
+      "owner_role": "agent-learning-evaluation",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-064",
+        "INF-071",
+        "INF-072",
+        "INF-073"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Create long-horizon multi-session task scenarios with handoffs, context pressure, compaction, memory retrieval, contradictions and source updates.",
+        "Measure fact coverage, provenance retention, retrieval precision, contradiction handling, stale-memory invalidation and task outcome after compaction.",
+        "Validate skill/memory promotion and forgetting against sealed holdouts; preserve exact source hashes and immutable artifact references.",
+        "Specify retention, redaction and deletion semantics for prompts, artifacts and derived memories."
+      ],
+      "acceptance": [
+        "Every durable factual claim remains traceable to evidence and its source/revision; unknown or stale claims are explicitly marked.",
+        "Compaction cannot remove, rewrite or become the authority for security, approval, budget or halt policy.",
+        "Memory/skill promotion requires independent evaluation and does not leak sealed holdouts into worker context.",
+        "The benchmark reports task-quality and cost effects, not summary similarity alone."
+      ]
+    },
+    {
+      "id": "INF-082",
+      "title": "Operator control surface for long-running swarm runs and safe intervention",
+      "owner_role": "platform-runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-059",
+        "INF-063",
+        "INF-064",
+        "INF-065"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Provide a local-first CLI/API (and a minimal dashboard only if justified) to inspect goals, task DAGs, worker leases, budgets, evidence artifacts, traces and integration state.",
+        "Expose idempotent pause, resume, cancel, retry and escalation actions with reason codes and durable audit events.",
+        "Surface global halt state, approval requests, budget exhaustion, stale leases, failed evaluations and blocked integrations without requiring full prompt/log dumps.",
+        "Define operator roles, authentication, authorization and recovery workflows against the canonical ledger."
+      ],
+      "acceptance": [
+        "The surface is a read/control adapter over the single canonical scheduler and ledger; it creates no second task database or integration authority.",
+        "All state-changing actions are capability-checked, auditable, idempotent and fenced against stale workers.",
+        "Pause/cancel/halt behavior is tested during in-flight model/tool calls and after process restart.",
+        "No operator endpoint can bypass cloud-spend approval, evaluator gates, merge authority or financial-action boundaries."
       ]
     }
   ],
@@ -573,5 +805,29 @@
     "NVMe active-KV hierarchy",
     "multi-engine SGLang/ATOM/TileRT bake-off",
     "gfx950-only kernels and graph settings"
-  ]
+  ],
+  "performance_targets": {
+    "metric_semantics": {
+      "aggregate_coding_token_allowance": "PR #2's docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md describes an aggregate coding-service resource budget, not a per-hour MI300X throughput claim; PR #2 is a separate, currently unmerged documentation branch.",
+      "committed_output_tokens": "Accepted model output tokens only; report code-output and reasoning-output subsets separately. Exclude input, cached-input, prefill, rejected speculative drafts and tool payload bytes.",
+      "code_output_tokens": "Committed output tokens classified as code by the versioned benchmark parser; do not infer code-output volume from total model output."
+    },
+    "requested_single_mi300x_code_output_stretch": {
+      "target_tokens_per_hour": 300000000,
+      "required_sustained_tokens_per_second": 83333.333333,
+      "status": "UNQUALIFIED_RESEARCH_TARGET",
+      "hardware": "1 physical AMD MI300X (gfx942)",
+      "model_reference": "DeepSeek-V4.1-Flash-1017; exact profile must be independently qualified",
+      "definition_of_done": false,
+      "qualification": "Must be measured as sustained committed code-output tokens, with model/runtime identity, quality floor, workload, latency, confidence interval and cost receipt. The first-order 16B-active-parameter, 2-FLOP estimate implies ~2.67 PFLOP/s, slightly above MI300X's 2.61 PFLOP/s dense FP8 peak before overhead; this is a warning bound, not a complete mixed-FP8/FP4 roofline or proof of impossibility."
+    },
+    "existing_committed_output_north_star": {
+      "target_tokens_per_hour": 500000000,
+      "required_sustained_tokens_per_second": 138888.889,
+      "status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
+      "definition_of_done": false,
+      "note": "Retained from the prior strategy; it is a separate total committed-output metric, not interchangeable with code-output tokens/hour."
+    }
+  },
+  "validation_note": "INF-058..INF-078 are the active one-MI300X control-plane and inference/evaluation work packages. INF-074..INF-076 make workload replay, bottleneck attribution and coding goodput explicit prerequisites for broad performance promotion. INF-077..INF-078 are conditional universalization work; they must extend existing registries and the canonical RepoIntel owner rather than create duplicates."
 }
