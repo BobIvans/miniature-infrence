@@ -22,7 +22,7 @@
       "hardware": "AMD Instinct MI300X",
       "architecture": "gfx942",
       "hbm_per_gpu_gb": 192,
-      "status": "reference_recipe_supported_multi_gpu",
+      "status": "recipe_profile_defined_1017_requalification_required",
       "reference_tensor_parallel": 4,
       "physical_gpu_count": 4,
       "engram_cpu_offload": true,
@@ -45,7 +45,7 @@
       "architecture": "gfx950",
       "hbm_per_gpu_gb": 288,
       "hbm_unit_note": "Actual device-reported bytes must be used; marketing GB and recipe GiB are not interchangeable.",
-      "status": "reference_recipe_supported_multi_gpu",
+      "status": "recipe_profile_defined_1017_requalification_required",
       "reference_tensor_parallel": 2,
       "physical_gpu_count": 2,
       "engram_cpu_offload": true,
@@ -70,7 +70,7 @@
       "hardware": "AMD Instinct MI355X",
       "architecture": "gfx950",
       "hbm_per_gpu_gb": 288,
-      "status": "supported_alternative_recipe_profile",
+      "status": "alternative_recipe_profile_defined_1017_requalification_required",
       "reference_tensor_parallel": 4,
       "physical_gpu_count": 4,
       "engram_cpu_offload": false,
@@ -110,7 +110,8 @@
     "vllm_mi355x_tracker": "https://github.com/vllm-project/vllm/issues/66587",
     "sglang_mi355x_tracker": "https://github.com/sgl-project/sglang/issues/49327",
     "checkpoint_measurement_warning": "The current vLLM recipe says verified hardware badges/measurements were taken on FP8 (0909); FP8 (1017) shares config/tokenizer/footprint but has not been separately rerun.",
-    "exact_1017_hardware_requalification_required": true
+    "exact_1017_hardware_requalification_required": true,
+    "hardware_qualification_status": "The recipe defines the profile shape, but the verified hardware badges/measured results were recorded on FP8 (0909); direct exact-1017 qualification is still required."
   },
   "cloud_budget": {
     "provider": "AMD Developer Cloud",
