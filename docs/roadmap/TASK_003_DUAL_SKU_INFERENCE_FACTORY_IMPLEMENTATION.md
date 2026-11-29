@@ -10,7 +10,7 @@
 
 Turn the documented strategy into a reproducible, portable inference runtime that shares one codebase across MI300X and MI355X while selecting architecture-specific launch profiles, kernels, graph modes, offload and parallelism deterministically.
 
-This task is not to claim that one physical GPU can already serve the complete model. The current supported recipe reference is MI300X TP4 and MI355X TP2. Single-card TP1 remains research-only.
+This task is not to claim that one physical GPU can already serve the complete model. The current recipe-defined multi-GPU launch profiles are MI300X TP4 and MI355X TP2. The recipe's measured hardware badges were collected on FP8 (0909); direct exact-1017 hardware requalification is required. Single-card TP1 remains research-only.
 
 Optimize for:
 1. correct 1017 inference on each supported hardware profile;
