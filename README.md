@@ -1,70 +1,65 @@
-# AMD Inference Factory
+# AMD Inference Factory — $100 MI300X Campaign
 
-A portable, evidence-driven software factory for serving large models on AMD accelerators and coordinating many coding agents against a shared repository.
+A portable, evidence-driven inference factory and universal agent shell. The active execution target is **one physical AMD Instinct MI300X (gfx942)** under AMD Developer Cloud's $100 MI300X credit. Work for MI355X, multi-GPU and remote-memory systems is preserved in the archive and is not active.
 
-The intended first model target is **DeepSeek-V4.1-Flash 1017**. The codebase targets both AMD Instinct MI300X (gfx942) and MI355X (gfx950) through one shared runtime and separate hardware capability profiles. AMD Developer Cloud's $100 credit applies to MI300X; MI355X remains a separately rented/qualified target.
+The first objective is not to maximize raw token counts or agent count. It is to maximize independently verified useful work and quality-adjusted committed output per dollar.
 
-This repository is initially a **strategy and execution shell**, not a claim that the full runtime has already been implemented.
+## Current execution order
 
-## North-star
+1. **[Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane](docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md)** — first coding-agent assignment. Build one durable control plane for bounded long-running parallel work: goal/task graph, task ledger, leases/fencing, isolated worktrees, ChangeIntent, evaluator, budget governor, inference admission, telemetry, recovery and local scale simulation. No GPU/cloud spend.
+2. **[Task 002 — Single-MI300X Credit-Optimized Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. Establish a pinned one-card ROCm serving lane and a truthful exact-1017 feasibility verdict.
+3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
+4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Full 1017 TP1 is BLOCKED_UNQUALIFIED by default.
+5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058 onward; all dependencies validated.
+6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
+7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.
 
-Build the highest-throughput, lowest-cost, quality-preserving inference and agent workspace that can be reproduced on rented AMD hardware. Optimize for **verified useful work**, not a vanity token counter.
+## Hardware and model reality
 
-The research ceiling is deliberately ambitious: investigate whether a single physical accelerator can approach 500M, 1.2B or even 2B **committed output tokens per hour**. None of those figures is a current single-card production claim. Every milestone must be measured on the exact model, card, engine, workload, precision and memory configuration.
+AMD documents MI300X with 192 GB HBM3 and peak theoretical memory bandwidth of 5.3 TB/s. The current vLLM DeepSeek V4.1 recipe records approximately 476 GiB of checkpoint data and uses TP4 across four physical MI300X cards. It does not establish a full-model TP1 deployment on one card. Engram offload alone does not prove that the remaining model, runtime buffers, graph memory and KV can be served.
 
-## Read this first
+Therefore:
+- Exact DeepSeek V4.1-Flash-1017 remains the target checkpoint.
+- Full 1017 on one MI300X is BLOCKED_UNQUALIFIED until a versioned, independently tested profile proves it.
+- A smaller model or V4-0731 can be used only as a clearly named platform control; it is not 1017 evidence.
+- Do not silently substitute FP8 (0909), V4-0731, a derivative quantization or a multi-GPU/per-GPU-normalized result.
+- One physical GPU is the active budget envelope. No MI355X rental or 8× MI300X node is part of this campaign.
 
-1. [Strategy pack](docs/strategy/INFERENCE_FACTORY_STRATEGY_PACK.md) — optimization layers, architecture options and sequencing.
-2. [DeepSeek V4.1-Flash-1017 dual-SKU optimization plan](docs/strategy/DEEPSEEK_V4_1_FLASH_1017_MI355X_OPTIMIZATION_PLAN.md) — shared codebase with MI300X/gfx942 and MI355X/gfx950 profiles, TP4/TP2 references, TP1 feasibility, kernels, memory and scheduling.
-3. [Dual-SKU portability contract](docs/strategy/DUAL_SKU_MI300X_MI355X_PORTABILITY.md) — architecture differences, capability resolver, upstream reuse and $100 cloud plan.
-4. [Deployment profile matrix](docs/roadmap/DUAL_SKU_1017_DEPLOYMENT_PROFILES.json) — machine-readable MI300X/gfx942 and MI355X/gfx950 reference/experimental profiles.
-5. [Task 003 implementation assignment](docs/roadmap/TASK_003_DUAL_SKU_INFERENCE_FACTORY_IMPLEMENTATION.md) — next coding-agent execution task.
-6. [Read-only research assignments](docs/roadmap/DEEPSEEK_1017_DUAL_SKU_RESEARCH_ASSIGNMENTS.json) — four focused model/runtime, kernel/decode, memory and scheduler/quality research tracks.
-7. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
-8. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
-9. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
-10. [Machine-readable work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json) — sequenced tasks, role owners, dependencies and acceptance gates.
+## Agent-scale architecture
 
-## Non-negotiable measurement rule
+The shell may coordinate thousands of logical tasks and many thousands of agent-hours over time. That does not imply thousands of concurrent model generations. The agent task scheduler and GPU inference admission scheduler are separate. One control authority, one durable task/decision ledger, one serialized integration writer and one independent evaluator remain authoritative.
 
-- **Output throughput** = committed model-generated output tokens per second. It excludes prompt/input tokens.
-- **Total-token throughput** = input tokens + output tokens per second. Cached/reused input must be reported separately.
-- **Code output throughput** = committed code tokens, reported separately from reasoning and other generated text.
-- A per-GPU-normalized result from a multi-GPU TP/EP/DP deployment is not proof that one physical GPU can run the same model or achieve that result.
-- Synthetic speculative acceptance, cached prompt replay, or prefill tokens must never be reported as newly generated output.
-- FP8 (0909) benchmark results are comparison-only and must never be substituted for exact FP8 (1017) results.
+Use bounded worker fan-out, capability-aware placement, durable leases, fencing tokens, isolated worktrees, actual-diff verification, hierarchical budgets, evaluator backpressure and an out-of-band halt. Reuse the existing RepoIntel/Studious Pancake graph; do not build a competing repository intelligence system.
 
-For scale, 1.2B committed output tokens/hour requires 333,333 output tokens/second continuously. See the benchmark contract before comparing this number with any vendor leaderboard.
+MCP is a tool adapter, A2A is a possible external-agent interoperability adapter, OpenTelemetry is for correlated traces, and Temporal is only a durable-execution candidate behind an ADR. None may become a competing scheduler or ledger.
 
-## Important hardware reality
+## Performance language
 
-The AMD Developer Cloud page currently describes complimentary $100 credits for MI300X instances, with a 1-GPU configuration (192 GB GPU memory, 240 GB system memory) and an 8-GPU configuration. Credit terms state a 30-day expiry unless the confirmation email says otherwise; the cloud page also states charges continue while an instance is powered off until it is destroyed.
+The stretch goal of **500M committed output tokens/hour** requires approximately **138,889 committed output tokens/second** sustained. It is an unqualified research north star, not an expectation or Definition-of-Done promise. Every result must specify exact model, physical GPU count, runtime, precision, workload, concurrency, quality and sustained duration. Cached prompt tokens, prefill tokens, rejected drafts and total-token counts are not committed output.
 
-The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tables (and DSpark state). MI300X/gfx942 uses TP4; MI355X/gfx950 uses TP2 with Engram offloaded to pinned host memory. MI300X TP2 is explicitly not offered because no KV cache fits. No single-GPU 1017 profile is currently established for either SKU; TP1 needs separate selective-offload research and sustained qualification.
+## Archived — do not dispatch
 
-## Status
+The previous dual-SKU / MI355X / multi-GPU plan and its 57-package backlog are retained under docs/archive. They are not active work:
+- [MI355X and multi-GPU roadmap archive](docs/archive/MI355X_DUAL_SKU_AND_MULTI_GPU_ROADMAP_ARCHIVE.md)
+- [Legacy dual-SKU work-package backlog](docs/archive/WORK_PACKAGE_BACKLOG_DUAL_SKU_ARCHIVE.json)
 
-- [x] Repository bootstrap.
-- [x] Initial strategy-pack and agent execution contract.
-- [ ] Reproduce a pinned baseline on the exact AMD cloud SKU.
-- [ ] Validate an end-to-end single-card model path, or record the blocker precisely.
-- [ ] Add automated benchmark runners and machine-readable result receipts.
-- [ ] Implement optimization candidates behind feature flags and controlled ablations.
-- [ ] Qualify a multi-agent coding workload with correctness and cost gates.
+Historical dual-SKU files remain for source preservation but have archive banners. Reactivation requires a separate owner-approved hardware budget and a new versioned task.
 
 ## Source starting points
 
-- [DeepSeek-V4.1-Flash-1017 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
-- [vLLM model recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
-- [vLLM MI355X/gfx950 optimization tracker](https://github.com/vllm-project/vllm/issues/66587)
-- [SGLang MI355X/gfx950 optimization tracker](https://github.com/sgl-project/sglang/issues/49327)
-- [vLLM repository](https://github.com/vllm-project/vllm)
+- [AMD MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300x.html)
+- [AMD ROCm workload optimization](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/workload-optimization.html)
+- [DeepSeek V4.1-Flash-1017 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
+- [vLLM DeepSeek V4.1 recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
+- [vLLM](https://github.com/vllm-project/vllm)
 - [ROCm AITER](https://github.com/ROCm/aiter)
-- [ROCm MoRI](https://github.com/ROCm/mori)
-- [SGLang](https://github.com/sgl-project/sglang)
-- [ATOM](https://github.com/ROCm/ATOM)
-- [Mooncake](https://github.com/kvcache-ai/Mooncake)
-- [LMCache](https://github.com/LMCache/LMCache)
-- [AMD Developer Cloud](https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html)
+- [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)
+- [A2A protocol 1.0](https://a2a-protocol.org/v1.0.0/)
+- [OpenTelemetry GenAI agent conventions](https://github.com/open-telemetry/semantic-conventions-genai)
+- [Temporal durable execution](https://docs.temporal.io/durable-execution)
 
-Every external component must be re-checked for current ROCm/gfx support, exact commit, license, model compatibility, and reproducible benchmark evidence before integration.
+Every external component must be re-checked for current support, exact commit, license, dependency closure and reproducible evidence before integration.
+
+## Repository status
+
+This branch is documentation and task re-scoping only. No runtime implementation, model download, GPU launch, cloud spend or PR merge has been performed. PR #5 is stacked on PR #4, which is itself stacked on the earlier documentation foundation; integrate the documentation stack before asking an implementation agent to branch from main.
