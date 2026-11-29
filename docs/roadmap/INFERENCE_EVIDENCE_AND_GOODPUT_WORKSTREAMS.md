@@ -19,7 +19,7 @@ These are different metrics and must never be substituted for one another.
 
 ## Target semantics and first-order feasibility warning
 
-The existing `docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md` describes a **300M aggregate coding-token allowance**, not a 300M/hour inference rate.
+PR #2's `docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md` describes a **300M aggregate coding-token allowance**, not a 300M/hour inference rate. That document is on PR #2's separate branch and is not assumed to be present in PR #5's tree.
 
 The additional requested stretch target is **300M committed code-output tokens/hour** on one physical MI300X:
 
