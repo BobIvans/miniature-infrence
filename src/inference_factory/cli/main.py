@@ -122,6 +122,26 @@ def _cmd_selftest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_profile_list(args: argparse.Namespace) -> int:
+    from inference_factory.inference.profiles import list_profiles
+
+    print(json.dumps(list_profiles(), indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_profile_show(args: argparse.Namespace) -> int:
+    from inference_factory.inference.profiles import (
+        assert_not_hardware_qualified,
+        get_profile,
+        render_dry_run,
+    )
+
+    profile = get_profile(args.profile_id)
+    assert_not_hardware_qualified(profile)  # hardware gate before any rendering
+    print(render_dry_run(profile))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="infctl", description="miniature-infrence control plane CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -153,6 +173,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     st = sub.add_parser("selftest", help="run the local end-to-end mock smoke")
     st.set_defaults(fn=_cmd_selftest)
+
+    pr = sub.add_parser("profile", help="inference engine profile operations")
+    pr_sub = pr.add_subparsers(dest="profile_cmd", required=True)
+    prl = pr_sub.add_parser("list", help="list known engine profiles and statuses")
+    prl.set_defaults(fn=_cmd_profile_list)
+    prs = pr_sub.add_parser("show", help="render a profile (dry-run: nothing executes)")
+    prs.add_argument("profile_id")
+    prs.add_argument("--dry-run", action="store_true", default=True)
+    prs.set_defaults(fn=_cmd_profile_show)
     return p
 
 
