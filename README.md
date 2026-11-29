@@ -18,7 +18,7 @@ The research ceiling is deliberately ambitious: investigate whether a single phy
 2. [DeepSeek V4.1-Flash-1017 dual-SKU optimization plan](docs/strategy/DEEPSEEK_V4_1_FLASH_1017_MI355X_OPTIMIZATION_PLAN.md) — shared codebase with MI300X/gfx942 and MI355X/gfx950 profiles, TP4/TP2 references, TP1 feasibility, kernels, memory and scheduling.
 3. [Dual-SKU portability contract](docs/strategy/DUAL_SKU_MI300X_MI355X_PORTABILITY.md) — architecture differences, capability resolver, upstream reuse and $100 cloud plan.
 4. [Task 003 implementation assignment](docs/roadmap/TASK_003_DUAL_SKU_INFERENCE_FACTORY_IMPLEMENTATION.md) — next coding-agent execution task.
-5. [Read-only research assignments](docs/roadmap/DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.json) — four focused model/runtime, kernel/decode, memory and scheduler/quality research tracks.
+5. [Read-only research assignments](docs/roadmap/DEEPSEEK_1017_DUAL_SKU_RESEARCH_ASSIGNMENTS.json) — four focused model/runtime, kernel/decode, memory and scheduler/quality research tracks.
 6. [Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md) — definitions for output TPS, total TPS, active decode streams, quality and cost.
 7. [Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md) — task graph, roles, coordination, ownership and independent review.
 8. [AMD cloud experiment plan](docs/operations/AMD_CLOUD_EXPERIMENT_PLAN.md) — how to spend the $100 credit without confusing MI300X with MI355X.
