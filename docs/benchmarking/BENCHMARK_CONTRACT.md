@@ -169,3 +169,18 @@ A method is promoted only when it reduces cost or time per accepted result witho
 ## 12. Persistent-session evaluation
 
 Include dependent tasks against the same evolving repository, with realistic tool/test output growth and repeated compaction events. Evaluate retrieval of old decisions, source attribution, stale facts, constraint preservation and context recovery after worker restart. Short one-shot tasks are insufficient to qualify long-horizon compaction or memory strategies.
+
+
+## 13. Test adequacy and protocol-model evidence
+
+For critical code changes, report separately:
+- line/branch coverage of changed executable code;
+- tests that exercise new or changed error-handling paths;
+- mutation operators, killed/survived/equivalent mutants and unexplained survivors;
+- property-based, metamorphic, differential and replay outcomes;
+- evaluator-owned hidden-test result;
+- TLA+/TLC model version, invariants, liveness assumptions, state-space bounds and counterexample traces for modeled control protocols.
+
+A passing test suite is not adequate merely because all tests pass. Mutations should represent realistic defects in the changed behavior. Equivalent mutants must be justified. The implementation agent must not control the protected test oracle.
+
+A TLC pass applies to the bounded formal model and stated assumptions; it is not proof of the complete runtime. Pair formal specifications with runtime conformance tests, concurrent stress tests and failure injection.
