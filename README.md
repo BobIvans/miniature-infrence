@@ -10,7 +10,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 2. **[Task 002 — Single-MI300X Inkling-2-Mini Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. First qualify SGLang/ROCm/HIP support for the exact Mini model on gfx942; do not assume MI350X/MI355X or Small-model support transfers.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
 4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Inkling-2-Mini on SGLang/gfx942 is BLOCKED_UNQUALIFIED until the exact model/runtime path is tested.
-5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-089 (INF-079 superseded); the dependency DAG is validated.
+5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-090 (INF-079 superseded); the dependency DAG is validated.
 6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
 7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.
 
@@ -24,8 +24,8 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [300M aggregate coding-token budget](docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md) — budget allocation and token-efficiency rules.
 - [Agent-shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A and observability boundaries.
 - [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware execution, evidence and security.
-- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-089 for replay, profiling, accepted coding work, security, memory fidelity, operator control and Inkling-specific serving qualification. INF-079 is superseded and non-dispatchable.
-- [Inkling-2-Mini MI300X execution plan](docs/roadmap/INKLING_2_MINI_MI300X_EXECUTION_PLAN.md) — compatibility gate, upstream patch evidence, DSpark, caching, scheduling and the 30M/hour target.
+- [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-090 for replay, profiling, accepted coding work, security, memory fidelity, operator control, Inkling-specific serving qualification and the streaming integrity watchdog. INF-079 is superseded and non-dispatchable.
+- [Inkling-2-Mini MI300X execution plan](docs/roadmap/INKLING_2_MINI_MI300X_EXECUTION_PLAN.md) — compatibility gate, upstream patch evidence, DSpark, caching, scheduling and the 30M/hour target. It includes SGLang LMCache multi-process qualification, session continuity, and runtime output-degeneration/loop safeguards.
 
 
 ## Hardware and model reality
@@ -71,7 +71,10 @@ Historical dual-SKU files remain for source preservation but have archive banner
 - [SGLang](https://github.com/sgl-project/sglang)
 - [ROCm AITER](https://github.com/ROCm/aiter)
 - [llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [SGLang LMCache Unified Radix Cache integration](https://github.com/sgl-project/sglang/pull/38652)
 - [LMCache](https://github.com/LMCache/LMCache)
+- [Semantic Router session-aware routing](https://github.com/vllm-project/semantic-router/pull/1989)
+- [REPOMIND AITER output-integrity regression evidence](https://devcommunity.amd.com/t/repomind-open-source-repo-scale-coding-agent-on-a-single-mi300x-256k-context-fp8-31-31x-concurrency-verified/505)
 - [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)
 - [A2A protocol 1.0](https://a2a-protocol.org/v1.0.0/)
 - [OpenTelemetry GenAI agent conventions](https://github.com/open-telemetry/semantic-conventions-genai)
