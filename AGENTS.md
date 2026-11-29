@@ -7,10 +7,11 @@ This repository is intended to be developed by a coordinated engineering team of
 1. Read README.md and all four documents linked in its "Read this first" section.
 2. Fetch the latest main SHA, open PRs, CI state and worktree state. Record the exact base SHA in the task receipt.
 3. Read docs/integrations/REPOSITORY_BRICK_MATRIX.md, docs/architecture/MVP_SHELL_DESIGN.md, docs/integrations/STUDIOUS_PANCAKE_GAP_MAP.md, docs/agents/ROLE_ASSIGNMENT_PLAYBOOK.md and docs/roadmap/MVP_WORKSTREAMS.json.
-4. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
-5. Select one task from the task graph. Check ownership and dependencies before editing.
-6. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
-7. Submit one narrow, reviewable PR per independently verifiable task.
+4. Before runtime integration, read docs/integrations/AGENT_RUNTIME_BRICK_QUALIFICATION.md and docs/roadmap/AGENT_SHELL_EXECUTION_BLUEPRINT.md. Complete the read-only INF-083 donor bake-off before choosing a scheduler, ledger or worker runner.
+5. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
+6. Select one task from the task graph. Check ownership and dependencies before editing.
+7. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
+8. Submit one narrow, reviewable PR per independently verifiable task.
 
 ## Agent roles
 
@@ -101,3 +102,9 @@ Do not claim a benchmark gain from synthetic acceptance data, a cached-input cou
 ## Upstream integration and licences
 
 Every dependency addition must record exact repository, commit/tag, licence, transitive/runtime role, model/GPU compatibility, test evidence and rollback. A repository existing on GitHub is not sufficient justification to include it.
+
+## Additional runtime safety rules
+
+- Presence heartbeats and advisory file claims never substitute for durable task leases, fencing tokens, or ChangeIntent admission.
+- A Git worktree is concurrency isolation, not OS/network isolation. Untrusted workers require a real sandbox wired into the launch path; fail closed if unavailable.
+- Only one scheduler, task/decision ledger, integration queue, and canonical RepoIntel owner may exist.

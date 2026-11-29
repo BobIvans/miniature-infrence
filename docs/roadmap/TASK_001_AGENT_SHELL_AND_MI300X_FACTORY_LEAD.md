@@ -3,7 +3,7 @@
 **Role:** Principal Agent-Systems Architect / Lead Integrator  
 **Priority:** P0 — first implementation task  
 **Execution mode:** local-first; no GPU/cloud provisioning and no paid inference  
-**Documentation-branch prerequisite:** this assignment currently lives on PR #5 branch `docs/mi300x-credit-agent-shell-v1`, stacked on PR #4. PRs #1–#5 are not yet integrated into `main`. The agent may perform the read-only audit immediately from this branch, but must not create an implementation branch or write runtime code until the documentation stack is integrated into `main` or the maintainer explicitly authorizes an implementation branch from the exact current docs-branch SHA.
+**Documentation prerequisite (satisfied 2026-11-29):** the strategy/MVP/swarm/MI300X/goodput documentation is integrated into `main` through PRs #1, #3, #5 and #6; PR #2's content was restored to `main` through corrective integration PR #7; PR #4 was closed as superseded by #5 and its dual-SKU work is preserved under `docs/archive/`. Start from the latest `main` SHA, not any historical feature branch. Before choosing a runtime/worker implementation, complete INF-083 and read `docs/integrations/AGENT_RUNTIME_BRICK_QUALIFICATION.md` plus `docs/roadmap/AGENT_SHELL_EXECUTION_BLUEPRINT.md`.
 
 **Current resource envelope:** one AMD Instinct MI300X, 192 GB HBM, AMD Developer Cloud $100 credit  
 **Primary inference target:** exact DeepSeek-V4.1-Flash-1017, subject to explicit single-card feasibility gates  
@@ -367,12 +367,14 @@ The implementation has no second orchestrator or competing task ledger. Its infe
 
 ## 17. First action for the agent
 
-1. Inspect the repository, PR #1–#5, the current branch/base SHA, existing AGENTS instructions and RepoIntel/Studious Pancake graph. Do not assume previous branch state is still current.
-2. Produce a read-only architecture map, file ownership map, dependency graph, risk register and list of existing reusable components.
+1. Inspect the latest `main` SHA, current open PRs, AGENTS instructions, Task 001, the Agent Shell Execution Blueprint and the Agent Runtime Brick Qualification report. The documentation stack is already integrated; do not treat PR #1–#6 as open implementation work.
+2. Complete INF-083 as a read-only donor bake-off. Produce a source-pinned architecture map, file/symbol ownership map, dependency graph, threat-boundary report, platform compatibility matrix and a single-owner adoption ADR before runtime code is written.
 3. Identify gaps against this assignment and propose a bounded work plan with exact file scopes, contracts, test commands and budget.
 4. Create no more than four initial read-only specialist reviews; do not let researchers modify canonical files.
 5. Submit the ChangeIntent for the first implementation slice. Wait for admission before writing.
 6. Build one end-to-end mock-worker vertical slice before broad parallel implementation.
 7. Return exact commit SHA, changed-file list, test receipts, unimplemented items and risks. Do not merge.
+
+**Execution update:** build the mock-worker vertical slice in the order defined by `AGENT_SHELL_EXECUTION_BLUEPRINT.md`. A worktree alone is not a sandbox; untrusted workers require a wired OS-level sandbox. AgentSync claims are awareness only, not a lock or admission service. The first implementation PR must not start until INF-083 has selected the single canonical control plane and INF-084 has frozen shared contracts.
 
 **Do not ask the owner to restate constraints already in this assignment. If the repository conflicts with this assignment, stop the affected workstream and report the exact conflict instead of silently overriding it.**

@@ -88,7 +88,8 @@
       "priority": "P0",
       "status": "proposed",
       "depends_on": [
-        "INF-058"
+        "INF-058",
+        "INF-083"
       ],
       "source_task": "TASK_001",
       "source_legacy_ids": [
@@ -120,7 +121,8 @@
       "status": "proposed",
       "depends_on": [
         "INF-058",
-        "INF-059"
+        "INF-059",
+        "INF-083"
       ],
       "source_task": "TASK_001",
       "source_legacy_ids": [
@@ -150,7 +152,8 @@
       "status": "proposed",
       "depends_on": [
         "INF-058",
-        "INF-059"
+        "INF-059",
+        "INF-083"
       ],
       "source_task": "TASK_001",
       "source_legacy_ids": [
@@ -771,6 +774,189 @@
         "All state-changing actions are capability-checked, auditable, idempotent and fenced against stale workers.",
         "Pause/cancel/halt behavior is tested during in-flight model/tool calls and after process restart.",
         "No operator endpoint can bypass cloud-spend approval, evaluator gates, merge authority or financial-action boundaries."
+      ]
+    },
+    {
+      "id": "INF-083",
+      "title": "Control-plane and worker-runner donor bake-off and adoption ADR",
+      "owner_role": "platform-architecture",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-058"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Read-only source audit of Vibey, Paperclip and Orchestrator.inc as alternative control-plane candidates; compare persistent state, transactional claims/leases, fencing, outbox, retries, integration serialization, sandbox call sites, language/platform requirements and extension seams.",
+        "Audit BichengWang/multi-agents as a possible patch-producing worker adapter and compare it with a narrow native Codex CLI adapter; test actual provider/endpoint interfaces without paid calls.",
+        "Record exact source commits, licenses, dependency closure, relevant source/test paths, active-vs-unwired security controls, compatibility, benchmark harness and rollback plan.",
+        "Choose exactly one canonical scheduler/ledger/control-plane path and one worker execution adapter; document rejected alternatives and ownership boundaries."
+      ],
+      "acceptance": [
+        "The ADR identifies one and only one authoritative task scheduler, task/decision ledger, lease/fencing service and integration queue.",
+        "No second scheduler or ledger is introduced through a worker runner, AgentSync, Paperclip, Vibey or Orchestrator.inc.",
+        "Every adopted control is verified on the real dispatch path; code that exists but is not called is classified as NOT_ENFORCED.",
+        "All selected source dependencies are pinned to immutable commits with license and security evidence; no code is copied or vendored before approval."
+      ]
+    },
+    {
+      "id": "INF-084",
+      "title": "Versioned runtime contracts and spec-first compatibility gate",
+      "owner_role": "platform-runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-058",
+        "INF-083"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Create versioned JSON Schemas and typed runtime contracts for GoalContract, Task, ChangeIntent, WorkerCapability, BudgetEnvelope, Lease, EvaluationReceipt, WorkerMessage and ArtifactReceipt.",
+        "Add deterministic plan/DAG validation for unique IDs, valid dependencies, cycles, ownership, file/symbol scope, budget inheritance, capability compatibility and terminal-state semantics.",
+        "Add schema compatibility fixtures and contract tests that worker adapters, ledger persistence, evaluator, CLI/API and event consumers all run against.",
+        "Define explicit schema migration and unknown-field/version policy before parallel runtime implementation."
+      ],
+      "acceptance": [
+        "All schemas validate with an independent JSON Schema validator and have positive/negative fixtures.",
+        "A shared contract change fails compatibility tests until every owning adapter is updated or an explicit version migration is supplied.",
+        "The DAG validator rejects duplicate IDs, missing dependencies, cycles, missing owner/base SHA, out-of-scope path declarations and child-budget/capability escalation.",
+        "No implementation worker may invent or independently fork a canonical contract."
+      ]
+    },
+    {
+      "id": "INF-085",
+      "title": "Durable low-latency coordination event gateway and AgentSync awareness adapter",
+      "owner_role": "platform-runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-059",
+        "INF-060",
+        "INF-063",
+        "INF-064",
+        "INF-084"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Publish task/lease/change/evaluation events from a transactional outbox with stable event IDs, idempotency keys, schema versions and monotonic per-goal or per-task sequence numbers.",
+        "Provide topic/task-scoped subscriptions, heartbeat presence, reconnect cursors and backfill from the canonical ledger; bound message size and fan-out.",
+        "Add an optional AgentSync bridge for human/agent awareness, task status and overlap warnings; keep claims, authorization and leases in the shell.",
+        "Measure event latency, delivery lag, duplicate handling, reconnect recovery and consumer backpressure before selecting NATS/JetStream or another message transport."
+      ],
+      "acceptance": [
+        "The canonical ledger/outbox remains the source of truth; losing a transient bus event cannot lose a task transition.",
+        "Duplicate and delayed delivery are idempotent and can be reconciled by event sequence/backfill.",
+        "Presence TTL, task lease TTL and ChangeIntent scope are separate and cannot grant or extend one another.",
+        "AgentSync overlap warnings never replace ChangeIntent admission, lease/fencing or Git integration checks.",
+        "The initial implementation uses the simplest measured transport; no second task database or unbounded agent-to-agent message mesh is introduced."
+      ]
+    },
+    {
+      "id": "INF-086",
+      "title": "Hardened worker sandbox and capability-scoped execution",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-060",
+        "INF-063",
+        "INF-065",
+        "INF-084"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Wire a rootless OCI/Podman/Docker sandbox into the actual worker process-launch path, with a worktree-specific writable mount and isolated artifact scratch.",
+        "Apply read-only base filesystem, dropped capabilities, no-new-privileges, seccomp/AppArmor where available, CPU/memory/PID/disk/time limits and network-deny-by-default policy.",
+        "Keep provider, GitHub admin, cloud, wallet and unrelated host credentials outside worker environments; expose only short-lived task capabilities and a separately authenticated inference gateway.",
+        "Add an explicit trusted-local development mode and a fail-closed policy for untrusted/remote workers when the sandbox is unavailable."
+      ],
+      "acceptance": [
+        "The security tests exercise the real worker launcher and prove that the sandbox is active, not merely that a sandbox class has unit tests.",
+        "Workers cannot read unrelated host home, SSH, wallet, browser profile, Docker socket or cloud credentials, and cannot escape scoped paths through traversal or symlinks.",
+        "Network egress is denied by default and only approved endpoints are reachable when a task capability permits them.",
+        "No untrusted worker silently falls back to a same-user host process when container setup fails.",
+        "A Git worktree is explicitly treated as concurrency isolation, never as the OS security boundary."
+      ]
+    },
+    {
+      "id": "INF-087",
+      "title": "Bounded owner-review-fix-re-review iteration controller",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-059",
+        "INF-060",
+        "INF-061",
+        "INF-063",
+        "INF-064",
+        "INF-086"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Implement a deterministic iteration state machine: IMPLEMENT -> INDEPENDENT_REVIEW -> CLEAN_CHECKOUT_EVALUATION -> ACCEPTED or FINDINGS -> FIX -> INDEPENDENT_REVIEW, with terminal REJECTED/NEEDS_HUMAN states.",
+        "Represent findings with stable IDs, severity, category, evidence/artifact references, exact failing check and required remediation; retain every attempt and patch hash.",
+        "Enforce maximum rounds, deadlines, parent/child token/tool/time budgets, cancellation, superseding goals and explicit review/evaluator ownership.",
+        "Allow a fast repair path only for evidence-backed unambiguous findings; ambiguous scope/contract changes require a new versioned ChangeIntent and design approval."
+      ],
+      "acceptance": [
+        "No unbounded review/fix loop is possible; every run reaches a deterministic terminal or paused state within configured limits.",
+        "The implementer cannot approve its own patch or mutate protected evaluator cases.",
+        "Each round is bound to the exact base SHA, patch SHA, ChangeIntent version, reviewer, evaluator and artifact receipts.",
+        "Retries are idempotent and preserve prior failed findings; a repair cannot erase the evidence that triggered it.",
+        "A green local test or reviewer LLM score alone cannot mark a task ACCEPTED."
+      ]
+    },
+    {
+      "id": "INF-088",
+      "title": "DeFi specialist role pack and read-only Studious domain adapter",
+      "owner_role": "web3-flashloan-domain-review",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-071",
+        "INF-077",
+        "INF-080",
+        "INF-084"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Define specialist role/task templates for protocol logic, flash-borrow callback and repayment, reentrancy, economic/oracle risk, access control, chain/provider reliability, execution/MEV and integration review.",
+        "Expose read-only, SHA-bound calls into canonical Studious Pancake RepoIntel, strategy/evidence owners and protocol-specific test or replay artifacts.",
+        "Define typed review outputs: claim, source reference, attack hypothesis, invariant/property request, severity, reproduction fixture and unresolved unknowns.",
+        "Map gaps for fork/replay, property/invariant fuzzing, economic Monte Carlo, liquidity drift/reorg, revert-after-gas and MEV-to-inclusion modelling to the existing Studious owners or explicit future Studious work packages."
+      ],
+      "acceptance": [
+        "miniature-infrence contains no signer, wallet, trading graph, market database or financial execution authority.",
+        "Specialist agents are read-only by default and cannot activate providers, sign, send, borrow, deploy, withdraw or trade.",
+        "All factual findings cite exact repository SHA, source ranges, fixtures or external evidence; unknown/unsupported coverage is explicit.",
+        "No DeFi runtime adapter is duplicated if Studious already owns the canonical function or evidence source."
+      ]
+    },
+    {
+      "id": "INF-089",
+      "title": "Semantic change-impact and merge-risk adapter qualification",
+      "owner_role": "repo-intelligence",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071",
+        "INF-083",
+        "INF-084"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Run a paired corpus comparison between Studious RepoIntel impact analysis and Nexum Graph semantic diff/conflict checks on representative Python, TypeScript and Rust changes.",
+        "Measure true/false positives, false negatives, parser coverage, latency, memory, installation complexity and whether semantic locks catch merge-safe textual conflicts without creating a second graph authority.",
+        "Define an optional adapter/report format for intent coverage, affected callers/dependencies and branch merge risk if incremental value is proven.",
+        "Keep Git's three-way merge, deterministic tests, ChangeIntent admission and authorized merge queue as the hard integration boundary."
+      ],
+      "acceptance": [
+        "Nexum is not adopted as the canonical repository graph or as an automatic merge authority.",
+        "Any adopted adapter is version-pinned, license-reviewed, independently tested and reports unsupported language coverage as unknown.",
+        "An LLM or semantic score cannot authorize a merge, bypass CI, or replace maintainer approval.",
+        "The adapter is rejected or kept experimental if it duplicates Studious RepoIntel without measured quality/cost lift."
       ]
     }
   ],
