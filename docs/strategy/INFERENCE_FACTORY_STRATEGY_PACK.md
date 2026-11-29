@@ -91,9 +91,9 @@ The factory should expose these as independently switchable, measurable capabili
 
 ### D. Decode acceleration
 
-17. Start with the model's native DSpark/MTP path.
-18. Tune draft length and verification policy using measured acceptance length, acceptance rate, verification cost and task class.
-19. Treat EAGLE, DFlash or learned draft models as compatibility experiments, not interchangeable drop-in switches.
+17. For DeepSeek V4.1-Flash-1017, start with the native DSpark path; do not assume legacy MTP, EAGLE or DFlash compatibility.
+18. The current ROCm recipe uses a five-token DSpark block and disables adaptive verification; test adaptive verification only after the exact gfx950 build passes startup, correctness and stress gates.
+19. Treat alternative draft models and learned draft methods as compatibility experiments, not interchangeable drop-in switches.
 20. Count only accepted/committed output tokens. Keep draft, rejected and verification tokens in separate counters.
 
 ### E. Scheduler, batching and parallelism
