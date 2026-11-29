@@ -364,3 +364,12 @@ On a single accelerator, do not load/swap several large models per task without 
 ### 16.7 External-agent trust
 
 Internal worker identity is issued by the factory control plane. External A2A agents require authenticated transport, verified server identity, signed AgentCard where used, capability-bound short-lived grants, endpoint validation, revocation and adversarial protocol tests. Blockchain identity/reputation is optional for an open external agent marketplace, not a requirement for a private worker fleet.
+
+
+## 17. Formal control verification and evaluator test strength
+
+A large agent fleet multiplies the number of possible event orderings. Model-check critical state machines before scaling: ChangeIntent admission, leases/fencing, budget inheritance, worker restart, cancellation, out-of-band halt and single-writer integration. Use TLA+/TLC to explore bounded state spaces and record assumptions, invariants, liveness properties and counterexample traces.
+
+A model-checking result is evidence about the model, not an automatic proof that runtime code conforms. Convert important model transitions and counterexample classes into concurrent runtime tests and fault-injection cases.
+
+Do not trust test count or line coverage alone. The evaluator should use mutation testing, property-based tests, metamorphic relations and differential oracles to determine whether tests catch meaningful defects. Implementation agents do not own protected mutation operators or hidden evaluator cases. Report surviving/equivalent mutants and test gaps; do not quietly discard them.
