@@ -10,7 +10,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 2. **[Task 002 — Single-MI300X Inkling-2-Mini Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. First qualify SGLang/ROCm/HIP support for the exact Mini model on gfx942; do not assume MI350X/MI355X or Small-model support transfers.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
 4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Inkling-2-Mini on SGLang/gfx942 is BLOCKED_UNQUALIFIED until the exact model/runtime path is tested.
-5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-082; the dependency DAG is validated.
+5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-089 (INF-079 superseded); the dependency DAG is validated.
 6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
 7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.
 
