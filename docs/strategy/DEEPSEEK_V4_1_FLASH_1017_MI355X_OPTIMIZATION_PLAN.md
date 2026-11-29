@@ -10,7 +10,7 @@ Qualify the highest-performing software stack for the exact checkpoint:
 - Model: `deepseek-ai/DeepSeek-V4.1-Flash-1017` (the recommended FP8 1017 weight update).
 - Accelerator: AMD Instinct MI355X, architecture `gfx950`.
 - Primary serving lane: vLLM + ROCm + AITER.
-- Comparison lane: SGLang, measured as a separate server/stack.
+- Comparison lane: SGLang, measured as a separate server/stack. Its current V4.1 cookbook says the model has not shipped in an SGLang release; use the documented preview Docker image, pin its digest and treat the lane as preview-only.
 - ATOM: investigate only after exact 1017 architecture, quantization, tokenizer, DSpark and gfx950 support is evidenced.
 
 Optimize in this order:
@@ -109,7 +109,7 @@ TP1 outcomes must be explicitly classified as `SUPPORTED`, `LOAD_ONLY`, `CORRECT
 
 - Pin the exact 1017 model revision, weight shard hashes, config, tokenizer, processor, model code and license.
 - Fingerprint actual HBM bytes, gfx950, CPU/NUMA topology, DRAM type/speed/capacity, PCIe topology, NICs, ROCm driver/runtime, firmware and container digest.
-- Start from vLLM + AITER. Keep SGLang and ATOM in separate compatibility lanes.
+- Start from vLLM + AITER. Keep SGLang and ATOM in separate compatibility lanes. SGLang's V4.1 cookbook currently requires its preview Docker image because V4.1 has not shipped in a stock SGLang release; pin the image digest and do not call this stable-release support.
 - Distinguish exact FP8 (1017) from the older FP8 (0909) checkpoint. A 0909 benchmark may be a historical/control comparison but cannot be reported as a 1017 result.
 - Separate text-only from multimodal service profiles.
 
@@ -265,6 +265,12 @@ The machine-readable briefs are in [DEEPSEEK_1017_MI355X_RESEARCH_ASSIGNMENTS.js
 - [Resource and context governor](../operations/RESOURCE_AND_CONTEXT_GOVERNOR.md) (in the self-evolving swarm PR)
 - [ChangeIntent protocol](../architecture/CHANGE_INTENT_AND_COMMITMENT_PROTOCOL.md) (in the self-evolving swarm PR)
 
-## 10. Decision rule
+## 10. Automated experiment search
+
+Create a versioned DeploymentProfile for each exact combination of checkpoint, GPU count, TP, engine, ROCm/vLLM/AITER revision, quantization, KV dtype, Engram/offload, DSpark, graph mode and modality. Validate each profile against a compatibility registry before starting any experiment. Reject unsupported flag/backend/model combinations. Keep last-known-good profiles immutable and rollbackable.
+
+The experiment planner begins with one-factor-at-a-time tests to establish each variable's direction and variance. Only then run bounded interaction or fractional-factorial studies; Bayesian or other adaptive search may be used for follow-up, but it must operate only over the validated configuration space. Deduplicate identical configurations and stop early on correctness, memory or safety failures. Choose candidates from a Pareto frontier across committed output TPS, code/task quality, p99 latency, HBM/host pressure, reliability and cost. Never multiply unrelated kernel or benchmark speedups. The evaluator's hidden tasks and gates remain sealed from the optimizer.
+
+## 11. Decision rule
 
 Do not optimize a component because it appears in a benchmark tracker or has an impressive isolated kernel number. Promote only when the exact 1017/gfx950 lane demonstrates reproducible end-to-end improvement with no quality, correctness, memory-stability or reliability regression. Maintain the last known-good profile and reversible feature flags. The goal is maximal useful intelligence generation, not maximal raw token counter.
