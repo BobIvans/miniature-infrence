@@ -30,7 +30,9 @@
     "adaptive_workflow_skips_cannot_bypass_hard_quality_or_security_gates": true,
     "memory_transitions_require_coverage_preservation_and_faithfulness_checks": true,
     "model_routing_requires_sealed_holdout_and_cost_quality_evidence": true,
-    "hermetic_task_test_environments_required": true
+    "hermetic_task_test_environments_required": true,
+    "formal_model_check_required_for_critical_control_protocols": true,
+    "test_adequacy_requires_independent_mutation_oracle": true
   },
   "work_packages": [
     {
@@ -1015,6 +1017,67 @@
         "A stronger model is selected only when expected quality gain exceeds measured compute/latency cost",
         "Single-GPU deployment does not thrash model weights or destroy reusable KV state",
         "Failed or low-confidence route decisions leave a durable reason and bounded escalation count",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-041",
+      "title": "Formal model checking of agent control-plane safety and liveness",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-021",
+        "INF-022",
+        "INF-023",
+        "INF-029"
+      ],
+      "deliverables": [
+        "Finite TLA+ models for ChangeIntent admission, leases/fencing, budget reservations, cancellation, worker restart and external halt",
+        "Safety invariants and liveness properties with TLC model-check configurations",
+        "Conformance traces translated into runtime/property tests for the implementation"
+      ],
+      "acceptance": [
+        "Model excludes double admission of conflicting write scopes and commits using stale fencing tokens",
+        "No worker can commit after revocation/halt or exceed inherited budgets in the modeled state space",
+        "Crash, duplicate event, timeout, retry, lease expiry and recovery traces are explored",
+        "Liveness properties detect permanently stranded tasks/leases under stated fairness assumptions",
+        "Model assumptions and state-space bounds are documented; model checking is not presented as proof of the complete implementation",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-042",
+      "title": "Test-suite adequacy through mutation, property-based and differential evaluation",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-018",
+        "INF-021",
+        "INF-030"
+      ],
+      "deliverables": [
+        "Evaluator-owned mutation operators for scheduler/admission, memory, model/cache accounting and DeFi accounting/security invariants",
+        "Property-based and metamorphic test suites for critical contracts and edge cases",
+        "Differential replay against independent reference implementations or pinned fork state where available",
+        "Mutation score, surviving-mutant triage and test-gap receipt for each material code change"
+      ],
+      "acceptance": [
+        "Protected tests are not writable by implementation workers",
+        "A candidate test suite must detect representative seeded faults; surviving/equivalent mutants are classified",
+        "Critical callback, access-control, fee/rounding, budget and lease invariants have negative tests",
+        "Test adequacy is reported separately from line/branch coverage and ordinary test pass rate",
+        "Independent evaluator owns mutation operators and the golden test set",
         "Exact repository, model, runtime and configuration provenance recorded",
         "Positive, negative and regression tests included",
         "Output tokens, cached input and prefill are accounted separately",
