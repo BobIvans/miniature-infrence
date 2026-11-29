@@ -3,6 +3,8 @@
 **Role:** Principal Agent-Systems Architect / Lead Integrator  
 **Priority:** P0 — first implementation task  
 **Execution mode:** local-first; no GPU/cloud provisioning and no paid inference  
+**Documentation-branch prerequisite:** this assignment currently lives on PR #5 branch `docs/mi300x-credit-agent-shell-v1`, stacked on PR #4. PRs #1–#5 are not yet integrated into `main`. The agent may perform the read-only audit immediately from this branch, but must not create an implementation branch or write runtime code until the documentation stack is integrated into `main` or the maintainer explicitly authorizes an implementation branch from the exact current docs-branch SHA.
+
 **Current resource envelope:** one AMD Instinct MI300X, 192 GB HBM, AMD Developer Cloud $100 credit  
 **Primary inference target:** exact DeepSeek-V4.1-Flash-1017, subject to explicit single-card feasibility gates  
 **Primary inference lane for the next task:** vLLM + ROCm + AITER  
