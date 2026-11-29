@@ -20,6 +20,8 @@ This document set deepens the strategy pack into operational contracts. It delib
 | [External Agent Interoperability Security](../security/AGENT_INTEROPERABILITY_THREAT_MODEL.md) | Internal identity, A2A capabilities, grants, revocation and protocol attacks |
 | [Hermetic Testing and Supply Chain](../operations/HERMETIC_TEST_AND_SUPPLY_CHAIN.md) | Isolated test sandboxes, local CI replay and artifact/plugin provenance |
 
+| [Formal Control Verification and Test Adequacy](../evaluation/FORMAL_CONTROL_AND_TEST_ADEQUACY.md) | TLA+/TLC model checking, mutation testing and independent test-oracle quality |
+
 ## Architectural rule
 
 The model may propose goals, plans, skills and candidate harness changes. Deterministic services and human policy own admission, permissions, budgets, evaluation, merge and sensitive actions. A probabilistic agent never grants itself authority.
