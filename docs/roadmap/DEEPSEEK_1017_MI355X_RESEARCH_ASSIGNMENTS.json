@@ -44,7 +44,8 @@
       "total-token TPS as committed output TPS",
       "multi-GPU or normalized-per-GPU measurements as single-MI355X results",
       "load-only TP1 success as sustained serving qualification"
-    ]
+    ],
+    "checkpoint_evidence_caveat": "The current vLLM recipe says the 1017 weight update shares config/tokenizer/prompt encoding and footprint with 0909, but the verified hardware badges and measured numbers in the recipe were taken on 0909 and have not been separately rerun on 1017. Tracker gains are not 1017 evidence until remeasured."
   },
   "agents": [
     {
@@ -101,7 +102,9 @@
         "Map measured gains to TP, row counts, context length, concurrency, DSpark setting and modality.",
         "Evaluate mono decode, ASM wide decode, standard decode, graph paths and DSpark verification as a dynamic dispatch problem.",
         "Identify late JIT compilation, shape specialization and warmup regressions.",
-        "Resolve adaptive-verification support contradictions on ROCm before proposing activation."
+        "Resolve adaptive-verification support contradictions on ROCm before proposing activation.",
+        "For each vLLM/SGLang tracker row, verify whether its model identity is FP8 (0909) or FP8 (1017); the current vLLM recipe states its published MI355X benchmark badges/numbers were not separately rerun on 1017.",
+        "Label every tracker result as code candidate, 0909 measurement, exact-1017 measurement or unverified; prepare an explicit 1017 requalification matrix."
       ],
       "required_outputs": [
         "gfx950 kernel/backend compatibility matrix",
