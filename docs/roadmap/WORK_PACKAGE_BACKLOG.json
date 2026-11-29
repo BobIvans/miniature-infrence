@@ -895,13 +895,15 @@
       "deliverables": [
         "Versioned context/prefill cost classes and dynamic admission thresholds based on measured saturation.",
         "Session/cache affinity contract that preserves tool-loop continuity and backend cache identity.",
-        "Chunked-prefill, heavy-context backpressure and decode-priority policies measured on replayable agent traces."
+        "Chunked-prefill, heavy-context backpressure and decode-priority policies measured on replayable agent traces.",
+        "Hysteresis-based prefill-saturation circuit breaker: pause new heavy-prefill admissions when queue growth coincides with decode TPOT/goodput degradation; resume after measured recovery."
       ],
       "acceptance": [
         "8K–32K and 128K+ are initial workload buckets only; final thresholds are measurement-driven.",
         "Long-prefill work cannot starve active decode without an explicit priority/deadline decision.",
         "Logical agent sessions are distinct from active model requests and GPU decode streams.",
-        "Session movement requires safe KV/state handoff or a measured cache-miss cost; no second scheduler/router is created."
+        "Session movement requires safe KV/state handoff or a measured cache-miss cost; no second scheduler/router is created.",
+        "Circuit-breaker thresholds, trips, pause duration, drain behavior and recovery are recorded and tested; no oscillating or permanently starved queue."
       ]
     },
     {
