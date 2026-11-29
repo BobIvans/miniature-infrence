@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "mi300x-single-card-credit-platform-v1",
+  "lifecycle": "ACTIVE",
+  "hardware": {
+    "sku": "AMD Instinct MI300X",
+    "architecture": "gfx942",
+    "physical_gpu_count": 1,
+    "hbm_bytes": "probe_at_runtime",
+    "provider": "AMD Developer Cloud",
+    "credit_usd": 100
+  },
+  "model_targets": [
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "variant": "FP8 (1017)",
+      "serving_status": "BLOCKED_UNQUALIFIED",
+      "reason": "Current official vLLM recipe uses MI300X TP4; full checkpoint footprint is approximately 476 GiB. No full-model TP1 profile is established.",
+      "allow_default_launch": false,
+      "allow_override": false,
+      "qualification_required": [
+        "byte_accurate_weight_and_runtime_memory_accounting",
+        "exact_checkpoint_and_shard_hashes",
+        "model_load_and_stable_serving",
+        "committed_output_benchmark",
+        "independent_quality_gate",
+        "sustained_soak_and_failure_recovery"
+      ]
+    },
+    {
+      "model_id": "explicitly_pinned_platform_control_model",
+      "variant": "must_be_named_in_run_receipt",
+      "serving_status": "CANDIDATE",
+      "reason": "Used only to validate ROCm/container/runtime and benchmark harness on one MI300X. Results never count as 1017 qualification.",
+      "allow_default_launch": false,
+      "allow_override": true
+    }
+  ],
+  "runtime": {
+    "primary_engine": "vLLM",
+    "accelerator_stack": "ROCm + AITER",
+    "one_engine_per_benchmark": true,
+    "container_digest_required": true,
+    "nightly_or_latest_tags_forbidden_in_receipts": true,
+    "alternatives": {
+      "sglang": "DEFERRED_SEPARATE_COMPARISON_LANE",
+      "atom": "ARCHIVED_NOT_ACTIVE",
+      "tensorrt_or_cuda_only": "UNSUPPORTED"
+    }
+  },
+  "active_optimizations": [
+    "continuous_batching",
+    "bounded_inference_admission",
+    "exact_prefix_caching",
+    "chunked_prefill",
+    "supported_gfx942_decode_graphs",
+    "kernel_warmup_and_jit_cache",
+    "aiter_kernel_selection",
+    "profile_guided_triton_ck_kernel_ablation",
+    "structured_tool_calls",
+    "quality_cost_benchmarking"
+  ],
+  "conditional_optimizations": [
+    "native_1017_dspark_after_exact_amd_qualification",
+    "host_offload_only_after_transfer_bottleneck_measurement",
+    "lmcache_only_if_kv_pressure_is_measured",
+    "custom_persistent_kernels_only_after_profiler_evidence"
+  ],
+  "prohibited_by_default": [
+    "unsupported_full_1017_tp1",
+    "unverified_weight_quantization",
+    "legacy_mtp_eagle_dflash_assumptions",
+    "multi_gpu_tp_ep_dp",
+    "remote_rdma_cxl_mooncake",
+    "nvme_active_kv",
+    "unbounded_multi_engine_serving",
+    "unbounded_agent_to_gpu_concurrency"
+  ],
+  "budget_policy": {
+    "cloud_launch_requires_owner_approval": true,
+    "maximum_cloud_credit_usd": 100,
+    "powered_off_instance_may_remain_billable": true,
+    "destroy_after_approved_campaign": true,
+    "separate_storage_and_network_costs_must_be_checked": true
+  },
+  "metrics": [
+    "committed_output_tokens",
+    "code_output_tokens",
+    "reasoning_output_tokens",
+    "uncached_prefill_tokens",
+    "cached_input_tokens",
+    "rejected_speculative_tokens",
+    "output_tps",
+    "prefill_tps",
+    "ttft",
+    "tpot",
+    "active_decode_streams",
+    "logical_agent_sessions",
+    "hbm_bytes",
+    "host_ram_bytes",
+    "pcie_numa_transfer_bytes",
+    "quality_score",
+    "accepted_tasks",
+    "cost_usd"
+  ],
+  "stretch_targets": {
+    "output_tokens_per_hour": 500000000,
+    "required_sustained_output_tps": 138889,
+    "status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
+    "definition_of_done_requirement": false
+  }
+}
