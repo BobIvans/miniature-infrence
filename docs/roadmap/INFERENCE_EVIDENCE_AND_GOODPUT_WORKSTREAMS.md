@@ -19,18 +19,11 @@ These are different metrics and must never be substituted for one another.
 
 ## Target semantics and first-order feasibility warning
 
-PR #2's `docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md` describes a **300M aggregate coding-token allowance**, not a 300M/hour inference rate. The playbook is now included on `main` at `docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md`; it defines an aggregate token budget, not an hourly output rate.
+The active model target is `thinkingmachines/Inkling-2-Mini` on one physical MI300X/gfx942. The active stretch target is **30M committed output tokens/hour**, or **8,333.33 output tokens/second sustained**. It is UNQUALIFIED and is not a forecast or Definition-of-Done promise. Code output and reasoning output must be reported as subsets, never substituted for total committed output.
 
-The additional requested stretch target is **300M committed code-output tokens/hour** on one physical MI300X:
+The 300M aggregate coding-token allowance in `docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md` is a resource budget, not a throughput rate. The former DeepSeek 500M committed-output/hour and 300M committed-code-output/hour targets are superseded for this campaign. The earlier DeepSeek feasibility note is retained only as historical material.
 
-- 300,000,000 / 3,600 = **83,333.33 code-output tokens/second**.
-- The DeepSeek V4.1-Flash model card describes 16B active parameters during decode.
-- With a conventional 2-FLOP-per-parameter estimate, this implies approximately **2.67 PFLOP/s**.
-- AMD's MI300X specification lists **2.61 PFLOP/s dense FP8 peak** and a separate **5.22 PFLOP/s structured-sparsity peak**.
-
-This comparison is an intentionally simple warning bound, not a complete mixed-FP8/FP4 roofline or an absolute impossibility proof. The exact model kernels, precision path, structured-sparsity mapping, memory traffic, host offload and utilization must be profiled. The 5.22-PFLOP/s number must not be claimed unless the exact workload is shown to use the matching hardware mode. The official vLLM recipe's gfx942 notes and measured serving configuration take precedence over generic extrapolation.
-
-The pre-existing **500M committed output tokens/hour** remains a separate total-output north star. Both targets remain UNQUALIFIED and neither is a Definition-of-Done requirement. Every receipt must report total committed output, code-output and reasoning-output separately.
+The model/runtime prerequisite is critical: the current official SGLang Inkling-2-Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and states that other ROCm GPUs refuse at launch. SGLang #52751 is Mini-on-gfx950, while #53100 is Inkling-2-Small-on-gfx942. Neither proves the exact Mini/gfx942 combination. The first technical gate is therefore a model-specific, read-only compatibility audit, not a performance tuning sprint.
 
 ## New active work packages
 
@@ -71,9 +64,9 @@ Measure structural-index coverage only for languages present in the repositories
 Receipts must distinguish supported, partial, unsupported, parse-error and stale states. Preserve existing snapshot, manifest, history, coverage and graph owners. Never treat unsupported files as fully analyzed and never build a parallel graph.
 
 
-### INF-079 — 300M committed code-output tokens/hour feasibility and quality frontier
+### INF-079 — SUPERSEDED: prior 300M committed code-output tokens/hour target
 
-Qualify the separate 300M committed **code-output** tokens/hour research target on one physical MI300X. Build a receipt-backed code-output counter and compare it with total committed output, reasoning output, input/cache/prefill and rejected speculative drafts. Use the deterministic replay corpus, profiler and matched end-to-end coding tasks to publish compute/memory rooflines, achieved sustained throughput, quality and accepted-task goodput. The result must be classified as QUALIFIED, EXPERIMENTAL, NOT_FEASIBLE_UNDER_PROFILE or UNQUALIFIED. This is not a Definition-of-Done promise or a forecast.
+This former proposal is retained for audit history only. It is superseded by the active 30M committed total-output tokens/hour target for Inkling-2-Mini. Do not dispatch INF-079 or use it as an active performance target. The code-output counter remains a subset metric and should still be reported separately.
 
 ### INF-080 — Adversarial security qualification for the governed agent swarm
 
@@ -102,9 +95,10 @@ Do not reactivate MI355X, TP4/TP2 multi-card, EP/DP/DeepEP, remote RDMA/CXL, Moo
 
 ## Sources to pin and re-check at execution time
 
-- [DeepSeek V4.1-Flash model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)
-- [DeepSeek V4.1-Flash-1017 checkpoint](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
-- [AMD MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html)
-- [vLLM DeepSeek V4.1 recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
+- [Thinking Machines Inkling-2-Mini model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+- [SGLang Inkling-2-Mini cookbook](https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Mini)
+- [SGLang Inkling 2 day-0 support post](https://www.sglang.io/blog/inkling-2-small-day0-support)
+- [AMD MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300x.html)
+- [Inkling-2-Mini MI300X execution plan](INKLING_2_MINI_MI300X_EXECUTION_PLAN.md)
 
-External source versions, support claims and hardware profiles must be fetched and pinned again at implementation time.
+External source versions, hardware support claims and model/runtime compatibility must be re-fetched and pinned at implementation time.
