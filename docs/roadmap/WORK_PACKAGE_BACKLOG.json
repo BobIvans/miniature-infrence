@@ -1151,13 +1151,16 @@
       "deliverables": [
         "Dependency-aware inventory of vLLM #66587, SGLang #49327 and linked AITER/sgl-amd-mono PRs.",
         "Exact commit, current merged/open/draft/closed status, prerequisites, feature flags, model revision, TP, context, concurrency and measured gain for every candidate.",
-        "Pinned experimental patch-set manifests that can be rebuilt without changing the last-known-good baseline."
+        "Pinned experimental patch-set manifests that can be rebuilt without changing the last-known-good baseline.",
+        "Checkpoint-identity note distinguishing tracker-linked FP8 (0909) from target FP8 (1017), with the exact-1017 requalification requirement."
       ],
       "acceptance": [
         "Every source and PR status is refreshed at report time; the two tracker issue bodies' last-update dates are disclosed.",
         "No speedup is separated from its original hardware scope and workload shape.",
         "No open/draft change is silently treated as merged or production-ready.",
-        "A candidate patch set is reproducible and has a rollback path."
+        "A candidate patch set is reproducible and has a rollback path.",
+        "Tracker model identity is recorded; vLLM recipe states that current measured MI355X badges/results were taken on FP8 (0909), while FP8 (1017) has not been separately rerun.",
+        "Tracker speedups are treated as code/implementation leads only until reproduced on the exact 1017 checkpoint."
       ]
     },
     {
@@ -1394,6 +1397,34 @@
         "One-factor results and interaction results remain distinguishable; speedups are not multiplied.",
         "Selection considers output TPS, p99 latency, task quality, HBM/host pressure, failure rate and cost per accepted task.",
         "Candidate promotion is reproducible and reversible; sealed evaluator results cannot be read or altered by the optimizer."
+      ]
+    },
+    {
+      "id": "INF-053",
+      "title": "Exact 0909-to-1017 model checkpoint A/B requalification on MI355X",
+      "owner_role": "evaluation",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001",
+        "INF-002",
+        "INF-005",
+        "INF-016",
+        "INF-043"
+      ],
+      "deliverables": [
+        "Matched TP2 runs of FP8 (0909) and exact FP8 (1017) on the same MI355X host, ROCm/vLLM/AITER image and serving command where model identity is the only intended change.",
+        "Checkpoint revision and all shard hashes, tokenizer/config identity, model load, memory footprint, output/code/reasoning counters and task-quality receipts.",
+        "Requalify selected upstream tracker patch sets against exact 1017; keep every run's TP/context/concurrency/DSpark/precision/workload identity attached.",
+        "Separate model-quality delta, output-length delta, throughput delta, latency delta and cost-per-accepted-task delta."
+      ],
+      "acceptance": [
+        "0909 and 1017 are never mixed within a measurement or labelled interchangeably.",
+        "Same host, physical GPU count, engine build, runtime image and matched workloads are used for each A/B pair.",
+        "Output TPS and code-output TPS are measured separately from total TPS, cache reads and prefill.",
+        "Independent evaluator scores both checkpoint variants using the same protected task suite.",
+        "Every tracker optimization claimed for 1017 is retested on 1017; old 0909 numbers are not inherited.",
+        "No single-card result is claimed from the TP2 A/B run."
       ]
     }
   ],
