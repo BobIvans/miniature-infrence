@@ -1,3 +1,5 @@
+> **ARCHIVED / NOT ACTIVE (2026-11-29).** Historical future-portability specification only. MI355X/gfx950 and multi-GPU implementation are parked. Active work is one MI300X/gfx942; preserve this file for later reactivation, but do not execute its workstreams now. See [archive index](../archive/MI355X_DUAL_SKU_AND_MULTI_GPU_ROADMAP_ARCHIVE.md).
+
 # Dual-SKU portability: DeepSeek V4.1-Flash-1017 on MI300X and MI355X
 
 **Review date:** 2026-11-29  
