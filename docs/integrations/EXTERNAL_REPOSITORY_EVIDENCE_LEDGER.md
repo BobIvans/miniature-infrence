@@ -91,3 +91,37 @@ Before code is copied, vendored, imported or launched, record:
 - owner, update policy, rollback and removal procedure.
 
 A project being open source, popular, "production-ready" in its own README or impressive on a demo is not evidence that it is safe, faster or compatible with our AMD/Studious workload.
+
+## 7. Additional token-efficiency, code-reuse and trust references
+
+| Project / paper | What was verified | Decision |
+|---|---|---|
+| [LEGO / CodeFace paper](https://arxiv.org/abs/2610.09079) | Research proposal for code primitives with typed contracts, dependency closures, validation tests and provenance; paper describes CodeFace and LEGO-REPO evaluation | Strong architectural blueprint for a primitive registry. No production-ready CodeFace dependency is selected; reproduce on our own components and task set. |
+| [AbinashBalaraman/repo-to-skill](https://github.com/AbinashBalaraman/repo-to-skill) | MIT capability-map/skill generator; documented M0-M6 pipeline, deterministic extraction, output validation and fail-closed stand-ins. Its README says extraction/tracing is Python-first and other languages have lower call-graph fidelity | One-time repo-intake/skill-generation candidate. Review generated inventory and run its evals. A skill is not source truth and does not replace the Studious graph. |
+| [louiswang524/repo-to-skill](https://github.com/louiswang524/repo-to-skill) | MIT Claude Code skill wrapper, currently a small project with two commits in the reviewed repository snapshot | Optional prompt/workflow convenience only; prefer the more explicit r2s capability-map pipeline for a controlled evaluation. |
+| [yasinyaman/graphlore](https://github.com/yasinyaman/graphlore) | MIT MCP code graph with Rust/tree-sitter extraction, stated 14-language support, token-budgeted graph/fetch queries, freshness and impact tools | Candidate for a bounded parser/retrieval bake-off against Studious. It is an early-stage project with self-reported comparisons; do not make it a second canonical graph. |
+| [CacheWise paper](https://arxiv.org/abs/2606.16824) | Research on prefix-aware scheduling and reuse-aware KV eviction for coding-agent workloads, implemented in a vLLM prototype in the paper | Adopt the scheduling questions and benchmark methodology. No verified maintained upstream dependency is selected here. |
+| [Context Has a Price](https://arxiv.org/abs/2611.22238) | More than 20,000 coding-agent runs; shows that adding/removing context can increase cost when prefix-cache discounts are present and that shorter prompts can trigger more steps | Directly motivates cost-per-accepted-task accounting and cache-preserving context experiments. Do not generalize its exact percentages to our AMD configuration. |
+| [CompactionBench / APEC preprint](https://www.microsoft.com/en-us/research/publication/benchmarking-long-horizon-agent-context-compaction-with-compactionbench/) | Long-horizon coding-session evaluation and asynchronous progressive compaction intended to reduce foreground stalls and preserve prefix reuse | Research pattern for our long-horizon compaction lane; numerical savings require local reproduction. |
+| [TrustMem](https://aclanthology.org/2026.findings-emnlp.2419/) | EMNLP Findings 2026 memory-transition verification over coverage, preservation and faithfulness | Use as a memory-write verifier research reference, not as an assumed production package. |
+| [tthhzz/HIM](https://github.com/tthhzz/HIM) | MIT research snapshot for source-aware encoding and usage-driven consolidation; its own reproducibility note flags missing final ablation artifacts and metric inconsistencies | Study its attribution and retention model; reproduce before relying on its results. |
+| [SaFo-Lab/A2ASecBench](https://github.com/SaFo-Lab/A2ASecBench) | ICLR 2026 protocol-aware security benchmark covering spoofed AgentCards, capability cloaking, agent-side request forgery, artifact-triggered script injection, delegation cycles and task flooding | Use its threat cases to qualify any external A2A adapter before enabling it. |
+| [A2A specification](https://github.com/a2aproject/A2A/blob/main/docs/specification.md) | TLS/server identity and standard authentication/authorization guidance; AgentCard JWS signing is optional in the current specification | Use standard transport identity and capability grants; signed cards add provenance where federation requires it. |
+| [ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) | On-chain agent identity, reputation and validation registries | Optional only for a public/permissionless agent marketplace. Not required for the private worker fleet and not an execution permission system. |
+| [DaRL-GenAI/LangMARL](https://github.com/DaRL-GenAI/LangMARL) | MIT research toolkit for language-space multi-agent credit assignment/policy improvement; includes CentralizedCritic and policy-gradient tooling | P2 offline experiment only; it is not a deploy-time task scheduler. |
+| [Shapley-Coop](https://papers.nips.cc/paper_files/paper/2025/hash/80164880902980257ef58412322fc374-Abstract-Conference.html) | NeurIPS 2025 research on marginal contribution and structured collaboration | Inspiration for counterfactual role-value experiments; no runtime dependency selected. |
+| [COSAC](https://arxiv.org/abs/2604.17693) | Research on counterfactual credit assignment for sequential cooperative teams; version 3 says to appear at NeurIPS 2026 | P2 evaluation/training reference; not required for initial coding-swarm operation. |
+| [Learning What to Skip](https://arxiv.org/abs/2609.30734) | Research on counterfactual omission of workflow components to reduce token cost while preserving evaluated outcomes | Use to design risk-bounded optional-stage experiments; never skip hard safety/evaluation gates. |
+| [nektos/act](https://github.com/nektos/act) | MIT tool that runs supported GitHub Actions locally in Docker | Use for fast local workflow feedback. Hosted GitHub CI remains authoritative because local Docker runners are not exact environment parity. |
+| [Lean Service Catalogs](https://ieeexplore.ieee.org/abstract/document/11670139/) | Conference abstract studies MCP tool-schema catalog compression together with input-token caching | Adopt progressive tool discovery as a hypothesis; compare it with a stable cached catalogue rather than assuming smaller is cheaper. |
+
+## 8. Claims intentionally not promoted
+
+The review did not independently verify maintained primary implementations or reproducible evidence for:
+- TurnCost and DMC-5 as named deployable components;
+- the claimed AgentOps Replay percentages (99.4% replay accuracy, 94.2% violation detection, below 3% overhead);
+- GROWL and NeuroMem as ready-to-integrate maintained memory packages;
+- exact 3–8x or 50% token-saving claims for SwarmEvolve, ARG-Designer or other named topologies;
+- automatic production-grade "no-glue" composition from repository-to-skill converters.
+
+These remain prompts for further research, not requirements or measured gains.
