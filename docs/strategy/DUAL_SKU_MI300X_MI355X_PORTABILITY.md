@@ -30,11 +30,11 @@ The code, public inference API, benchmark receipt schema, profile schema, task/r
 | Mono decode | Not selected by the current MI300X recipe; do not assume support | Recipe supports mono path up to 48 decode rows, larger batches fall back to regular path |
 | Current single-GPU 1017 status | No supported profile in the current recipe | TP1 remains experimental/unverified |
 
-The current vLLM recipe explicitly says MI300X TP2 cannot reserve a usable KV pool: a measured run reported -13.51 GiB available KV memory even after reducing the sparse-indexer buffer. TP4 is the documented MI300X default, leaving roughly 81 GiB resident weights per rank with Engram offload. For MI355X, TP2 is the default; TP4 is an available alternative. The two profiles are not interchangeable.
+The current vLLM recipe defines the serving profiles but states that its verified hardware badges and measured results were taken on FP8 (0909), not rerun on FP8 (1017). Treat TP4/TP2 as recipe-defined launch profiles pending direct 1017 requalification. The current vLLM recipe explicitly says MI300X TP2 cannot reserve a usable KV pool: a measured run reported -13.51 GiB available KV memory even after reducing the sparse-indexer buffer. TP4 is the documented MI300X default, leaving roughly 81 GiB resident weights per rank with Engram offload. For MI355X, TP2 is the default; TP4 is an available alternative. The two profiles are not interchangeable.
 
 ### MI300X / gfx942 profile
 
-- Reference layout: TP4 across four physical MI300X GPUs.
+- Recipe-defined layout: TP4 across four physical MI300X GPUs; direct exact-1017 hardware requalification is pending.
 - Pin `--engram-config '{"cpu_offload":true}'`.
 - MXFP4 routed experts use the Triton path because gfx942 has no FP4 MFMA support.
 - Set `VLLM_USE_BREAKABLE_CUDAGRAPH=0`.
@@ -45,7 +45,7 @@ The current vLLM recipe explicitly says MI300X TP2 cannot reserve a usable KV po
 
 ### MI355X / gfx950 profile
 
-- Reference layout: TP2 across two physical MI355X GPUs, with Engram CPU offload to pinned host DRAM.
+- Recipe-defined layout: TP2 across two physical MI355X GPUs, with Engram CPU offload to pinned host DRAM; direct exact-1017 hardware requalification is pending.
 - TP4 is an alternative profile; the current recipe can keep Engram resident there.
 - Use the exact 1017 serving command and pin the attention backend, indexer KV dtype, global KV dtype, MoE backend and graph settings.
 - Verify gfx950 CPU offload support, including the is_cuda_alike fix in vLLM PR #57491.
@@ -134,6 +134,8 @@ Recommended staged use:
 Pinned host DRAM for Engram is a baseline requirement of these profiles, not an optional advanced cache. Selective expert-weight offload for TP1 is experimental. CXL, MoRI UMBP, Mooncake, LMCache and NVMe KV tiers are later-stage options and may reduce throughput through transfer costs.
 
 ## 7. Single-card research policy
+
+No current official AMD recipe establishes a complete one-physical-GPU serving profile for the full DeepSeek V4.1-Flash-1017 checkpoint on either MI300X or MI355X. MI300X TP1 is unsupported by the current recipe; MI355X TP1 is experimental/unverified. Any future one-card result must be directly measured on the exact 1017 weights.
 
 - MI300X TP1: not supported by the current recipe; any experiment requires an explicit full weight/Engram offload budget, enough host memory/bandwidth, correct kernels and independent sustained serving qualification.
 - MI355X TP1: experimental; Engram offload alone does not establish that the remaining model, graph, workspaces and KV fit.
