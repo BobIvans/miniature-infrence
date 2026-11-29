@@ -241,6 +241,8 @@ Create a provider-neutral model interface and one inference-admission boundary:
 
 The inference admission API should support priority, deadline, context length, estimated prefill tokens, max input/output tokens, estimated cost, latency class, cancellation, queue state, stable session identity, cache-affinity hints and a versioned model/runtime profile. It must enforce global and per-goal budgets. Task 001 implements the generic contract and deterministic mock admission only; Task 002 owns SGLang/ROCm/DSpark behavior.
 
+The control-plane contract must also accept typed runtime-integrity events (for example: output-degeneration, reasoning-loop, repeated-tool-cycle, malformed-tool-call, backend-quarantine and cache-integrity failure). It must be able to cancel the active generation, mark partial output as non-committed, persist the evidence/trace and stop unbounded retries. Task 001 implements only the generic event, cancellation, audit and policy hooks with mock workers; model/token/channel-specific detectors and backend quarantine logic belong to Task 002. A worker cannot override a runtime integrity failure by claiming success.
+
 For the initial credit campaign, allow one active MI300X inference service at a time. Do not launch multiple competing replicas or engines on the same GPU. Non-GPU worker providers may be plugged in later behind an adapter, subject to owner-authorized credentials and spending limits.
 
 ## 9. Interoperability and external tools: standards without new authorities
