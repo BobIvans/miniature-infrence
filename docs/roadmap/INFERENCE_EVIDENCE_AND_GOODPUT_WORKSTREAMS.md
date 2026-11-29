@@ -1,7 +1,7 @@
 # Inference Evidence and Coding-Goodput Workstreams
 
 **Status:** proposed follow-up work packages for the active one-MI300X campaign  
-**Parent:** PR #5, `docs/mi300x-credit-agent-shell-v1`  
+**Parent:** active `main` documentation stack (PRs #1, #2, #3, #5 and #6 merged; PR #4 closed without merge)  
 **Scope:** documentation, local harnesses and evidence contracts first; any GPU/cloud execution still requires the approval already specified in TASK 002.
 
 ## Why these additions exist
@@ -80,6 +80,20 @@ Test multi-session task continuity under context pressure, compaction, handoffs,
 
 Deliver a local-first CLI/API, with a dashboard only if justified, to inspect goals, task DAGs, leases, budgets, traces, evidence and integration status. Provide audited, idempotent pause/resume/cancel/retry/escalation and show approval, halt, budget, evaluation and stale-lease state. The interface must be a thin adapter over the one canonical scheduler/ledger and must not bypass capability, spend, evaluation, merge or financial-action gates.
 
+### INF-083..INF-089 — Inkling-2-Mini / MI300X-specific qualification
+
+These are the model-specific follow-ons to the generic control-plane and evidence packages above. Their precise deliverables, owners and dependency edges are defined in the canonical [active work-package backlog](WORK_PACKAGE_BACKLOG.json) and the [Inkling-2-Mini execution plan](INKLING_2_MINI_MI300X_EXECUTION_PLAN.md):
+
+- **INF-083:** prove or block the full Inkling-2-Mini + SGLang + gfx942 compatibility path.
+- **INF-084:** qualify candidate gfx942 kernel patches against Mini's actual NVFP4/MXFP8 shapes and numerical correctness.
+- **INF-085:** qualify native SGLang DSpark and acceptance-aware scheduling.
+- **INF-086:** measure Unified Radix Cache and conditional HiCache/KV offload; keep LMCache+ATOM a separate vLLM lane.
+- **INF-087:** context-aware admission, session/cache affinity, decode fairness and prefill-saturation circuit breaker.
+- **INF-088:** optional sequential llama.cpp/ROCmFPX comparison with the gfx942 NVFP4 scale fix.
+- **INF-089:** optional same-card prefill/decode process isolation, only after profiling demonstrates a useful hypothesis.
+
+INF-079 remains in the backlog as a superseded historical target and must not be dispatched.
+ 
 ## Dependency and sequencing rules
 
 - INF-074 and INF-075 are prerequisites for broad inference optimization promotion (INF-068).
