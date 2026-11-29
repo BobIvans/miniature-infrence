@@ -137,6 +137,20 @@ The task must:
 - classify the target as NOT_MEASURED, NOT_FEASIBLE_UNDER_PROFILE, EXPERIMENTAL, or QUALIFIED;
 - never market it as likely or realistic without exact one-card measurements.
 
+
+
+### Research-only coding-output stretch target: 300M/hour
+
+Track this separately from the existing 500M committed-output/hour north star and from the 300M aggregate coding-token allowance defined in the [budget playbook](../operations/300M_TOKEN_BUDGET_PLAYBOOK.md), now present on `main`.
+
+The requested target is **300,000,000 committed code-output tokens/hour** on exactly one physical MI300X, or **83,333.33 code-output tokens/second sustained**. Code-output tokens are a classified subset of committed model output; reasoning output must be reported separately. Input, cached input, prefill and rejected speculative drafts do not count.
+
+Using the model card's 16B active decode parameters and the conventional 2-FLOP-per-parameter estimate gives a first-order requirement of approximately **2.67 PFLOP/s**. AMD specifies 2.61 PFLOP/s peak dense FP8 for MI300X. This simplified comparison is a strong feasibility warning, not a complete roofline for the model's mixed FP8/FP4 kernels: the structured-sparsity peak is not assumed to apply, and the exact gfx942 FP4 expert path must be profiled. Classify the target as UNQUALIFIED until a sustained, quality-preserving, single-card measurement proves it. Do not use it as Definition of Done or a forecast.
+
+The benchmark must publish three separate counters: committed output tokens/hour, committed code-output tokens/hour and committed reasoning-output tokens/hour. Never relabel one as another.
+
+See [the inference evidence and goodput workstreams](INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md), especially INF-074 through INF-076 and the separate INF-079 code-output qualification package.
+
 ## 8. Credit and cloud safety
 
 Before any cloud launch, the owner must explicitly approve:
@@ -156,7 +170,8 @@ The agent must not create, power on, or modify cloud instances without this appr
 - P0 batching, prefix cache, chunked prefill and inference-admission controls implemented and independently tested.
 - Kernel/speculative candidates versioned behind feature flags and accepted only through quality/performance gates.
 - Benchmark receipts separate committed output, cached input, prefill and speculative work.
-- 500M/hour remains unqualified unless exact one-card evidence proves otherwise.
+- 500M committed output/hour and the separate 300M code-output/hour stretch target remain unqualified unless exact one-card evidence proves otherwise.
+- Reproducible workload replay, profiler-backed bottleneck attribution and end-to-end coding goodput evidence exist before broad optimization promotion (INF-074..INF-076).
 - No cloud spend, model download, serving endpoint or deployment without owner approval.
 
 ## 10. Handoff
