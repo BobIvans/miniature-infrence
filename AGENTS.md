@@ -6,10 +6,11 @@ This repository is intended to be developed by a coordinated engineering team of
 
 1. Read README.md and all four documents linked in its "Read this first" section.
 2. Fetch the latest main SHA, open PRs, CI state and worktree state. Record the exact base SHA in the task receipt.
-3. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
-4. Select one task from the task graph. Check ownership and dependencies before editing.
-5. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
-6. Submit one narrow, reviewable PR per independently verifiable task.
+3. Read docs/integrations/REPOSITORY_BRICK_MATRIX.md, docs/architecture/MVP_SHELL_DESIGN.md, docs/integrations/STUDIOUS_PANCAKE_GAP_MAP.md, docs/agents/ROLE_ASSIGNMENT_PLAYBOOK.md and docs/roadmap/MVP_WORKSTREAMS.json.
+4. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
+5. Select one task from the task graph. Check ownership and dependencies before editing.
+6. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
+7. Submit one narrow, reviewable PR per independently verifiable task.
 
 ## Agent roles
 
@@ -83,3 +84,20 @@ Do not claim a benchmark gain from synthetic acceptance data, a cached-input cou
 - Fail closed on missing model/runtime capabilities; never silently fall back to CPU or another precision and still report the run as the intended configuration.
 - Do not merge implementation PRs without explicit human approval.
 - The evaluation agent owns its test set and scorecard. It must not implement the optimization it evaluates or modify hidden evaluation cases.
+
+
+## MVP assembly rules
+
+- Do not clone or vendor every repository in the brick matrix. Follow its P0/P1/P2 decisions and consume stable APIs or pinned packages behind adapters.
+- vLLM plus AITER is the first AMD baseline. ATOM and SGLang are separate, measured alternatives; do not activate several serving engines in one replica.
+- Treat multi-agents as an Alpha worktree/worker harness. Treat AgentSync claims as advisory overlap signals, not hard Git locks. The clean-checkout evaluator and single merge queue remain authoritative.
+- Reuse the existing Studious Pancake src/intelligence snapshot, manifest, parser, SCC, history, coverage and context-pack owners. Do not create another repository graph, market graph, evidence journal, trading database or transaction/execution authority.
+- Add Tree-sitter only behind the existing parser contract, one unsupported language at a time.
+- The factory is a developer-side code-generation service. It must not receive production signing, sender, borrowing or funds-spending authority.
+- A component may be proposed for dormant/archive only with task-class-matched evidence, minimum sample counts, dependency checks and rollback/resurrection metadata. Protected security, financial, evidence-integrity, testing and merge gates are never archive candidates.
+- Compare teams against solo runs on matched tasks. A larger swarm is not assumed to be more correct or cheaper.
+- Never count cached prompt, prefill or rejected speculative tokens as generated code output.
+
+## Upstream integration and licences
+
+Every dependency addition must record exact repository, commit/tag, licence, transitive/runtime role, model/GPU compatibility, test evidence and rollback. A repository existing on GitHub is not sufficient justification to include it.
