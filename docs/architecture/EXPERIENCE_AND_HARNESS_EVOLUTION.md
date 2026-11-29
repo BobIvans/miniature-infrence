@@ -129,3 +129,18 @@ A promotion receipt records:
 - rollback reference.
 
 A larger memory, more skills or more agent personas is not proof of learning. The only promotion signal is reproducible improvement on tasks the candidate did not optimize against.
+
+## 9. Memory transition verification and delayed consolidation
+
+A memory write is a state transition, not a harmless note. Before accepting a candidate update, verify:
+- **coverage:** which source facts and decisions are represented or intentionally excluded;
+- **preservation:** whether prior non-superseded facts, constraints and provenance remain intact;
+- **faithfulness:** whether the candidate added unsupported claims, changed qualifiers or invented causal links.
+
+Use a transient candidate buffer for low-confidence memories. Promote to durable episodic/semantic memory only after source-backed verification, deduplication and conflict checks. Keep speaker/source attribution, timestamps, validity scope and content hashes.
+
+Research references:
+- TrustMem proposes a Memory Transition Verifier over coverage, preservation and faithfulness; treat it as a research design to reproduce.
+- HIM is a source-attributed encoding/consolidation/retrieval prototype. Its repository labels itself a manuscript-era research snapshot and documents missing final ablation artifacts and metric-label inconsistencies. Do not copy its paper metrics into our dashboard without reproducing them.
+
+A failed transition is rejected or quarantined; it must not overwrite the old memory. Preserve both the candidate and rejection reason for audit.
