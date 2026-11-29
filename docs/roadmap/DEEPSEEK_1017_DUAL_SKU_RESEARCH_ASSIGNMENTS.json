@@ -251,5 +251,10 @@
         "No weakening of evaluator, security or financial-action gates."
       ]
     }
-  ]
+  ],
+  "lifecycle": "ARCHIVED",
+  "archived_at": "2026-11-29",
+  "not_for_dispatch": true,
+  "archive_reason": "Read-only gfx942/gfx950 research briefs are preserved but not dispatched during the one-MI300X credit campaign.",
+  "active_replacement": "docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md"
 }
