@@ -181,32 +181,34 @@ Every run must include: task/run ID, base code SHA, model revision, tokenizer ha
 Re-check all linked projects at implementation time. The list is a research shortlist, not blanket approval or proof of compatibility.
 
 
-## 8. Single-card feasibility: explicit research lane
+## 8. Single-card feasibility: MI300X and MI355X
 
-The project may pursue a single-accelerator MI355X path, but it must distinguish a model that can be *made to load* through host offload from a model that can sustain useful output throughput.
+The project may pursue a single-accelerator path on either MI300X/gfx942 or MI355X/gfx950, but must distinguish model load from sustained useful output throughput.
 
 Current vLLM recipe facts for DeepSeek-V4.1-Flash 1017:
-- The checkpoint is approximately 476 GiB; the Engram tables add approximately 183 GiB, with a further DSpark draft head.
-- The recipe records a 614 GB model-memory planning figure for its default 1017 profile.
-- MI355X TP2 is the documented tensor-parallel baseline. Engram is offloaded to pinned host memory because its TP2 per-rank footprint does not fit beside half the checkpoint in 288 GiB HBM. TP4 can keep Engram resident.
-- MI300X defaults to TP4. TP2 has been measured with negative available KV-cache memory on its 192 GB card and is not offered by the recipe.
-- A single MI355X has 288 GB HBM: the complete checkpoint is larger than that HBM, before accounting for Engram, runtime buffers or KV. There is no validated single-card MI355X TP1 deployment in the source reviewed for this strategy pack.
 
-This does **not** prove TP1 is impossible. It defines what must be researched:
-1. Test whether vLLM/ROCm supports a stable TP1 path for the exact MI355X image and 1017 checkpoint.
-2. Evaluate Engram CPU offload and selective routed-expert weight offload through supported host-memory/UVA paths.
-3. Measure host DRAM capacity, NUMA locality, memory bandwidth, transfer latency and PCIe/Infinity Fabric topology.
-4. Quantify how often decode needs offloaded expert weights and how that affects output TPOT and aggregate output TPS.
-5. Compare a TP1/offload replica against the supported TP2 baseline using the same workload, context lengths, model revision and quality gate.
-6. If TP1 cannot meet the memory/quality/performance gates, keep the single-card target as a negative result and use TP2/TP4/DEP/DP scale-out.
+- The checkpoint is approximately 476 GiB; Engram tables add approximately 183 GiB, with DSpark state and runtime/graph/KV buffers also requiring capacity.
+- The recipe's generic 1017 model planning figure is 614 GB.
+- MI300X (192 GB HBM, gfx942) uses TP4 as its reference profile. TP2 has been measured with -13.51 GiB available KV-cache memory and is not offered. gfx942 lacks FP4 MFMA, so MXFP4 experts use the Triton path. Breakable/piecewise graph capture is disabled; use FULL_DECODE_ONLY and eager prefill.
+- MI355X (288 GB/GiB class HBM, gfx950) uses TP2 with Engram CPU offload as its reference profile. TP4 is an alternative. The TP2 per-rank Engram footprint is offloaded to pinned host RAM. gfx950-specific AITER and breakable-graph paths are available where the pinned build supports them.
+- No current official recipe establishes a complete 1017 TP1 serving profile on either device.
 
-A useful architectural precedent exists on a different platform: the vLLM recipe documents one GB300 Grace system serving this checkpoint with Engram plus 60 GiB of routed experts offloaded to host memory. That is evidence that single-GPU-plus-host-memory serving can be engineered, not evidence that the same offload path or speed transfers to MI355X.
+This does **not** prove TP1 impossible. It defines separate research gates:
+
+1. Test whether vLLM/ROCm supports a stable TP1 path for the exact 1017 checkpoint on each architecture.
+2. Evaluate Engram CPU offload and selective routed-expert weight offload through supported host-memory/UVA paths, independently per SKU.
+3. Measure host DRAM capacity, NUMA locality, memory bandwidth, transfer latency and PCIe topology.
+4. Quantify expert access patterns and their effect on TPOT and aggregate committed output TPS.
+5. Compare each TP1/offload candidate against its own supported reference: MI300X TP4 or MI355X TP2.
+6. If TP1 cannot meet memory/quality/performance gates, preserve the negative result and use the supported multi-GPU profile.
+
+A single-GPU-plus-host-memory recipe on another architecture is an architectural precedent only; it is not evidence that the same configuration or speed transfers to gfx942 or gfx950.
 
 ### Recalibrating the headline target
 
-The target ladder in this document is arithmetic. It is not a forecast. A single physical MI355X must first establish a real output-only baseline with the exact checkpoint. Treat 20M/h as an initial stretch gate, 100M/h as a stronger research gate, 500M/h as an extreme target, and 1.2B/h or 2B/h as long-range hypotheses until independently reproduced.
+The target ladder is arithmetic, not a forecast. A single physical MI300X or MI355X must first establish a real output-only baseline with exact 1017 weights. Treat 20M/h as an initial stretch gate, 100M/h as a stronger research gate, 500M/h as an extreme target, and 1.2B/h or 2B/h as long-range hypotheses until independently reproduced.
 
-A public InferenceX page lists 252,490 tokens/s per MI355X at one interactivity point, but labels the metric as **total throughput (input + output)**. Its page also says the sweep spans different engines and includes prefill-disaggregated and multi-node deployments; its mirror warns that it is unofficial and data may be modified or stale. That number therefore cannot be multiplied by 3,600 and described as committed output tokens per hour on one physical GPU.
+Public InferenceX frontiers report per-GPU benchmark tokens/sec for AgentX coding workloads. Their configurations include multi-GPU and disaggregated serving; their TCO is expressed per million total tokens. Those figures cannot be described as committed output tokens from one physical chip. The current vLLM recipe also states the reviewed hardware badges and measurements were taken on 0909 rather than separately rerun on 1017.
 
 Use AgentX's explicit formulas:
 - output token throughput = total output sequence length / benchmark duration;
@@ -217,159 +219,5 @@ The factory must publish both metrics, plus cached-input and uncached-prefill co
 References:
 - [Official vLLM model recipe](https://github.com/vllm-project/recipes/blob/main/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml)
 - [AgentX metric definitions](https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md)
-- [Public InferenceX model page (unofficial mirror notice applies)](https://inferencex.semianalysis.com/zh/run/deepseek-v41-flash-on-mi355x)
-
-
-## 9. Goal graph and bounded recursive orchestration
-
-A task DAG answers **how to execute a known objective**. It does not decide which objective matters next. Add a separate, evidence-driven goal graph above the task DAG.
-
-Every goal node must declare:
-- desired state and measurable outcome;
-- current baseline, success threshold and deadline;
-- parent goal, accountable owner and dependency evidence;
-- permitted tools, data scopes and action classes;
-- token, runtime, monetary and accelerator budgets;
-- stop, escalation and rollback conditions.
-
-The goal controller may propose new goals when measured signals change (for example, a regression in accepted-task rate or a new reliability failure). A deterministic validator must reject duplicate, cyclic, underspecified, out-of-scope or over-budget proposals before they enter the task DAG. LLMs propose and explain; the control plane admits, schedules and records.
-
-Recursive orchestration is useful only when bounded. The root coordinator may create an epic coordinator, which may create task workers; it must not create an unbounded hierarchy. Enforce maximum recursion depth, fan-out, total live workers, retry count, lifetime, and a shared root budget. Child coordinators inherit constraints and cannot enlarge authority, spending or concurrency. A goal is not complete because an agent says it is complete; it is complete when its acceptance evidence is recorded.
-
-Team self-assembly must use a versioned capability registry: role, supported tools, model/runtime compatibility, measured task quality, latency, cost, resource requirements and permissions. Select the smallest sufficient team, then expand only when a measured bottleneck or missing capability justifies it.
-
-## 10. Pre-write intent, commitment and conflict resolution
-
-Communication and file-scope warnings are not sufficient protection against concurrent edits. Before a worker can mutate a repository, require a versioned **ChangeIntent** bound to an exact base commit. It declares the task and goal, paths and symbols in scope, expected dependencies, operation classes, allowed tools, required tests, budget, expiry and accountable owner.
-
-A deterministic admission service returns one of: **ADMITTED_PARALLEL**, **ADMITTED_SERIAL**, **DENIED**, or **NEEDS_REPLAN**. Unknown ownership, stale base state, unresolved overlap, missing code intelligence or authority ambiguity must fail closed. Scope growth requires a new intent version and fresh admission. At integration, verify the actual staged diff against the admitted intent; never trust the worker's self-reported changed-file list.
-
-Use isolated worktrees and a single-writer integration queue in the first version. Same-file parallelism is a later optimization: allow it only where a structural analyzer and tests provide evidence that the resource regions are independent. A dependency edge is not automatically a write conflict, but semantic independence must be demonstrated rather than assumed.
-
-Decisions, approvals, intent amendments, rejected alternatives and invalidations belong in an append-only commitment ledger. Do not implement consensus as an LLM vote or last-writer-wins. Resolve facts by provenance tier and explicit policy; preserve losing and unresolved claims as audit rows. Suggested precedence is: human-approved policy/decision, independently reproduced test or measurement, source-verified fact, then agent assertion. Recency alone must not overrule stronger evidence.
-
-## 11. Experience learning and harness evolution
-
-Separate four kinds of durable state:
-1. **Working context:** current task prompt, active decode state and short-lived tool results.
-2. **Semantic/code knowledge:** repository symbols, dependencies, exact source ranges and strategy ownership. Reuse the canonical Studious Pancake graph; do not create a second code graph.
-3. **Episodic evidence:** plans, intent decisions, patches, failures, test results, reviewer findings, telemetry and accepted outcomes, all bound to hashes and provenance.
-4. **Procedural skills:** reusable, versioned workflows promoted only after repeated success and independent evaluation.
-
-A successful trajectory is a candidate lesson, not automatically a new skill. Promotion requires a clear applicability scope, reproducible steps, input/output contract, tests, provenance, maintainer and rollback path. Failed approaches should be retained with typed failure reasons so they are not rediscovered as if they were new.
-
-Treat harness self-improvement as an offline experiment loop: **PROPOSE → ISOLATE → PROBE → COMPARE → PROMOTE or REJECT**. Candidate changes to prompts, role definitions, tools, context policies, routing or orchestration run in a disposable branch/environment. The candidate must beat the pinned baseline on a development set, preserve all protected invariants, and pass an evaluator-owned sealed holdout. The optimizer must never read or rewrite the sealed holdout. Every promotion is versioned and reversible. Never let a worker rewrite the active safety policy, evaluator, budget governor or shutdown path.
-
-## 12. Context integrity, containment and halt authority
-
-Context compaction is a lossy transformation, not a policy store. Keep immutable system constraints, task intent, tool permissions, approval state and financial safety rules outside the compactable conversation history. Re-inject the relevant constraints at every tool/action boundary and have a deterministic policy gate enforce them. Summaries must retain source references and hashes; any dropped or uncertain safety constraint blocks the affected action.
-
-A trajectory-level coherence monitor may flag contradictions such as an agent identifying a blocker and proceeding anyway. Treat this as a risk signal for review or escalation, not as the security boundary and not as an autonomous override.
-
-Halt authority must live outside worker processes and outside the recursive agent hierarchy. An external supervisor must be able to stop new dispatch, revoke worker/tool credentials, block egress and terminate isolated workers without asking agents to cooperate. High-impact actions require prospective authorization before the side effect, not a check after it. A worker cannot edit, disable or broaden the authority of the supervisor.
-
-Keep workers least-privileged and isolated. Never place production signing keys or unrestricted financial credentials in model context, worker containers or ordinary tool environments. A human-in-the-loop checkbox is not a control: approval must be enforced at the service that performs the sensitive action.
-
-## 13. Budget, observability and useful-work economics
-
-Budget is a hierarchy: root objective → epic → task → agent → model/tool call. Reserve capacity for independent evaluation, integration, incident recovery and final verification before allocating the rest to implementation. A deterministic governor enforces hard limits for tokens, wall time, concurrency, GPU time, API spend and tool calls. It may reallocate genuinely unused budget using measured priority and marginal accepted-task yield, but never by trusting an agent's self-reported confidence alone.
-
-Track input, cached-input, output, reasoning, code-output and tool tokens separately. Record per-task and per-agent compute time, queue time, retries, cost and accepted outcome. Stop dispatch when a hard limit is reached; do not rely on agents voluntarily stopping.
-
-Use correlated traces and durable events. At minimum, connect run_id, goal_id, task_id, parent_task_id, agent_id, intent_version, model_id, tool-call ID, repository base/head SHA, artifact hashes and evaluator receipt. Capture causal parent/child relationships across coordinator, worker, model, retrieval, tool, reviewer and integration spans. Redact secrets and avoid exporting raw prompts/tool payloads by default.
-
-OpenTelemetry GenAI agent conventions are a useful evolving vocabulary, not yet a substitute for our versioned event schema. Deterministic replay means replaying recorded tool/environment outputs and decisions. Re-running a stochastic hosted model is not guaranteed to reproduce the same completion; label recorded-response replay separately from model re-execution.
-
-Do not optimize for the number of spawned agents. One GPU is a shared decode bottleneck: admitted sessions, active decode streams, queue time and useful-task completion are different measures. Report quality-qualified tasks/patches per hour and per dollar alongside output TPS, code-output TPS, accepted-task rate, regression rate and p90/p99 latency. More agents are beneficial only while their additional accepted work exceeds contention, context duplication and integration cost.
-
-## 14. Web3 and flashloan-specific qualification
-
-The general coding swarm and the financial execution system are separate trust domains. The swarm may inspect, test, simulate and propose changes. The canonical Studious Pancake strategy, evidence, simulation and lifecycle owners remain authoritative; do not create a second market database, strategy graph, execution engine or signer.
-
-For every DeFi strategy, the evaluation plan must cover at least:
-- protocol and token semantics, decimals, fee-on-transfer/rebasing behavior and rounding;
-- flashloan callback/authentication, repayment and reentrancy invariants;
-- oracle manipulation, stale data, liquidity and lender/venue availability;
-- quote-to-inclusion drift, slippage, gas, priority fees, revert cost and nonce contention;
-- adversarial ordering/MEV competition, private/public order-flow assumptions and block inclusion latency;
-- chain reorgs, stale RPC state, provider disagreement and replay/duplicate submission;
-- bridge, upgrade, pause, access-control and dependency failure modes where applicable.
-
-Test against pinned local forks, deterministic offline replay and adversarial execution scenarios before any paper qualification. Profitability must be net of gas, lender fees, tips, failures and realistic execution latency; a successful simulation is not proof of executable profit. The current safety boundary remains read-only research and simulation: no autonomous signing, sending, borrowing, deployment, withdrawal, spending or live-trading authority.
-
-## 15. Acceptance objective: useful work, not swarm size
-
-The factory's product metric is **verified useful work under a measured resource budget**. Report separately:
-- sustained committed output TPS and committed code-output TPS;
-- active decode concurrency and total admitted sessions;
-- accepted tasks and accepted patches per hour;
-- first-pass acceptance, regression and rework rates;
-- independent-evaluator pass rate and reproducibility;
-- cost and GPU seconds per accepted task/patch;
-- median and tail latency from task admission to accepted result.
-
-Run paired solo-versus-swarm trials on the same frozen tasks, model/runtime, context, tools, budget and evaluation set. A swarm configuration is promoted only when its quality/cost or throughput advantage is reproduced without weakening safety, correctness or integration gates. No agent count or token-volume figure is a substitute for this evidence.
-
-
-## 16. Token economy, cache-aware execution and reusable code
-
-The objective is **lowest measured cost per independently accepted result**, not the shortest prompt or fewest visible tokens in one request. Input tokens, cached input, uncached prefill, output, tool work, GPU residency and the number of subsequent agent steps all contribute to end-to-end cost.
-
-### 16.1 Preserve cache value before compressing context
-
-- Keep stable, versioned policy, role instructions and common tool metadata in a stable prefix when the serving/provider cache supports exact-prefix reuse.
-- Put per-task and per-turn data in a variable suffix. Avoid needlessly reordering or regenerating the common prefix on every turn.
-- Route a long-lived session to a replica with reusable KV state when the measured transfer/recomputation trade-off justifies affinity.
-- Treat prompt caching, in-process KV reuse and remote/shared KV transfer as different mechanisms with different security and accounting.
-- Never assume that shorter prompts are cheaper. Measure cached and uncached input separately and count all extra tool/model turns caused by compression.
-- Tool discovery should use progressive disclosure: a small stable capability index, then the selected tool's full schema only when required. Keep high-frequency schemas stable when prefix reuse wins; do not rewrite the catalog every turn merely to reduce its nominal size.
-
-### 16.2 Asynchronous progressive compaction
-
-Synchronous whole-history replacement can stall the agent and invalidate reusable prefix state. Evaluate a background compactor that:
-1. selects completed trajectory segments, not the live in-progress tail;
-2. writes indexed summaries with exact source/artifact references;
-3. verifies coverage, preservation and faithfulness;
-4. appends a versioned summary segment without rewriting protected policy;
-5. leaves the active tail and authoritative task/intent/budget state intact.
-
-The CompactionBench/APEC work is a research pattern to reproduce, not a dependency or a universal guaranteed saving. Compare no compaction, synchronous compaction and asynchronous progressive compaction on persistent repository-evolution tasks. Measure task quality, output and cached/uncached input, KV reuse/evictions, foreground latency and total accepted-task cost.
-
-### 16.3 Agent-native code primitives, not just repository summaries
-
-A repo skill explains how to use a tool or codebase. A reusable code primitive is stronger: executable implementation plus a typed interface, dependency closure, licence/provenance, supported versions, tests, permissions and known failure modes.
-
-Build a searchable primitive catalogue from the components we actually qualify. Retrieval should return a small capability record first; fetch the code and dependency closure only for a task that needs it. Adapt a primitive to the target repository and resolve interface conflicts under tests. Do not copy or vendor a component just because it was retrieved.
-
-The LEGO/CodeFace paper is a research blueprint for this pipeline; the numerical improvements in its paper are not assumed to transfer to this repository. No production-ready CodeFace dependency is selected by this strategy.
-
-### 16.4 Counterfactual role and stage value
-
-Measure the incremental value of a role or workflow stage using matched task replay, leave-one-role-out trials or carefully selected counterfactual skips. This identifies redundant agents and expensive steps that do not improve acceptance.
-
-Use the evidence to optimize role composition and optional low-risk stages. Do not skip required tests, security reviews, independent evaluation, protected policy checks or integration gates based on an LLM's confidence. Contribution scores inform routing and staffing; they do not grant permissions or create a token/reward economy.
-
-### 16.5 Memory and toolchain integrity
-
-Before memory consolidation, verify coverage, preservation and faithfulness against source-backed records. Preserve speaker/source attribution, timestamps, hashes and unresolved conflicts. A candidate memory update that adds unsupported content or loses protected facts is rejected.
-
-For local integration feedback, nektos/act may replay supported GitHub Actions workflows in Docker. It is an acceleration for developer feedback, not proof of equivalence to every hosted GitHub runner. Canonical CI and clean-checkout evaluator results remain required.
-
-### 16.6 Model routing without single-GPU thrashing
-
-Route deterministic or mechanical operations to scripts and static analysis first. Choose model strength by measured task class, expected quality uplift, remaining budget and latency. Escalate after concrete triggers such as failed tests, unresolved reviewer disagreement or missing evidence.
-
-On a single accelerator, do not load/swap several large models per task without measuring weight residency, cold-start, lost KV cache and throughput. Start with one pinned serving lane; add model tiers only when a controlled experiment shows a lower cost per accepted result.
-
-### 16.7 External-agent trust
-
-Internal worker identity is issued by the factory control plane. External A2A agents require authenticated transport, verified server identity, signed AgentCard where used, capability-bound short-lived grants, endpoint validation, revocation and adversarial protocol tests. Blockchain identity/reputation is optional for an open external agent marketplace, not a requirement for a private worker fleet.
-
-
-## 17. Formal control verification and evaluator test strength
-
-A large agent fleet multiplies the number of possible event orderings. Model-check critical state machines before scaling: ChangeIntent admission, leases/fencing, budget inheritance, worker restart, cancellation, out-of-band halt and single-writer integration. Use TLA+/TLC to explore bounded state spaces and record assumptions, invariants, liveness properties and counterexample traces.
-
-A model-checking result is evidence about the model, not an automatic proof that runtime code conforms. Convert important model transitions and counterexample classes into concurrent runtime tests and fault-injection cases.
-
-Do not trust test count or line coverage alone. The evaluator should use mutation testing, property-based tests, metamorphic relations and differential oracles to determine whether tests catch meaningful defects. Implementation agents do not own protected mutation operators or hidden evaluator cases. Report surviving/equivalent mutants and test gaps; do not quietly discard them.
+- [MI355X public InferenceX page (unofficial mirror notice applies)](https://inferencex.semianalysis.com/zh/run/deepseek-v41-flash-on-mi355x)
+- [MI300X public InferenceX page](https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-mi300x)
