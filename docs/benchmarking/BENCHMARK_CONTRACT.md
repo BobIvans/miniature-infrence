@@ -210,3 +210,29 @@ Every Inkling-2-Mini run must record:
 A valid 30M/hour headline requires **8,333.33 committed output tokens/sec sustained** from exactly one physical MI300X. The headline includes committed reasoning and code output, with code/reasoning reported as separate subsets. It excludes input, cache reads, prefill, rejected drafts and tool payload bytes. It is not established by MI350X/MI355X, 8× MI300X, TP4/EP4, a multi-GPU-normalized figure, a short peak burst or simulated DSpark acceptance.
 
 The previous DeepSeek 500M/hour and 300M code-output/hour targets are historical/superseded for this campaign. The 300M aggregate coding-token budget is unrelated to inference throughput.
+
+
+## 15. Streaming output integrity and runtime safeguards
+
+A production-quality throughput run must qualify not only final task scores but also the runtime's ability to detect and stop a corrupted stream before the worker consumes it.
+
+Report:
+- detector enabled/disabled configuration and measured per-token/response overhead;
+- repeated token n-gram/span and punctuation-collapse trips;
+- reasoning-channel loop trips (where the engine exposes a separable reasoning channel);
+- malformed structured tool-call/schema events and repeated identical tool actions;
+- cancellation latency, partial tokens discarded, attempts retried and retry-budget consumption;
+- backend/model/runtime profile quarantine events and whether safe fallback was available;
+- false-positive/false-negative results on code, JSON, markdown, punctuation-heavy tests, normal repeated syntax and long-form reasoning.
+
+A trip invalidates the entire affected attempt unless the engine exposes a safe committed-prefix contract. Partial corrupted output is not counted as committed tokens and must not reach tool execution or repository mutation. Any retry is bounded and may use only an independently qualified profile for the exact model/precision; otherwise fail closed. Preserve a hashed evidence artifact and trace for each trip.
+
+### Backend promotion gate
+
+A faster attention or MoE backend is not promotable from raw TPS alone. Test the exact tuple:
+
+`model revision × weight format × attention backend × KV dtype × runtime commit × concurrency × context class`.
+
+The REPOMIND report documented a Qwen3-Coder-Next-FP8 + FP8-KV AITER attention configuration that produced repeated punctuation in 137/144 cells, while the tested default Triton configuration had 0/144 broken. This is a model/config-specific regression report, not proof that AITER breaks every model. Use it to justify adversarial output-correctness testing for Inkling-2-Mini; do not transfer the failure rate or throughput multiplier to Inkling without reproduction.
+
+No optimization may promote if it degrades tool-call parsing, code correctness, reasoning quality, long-context recall or accepted-task goodput beyond the agreed per-category floor.
