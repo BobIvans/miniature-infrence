@@ -1,3 +1,5 @@
+> **CURRENT HARDWARE SCOPE (2026-11-29).** Active benchmark campaigns use exactly one physical MI300X (gfx942). Full DeepSeek 1017 TP1 is BLOCKED_UNQUALIFIED until proven. The 500M output-token/hour goal is an unqualified research target. Never report multi-GPU normalized, total-token, cached-input or speculative-draft counters as single-card committed output.
+
 # Benchmark Contract
 
 ## 1. Purpose
@@ -184,3 +186,31 @@ For critical code changes, report separately:
 A passing test suite is not adequate merely because all tests pass. Mutations should represent realistic defects in the changed behavior. Equivalent mutants must be justified. The implementation agent must not control the protected test oracle.
 
 A TLC pass applies to the bounded formal model and stated assumptions; it is not proof of the complete runtime. Pair formal specifications with runtime conformance tests, concurrent stress tests and failure injection.
+
+
+## 14. DeepSeek V4.1-Flash-1017 dual-SKU identity and hardware-scope gate
+
+For results claimed against the target deployment, the exact model identifier is `deepseek-ai/DeepSeek-V4.1-Flash-1017` (FP8 1017 weight update). Record the immutable model revision, every checkpoint shard digest, model config, tokenizer and processor revisions. The older `deepseek-ai/DeepSeek-V4.1-Flash` FP8 0909 checkpoint is a distinct artifact: its numbers may be retained as a historical/control comparison, but must never be relabelled as 1017 results.
+
+The same inference-factory codebase must support two separate hardware profiles:
+
+| SKU | Architecture | Reference TP | Physical GPUs | Key profile constraints |
+|---|---|---:|---:|---|
+| MI300X | gfx942 | TP4 | 4 | Engram pinned-host offload; Triton MXFP4 experts (no FP4 MFMA); FULL_DECODE_ONLY graphs; breakable off; eager prefill |
+| MI355X | gfx950 | TP2 | 2 | Engram pinned-host offload; gfx950 AITER/CK/Triton capability profile; supported breakable-graph path |
+
+The current vLLM recipe states MI300X TP2 has negative available KV-cache memory and does not offer that profile. MI355X TP4 is an alternative; MI355X TP1 is experimental. A complete one-physical-GPU 1017 serving profile is not established by the current AMD recipe on either SKU.
+
+For every 1017 run, record separately:
+
+- Model/checkpoint bytes, model-resident HBM, Engram offload, DSpark state, vision encoder/aligner, scale tensors, indexer buffers, graph/workspace memory, global KV, indexer KV and SWA replay.
+- Actual device-reported HBM bytes and units (GB vs GiB); do not copy rounded marketing/recipe units into the device memory ledger without checking.
+- Exact vLLM, ROCm, driver, AITER and container versions/digests, plus the full serving command and environment.
+- Hardware profile: MI300X/gfx942 or MI355X/gfx950, physical GPU count, TP size, topology, graph mode and expert/attention kernel family.
+- Text-only (`--language-model-only`) vs multimodal profile. They are separate workloads and cannot share a headline result.
+- Native DSpark configuration and draft/accepted/rejected counters. DeepSeek V4.1-Flash-1017 uses DSpark; do not assume legacy MTP/EAGLE/DFlash compatibility. Count only committed output tokens.
+- TP size and actual physical GPU count. Report MI300X TP4 and MI355X TP2 reference qualifications separately from TP1 experiments.
+
+MI300X-specific graph and kernel workarounds must not be forced onto MI355X; gfx950-only kernel/mono flags must not be enabled on MI300X without a separate gfx942 qualification.
+
+A 500M committed-output-token/hour headline requires at least 138,888.9 committed output tokens/sec from one explicitly declared physical scope. The claim is not established by total-token TPS, cached-input TPS, accepted synthetic drafts, multi-GPU normalized TPS or a TP2/TP4 benchmark.
