@@ -127,6 +127,8 @@ Test at minimum concurrency 1, 2, 4, 8, 16, 32 and 64 where memory permits, with
 
 500,000,000 committed output tokens/hour equals approximately **138,889 committed output tokens/second** sustained. AMD's published 5.3 TB/s is a theoretical hardware bandwidth figure, not an application throughput promise. No current evidence in this repository qualifies 138,889 output TPS on one MI300X for exact 1017.
 
+A first-order compute sanity check is stronger than the bandwidth comparison alone: the current vLLM recipe reports 16B active parameters per generated token. At the conventional two-FLOP-per-parameter estimate, 138,889 output TPS would require about 4.44 PFLOP/s. AMD specifies 2.61 PFLOP/s peak FP8 for one MI300X before actual serving losses. The 5.22 PFLOP/s structured-sparsity figure must not be used unless the exact 1017 kernels are shown to map to that hardware mode; MoE expert sparsity does not prove that mapping. See [the full 500M/hour feasibility note](../benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md).
+
 The task must:
 - retain 500M/hour as a north-star experiment;
 - compute the required measured TPS exactly;
