@@ -132,5 +132,10 @@
     ],
     "powered_off_instance_still_billed": true,
     "do_not_launch_without_budget_confirmation": true
-  }
+  },
+  "lifecycle": "ARCHIVED",
+  "archived_at": "2026-11-29",
+  "not_for_execution": true,
+  "archive_reason": "Dual-SKU/MI355X and multi-GPU profiles are parked for the current single-MI300X $100 credit campaign.",
+  "active_replacement": "docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json"
 }
