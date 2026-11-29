@@ -184,3 +184,23 @@ For critical code changes, report separately:
 A passing test suite is not adequate merely because all tests pass. Mutations should represent realistic defects in the changed behavior. Equivalent mutants must be justified. The implementation agent must not control the protected test oracle.
 
 A TLC pass applies to the bounded formal model and stated assumptions; it is not proof of the complete runtime. Pair formal specifications with runtime conformance tests, concurrent stress tests and failure injection.
+
+
+## 14. DeepSeek V4.1-Flash-1017 on MI355X (gfx950) identity gate
+
+For results claimed against the target deployment, the exact model identifier is `deepseek-ai/DeepSeek-V4.1-Flash-1017` (FP8 1017 weight update). Record the immutable model revision, every checkpoint shard digest, model config, tokenizer and processor revisions. The older `deepseek-ai/DeepSeek-V4.1-Flash` FP8 0909 checkpoint is a distinct artifact: its numbers may be retained as a historical/control comparison, but must never be relabelled as 1017 results.
+
+The primary AMD reference is vLLM + ROCm + AITER on MI355X (gfx950), TP2 with Engram CPU offload. TP2 means two physical GPUs. A one-physical-MI355X TP1 run is experimental until independently qualified; a load-only test is not a serving result. TP4, multi-node, DEP/DP and per-GPU-normalized cluster results must state their complete physical GPU count and cannot be reported as one-card performance.
+
+For every 1017 MI355X run, record separately:
+
+- Model/checkpoint bytes, model-resident HBM, Engram offload, DSpark state, vision encoder/aligner, scale tensors, indexer buffers, graph/workspace memory, global KV, indexer KV and SWA replay.
+- Actual device-reported HBM bytes and units (GB vs GiB); do not copy rounded marketing/recipe units into the device memory ledger without checking.
+- Exact vLLM, ROCm, driver, AITER and container versions/digests, plus the full serving command and environment.
+- Text-only (`--language-model-only`) vs multimodal profile. They are separate workloads and cannot share a headline result.
+- Native DSpark configuration and draft/accepted/rejected counters. DeepSeek V4.1-Flash-1017 uses DSpark; do not assume legacy MTP/EAGLE/DFlash compatibility. Count only committed output tokens.
+- TP size and actual physical GPU count. Report TP1 feasibility and sustained qualification separately from the supported TP2 reference.
+
+Current MI355X TP2 reference settings include the DeepSeek V4.1 sparse MLA backend, MXFP4 indexer KV, FP8 global KV, Engram CPU offload and the AITER MoE backend. Treat this as a reproducible starting profile; pin exact builds and verify the actual command before benchmarking. Adaptive verification on ROCm is experimental and must remain disabled until the exact build passes startup, correctness and stress tests.
+
+A 500M committed-output-token/hour headline requires at least 138,888.9 committed output tokens/sec from one explicitly declared physical scope. The claim is not established by total-token TPS, cached-input TPS, accepted synthetic drafts, multi-GPU normalized TPS or a TP2/TP4 benchmark.
