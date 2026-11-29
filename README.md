@@ -63,3 +63,6 @@ Every external component must be re-checked for current support, exact commit, l
 ## Repository status
 
 This branch is documentation and task re-scoping only. No runtime implementation, model download, GPU launch, cloud spend or PR merge has been performed. PR #5 is stacked on PR #4, which is itself stacked on the earlier documentation foundation; integrate the documentation stack before asking an implementation agent to branch from main.
+
+
+6. [Agent shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A, OpenTelemetry and the single-authority rule.
