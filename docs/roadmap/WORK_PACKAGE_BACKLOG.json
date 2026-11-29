@@ -32,7 +32,15 @@
     "model_routing_requires_sealed_holdout_and_cost_quality_evidence": true,
     "hermetic_task_test_environments_required": true,
     "formal_model_check_required_for_critical_control_protocols": true,
-    "test_adequacy_requires_independent_mutation_oracle": true
+    "test_adequacy_requires_independent_mutation_oracle": true,
+    "exact_1017_checkpoint_required_for_1017_results": true,
+    "fp8_0909_results_never_substitute_for_1017": true,
+    "single_gpu_claim_requires_one_physical_mi355x_measurement": true,
+    "normalized_multi_gpu_metrics_never_claimed_as_single_gpu": true,
+    "speculative_draft_tokens_excluded_from_committed_output": true,
+    "adaptive_verification_requires_exact_rocm_qualification": true,
+    "offloaded_memory_never_counted_as_local_hbm": true,
+    "one_gpu_tp1_remains_unverified_until_independent_sustained_test": true
   },
   "work_packages": [
     {
@@ -43,14 +51,19 @@
       "status": "proposed",
       "depends_on": [],
       "deliverables": [
-        "Pinned SKU/model/engine/ROCm support matrix, source and license evidence."
+        "Exact deepseek-ai/DeepSeek-V4.1-Flash-1017 model revision, config/tokenizer/processor revisions and per-shard hashes.",
+        "Separate FP8 (1017) from FP8 (0909); pin vLLM/ROCm/AITER/container and MI355X gfx950 support evidence.",
+        "Byte-accurate checkpoint, Engram, DSpark, vision, scale, runtime-buffer and KV memory accounting.",
+        "Official TP2 recipe and experimental TP1/TP4 profile compatibility matrix."
       ],
       "acceptance": [
-        "Exact code, model, hardware and configuration provenance recorded",
-        "Positive, negative and regression tests included",
-        "Output-token throughput separated from total-token throughput",
-        "Quality and cost per useful result reported",
-        "Independent evaluation and rollback plan provided"
+        "1017 model and every artifact hash are recorded; 0909 is never used as a substitute.",
+        "Exact code, model, hardware and configuration provenance recorded.",
+        "Physical HBM bytes and GiB/GB units are verified from the actual device.",
+        "Positive, negative and regression tests included.",
+        "Output-token throughput separated from total-token throughput.",
+        "Quality and cost per useful result reported.",
+        "Independent evaluation and rollback plan provided."
       ]
     },
     {
@@ -116,7 +129,7 @@
     },
     {
       "id": "INF-005",
-      "title": "Baseline DeepSeek-V4.1-Flash serving lane",
+      "title": "Baseline DeepSeek-V4.1-Flash-1017 MI355X serving lane",
       "owner_role": "runtime",
       "priority": "P0",
       "status": "proposed",
@@ -125,19 +138,22 @@
         "INF-004"
       ],
       "deliverables": [
-        "Pinned vLLM/ROCm reference, warmup, single-stream and concurrency measurements."
+        "Pinned vLLM/ROCm/AITER TP2 reference profile using deepseek-ai/DeepSeek-V4.1-Flash-1017 and Engram CPU offload.",
+        "Text-only coding profile plus separate multimodal smoke/benchmark profile.",
+        "Warmup, single-stream, DSpark-disabled/enabled and concurrency measurements.",
+        "Exact model, container, ROCm, vLLM, AITER and tokenizer provenance."
       ],
       "acceptance": [
-        "Exact code, model, hardware and configuration provenance recorded",
-        "Positive, negative and regression tests included",
-        "Output-token throughput separated from total-token throughput",
-        "Quality and cost per useful result reported",
-        "Independent evaluation and rollback plan provided"
+        "Exact FP8 (1017) checkpoint is served; FP8 (0909) results are labelled comparison-only.",
+        "Supported MI355X TP2 profile starts and passes text correctness; multimodal path is tested separately.",
+        "Actual flags and versions are pinned; no floating latest/nightly dependency.",
+        "Output TPS, code-output TPS, total TPS, prefill and cache read are distinct.",
+        "Independent evaluator reproduces the baseline receipt."
       ]
     },
     {
       "id": "INF-006",
-      "title": "Engine comparison harness: vLLM, SGLang and ATOM",
+      "title": "Exact-1017 engine comparison: vLLM reference vs SGLang/ATOM lanes",
       "owner_role": "runtime",
       "priority": "P1",
       "status": "proposed",
@@ -145,7 +161,10 @@
         "INF-005"
       ],
       "deliverables": [
-        "Separate engine lanes with common workloads and comparable receipts."
+        "Separate engine lanes with identical 1017 model revision and comparable workload receipts.",
+        "SGLang gfx950 tracker patch/dependency review and opt-in feature matrix.",
+        "ATOM compatibility gate for 1017 architecture, quantization, DSpark, Engram, tokenizer and gfx950.",
+        "Unsupported combinations explicitly marked BLOCKED rather than silently substituted."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -157,7 +176,7 @@
     },
     {
       "id": "INF-007",
-      "title": "AITER and AMD kernel backend ablation",
+      "title": "gfx950 model-specific AITER/CK/Triton/FlyDSL kernel backend ablation",
       "owner_role": "gpu-kernel",
       "priority": "P1",
       "status": "proposed",
@@ -165,7 +184,10 @@
         "INF-005"
       ],
       "deliverables": [
-        "Correctness, microbench and end-to-end evaluation of attention, MoE and GEMM backends."
+        "Correctness and end-to-end comparisons of sparse MLA, indexer, MoE, shared expert, GEMM, mHC, RoPE and decode metadata kernels.",
+        "AITER Composable Kernel A8W4 vs Triton/Gluon MXFP4/W4A16 vs FlyDSL candidates for exact workload shapes.",
+        "Upstream PR/dependency ledger with commit, status, measured shape, TP and source receipt.",
+        "Kernel-level and end-to-end results reported separately."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -177,7 +199,7 @@
     },
     {
       "id": "INF-008",
-      "title": "Precision and KV-cache quality/performance matrix",
+      "title": "1017 precision and separate global/indexer KV quality-performance matrix",
       "owner_role": "model-precision",
       "priority": "P1",
       "status": "proposed",
@@ -185,7 +207,10 @@
         "INF-005"
       ],
       "deliverables": [
-        "FP4/MXFP4/FP8/BF16 and KV/indexer format comparison with task quality."
+        "MXFP4 routed experts, MXFP8/FP8/BF16 dense paths and relevant activation formats.",
+        "Separate FP8 global KV and MXFP4 sparse indexer KV experiments.",
+        "Numerical correctness, task quality, cache capacity and output-performance comparisons.",
+        "No quantization format changes without matching exact model/backend support."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -197,7 +222,7 @@
     },
     {
       "id": "INF-009",
-      "title": "Native DSpark/MTP and adaptive speculation",
+      "title": "1017 native DSpark speculative decoding and verification qualification",
       "owner_role": "model-precision",
       "priority": "P1",
       "status": "proposed",
@@ -206,19 +231,22 @@
         "INF-008"
       ],
       "deliverables": [
-        "Acceptance telemetry, adaptive draft length and committed-token accounting."
+        "Native DSpark-only configuration for the 1017 checkpoint; do not assume legacy MTP, EAGLE or DFlash compatibility.",
+        "Five-token draft baseline, probabilistic draft sampling and block rejection comparisons.",
+        "Acceptance-length, acceptance-rate, draft/verify cost, committed-token and quality telemetry.",
+        "Adaptive verification compatibility investigation; keep disabled unless the exact AMD backend passes startup, correctness and stress gates."
       ],
       "acceptance": [
-        "Exact code, model, hardware and configuration provenance recorded",
-        "Positive, negative and regression tests included",
-        "Output-token throughput separated from total-token throughput",
-        "Quality and cost per useful result reported",
-        "Independent evaluation and rollback plan provided"
+        "DSpark is validated on the exact 1017 checkpoint and pinned gfx950 runtime.",
+        "Only accepted/committed output tokens count toward output TPS.",
+        "Rejected drafts and verification work are separately reported.",
+        "Adaptive verification remains disabled when unsupported or unverified.",
+        "Independent quality and performance evaluation passes."
       ]
     },
     {
       "id": "INF-010",
-      "title": "Batching, prefill scheduling and parallelism matrix",
+      "title": "1017 batching, prefill/decode scheduling, graph and parallelism matrix",
       "owner_role": "scheduler-distributed",
       "priority": "P1",
       "status": "proposed",
@@ -226,7 +254,10 @@
         "INF-005"
       ],
       "deliverables": [
-        "Continuous batching, chunked prefill and TP/EP/DP/DEP/CP comparison."
+        "Continuous batching, chunked prefill, max-num-seqs, batched-token budget and prefill scheduling sweeps.",
+        "Graph-capture sizes accounting for DSpark draft/verify rows and graph memory.",
+        "TP1 experimental, TP2 reference and TP4 comparison profiles; EP/DP/DEP/CP only on matching multi-GPU hardware.",
+        "Separate prefill, decode, mixed-batch, text-only and multimodal profiles."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -238,7 +269,7 @@
     },
     {
       "id": "INF-011",
-      "title": "KV cache, prefix reuse and tiered-memory adapters",
+      "title": "1017 memory hierarchy: Engram, weights, global/indexer KV and agent-session state",
       "owner_role": "memory-cache",
       "priority": "P1",
       "status": "proposed",
@@ -247,7 +278,10 @@
         "INF-010"
       ],
       "deliverables": [
-        "HBM/host DRAM/RDMA/NVMe policy; separate MoRI UMBP, Mooncake and LMCache tests."
+        "Separate HBM/host DRAM/RDMA/NVMe policy for model weights, Engram, global KV, sparse indexer KV, SWA replay, DSpark state, active workspaces and suspended sessions.",
+        "Engram CPU offload and selective expert-weight offload are distinct experiments.",
+        "Separate MoRI UMBP, Mooncake and LMCache compatibility/transfer tests; no backend stacking before proof.",
+        "Exact-prefix cache identity, reuse, eviction, recomputation and transfer accounting."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -350,7 +384,10 @@
         "INF-005"
       ],
       "deliverables": [
-        "Correlated metrics/logs/traces, raw artifact hashes and experiment receipts."
+        "Correlated metrics/logs/traces, raw artifact hashes and experiment receipts.",
+        "GPU/HBM utilization and byte budgets, host DRAM bandwidth, NUMA, PCIe traffic, clocks/power, kernel compile stalls and transfer timings.",
+        "Output/code/reasoning/total/cached-input/prefill counters and DSpark draft/accepted/rejected counters.",
+        "Join inference sessions and agent tasks to accepted outcome, elapsed time and cost."
       ],
       "acceptance": [
         "Exact code, model, hardware and configuration provenance recorded",
@@ -405,7 +442,7 @@
     },
     {
       "id": "INF-020",
-      "title": "MI355X single-card TP1 and host-offload feasibility",
+      "title": "MI355X single-card 1017 TP1 and selective expert-offload feasibility",
       "owner_role": "runtime-memory-cache",
       "priority": "P1",
       "status": "proposed",
@@ -415,18 +452,20 @@
         "INF-011"
       ],
       "deliverables": [
-        "Reproducible MI355X TP1 load/serve experiment for the exact 1017 checkpoint",
-        "Engram and selective routed-expert host-offload comparison",
-        "Host-memory bandwidth, NUMA, transfer latency, output TPS and quality report",
-        "Clear supported / unsupported / blocked verdict"
+        "Reproducible MI355X TP1 load/serve experiment for the exact 1017 checkpoint.",
+        "Engram CPU offload plus selective routed-expert UVA offload candidate; investigate prefetch backend only if exact ROCm/model support is proven.",
+        "Measure actual HBM bytes, pinned host DRAM, NUMA, PCIe traffic, host-memory bandwidth, expert-access stalls, output TPS and quality.",
+        "Compare against the supported MI355X TP2 reference and classify TP1 verdict explicitly."
       ],
       "acceptance": [
-        "Uses pinned ROCm, vLLM, model and container revisions",
-        "Separates a successful model load from sustained useful output throughput",
-        "Reports output TPS, total TPS, active concurrency, memory footprint and offload traffic",
-        "Compares against the supported MI355X TP2 baseline",
-        "Does not claim a one-card performance target without sustained output-only evidence",
-        "Independent evaluator reproduces the result"
+        "Uses pinned ROCm, vLLM, AITER, model and container revisions.",
+        "Full resident footprint includes DSpark, scales, vision/text profile, runtime buffers, graph buffers, indexer buffers and KV; active-parameter count is not used as memory size.",
+        "Engram offload and model-weight offload are accounted separately.",
+        "A successful load is not counted as sustained serving.",
+        "Reports output TPS, total TPS, active concurrency, offload traffic and quality.",
+        "Compares against TP2 using the same model revision and matched workload.",
+        "Does not claim a one-card performance target without sustained output-only evidence.",
+        "Independent evaluator reproduces the result."
       ]
     },
     {
@@ -446,7 +485,15 @@
         "INF-016",
         "INF-017",
         "INF-018",
-        "INF-020"
+        "INF-020",
+        "INF-043",
+        "INF-044",
+        "INF-045",
+        "INF-046",
+        "INF-047",
+        "INF-048",
+        "INF-049",
+        "INF-050"
       ],
       "deliverables": [
         "Ablation/interaction runner and sustained single-card versus cluster output-only qualification."
@@ -835,9 +882,11 @@
         "INF-016"
       ],
       "deliverables": [
-        "Session affinity and admission policy using exact prefix/cache identity, active KV residency and estimated reuse value",
-        "KV-aware scheduling and eviction measurements under long-lived coding-agent traces",
-        "Separate accounting for cached input, uncached prefill, KV reuse/eviction/recompute, queueing and accepted-task latency"
+        "Session affinity and admission using exact prefix/cache identity, active KV residency and estimated reuse value.",
+        "Cache-aware session scheduling under persistent 1017 coding-agent traces.",
+        "Lifecycle-aware retention for active decode, queued, tool-waiting, suspended, resumed and completed agents.",
+        "Separate global KV, indexer KV, SWA replay and prompt-prefix reuse accounting.",
+        "Separate cached input, uncached prefill, KV reuse/eviction/recompute, transfer and accepted-task latency."
       ],
       "acceptance": [
         "Cache-affinity routing is benchmarked against non-affinity routing on identical task traces",
@@ -1008,9 +1057,10 @@
         "INF-023"
       ],
       "deliverables": [
-        "Task-class router that prefers deterministic tools for mechanical work and chooses a model/runtime by measured quality, latency, context needs and cost",
-        "Escalation policy from low-cost route to stronger route after uncertainty, failed tests or reviewer disagreement",
-        "Model residency and cache-aware batching policy that avoids expensive weight swapping on a single accelerator"
+        "Task-class router that prefers deterministic tools for mechanical work and chooses a model/runtime/reasoning effort by measured quality, latency, context needs and cost.",
+        "Reasoning-effort frontier for 1017 with escalation to high reasoning on difficult architecture, debugging and security-sensitive tasks.",
+        "Escalation after uncertainty, failed tests or reviewer disagreement.",
+        "Model residency and cache-aware batching policy that avoids expensive weight swapping on one accelerator."
       ],
       "acceptance": [
         "Routing policy is trained/tuned only on development tasks and evaluated on sealed holdouts",
@@ -1084,6 +1134,209 @@
         "Quality, latency and cost per accepted result reported",
         "Independent evaluation and rollback plan provided"
       ]
+    },
+    {
+      "id": "INF-043",
+      "title": "1017/gfx950 upstream optimization tracker and pinned patch-set registry",
+      "owner_role": "research",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-001",
+        "INF-004",
+        "INF-005"
+      ],
+      "deliverables": [
+        "Dependency-aware inventory of vLLM #66587, SGLang #49327 and linked AITER/sgl-amd-mono PRs.",
+        "Exact commit, current merged/open/draft/closed status, prerequisites, feature flags, model revision, TP, context, concurrency and measured gain for every candidate.",
+        "Pinned experimental patch-set manifests that can be rebuilt without changing the last-known-good baseline."
+      ],
+      "acceptance": [
+        "Every source and PR status is refreshed at report time; the two tracker issue bodies' last-update dates are disclosed.",
+        "No speedup is separated from its original hardware scope and workload shape.",
+        "No open/draft change is silently treated as merged or production-ready.",
+        "A candidate patch set is reproducible and has a rollback path."
+      ]
+    },
+    {
+      "id": "INF-044",
+      "title": "Dynamic 1017 DSpark decode-path dispatch: mono, assembly-wide and standard kernels",
+      "owner_role": "gpu-kernel",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-005",
+        "INF-007",
+        "INF-009",
+        "INF-010",
+        "INF-016",
+        "INF-043"
+      ],
+      "deliverables": [
+        "Dispatch matrix based on decode rows, DSpark verification rows, context length, concurrency and TP topology.",
+        "Small-batch mono, supported assembly/wide-batch decode and regular kernel paths evaluated separately.",
+        "DSpark draft/verify kernel timing and output-quality receipts.",
+        "Safe fallback rules when a specialized path is unsupported or graph capture fails."
+      ],
+      "acceptance": [
+        "Dispatch decisions are deterministic and observable.",
+        "TP4-only gains are never attributed to TP1 or TP2.",
+        "No path is promoted from kernel microbench alone.",
+        "Correctness, output TPS, TPOT/ITL and task quality pass matched evaluation."
+      ]
+    },
+    {
+      "id": "INF-045",
+      "title": "MI355X graph capture, JIT compilation, autotune and warmup pipeline",
+      "owner_role": "runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-004",
+        "INF-005",
+        "INF-007",
+        "INF-010",
+        "INF-043"
+      ],
+      "deliverables": [
+        "Pinned AITER/Triton/FlyDSL warmup and compile-cache profile for recurring 1017 shapes.",
+        "Graph-capture matrix for decode, DSpark verify, prefill, SWA replay tail and multimodal encoder.",
+        "Detection of serving-time recompiles, graph recapture, allocator pressure and compile stalls.",
+        "Versioned shape buckets and fallback paths with explicit memory overhead."
+      ],
+      "acceptance": [
+        "No hidden per-request JIT compile remains in the qualified steady-state path.",
+        "Breakable graph behavior is validated on gfx950 with the exact SWA replay-tail semantics.",
+        "Graph memory and startup cost are included in per-card capacity budgets.",
+        "Warmup and steady-state timing are separated."
+      ]
+    },
+    {
+      "id": "INF-046",
+      "title": "NUMA-aware Engram and selective expert-weight offload qualification",
+      "owner_role": "runtime-memory-cache",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-003",
+        "INF-005",
+        "INF-011",
+        "INF-016",
+        "INF-020"
+      ],
+      "deliverables": [
+        "Engram pinned-host/UVA placement and WKV/decoder overlap profile.",
+        "Selective routed-expert weight offload via UVA; assess asynchronous prefetch only if ROCm and the exact model path support it.",
+        "NUMA binding, pinned-memory sizing, PCIe traffic, host bandwidth and page-fault/stall measurements.",
+        "TP1 and TP2 comparisons using identical model/workload profiles."
+      ],
+      "acceptance": [
+        "Engram and routed-expert offload are separate configurations and accounting categories.",
+        "No host-memory path is represented as HBM or as free capacity.",
+        "End-to-end output throughput and quality are measured, not inferred from memory fit.",
+        "A slower TP1 configuration is not promoted merely because it loads."
+      ]
+    },
+    {
+      "id": "INF-047",
+      "title": "Predictive memory lifecycle controller for 1017 sessions and suspended agents",
+      "owner_role": "memory-cache",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-011",
+        "INF-016",
+        "INF-034",
+        "INF-035"
+      ],
+      "deliverables": [
+        "State model for active decode, queued, tool-wait, test-wait, suspended, resume and completed sessions.",
+        "Separate retention, eviction and prefetch policies for global KV, indexer KV, SWA replay, DSpark state and exact prompt prefixes.",
+        "Prediction signals based on task events and measured resume probability.",
+        "Policy simulation/replay before enabling runtime movement."
+      ],
+      "acceptance": [
+        "Cache identity is exact and incompatible model/tokenizer/session state is never reused.",
+        "Prefetch is admitted only when expected reuse benefit exceeds transfer/recompute cost.",
+        "Eviction cannot corrupt active decode or protected task state.",
+        "Ablation demonstrates quality-neutral cost/latency benefit on persistent agent traces."
+      ]
+    },
+    {
+      "id": "INF-048",
+      "title": "1017 reasoning-effort and quality-adjusted throughput frontier",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-002",
+        "INF-005",
+        "INF-015",
+        "INF-016",
+        "INF-040"
+      ],
+      "deliverables": [
+        "Matched evaluation of supported reasoning-effort settings (including 25, 60, 80 and 100 where exposed).",
+        "Task-class scorecards for coding, architecture, debugging, test generation, tool use and security reasoning.",
+        "Separate reasoning-token, code-output-token, total-output and accepted-task measurements.",
+        "Pareto frontier for quality, output TPS, latency and cost per accepted task."
+      ],
+      "acceptance": [
+        "Same exact 1017 checkpoint, tasks, budget and evaluator are used across effort settings.",
+        "No low-effort configuration is called equivalent without quality evidence.",
+        "High-reasoning escalation remains available for difficult/security-critical work.",
+        "Promotion is based on task quality and useful goodput, not token volume alone."
+      ]
+    },
+    {
+      "id": "INF-049",
+      "title": "GPU-aware inference admission and mixed agent-workload scheduler",
+      "owner_role": "scheduler-distributed",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-010",
+        "INF-012",
+        "INF-016",
+        "INF-023",
+        "INF-034"
+      ],
+      "deliverables": [
+        "Separate agent-task admission from GPU inference-request admission.",
+        "Queue-aware controls for active decode, queued decode, prefill tokens, DSpark rows, KV pressure and latency class.",
+        "Priority/fairness policy reserving capacity for implementation, debugging, review and independent evaluation.",
+        "Mixed populations of active, tool-waiting, test-waiting and suspended sessions."
+      ],
+      "acceptance": [
+        "Admitted sessions, active decode streams and queued requests are reported separately.",
+        "Admission prevents unbounded decode contention and prefill starvation.",
+        "The controller increases accepted-task goodput under matched workloads rather than merely increasing session count.",
+        "Hard budgets and halt/safety gates remain authoritative."
+      ]
+    },
+    {
+      "id": "INF-050",
+      "title": "CPU frontend and long-prompt tokenization qualification for 1017",
+      "owner_role": "runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-004",
+        "INF-005",
+        "INF-016"
+      ],
+      "deliverables": [
+        "Rust vs Python frontend comparison for the exact supported tool/reasoning protocol.",
+        "Fast tokenizer/fastokens compatibility and long-prompt encoding benchmark.",
+        "CPU saturation, tokenizer wall time, request parse time and TTFT decomposition for long contexts.",
+        "Correctness for DeepSeek V4.1 DSML tool-call format and streaming boundaries."
+      ],
+      "acceptance": [
+        "Frontend and tokenizer preserve exact 1017 tokenization and tool-call semantics.",
+        "Long-prompt improvements are measured independently from GPU output TPS.",
+        "No serving-time fallback or tokenizer mismatch is hidden.",
+        "The selected frontend is pinned and rollbackable."
+      ]
     }
   ],
   "strategy_extensions": {
@@ -1102,5 +1355,24 @@
     "memory_reliability": "Memory-transition verification for coverage, preservation and faithfulness before consolidation",
     "interoperability_security": "Authenticated agent identity, capability binding, grant revocation and A2A protocol security tests",
     "execution_reproducibility": "Hermetic worker sandboxes, local workflow replay plus authoritative remote CI, and artifact supply-chain verification"
+  },
+  "target_profile": {
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "model_variant": "FP8 (1017)",
+    "gpu_sku": "AMD Instinct MI355X",
+    "gpu_architecture": "gfx950",
+    "primary_engine": "vLLM + ROCm + AITER",
+    "comparison_engine": "SGLang (separate lane)",
+    "candidate_engine": "ATOM (only after exact 1017 compatibility proof)",
+    "reference_tensor_parallel_size": 2,
+    "experimental_single_card_tensor_parallel_size": 1,
+    "single_card_status": "experimental_unverified",
+    "checkpoint_0909_policy": "comparison_only; never substitute for an 1017 result"
+  },
+  "upstream_trackers": {
+    "vllm": "https://github.com/vllm-project/vllm/issues/66587",
+    "sglang": "https://github.com/sgl-project/sglang/issues/49327",
+    "reviewed_at": "2026-11-29",
+    "recheck_linked_pr_status_before_pinning": true
   }
 }
