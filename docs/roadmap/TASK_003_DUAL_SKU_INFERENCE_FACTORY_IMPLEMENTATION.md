@@ -36,7 +36,7 @@ Recommended integration:
 
 ### MI300X / gfx942
 
-- Official model-serving reference: TP4 across four physical MI300X GPUs.
+- Recipe-defined model-serving profile: TP4 across four physical MI300X GPUs; exact FP8 (1017) must still be directly requalified because the recipe's measured badges were recorded on 0909.
 - 192 GB HBM per GPU; 240 GB host RAM on the small AMD Developer Cloud SKU.
 - Engram CPU offload to pinned host memory.
 - gfx942 has no FP4 MFMA; MXFP4 experts use the Triton path.
@@ -47,7 +47,7 @@ Recommended integration:
 
 ### MI355X / gfx950
 
-- Official model-serving reference: TP2 across two physical MI355X GPUs.
+- Recipe-defined model-serving profile: TP2 across two physical MI355X GPUs; exact FP8 (1017) must still be directly requalified because the recipe's measured badges were recorded on 0909.
 - 288 GB/GiB class HBM; determine actual bytes from runtime hardware probe.
 - Engram CPU offload to pinned host memory at TP2; TP4 can keep Engram resident.
 - Use the exact supported sparse MLA/indexer KV/global KV/MoE configuration from the pinned vLLM recipe.
@@ -146,7 +146,7 @@ Never launch paid compute without explicit owner approval, known SKU/rate, budge
 
 - One codebase detects and supports the correct profile for gfx942 and gfx950.
 - Offline profile/schema/command-generation tests pass for both architectures.
-- MI300X TP4 and MI355X TP2 launch manifests are correct and fail closed on unsupported TP sizes.
+- MI300X TP4 and MI355X TP2 recipe-derived launch manifests are correct and fail closed on unsupported TP sizes; direct exact-1017 benchmark qualification is clearly marked pending.
 - Exact 1017 identity is pinned and 0909 remains a separate control.
 - No unsupported single-GPU claim is made.
 - Upstream optimizations have provenance, licenses, exact dependencies, feature flags, tests and rollback.
