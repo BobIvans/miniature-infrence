@@ -55,6 +55,7 @@ The current vLLM recipe records a 476 GiB checkpoint plus 183 GiB of Engram tabl
 - [ ] Implement the vLLM/AITER baseline and AMD hardware fingerprint.
 - [ ] Implement the Studious repo-intelligence adapter and AgentSync/multi-agents bridges.
 - [ ] Qualify independent evaluation, single-queue integration and component lifecycle.
+- [ ] Integrate the advanced swarm architecture index and its security, evidence, replay and efficiency contracts.
 
 ## Source starting points
 
