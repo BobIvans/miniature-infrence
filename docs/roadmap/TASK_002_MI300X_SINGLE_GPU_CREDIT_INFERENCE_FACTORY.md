@@ -141,7 +141,7 @@ The task must:
 
 ### Additional requested coding-output stretch target: 300M/hour
 
-Track this separately from the existing 500M committed-output/hour north star and from the 300M aggregate coding-token allowance in `docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md`.
+Track this separately from the existing 500M committed-output/hour north star and from the 300M aggregate coding-token allowance described in PR #2's budget playbook (`docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md` on that separate branch).
 
 The requested target is **300,000,000 committed code-output tokens/hour** on exactly one physical MI300X, or **83,333.33 code-output tokens/second sustained**. Code-output tokens are a classified subset of committed model output; reasoning output must be reported separately. Input, cached input, prefill and rejected speculative drafts do not count.
 
