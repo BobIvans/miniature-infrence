@@ -1,3 +1,5 @@
+> **CURRENT HARDWARE SCOPE (2026-11-29).** Active benchmark campaigns use exactly one physical MI300X (gfx942). Full DeepSeek 1017 TP1 is BLOCKED_UNQUALIFIED until proven. The 500M output-token/hour goal is an unqualified research target. Never report multi-GPU normalized, total-token, cached-input or speculative-draft counters as single-card committed output.
+
 # Benchmark Contract
 
 ## 1. Purpose
