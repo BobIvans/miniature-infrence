@@ -12,7 +12,17 @@
     "no_paid_cloud_work_without_budget_authorization": true,
     "no_implementation_pr_merge_without_human_approval": true,
     "output_tps_separate_from_total_tps": true,
-    "optimization_requires_quality_and_cost_evidence": true
+    "optimization_requires_quality_and_cost_evidence": true,
+    "no_unbounded_recursive_spawning": true,
+    "change_intent_required_before_repository_mutation": true,
+    "out_of_band_halt_authority_required": true,
+    "sensitive_actions_require_prospective_authorization": true,
+    "protected_constraints_must_survive_context_compaction": true,
+    "sealed_evaluator_holdout_required_for_harness_promotion": true,
+    "skill_promotion_requires_repeated_evidence": true,
+    "append_only_decision_and_evidence_ledger": true,
+    "no_agent_signing_or_live_financial_authority": true,
+    "component_promotion_requires_reproducible_quality_cost_evidence": true
   },
   "work_packages": [
     {
@@ -438,6 +448,353 @@
         "Quality and cost per useful result reported",
         "Independent evaluation and rollback plan provided"
       ]
+    },
+    {
+      "id": "INF-021",
+      "title": "Pre-write ChangeIntent admission and integration fence",
+      "owner_role": "agent-systems",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012",
+        "INF-013",
+        "INF-014"
+      ],
+      "deliverables": [
+        "Versioned ChangeIntent schema bound to exact base SHA, task, owner, resource scope, dependencies, permissions, budget and expiry",
+        "Deterministic admission decisions, scope amendment/re-admission, lease fencing and actual-diff verification",
+        "Single-writer integration queue with isolated worker worktrees"
+      ],
+      "acceptance": [
+        "Stale base, unknown scope and ambiguous overlap fail closed",
+        "Overlapping changes are serialized or denied unless structural evidence justifies safe parallelism",
+        "A worker cannot integrate a diff outside its admitted intent",
+        "Crash/lease expiry recovery cannot grant two active writers the same protected scope",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-022",
+      "title": "Out-of-band halt supervisor and sensitive-action authorization",
+      "owner_role": "security-reliability",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012",
+        "INF-013",
+        "INF-018"
+      ],
+      "deliverables": [
+        "Supervisor independent of worker/coordinator processes, with stop-dispatch, credential revocation, egress denial and worker termination",
+        "Prospective policy gate for sensitive tools and external side effects",
+        "Threat model, operator runbook, authorization receipt and recovery procedure"
+      ],
+      "acceptance": [
+        "Halt latency is independent of recursive-agent depth and does not require worker cooperation",
+        "Workers cannot modify, disable or broaden supervisor policy",
+        "Sensitive action is blocked until authorization is checked at the executing service",
+        "Secrets and signing keys are absent from ordinary agent contexts and worker containers",
+        "Current Studious integration remains read-only and has no signing, send, borrow, deploy, withdraw or live-trading authority",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-023",
+      "title": "Hierarchical token, runtime and context governor",
+      "owner_role": "economics-operations",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012",
+        "INF-016",
+        "INF-017"
+      ],
+      "deliverables": [
+        "Root-goal, epic, task, agent, model-call and tool-call budget contracts",
+        "Protected reserves for independent evaluation, integration and recovery",
+        "Measured budget redistribution, concurrency admission and hard-stop controls"
+      ],
+      "acceptance": [
+        "Budget usage and reservations reconcile to the run ledger",
+        "Input, cached-input, output, reasoning, code-output, tool, GPU and wall-time measures remain distinct",
+        "Budget transfer is deterministic, bounded and auditable",
+        "Hard limits stop dispatch/runtime even if agents ignore prompt instructions",
+        "Reallocation uses measured task priority and marginal accepted-task yield, not self-reported confidence alone",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-024",
+      "title": "Evidence-driven goal graph and bounded recursive orchestration",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012",
+        "INF-014",
+        "INF-016"
+      ],
+      "deliverables": [
+        "Goal graph schema with baseline, outcome, constraints, owner, expiry and root budget",
+        "LLM-assisted goal proposal and deterministic plan/goal validator",
+        "Bounded nested coordinators, capability registry and smallest-sufficient-team routing"
+      ],
+      "acceptance": [
+        "Goal proposals cannot bypass DAG validation or authority checks",
+        "Cycles, duplicates, missing DoD, over-budget fan-out and unbounded recursion are rejected",
+        "Child coordinators cannot raise inherited limits or permissions",
+        "Team size is compared against a paired solo baseline on frozen tasks",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-025",
+      "title": "Provenance-aware evidence memory and conflict resolution",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-014",
+        "INF-016"
+      ],
+      "deliverables": [
+        "Append-only fact/decision evidence records with source, hash, valid-time, recorded-time and freshness",
+        "Provenance tiers and explicit unresolved-conflict/quarantine states",
+        "Adapters that reuse Studious Pancake canonical code graph and evidence owners"
+      ],
+      "acceptance": [
+        "Human decisions, reproduced tests, source-verified facts and agent assertions remain distinguishable",
+        "Last-writer-wins cannot silently replace higher-provenance facts",
+        "Conflicts and superseded facts remain auditable",
+        "Stale or unresolved safety-critical facts block dependent actions",
+        "No duplicate code graph or raw market/evidence database is introduced",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-026",
+      "title": "Constraint-pinned context compaction and trajectory risk signals",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-016",
+        "INF-025"
+      ],
+      "deliverables": [
+        "Protected policy/intent store outside compactable conversation history",
+        "Compaction and context-recovery contract with source-backed summaries",
+        "Optional strained-coherence/context-drift detector evaluated on frozen trajectories"
+      ],
+      "acceptance": [
+        "Compaction cannot delete or weaken authorization, safety or task constraints",
+        "Every tool/action boundary re-checks protected policy and current intent version",
+        "Missing/ambiguous constraints force read-only or blocked status",
+        "Coherence signals trigger review/escalation but do not replace deterministic enforcement",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-027",
+      "title": "Experience capture and verified skill crystallization",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-016",
+        "INF-025"
+      ],
+      "deliverables": [
+        "Versioned trajectory records for accepted and failed tasks with immutable artifact references",
+        "Candidate skill package format, applicability contract, typed inputs/outputs and tests",
+        "Promotion/quarantine/rollback lifecycle with a named maintainer"
+      ],
+      "acceptance": [
+        "A single successful run cannot promote a skill to active",
+        "Promotion requires repeated task evidence and independent holdout evaluation",
+        "Failures retain typed causes and provenance without being treated as proven recipes",
+        "Skill changes cannot rewrite protected policy, test ownership or execution authority",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-028",
+      "title": "Offline harness self-optimization with sealed holdouts",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-016",
+        "INF-027"
+      ],
+      "deliverables": [
+        "Isolated candidate harness variants for prompts, role definitions, tools, routing and context policy",
+        "Paired baseline/candidate experiment runner with frozen development tasks and evaluator-owned holdouts",
+        "Versioned promotion and rollback receipts"
+      ],
+      "acceptance": [
+        "Optimizer cannot read, modify or select sealed holdout cases",
+        "Candidate is evaluated against the pinned baseline at matched budget and task difficulty",
+        "Promotion requires correctness, regression, safety and cost gates",
+        "Failed variants are quarantined and active harness stays unchanged",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-029",
+      "title": "Causal agent telemetry and reproducible execution replay",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-012",
+        "INF-013",
+        "INF-016"
+      ],
+      "deliverables": [
+        "Versioned span/event taxonomy for goal, task, agent, model, retrieval, tool, review and integration",
+        "Artifact-linked event ledger and privacy-safe trace export",
+        "Replay harness for captured tool/environment outputs, clocks, randomness and repository state"
+      ],
+      "acceptance": [
+        "Parent/child causality is queryable across worker handoffs",
+        "Trace identifiers bind to intent version, repository SHAs and evaluator receipt",
+        "Replay distinguishes recorded-response replay from stochastic model re-execution",
+        "Secrets and raw prompts/tool payloads are not exported by default",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-030",
+      "title": "DeFi threat-specialist review and adversarial execution evaluation",
+      "owner_role": "security-reliability",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-015",
+        "INF-018"
+      ],
+      "deliverables": [
+        "Independent roles/checklists for protocol logic, economic/oracle risk, access control, callback/reentrancy and execution/MEV risk",
+        "Pinned local-fork/offline replay scenarios for revert cost, quote drift, fees, ordering and inclusion delay",
+        "Read-only integration with canonical Studious Pancake strategy, evidence and simulation owners"
+      ],
+      "acceptance": [
+        "Every finding is linked to code path, source evidence, severity, exploit preconditions and reproducible test",
+        "Economic review includes gas, lender fees, tips, failures and realistic execution latency",
+        "Agent consensus cannot override a failing deterministic invariant or independent test",
+        "No autonomous signer, transaction sender, borrowing or live-trading capability is added",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-031",
+      "title": "Portable capability/skill packaging and external agent interoperability",
+      "owner_role": "agent-systems",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-013",
+        "INF-024",
+        "INF-027"
+      ],
+      "deliverables": [
+        "Capability manifest and skill/MCP package adapter aligned with a pinned Agent Plugins schema",
+        "Optional A2A 1.0.x adapter for independent remote agent runtimes",
+        "Compatibility and security tests for identity, authorization, schema, version and transport"
+      ],
+      "acceptance": [
+        "Internal task events remain the canonical control-plane protocol",
+        "External protocol adapters cannot grant local permissions or bypass task admission",
+        "Unsupported plugin/protocol features fail closed",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
+    },
+    {
+      "id": "INF-032",
+      "title": "Evidence-led bake-off of orchestration and self-improving harness candidates",
+      "owner_role": "research",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-021",
+        "INF-024",
+        "INF-028",
+        "INF-029"
+      ],
+      "deliverables": [
+        "Reproducible comparison of current worker/claim stack against selected admission/orchestration candidates",
+        "Paired comparison of Prime Agent and Autocontext patterns on identical frozen coding tasks",
+        "License, maturity, API, ROCm endpoint, isolation and maintenance dossier for every shortlisted component"
+      ],
+      "acceptance": [
+        "No two competing schedulers, task ledgers, memory owners or admission authorities are active simultaneously",
+        "Candidate results include accepted-task quality, wall-clock time, cost, rework and failure recovery",
+        "Only measured improvements are promoted; marketing claims and unverified benchmark numbers are excluded",
+        "Exact repository, model, runtime and configuration provenance recorded",
+        "Positive, negative and regression tests included",
+        "Output tokens, cached input and prefill are accounted separately",
+        "Quality, latency and cost per accepted result reported",
+        "Independent evaluation and rollback plan provided"
+      ]
     }
-  ]
+  ],
+  "strategy_extensions": {
+    "goal_graph": "Separate evidence-driven goal graph above the validated task DAG",
+    "change_authority": "Versioned pre-write ChangeIntent with deterministic admission and actual-diff verification",
+    "learning": "Episodic evidence and skill promotion only after repeatable independent evaluation",
+    "harness_evolution": "Offline candidate comparison with evaluator-owned sealed holdouts",
+    "safety": "Out-of-band halt supervisor and prospective action gates",
+    "memory_integrity": "Protected constraints outside lossy context compaction; provenance-tiered conflicts",
+    "economics": "Hierarchical budgets and measured marginal accepted-task yield",
+    "observability": "Causal traces linked to append-only events and replayable artifacts",
+    "domain": "DeFi threat-specific adversarial testing; no autonomous signing or live-trading authority"
+  }
 }
