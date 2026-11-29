@@ -383,7 +383,7 @@ The implementation has no second orchestrator or competing task ledger. Its infe
 
 ## 17. First action for the agent
 
-1. Inspect the current `main` SHA, PR #1–#6 status/history, open PRs, current `AGENTS.md` and RepoIntel/Studious Pancake graph. Re-fetch upstream SGLang Inkling-2-Mini support evidence from the execution-plan document; do not assume a prior branch or recipe is current.
+1. Inspect the current `main` SHA, PR #1–#9 status/history, open PRs, current `AGENTS.md` and RepoIntel/Studious Pancake graph. Re-fetch upstream SGLang Inkling-2-Mini support evidence from the execution-plan document; do not assume a prior branch or recipe is current. Audit active documentation for residual DeepSeek 1017, vLLM-first, 500M/hour and 300M code-output/hour assumptions; distinguish historical/archive records from active instructions and report exact stale references for reconciliation.
 2. Produce a read-only architecture map, file ownership map, dependency graph, risk register and list of existing reusable components.
 3. Identify gaps against this assignment and propose a bounded work plan with exact file scopes, contracts, test commands and budget.
 4. Create no more than four initial read-only specialist reviews; do not let researchers modify canonical files.
