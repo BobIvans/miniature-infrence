@@ -8,7 +8,10 @@
       "AMD Instinct MI300X (gfx942)",
       "AMD Instinct MI355X (gfx950)"
     ],
-    "architecture": "gfx950",
+    "architecture": [
+      "gfx942",
+      "gfx950"
+    ],
     "primary_engine": "vLLM + ROCm + AITER",
     "comparison_engine": "SGLang (separate serving lane)",
     "experimental_engine": "ATOM (only after exact 1017 compatibility proof)",
@@ -37,17 +40,20 @@
     "inspected_prs": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "backlog": "docs/roadmap/WORK_PACKAGE_BACKLOG.json",
     "optimization_plan": "docs/strategy/DEEPSEEK_V4_1_FLASH_1017_MI355X_OPTIMIZATION_PLAN.md",
-    "reference_profile": "MI355X TP2 with Engram CPU offload",
-    "experimental_profile": "single physical MI355X TP1; unverified",
+    "reference_profile": "MI300X TP4 (four GPUs) and MI355X TP2 (two GPUs)",
+    "experimental_profile": "Separate TP1 feasibility experiments on MI300X and MI355X; both unverified",
     "excluded_claims": [
       "FP8 (0909) AgentX benchmark as an 1017 result",
       "total-token TPS as committed output TPS",
       "multi-GPU or normalized-per-GPU measurements as single-MI355X results",
-      "load-only TP1 success as sustained serving qualification"
+      "load-only TP1 success as sustained serving qualification",
+      "MI300X TP4 per-GPU-normalized result as single-MI300X output throughput",
+      "MI300X gfx942 and MI355X gfx950 kernel/graph flags assumed interchangeable"
     ],
     "checkpoint_evidence_caveat": "The current vLLM recipe says the 1017 weight update shares config/tokenizer/prompt encoding and footprint with 0909, but the verified hardware badges and measured numbers in the recipe were taken on 0909 and have not been separately rerun on 1017. Tracker gains are not 1017 evidence until remeasured.",
     "hardware_profiles": [
@@ -101,7 +107,8 @@
         "MI355X/ROCm/vLLM/AITER compatibility matrix",
         "TP2 reference launch profile",
         "TP1 memory feasibility worksheet and explicit verdict",
-        "open compatibility blockers with exact upstream issue/PR references"
+        "open compatibility blockers with exact upstream issue/PR references",
+        "MI300X/gfx942 TP4 and MI355X/gfx950 TP2 compatibility profiles"
       ],
       "acceptance": [
         "All revisions, hashes, byte counts and units are explicit.",
@@ -145,7 +152,8 @@
         "upstream PR/dependency/status ledger",
         "DSpark and decode-row dispatch proposal",
         "compile/autotune/warmup checklist",
-        "correctness hazards and required regression tests"
+        "correctness hazards and required regression tests",
+        "Cross-architecture kernel/patch compatibility matrix; mark gfx950-only rows"
       ],
       "acceptance": [
         "Kernel speedups remain attached to their original shape and TP scope.",
@@ -187,7 +195,8 @@
         "TP1 Engram + expert-offload options matrix",
         "NUMA/PCIe/host bandwidth requirements",
         "KV cache identity, lifecycle and eviction design",
-        "backend compatibility matrix for MoRI/Mooncake/LMCache"
+        "backend compatibility matrix for MoRI/Mooncake/LMCache",
+        "Separate MI300X and MI355X single-card TP1 feasibility verdicts"
       ],
       "acceptance": [
         "Model weights, Engram, all KV classes and agent memory are not collapsed into one pool.",
@@ -227,7 +236,8 @@
         "inference admission/scheduling proposal",
         "reasoning-effort quality/throughput evaluation plan",
         "CPU frontend/tokenization benchmark plan",
-        "agent concurrency and GPU-goodput metrics contract"
+        "agent concurrency and GPU-goodput metrics contract",
+        "Common workload and benchmark manifest for MI300X TP4 and MI355X TP2"
       ],
       "acceptance": [
         "Output, code-output, reasoning, total, cached-input and prefill tokens are reported separately.",
