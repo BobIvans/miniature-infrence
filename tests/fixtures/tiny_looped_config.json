@@ -1,0 +1,45 @@
+{
+  "architectures": ["Inkling2LoopModelForCausalLM"],
+  "model_type": "inkling2_loop",
+  "num_hidden_layers": 24,
+  "hidden_size": 2048,
+  "max_model_len": 33280,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "dtype_bytes": 2,
+  "moe_config": {
+    "num_experts": 128,
+    "moe_top_k": 8
+  },
+  "serving_options": {
+    "max_model_len": 33280,
+    "max_num_seqs": 8
+  },
+  "loop_config": {
+    "core_start": 6,
+    "core_end": 18,
+    "num_loop_passes": 3,
+    "num_layer_visits": 48,
+    "layer_visit_ids": [
+      0, 1, 2, 3, 4, 5,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+      18, 19, 20, 21, 22, 23
+    ],
+    "pass_execution_order": ["prelude", "pass_1", "pass_2", "pass_3", "coda"],
+    "inter_pass_message_bank": true,
+    "per_pass_kv_state": true,
+    "per_pass_conv_state": true,
+    "cross_session_state_shared": false
+  },
+  "dspark": {
+    "method": "dspark",
+    "num_speculative_tokens": 7
+  },
+  "cache_block_spec": {
+    "block_size": 16,
+    "num_blocks": 64,
+    "reported_capacity_bytes": 1073741824
+  }
+}
