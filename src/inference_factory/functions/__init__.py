@@ -32,6 +32,13 @@ from inference_factory.functions.registry import (
     FunctionReuseEntry,
     FunctionReuseRegistry,
 )
+from inference_factory.functions.task_packet import (
+    WORKSTREAMS,
+    AgentTaskPacket,
+    PacketBudget,
+    PacketEvidence,
+    packet_from_plan,
+)
 from inference_factory.functions.router import (
     AccessDecision,
     FunctionAccessGate,
@@ -45,10 +52,12 @@ from inference_factory.functions.router import (
 __all__ = [
     "ANALYSIS_BASES", "ACTIONS", "BINDING_STATUSES", "CHANGE_SCOPES",
     "COMPOSITION_STATUSES", "EVIDENCE_STATUSES", "SIDE_EFFECTS",
-    "AccessDecision", "BuilderResult", "CardBuilder", "CoverageGap",
-    "FunctionAccessGate", "FunctionCapabilityRouter", "FunctionCard",
-    "FunctionCardIndex", "FunctionReuseEntry", "FunctionReuseRegistry",
-    "PROBLEM_CLASS_CAPABILITIES", "RouteOption", "RoutePlan", "RoutingRequest",
-    "build_catalog", "classify", "compute_card_id", "compute_index_id",
-    "coverage_summary", "load_catalog", "save_catalog", "symbol_id_for",
+    "WORKSTREAMS", "AccessDecision", "AgentTaskPacket", "BuilderResult",
+    "CardBuilder", "CoverageGap", "FunctionAccessGate",
+    "FunctionCapabilityRouter", "FunctionCard", "FunctionCardIndex",
+    "FunctionReuseEntry", "FunctionReuseRegistry", "PacketBudget",
+    "PacketEvidence", "PROBLEM_CLASS_CAPABILITIES", "RouteOption", "RoutePlan",
+    "RoutingRequest", "build_catalog", "classify", "compute_card_id",
+    "compute_index_id", "coverage_summary", "load_catalog", "packet_from_plan",
+    "save_catalog", "symbol_id_for",
 ]
