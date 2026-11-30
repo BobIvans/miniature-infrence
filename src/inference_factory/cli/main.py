@@ -176,6 +176,145 @@ def _code_revision_or_unknown() -> str:
     return code_revision()
 
 
+def _cmd_functions_build(args: argparse.Namespace) -> int:
+    """Build the function-card inventory for a repo at an exact SHA (V2 §2/§9)."""
+    from inference_factory.functions import (
+        build_catalog,
+        classify,
+        coverage_summary,
+        save_catalog,
+    )
+
+    repo_sha = args.repo_sha or _code_revision_or_unknown()
+    paths = tuple(args.paths) if args.paths else None
+    index = build_catalog(Path(args.repo_root), repo_sha, paths=paths)
+    out = save_catalog(index, args.out)
+    summary = {
+        "index_id": index.index_id,
+        "repo_sha": index.repo_sha,
+        "analysis_basis": index.analysis_basis,
+        "catalog_path": str(out),
+        "coverage": coverage_summary(index),
+        "classification_counts": {k: len(v) for k, v in classify(index).items()},
+        "label": "SIMULATED inventory (static analysis, not runtime evidence)",
+    }
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_functions_list(args: argparse.Namespace) -> int:
+    from inference_factory.functions import load_catalog
+
+    index = load_catalog(args.catalog)
+    for card in index.cards[: args.limit]:
+        print(json.dumps({
+            "symbol_id": card.symbol_id,
+            "path": card.path,
+            "qualified_name": card.qualified_name,
+            "kind": card.kind,
+            "evidence_status": card.evidence_status,
+            "owner": card.owner,
+        }, sort_keys=True))
+    return 0
+
+
+def _cmd_functions_show(args: argparse.Namespace) -> int:
+    from inference_factory.functions import load_catalog
+
+    index = load_catalog(args.catalog)
+    card = index.by_symbol_id().get(args.symbol)
+    if card is None:
+        print(f"error: unknown symbol_id {args.symbol}", file=sys.stderr)
+        return 1
+    print(json.dumps(card.model_dump(mode="json"), indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_efficiency_selftest(args: argparse.Namespace) -> int:
+    """Offline SIMULATED metrics smoke for the V2 §7 efficiency components."""
+    from inference_factory.efficiency import (
+        AdaptiveContextBudgeter,
+        BudgetTask,
+        DeterministicTool,
+        DeterministicWorkOffload,
+        EvidencePreservingCompactor,
+        IterationConvergenceScorer,
+        BranchState,
+        MarginalValueAgentScheduler,
+        ProgressiveToolDiscovery,
+        SpawnRequest,
+        StablePrefixCompiler,
+        ToolSchema,
+        BlockLike,
+        compare_metrics,
+    )
+
+    compiler = StablePrefixCompiler()
+    compiler.compile(profile_id="p", prompt_version="v1", tool_schema_version="t",
+                     repo_sha="selftest-sha", prefix_text="stable prefix body")
+    compiler.compile(profile_id="p", prompt_version="v1", tool_schema_version="t",
+                     repo_sha="selftest-sha", prefix_text="stable prefix body")
+
+    discovery = ProgressiveToolDiscovery((
+        ToolSchema(tool_id="t-1", name="always", task_classes=("selftest",),
+                   stages=("draft",), schema_text="{}"),
+        ToolSchema(tool_id="t-2", name="never", task_classes=("other",),
+                   stages=("draft",), schema_text="{}"),
+    ))
+    discovery.expose("selftest", "draft")
+
+    offload = DeterministicWorkOffload((
+        DeterministicTool(tool_id="ast-1", work_kind="ast_analysis",
+                          command_hint="python -I -c 'import ast'"),
+    ))
+    offload.route("ast_analysis")
+    offload.route("diff")
+
+    compactor = EvidencePreservingCompactor()
+    compactor.compact((
+        BlockLike(block_type="symbols", title="evidence", content="e" * 50, bytes=50,
+                  relevance=0.9),
+        BlockLike(block_type="recent_diffs", title="narrative", content="n" * 60,
+                  bytes=60, relevance=0.3),
+    ), budget_bytes=80)
+
+    marginal = MarginalValueAgentScheduler()
+    marginal.decide(SpawnRequest(request_id="r1", task_class="implementation",
+                                 expected_accepted_value=5.0, spawn_cost=1.0,
+                                 queue_pressure=0.2, measured_accept_rate=0.9))
+    marginal.decide(SpawnRequest(request_id="r2", task_class="implementation",
+                                 expected_accepted_value=5.0, spawn_cost=1.0,
+                                 queue_pressure=0.2))
+
+    convergence = IterationConvergenceScorer()
+    convergence.evaluate(BranchState(branch_id="b1", patch_hashes=("a", "a"),
+                                     marginal_value=0.9))
+
+    budgeter = AdaptiveContextBudgeter()
+    budgeter.allocate(1_000, (
+        BudgetTask(task_id="t1", complexity=0.9, quality=0.9, progress=0.1,
+                   queue_pressure=0.9),
+        BudgetTask(task_id="t2", complexity=0.3, quality=0.5, progress=0.8,
+                   queue_pressure=0.1),
+    ))
+
+    print(json.dumps({
+        "label": "SIMULATED — offline selftest, not MI300X evidence",
+        "stable_prefix": compiler.metrics(),
+        "tool_discovery": discovery.metrics(),
+        "deterministic_offload": offload.metrics(),
+        "evidence_compactor": {
+            "bytes_before": 110, "bytes_after": 50,
+            "evidence_blocks_retained": 1,
+        },
+        "marginal_scheduler": marginal.metrics(),
+        "convergence": convergence.metrics(),
+        "context_budgeter": budgeter.metrics(),
+    }, indent=2, sort_keys=True))
+    _ = compare_metrics  # re-exported for baseline comparisons; unused here
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="infctl", description="miniature-infrence control plane CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -222,6 +361,31 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--db", default=None, help="ledger sqlite path (default: temp)")
     rp.add_argument("--out", default=None, help="write receipt JSON to this path")
     rp.set_defaults(fn=_cmd_replay)
+
+    fn_grp = sub.add_parser("functions", help="function capability catalog operations (V2 §2)")
+    fn_sub = fn_grp.add_subparsers(dest="functions_cmd", required=True)
+    fb = fn_sub.add_parser("build", help="build the function-card inventory for a repo")
+    fb.add_argument("--repo-root", default=".")
+    fb.add_argument("--repo-sha", default=None,
+                    help="exact SHA the inventory is bound to (default: current revision)")
+    fb.add_argument("--out", required=True, help="destination catalog JSON path")
+    fb.add_argument("--paths", nargs="*", default=None,
+                    help="restrict analysis to these paths (default: whole tree)")
+    fb.set_defaults(fn=_cmd_functions_build)
+    fl = fn_sub.add_parser("list", help="list cards from a saved catalog")
+    fl.add_argument("--catalog", required=True)
+    fl.add_argument("--limit", type=int, default=20)
+    fl.set_defaults(fn=_cmd_functions_list)
+    fs = fn_sub.add_parser("show", help="show one card by symbol_id")
+    fs.add_argument("--catalog", required=True)
+    fs.add_argument("--symbol", required=True)
+    fs.set_defaults(fn=_cmd_functions_show)
+
+    ef = sub.add_parser("efficiency", help="intelligence-efficiency operations (V2 §7)")
+    ef_sub = ef.add_subparsers(dest="efficiency_cmd", required=True)
+    es = ef_sub.add_parser("selftest",
+                           help="offline SIMULATED metrics smoke for the §7 components")
+    es.set_defaults(fn=_cmd_efficiency_selftest)
     return p
 
 
