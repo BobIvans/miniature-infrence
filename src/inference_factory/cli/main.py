@@ -142,6 +142,40 @@ def _cmd_profile_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_replay(args: argparse.Namespace) -> int:
+    """Offline workload replay (INF-074): SIMULATED receipts, no GPU."""
+    import tempfile
+
+    from inference_factory.benchmarking.harness import ReplayHarness, load_manifest
+
+    manifest = load_manifest(args.manifest)
+    if args.db:
+        store = EventStore(args.db)
+    else:
+        tmp = tempfile.TemporaryDirectory()
+        store = EventStore(Path(tmp.name) / "replay-ledger.sqlite3",
+                           now=lambda: 1_700_000_000)
+    try:
+        harness = ReplayHarness(store, repo_sha=_code_revision_or_unknown())
+        if manifest.get("ab"):
+            receipt = harness.replay_ab(manifest)
+        else:
+            receipt = harness.replay(manifest)
+    finally:
+        store.close()
+    print(json.dumps(receipt, indent=2, sort_keys=True))
+    if args.out:
+        Path(args.out).write_text(
+            json.dumps(receipt, indent=2, sort_keys=True), encoding="utf-8")
+    return 0
+
+
+def _code_revision_or_unknown() -> str:
+    from inference_factory.benchmarking.ab import code_revision
+
+    return code_revision()
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="infctl", description="miniature-infrence control plane CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -182,6 +216,12 @@ def build_parser() -> argparse.ArgumentParser:
     prs.add_argument("profile_id")
     prs.add_argument("--dry-run", action="store_true", default=True)
     prs.set_defaults(fn=_cmd_profile_show)
+
+    rp = sub.add_parser("replay", help="offline SIMULATED workload replay (INF-074)")
+    rp.add_argument("manifest", help="path to a workload manifest (YAML/JSON)")
+    rp.add_argument("--db", default=None, help="ledger sqlite path (default: temp)")
+    rp.add_argument("--out", default=None, help="write receipt JSON to this path")
+    rp.set_defaults(fn=_cmd_replay)
     return p
 
 

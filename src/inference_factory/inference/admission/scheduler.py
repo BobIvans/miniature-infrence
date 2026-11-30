@@ -385,6 +385,10 @@ class InferenceAdmissionScheduler:
         self._baseline_tpot_ms = float(tpot_ms)
 
     # -------------------------------------------------------------- telemetry
+    def active_streams(self) -> tuple[StreamRecord, ...]:
+        """Currently admitted, active decode streams (public read accessor)."""
+        return tuple(self._active.values())
+
     def telemetry(self) -> dict:
         """Distinct inference telemetry (never mixed with agent-task state)."""
         now = int(self._now())

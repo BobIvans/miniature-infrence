@@ -63,6 +63,10 @@ class UsageReport(BackendModel):
     cached_input_tokens: int | None = None
     uncached_prefill_tokens: int | None = None
     output_tokens: int | None = None
+    code_output_tokens: int | None = Field(
+        default=None,
+        description="committed output classified as code; None = UNAVAILABLE",
+    )
     reasoning_output_tokens: int | None = None
     draft_tokens: int | None = None
     accepted_draft_tokens: int | None = None
