@@ -40,16 +40,23 @@
     }
   ],
   "runtime": {
-    "primary_engine_candidate": "SGLang",
+    "engine_priority_order": [
+      "1. seekr_fp8_rocm_vllm (primary baseline candidate; HF seekr-org/Inkling-2-Mini-FP8-ROCm, row-scaled E4M3FNUZ FP8, ROCm vLLM commit 391877c0f3; locally UNQUALIFIED until reproduced)",
+      "2. radiance_iq4r_dflash2 (challenger; gfx942 UNQUALIFIED; artifact identity unverified upstream; DFlash2 = incoai/Inkling-2-Mini-DFlash2)",
+      "3. sglang (challenger; Mini/gfx942 UNQUALIFIED)",
+      "4. llama_cpp_rocmfpx (sequential fallback + correctness reference; pin 396ed2cc + #32790)"
+    ],
+    "primary_engine_candidate": "seekr_fp8_rocm_vllm (UNQUALIFIED until reproduced locally)",
     "accelerator_stack": "ROCm + HIP + exact gfx942-qualified kernel set",
-    "mi300x_model_support_status": "UNQUALIFIED; official SGLang Inkling-2-Mini cookbook currently lists MI350X/MI355X, not MI300X",
+    "mi300x_model_support_status": "UNQUALIFIED for every candidate engine; official SGLang Inkling-2-Mini cookbook currently lists MI350X/MI355X, not MI300X",
     "one_engine_per_benchmark": true,
     "container_digest_required": true,
     "nightly_or_latest_tags_forbidden_in_receipts": true,
     "alternatives": {
-      "vllm": "SEQUENTIAL_COMPARISON_ONLY; exact Inkling-2-Mini gfx942 support must be verified",
-      "llama_cpp_rocmfpx": "SEQUENTIAL_COMPARISON_ONLY; pin upstream Inkling mix optimization and merged gfx942 NVFP4 scale fix",
-      "atom_lmcache": "CONDITIONAL_VLLM_PLUGIN_LANE_ONLY; not an SGLang plugin and published trace results are not single-card Inkling evidence",
+      "radiance_iq4r_dflash2": "SEQUENTIAL_CHALLENGER_ONLY; gfx942 UNQUALIFIED; artifact identity must be verified upstream before any run",
+      "sglang": "SEQUENTIAL_CHALLENGER_ONLY; exact Inkling-2-Mini gfx942 support must be verified",
+      "llama_cpp_rocmfpx": "SEQUENTIAL_FALLBACK_AND_CORRECTNESS_REFERENCE; pin upstream Inkling mix optimization and merged gfx942 NVFP4 scale fix",
+      "atom_lmcache": "CONDITIONAL_VLLM_PLUGIN_LANE_ONLY; published trace results are not single-card Inkling evidence",
       "multiple_engines": "NEVER_RUN_CONCURRENTLY_ON_THE_ONE_GPU"
     }
   },

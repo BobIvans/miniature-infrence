@@ -12,6 +12,7 @@
     "connect agents to live repository ownership and knowledge context",
     "provide a reusable, self-evaluating and safely modifiable agent shell"
   ],
+  "runtime_priority_note": "Updated 2026-11-30: the AMD runtime priority is 1. Seekr FP8 + ROCm vLLM (primary baseline candidate, pin 391877c0f3; locally UNQUALIFIED until reproduced), 2. Radiance IQ4R-V4+DFlash2 (challenger; artifact identity unverified upstream), 3. SGLang (challenger; Mini/gfx942 UNQUALIFIED), 4. llama.cpp/ROCmFPX (fallback + correctness reference). The vLLM+AITER workstream below is the assembly vehicle for the primary vLLM lane; engine comparisons are sequential, one engine per run.",
   "policies": {
     "one_owner_per_task": true,
     "one_worktree_per_implementation_worker": true,

@@ -18,7 +18,7 @@ Do not build an all-in-one agent platform. Assemble the smallest set of existing
 
 Coding harnesses → OpenAI-compatible model gateway → selected engine adapter → one serving engine per replica → AMD GPU.
 
-The first reference path is vLLM plus AITER. ATOM and SGLang are separate comparison lanes, not extra servers that all receive the same request.
+The first reference path is Seekr FP8 + ROCm vLLM (primary baseline candidate, pin `391877c0f3`; locally UNQUALIFIED until reproduced), with AITER as the kernel layer. Radiance IQ4R-V4+DFlash2 and SGLang are sequential challenger lanes and llama.cpp/ROCmFPX the fallback — never extra servers that all receive the same request.
 
 Rules:
 - Start with the upstream-supported model/GPU recipe. Record actual GPU count, TP/EP/DP, ROCm, container digest, model revision, quantization, KV format and host-memory topology.

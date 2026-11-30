@@ -10,7 +10,7 @@
 First build a reliable universal agent control plane locally. Then qualify Inkling-2-Mini on one MI300X and maximize independently verified useful work and quality-adjusted committed output per dollar.
 
 **Primary model:** `thinkingmachines/Inkling-2-Mini`  
-**Preferred runtime:** SGLang + ROCm/HIP, but exact MI300X/gfx942 support is UNQUALIFIED  
+**Runtime priority:** 1. Seekr FP8 + ROCm vLLM (primary baseline candidate, pin `391877c0f3`; locally UNQUALIFIED until reproduced), 2. Radiance IQ4R-V4+DFlash2 (challenger; artifact identity unverified upstream), 3. SGLang + ROCm/HIP (challenger; exact MI300X/gfx942 support UNQUALIFIED), 4. llama.cpp/ROCmFPX (sequential fallback + correctness reference)  
 **Stretch output target:** 30,000,000 committed output tokens/hour = 8,333.33 committed output tokens/second sustained. This is a research target, not a forecast or Definition-of-Done promise.
 
 The 300M coding-token allowance described in the budget playbook is an aggregate resource allowance; it is not a tokens/hour target. The previous DeepSeek 500M/hour and 300M code-output/hour goals are superseded and are not active campaign goals.
@@ -18,7 +18,7 @@ The 300M coding-token allowance described in the budget playbook is an aggregate
 ## Active execution sequence
 
 1. **Task 001 — Universal Agent Shell.** Local-only. Build the goal/task authority, durable ledger, bounded DAG, worker capability registry, leases/fencing, isolated worktrees, ChangeIntent, integration gate, independent evaluator, hierarchical budgets, generic inference-admission contract, telemetry, crash recovery and mock scale harness. No GPU, cloud, model download or paid inference.
-2. **Task 002 — Inkling-2-Mini Single-MI300X Inference Factory.** First establish the precise model/runtime compatibility matrix. SGLang is preferred, but official Mini AMD instructions currently list MI350X/MI355X (gfx950), not MI300X (gfx942). Do not presume gfx942 support from an Inkling-2-Small PR. Any GPU experiment needs prospective owner approval.
+2. **Task 002 — Inkling-2-Mini Single-MI300X Inference Factory.** First establish the precise model/runtime compatibility matrix for the primary baseline candidate (Seekr FP8 + ROCm vLLM, commit `391877c0f3`). Challengers (Radiance IQ4R-V4+DFlash2, SGLang) follow sequentially; official Mini AMD instructions currently list MI350X/MI355X (gfx950), not MI300X (gfx942). Do not presume gfx942 support from an Inkling-2-Small PR. Any GPU experiment needs prospective owner approval.
 3. **Evidence-first optimization.** Workload replay, SGLang Radix/HiCache, conditional SGLang LMCache multi-process host-DRAM offload, DSpark, context-aware admission, chunked prefill, session/cache affinity, streaming output-integrity safeguards and profile-qualified kernel/graph tuning. Every change is a matched ablation with correctness, quality, latency, throughput and cost receipts.
 4. **Promotion.** Promote only independently reproduced improvements that meet correctness, model-quality, safety, reliability, latency and budget gates.
 
@@ -31,7 +31,7 @@ The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not 
 ## Active optimization rules
 
 ### Prioritize after a valid one-card baseline
-- One SGLang server per benchmark, with exact commit and container digest.
+- One serving engine per benchmark, with exact commit and container digest; the primary lane is Seekr FP8 + ROCm vLLM (pin `391877c0f3`).
 - Continuous batching and bounded inference admission.
 - SGLang Unified Radix Cache / exact-prefix reuse.
 - Context-length-aware admission; initial test buckets 8K–32K, 32K–128K and 128K+ are hypotheses, not fixed limits.

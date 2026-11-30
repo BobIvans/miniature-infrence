@@ -89,7 +89,7 @@ Do not claim a benchmark gain from synthetic acceptance data, a cached-input cou
 ## MVP assembly rules
 
 - Do not clone or vendor every repository in the brick matrix. Follow its P0/P1/P2 decisions and consume stable APIs or pinned packages behind adapters.
-- vLLM plus AITER is the first AMD baseline. ATOM and SGLang are separate, measured alternatives; do not activate several serving engines in one replica.
+- The AMD runtime priority is: 1. Seekr FP8 + ROCm vLLM (primary baseline candidate, pin `391877c0f3`; locally UNQUALIFIED until reproduced), 2. Radiance IQ4R-V4+DFlash2 (challenger; artifact identity unverified upstream), 3. SGLang (challenger), 4. llama.cpp/ROCmFPX (fallback + correctness reference). AITER remains the kernel layer under vLLM. ATOM/LMCache is a conditional vLLM plugin lane. Do not activate several serving engines in one replica; comparisons are sequential, one engine per run.
 - Treat multi-agents as an Alpha worktree/worker harness. Treat AgentSync claims as advisory overlap signals, not hard Git locks. The clean-checkout evaluator and single merge queue remain authoritative.
 - Reuse the existing Studious Pancake src/intelligence snapshot, manifest, parser, SCC, history, coverage and context-pack owners. Do not create another repository graph, market graph, evidence journal, trading database or transaction/execution authority.
 - Add Tree-sitter only behind the existing parser contract, one unsupported language at a time.
