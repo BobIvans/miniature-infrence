@@ -7,7 +7,7 @@
 
 **Current resource envelope:** one AMD Instinct MI300X, 192 GB HBM, AMD Developer Cloud $100 credit  
 **Primary inference target:** `thinkingmachines/Inkling-2-Mini`; 30M committed output tokens/hour on one MI300X is an unqualified research target, not a forecast  
-**Primary runtime candidate for the next task:** SGLang + ROCm/HIP + model-specific gfx942 qualification; MI300X support is not yet established  
+**Primary runtime candidate for the next task:** Seekr FP8 + ROCm vLLM (pin `391877c0f3`, HF `seekr-org/Inkling-2-Mini-FP8-ROCm`) + model-specific gfx942 qualification; locally UNQUALIFIED until reproduced. Challengers (Radiance IQ4R-V4+DFlash2, SGLang) and the llama.cpp/ROCmFPX fallback follow sequentially; MI300X support is not yet established for any engine  
 **Repository:** BobIvans/miniature-infrence
 
 ## 0. Mission
@@ -50,7 +50,7 @@ The requested performance target is **30,000,000 committed output tokens/hour**,
 
 ### Runtime support truth — fail closed
 
-SGLang is the preferred runtime candidate, but **Inkling-2-Mini on one MI300X/gfx942 is not yet an officially qualified profile**. The current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and says other ROCm GPUs refuse at launch. SGLang PR #52751 is an open Mini-on-MI35x/gfx950 change; it is not MI300X evidence. PR #53100 adds gfx942 support for **Inkling-2-Small**, not Mini. Do not conflate the two checkpoints or claim Mini support from the Small PR.
+Seekr FP8 + ROCm vLLM is the primary baseline candidate (pin ROCm vLLM commit `391877c0f3`; HF `seekr-org/Inkling-2-Mini-FP8-ROCm`; the published single-card reference ≈1,190.9 decode tok/s is external evidence, not a local claim), but **Inkling-2-Mini on one MI300X/gfx942 is not yet an officially qualified profile for any engine**. Radiance IQ4R-V4+DFlash2 is the challenger; its artifact identity is unverified upstream. SGLang remains a challenger: the current official SGLang Mini cookbook lists AMD MI350X/MI355X (gfx950), not MI300X/gfx942, and says other ROCm GPUs refuse at launch. SGLang PR #52751 is an open Mini-on-MI35x/gfx950 change; it is not MI300X evidence. PR #53100 adds gfx942 support for **Inkling-2-Small**, not Mini. Do not conflate the two checkpoints or claim Mini support from the Small PR.
 
 The upstream references below are leads for read-only audit and later qualification, not permission to cherry-pick or assume measured gains transfer:
 - SGLang #51926: merged model architecture support for Inkling-2-Mini.
@@ -63,7 +63,7 @@ The upstream references below are leads for read-only audit and later qualificat
 - llama.cpp commit `396ed2ccea7dc5e02adde8f154261b9f6d1047f0` (#32855): upstream Inkling-2-Mini `mix()` prefill optimization, claimed by its commit message at 14–18% on MI300X; remeasure on the exact build and workload.
 - llama.cpp #32790: merged correction for NVFP4 scale decoding on CDNA3/gfx942; any llama.cpp candidate must pin a revision containing the fix and pass backend numerical tests.
 
-A separate serving-engine comparison must be sequential, one engine per run. Do not launch competing SGLang/vLLM/ATOM/llama.cpp servers on the one card. The next task may evaluate vLLM or llama.cpp/ROCmFPX as alternatives if the SGLang gfx942 gate fails, but results must keep exact engine, fork, checkpoint, quantization and physical GPU identity.
+A separate serving-engine comparison must be sequential, one engine per run. Do not launch competing Seekr-vLLM/Radiance/SGLang/vLLM/ATOM/llama.cpp servers on the one card. Challenger and fallback lanes (Radiance IQ4R-V4+DFlash2, SGLang, ATOM/LMCache, llama.cpp/ROCmFPX) are evaluated only after the primary Seekr-FP8-vLLM lane is attempted and blocked, or when a benchmarked reason exists; results must keep exact engine, fork, checkpoint, quantization and physical GPU identity.
 
 ### Serving and optimization boundaries
 

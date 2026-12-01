@@ -1,0 +1,33 @@
+{
+  "architectures": ["WrongModelForCausalLM"],
+  "model_type": "not_a_looped_model",
+  "num_hidden_layers": 20,
+  "hidden_size": 1024,
+  "loop_config": {
+    "core_start": 5,
+    "core_end": 15,
+    "num_loop_passes": 2,
+    "num_layer_visits": 40,
+    "layer_visit_ids": [
+      0, 1, 2, 3, 4, 5,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+      16, 17, 18, 19
+    ],
+    "pass_execution_order": ["pass_1", "prelude", "pass_2", "pass_3", "coda"],
+    "inter_pass_message_bank": false,
+    "per_pass_kv_state": false,
+    "per_pass_conv_state": false,
+    "cross_session_state_shared": true
+  },
+  "dspark": {
+    "method": "dspark",
+    "num_speculative_tokens": 5
+  },
+  "cache_block_spec": {
+    "block_size": 16,
+    "num_blocks": 64,
+    "reported_capacity_bytes": 0
+  }
+}

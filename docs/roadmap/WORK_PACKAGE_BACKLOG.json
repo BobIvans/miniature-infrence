@@ -15,7 +15,7 @@
       }
     ],
     "primary_model_target": "thinkingmachines/Inkling-2-Mini",
-    "primary_engine": "SGLang + ROCm/HIP (gfx942 support UNQUALIFIED)",
+    "primary_engine": "Seekr FP8 + ROCm vLLM, pin 391877c0f3 (primary baseline candidate; gfx942 UNQUALIFIED until reproduced); challengers: Radiance IQ4R-V4+DFlash2, SGLang; fallback: llama.cpp/ROCmFPX",
     "platform_smoke": "Any control model must be explicitly named and its results must not be attributed to Inkling-2-Mini.",
     "output_target_tokens_per_hour": 30000000,
     "output_target_status": "UNQUALIFIED_RESEARCH_TARGET",
@@ -66,7 +66,7 @@
       "title": "Agent-shell domain contracts and single-authority architecture",
       "owner_role": "agent-systems-architect",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [],
       "source_task": "TASK_001",
       "source_legacy_ids": [
@@ -91,7 +91,7 @@
       "title": "Durable task ledger, event log, leases, fencing and recovery",
       "owner_role": "platform-runtime",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-058"
       ],
@@ -122,7 +122,7 @@
       "title": "Worker adapters, isolated worktrees and ChangeIntent integration fence",
       "owner_role": "agent-runtime",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-058",
         "INF-059"
@@ -152,7 +152,7 @@
       "title": "Independent evaluator, sealed holdouts and reproducible task replay",
       "owner_role": "evaluation",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-058",
         "INF-059"
@@ -186,7 +186,7 @@
       "title": "Hierarchical budgets, capability scheduling and inference admission boundary",
       "owner_role": "scheduler-economics",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-058",
         "INF-059"
@@ -217,7 +217,7 @@
       "title": "Policy enforcement, capabilities, approvals and out-of-band halt",
       "owner_role": "security-reliability",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-058",
         "INF-060"
@@ -248,7 +248,7 @@
       "title": "Causal observability, OpenTelemetry traces and evidence artifact store",
       "owner_role": "observability",
       "priority": "P1",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-059",
         "INF-060",
@@ -279,7 +279,7 @@
       "title": "Agent-shell scale simulation, concurrency and fault-injection qualification",
       "owner_role": "reliability-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-059",
         "INF-060",
@@ -480,7 +480,7 @@
       "title": "Canonical RepoIntel and evidence-aware context assembly adapter",
       "owner_role": "repo-intelligence",
       "priority": "P1",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-058",
         "INF-060",
@@ -509,7 +509,7 @@
       "title": "Evidence-backed experience, reusable skill and code-primitive lifecycle",
       "owner_role": "agent-learning-evaluation",
       "priority": "P2",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-061",
         "INF-064",
@@ -568,7 +568,7 @@
       "title": "Reproducible coding workload corpus and inference load/replay harness",
       "owner_role": "performance-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-061",
         "INF-066"
@@ -618,7 +618,7 @@
       "title": "Coding-agent end-to-end goodput and accepted-work frontier",
       "owner_role": "coding-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-061",
         "INF-064",
@@ -894,7 +894,7 @@
       "title": "Context-aware admission, session-aware cache affinity, decode fairness and prefill circuit breaker",
       "owner_role": "scheduler-economics",
       "priority": "P1",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-062",
         "INF-074",
@@ -975,7 +975,7 @@
       "title": "Streaming output-integrity watchdog and bounded reasoning/tool-loop protection",
       "owner_role": "inference-runtime-safety",
       "priority": "P0",
-      "status": "proposed",
+      "status": "mock_implemented",
       "depends_on": [
         "INF-061",
         "INF-064",
@@ -998,6 +998,75 @@
         "Safe fallback is used only if the alternate profile is independently qualified for the exact model/precision and session state can be resumed safely; otherwise fail closed.",
         "The watchdog does not add material throughput/latency overhead beyond the agreed budget, measured via matched ablation.",
         "The evaluator independently verifies output quality and accepted-task goodput; raw TPS alone cannot pass."
+      ]
+    },
+    {
+      "id": "INF-091",
+      "title": "Seekr FP8 backend/profile/dry-run renderer hardware qualification",
+      "owner_role": "inference-runtime-safety",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066",
+        "INF-074"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Live Seekr FP8 backend adapter wired to the mock-tested seekr_fp8_rocm_v1 profile against an owner-approved vLLM endpoint on the one MI300X.",
+        "Dry-run renderer validated so the rendered command is byte-identical to the command that actually launched (profile_id, commit 391877c0f3, container digest, env pins).",
+        "Measured evidence receipt binding model revision, weight fingerprint, engine commit, runtime identity and BENCHMARK_CONTRACT counters."
+      ],
+      "acceptance": [
+        "seekr_fp8_rocm_v1 renders the exact future vLLM command byte-identically on repeat, and the launched command matches the render.",
+        "hardware_status may move to SUPPORTED only from a measured single-MI300X evidence receipt meeting the benchmark contract sustained-gate rules.",
+        "No model download, cloud spend or endpoint outside the owner-approved plan; rollback reverts the profile to MOCK_TESTED and the mock OpenAI server."
+      ]
+    },
+    {
+      "id": "INF-092",
+      "title": "Goal-aware context compiler on the INF-071 RepoIntelligence adapter",
+      "owner_role": "agent-systems-architect",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-058",
+        "INF-060",
+        "INF-064",
+        "INF-071"
+      ],
+      "source_task": "TASK_001_AND_TASK_002",
+      "deliverables": [
+        "Goal-conditioned context compilation over the read-only RepoIntelligenceProvider adapter: per-goal byte budgets, relevance ranking and block selection (symbols, closures, tests, diffs, accepted patterns, task scope, tool schemas only when needed).",
+        "Context-pack receipts hash-bound to the exact repo SHA with per-block provenance (source ref, content hash, relevance, freshness).",
+        "Protected-constraint passthrough: summaries never authorize tools or override protected paths; degradation (UNAVAILABLE/UNSUPPORTED_LANGUAGE/STALE/PARTIAL) is explicit in the pack."
+      ],
+      "acceptance": [
+        "Same inputs reproduce the same pack identity; any SHA change changes the pack hash.",
+        "Byte budgets are enforced and whole-repo dumps are impossible by construction.",
+        "No competing repository code graph; provenance is complete on every block."
+      ]
+    },
+    {
+      "id": "INF-093",
+      "title": "Bounded parallel iteration integration on the worker/worktree plane",
+      "owner_role": "agent-systems-architect",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-060",
+        "INF-062",
+        "INF-065"
+      ],
+      "source_task": "TASK_001_AND_TASK_002",
+      "deliverables": [
+        "Bounded PLAN-EXPLORE-DRAFT-REVIEW-TEST-REFINE-ACCEPT flow integrated with the agent task scheduler and integration authority.",
+        "Fan-out/depth/token/time caps inherited from hierarchical budgets with objective stop conditions: accepted tests, budget exhaustion, cancellation, repeated identical patches, measured stagnation.",
+        "Scale and fault receipts for nested flows (crash, lease expiry, duplicate delivery, evaluator saturation)."
+      ],
+      "acceptance": [
+        "No unbounded recursive spawning: depth and fan-out are enforced by budget validation at every fan-out.",
+        "Overlapping ownership is serialized or denied before any mutation; read-only roles cannot mutate.",
+        "Flow receipts are SIMULATED-labeled unless measured evidence artifacts are attached; budget inheritance caps recursion."
       ]
     }
   ],
@@ -1061,5 +1130,5 @@
       "note": "Do not dispatch these targets for the active campaign."
     }
   },
-  "validation_note": "INF-058..INF-090 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. INF-086 includes SGLang LMCache MP and conditional CPU-DRAM/NVMe tiers; INF-087 covers context-aware admission/session affinity/prefill circuit breaking; INF-090 supplies the streaming output-integrity/loop watchdog. The 30M/hour target remains unqualified."
+  "validation_note": "INF-058..INF-093 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. Reconciled 2026-11-30: INF-058..INF-065 and INF-071/072/074/076/087/090 are mock_implemented (CPU/mock only; never MI300X evidence); hardware-only work stays proposed. INF-086 includes SGLang LMCache MP and conditional CPU-DRAM/NVMe tiers (decision interfaces exist, no tier activated); INF-087 admission/session-affinity/prefill circuit breaker is mock-implemented with measurement-driven thresholds pending; INF-090 supplies the streaming output-integrity/loop watchdog. INF-091 (Seekr backend/profile/dry-run renderer, primary lane), INF-092 (goal-aware context compiler) and INF-093 (bounded parallel iteration integration) were added without duplicates or cycles. Runtime priority updated: 1. Seekr FP8+ROCm vLLM (primary baseline candidate, locally UNQUALIFIED until reproduced), 2. Radiance IQ4R-V4+DFlash2 (challenger), 3. SGLang (challenger), 4. llama.cpp/ROCmFPX (fallback). The 30M/hour target remains unqualified."
 }

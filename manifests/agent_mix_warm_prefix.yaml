@@ -1,0 +1,20 @@
+{
+  "name": "agent_mix_warm_prefix",
+  "seed": 7,
+  "profile_id": "seekr_fp8_rocm_v1",
+  "note": "SIMULATED offline replay manifest — warm prefix (75% cache hit); cached input is never committed output",
+  "mode": {"type": "closed_loop", "concurrency": 8, "window_seconds": 1},
+  "prefix": "warm",
+  "workload": [
+    {"task_class": "LIGHT_ITER", "count": 20, "prompt_tokens": 4096, "output_tokens": 256, "priority": 5},
+    {"task_class": "STANDARD", "count": 16, "prompt_tokens": 16384, "output_tokens": 512, "priority": 5},
+    {"task_class": "HEAVY_CTX", "count": 6, "prompt_tokens": 40000, "output_tokens": 1024, "priority": 6}
+  ],
+  "queue": {
+    "max_active_streams": 8,
+    "max_active_heavy_ctx": 2,
+    "protected_decode_streams": 1,
+    "max_output_token_budget": 65536,
+    "max_queue_depth": 2000
+  }
+}

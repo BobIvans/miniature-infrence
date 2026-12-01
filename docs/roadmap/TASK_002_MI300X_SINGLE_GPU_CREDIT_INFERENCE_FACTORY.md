@@ -5,7 +5,7 @@
 **Hardware:** exactly one physical AMD Instinct MI300X (gfx942)  
 **Credit:** AMD Developer Cloud $100 MI300X-only credit; explicit owner approval required before any instance launch  
 **Primary model target:** `thinkingmachines/Inkling-2-Mini` (exact immutable revision and mixed-precision weight hashes required)  
-**Preferred engine candidate:** SGLang + ROCm/HIP; **MI300X/gfx942 Mini support is currently UNQUALIFIED**  
+**Preferred engine candidate:** Seekr FP8 + ROCm vLLM (pin `391877c0f3`; HF `seekr-org/Inkling-2-Mini-FP8-ROCm`); **MI300X/gfx942 Mini support is currently UNQUALIFIED for every candidate engine — the recipe is external evidence until reproduced locally**  
 **Performance target:** 30,000,000 committed output tokens/hour (8,333.33 output tokens/sec sustained), UNQUALIFIED research target
 
 ## Mission
@@ -50,7 +50,7 @@ Do not infer compatibility from an `is_gfx942_supported()` helper alone. The hel
 
 ## 3. Runtime and upstream patch intake
 
-Use one serving engine per experiment. SGLang is the preferred candidate; vLLM and llama.cpp/ROCmFPX are sequential fallback/comparison lanes, not concurrent servers.
+Use one serving engine per experiment. Seekr FP8 + ROCm vLLM (commit `391877c0f3`) is the primary baseline candidate; Radiance IQ4R-V4+DFlash2 and SGLang are sequential challenger lanes and llama.cpp/ROCmFPX is the sequential fallback/correctness reference — never concurrent servers.
 
 | Upstream reference | What it actually covers | How Task 002 must treat it |
 |---|---|---|

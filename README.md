@@ -1,15 +1,22 @@
 # Inkling-2-Mini Inference Factory — $100 MI300X Campaign
 
-A portable, evidence-driven inference factory and universal agent shell. The active inference target is **Thinking Machines Inkling-2-Mini on one physical AMD Instinct MI300X (gfx942)** under AMD Developer Cloud's $100 MI300X credit. Exact SGLang/Inkling-Mini/gfx942 compatibility is not yet qualified; MI350X/MI355X and multi-GPU work are not active.
+A portable, evidence-driven inference factory and universal agent shell. The active inference target is **Thinking Machines Inkling-2-Mini on one physical AMD Instinct MI300X (gfx942)** under AMD Developer Cloud's $100 MI300X credit. Exact model/runtime/gfx942 compatibility is not yet qualified for ANY engine; MI350X/MI355X and multi-GPU work are not active.
 
 The first objective is not to maximize raw token counts or agent count. It is to maximize independently verified useful work and quality-adjusted committed output per dollar.
+
+**Runtime priority (one engine per experiment, sequential comparisons only):**
+
+1. **Seekr FP8 + ROCm vLLM** — primary baseline candidate. Locally UNQUALIFIED until the published recipe is reproduced on the one card (HF `seekr-org/Inkling-2-Mini-FP8-ROCm`, row-scaled E4M3FNUZ FP8, ROCm vLLM commit `391877c0f3`; external single-card reference ≈1,190.9 decode tok/s at 32K prompt/concurrency 8 — external evidence, never a local claim).
+2. **Radiance IQ4R-V4 + DFlash2** — challenger. gfx942 UNQUALIFIED; artifact identity unverified upstream (DFlash2 exists: `incoai/Inkling-2-Mini-DFlash2`).
+3. **SGLang + ROCm/HIP** — challenger. Exact Mini/gfx942 support UNQUALIFIED (official cookbook lists gfx950; #53100 is Inkling-2-Small, not Mini).
+4. **llama.cpp/ROCmFPX** — sequential fallback and correctness reference (pin `396ed2cc` + issue #32790).
 
 ## Current execution order
 
 1. **[Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane](docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md)** — first coding-agent assignment. Build one durable control plane for bounded long-running parallel work: goal/task graph, task ledger, leases/fencing, isolated worktrees, ChangeIntent, evaluator, budget governor, inference admission, telemetry, recovery and local scale simulation. No GPU/cloud spend.
-2. **[Task 002 — Single-MI300X Inkling-2-Mini Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. First qualify SGLang/ROCm/HIP support for the exact Mini model on gfx942; do not assume MI350X/MI355X or Small-model support transfers.
+2. **[Task 002 — Single-MI300X Inkling-2-Mini Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. First qualify the primary baseline candidate (Seekr FP8 + ROCm vLLM, commit `391877c0f3`) for the exact Mini model on gfx942; challengers (Radiance IQ4R-V4+DFlash2, SGLang) and the llama.cpp/ROCmFPX fallback follow sequentially; do not assume MI350X/MI355X or Small-model support transfers.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
-4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Inkling-2-Mini on SGLang/gfx942 is BLOCKED_UNQUALIFIED until the exact model/runtime path is tested.
+4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Inkling-2-Mini is UNQUALIFIED on gfx942 for every candidate engine until the exact model/runtime path is tested.
 5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-090 (INF-079 superseded); the dependency DAG is validated.
 6. **[Benchmark contract](docs/benchmarking/BENCHMARK_CONTRACT.md)** — output/input/cache/speculation and single-card measurement definitions.
 7. **[Agent workspace protocol](docs/architecture/AGENT_WORKSPACE_PROTOCOL.md)** — existing task, ownership, ChangeIntent, safety and evaluation architecture.

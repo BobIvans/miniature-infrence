@@ -2,7 +2,7 @@
 
 **Active target:** `thinkingmachines/Inkling-2-Mini`  
 **Hardware:** one physical AMD Instinct MI300X / gfx942  
-**Preferred engine:** SGLang + ROCm/HIP, pending exact MI300X qualification  
+**Runtime priority (sequential, one engine per experiment):** 1. **Seekr FP8 + ROCm vLLM** (primary baseline candidate; locally UNQUALIFIED until the published recipe is reproduced — HF `seekr-org/Inkling-2-Mini-FP8-ROCm`, row-scaled E4M3FNUZ FP8, ROCm vLLM commit `391877c0f3`; external single-card reference ≈1,190.9 decode tok/s @ 32K prompt/conc-8, external evidence only). 2. **Radiance IQ4R-V4 + DFlash2** (challenger; gfx942 UNQUALIFIED; artifact identity unverified upstream; DFlash2 = `incoai/Inkling-2-Mini-DFlash2`). 3. **SGLang + ROCm/HIP** (challenger; exact Mini/gfx942 support UNQUALIFIED). 4. **llama.cpp/ROCmFPX** (sequential fallback + correctness reference; pin `396ed2cc` + #32790).  
 **Stretch target:** 30,000,000 committed output tokens/hour = 8,333.33 committed output tokens/second sustained  
 **Status:** model/runtime compatibility and throughput target UNQUALIFIED; this document authorizes no GPU/cloud experiment
 
@@ -138,7 +138,7 @@ Use deterministic open-loop and closed-loop replay. Do not confuse simulated DSp
 4. Correctness/stability qualification of the complete model path.
 5. Baseline throughput/latency/quality/cost measurements.
 6. DSpark, context scheduling, Radix/HiCache, then profiler-selected kernel candidates.
-7. Sequential vLLM/ATOM or llama.cpp comparisons only if the primary lane remains blocked or a benchmarked reason exists.
+7. Sequential challenger/fallback comparisons (Radiance IQ4R-V4+DFlash2, SGLang, ATOM/LMCache, llama.cpp/ROCmFPX) only after the primary Seekr-FP8-vLLM lane has been attempted and remains blocked, or a benchmarked reason exists.
 
 No cloud instance, model download, paid provider, public endpoint or GPU spend is authorized by this plan alone. Every launch requires prospective owner approval of SKU, physical GPU count, rate, credit, spend cap, duration and teardown.
 

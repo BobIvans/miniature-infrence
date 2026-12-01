@@ -1,0 +1,22 @@
+{
+  "name": "ab_seekr_vs_llamacpp",
+  "seed": 11,
+  "profile_id": "seekr_fp8_rocm_v1",
+  "note": "SIMULATED A/B manifest — sequential one-engine-per-run comparison; no concurrent engines on the one GPU",
+  "mode": {"type": "closed_loop", "concurrency": 8, "window_seconds": 1},
+  "prefix": "warm",
+  "workload": [
+    {"task_class": "STANDARD", "count": 12, "prompt_tokens": 16384, "output_tokens": 512, "priority": 5}
+  ],
+  "queue": {
+    "max_active_streams": 8,
+    "max_active_heavy_ctx": 2,
+    "protected_decode_streams": 1,
+    "max_output_token_budget": 32768,
+    "max_queue_depth": 2000
+  },
+  "ab": {
+    "base_profile_id": "seekr_fp8_rocm_v1",
+    "candidate_profile_id": "llamacpp_rocmfpx_v1"
+  }
+}
