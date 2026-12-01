@@ -1068,6 +1068,41 @@
         "Overlapping ownership is serialized or denied before any mutation; read-only roles cannot mutate.",
         "Flow receipts are SIMULATED-labeled unless measured evidence artifacts are attached; budget inheritance caps recursion."
       ]
+    },
+    {
+      "id": "INF-094",
+      "title": "Portable cross-chat context capsule and external coding-agent CLI bridge",
+      "owner_role": "agent-systems-operator",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071",
+        "INF-060",
+        "INF-064"
+      ],
+      "source_task": "TASK_001_AND_PORTABLE_CONTEXT_HANDOFF",
+      "deliverables": [
+        "Build a versioned, deterministic context capsule and compact cross-chat handoff prompt from exact project/repository SHAs, current task/PR state, verified capability records, source refs, and bounded task-specific context.",
+        "Retrieve complete paginated GitHub PR/issue/commit/review metadata through an authenticated integration or gh CLI, preserving base/head SHAs, open/closed/merged state, changed paths and source URLs; report missing access explicitly.",
+        "Integrate Studious Pancake through its existing read-only CLI (repo scan/export/status/coverage/delta) using its own Python environment and persistent state root; verify snapshot identity, hashes, coverage and continuation. Do not copy or rebuild RepoIntel.",
+        "Add explicit ingestion interfaces for user-supplied ChatGPT, Telegram, Gemini and Grok exports. Preserve originals in encrypted/private storage; never commit raw private history or secrets to the public repository.",
+        "Add a capability registry and subprocess worker adapters for installed Gemini CLI and Codex CLI. Add Hermes as an optional capability probe/bake-off only; it must not become a second orchestrator or ledger.",
+        "Extend infctl with real context build/ingest/handoff and agents discover/doctor/run/status/cancel commands, reusing the existing scheduler, worker protocol, task ledger, ChangeIntent, worktree, evaluator and integration authority. First prove one provider worker and one task end-to-end; parallel provider fan-out is a later measured extension.",
+        "Parse provider output/usage and record model, version, auth mode, input/cached/output/thought/tool usage, exit status, latency and artifact hashes when actually available.",
+        "Provide a clean operator runbook with exact tested commands, setup and secret configuration."
+      ],
+      "acceptance": [
+        "Fake Gemini/Codex/Hermes executables prove provider discovery, argv, stdin/stdout/JSON parsing, non-zero exit, timeout, cancellation, process shutdown, redaction and usage extraction without external API calls.",
+        "A context capsule is deterministic for fixed source inputs and changes when repository SHA or included source hashes change; every factual block retains provenance.",
+        "GitHub PR/issue history retrieval paginates to completion, preserves state/base/head SHAs and does not invent or silently omit inaccessible records.",
+        "Studious Pancake CLI output is tied to exact repo SHA, snapshot ID and manifest/hash proof; partial, stale, unsupported and unavailable states are preserved.",
+        "A clean new shell process can load the portable handoff and recover the same goal, repository, PR/task references and next action without copying the full archive into model context.",
+        "Raw personal conversation exports, API keys, tokens and credentials never enter Git-tracked files, task prompts, logs or public artifacts.",
+        "The first end-to-end path executes one provider worker for one admitted task inside its task worktree and scope; read-only roles cannot write, stale leases cannot publish accepted results, and only the existing integration authority can promote changes.",
+        "Gemini CLI is invoked in headless JSON mode with an explicit AI Studio/API-key or approved Google-auth configuration; Codex CLI uses a bounded sandbox. Live API smoke is opt-in and separately budgeted.",
+        "Hermes remains optional unless an evidence-based bake-off proves a benefit without introducing a second scheduler, ledger, memory owner or permission authority.",
+        "No GPU rental, model download, paid provider call or cloud provisioning is required for offline acceptance tests."
+      ]
     }
   ],
   "target_profile": {
