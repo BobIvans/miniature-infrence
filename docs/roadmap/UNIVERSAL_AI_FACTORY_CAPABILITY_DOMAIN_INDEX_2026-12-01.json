@@ -1,0 +1,798 @@
+{
+  "schema": "universal-ai-factory-capability-domain-index.v1",
+  "captured_at": "2026-12-01",
+  "source": "User-supplied ChatGPT export; DOM_CAPTURE_UNVERIFIED; message order and archive completeness not verified.",
+  "purpose": "Domain/range index for context retrieval. It is not a full action specification and not implementation evidence.",
+  "lifecycle": [
+    "IDEA",
+    "SPECIFIED",
+    "RESEARCHED",
+    "READY",
+    "IMPLEMENTING",
+    "IMPLEMENTED",
+    "VERIFIED",
+    "BLOCKED",
+    "DEFERRED"
+  ],
+  "rule": "All captured families default to SPECIFIED_OR_PROPOSED_ONLY unless repo code, tests and evidence receipts prove otherwise. New extensions are explicitly provisional and need ID conflict checks.",
+  "families": [
+    {
+      "family": "MEM",
+      "id_range": "MEM-001..MEM-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Chat/history import, chronology, retrieval, provenance, contradiction and decision memory",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "CAP",
+      "id_range": "CAP-001..CAP-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Consent-based screen/audio capture, frame extraction, timeline, transcription and recording controls",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "VTC",
+      "id_range": "VTC-001..VTC-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Voice/video-to-requirement, task decomposition, acceptance criteria and worker routing",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "AUT",
+      "id_range": "AUT-001..AUT-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Computer, browser, file, terminal and reusable workflow automation with approvals",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SWM",
+      "id_range": "SWM-001..SWM-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Coordinator, dynamic workers, worktrees, handoffs, review, recovery and integration",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "RES",
+      "id_range": "RES-001..RES-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "CPU/GPU/inference budgets, queues, concurrency, context and anti-loop efficiency",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "REP",
+      "id_range": "REP-001..REP-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Repository, symbol, dependency, PR and function intelligence",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "RND",
+      "id_range": "RND-001..RND-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "SOTA research, source monitoring, hypotheses and opportunity radar",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "EXP",
+      "id_range": "EXP-001..EXP-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Baseline, experiment harness, ablation, regression and evidence reporting",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MOD",
+      "id_range": "MOD-001..MOD-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Model/provider discovery, routing, quota, fallback and usage ledger",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "CRE",
+      "id_range": "CRE-001..CRE-015",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Russian songwriting, rhymes, voice, vocals and original music demos",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "VID",
+      "id_range": "VID-001..VID-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Screen/agent capture, video editing, subtitles, product demos and publishing assets",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "BUS",
+      "id_range": "BUS-001..BUS-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Startup opportunities, market research, pitch, investors and business operations",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "W3",
+      "id_range": "W3-001..W3-015",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Public blockchain/DeFi monitoring, protocol data and permitted commerce adapters",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "OPS",
+      "id_range": "OPS-001..OPS-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Private/demo nodes, two-chip operations, release sync and investor demo controls",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "DAT",
+      "id_range": "DAT-001..DAT-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Data ingestion, quality, provenance, transformations and pipelines",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "DOC",
+      "id_range": "DOC-001..DOC-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Specs, docs, diagrams, reports, multilingual docs and archives",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "COM",
+      "id_range": "COM-001..COM-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Message search, email drafting, summaries and follow-ups",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SCH",
+      "id_range": "SCH-001..SCH-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Tasks, priorities, calendars, reminders and reviews",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "INT",
+      "id_range": "INT-001..INT-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "API discovery, OAuth, MCP, webhooks, integration health and versioning",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SEC",
+      "id_range": "SEC-001..SEC-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Permissions, sandboxing, injection detection, secrets and audit",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "OBS",
+      "id_range": "OBS-001..OBS-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Logs, traces, worker health, costs, alerts and workflow observability",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "DEV",
+      "id_range": "DEV-001..DEV-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Containers, GHCR, deployment, smoke tests, rollback and backups",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "QA",
+      "id_range": "QA-001..QA-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Test generation, E2E, fuzz, hidden eval, reliability and release gates",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "EDU",
+      "id_range": "EDU-001..EDU-015",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Learning paths, notes, flashcards, tutorials and knowledge gaps",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "ACC",
+      "id_range": "ACC-001..ACC-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Multilingual speech, translation, TTS, accessibility and audio descriptions",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "FIN",
+      "id_range": "FIN-001..FIN-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Expense/receipt analysis, invoices, cloud costs and approval-gated transactions",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "LEG",
+      "id_range": "LEG-001..LEG-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "EU compliance research, licence checks, privacy, retention and audit preparation",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "CRM",
+      "id_range": "CRM-001..CRM-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Customer feedback, feature requests, support insights and product feedback",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "PRD",
+      "id_range": "PRD-001..PRD-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Product discovery, MVP, prototypes, feedback, analytics and releases",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "AAS",
+      "id_range": "AAS-001..AAS-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "AI Agent-as-a-Service, client agents, APIs, subscriptions and white-label interfaces",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "TEN",
+      "id_range": "TEN-001..TEN-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Multi-tenant workspaces, isolation, credentials, budgets, roles, deletion and SLA",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MED",
+      "id_range": "MED-001..MED-024",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Media production, scripts, storyboards, video/audio editing and content packages",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SMM",
+      "id_range": "SMM-001..SMM-028",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Social/ad-agency onboarding, strategy, creatives, approvals and client reporting",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "ADS",
+      "id_range": "ADS-001..ADS-025",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Unified ad connectors, campaign schemas, approvals, platform adapters and reports",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "DST",
+      "id_range": "DST-001..DST-030",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Cross-platform content distribution, listings, launches and acquisition reporting",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MIA",
+      "id_range": "MIA-001..MIA-025",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Cross-platform marketing metrics, attribution, CAC, ROAS and campaign analytics",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "CIX",
+      "id_range": "CIX-001..CIX-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Creative variations, hooks, A/B tests, creative fatigue and performance learning",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "UGC",
+      "id_range": "UGC-001..UGC-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Creator discovery, briefs, media rights, permissions and UGC deliverables",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MKT",
+      "id_range": "MKT-001..MKT-025",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Agent/workflow marketplace, pricing, subscriptions, billing and profitability",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "AOP",
+      "id_range": "AOP-001..AOP-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Agency/client onboarding, briefs, approvals, SLA and account profitability",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "GRT",
+      "id_range": "GRT-001..GRT-025",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Product launch, community, referral, app discovery and growth experiments",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "CMP",
+      "id_range": "CMP-001..CMP-020",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Ad/health-claim/platform compliance, rights, consent and campaign blocking",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "DDB",
+      "id_range": "DDB-001..DDB-035",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Versioned structured agent data, experiment branches, diffs, provenance and merge checks",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SAL",
+      "id_range": "SAL-001..SAL-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Lead research, proposals, pipeline, follow-ups and sales analytics",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SEO",
+      "id_range": "SEO-001..SEO-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "SEO, AI-search discovery, content gaps and organic acquisition",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "EML",
+      "id_range": "EML-001..EML-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Email sequences, onboarding, retention, deliverability and campaign ROI",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SUP",
+      "id_range": "SUP-001..SUP-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "AI support, ticketing, escalation, community and customer satisfaction",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "PAR",
+      "id_range": "PAR-001..PAR-016",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Partner/affiliate discovery, agreements, referrals and commission tracking",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "APP",
+      "id_range": "APP-001..APP-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Mobile app specs, Flutter/React Native, releases, ASO and retention",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "ECM",
+      "id_range": "ECM-001..ECM-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "E-commerce catalogues, feeds, suppliers, orders, delivery, returns and profitability",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "EVT",
+      "id_range": "EVT-001..EVT-016",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Webinars/events, registration, reminders, transcription and follow-up",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MCI",
+      "id_range": "MCI-001..MCI-016",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Competitor, price, product, review and market opportunity intelligence",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "LOC",
+      "id_range": "LOC-001..LOC-016",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Localization, regional market, currency/tax, payments and country expansion",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "PAX",
+      "id_range": "PAX-001..PAX-018",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Activation, retention, funnels, experiments, flags and product analytics",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "UXR",
+      "id_range": "UXR-001..UXR-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "UX research, interviews, usability, accessibility and human-agent collaboration",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "WFB",
+      "id_range": "WFB-001..WFB-018",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Natural-language visual workflow builder, triggers, conditions, tests and marketplace",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "GOV",
+      "id_range": "GOV-001..GOV-015",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Data classification, consent, retention, access, cross-border transfer and privacy",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MLE",
+      "id_range": "MLE-001..MLE-016",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Coding/tool-use/multilingual datasets, model evaluation and regression",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "DIN",
+      "id_range": "DIN-001..DIN-020",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Multi-node GPU discovery, inference routing, capacity and failover",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "EDGE",
+      "id_range": "EDGE-001..EDGE-015",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Local/offline inference, local transcription and sync with cloud",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "ROB",
+      "id_range": "ROB-001..ROB-015",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "IoT/robotics simulation, safe device adapters, emergency stop and audit",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SRCH",
+      "id_range": "SRCH-001..SRCH-030",
+      "priority_as_captured_or_proposed": "P0",
+      "summary": "Federated web search, source extraction, ranking, citations, freshness and research",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "XINT",
+      "id_range": "XINT-001..XINT-026",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Official X search/monitoring, public feedback, beta research and alerts",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SCI",
+      "id_range": "SCI-001..SCI-015",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Medicinal chemistry literature, molecular datasets and computational evidence",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MAT",
+      "id_range": "MAT-001..MAT-020",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Materials datasets, property search, screening and uncertainty",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "ELE",
+      "id_range": "ELE-001..ELE-020",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Semiconductors, memory, power, cooling, sensors and hardware research",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "PHY",
+      "id_range": "PHY-001..PHY-018",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Physics literature, symbolic math, simulation and reproducibility",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "CHE",
+      "id_range": "CHE-001..CHE-016",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Chemical structures, public reaction/property datasets and computational research",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "W3I",
+      "id_range": "W3I-001..W3I-025",
+      "priority_as_captured_or_proposed": "P2",
+      "summary": "Web3 protocol intelligence, bridges, security, MEV research and paper-trading",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "AIX",
+      "id_range": "AIX-001..AIX-025",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "AI app discovery, agent architecture, multimodal, search and product hypotheses",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "ADL",
+      "id_range": "ADL-001..ADL-030",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "ChatGPT Ads preparation, creative, campaign approvals and analytics",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "XAD",
+      "id_range": "XAD-001..XAD-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "X advertising creative, user feedback, demo assets and campaign experiments",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "SYN",
+      "id_range": "SYN-001..SYN-020",
+      "priority_as_captured_or_proposed": "P1",
+      "summary": "Technology-synergy graph, prior-art, ablations and combination evaluation",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "implementation_evidence": []
+    },
+    {
+      "family": "MUS",
+      "id_range": "MUS-001..MUS-025",
+      "priority_as_captured_or_proposed": "P0_MVP_SLICE / P1_EXTENSIONS",
+      "summary": "Russian live recording, speech transcription, rhyme/flow analysis, personal lyric memory and music-industry workflow automation",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "provisional_ids": true,
+      "implementation_evidence": [],
+      "source": "User request in conversation dated 2026-12-01"
+    }
+  ],
+  "provisional_extensions": [
+    {
+      "family": "BCI",
+      "id_range": "BCI-001..BCI-012",
+      "priority": "P2_RESEARCH",
+      "provisional_ids": true,
+      "summary": "Optional silent-intent interface using consent-based sEMG, ear/scalp EEG and multimodal wearables; not arbitrary thought-reading."
+    },
+    {
+      "family": "PHM",
+      "id_range": "PHM-001..PHM-012",
+      "priority": "P2_COMPLIANCE_GATED",
+      "provisional_ids": true,
+      "summary": "Verified pharmacy/provider directory, jurisdictional product eligibility, OTC/Rx/controlled classification, licence validation, traceability and audit. No unlicensed dispensing or controlled-substance fulfilment."
+    },
+    {
+      "family": "NUT",
+      "id_range": "NUT-001..NUT-012",
+      "priority": "P2_PRODUCT_RND",
+      "provisional_ids": true,
+      "summary": "Fasting-objective hydration/energy product R&D, electrolyte/caffeine/sweetener profile, strain viability, shelf-life, food-contact testing, EU claims and supplier QA."
+    },
+    {
+      "family": "HME",
+      "id_range": "HME-001..HME-012",
+      "priority": "P2_PRODUCT_RND",
+      "provisional_ids": true,
+      "summary": "Health/home inventory, expiry and replenishment, water/filter quality evidence, cleaning supplies and consent-based reminders."
+    }
+  ],
+  "project_ownership": {
+    "BobIvans/studious-pancake": "Canonical RepoIntel/repository snapshot, source analysis, dependency, history, coverage and context-pack owner. Integrate read-only through existing CLI.",
+    "BobIvans/miniature-infrence": "Agent/inference control plane, worker execution, task ledger, budgets, model/provider adapters and operator CLI owner.",
+    "Solana flashloan application": "Separate project domain; only scoped read-only integration through explicit project registry."
+  },
+  "mvp_scope": [
+    "consent-based screen/microphone capture",
+    "Russian transcription with original retained",
+    "video/frame timeline and task extraction",
+    "memory/context retrieval",
+    "RepoIntel exact-SHA retrieval",
+    "bounded task and acceptance criteria",
+    "isolated coding CLI worker",
+    "independent review and tests",
+    "verified function registry and portable handoff"
+  ],
+  "not_authorized_by_this_catalog": [
+    "raw private archive in public Git",
+    "secrets or wallet keys in repo",
+    "automatic external publishing or outreach",
+    "unapproved spend or cloud GPU rental",
+    "unlicensed medicine sale/fulfilment",
+    "prescription/controlled medicine dropshipping",
+    "false professional credentials or fabricated endorsements",
+    "silent arbitrary thought capture",
+    "unapproved physical-device or blockchain execution"
+  ],
+  "evidence_policy": "IDEA/SPECIFIED is not IMPLEMENTED; IMPLEMENTED is not VERIFIED. Every VERIFIED record requires exact source SHA, tests, evaluation and evidence receipt.",
+  "music_workbench": {
+    "status": "SPECIFIED_OR_PROPOSED_ONLY",
+    "provisional_ids": true,
+    "specification": "docs/roadmap/RUSSIAN_MUSIC_VOICE_TO_RHYME_WORKBENCH.md",
+    "first_vertical_slice": [
+      "live recording",
+      "Russian ASR",
+      "timestamped verbatim transcript",
+      "separate corrected lyrics",
+      "line/bar segmentation",
+      "rhyme/stress/syllable analysis",
+      "private searchable lyric memory"
+    ],
+    "functions": [
+      [
+        "MUS-001",
+        "Start/stop/pause live voice recording"
+      ],
+      [
+        "MUS-002",
+        "Detect microphone/input device and show recording status"
+      ],
+      [
+        "MUS-003",
+        "Streaming/chunked Russian speech recognition"
+      ],
+      [
+        "MUS-004",
+        "Preserve original audio and content hash"
+      ],
+      [
+        "MUS-005",
+        "Word/segment timestamps and confidence"
+      ],
+      [
+        "MUS-006",
+        "Verbatim transcript separate from edited lyrics"
+      ],
+      [
+        "MUS-007",
+        "User-maintained Russian vocabulary hints"
+      ],
+      [
+        "MUS-008",
+        "Segment lyrics into lines, bars, breaths and sections"
+      ],
+      [
+        "MUS-009",
+        "Estimate syllable count and syllabification"
+      ],
+      [
+        "MUS-010",
+        "Estimate Russian lexical stress with uncertainty/manual overrides"
+      ],
+      [
+        "MUS-011",
+        "Detect end rhymes and phonetic rhyme families"
+      ],
+      [
+        "MUS-012",
+        "Detect internal, multisyllabic and slant rhymes"
+      ],
+      [
+        "MUS-013",
+        "Search private rhyme/phrase bank"
+      ],
+      [
+        "MUS-014",
+        "Suggest original rhymes by meaning, stress and syllable count"
+      ],
+      [
+        "MUS-015",
+        "Analyse flow and syllable placement against a beat"
+      ],
+      [
+        "MUS-016",
+        "Estimate BPM and beat/bar alignment"
+      ],
+      [
+        "MUS-017",
+        "Maintain takes, drafts and version history"
+      ],
+      [
+        "MUS-018",
+        "Compare lyric revisions"
+      ],
+      [
+        "MUS-019",
+        "Search recordings by phrase, theme, sound and date"
+      ],
+      [
+        "MUS-020",
+        "Organize intro, verse, hook, bridge and outro"
+      ],
+      [
+        "MUS-021",
+        "Export lyrics, timestamps, subtitles and session metadata"
+      ],
+      [
+        "MUS-022",
+        "Track authorship, co-writers, samples and beat licences"
+      ],
+      [
+        "MUS-023",
+        "Research Russian-language music workflows and distributors"
+      ],
+      [
+        "MUS-024",
+        "Prepare release metadata and promotional briefs"
+      ],
+      [
+        "MUS-025",
+        "Track release experiments and campaign results"
+      ]
+    ],
+    "privacy": "Private-first; no public Git commit of recordings or lyrics; no external ASR upload without explicit selection.",
+    "success_metric": "Time from spontaneous idea to searchable, corrected lyric."
+  }
+}
