@@ -1087,6 +1087,7 @@
       "source_task": "TASK_001_AND_PORTABLE_CONTEXT_HANDOFF",
       "deliverables": [
         "Build a versioned, deterministic context capsule and compact cross-chat handoff prompt from exact project/repository SHAs, current task/PR state, verified capability records, source refs, and bounded task-specific context.",
+        "Retrieve complete paginated GitHub PR/issue/commit/review metadata through an authenticated integration or gh CLI, preserving base/head SHAs, open/closed/merged state, changed paths and source URLs; report missing access explicitly.",
         "Integrate Studious Pancake through its existing read-only CLI (repo scan/export/status/coverage/delta) using its own Python environment and persistent state root; verify snapshot identity, hashes, coverage and continuation. Do not copy or rebuild RepoIntel.",
         "Add explicit ingestion interfaces for user-supplied ChatGPT, Telegram, Gemini and Grok exports. Preserve originals in encrypted/private storage; never commit raw private history or secrets to the public repository.",
         "Add a capability registry and subprocess worker adapters for installed Gemini CLI and Codex CLI. Add Hermes as an optional capability probe/bake-off only; it must not become a second orchestrator or ledger.",
@@ -1097,6 +1098,7 @@
       "acceptance": [
         "Fake Gemini/Codex/Hermes executables prove provider discovery, argv, stdin/stdout/JSON parsing, non-zero exit, timeout, cancellation, process shutdown, redaction and usage extraction without external API calls.",
         "A context capsule is deterministic for fixed source inputs and changes when repository SHA or included source hashes change; every factual block retains provenance.",
+        "GitHub PR/issue history retrieval paginates to completion, preserves state/base/head SHAs and does not invent or silently omit inaccessible records.",
         "Studious Pancake CLI output is tied to exact repo SHA, snapshot ID and manifest/hash proof; partial, stale, unsupported and unavailable states are preserved.",
         "A clean new shell process can load the portable handoff and recover the same goal, repository, PR/task references and next action without copying the full archive into model context.",
         "Raw personal conversation exports, API keys, tokens and credentials never enter Git-tracked files, task prompts, logs or public artifacts.",
