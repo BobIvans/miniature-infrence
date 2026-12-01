@@ -125,6 +125,22 @@ Never commit raw ChatGPT/Telegram/Gemini/Grok exports, private recordings, perso
 
 Store raw conversation exports and private capsules in an encrypted, access-controlled local/private store. The Git repository may contain only generic schemas, non-sensitive architecture summaries, task manifests and safe handoff instructions. A new chat receives the short prompt by paste/attachment or by explicitly retrieving a safe repository artifact.
 
+### GitHub project/PR history retrieval
+
+The portable capsule must also include GitHub's project-development history, not only source files.
+
+- Use the existing authenticated GitHub integration when available; otherwise use an installed `gh` CLI or a narrowly scoped GitHub App/token configured outside the repository.
+- Enumerate all pages for relevant pull requests and issues; do not silently stop at the first page.
+- Preserve open, closed, merged and draft states separately.
+- For each relevant PR capture number, title, body summary, state, draft/merged status, base/head branch and SHA, changed paths, commits, review decisions, linked issues and latest update time.
+- Fetch full diffs or comments only when task relevance requires them; keep the capsule compact and link to source URLs and exact commit SHAs.
+- Include current default-branch SHA, active PR stack/parent relationships and the task's base SHA.
+- Record rate-limit/quota state and return explicit `UNAVAILABLE`/partial coverage if the GitHub identity lacks access.
+- Never store GitHub tokens in the capsule, prompt, stdout/stderr, task ledger or public files.
+- Do not infer the contents of inaccessible private PRs or conversations.
+
+This is a read-only context adapter. It must not create, update, review, approve, merge or close PRs as part of context retrieval.
+
 ## 5. External coding-agent CLI adapters
 
 Keep the existing `Worker` protocol and canonical task scheduler. Add a provider/runner registry and concrete subprocess adapters.
