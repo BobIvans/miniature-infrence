@@ -607,6 +607,16 @@
       "summary": "Technology-synergy graph, prior-art, ablations and combination evaluation",
       "status": "SPECIFIED_OR_PROPOSED_ONLY",
       "implementation_evidence": []
+    },
+    {
+      "family": "MUS",
+      "id_range": "MUS-001..MUS-025",
+      "priority_as_captured_or_proposed": "P0_MVP_SLICE / P1_EXTENSIONS",
+      "summary": "Russian live recording, speech transcription, rhyme/flow analysis, personal lyric memory and music-industry workflow automation",
+      "status": "SPECIFIED_OR_PROPOSED_ONLY",
+      "provisional_ids": true,
+      "implementation_evidence": [],
+      "source": "User request in conversation dated 2026-12-01"
     }
   ],
   "provisional_extensions": [
@@ -666,5 +676,123 @@
     "silent arbitrary thought capture",
     "unapproved physical-device or blockchain execution"
   ],
-  "evidence_policy": "IDEA/SPECIFIED is not IMPLEMENTED; IMPLEMENTED is not VERIFIED. Every VERIFIED record requires exact source SHA, tests, evaluation and evidence receipt."
+  "evidence_policy": "IDEA/SPECIFIED is not IMPLEMENTED; IMPLEMENTED is not VERIFIED. Every VERIFIED record requires exact source SHA, tests, evaluation and evidence receipt.",
+  "music_workbench": {
+    "status": "SPECIFIED_OR_PROPOSED_ONLY",
+    "provisional_ids": true,
+    "specification": "docs/roadmap/RUSSIAN_MUSIC_VOICE_TO_RHYME_WORKBENCH.md",
+    "first_vertical_slice": [
+      "live recording",
+      "Russian ASR",
+      "timestamped verbatim transcript",
+      "separate corrected lyrics",
+      "line/bar segmentation",
+      "rhyme/stress/syllable analysis",
+      "private searchable lyric memory"
+    ],
+    "functions": [
+      [
+        "MUS-001",
+        "Start/stop/pause live voice recording"
+      ],
+      [
+        "MUS-002",
+        "Detect microphone/input device and show recording status"
+      ],
+      [
+        "MUS-003",
+        "Streaming/chunked Russian speech recognition"
+      ],
+      [
+        "MUS-004",
+        "Preserve original audio and content hash"
+      ],
+      [
+        "MUS-005",
+        "Word/segment timestamps and confidence"
+      ],
+      [
+        "MUS-006",
+        "Verbatim transcript separate from edited lyrics"
+      ],
+      [
+        "MUS-007",
+        "User-maintained Russian vocabulary hints"
+      ],
+      [
+        "MUS-008",
+        "Segment lyrics into lines, bars, breaths and sections"
+      ],
+      [
+        "MUS-009",
+        "Estimate syllable count and syllabification"
+      ],
+      [
+        "MUS-010",
+        "Estimate Russian lexical stress with uncertainty/manual overrides"
+      ],
+      [
+        "MUS-011",
+        "Detect end rhymes and phonetic rhyme families"
+      ],
+      [
+        "MUS-012",
+        "Detect internal, multisyllabic and slant rhymes"
+      ],
+      [
+        "MUS-013",
+        "Search private rhyme/phrase bank"
+      ],
+      [
+        "MUS-014",
+        "Suggest original rhymes by meaning, stress and syllable count"
+      ],
+      [
+        "MUS-015",
+        "Analyse flow and syllable placement against a beat"
+      ],
+      [
+        "MUS-016",
+        "Estimate BPM and beat/bar alignment"
+      ],
+      [
+        "MUS-017",
+        "Maintain takes, drafts and version history"
+      ],
+      [
+        "MUS-018",
+        "Compare lyric revisions"
+      ],
+      [
+        "MUS-019",
+        "Search recordings by phrase, theme, sound and date"
+      ],
+      [
+        "MUS-020",
+        "Organize intro, verse, hook, bridge and outro"
+      ],
+      [
+        "MUS-021",
+        "Export lyrics, timestamps, subtitles and session metadata"
+      ],
+      [
+        "MUS-022",
+        "Track authorship, co-writers, samples and beat licences"
+      ],
+      [
+        "MUS-023",
+        "Research Russian-language music workflows and distributors"
+      ],
+      [
+        "MUS-024",
+        "Prepare release metadata and promotional briefs"
+      ],
+      [
+        "MUS-025",
+        "Track release experiments and campaign results"
+      ]
+    ],
+    "privacy": "Private-first; no public Git commit of recordings or lyrics; no external ASR upload without explicit selection.",
+    "success_metric": "Time from spontaneous idea to searchable, corrected lyric."
+  }
 }
