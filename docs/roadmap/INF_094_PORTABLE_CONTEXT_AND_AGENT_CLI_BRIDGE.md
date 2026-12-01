@@ -1,7 +1,7 @@
 # INF-094 — Portable Context Capsule and External Coding-Agent CLI Bridge
 
 **Status:** PROPOSED — implementation task, not implemented by this document  
-**Priority:** P0 after the versioned contracts, worker sandbox and goal-aware context compiler  
+**Priority:** P0 after PR #10's control-plane/worker contracts and the existing RepoIntel adapter; this task must not wait for GPU kernel or KV-cache qualification. Start with one provider worker and one admitted task, then measure before enabling parallel fan-out.  
 **Parent:** PR #10 control-plane implementation branch  
 **Target repository:** `BobIvans/miniature-infrence`  
 **Canonical repository-intelligence owner:** `BobIvans/studious-pancake`  
