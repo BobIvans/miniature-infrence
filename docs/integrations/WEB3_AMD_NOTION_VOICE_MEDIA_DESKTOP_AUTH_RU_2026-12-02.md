@@ -612,3 +612,87 @@ The first US product should be B2B developer automation or research/security too
 ## Capital efficiency and lender evidence
 
 The technical cost/evidence contract for funding readiness is maintained separately at `docs/finance/CAPITAL_EFFICIENCY_AND_INFERENCE_UNIT_ECONOMICS_RU_2026-12-02.md`. It reuses the canonical benchmark contract, 300M token budget playbook, inference goodput workstreams and task ledger; it does not create another usage ledger or scheduler. Studious Pancake PR #724 owns the company-level funding ladder, grant eligibility, debt comparison and lender data-room plan. No AI Factory allocation, grant application, provider account, GPU VM or credit is requested or activated here.
+
+
+## 14. Единый AI-compute billing, spend-card control и Web3 payment router (RU, проверено 2026-12-02)
+
+### 14.1 Не смешивать четыре финансовых инструмента
+
+1. **Non-cash provider credits:** AMD Developer Cloud credits, Gemini free tier и промо-кредиты inference-провайдеров уменьшают допустимый cash cost конкретного провайдера. Они не являются деньгами, выручкой, обеспечением или кредитным лимитом.
+2. **Предоплаченная / debit corporate spend card:** виртуальная карта с лимитом трат из уже внесённого EUR/USD баланса. Подходит для оплаты GPU/API, если конкретный поставщик принимает эту карту.
+3. **Настоящая кредитная линия:** банк/эмитент отдельно андеррайтит компанию, лимит, проценты, погашение и обеспечение. Не считать Wallester Business, Adyen Issuing, Revolut виртуальные карты или AMD credits кредитом без отдельного письменного договора.
+4. **On-chain treasury / stablecoin wallet:** отдельный кошелёк компании для приёма и оплаты тех сервисов, которые явно поддерживают криптоплатёж. Наличие USDC на кошельке не означает, что AMD или любой GPU-провайдер примет его напрямую.
+
+**Решение:** один пользовательский интерфейс Laya и один canonical cost/evidence ledger, но две раздельные платёжные системы — fiat card/bank rail и on-chain stablecoin rail. Не строить собственный card issuer, custodian, кредитора или fiat on/off-ramp.
+
+### 14.2 Кандидаты для корпоративной виртуальной карты в Латвии
+
+| Провайдер | Проверенный факт | Правильное применение / ограничение |
+|---|---|---|
+| Wallester Business | Обслуживает компании EEA; публикует бесплатный тариф с 300 virtual cards; банковское пополнение — €0, пополнение кредитной/дебетовой картой — 1.20% по опубликованному прайсу | Первый кандидат для обычных корпоративных расходов и отдельной карты на каждого compute/API vendor. Проверить KYB, тип фактически выпускаемой карты, FX и договор до использования |
+| Adyen Issuing | Поддерживает EEA; Latvia есть в списке onboarding locations; API позволяет использовать общий пул или отдельные балансы для карт | Кандидат для более программируемого spend-control. Требует коммерческого onboarding, Balance Platform и проверки конкретной модели account holder |
+| Revolut Business API | Латвийская документация перечисляет virtual cards, payments, balances, transactions и receipts; API требует активный Business account и план Grow или выше | Удобная альтернатива, если уже есть подходящий Business account; учесть план/комиссии/лимиты |
+
+Wallester Business и Adyen описывают expense/funded account/card issuing. Это не доказательство одобренной revolving credit line. Stripe Issuing можно оставить дополнительным sales-qualified вариантом для EU commercial use cases, но отдельное live-mode approval требуется; наличие тестового режима не означает право выпуска live-карт.
+
+### 14.3 Как снизить стоимость AI прежде, чем платить за MI300X часы
+
+- **AMD AI Startup Program:** eligible incorporated commercial startup с сайтом и активной ROCm-разработкой может подать заявку на базовые $10,000 AMD Developer Cloud credits, shared CI и инженерную поддержку. Это application/eligibility-based non-cash support, не гарантированная аллокация. Open-source альтернатива имеет отдельное требование — от 1,000 GitHub stars или сопоставимого traction и permissive licence.
+- **Gemini API / Google AI Studio:** бесплатный tier подходит для публичных, несекретных экспериментов. Google прямо указывает, что free-tier content may be used to improve products; не отправлять туда приватные исходники, secrets, customer data или закрытые коммерческие диффы. Для production paid tier указывает, что content не используется для улучшения продуктов; всё равно проверить выбранные terms, region и retention.
+- **OpenRouter:** бесплатные модели дают $0 token pricing, но бесплатные variants ограничены 20 requests/min и 50 requests/day; лимит может увеличиться до 1,000/day после покупки $10 credits. Paid Standard публикует 5.5% platform fee на покупку credits; Business — 8%. Для защищённого кода использовать прямой provider key/BYOK или локальную квалифицированную модель и учитывать routing/data policy. OpenRouter заявляет поддержку USDC как способа оплаты, но это не универсальный vendor payment card.
+- **Cerebras Inference:** опубликован self-serve developer tier с $5 стартовым credit; полезен как benchmark/backup candidate, но production capacity/лимиты надо измерять.
+- **AMD GPU:** только после проверки device/model/runtime compatibility и цены одного accepted task. GPU-hour без useful output и независимого PASS — не экономия.
+
+**Маршрутизация Laya:** public/reversible questions → permitted free API; private repository code → qualified private/local endpoint or a provider plan whose contractual data terms are acceptable; heavy repeatable workload → compare qualified MI300X cost per accepted task against cheapest API fallback. Do not mix quality tiers in one benchmark.
+
+### 14.4 Spend router — один интерфейс, отдельные merchant/card budgets
+
+- `AMD_CLOUD`: отдельный vendor card/budget; provider credit balance counted separately.
+- `LLM_API`: different key/workspace per environment and provider; free quotas get daily hard stop.
+- `GPU_MARKETPLACE`: one-shot VM, TTL and destroy confirmation; no persistent instance by default.
+- `WEB3_RPC_INDEXER`: read-only key, daily cap, no signing authority.
+- `OFFCHAIN_BANK`: EUR operating balance and approved payments.
+- `ONCHAIN_USDC`: separate wallet/treasury balance, allowlisted chain/token/recipient and transaction-size cap.
+
+Every attempted charge or API request gets an idempotent usage record: task_id, provider, pricing snapshot and effective date, model/route, input/output/cached tokens or GPU seconds, currency, fee/FX, invoice/receipt, cash_paid, noncash_credit, accepted_task_id and evaluator verdict. One ledger remains the Miniature Inference canonical owner.
+
+### 14.5 Web3 payments and agent micropayments
+
+- Solana Pay supports QR/payment-link and interactive transaction requests; verify the exact USDC mint, chain, recipient, amount and unique invoice/order reference on the backend before marking an invoice paid.
+- Solana payment docs also describe HTTP 402 / x402 for charging for API calls, including machine/agent-facing services. That is a possible B2B inference billing adapter, not permission for an AI worker to spend wallet funds without approval.
+- Circle says native USDC is supported on 38 networks as of 2026-09-16, including Solana, Base, Arc, Sui, Stellar and Monad. Accept only the chain/mint explicitly configured for the invoice; never accept an arbitrary token with the same ticker.
+- Arc launched public mainnet on 2026-09-16, with USDC gas and an agentic-payments design. It is a new payment-rail experiment, not yet a replacement for existing Solana flashloan execution. Validate validator/governance model, issuer/redemption path, RPC/indexing, security and actual merchant/customer demand first.
+- Do not automatically sweep or bridge USDC, convert it to EUR, top up a card, or make a vendor payment. Treasury operator approves every conversion and outbound transfer; the system prepares a quote and reconciliation packet only.
+
+### 14.6 Bounded implementation order
+
+1. Add provider registry + pricing provenance and per-provider budgets to the existing Miniature ledger; no second ledger.
+2. Add read-only adapters for Wallester / Revolut / Adyen test or reporting APIs only after explicit account access; never put PAN/CVV in our database.
+3. Build invoice/reconciliation parser for AMD Cloud and LLM vendors; compare credits vs cash.
+4. Add Solana USDC payment verifier in testnet/local fixtures; no mainnet wallet or transfers.
+5. Add x402 paid-API proof-of-concept behind a disabled feature flag; evaluator tests replay, duplicate payment, wrong mint, wrong chain, stale quote and refund/exception handling.
+6. Only later, after approval, evaluate Arc/Base/Sui/USDC cross-chain settlement. The DEX/flashloan sender remains separately disabled.
+
+### 14.7 Acceptance gates / exclusions
+
+- Exact provider terms, business eligibility, country, currency, card acceptance and fees are recorded with source date.
+- Every virtual card has merchant/provider allowlist, daily/monthly caps, freeze/revoke, cardholder authority and invoice reconciliation.
+- The spend router cannot create a card, obtain credit, accept terms, transfer crypto, bridge assets, redeem USDC, initiate an ACH/SEPA/Swift payment or launch a paid GPU without a separate human approval.
+- No account is created, no card is issued, no credit/loan is requested, no token is bought, no invoice is paid, no API/GPU spend is activated by this document.
+- Do not treat free-tier data processing as private; do not route confidential repo/customer input to a free model whose terms allow product improvement.
+
+### 14.8 Official references checked 2026-12-02
+
+- AMD AI Startup Program: https://www.amd.com/en/developer/programs/ai-start-up-program.html
+- Gemini API pricing and free-tier data note: https://ai.google.dev/gemini-api/docs/pricing
+- OpenRouter free models / limits: https://openrouter.ai/collections/free-models/
+- OpenRouter plan pricing / fees: https://openrouter.ai/pricing/
+- Cerebras inference pricing: https://www.cerebras.ai/pricing
+- Wallester Business eligibility and cards: https://wallester.com/business
+- Wallester Business price list: https://wallester.com/business/pricing/price-list
+- Adyen Issuing and supported regions: https://docs.adyen.com/issuing/
+- Adyen onboarding country requirements: https://docs.adyen.com/issuing/onboard-users/onboarding-steps
+- Revolut Business API in Latvia: https://help.revolut.com/en-LV/business/help/integrating-with-external-apps/revolut-business-api/question-using-revolut-business-api/
+- Solana Pay / payments: https://solana.com/developers/docs/payments
+- Circle native USDC networks: https://www.circle.com/usdc
+- Circle Arc mainnet: https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet
