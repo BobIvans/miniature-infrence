@@ -597,6 +597,8 @@ class LayaDeskServer(ThreadingHTTPServer):
             )
         self.repo_sha = repo_sha
         self.workspace_clean = workspace_clean
+        self.current_head_sha = actual_sha
+        self.allow_submit_requested = allow_submit
         self.catalog_path = catalog_path
         self.ui_root = ui_root.resolve(strict=True)
         self.inference_url = _require_loopback_url(inference_url, "inference_url") if inference_url else None
@@ -605,12 +607,9 @@ class LayaDeskServer(ThreadingHTTPServer):
         self.stt_model = stt_model
         self.media_language = media_language
         self.ffmpeg = ffmpeg
-        self.allow_submit = allow_submit and workspace_clean
-        self.submit_disabled_reason = (
-            "workspace is dirty; commit/stash changes before queueing"
-            if allow_submit and not workspace_clean
-            else ("queue disabled by default" if not allow_submit else "")
-        )
+        self.allow_submit = False
+        self.submit_disabled_reason = "queue state has not been refreshed"
+        self.refresh_workspace_state()
         self.function_index: FunctionCardIndex | None = None
         if catalog_path is not None:
             self.function_index = load_catalog(catalog_path)
@@ -621,6 +620,39 @@ class LayaDeskServer(ThreadingHTTPServer):
         self.store = EventStore(db_path)
         self.scheduler = AgentScheduler(self.store, repo_sha=repo_sha)
         super().__init__((host, port), LayaDeskHandler)
+
+    def refresh_workspace_state(self) -> None:
+        """Re-read Git HEAD/status so a long-running UI cannot queue against stale code."""
+        actual_sha, workspace_clean = _read_git_state(self.repo_root)
+        self.current_head_sha = actual_sha
+        self.workspace_clean = workspace_clean
+        if actual_sha != self.repo_sha:
+            self.allow_submit = False
+            self.submit_disabled_reason = (
+                f"workspace HEAD changed to {actual_sha}; restart Laya Desk and rebuild the catalog"
+            )
+        elif not workspace_clean:
+            self.allow_submit = False
+            self.submit_disabled_reason = "workspace is dirty; commit/stash changes before queueing"
+        elif not self.allow_submit_requested:
+            self.allow_submit = False
+            self.submit_disabled_reason = "queue disabled by default"
+        else:
+            self.allow_submit = True
+            self.submit_disabled_reason = ""
+
+    def require_current_head(self) -> None:
+        self.refresh_workspace_state()
+        if self.current_head_sha != self.repo_sha:
+            raise LayaError(self.submit_disabled_reason)
+
+    def require_queue_authority(self) -> None:
+        self.refresh_workspace_state()
+        if not self.allow_submit:
+            raise LayaError(
+                self.submit_disabled_reason
+                or "queue disabled; restart with --allow-submit after reviewing the plan"
+            )
 
     def close(self) -> None:
         self.server_close()
@@ -676,8 +708,14 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             return
         path = urllib.parse.urlparse(self.path).path
         if path == "/api/state":
+            try:
+                self.server.refresh_workspace_state()
+            except LayaError as exc:
+                self._send_json(503, {"error": str(exc)})
+                return
             self._send_json(200, {
                 "repo_sha": self.server.repo_sha,
+                "current_head_sha": self.server.current_head_sha,
                 "repo_root": str(self.server.repo_root),
                 "function_catalog": self.server.function_index.index_id
                     if self.server.function_index else None,
@@ -700,6 +738,11 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             })
             return
         if path == "/api/functions":
+            try:
+                self.server.require_current_head()
+            except LayaError as exc:
+                self._send_json(409, {"error": str(exc)})
+                return
             cards = self.server.function_index.cards if self.server.function_index else ()
             self._send_json(200, {
                 "repo_sha": self.server.repo_sha,
@@ -724,8 +767,11 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
         if path == "/api/tasks":
             try:
                 tasks = self.server.store.tasks()
-            except Exception:
-                tasks = []
+            except Exception as exc:
+                self._send_json(503, {
+                    "error": f"task ledger unavailable: {type(exc).__name__}"
+                })
+                return
             self._send_json(200, {"tasks": tasks, "repo_sha": self.server.repo_sha})
             return
         if path == "/" or path in {"/index.html", "/app.js", "/style.css"}:
@@ -758,6 +804,7 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
         path = urllib.parse.urlparse(self.path).path
         try:
             if path == "/api/laya/draft":
+                self.server.require_current_head()
                 if self.server.inference_url is None:
                     raise LayaError("local inference endpoint is not configured")
                 payload = self._read_json()
@@ -785,6 +832,7 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/laya/validate":
+                self.server.require_current_head()
                 payload = self._read_json()
                 goal, graph, report = compile_laya_script(
                     payload.get("script", {}),
@@ -799,12 +847,7 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/laya/submit":
-                if not self.server.allow_submit:
-                    self._send_json(403, {
-                        "error": self.server.submit_disabled_reason
-                        or "queue disabled; restart with --allow-submit after reviewing the plan"
-                    })
-                    return
+                self.server.require_queue_authority()
                 payload = self._read_json()
                 goal, graph, report = compile_laya_script(
                     payload.get("script", {}),
