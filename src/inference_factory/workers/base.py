@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Callable, Protocol
 
 from inference_factory.contracts.lease import Lease
 from inference_factory.contracts.task import Task
