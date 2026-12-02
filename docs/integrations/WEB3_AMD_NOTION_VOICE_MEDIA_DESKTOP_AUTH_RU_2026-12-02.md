@@ -790,3 +790,15 @@ Agent Arena implementation specification is docs/benchmark/AGENT_ARENA_MODEL_IDE
 - ALTUM's innovation-product loan formerly advertised €300k–€5m and capital rebate up to €1.5m but its official page currently says applications are suspended. Do not model this as open.
 - FX treasury module compares EUR/JPY/USD all-in cost, hedge cost, currency-matched revenue and yen appreciation stress. BOJ policy reference around 1.25%, ECB deposit facility 2.50%, Fed 3.75–4.00% are central-bank references, not private startup loan offers.
 - JPY short/carry trade is a paper-only research scenario; BOJ's 17–18 December 2026 meeting introduces near-term repricing risk. No live broker, FX short, leverage, auto hedge or treasury transfer.
+
+
+## 20. Unified fees, crypto payment abstraction and voice-triggered spend
+
+- New product architecture: docs/payments/KRYPTON_UNIFIED_FEE_ROUTER_AND_VOICE_SPEND_RU_2026-12-03.md.
+- Implementation issue: https://github.com/BobIvans/miniature-infrence/issues/31.
+- Miniature owns one canonical usage/cost ledger and provider bill receipts; Studious owns chain IDs, canonical token mints, payment invoice verification and settlement evidence.
+- Aggregate model/API tokens, GPU-hours, storage/network, chain gas, swap/bridge, card and FX fees. Unknown or stale pricing is never assumed to be zero.
+- Voice command becomes a typed SpendIntent with task/session, agent, provider, maximum total spend, allowlisted asset/chain/recipient, slippage limit, expiry and idempotency key. Voice alone cannot sign or approve transfers.
+- Use Kora fee sponsorship/fee-token acceptance on Solana, ERC-4337 Paymaster on compatible EVM accounts, x402 for API micropayments and regulated PSP/card issuer partner for fiat/card.
+- Free-to-user fee is a capped, explicitly booked subsidy from vendor credits, approved grants or sponsor budget; all gross cost, sponsor contribution and user-paid amount remain visible.
+- No transferable KRYPTON token or stablecoin is issued in V0. No custody, swap, bridge, fiat conversion, card issuance, wallet signing, mainnet send or payment activation.
