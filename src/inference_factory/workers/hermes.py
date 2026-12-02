@@ -192,7 +192,6 @@ class HermesWorker:
         attempt_id = f"hermes-{uuid.uuid4().hex}"
         artifacts: list[str] = []
         tool_calls = 0
-        transcript_text = ""
         exit_code: int | None = None
         usage_totals = {"input_tokens": 0, "output_tokens": 0, "measured_calls": 0}
         usage_unknown = False
@@ -249,7 +248,8 @@ class HermesWorker:
                 packs.append(pack.model_dump(mode="json"))
 
             self._assert_not_halted(halt_check)
-            with tempfile.TemporaryDirectory(prefix=f"hermes-{task.task_id}-") as temp:
+            provider.assert_workspace_safe(task.repository_id, task.base_commit)
+            with tempfile.TemporaryDirectory(prefix=f"hermes-{task.task_id}-", dir=self.config.scratch_root) as temp:
                 temp_root = Path(temp)
                 workspace = temp_root / "workspace"
                 self._clone_exact(target_root, task.base_commit, workspace)
@@ -285,7 +285,6 @@ class HermesWorker:
                     stdout, stderr, exit_code = self._run_hermes(
                         command, env, heartbeat_fn, halt_check
                     )
-                    transcript_text = stdout
                     if exit_code != 0:
                         raise WorkerError(
                             f"Hermes exited with code {exit_code}; stderr tail: {stderr[-1000:]}"
