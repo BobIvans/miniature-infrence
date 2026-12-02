@@ -381,6 +381,10 @@ def build_parser() -> argparse.ArgumentParser:
     fs.add_argument("--symbol", required=True)
     fs.set_defaults(fn=_cmd_functions_show)
 
+    from inference_factory.cli.hermes_commands import add_hermes_commands
+
+    add_hermes_commands(sub)
+
     ef = sub.add_parser("efficiency", help="intelligence-efficiency operations (V2 §7)")
     ef_sub = ef.add_subparsers(dest="efficiency_cmd", required=True)
     es = ef_sub.add_parser("selftest",
