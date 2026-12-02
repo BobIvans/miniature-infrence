@@ -1,0 +1,25 @@
+{
+  "goal_id": "HERMES_DUAL_REPO_BOOTSTRAP",
+  "title": "Завершить ограниченное задание кодирования через Hermes с контекстом двух репозиториев",
+  "accountable_owner": "operator",
+  "base_commit": "eb473378c6266fc8e3a9ac5b98954be74fbd92d9",
+  "budget": {
+    "max_tokens": 120000,
+    "max_input_tokens": 90000,
+    "max_output_tokens": 30000,
+    "max_tool_calls": 60,
+    "max_model_calls": 40,
+    "max_runtime_minutes": 60,
+    "max_cost_usd": 0.0,
+    "max_fanout": 1,
+    "max_depth": 1,
+    "reserved_tokens": 0
+  },
+  "acceptance_criteria": [
+    "RepoIntel snapshots are verified against exact SHAs for every selected context repository.",
+    "Hermes produces a candidate patch only within the task's owned paths.",
+    "Inference requests pass through the single Miniature admission scheduler and token usage is recorded.",
+    "A separate digest-pinned Docker evaluator reports PASS, FAIL or INCONCLUSIVE."
+  ],
+  "protected_paths": []
+}
