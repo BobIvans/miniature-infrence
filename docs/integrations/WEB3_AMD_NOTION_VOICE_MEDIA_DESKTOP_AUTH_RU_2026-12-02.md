@@ -696,3 +696,43 @@ Every attempted charge or API request gets an idempotent usage record: task_id, 
 - Solana Pay / payments: https://solana.com/developers/docs/payments
 - Circle native USDC networks: https://www.circle.com/usdc
 - Circle Arc mainnet: https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet
+
+
+## 15. Единый продуктовый shell Krypton Desktop Inference Studio
+
+Подробная product spec добавлена в docs/product/KRYPTON_DESKTOP_INFERENCE_STUDIO_RU_2026-12-02.md.
+
+Приложение объединяет desktop shell для VS Code/Antigravity, русский voice-to-task intake, один inference scheduler, worker pool, usage/cost ledger, compute-provider registry, issuer-approved spend-card integration, non-custodial Solana wallet connect, creator video/audio pipeline и Capital Desk. Это единый пользовательский интерфейс, а не единый регулируемый финансовый продукт: банк/issuer, AI provider, wallet и инвестиционный менеджер остаются отдельными внешними сторонами.
+
+Ключевые разделения:
+- AMD accelerator endpoint подключается к inference scheduler; Phantom-style wallet — отдельный интерфейс подписи платежей и никогда не управляет GPU.
+- Provider compute credits — ограниченная некассовая поддержка; prepaid spend card — расходование заранее доступных средств; кредитная линия требует отдельного underwriting и договора.
+- Miniature Inference сохраняет единственного владельца task DAG, scheduler, evaluator и token/cost ledger.
+- Studious Pancake сохраняет владельца RepoIntel/Web3 evidence и отдельную invoice-verification границу.
+- VS Code/Antigravity не получают глобальный доступ к PC: доступ к выбранному repo/window/path, worktree и локальному loopback service выдаётся task-scoped grant.
+- Платёжная подпись, банковский перевод, выпуск карты, GPU provisioning, PR merge и изменение локального checkout всегда отдельны от генерации текста/patch.
+- Live voice translation — поток STT → translation → captions/audio; полный перевод/ремикс песен разрешается только для принадлежащих пользователю или соответствующе лицензированных материалов. Для не лицензированных песен — краткое содержание/метаданные, не полный преобразованный текст.
+- Capital Desk на V1 — аналитика, runway, гранты, кредиты, cap table, valuation scenarios и data room; не кастодиальный фонд, discretionary portfolio management или автоматическое размещение инвестиций.
+
+### 15.1 Token target: измерение, а не маркетинговая гарантия
+
+30,000,000 output tokens/hour = 8,333.33 generated output tokens/second на весь кластер. PR #19 добавляет отдельный approval-gated MI300X benchmark, но это не означает, что такой throughput измерен или что модель сравнима с Sonnet по качеству.
+
+Отдельно считать:
+- exact input, cached input, output и reasoning token counters;
+- tool calls и фактическую стоимость;
+- raw output tokens/sec и output tokens/hour;
+- independently accepted tasks/hour и accepted code changes/hour;
+- cost per accepted task, latency, failures, rework и utilisation.
+
+Missing usage counters остаются UNAVAILABLE. «Sonnet-level» требует слепого benchmark качества на одних и тех же coding задачах, тестах и policy; throughput сам по себе ничего не доказывает.
+
+### 15.2 Приложение AMD
+
+Публичная программа AMD AI Startup Program сообщает о базовой аллокации $10,000 AMD Developer Cloud credits для eligible applicants. В application pack включить юридическое лицо, functional website, активный ROCm development, exact repo/commit и hardware path, reproducible benchmark, workload/budget, security and IP policy и конкретные milestones. До официального письма/award нельзя писать, что AMD уже одобрила поддержку или обещала фиксированную цену GPU.
+
+### 15.3 Синхронизация локального Antigravity checkout
+
+GitHub PR и локальная папка IDE — разные состояния. Новый удалённый commit не меняет открытый checkout автоматически. Пользователь должен проверить current branch/status, затем fetch и pull выбранной ветки; нельзя делать pull в main или поверх незакоммиченных изменений без проверки. Точные PowerShell команды приведены в product spec и итоговом handoff.
+
+**Никакая новая runtime permission или external spend authority не выдаётся данным разделом.**
