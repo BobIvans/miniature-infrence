@@ -4,6 +4,7 @@ import pytest
 
 from inference_factory.laya.desk import (
     LayaError,
+    LayaDeskServer,
     _read_git_state,
     _require_loopback_url,
     compile_laya_script,
@@ -218,3 +219,49 @@ def test_loopback_provider_redirects_are_rejected_without_following():
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+
+def test_server_rechecks_clean_checkout_and_detects_head_change(tmp_path):
+    import subprocess
+
+    def git(*args: str) -> str:
+        result = subprocess.run(
+            ["git", "-C", str(tmp_path), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return result.stdout.strip()
+
+    git("init")
+    git("config", "user.email", "laya-test@example.invalid")
+    git("config", "user.name", "Laya Test")
+    source = tmp_path / "README.md"
+    source.write_text("first\n", encoding="utf-8")
+    git("add", "README.md")
+    git("commit", "-m", "first")
+    pinned_sha = git("rev-parse", "HEAD")
+
+    server = object.__new__(LayaDeskServer)
+    server.repo_root = tmp_path
+    server.repo_sha = pinned_sha
+    server.allow_submit_requested = True
+
+    server.refresh_workspace_state()
+    assert server.allow_submit is True
+    assert server.workspace_clean is True
+
+    source.write_text("dirty\n", encoding="utf-8")
+    server.refresh_workspace_state()
+    assert server.allow_submit is False
+    assert server.submit_disabled_reason == (
+        "workspace is dirty; commit/stash changes before queueing"
+    )
+
+    git("add", "README.md")
+    git("commit", "-m", "changed head")
+    server.refresh_workspace_state()
+    assert server.allow_submit is False
+    assert server.current_head_sha != pinned_sha
+    assert "workspace HEAD changed" in server.submit_disabled_reason
