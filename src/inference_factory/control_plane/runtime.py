@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import inspect
 
+from inference_factory.contracts.lease import Lease
 from inference_factory.control_plane.governor import BudgetGovernor
 from inference_factory.control_plane.halt import HaltSupervisor
 from inference_factory.control_plane.scheduler import AgentScheduler, SchedulerError
@@ -50,7 +51,7 @@ def run_task(
             raise SchedulerError(f"task {task_id} not registered")
         current_lease = [lease]
 
-        def heartbeat() -> object:
+        def heartbeat() -> Lease:
             if halt.is_halted():
                 raise WorkerError("halted while worker was running")
             current_lease[0] = scheduler.heartbeat(current_lease[0])
