@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -122,6 +123,30 @@ def _validate_acceptance_command(value: str) -> str:
     return command
 
 
+def _read_git_state(repo_root: Path) -> tuple[str, bool]:
+    """Read the exact repo HEAD and whether the checkout is clean."""
+    try:
+        top = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "--show-toplevel"],
+            check=True, capture_output=True, text=True, timeout=10,
+        ).stdout.strip()
+        head = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True, timeout=10,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "-C", str(repo_root), "status", "--porcelain", "--untracked-files=all"],
+            check=True, capture_output=True, text=True, timeout=10,
+        ).stdout
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise LayaError(f"cannot verify local Git workspace: {exc}") from exc
+    if Path(top).resolve() != repo_root.resolve():
+        raise LayaError("repo_root must be the Git repository root, not a subdirectory")
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", head):
+        raise LayaError("Git returned an invalid HEAD SHA")
+    return head, not bool(status.strip())
+
+
 def _parse_script(value: dict[str, Any] | str) -> LayaScript:
     if isinstance(value, str):
         try:
@@ -161,6 +186,8 @@ def compile_laya_script(
     """
     parsed = script if isinstance(script, LayaScript) else _parse_script(script)
     parsed.validate_version()
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected_repo_sha):
+        raise LayaError("expected_repo_sha must be a full lowercase Git SHA")
     if parsed.repo_sha != expected_repo_sha:
         raise LayaError(
             f"stale repo SHA: script={parsed.repo_sha}, workspace={expected_repo_sha}"
@@ -377,14 +404,25 @@ class LayaDeskServer(ThreadingHTTPServer):
         if host not in LOCAL_HOSTS:
             raise LayaError("Laya Desk may bind only to localhost/127.0.0.1/::1")
         self.repo_root = repo_root.resolve(strict=True)
+        actual_sha, workspace_clean = _read_git_state(self.repo_root)
+        if actual_sha != repo_sha:
+            raise LayaError(
+                f"repo SHA mismatch: requested={repo_sha}, actual HEAD={actual_sha}"
+            )
         self.repo_sha = repo_sha
+        self.workspace_clean = workspace_clean
         self.catalog_path = catalog_path
         self.ui_root = ui_root.resolve(strict=True)
         self.inference_url = _require_loopback_url(inference_url, "inference_url") if inference_url else None
         self.inference_model = inference_model
         self.stt_url = _require_loopback_url(stt_url, "stt_url") if stt_url else None
         self.stt_model = stt_model
-        self.allow_submit = allow_submit
+        self.allow_submit = allow_submit and workspace_clean
+        self.submit_disabled_reason = (
+            "workspace is dirty; commit/stash changes before queueing"
+            if allow_submit and not workspace_clean
+            else ("queue disabled by default" if not allow_submit else "")
+        )
         self.function_index: FunctionCardIndex | None = None
         if catalog_path is not None:
             self.function_index = load_catalog(catalog_path)
@@ -458,6 +496,8 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 "local_inference_configured": bool(self.server.inference_url),
                 "local_stt_configured": bool(self.server.stt_url),
                 "queue_enabled": self.server.allow_submit,
+                "submit_disabled_reason": self.server.submit_disabled_reason,
+                "workspace_clean": self.server.workspace_clean,
                 "execution": "NOT_STARTED_BY_LAYA_DESK",
                 "hardware_status": "QUALIFICATION_REQUIRED",
                 "safety": {
@@ -566,7 +606,8 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             if path == "/api/laya/submit":
                 if not self.server.allow_submit:
                     self._send_json(403, {
-                        "error": "queue disabled; restart with --allow-submit after reviewing the plan"
+                        "error": self.server.submit_disabled_reason
+                        or "queue disabled; restart with --allow-submit after reviewing the plan"
                     })
                     return
                 payload = self._read_json()
