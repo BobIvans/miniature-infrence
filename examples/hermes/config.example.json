@@ -17,6 +17,7 @@
     "miniature-infrence-pr14": "5b42775ce3e87f98f76e8df02660f70943680027"
   },
   "repo_intel_state_root": "C:/ai-state/repointel",
+  "repo_intel_python_executable": "C:/work/studious-pancake/.venv/Scripts/python.exe",
   "scratch_root": "C:/ai-state/hermes-workspaces",
   "inference": {
     "upstream_base_url": "http://127.0.0.1:8000",
