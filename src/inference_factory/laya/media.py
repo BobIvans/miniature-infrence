@@ -248,9 +248,12 @@ def transcript_from_asr(
 
 
 def apply_russian_translations(
-    document: TranscriptDocument, translations: list[dict[str, str]]
+    document: TranscriptDocument,
+    translations: list[dict[str, str]],
+    *,
+    require_all: bool = True,
 ) -> TranscriptDocument:
-    """Apply a complete one-to-one translation map without changing source timing."""
+    """Apply one-to-one translations; optional partial mode preserves untouched source segments."""
     expected = {segment.segment_id: segment for segment in document.segments}
     supplied: dict[str, str] = {}
     for item in translations:
@@ -263,15 +266,17 @@ def apply_russian_translations(
         if segment_id in supplied:
             raise ValueError(f"duplicate translated segment: {segment_id}")
         supplied[segment_id] = text_ru.strip()
-    if set(supplied) != set(expected):
-        missing = sorted(set(expected) - set(supplied))
-        unknown = sorted(set(supplied) - set(expected))
-        raise ValueError(f"translation alignment mismatch; missing={missing}, unknown={unknown}")
+    unknown = sorted(set(supplied) - set(expected))
+    missing = sorted(set(expected) - set(supplied))
+    if unknown or (require_all and missing):
+        raise ValueError(
+            f"translation alignment mismatch; missing={missing}, unknown={unknown}"
+        )
     updated = tuple(
         segment.model_copy(update={
             "translated_text_ru": supplied[segment.segment_id],
             "translation_status": "TRANSLATED",
-        })
+        }) if segment.segment_id in supplied else segment
         for segment in document.segments
     )
     return document.model_copy(update={"segments": updated})
