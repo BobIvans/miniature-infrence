@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 import subprocess
 from pathlib import Path
+from uuid import uuid4
 from typing import Callable
 
 from inference_factory.contracts.lease import Lease
@@ -136,13 +137,14 @@ class HermesWorker:
         if not task.owned_paths:
             raise WorkerError("Hermes implementation tasks require explicit owned_paths")
 
+        attempt_id = f"hermes-{task.task_id}-{uuid4().hex[:12]}"
         worktree = prepare_linked_worktree(
             repo_root=self.repo_root,
-            worktree_path=self.worktree_root / task.task_id,
+            worktree_path=self.worktree_root / attempt_id,
             expected_base_sha=repo_sha,
         )
         capsule_path, context_repo_sha = self.capsule_resolver(task)
-        artifact_dir = self.artifact_root / task.task_id
+        artifact_dir = self.artifact_root / attempt_id
         active_lease = [lease]
 
         def heartbeat_check() -> None:
@@ -195,7 +197,7 @@ class HermesWorker:
         output_tokens = receipt.get("output_tokens")
         if not isinstance(input_tokens, int) or not isinstance(output_tokens, int):
             return AttemptResult(
-                attempt_id=f"hermes-{task.task_id}",
+                attempt_id=attempt_id,
                 task_id=task.task_id,
                 ok=False,
                 artifact_ids=[patch_id, receipt_id],
