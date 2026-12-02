@@ -100,6 +100,18 @@ def cmd_hermes_doctor(args) -> int:
         docker_version = (result.stdout or "").strip() if result.returncode == 0 else None
     else:
         checks["docker_daemon"] = False
+    for name, image in (
+        ("terminal_image_cached", config.terminal_image),
+        ("evaluator_image_cached", config.evaluator_image),
+    ):
+        if checks["docker_daemon"]:
+            inspect = subprocess.run(
+                [config.docker_executable, "image", "inspect", image or ""],
+                capture_output=True, text=True, timeout=20, check=False,
+            )
+            checks[name] = inspect.returncode == 0
+        else:
+            checks[name] = False
     backend = _build_backend(config)
     try:
         health = backend.health()
@@ -118,8 +130,11 @@ def cmd_hermes_doctor(args) -> int:
         "paid_cloud_or_deployment_started": False,
     }
     print(json.dumps(payload, indent=2, sort_keys=True))
-    return 0 if (all(checks.values()) and payload["terminal_image_pinned"]
-                  and payload["evaluator_image_pinned"]) else 2
+    return 0 if (
+        all(checks.values())
+        and payload["terminal_image_pinned"]
+        and payload["evaluator_image_pinned"]
+    ) else 2
 
 
 def cmd_hermes_run(args) -> int:
