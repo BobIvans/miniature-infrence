@@ -869,13 +869,20 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                         ), filename
                     if len(audio) > MAX_MEDIA_AUDIO_BYTES:
                         raise LayaError("audio exceeds the 80 MB ASR upload limit")
+                    language_header = self.headers.get("X-Media-Language", "auto").lower()
+                    if language_header not in {"auto", "en", "ru", "lv"}:
+                        raise LayaError("X-Media-Language must be auto, en, ru or lv")
+                    selected_language = (
+                        language_header if language_header != "auto"
+                        else self.server.media_language
+                    )
                     asr_result = _transcribe_local(
                         self.server.stt_url,
                         self.server.stt_model,
                         audio,
                         audio_type,
                         filename=audio_name,
-                        language=self.server.media_language,
+                        language=selected_language,
                     )
                     document = transcript_from_asr(
                         filename=filename,
