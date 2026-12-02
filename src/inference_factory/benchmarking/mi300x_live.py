@@ -245,7 +245,7 @@ def _generate_one(
     *,
     model_id: str,
     max_output_tokens: int,
-) -> tuple[CounterSet | None, float, float, str | None]:
+) -> tuple[CounterSet, float, float, str | None]:
     request_id = f"mi300x-{uuid.uuid4().hex}"
     request = GenerateRequest(
         request_id=request_id,
@@ -272,8 +272,14 @@ def _generate_one(
             break
     completed = time.monotonic()
     usage: UsageReport | None = backend.collect_usage(request_id)
-    counter = from_usage(usage) if usage and usage.measured else None
-    return counter, (first_delta if first_delta is not None else completed - started), completed - started, error
+    counter = (
+        from_usage(usage)
+        if usage and usage.measured
+        else CounterSet(request_id=request_id, measured=False, source="unavailable")
+    )
+    return counter, (
+        first_delta if first_delta is not None else completed - started
+    ), completed - started, error
 
 
 def _run_window(
@@ -311,9 +317,8 @@ def _run_window(
                     continue
                 if error:
                     errors.append(error[:200])
-                if counter is not None:
-                    counters.append(counter)
-                else:
+                counters.append(counter)
+                if not counter.measured or counter.output_tokens is None:
                     errors.append("EXACT_USAGE_UNAVAILABLE")
                 ttft.append(first_token)
                 latencies.append(latency)
@@ -425,12 +430,12 @@ def run_live_benchmark(
             max_output_tokens=config.max_output_tokens,
         )
         warmup_results.append({
-            "usage_available": counter is not None,
+            "usage_available": counter.measured and counter.output_tokens is not None,
             "ttft_seconds": ttft,
             "latency_seconds": latency,
             "error": error,
         })
-        if counter is None or error:
+        if not counter.measured or counter.output_tokens is None or error:
             raise LiveBenchmarkError("warm-up did not return exact engine usage")
 
     trials = []
