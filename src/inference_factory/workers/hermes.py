@@ -239,6 +239,11 @@ class HermesWorker:
         )
 
         started = time.monotonic()
+        runtime_budget_seconds = self.config.max_runtime_seconds
+        if task.budget.max_runtime_minutes is not None:
+            runtime_budget_seconds = min(
+                runtime_budget_seconds, int(task.budget.max_runtime_minutes * 60)
+            )
         attempt_id = f"hermes-{uuid.uuid4().hex}"
         artifacts: list[str] = []
         tool_calls = 0
@@ -318,6 +323,7 @@ class HermesWorker:
                     profile_id=self.config.inference_profile_id,
                     api_token=token,
                     task_budget=task.budget,
+                    progress_callback=heartbeat_fn,
                 ) as gateway:
                     env = self._hermes_environment(workspace)
                     command = [
@@ -334,7 +340,8 @@ class HermesWorker:
                         "--model", self.config.inference_model_id,
                     ]
                     stdout, stderr, exit_code = self._run_hermes(
-                        command, env, gateway, heartbeat_fn, halt_check
+                        command, env, gateway, heartbeat_fn, halt_check,
+                        runtime_budget_seconds=runtime_budget_seconds,
                     )
                     if exit_code != 0:
                         raise WorkerError(
@@ -532,6 +539,8 @@ class HermesWorker:
         gateway: InferenceGateway,
         heartbeat_fn: Callable[[], Lease] | None,
         halt_check: Callable[[], bool] | None,
+        *,
+        runtime_budget_seconds: int,
     ) -> tuple[str, str, int]:
         process = self._popen(
             command,
@@ -542,7 +551,7 @@ class HermesWorker:
             encoding="utf-8",
             errors="replace",
         )
-        deadline = time.monotonic() + self.config.max_runtime_seconds
+        deadline = time.monotonic() + runtime_budget_seconds
         next_heartbeat = time.monotonic() + self.config.heartbeat_interval_seconds
         while True:
             # The gateway pump runs on this thread, which owns EventStore's
