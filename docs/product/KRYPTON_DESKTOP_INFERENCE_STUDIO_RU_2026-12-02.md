@@ -261,3 +261,15 @@ The current repository's active execution scope records one physical MI300X (gfx
 AMD's ComfyUI ROCm installation documentation lists MI300X support for ComfyUI 0.18.2 on Linux with ROCm 7.1/7.2, Ubuntu 22.04/24.04 and Python 3.12. The intended placement is therefore laptop UI + Linux MI300X ComfyUI worker. Exact Wan 2.2/LTX-2.5 workflow compatibility remains a smoke-test and evaluation requirement.
 
 Source: https://rocm.docs.amd.com/projects/comfyui/en/docs-26.04/install/comfyui-install.html
+
+
+## 14. Japan-first company and capital operating model
+
+The complete conversation/PR capability registry lives in docs/strategy/KRYPTON_MASTER_IDEA_AND_CAPABILITY_REGISTRY_RU_2026-12-03.md and is tracked by Miniature issue #27. The finance/collateral and regulated-fintech research lives in Studious Pancake docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATERAL_AND_FINTECH_PLAN_RU_2026-12-03.md and issue #727.
+
+Product boundaries:
+- Capital Desk v1 = cap table, runway, grant/credit status, collateral register, lender terms, FX/DSCR and evidence data room.
+- Fund management/custody/solicitation is a separate regulated business; integrate a licensed Japanese/EU manager rather than give the software discretionary access to investor assets.
+- Each collateral class (listed shares, private/unlisted shares, gold, AI/IP, receivables, crypto) gets a separate owner/title, custodian, independent value, haircut, lien and lender acceptance record. No cross-class sum before written lender acceptance.
+- Card layer consumes issuer-approved virtual card tokens and webhook data. LLMs never see PAN/CVV and cannot autonomously top up or transfer money.
+- Agent network privacy uses private overlay networking and controlled static egress; no residential proxy pool, IP rotation, traffic relay or evasion.
