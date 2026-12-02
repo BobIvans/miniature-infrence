@@ -4,6 +4,7 @@ import pytest
 
 from inference_factory.laya.desk import (
     LayaError,
+    _read_git_state,
     _require_loopback_url,
     compile_laya_script,
 )
@@ -116,3 +117,39 @@ def test_function_references_require_matching_catalog_when_supplied():
     payload["tasks"][0]["function_ids"] = ["fn-not-in-index"]
     with pytest.raises(LayaError, match="catalog is required"):
         compile_laya_script(payload, expected_repo_sha=REPO_SHA)
+
+
+def test_rejects_non_hex_expected_sha():
+    with pytest.raises(LayaError, match="full lowercase Git SHA"):
+        compile_laya_script(script(), expected_repo_sha="z" * 40)
+
+
+def test_git_state_binds_to_real_head_and_detects_dirty_worktree(tmp_path):
+    import subprocess
+
+    def git(*args: str) -> str:
+        result = subprocess.run(
+            ["git", "-C", str(tmp_path), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return result.stdout.strip()
+
+    git("init")
+    git("config", "user.email", "laya-test@example.invalid")
+    git("config", "user.name", "Laya Test")
+    source = tmp_path / "README.md"
+    source.write_text("clean\n", encoding="utf-8")
+    git("add", "README.md")
+    git("commit", "-m", "init")
+    expected = git("rev-parse", "HEAD")
+
+    actual, clean = _read_git_state(tmp_path)
+    assert actual == expected
+    assert clean is True
+
+    source.write_text("dirty\n", encoding="utf-8")
+    actual, clean = _read_git_state(tmp_path)
+    assert actual == expected
+    assert clean is False
