@@ -156,7 +156,10 @@ def test_hermes_worker_creates_linked_worktree_and_stores_receipts(
     assert heartbeats == ["hermes-task-1"]
     assert governor.usage.tokens == 150
     assert governor.usage.output_tokens == 50
-    assert (tmp_path / "worktrees" / "hermes-task-1" / ".git").exists()
+    created_worktrees = list((tmp_path / "worktrees").iterdir())
+    assert len(created_worktrees) == 1
+    assert created_worktrees[0].name.startswith("hermes-hermes-task-1-")
+    assert (created_worktrees[0] / ".git").exists()
     patch, patch_meta = store.get_artifact(result.artifact_ids[0])
     receipt, receipt_meta = store.get_artifact(result.artifact_ids[1])
     assert patch.startswith(b"diff --git")
