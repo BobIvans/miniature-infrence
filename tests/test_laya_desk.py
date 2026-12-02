@@ -189,3 +189,32 @@ def test_media_context_rejects_empty_segment_reference():
 
     with pytest.raises(Exception):
         compile_laya_script(payload, expected_repo_sha=REPO_SHA)
+
+
+def test_loopback_provider_redirects_are_rejected_without_following():
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+    from urllib.request import Request
+
+    from inference_factory.laya.desk import _open_local_request
+
+    class RedirectHandler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(302)
+            self.send_header("Location", "https://example.invalid/should-not-be-followed")
+            self.end_headers()
+
+        def log_message(self, fmt, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), RedirectHandler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        request = Request(f"http://127.0.0.1:{server.server_port}/redirect")
+        with pytest.raises(LayaError, match="redirects are forbidden"):
+            _open_local_request(request, timeout=2)
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
