@@ -55,7 +55,8 @@ function renderExecutionState() {
   const rows = [
     ["Инференс", appState.local_inference_configured ? "Локальный endpoint настроен" : "Не настроен"],
     ["Распознавание голоса", appState.local_stt_configured ? "Локальный STT настроен" : "Не настроен"],
-    ["Очередь", appState.queue_enabled ? "Разрешена явным флагом" : "Только dry-run"],
+    ["Рабочее дерево", appState.workspace_clean ? "Чистое · SHA подтверждён" : "Изменено · очередь заблокирована"],
+    ["Очередь", appState.queue_enabled ? "Разрешена явным флагом" : (appState.submit_disabled_reason || "Только dry-run")],
     ["MI300X", "Требуется отдельная квалификация"]
   ];
   $("execution-state").replaceChildren(...rows.map(([title,value]) => {
