@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Laya Desk — Agent Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">MINIATURE INFERENCE · LOCAL WORKSPACE</div>
+      <h1>Laya Desk</h1>
+      <p class="subtitle">Голос → Laya → функции репозитория → проверенный Task DAG</p>
+    </div>
+    <div class="status-stack">
+      <span id="server-status" class="pill neutral">Подключение…</span>
+      <span id="sha-status" class="sha">SHA: —</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы Laya Desk">
+    <button class="tab active" data-tab="studio">Рабочее место</button>
+    <button class="tab" data-tab="functions">Функции репозитория</button>
+    <button class="tab" data-tab="tasks">Задачи и swarm</button>
+  </nav>
+
+  <main>
+    <section id="tab-studio" class="panel active">
+      <div class="layout-two">
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">01 · VOICE INTAKE</div>
+              <h2>Поставь задачу голосом</h2>
+            </div>
+            <span id="voice-state" class="pill neutral">Микрофон выключен</span>
+          </div>
+          <p class="muted">Запись начинается только после нажатия. Аудио отправляется только на настроенный локальный STT endpoint, не сохраняется Laya Desk.</p>
+          <div class="button-row">
+            <button id="record-start" class="button primary">● Начать запись</button>
+            <button id="record-stop" class="button" disabled>■ Стоп и распознать</button>
+          </div>
+          <label for="transcript">Текст команды / результат распознавания</label>
+          <textarea id="transcript" rows="5" placeholder="Например: создай задачу улучшить поиск функций Python, добавь тесты, сначала покажи план и не меняй execution authority."></textarea>
+          <div class="button-row">
+            <button id="draft-plan" class="button primary">Создать Laya-план локальной моделью</button>
+            <span id="voice-hint" class="muted small">Локальная модель/STT могут быть не настроены.</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">02 · LAYA SCRIPT</div>
+              <h2>Проверь сценарий</h2>
+            </div>
+            <span class="pill neutral">laya/v1</span>
+          </div>
+          <p class="muted">Сценарий редактируемый. Модель только предлагает структуру; детерминированный валидатор проверяет SHA, функции, пути, зависимости, бюджеты и тест-команды.</p>
+          <textarea id="script" class="code" rows="19" spellcheck="false" aria-label="Laya JSON script"></textarea>
+          <div class="button-row">
+            <button id="validate-plan" class="button">Проверить сценарий</button>
+            <button id="queue-plan" class="button primary" disabled>Поставить в очередь</button>
+          </div>
+          <div id="validation-result" class="result muted">План ещё не проверен.</div>
+        </section>
+      </div>
+      <section class="card note-card">
+        <div class="eyebrow">03 · EXECUTION BOUNDARY</div>
+        <div id="execution-state" class="execution-grid"></div>
+        <p class="muted small">Очередь сохраняет задачи в существующий EventStore. Она не запускает worker, GPU, cloud instance или paid API. Hermes/MI300X запускается отдельным worker после квалификации железа и явного разрешения владельца.</p>
+      </section>
+    </section>
+
+    <section id="tab-functions" class="panel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">SHA-BOUND FUNCTION CARDS</div>
+          <h2>Функции текущего репозитория</h2>
+        </div>
+        <input id="function-filter" class="filter" placeholder="Поиск по имени, пути, статусу…">
+      </div>
+      <p class="muted">Карточка — индексированная ссылка на символ, а не произвольный исполняемый код. Нажми «Добавить в сценарий», чтобы сослаться на функцию; side effects и зрелость показываются явно.</p>
+      <div id="function-grid" class="function-grid"><div class="empty">Загрузка каталога функций…</div></div>
+    </section>
+
+    <section id="tab-tasks" class="panel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">EXISTING TASK LEDGER</div>
+          <h2>Очередь агентов</h2>
+        </div>
+        <button id="refresh-tasks" class="button">Обновить</button>
+      </div>
+      <div id="task-grid" class="task-grid"><div class="empty">Загрузка задач…</div></div>
+    </section>
+  </main>
+  <footer>
+    <span>Laya Desk · local-only · source-of-truth = Miniature EventStore</span>
+    <span>Нет скрытой записи · нет shell · нет signing/sending · нет auto-merge</span>
+  </footer>
+</body>
+</html>
