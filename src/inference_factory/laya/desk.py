@@ -927,12 +927,36 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                     raise LayaError("unsupported audio content type")
                 audio = self.rfile.read(length)
                 asr_result = _transcribe_local(
-                    self.server.stt_url, self.server.stt_model, audio, content_type
+                    self.server.stt_url,
+                    self.server.stt_model,
+                    audio,
+                    content_type,
+                    filename="voice.webm",
+                    language=self.server.media_language,
                 )
                 transcript = asr_result.get("text")
+                document = transcript_from_asr(
+                    filename="voice.webm",
+                    source_bytes=audio,
+                    asr_result=asr_result,
+                    extractor_revision=self.server.stt_model,
+                )
+                artifact_id = self.server.store.store_artifact(
+                    content=document.model_dump_json(indent=2).encode("utf-8"),
+                    kind="voice_transcript",
+                    meta={
+                        "document_id": document.document_id,
+                        "source_sha256": document.source_sha256,
+                        "extractor": document.extractor,
+                        "source_language": document.source_language,
+                        "raw_media_retained": False,
+                    },
+                )
                 self._send_json(200, {
                     "transcript": transcript,
                     "segments": asr_result.get("segments", []),
+                    "document": document.model_dump(mode="json"),
+                    "artifact_id": artifact_id,
                     "audio_retained": False,
                     "destination": "configured loopback STT only",
                 })
