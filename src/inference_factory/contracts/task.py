@@ -45,6 +45,9 @@ class Task(VersionedModel):
     owner: str = Field(min_length=1, description="Single accountable owner")
     repository_id: str = Field(default="miniature-infrence", min_length=1,
                                description="Allowlisted repository this task may modify")
+    context_repositories: tuple[str, ...] = Field(
+        default=(), description="Additional exact-commit RepoIntel views, including open PR branch aliases"
+    )
     base_commit: str = Field(min_length=7)
     owned_paths: tuple[str, ...] = Field(default=())
     owned_symbols: tuple[str, ...] = Field(default=())
