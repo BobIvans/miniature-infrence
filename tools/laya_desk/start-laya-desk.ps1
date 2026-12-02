@@ -54,6 +54,17 @@ try {
         }
     }
 
+    if ($env:LAYA_MEDIA_LANGUAGE) {
+        if ($env:LAYA_MEDIA_LANGUAGE -notin @("auto", "en", "ru", "lv")) {
+            throw "LAYA_MEDIA_LANGUAGE must be auto, en, ru or lv."
+        }
+        $Arguments += @("--media-language", $env:LAYA_MEDIA_LANGUAGE)
+    }
+
+    if ($env:LAYA_FFMPEG_EXE) {
+        $Arguments += @("--ffmpeg", $env:LAYA_FFMPEG_EXE)
+    }
+
     if ($env:LAYA_ALLOW_SUBMIT -eq "1") {
         $Arguments += "--allow-submit"
         Write-Warning "Queue submission is enabled. It still does not start a worker or GPU."
