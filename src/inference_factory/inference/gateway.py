@@ -1,20 +1,24 @@
-"""Loopback-only OpenAI-compatible gateway for external agent clients.
+"""Loopback OpenAI-compatible gateway for external agent clients.
 
-Hermes talks to this gateway; the gateway routes every model request through
-the canonical Backend and InferenceAdmissionScheduler. It is not a second
-model router, task scheduler or inference queue.
+HTTP handler threads only enqueue/dequeue bytes. All Backend, admission and
+SQLite/EventStore operations run in the calling worker thread via pump_once().
+This preserves EventStore's single-thread SQLite connection contract.
 """
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
+import queue
 import secrets
 import threading
 import time
 import uuid
+from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
+from inference_factory.contracts.budget import BudgetEnvelope
 from inference_factory.inference.admission.scheduler import (
     InferenceAdmissionScheduler,
     InferenceRequest,
@@ -22,8 +26,42 @@ from inference_factory.inference.admission.scheduler import (
 )
 from inference_factory.inference.backends.base import Backend, BackendError
 from inference_factory.inference.backends.types import GenerateRequest, UsageReport
-from inference_factory.contracts.budget import BudgetEnvelope
 from inference_factory.ledger.store import EventStore
+
+_END = object()
+
+
+@dataclass
+class _QueuedRequest:
+    body: dict[str, Any]
+    status: int = 200
+    headers: dict[str, str] = field(default_factory=dict)
+    headers_ready: threading.Event = field(default_factory=threading.Event)
+    chunks: queue.Queue = field(default_factory=queue.Queue)
+    headers_sent: bool = False
+
+    def begin(self, status: int, headers: dict[str, str]) -> None:
+        self.status = status
+        self.headers = headers
+        self.headers_sent = True
+        self.headers_ready.set()
+
+    def write(self, payload: bytes) -> None:
+        self.chunks.put(payload)
+
+    def json(self, status: int, payload: dict[str, Any]) -> None:
+        raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        self.begin(status, {
+            "Content-Type": "application/json",
+            "Content-Length": str(len(raw)),
+            "Cache-Control": "no-store",
+            "Connection": "close",
+        })
+        self.write(raw)
+        self.finish()
+
+    def finish(self) -> None:
+        self.chunks.put(_END)
 
 
 class GatewayError(Exception):
@@ -33,9 +71,11 @@ class GatewayError(Exception):
 class InferenceGateway:
     """Short-lived localhost gateway binding one task/session to one Backend.
 
-    The API token is ephemeral and stays in process memory. Hermes terminal
-    commands use a separate Docker sandbox with no network and no forwarded
-    environment variables; model API calls originate from the host Hermes CLI.
+    Hermes' terminal commands run inside an isolated Docker container with no
+    network and no forwarded environment variables. Hermes model calls run on
+    the host and connect to this temporary loopback endpoint. The worker's main
+    thread pumps requests so its SQLite/EventStore connection is never used by
+    an HTTP handler thread.
     """
 
     def __init__(
@@ -67,6 +107,7 @@ class InferenceGateway:
         self.max_request_bytes = max_request_bytes
         self.task_budget = task_budget
         self._condition = threading.Condition(threading.RLock())
+        self._requests: queue.Queue[_QueuedRequest] = queue.Queue()
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
         self._task_input_tokens = 0
@@ -97,17 +138,19 @@ class InferenceGateway:
             protocol_version = "HTTP/1.1"
 
             def log_message(self, *_args: object) -> None:
-                # Do not log prompts, headers, API tokens or repository content.
+                # Never log prompts, headers, API tokens or repository content.
                 return
 
             def _json(self, status: int, payload: dict[str, Any]) -> None:
-                raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+                raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
                 self.send_response(status)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(raw)))
                 self.send_header("Cache-Control", "no-store")
+                self.send_header("Connection", "close")
                 self.end_headers()
                 self.wfile.write(raw)
+                self.close_connection = True
 
             def do_GET(self) -> None:  # noqa: N802
                 if self.path in ("/health", "/healthz"):
@@ -136,32 +179,86 @@ class InferenceGateway:
                     body = json.loads(self.rfile.read(length).decode("utf-8"))
                     if not isinstance(body, dict):
                         raise GatewayError("request body must be an object")
-                    app._handle_completion(self, body)
                 except (ValueError, UnicodeDecodeError, json.JSONDecodeError, GatewayError) as exc:
                     self._json(400, {"error": {"message": str(exc), "type": "invalid_request_error"}})
-                except Exception:
-                    # Do not return stack traces, host paths or secret-bearing exception text.
-                    self._json(502, {"error": {"message": "inference gateway failed", "type": "server_error"}})
+                    return
+
+                if app._closed:
+                    self._json(503, {"error": {"message": "gateway is closed", "type": "server_error"}})
+                    return
+                pending = _QueuedRequest(body=body)
+                app._requests.put(pending)
+                if not pending.headers_ready.wait(timeout=app.queue_wait_seconds + 60):
+                    self._json(504, {"error": {"message": "gateway request pump timed out", "type": "server_error"}})
+                    return
+                self.send_response(pending.status)
+                for key, value in pending.headers.items():
+                    self.send_header(key, value)
+                self.end_headers()
+                self.close_connection = True
+                while True:
+                    try:
+                        chunk = pending.chunks.get(timeout=app.queue_wait_seconds + 60)
+                    except queue.Empty:
+                        break
+                    if chunk is _END:
+                        break
+                    try:
+                        self.wfile.write(chunk)
+                        self.wfile.flush()
+                    except (BrokenPipeError, ConnectionResetError):
+                        # The owner thread observes cancellation on its next
+                        # write and cancels the upstream generation.
+                        break
 
             def _authorized(self) -> bool:
                 supplied = self.headers.get("Authorization", "")
-                expected = f"Bearer {app.api_token}"
-                import hmac
-                return hmac.compare_digest(supplied, expected)
+                return hmac.compare_digest(supplied, f"Bearer {app.api_token}")
 
         self._server = ThreadingHTTPServer((self.host, self.port), Handler)
         self._server.daemon_threads = True
         self._thread = threading.Thread(
             target=self._server.serve_forever,
-            name=f"inference-gateway-{self.task_id}",
+            name=f"inference-gateway-http-{self.task_id}",
             daemon=True,
         )
         self._thread.start()
+
+    def pump_once(self, timeout_seconds: float = 0.0) -> bool:
+        """Process one queued HTTP request in the calling (EventStore-owner) thread."""
+        if self._closed:
+            return False
+        try:
+            pending = self._requests.get(timeout=max(0.0, timeout_seconds))
+        except queue.Empty:
+            return False
+        try:
+            self._handle_completion(pending, pending.body)
+        except GatewayError as exc:
+            if pending.headers_sent:
+                pending.write(_sse_error(str(exc)))
+                pending.finish()
+            else:
+                pending.json(400, {"error": {"message": str(exc), "type": "invalid_request_error"}})
+        except Exception:
+            if pending.headers_sent:
+                pending.write(_sse_error("inference gateway failed"))
+                pending.finish()
+            else:
+                pending.json(502, {"error": {"message": "inference gateway failed", "type": "server_error"}})
+        return True
 
     def close(self) -> None:
         if self._closed:
             return
         self._closed = True
+        while True:
+            try:
+                pending = self._requests.get_nowait()
+            except queue.Empty:
+                break
+            if not pending.headers_ready.is_set():
+                pending.json(503, {"error": {"message": "gateway closed before request admission", "type": "server_error"}})
         if self._server is not None:
             self._server.shutdown()
             self._server.server_close()
@@ -170,7 +267,7 @@ class InferenceGateway:
             self._thread.join(timeout=3)
             self._thread = None
 
-    def _handle_completion(self, handler: BaseHTTPRequestHandler, body: dict[str, Any]) -> None:
+    def _handle_completion(self, pending: _QueuedRequest, body: dict[str, Any]) -> None:
         model_id = self.backend.capabilities().model_id
         requested_model = str(body.get("model") or model_id)
         if requested_model not in (model_id, "default"):
@@ -191,9 +288,6 @@ class InferenceGateway:
         if requested_output < 1:
             raise GatewayError("max_tokens must be a positive integer")
 
-        # Context length here is an admission estimate only. Actual token usage
-        # comes from the upstream engine's usage chunk and remains UNAVAILABLE
-        # when the engine does not provide it.
         prompt_material = json.dumps(
             {"messages": messages, "tools": tools},
             ensure_ascii=False,
@@ -214,6 +308,9 @@ class InferenceGateway:
         ).encode("utf-8")
         prefix_identity = hashlib.sha256(prefix_source).hexdigest()
         actual_output_cap = self._cap_output(requested_output, estimated_input)
+        priority = body.get("priority", 5)
+        priority = int(priority) if isinstance(priority, int) and not isinstance(priority, bool) else 5
+        priority = min(9, max(0, priority))
         admission_request = InferenceRequest(
             request_id=request_id,
             session_id=session_id,
@@ -222,7 +319,7 @@ class InferenceGateway:
             estimated_uncached_prefill_tokens=estimated_input,
             prefix_cache_identity=prefix_identity,
             max_output_tokens=actual_output_cap,
-            priority=int(body.get("priority", 5)) if str(body.get("priority", 5)).isdigit() else 5,
+            priority=priority,
             profile_id=self.profile_id,
             task_class=task_class,
             worker_role="hermes",
@@ -252,10 +349,10 @@ class InferenceGateway:
         usage: UsageReport | None = None
         try:
             if body.get("stream", True):
-                self._stream_response(handler, generation, request_id, model_id)
+                self._stream_response(pending, generation, request_id, model_id)
                 usage = self.backend.collect_usage(request_id)
             else:
-                usage = self._non_stream_response(handler, generation, request_id, model_id)
+                usage = self._non_stream_response(pending, generation, request_id, model_id)
             if usage is None:
                 usage = self.backend.collect_usage(request_id)
             with self._condition:
@@ -274,8 +371,6 @@ class InferenceGateway:
             if usage is None:
                 usage = self.backend.collect_usage(request_id)
             with self._condition:
-                # The single-writer admission slot must be released even when
-                # Hermes disconnects or the upstream backend fails.
                 self.admission.complete(
                     request_id,
                     usage=usage,
@@ -362,24 +457,24 @@ class InferenceGateway:
 
     def _stream_response(
         self,
-        handler: BaseHTTPRequestHandler,
+        pending: _QueuedRequest,
         request: GenerateRequest,
         request_id: str,
         model_id: str,
     ) -> None:
-        handler.send_response(200)
-        handler.send_header("Content-Type", "text/event-stream; charset=utf-8")
-        handler.send_header("Cache-Control", "no-cache, no-store")
-        handler.send_header("Connection", "keep-alive")
-        handler.end_headers()
+        pending.begin(200, {
+            "Content-Type": "text/event-stream; charset=utf-8",
+            "Cache-Control": "no-cache, no-store",
+            "Connection": "close",
+            "X-Accel-Buffering": "no",
+        })
         response_id = f"chatcmpl-{uuid.uuid4().hex}"
         created = int(time.time())
         finish_reason: str | None = None
 
         def emit(payload: dict[str, Any]) -> None:
             raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
-            handler.wfile.write(f"data: {raw}\n\n".encode("utf-8"))
-            handler.wfile.flush()
+            pending.write(f"data: {raw}\n\n".encode("utf-8"))
 
         try:
             for event in self.backend.generate_stream(request):
@@ -406,21 +501,22 @@ class InferenceGateway:
                     })
                 elif event.type == "error":
                     emit({"error": {"message": event.error or "upstream cancelled", "type": "server_error"}})
-                    return
+                    break
             if finish_reason is None:
                 emit(_chat_chunk(response_id, created, model_id, {}, "stop"))
-            handler.wfile.write(b"data: [DONE]\n\n")
-            handler.wfile.flush()
-        except (BrokenPipeError, ConnectionResetError):
-            self.backend.cancel(request_id)
-            raise
+            pending.write(b"data: [DONE]\n\n")
         except BackendError:
             self.backend.cancel(request_id)
-            raise
+            if pending.headers_sent:
+                pending.write(_sse_error("upstream generation failed"))
+            else:
+                raise
+        finally:
+            pending.finish()
 
     def _non_stream_response(
         self,
-        handler: BaseHTTPRequestHandler,
+        pending: _QueuedRequest,
         request: GenerateRequest,
         request_id: str,
         model_id: str,
@@ -448,8 +544,6 @@ class InferenceGateway:
                         entry["function"]["arguments"] += str(function["arguments"])
             elif event.type == "finish":
                 finish_reason = event.finish_reason or finish_reason
-            elif event.type == "usage":
-                pass
             elif event.type == "error":
                 raise BackendError(event.error or "upstream generation cancelled")
         usage = self.backend.collect_usage(request_id)
@@ -467,13 +561,24 @@ class InferenceGateway:
         if usage is not None and usage.measured:
             payload["usage"] = _openai_usage(usage)
         raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        handler.send_response(200)
-        handler.send_header("Content-Type", "application/json")
-        handler.send_header("Content-Length", str(len(raw)))
-        handler.send_header("Cache-Control", "no-store")
-        handler.end_headers()
-        handler.wfile.write(raw)
+        pending.begin(200, {
+            "Content-Type": "application/json",
+            "Content-Length": str(len(raw)),
+            "Cache-Control": "no-store",
+            "Connection": "close",
+        })
+        pending.write(raw)
+        pending.finish()
         return usage
+
+
+def _sse_error(message: str) -> bytes:
+    return (
+        "data: " + json.dumps(
+            {"error": {"message": message, "type": "server_error"}},
+            separators=(",", ":"),
+        ) + "\n\n"
+    ).encode("utf-8")
 
 
 def _chat_chunk(
