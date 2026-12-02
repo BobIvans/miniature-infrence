@@ -45,6 +45,10 @@ from inference_factory.laya.finance_demo import (
     JpyPaperScenario,
     simulate_jpy_paper_scenario,
 )
+from inference_factory.laya.music import (
+    SongDraftRequest,
+    generate_original_song_draft,
+)
 from inference_factory.laya.media import (
     MAX_TRANSCRIPT_CHARS,
     SUPPORTED_MEDIA_SUFFIXES,
@@ -917,6 +921,41 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                     "raw_media_retained": False,
                     "segment_count": len(document.segments),
                     "timing_status": document.timing_status,
+                })
+                return
+
+            if path == "/api/music/draft":
+                if self.server.inference_url is None:
+                    raise LayaError("local inference endpoint is not configured")
+                payload = self._read_json()
+                raw_request = payload.get("request")
+                if not isinstance(raw_request, dict):
+                    raise LayaError("request must be a JSON object")
+                try:
+                    spec = SongDraftRequest.model_validate(raw_request)
+                    draft = generate_original_song_draft(
+                        spec,
+                        inference_url=self.server.inference_url,
+                        model=self.server.inference_model,
+                    )
+                except (PydanticValidationError, ValueError) as exc:
+                    raise LayaError(f"song draft failed: {exc}") from exc
+                artifact_content = draft.model_dump_json(indent=2).encode("utf-8")
+                artifact_id = self.server.store.store_artifact(
+                    content=artifact_content,
+                    kind="original_song_text_draft",
+                    meta={
+                        "language": draft.language,
+                        "audio_render_status": draft.audio_render_status,
+                        "publication_status": draft.publication_status,
+                        "source": "local_inference",
+                    },
+                )
+                self._send_json(200, {
+                    "draft": draft.model_dump(mode="json"),
+                    "artifact_id": artifact_id,
+                    "audio_rendered": False,
+                    "published": False,
                 })
                 return
 
