@@ -69,6 +69,7 @@ class InferenceGateway:
         self._condition = threading.Condition(threading.RLock())
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
+        self._task_input_tokens = 0
         self._task_output_tokens = 0
         self._task_usage_unknown = False
         self._closed = False
@@ -212,7 +213,7 @@ class InferenceGateway:
             sort_keys=True,
         ).encode("utf-8")
         prefix_identity = hashlib.sha256(prefix_source).hexdigest()
-        actual_output_cap = self._cap_output(requested_output)
+        actual_output_cap = self._cap_output(requested_output, estimated_input)
         admission_request = InferenceRequest(
             request_id=request_id,
             session_id=session_id,
@@ -257,10 +258,17 @@ class InferenceGateway:
                 usage = self._non_stream_response(handler, generation, request_id, model_id)
             if usage is None:
                 usage = self.backend.collect_usage(request_id)
-            if usage is not None and usage.measured and usage.output_tokens is not None:
+            if usage is not None and usage.measured:
                 with self._condition:
-                    self._task_output_tokens += usage.output_tokens
-            elif self._has_output_cap():
+                    if usage.input_tokens is not None:
+                        self._task_input_tokens += usage.input_tokens
+                    if usage.output_tokens is not None:
+                        self._task_output_tokens += usage.output_tokens
+                    if self._has_token_cap() and (
+                        usage.input_tokens is None or usage.output_tokens is None
+                    ):
+                        self._task_usage_unknown = True
+            elif self._has_token_cap():
                 with self._condition:
                     self._task_usage_unknown = True
         except Exception:
@@ -281,22 +289,45 @@ class InferenceGateway:
                 )
                 self._condition.notify_all()
 
-    def _cap_output(self, requested: int) -> int:
-        budget = getattr(self, "task_budget", None)
-        limit = getattr(budget, "max_output_tokens", None) if budget is not None else None
+    def _cap_output(self, requested: int, estimated_input: int) -> int:
+        budget = self.task_budget
+        if budget is None:
+            return requested
         with self._condition:
-            if limit is None:
-                return requested
-            if self._task_usage_unknown:
-                raise GatewayError("output-token budget cannot be enforced: prior usage was unavailable")
-            remaining = int(limit) - self._task_output_tokens
-            if remaining <= 0:
-                raise GatewayError("task output-token budget exhausted")
-            return min(requested, remaining)
+            if self._task_usage_unknown and self._has_token_cap():
+                raise GatewayError(
+                    "task token budget cannot be enforced: prior engine usage was unavailable"
+                )
+            caps = [requested]
+            if budget.max_output_tokens is not None:
+                remaining_output = budget.max_output_tokens - self._task_output_tokens
+                if remaining_output <= 0:
+                    raise GatewayError("task output-token budget exhausted")
+                caps.append(remaining_output)
+            if budget.max_input_tokens is not None:
+                remaining_input = budget.max_input_tokens - self._task_input_tokens
+                if estimated_input > remaining_input:
+                    raise GatewayError("estimated input exceeds remaining task input-token budget")
+            if budget.max_tokens is not None:
+                remaining_total = budget.max_tokens - self._task_input_tokens - self._task_output_tokens
+                if remaining_total <= estimated_input:
+                    raise GatewayError("task total-token budget cannot fit the next request")
+                caps.append(remaining_total - estimated_input)
+            actual = min(caps)
+            if actual < 1:
+                raise GatewayError("task token budget exhausted")
+            return actual
 
-    def _has_output_cap(self) -> bool:
-        budget = getattr(self, "task_budget", None)
-        return bool(budget is not None and budget.max_output_tokens is not None)
+    def _has_token_cap(self) -> bool:
+        budget = self.task_budget
+        return bool(
+            budget is not None
+            and (
+                budget.max_tokens is not None
+                or budget.max_input_tokens is not None
+                or budget.max_output_tokens is not None
+            )
+        )
 
     def _await_admission(self, request: InferenceRequest) -> None:
         deadline = time.monotonic() + self.queue_wait_seconds
