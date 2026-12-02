@@ -747,3 +747,11 @@ Implementation contract: docs/media/MULTI_SESSION_VIDEO_CAPTURE_AND_GENERATION_E
 - Parallel agent work is recorded per task/session with visible capture indicator, individual permission, expiry, pause/stop, manifest and SHA-256. Capture defaults OFF.
 - No all-screen hidden recorder, no third-party recording without consent, no residential proxy network, no account/quota bypass, no autonomous publishing.
 - Large video models require a verified accelerator endpoint; the current laptop is the local editor/control plane, not presumed to have enough GPU capacity.
+
+
+### 16.1 AMD ComfyUI / MI300X support
+
+AMD's official ROCm installation page lists MI300X for ComfyUI 0.18.2 on Linux (ROCm 7.1/7.2, Ubuntu 22.04/24.04, Python 3.12). The approved design is a local Antigravity/OBS/FFmpeg desktop client with a separately pinned Linux MI300X ComfyUI worker. This establishes a supported platform candidate, not an independently tested Wan/LTX workflow.
+
+Active campaign accounting remains one physical MI300X and the $100 AMD Developer Cloud credit already recorded in Miniature main. The separate $10,000 AMD AI Startup Program application must not be double-counted as awarded compute.
+Source: https://rocm.docs.amd.com/projects/comfyui/en/docs-26.04/install/comfyui-install.html
