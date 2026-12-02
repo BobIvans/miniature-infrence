@@ -44,7 +44,9 @@ class Worker(Protocol):
     capability: WorkerCapability
 
     def execute(
-        self, task: Task, lease: Lease, *, repo_sha: str, halt_check: "callable" | None = None
+        self, task: Task, lease: Lease, *, repo_sha: str,
+        halt_check: Callable[[], bool] | None = None,
+        heartbeat_fn: Callable[[], Lease] | None = None,
     ) -> AttemptResult: ...
 
     def heartbeat(self, lease: Lease) -> Lease: ...
