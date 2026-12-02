@@ -83,6 +83,8 @@ class LayaError(ValueError):
 
 
 class _RejectLocalRedirect(HTTPRedirectHandler):
+    handler_order = 1
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise LayaError("redirects are forbidden for loopback-only provider calls")
 
