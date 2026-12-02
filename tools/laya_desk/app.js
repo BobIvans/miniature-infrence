@@ -1,0 +1,202 @@
+const $ = (id) => document.getElementById(id);
+let appState = null;
+let functionCards = [];
+let recorder = null;
+let mediaStream = null;
+let recordedChunks = [];
+let validated = false;
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {cache:"no-store", ...options});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+  return data;
+}
+function jsonBody(value) {
+  return {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(value)};
+}
+function showResult(message, kind = "") {
+  const node = $("validation-result");
+  node.textContent = message;
+  node.className = "result " + kind;
+}
+function scriptValue() {
+  try { return JSON.parse($("script").value); }
+  catch (error) { throw new Error("Laya JSON: " + error.message); }
+}
+function sampleScript(sha) {
+  return {
+    schema_version:"laya/v1",
+    goal_id:"laya-local-first-task",
+    title:"Новая проверяемая задача",
+    accountable_owner:"user",
+    repo_sha:sha,
+    budget:{max_tokens:8000,max_output_tokens:3000,max_tool_calls:0,max_runtime_minutes:45,max_cost_usd:0,max_fanout:2,max_depth:2,reserved_tokens:1000},
+    acceptance_criteria:["Изменение ограничено заявленными файлами","Фокусированные тесты проходят"],
+    tasks:[{
+      task_id:"laya-task-001",
+      title:"Реализовать согласованное изменение",
+      owner:"user",
+      owned_paths:["src/inference_factory/laya/"],
+      depends_on:[],
+      acceptance_command:"python -m pytest -q tests/test_laya_desk.py",
+      function_ids:[],
+      budget:{max_tokens:4000,max_output_tokens:1500,max_runtime_minutes:30,max_fanout:1,max_depth:1}
+    }]
+  };
+}
+function setTab(name) {
+  document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button.dataset.tab === name));
+  document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === "tab-" + name));
+}
+document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => setTab(button.dataset.tab)));
+
+function renderExecutionState() {
+  const rows = [
+    ["Инференс", appState.local_inference_configured ? "Локальный endpoint настроен" : "Не настроен"],
+    ["Распознавание голоса", appState.local_stt_configured ? "Локальный STT настроен" : "Не настроен"],
+    ["Очередь", appState.queue_enabled ? "Разрешена явным флагом" : "Только dry-run"],
+    ["MI300X", "Требуется отдельная квалификация"]
+  ];
+  $("execution-state").replaceChildren(...rows.map(([title,value]) => {
+    const item = document.createElement("div"); item.className = "exec-item";
+    const strong = document.createElement("strong"); strong.textContent = title;
+    const span = document.createElement("span"); span.textContent = value;
+    item.append(strong,span); return item;
+  }));
+  $("voice-hint").textContent = appState.local_stt_configured
+    ? "Запись передаётся только локальному STT."
+    : "Настрой --stt-url на локальный Whisper endpoint для голосового ввода.";
+  $("draft-plan").disabled = !appState.local_inference_configured;
+  $("queue-plan").disabled = !appState.queue_enabled || !validated;
+  $("server-status").textContent = "LOCAL · " + (appState.queue_enabled ? "QUEUE ON" : "DRY RUN");
+  $("server-status").className = "pill " + (appState.queue_enabled ? "warn" : "good");
+  $("sha-status").textContent = "SHA: " + appState.repo_sha;
+}
+function renderFunctions(filter = "") {
+  const query = filter.toLowerCase();
+  const root = $("function-grid");
+  const matches = functionCards.filter(card => (card.qualified_name + " " + card.path + " " + card.evidence_status).toLowerCase().includes(query));
+  root.replaceChildren();
+  if (!matches.length) { root.textContent = "Функции не найдены в SHA-bound каталоге."; root.className="empty"; return; }
+  root.className = "function-grid";
+  for (const card of matches) {
+    const item = document.createElement("article"); item.className="function-card";
+    const title = document.createElement("h3"); title.textContent=card.qualified_name;
+    const meta = document.createElement("div"); meta.className="meta"; meta.textContent=card.path + " · " + card.evidence_status + " · " + card.composition_status;
+    const signature = document.createElement("code"); signature.className="signature"; signature.textContent=card.signature;
+    const effects = document.createElement("div"); effects.className="meta"; effects.textContent="Side effects: " + card.side_effects.join(", ");
+    const status = document.createElement("span"); status.className="pill " + (card.callable_candidate ? "good" : "neutral");
+    status.textContent=card.callable_candidate ? "runtime verified candidate" : "reference / review";
+    const add = document.createElement("button"); add.className="button"; add.textContent="Добавить ID в Laya";
+    add.addEventListener("click", () => addFunction(card.symbol_id));
+    item.append(title,meta,signature,effects,status,document.createElement("br"),add);
+    root.append(item);
+  }
+}
+function addFunction(symbolId) {
+  try {
+    const script = scriptValue();
+    if (!script.tasks?.length) throw new Error("Сначала добавь task в Laya script.");
+    const refs = new Set(script.tasks[0].function_ids || []);
+    refs.add(symbolId); script.tasks[0].function_ids = [...refs];
+    $("script").value = JSON.stringify(script,null,2); validated=false;
+    $("queue-plan").disabled=true;
+    showResult("Function ID добавлен. Повтори проверку сценария.");
+    setTab("studio");
+  } catch (error) { showResult(error.message,"bad"); }
+}
+function renderTasks(tasks) {
+  const root=$("task-grid"); root.replaceChildren();
+  if (!tasks.length) { root.textContent="Очередь пока пуста."; root.className="empty"; return; }
+  root.className="task-grid";
+  for (const task of tasks) {
+    const item=document.createElement("article"); item.className="task-card";
+    const title=document.createElement("h3"); title.textContent=task.task_id;
+    const meta=document.createElement("div"); meta.className="meta"; meta.textContent=task.status+" · "+task.goal_id;
+    const updated=document.createElement("p"); updated.className="muted small"; updated.textContent="Обновлено: "+(task.updated_at_unix ?? "—");
+    item.append(title,meta,updated); root.append(item);
+  }
+}
+async function refreshTasks() {
+  try { const data=await api("/api/tasks"); renderTasks(data.tasks || []); }
+  catch(error) { $("task-grid").textContent=error.message; }
+}
+async function validatePlan() {
+  validated=false; $("queue-plan").disabled=true;
+  const script=scriptValue();
+  const result=await api("/api/laya/validate",jsonBody({script}));
+  validated=true;
+  $("queue-plan").disabled=!appState.queue_enabled;
+  const names=Object.keys(result.report.function_references || {}).length;
+  showResult("Проверено: "+result.report.task_count+" task(s), "+names+" function reference(s). SHA совпадает. План ещё не исполнялся.","good");
+}
+$("validate-plan").addEventListener("click", async () => {
+  try { await validatePlan(); } catch(error) { showResult(error.message,"bad"); }
+});
+$("queue-plan").addEventListener("click", async () => {
+  try {
+    if (!validated) await validatePlan();
+    if (!window.confirm("Добавить проверенные задачи в локальную очередь? Это НЕ запускает GPU или worker.")) return;
+    const result=await api("/api/laya/submit",jsonBody({script:scriptValue()}));
+    showResult("В очереди: "+result.task_ids.join(", ")+" · QUEUED_NOT_EXECUTED","good");
+    await refreshTasks(); setTab("tasks");
+  } catch(error) { showResult(error.message,"bad"); }
+});
+$("draft-plan").addEventListener("click", async () => {
+  try {
+    const transcript=$("transcript").value.trim();
+    if (!transcript) throw new Error("Сначала введи или распознай голосовую команду.");
+    const result=await api("/api/laya/draft",jsonBody({transcript}));
+    $("script").value=JSON.stringify(result.script,null,2);
+    validated=false; $("queue-plan").disabled=true;
+    showResult("Черновик создан локальной моделью. Проверь текст, пути и budget; затем нажми «Проверить сценарий».", "good");
+  } catch(error) { showResult(error.message,"bad"); }
+});
+$("function-filter").addEventListener("input",event=>renderFunctions(event.target.value));
+$("refresh-tasks").addEventListener("click",refreshTasks);
+
+$("record-start").addEventListener("click",async()=>{
+  try{
+    if(!appState.local_stt_configured) throw new Error("Локальный STT не настроен.");
+    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error("Этот Chrome не поддерживает локальную запись MediaRecorder.");
+    mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recordedChunks=[];
+    recorder=new MediaRecorder(mediaStream);
+    recorder.ondataavailable=event=>{if(event.data.size)recordedChunks.push(event.data);};
+    recorder.onstop=async()=>{
+      try{
+        const blob=new Blob(recordedChunks,{type:recorder.mimeType || "audio/webm"});
+        if(blob.size>20*1024*1024) throw new Error("Запись больше лимита 20 MB.");
+        $("voice-state").textContent="Распознавание локально…";
+        const response=await fetch("/api/voice/transcribe",{method:"POST",headers:{"Content-Type":blob.type || "audio/webm"},body:blob});
+        const data=await response.json(); if(!response.ok) throw new Error(data.error || "STT error");
+        $("transcript").value=data.transcript;
+        $("voice-state").textContent="Готово · аудио не сохранено";
+      }catch(error){$("voice-state").textContent=error.message;}
+      finally{mediaStream?.getTracks().forEach(track=>track.stop());mediaStream=null;recordedChunks=[];}
+    };
+    recorder.start();
+    $("voice-state").textContent="● ИДЁТ ЗАПИСЬ · нажми Стоп";
+    $("record-start").disabled=true;$("record-stop").disabled=false;
+    window.layaRecordingTimeout=window.setTimeout(()=>stopRecording(),120000);
+  }catch(error){$("voice-state").textContent=error.message;mediaStream?.getTracks().forEach(track=>track.stop());}
+});
+function stopRecording(){
+  if(window.layaRecordingTimeout) clearTimeout(window.layaRecordingTimeout);
+  if(recorder && recorder.state!=="inactive") recorder.stop();
+  $("record-start").disabled=false;$("record-stop").disabled=true;
+}
+$("record-stop").addEventListener("click",stopRecording);
+
+async function init(){
+  try{
+    appState=await api("/api/state");
+    functionCards=(await api("/api/functions")).cards || [];
+    renderExecutionState();
+    $("script").value=JSON.stringify(sampleScript(appState.repo_sha),null,2);
+    renderFunctions(); await refreshTasks();
+    window.setInterval(refreshTasks,5000);
+  }catch(error){$("server-status").textContent="OFFLINE";$("server-status").className="pill warn";showResult(error.message,"bad");}
+}
+init();
