@@ -91,12 +91,14 @@ From the repository root in PowerShell:
 ~~~powershell
 $PY = if (Test-Path .venv\Scripts\python.exe) { ".venv\Scripts\python.exe" } else { "python" }
 $SHA = (git rev-parse HEAD).Trim()
-$CAT = ".cache\functions-$SHA.json"
+$DIR = "artifacts\laya-desk"
+New-Item -ItemType Directory -Force $DIR | Out-Null
+$CAT = "$DIR\functions-$SHA.json"
 
 & $PY -m inference_factory.cli.main functions build --repo-root . --repo-sha $SHA --out $CAT
 if ($LASTEXITCODE -ne 0) { throw "Function catalog build failed" }
 
-& $PY -m inference_factory.laya.desk --repo-root . --repo-sha $SHA --catalog $CAT --db .cache\laya-desk.sqlite3 --inference-url http://127.0.0.1:8000/v1 --inference-model local-coder --stt-url http://127.0.0.1:8001/v1/audio/transcriptions --stt-model whisper --open-browser
+& $PY -m inference_factory.laya.desk --repo-root . --repo-sha $SHA --catalog $CAT --db "$DIR\laya-desk.sqlite3" --inference-url http://127.0.0.1:8000/v1 --inference-model local-coder --stt-url http://127.0.0.1:8001/v1/audio/transcriptions --stt-model whisper --open-browser
 ~~~
 
 The inference and STT endpoints in the example must already be running locally. Laya Desk does not launch a server, rent GPU hardware, download a model, or make a paid provider call.
