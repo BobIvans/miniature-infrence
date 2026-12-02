@@ -323,6 +323,7 @@ $("record-start").addEventListener("click",async()=>{
         const response=await fetch("/api/voice/transcribe",{method:"POST",headers:{"Content-Type":blob.type || "audio/webm"},body:blob});
         const data=await response.json(); if(!response.ok) throw new Error(data.error || "STT error");
         $("transcript").value=data.transcript;
+        if(data.document) renderMediaDocument(data.document,data.artifact_id);
         $("voice-state").textContent="Готово · аудио не сохранено";
       }catch(error){$("voice-state").textContent=error.message;}
       finally{mediaStream?.getTracks().forEach(track=>track.stop());mediaStream=null;recordedChunks=[];}
