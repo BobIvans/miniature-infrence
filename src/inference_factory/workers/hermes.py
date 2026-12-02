@@ -305,7 +305,7 @@ class HermesWorker:
                         "--model", self.config.inference_model_id,
                     ]
                     stdout, stderr, exit_code = self._run_hermes(
-                        command, env, heartbeat_fn, halt_check
+                        command, env, gateway, heartbeat_fn, halt_check
                     )
                     if exit_code != 0:
                         raise WorkerError(
@@ -500,6 +500,7 @@ class HermesWorker:
         self,
         command: list[str],
         env: dict[str, str],
+        gateway: InferenceGateway,
         heartbeat_fn: Callable[[], Lease] | None,
         halt_check: Callable[[], bool] | None,
     ) -> tuple[str, str, int]:
@@ -513,13 +514,18 @@ class HermesWorker:
             errors="replace",
         )
         deadline = time.monotonic() + self.config.max_runtime_seconds
+        next_heartbeat = time.monotonic() + self.config.heartbeat_interval_seconds
         while True:
+            # The gateway pump runs on this thread, which owns EventStore's
+            # SQLite connection. HTTP handler threads only queue request bytes.
+            gateway.pump_once(timeout_seconds=0.05)
             try:
-                stdout, stderr = process.communicate(
-                    timeout=self.config.heartbeat_interval_seconds
-                )
+                stdout, stderr = process.communicate(timeout=0.05)
+                while gateway.pump_once(timeout_seconds=0):
+                    pass
                 return stdout, stderr, int(process.returncode or 0)
             except subprocess.TimeoutExpired:
+                now = time.monotonic()
                 if halt_check is not None and halt_check():
                     process.terminate()
                     try:
@@ -528,7 +534,7 @@ class HermesWorker:
                         process.kill()
                         process.communicate()
                     raise WorkerError("Hermes process terminated by out-of-band halt")
-                if time.monotonic() >= deadline:
+                if now >= deadline:
                     process.terminate()
                     try:
                         process.communicate(timeout=5)
@@ -536,8 +542,9 @@ class HermesWorker:
                         process.kill()
                         process.communicate()
                     raise WorkerError("Hermes exceeded configured runtime budget")
-                if heartbeat_fn is not None:
+                if heartbeat_fn is not None and now >= next_heartbeat:
                     heartbeat_fn()
+                    next_heartbeat = now + self.config.heartbeat_interval_seconds
 
     def _collect_gateway_usage(self, task_id: str, budget) -> tuple[dict[str, int], bool]:
         rows = self.store.events_by_type("inference_admission_release", limit=10_000)
