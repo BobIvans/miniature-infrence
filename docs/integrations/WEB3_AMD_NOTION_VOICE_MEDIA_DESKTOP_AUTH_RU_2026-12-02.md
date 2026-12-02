@@ -607,3 +607,8 @@ No experiment:
 - written legal classification for US payment/crypto activity before funds are handled.
 
 The first US product should be B2B developer automation or research/security tooling, not a simultaneous launch of adult media, wallet custody and a speculative flashloan product.
+
+
+## Capital efficiency and lender evidence
+
+The technical cost/evidence contract for funding readiness is maintained separately at `docs/finance/CAPITAL_EFFICIENCY_AND_INFERENCE_UNIT_ECONOMICS_RU_2026-12-02.md`. It reuses the canonical benchmark contract, 300M token budget playbook, inference goodput workstreams and task ledger; it does not create another usage ledger or scheduler. Studious Pancake PR #724 owns the company-level funding ladder, grant eligibility, debt comparison and lender data-room plan. No AI Factory allocation, grant application, provider account, GPU VM or credit is requested or activated here.
