@@ -86,8 +86,8 @@ function renderFunctions(filter = "") {
     const meta = document.createElement("div"); meta.className="meta"; meta.textContent=card.path + " · " + card.evidence_status + " · " + card.composition_status;
     const signature = document.createElement("code"); signature.className="signature"; signature.textContent=card.signature;
     const effects = document.createElement("div"); effects.className="meta"; effects.textContent="Side effects: " + card.side_effects.join(", ");
-    const status = document.createElement("span"); status.className="pill " + (card.callable_candidate ? "good" : "neutral");
-    status.textContent=card.callable_candidate ? "runtime verified candidate" : "reference / review";
+    const status = document.createElement("span"); status.className="pill " + (card.read_only_candidate ? "good" : "neutral");
+    status.textContent=card.read_only_candidate ? "runtime verified candidate" : "reference / review";
     const add = document.createElement("button"); add.className="button"; add.textContent="Добавить ID в Laya";
     add.addEventListener("click", () => addFunction(card.symbol_id));
     item.append(title,meta,signature,effects,status,document.createElement("br"),add);
