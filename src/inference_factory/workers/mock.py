@@ -7,6 +7,7 @@ so fault tests exercise the real control plane, not fabricated success.
 
 from __future__ import annotations
 
+from typing import Callable
 import itertools
 
 from inference_factory.contracts.lease import Lease
@@ -50,7 +51,7 @@ class MockWorker:
         self.fail_note = fail_note
 
     def execute(
-        self, task: Task, lease: Lease, *, repo_sha: str, halt_check=None
+        self, task: Task, lease: Lease, *, repo_sha: str, halt_check=None, heartbeat_fn: Callable[[], Lease] | None = None
     ) -> AttemptResult:
         if halt_check is not None and halt_check():
             raise WorkerError("halted: out-of-band halt active")
