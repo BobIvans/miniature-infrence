@@ -140,3 +140,58 @@ No worker is started by this server. No GPU is rented or provisioned. Exact 30M 
 The focused tests cover script compilation to existing contracts, stale SHA rejection, unsafe/protected path rejection, shell-operator and unallowlisted command rejection, overlapping file ownership, local-only inference/STT URLs and the requirement for a matching function catalog when function IDs are used.
 
 No live model, microphone, STT provider, GPU or network endpoint is used by tests.
+
+
+## 8. Импорт выбранного видео/аудио и перевод конца записи
+
+Во вкладке «Рабочее место» можно выбрать локальный MP4/MOV/MKV/AVI/MPEG, audio file, WEBM или уже готовый TXT/SRT/VTT.
+
+- Видео: FFmpeg из локального PATH извлекает mono 16 kHz audio; локальный ASR endpoint возвращает transcript и, когда поддерживает, timed segments.
+- SRT/VTT: оригинальные временные интервалы сохраняются как milliseconds. TXT: timestamps явно помечаются unavailable, а не придумываются.
+- Каждый transcript document хранит source SHA-256, extractor/model revision, filename, language hint, segment IDs и status.
+- Пользователь выбирает последние 1–100 сегментов и переводит их на русский локальной моделью. Translation хранится отдельным полем, original source text и timecodes не меняются.
+- Кнопка «Вставить конец транскрипта в Laya» добавляет выбранные segment IDs и source hash в `media_context`. Модель получает только выделенный хвост; transcript остаётся untrusted input.
+- Оригинальные аудио/видео байты обрабатываются в памяти / temporary directory и не сохраняются EventStore. В EventStore остаётся производный transcript artifact; это всё ещё пользовательский текст, подлежащий retention/deletion policy.
+- Upload limits: 200 MB per selected media; extracted audio max 80 MB; voice dictation 20 MB; transcription max 240 seconds HTTP timeout. FFmpeg subprocess has 300 second timeout.
+- For a WebM video container FFmpeg extracts audio when browser reports video/webm. An audio/webm dictation goes directly to ASR.
+
+Это аудио/транскрипт pipeline. Видеоряд, экранные клики и последовательность действий UI из картинки пока не извлекаются. Для обучения по демонстрации понадобится отдельный visible Teach session: screen frames + DOM/accessibility snapshots + user-reviewed semantic actions + expected postconditions. Нельзя воспроизводить экранную запись как blind mouse coordinates.
+
+## 9. JPY/EUR/USD и оригинальная песня — demo panels
+
+Новая вкладка «Капитал / музыка» содержит:
+
+- `POST /api/finance/jpy-paper`: чистая Decimal-модель JPY principal, interest, FX in/out spread, user-supplied asset return, purchase/sale fees, debt repayment и break-even asset return. EUR/USD spot values и asset return вводятся вручную. Результат и assumptions сохраняются как immutable artifact.
+- `POST /api/music/draft`: локальная LLM создаёт новый текст песни, структуру, темп и production brief; сохраняется в EventStore. Audio rendering = NOT_RUN, publication = DRAFT_ONLY.
+
+Для локального видео/голоса/перевода/песни задайте только локальные endpoints в PowerShell. Если ASR и text model используют один MI300X, их нагрузка делит память/время GPU и должна измеряться; пример ports в runbook — placeholders, а не утверждение, что сервер уже запущен.
+
+Финансовый модуль — paper only: он не является кредитным брокером, не подаёт заявку, не обменивает валюту, не покупает активы, не подключает банк/брокера/CEX, не открывает wallet. DEX и flashloan отсутствуют. Любое будущее размещение реального заказа должно принадлежать отдельному лицензированному provider adapter с отдельным authority/approval contract.
+
+Детальный финансовый scope и источники: `docs/laya/JP_YEN_AND_AI_STUDIO_DEMO_RU_2026-12-03.md`. Примеры: `examples/laya/jpy_funding_paper_demo.example.json` и `examples/laya/original_song_brief.example.json`.
+
+## 10. Установка локального FFmpeg и запуск
+
+FFmpeg должен быть установлен отдельно и доступен в PATH. Если executable имеет другое имя/путь, передайте `--ffmpeg C:\\path\\to\\ffmpeg.exe`. Параметр `--media-language` может быть `auto`, `en`, `ru` или `lv`; выбор в UI применяется для конкретного файла.
+
+Пример endpoints:
+
+~~~powershell
+$env:LAYA_INFERENCE_URL = "http://127.0.0.1:8000/v1"
+$env:LAYA_INFERENCE_MODEL = "local-coder"
+$env:LAYA_STT_URL = "http://127.0.0.1:8001/v1/audio/transcriptions"
+$env:LAYA_STT_MODEL = "whisper"
+$env:LAYA_MEDIA_LANGUAGE = "auto"
+$env:LAYA_FFMPEG_EXE = "ffmpeg"
+.\\tools\\laya_desk\\start-laya-desk.ps1
+~~~
+
+Both inference and STT must actually be served by the user's local hardware / approved local tunnel. Laya Desk disables OS proxies and HTTP redirects for these calls. No cloud API fallback is implemented.
+
+## 11. Проверки
+
+~~~
+& $PY -m pytest -q tests/test_laya_desk.py tests/test_laya_media.py tests/test_laya_finance_demo.py tests/test_laya_music.py
+~~~
+
+This test command still needs to run on the branch/CI before the PR may be considered verified.
