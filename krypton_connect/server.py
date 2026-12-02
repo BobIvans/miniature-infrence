@@ -4,7 +4,12 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
 from decimal import Decimal, InvalidOperation
+from urllib.request import HTTPRedirectHandler
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -13,6 +18,110 @@ from .core import MAX_SUMMARY_CHARS, PLANS, calculate_unit_economics, economics_
 
 WEB = Path(__file__).parent / "web"
 MAX_BODY = 256_000
+MAX_LAYA_RESPONSE = 1_000_000
+LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+class LayaBridgeError(RuntimeError):
+    """Safe, user-facing error raised by the optional local Laya Desk bridge."""
+
+    def __init__(self, status_code: int, message: str) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
+
+class _RejectLayaRedirect(HTTPRedirectHandler):
+    handler_order = 1
+
+    def redirect_request(self, req, fp, code, msg, headers, new_url):
+        raise LayaBridgeError(502, "Laya Desk redirects are forbidden.")
+
+
+def validate_laya_base_url(value: str) -> str:
+    """Accept only an explicit HTTP loopback origin; never a remote provider URL."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Laya URL must be an explicit loopback HTTP URL.")
+    parsed = urllib.parse.urlsplit(value.strip())
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("Laya URL contains an invalid port.") from exc
+    if (
+        parsed.scheme != "http"
+        or parsed.hostname not in LOCAL_HOSTS
+        or port is None
+        or not 1024 <= port <= 65535
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.path not in ("", "/")
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise ValueError(
+            "Laya URL must be http://127.0.0.1:<port>, localhost or [::1], "
+            "without credentials, path, query or fragment."
+        )
+    return value.strip().rstrip("/")
+
+
+def call_laya_draft(
+    base_url: str,
+    transcript: str,
+    media_context: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Forward user-selected text to Laya's validated, draft-only endpoint."""
+    endpoint = validate_laya_base_url(base_url) + "/api/laya/draft"
+    if not isinstance(transcript, str) or not transcript.strip() or len(transcript) > 6000:
+        raise ValueError("AI request must contain 1..6000 characters.")
+    if media_context is not None and not isinstance(media_context, dict):
+        raise ValueError("media_context must be a JSON object.")
+    payload: dict[str, Any] = {"transcript": transcript.strip()}
+    if media_context is not None:
+        payload["media_context"] = media_context
+    request = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        method="POST",
+    )
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _RejectLayaRedirect(),
+    )
+    try:
+        with opener.open(request, timeout=100) as response:
+            raw = response.read(MAX_LAYA_RESPONSE + 1)
+    except LayaBridgeError:
+        raise
+    except urllib.error.HTTPError as exc:
+        try:
+            error_body = json.loads(exc.read(8192).decode("utf-8"))
+            detail = error_body.get("error", "request rejected") if isinstance(error_body, dict) else "request rejected"
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            detail = "request rejected"
+        status = exc.code if exc.code in {400, 403, 409, 503} else 502
+        raise LayaBridgeError(status, f"Laya Desk rejected the draft ({exc.code}): {str(detail)[:300]}") from exc
+    except (OSError, TimeoutError, urllib.error.URLError) as exc:
+        raise LayaBridgeError(
+            503,
+            "Laya Desk is not reachable. Start its loopback server on the configured port."
+        ) from exc
+    if len(raw) > MAX_LAYA_RESPONSE:
+        raise LayaBridgeError(502, "Laya Desk response exceeded the 1 MB limit.")
+    try:
+        result = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise LayaBridgeError(502, "Laya Desk returned invalid JSON.") from exc
+    if (
+        not isinstance(result, dict)
+        or not isinstance(result.get("script"), dict)
+        or not isinstance(result.get("report"), dict)
+        or result.get("requires_user_review") is not True
+        or result["report"].get("label") != "VALIDATED_PLAN_ONLY"
+        or result["report"].get("execution") != "NOT_STARTED"
+    ):
+        raise LayaBridgeError(502, "Laya Desk response did not satisfy the draft-only contract.")
+    return result
 
 def encode(payload: Any) -> bytes:
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -63,6 +172,9 @@ class Handler(BaseHTTPRequestHandler):
                 "esim_issuance_enabled": False,
                 "payments_enabled": False,
                 "external_provider_calls_enabled": False,
+                "local_laya_bridge_configured": bool(getattr(self.server, "laya_url", None)),
+                "ai_task_drafts_only": True,
+                "ai_task_execution_enabled": False,
                 "wallet_or_transaction_execution_enabled": False,
                 "persistent_memory_store": False,
             })
@@ -89,6 +201,15 @@ class Handler(BaseHTTPRequestHandler):
                     "assumptions": "ILLUSTRATIVE_NOT_QUOTED",
                     "result": economics_json(calculate_unit_economics(plan_id, rate)),
                 })
+            elif path == "/api/ai/draft":
+                transcript = data.get("transcript")
+                media_context = data.get("media_context")
+                result = call_laya_draft(
+                    self.server.laya_url,
+                    transcript,
+                    media_context,
+                )
+                self.send_json(200, result)
             elif path == "/api/memory/summarize":
                 text = data.get("text", "")
                 if not isinstance(text, str) or len(text) > MAX_SUMMARY_CHARS:
@@ -96,6 +217,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(200, summarize_selected_text(text, str(data.get("source_label", "selected-text"))))
             else:
                 self.send_json(404, {"error": "Not found."})
+        except LayaBridgeError as exc:
+            self.send_json(exc.status_code, {"error": str(exc)})
         except (ValueError, KeyError, InvalidOperation) as exc:
             self.send_json(400, {"error": str(exc)})
         except Exception:
@@ -104,8 +227,17 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the local Krypton Connect pilot preview.")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument(
+        "--laya-url",
+        default=os.environ.get("KRYPTON_LAYA_URL", "http://127.0.0.1:8765"),
+        help="existing Laya Desk loopback origin; no remote URLs are accepted",
+    )
     args = parser.parse_args()
+    try:
+        laya_url = validate_laya_base_url(args.laya_url)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     try:
         address = ipaddress.ip_address(args.host)
     except ValueError as exc:
@@ -115,8 +247,10 @@ def main() -> None:
     if not 1024 <= args.port <= 65535:
         raise SystemExit("--port must be between 1024 and 65535.")
     server = ThreadingHTTPServer((str(address), args.port), Handler)
+    server.laya_url = laya_url
     print("Krypton Connect local preview: http://%s:%s" % (address, args.port))
-    print("No real eSIM, payments, provider API, wallet, or chain execution.")
+    print("Laya Desk draft bridge: %s (loopback only; plan drafts, no task execution)." % laya_url)
+    print("No real eSIM, payments, external AI provider, wallet, or chain execution.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

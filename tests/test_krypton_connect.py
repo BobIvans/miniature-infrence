@@ -1,8 +1,87 @@
 import hashlib
+import json
 import unittest
 from decimal import Decimal
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
 from krypton_connect.core import MAX_SUMMARY_CHARS, calculate_unit_economics, public_plans, redact_sensitive, summarize_selected_text
+from krypton_connect.server import LayaBridgeError, call_laya_draft, validate_laya_base_url
+
+class LayaBridgeTests(unittest.TestCase):
+    def test_only_explicit_loopback_urls_are_accepted(self):
+        self.assertEqual(validate_laya_base_url("http://127.0.0.1:8765/"), "http://127.0.0.1:8765")
+        for value in ("https://example.com:8765", "http://example.com:8765",
+                      "http://127.0.0.1", "http://user:pass@127.0.0.1:8765",
+                      "http://127.0.0.1:8765/api"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                validate_laya_base_url(value)
+
+    def test_draft_is_forwarded_to_existing_laya_endpoint(self):
+        captured = {}
+
+        class DraftHandler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                captured["path"] = self.path
+                captured["payload"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                body = json.dumps({
+                    "script": {"title": "Validated draft", "tasks": []},
+                    "report": {"label": "VALIDATED_PLAN_ONLY", "execution": "NOT_STARTED",
+                               "repo_sha": "a" * 40, "task_count": 0},
+                    "requires_user_review": True,
+                }).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, fmt, *args):
+                pass
+
+        upstream = ThreadingHTTPServer(("127.0.0.1", 0), DraftHandler)
+        thread = Thread(target=upstream.serve_forever, daemon=True)
+        thread.start()
+        try:
+            result = call_laya_draft(
+                f"http://127.0.0.1:{upstream.server_port}",
+                "Create a small local-first task plan",
+                {"source_sha256": "b" * 64},
+            )
+        finally:
+            upstream.shutdown()
+            upstream.server_close()
+            thread.join(timeout=2)
+
+        self.assertEqual(captured["path"], "/api/laya/draft")
+        self.assertEqual(captured["payload"]["transcript"], "Create a small local-first task plan")
+        self.assertEqual(captured["payload"]["media_context"]["source_sha256"], "b" * 64)
+        self.assertTrue(result["requires_user_review"])
+        self.assertEqual(result["report"]["label"], "VALIDATED_PLAN_ONLY")
+
+    def test_redirects_are_rejected(self):
+        class RedirectHandler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.send_response(302)
+                self.send_header("Location", "https://example.invalid/should-not-be-followed")
+                self.end_headers()
+
+            def log_message(self, fmt, *args):
+                pass
+
+        upstream = ThreadingHTTPServer(("127.0.0.1", 0), RedirectHandler)
+        thread = Thread(target=upstream.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with self.assertRaises(LayaBridgeError) as raised:
+                call_laya_draft(f"http://127.0.0.1:{upstream.server_port}", "draft this task")
+            self.assertEqual(raised.exception.status_code, 502)
+            self.assertIn("redirects are forbidden", str(raised.exception))
+        finally:
+            upstream.shutdown()
+            upstream.server_close()
+            thread.join(timeout=2)
+
 
 class CatalogueTests(unittest.TestCase):
     def test_plans_are_preview_only(self):

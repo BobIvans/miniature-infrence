@@ -23,7 +23,8 @@ Krypton Connect объединяет в одном интерфейсе три �
 - Три концепции тарифа с sellable=false и статусом отсутствия договора оператора.
 - Unit-economics calculator: gross/net, VAT scenario, data cost, AI, PSP, support, CAC, refunds, regulatory allocation, contribution.
 - Одноразовое extractive-суммирование текста, который пользователь сам выбрал и вставил: SHA-256, ссылки на строки, решения, задачи, риски, вопросы, redaction распространённых секретов.
-- Fixture-first API; нет внешних API-запросов, eSIM-выдачи, оплаты, постоянной базы памяти или chain execution.
+- Локальный AI task-draft bridge: Krypton `POST /api/ai/draft` передаёт вручную введённый текст в существующий Laya Desk `POST /api/laya/draft`; только loopback, без proxy/redirect.
+- Fixture-first API для остальных функций; нет внешних API-запросов, eSIM-выдачи, оплаты, постоянной базы памяти или chain execution.
 
 Это не полнофункциональная production SaaS-платформа. Нет production Auth/OIDC, billing/PSP, операторского API, SIM profile lifecycle, CRM/support, cloud deployment, SLA, tenant isolation и legal onboarding. Через прототип нельзя принимать оплату или реальные предзаказы.
 
@@ -207,7 +208,7 @@ Official:
 | Voice/control room | Issue #24 and PR #33 contract | integrate later through existing route |
 | Memory import/retrieval | Issue #25 | one-shot extractive summary only; no persistent store |
 | Task DAG / scheduler / workers | Task 001 / canonical shell | no second DAG |
-| Inference admission / routing | Inference factory | cost assumptions only; no provider call |
+| Inference admission / routing | Inference factory + Laya Desk | local validated draft through #32; no second router or scheduler |
 | Billing / usage ledger / SpendIntent | Issues #22/#31 | calculator only; no payment ledger |
 | Web3 chain/token/evidence | Studious Pancake | public read-only data only |
 
@@ -219,17 +220,32 @@ Memory summary contract:
 - missing context, semantic conflicts and freshness remain UNKNOWN/NOT_ANALYSED;
 - no permanent store. Issue #25 remains canonical for approved import, dedupe, retrieval, lifecycle, citations and deletion.
 
+## 8.1. AI connectivity with the existing Laya Desk (#32)
+
+The bridge deliberately reuses the already implemented Laya route instead of adding another inference router, prompt compiler, scheduler or memory database:
+
+- Krypton UI sends only the task text the user enters to `POST /api/ai/draft`.
+- Krypton forwards it to `POST /api/laya/draft` on an explicit loopback URL.
+- Laya calls its configured OpenAI-compatible local inference endpoint, validates the candidate against the current Laya workspace SHA and returns `VALIDATED_PLAN_ONLY`.
+- The browser displays the validated plan and source SHA. `requires_user_review=true`; Krypton never calls `/api/laya/submit`.
+- Redirects and environment proxies are disabled. Non-loopback URLs, credentials, query strings and path overrides are rejected.
+- No task is enqueued; no scheduler, worker, GPU, cloud instance, paid API, payment or transaction is started.
+
+**Important branch boundary:** PR #32 and PR #34 are currently on diverged branches (48 commits ahead / 83 behind in the GitHub compare). This PR uses the stable local HTTP contract and does not copy Laya code or retarget either PR. Until the branch histories are reconciled, run #32's Laya Desk in a separate Git worktree/process on port 8765 and Krypton from this PR on port 8766.
+
+Laya Desk must be configured with its own local model endpoint using `LAYA_INFERENCE_URL` (and `LAYA_INFERENCE_MODEL`, when required) before AI drafting works. The local model URL is configured in the Laya process, not in Krypton. A missing or stopped Laya process returns a visible 503 instead of silently falling back to an external provider.
+
 ## 9. Run locally on Windows
 
-From repository root, run:
+From this PR #34 worktree, run:
 
-    py -3.13 -m krypton_connect --host 127.0.0.1 --port 8765
+    py -3.13 -m krypton_connect --host 127.0.0.1 --port 8766 --laya-url http://127.0.0.1:8765
 
 Or use the project environment:
 
-    .\\.venv\\Scripts\\python.exe -m krypton_connect --host 127.0.0.1 --port 8765
+    .\\.venv\\Scripts\\python.exe -m krypton_connect --host 127.0.0.1 --port 8766 --laya-url http://127.0.0.1:8765
 
-Open http://127.0.0.1:8765 and press Ctrl+C to stop.
+Open http://127.0.0.1:8766 and press Ctrl+C to stop. Start the Laya Desk process from the #32 worktree separately on http://127.0.0.1:8765. If Laya is unavailable, the rest of the Krypton preview continues to work; the AI draft panel reports the connection error.
 
 Run tests:
 
