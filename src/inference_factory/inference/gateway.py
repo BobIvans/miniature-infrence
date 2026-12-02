@@ -22,6 +22,7 @@ from inference_factory.inference.admission.scheduler import (
 )
 from inference_factory.inference.backends.base import Backend, BackendError
 from inference_factory.inference.backends.types import GenerateRequest, StreamEvent, UsageReport
+from inference_factory.contracts.budget import BudgetEnvelope
 from inference_factory.ledger.store import EventStore
 
 
@@ -50,6 +51,7 @@ class InferenceGateway:
         api_token: str | None = None,
         queue_wait_seconds: float = 180.0,
         max_request_bytes: int = 8 * 1024 * 1024,
+        task_budget: BudgetEnvelope | None = None,
     ) -> None:
         if host not in ("127.0.0.1", "::1", "localhost"):
             raise ValueError("InferenceGateway must bind to loopback only")
@@ -63,6 +65,7 @@ class InferenceGateway:
         self.api_token = api_token or secrets.token_urlsafe(32)
         self.queue_wait_seconds = queue_wait_seconds
         self.max_request_bytes = max_request_bytes
+        self.task_budget = task_budget
         self._condition = threading.Condition(threading.RLock())
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
@@ -246,29 +249,37 @@ class InferenceGateway:
         )
         started = time.monotonic()
         usage: UsageReport | None = None
-        admitted = True
-        if body.get("stream", True):
-            self._stream_response(handler, generation, request_id, model_id)
-            usage = self.backend.collect_usage(request_id)
-        else:
-            usage = self._non_stream_response(handler, generation, request_id, model_id)
-        wall_seconds = max(0.0, time.monotonic() - started)
-        if usage is None:
-            usage = self.backend.collect_usage(request_id)
-        if usage is not None and usage.measured and usage.output_tokens is not None:
+        try:
+            if body.get("stream", True):
+                self._stream_response(handler, generation, request_id, model_id)
+                usage = self.backend.collect_usage(request_id)
+            else:
+                usage = self._non_stream_response(handler, generation, request_id, model_id)
+            if usage is None:
+                usage = self.backend.collect_usage(request_id)
+            if usage is not None and usage.measured and usage.output_tokens is not None:
+                with self._condition:
+                    self._task_output_tokens += usage.output_tokens
+            elif self._has_output_cap():
+                with self._condition:
+                    self._task_usage_unknown = True
+        except Exception:
+            self.backend.cancel(request_id)
+            raise
+        finally:
+            wall_seconds = max(0.0, time.monotonic() - started)
+            if usage is None:
+                usage = self.backend.collect_usage(request_id)
             with self._condition:
-                self._task_output_tokens += usage.output_tokens
-        elif self._has_output_cap():
-            with self._condition:
-                self._task_usage_unknown = True
-        with self._condition:
-            self.admission.complete(
-                request_id,
-                usage=usage,
-                wall_seconds=wall_seconds,
-                tpot_ms=None,
-            )
-            self._condition.notify_all()
+                # The single-writer admission slot must be released even when
+                # Hermes disconnects or the upstream backend fails.
+                self.admission.complete(
+                    request_id,
+                    usage=usage,
+                    wall_seconds=wall_seconds,
+                    tpot_ms=None,
+                )
+                self._condition.notify_all()
 
     def _cap_output(self, requested: int) -> int:
         budget = getattr(self, "task_budget", None)
