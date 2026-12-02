@@ -5,8 +5,9 @@ import json
 import pytest
 
 from inference_factory.workers.hermes_runner import (
+    HERMES_MIN_CONTEXT_TOKENS,
     HermesRunConfig, HermesRunnerError, _endpoint_host,
-    _parse_stream_json, build_hermes_command,
+    _parse_stream_json, build_hermes_command, validate_run_config,
 )
 
 
@@ -61,6 +62,16 @@ def test_endpoint_rejects_credentials_and_unsafe_urls(url):
         _endpoint_host(url, True)
 
 
+def test_verified_context_and_hardware_are_mandatory():
+    assert validate_run_config(_config()) == "127.0.0.1"
+    with pytest.raises(HermesRunnerError, match="context tokens"):
+        validate_run_config(_config(context_window_tokens=33_280))
+    with pytest.raises(HermesRunnerError, match="context window needs verified"):
+        validate_run_config(_config(context_window_verified=False))
+    with pytest.raises(HermesRunnerError, match="MI300X hardware"):
+        validate_run_config(_config(hardware_status="UNQUALIFIED"))
+
+
 def test_stream_json_usage_is_parsed_from_terminal_result():
     stdout = "\n".join([
         json.dumps({"type": "system", "subtype": "init", "model": "local"}),
@@ -90,6 +101,5 @@ def test_malformed_stream_json_is_rejected():
         _parse_stream_json("{not-json}")
 
 
-def test_config_does_not_silently_accept_context_below_hermes_minimum():
-    config = _config(context_window_tokens=33_280)
-    assert config.context_window_tokens < 64_000
+def test_hermes_minimum_is_explicit():
+    assert HERMES_MIN_CONTEXT_TOKENS == 64_000
