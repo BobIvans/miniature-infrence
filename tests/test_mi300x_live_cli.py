@@ -62,7 +62,8 @@ def test_cli_refuses_remote_endpoint_in_preflight(capsys):
     assert "loopback" in capsys.readouterr().err
 
 
-def test_cli_reads_local_gateway_key_only_from_environment(monkeypatch):
+def test_cli_reads_local_gateway_key_only_from_environment(monkeypatch, capsys):
     monkeypatch.setenv("MI300X_API_BASE_URL", "http://127.0.0.1:8000")
     monkeypatch.setenv("MI300X_API_KEY", "not-printed-secret")
     assert main(_args()) == 0
+    assert "not-printed-secret" not in capsys.readouterr().out
