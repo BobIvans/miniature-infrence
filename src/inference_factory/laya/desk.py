@@ -98,7 +98,15 @@ def _validate_owned_path(value: str) -> str:
         raise LayaError(
             f"owned path must be under one of {SAFE_WRITE_ROOTS}: {value!r}"
         )
-    if any(normalized.startswith(prefix) for prefix in PROTECTED_PREFIXES):
+    protected_names = {
+        ".git", "secrets", "credentials", "private", "wallet",
+        "isolated_signer_service",
+    }
+    if (
+        any(part.lower() in protected_names for part in path.parts)
+        or any(part.lower() == ".env" or part.lower().startswith(".env.") for part in path.parts)
+        or any(normalized.startswith(prefix) for prefix in PROTECTED_PREFIXES)
+    ):
         raise LayaError(f"protected path cannot be assigned to an agent: {value!r}")
     return normalized
 
