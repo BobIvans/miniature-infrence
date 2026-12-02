@@ -335,3 +335,92 @@ All pricing is a market-test hypothesis; do not claim product functionality unti
 - Every edit produces a diff and test/evaluator receipt; final result is Draft PR only.
 - Payments use Telegram Stars for in-Telegram digital goods/services; no custody/transfer of user crypto.
 - No transaction signing, sending, borrowing, spending, public-market order, merge or LIVE.
+
+
+---
+
+## 11. Unified creator media, wallet security, payment rails and inference profiles
+
+**Product architecture:** one account and shared service layer for music/media, creator content, voice inbox, AI agents, Web3 market intelligence and non-custodial wallet connection. Do not assume one binary, store listing or payment processor can serve every content/payment category.
+
+### 11.1 Distribution surfaces
+
+- **18+ web/PWA:** lawful, consensual adult creator media, licensed music, privacy-preserving age assurance, content moderation and an adult-content-capable merchant provider explicitly underwriting the business.
+- **App Store / Google Play companion:** genuinely non-explicit music tools, voice inbox, coding assistant, market-data dashboard and account/security controls only. It must not contain/promote porn or function as a hidden adult-content unlocker.
+- **Telegram assistant:** selected voice notes/files, transcription, task intake, alerts and support. Do not treat it as the adult-content storefront. Digital goods/services sold inside Telegram bots/Mini Apps must use Telegram Stars (XTR); Telegram says crypto cannot replace Stars for these in-Telegram digital transactions.
+- **Shared account backend:** common identity and separate access scopes/entitlements; adult-web, store-companion and Telegram scopes remain isolated.
+
+Why split surfaces:
+- Apple App Review Guideline 1.1.4 bars overtly sexual/pornographic material; guideline 1.2 says UGC services used primarily for pornography do not belong on the App Store: https://developer.apple.com/app-store/review/guidelines/
+- Google Play policy prohibits apps containing/promoting pornography or sexually gratifying content: https://support.google.com/googleplay/android-developer/answer/9878810
+- Do not use a non-adult store app to disguise access to adult content or circumvent either store's policies.
+
+### 11.2 Adult-content safety and rights
+
+The 18+ service must have:
+- privacy-preserving over-18 age assurance; this is separate from biometrics used to unlock a wallet;
+- age and identity checks for creators and documented use-specific consent/releases for all real participants;
+- prohibition of minors/CSAM, coercion, trafficking, hidden-camera content, non-consensual intimate imagery and sexual deepfakes of real people;
+- AI-generated adult media only for verified fictional adults or real adults with explicit, documented, use-specific consent, with AI labelling/provenance;
+- pre-publication moderation, report/takedown, appeals, repeat-offender controls, creator verification and evidence-access restrictions;
+- copyright clearance for music compositions, master recordings, samples, lyrics, artwork and voice likeness; log licence territory/term/rights-holder;
+- retention, deletion, export and lawful-basis workflows; minimise identity-document retention and do not store biometric templates.
+
+EU age-assurance direction: https://digital-strategy.ec.europa.eu/en/policies/eu-age-verification
+
+### 11.3 Wallet unlock: fingerprint, face/eye and fallback code
+
+**Never collect or transmit biometric images/templates.** Let the operating system authenticate the user and release a hardware-protected cryptographic operation.
+
+- iOS: LocalAuthentication + Keychain/Secure Enclave. Face ID / Touch ID / supported system methods only; app receives success/failure, not the biometric data.
+- Android: BiometricPrompt + Android Keystore hardware-backed key where available, requiring strong biometrics and/or the system device credential as configured.
+- Eye/iris: use only an OS-provided system biometric on supported hardware (for example Optic ID where supported); do not implement a camera-based retina/iris scan or store eye images.
+- Four-digit code: may unlock a low-risk app session only. For wallet signing, prefer the OS device credential (or a stronger passcode) plus hardware-backed key; do not make a custom 4-digit PIN the sole protection for funds.
+- Every transaction confirmation displays network, token, amount, recipient, fees and contract/method in understandable form; use fresh authentication for high-risk signing.
+- Non-custodial by default: private keys/seed remain on device or hardware wallet; never put seed/private key into Telegram, AI prompt, Notion, backend, crash log or support flow.
+- Wallet connect/SIWS proves wallet control only for the signed message's stated purpose; it does not authorise a payment, trade, loan or token transfer.
+
+Official implementation references:
+- Apple LocalAuthentication: https://developer.apple.com/documentation/localauthentication
+- Apple Keychain biometric access: https://developer.apple.com/documentation/localauthentication/accessing-keychain-items-with-face-id-or-touch-id
+- Android Keystore: https://developer.android.com/privacy-and-security/keystore
+- Android BiometricPrompt: https://developer.android.com/reference/androidx/biometric/BiometricPrompt
+
+### 11.4 Payment processor separation
+
+- **Adult web content:** Stripe states it cannot currently support businesses selling/offering adult content or services. Obtain written underwriting from an adult-content-capable provider for the exact Latvian legal entity, countries, content model, subscriptions, creator payouts, chargebacks/reserves and payment methods. Do not route adult sales through Stripe or misclassify the service.
+- **Non-adult SaaS/AI:** Stripe or another PSP only after its compliance team approves the real product and merchant. Stripe lists cryptocurrency wallets/exchanges and financial services as limited-availability/restricted.
+- **Apple Pay / Google Pay:** these are payment methods, not a way around acquirer restrictions. Use only if the selected processor and card/acquirer rules explicitly support the merchant category and region.
+- **App-store companion:** follow the applicable Apple/Google store payment policy for digital goods permitted in that companion; it cannot sell porn.
+- **Telegram digital goods/services:** Telegram Stars (XTR) only inside bots/Mini Apps; no in-bot crypto checkout for digital services. External website/payment paths remain separate and must not be used to circumvent Telegram rules.
+- **Crypto web payments:** user-initiated non-custodial settlement only after legal review; custody, exchange, execution, order transmission or transfer services may require MiCA CASP authorisation/partnering in Latvia.
+
+Official rules:
+- Stripe Restricted Businesses: https://stripe.com/legal/restricted-businesses
+- Stripe adult-content FAQ: https://support.stripe.com/questions/prohibited-and-restricted-business-list-faqs
+- Telegram Stars payments: https://core.telegram.org/bots/payments-stars
+- Google Pay developer docs: https://developers.google.com/pay/api
+- Latvijas Banka CASP authorisation: https://www.bank.lv/en/operational-areas/licensing/crypto-asset/crypto-asset-service-providers
+
+### 11.5 AI inference versions
+
+Expose one stable model-routing API with selectable, cost-visible profiles:
+- local_free: local Whisper/faster-whisper and a quantised open-weight model for transcription, notes and low-risk summaries;
+- budget_cloud: economical hosted inference for approved coding/translation/summaries with strict per-user/task budgets and opt-in data routing;
+- quality_cloud: higher-quality model for complex coding/review/multimodal work behind cost confirmation;
+- private_gpu: self-hosted AMD MI300X or another qualified GPU after exact hardware/model/runtime benchmark, security approval, TTL and spend caps;
+- batch_offline: queued work using spare/free compute allocations;
+- sensitive_local: adult/intimate media and high-sensitivity data remain on-device or in an approved isolated environment; do not send to general cloud inference unless provider terms, lawful basis, consent, security controls and data-processing agreement allow the exact use.
+
+The UI must show model/provider, estimated cost, data route, retention and whether content leaves the device. Local inference avoids per-token invoices but still costs compute, storage and electricity. Do not claim all local work is free or send intimate media to general-purpose models by default.
+
+### 11.6 First implementation sequence
+
+1. Non-adult Voice AgentOS + Telegram voice inbox, with group privacy mode, explicit capture, visible recording indicator, transcript review and delete/export.
+2. Model router with local/budget/quality/private/batch profiles, per-task metering and data-sensitivity labels.
+3. Non-custodial wallet adapter using OS biometrics/Keystore; no seed phrase collection or custodial account.
+4. App-store-safe music and market-intelligence companion.
+5. Adult-only web surface only after legal review, age assurance, rights/consent moderation, takedown operations and payment-provider underwriting.
+6. Independent wallet, privacy, age-gate, moderation, payment and incident-response review before production.
+
+No live payment, crypto transfer, adult media upload, creator payout, wallet custody, key signing, recording, cloud provisioning, store submission or merge is authorised by this documentation change.
