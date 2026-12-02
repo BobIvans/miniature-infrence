@@ -190,8 +190,23 @@ class HermesWorker:
         other_repo_id = "studious-pancake" if task.repository_id != "studious-pancake" else "miniature-infrence"
         pins = dict(self.config.repo_refs)
         pins[task.repository_id] = task.base_commit
-        if not pins.get(other_repo_id):
-            raise WorkerError("both repositories must be pinned for the joint agent context")
+        context_repo_ids = list(dict.fromkeys(
+            ["studious-pancake", "miniature-infrence", *task.context_repositories]
+        ))
+        missing_context = [
+            repo_id for repo_id in context_repo_ids
+            if repo_id not in self.config.repository_roots or repo_id not in pins
+        ]
+        if missing_context:
+            raise WorkerError(
+                "context repository aliases are not configured and pinned: "
+                + ", ".join(missing_context)
+            )
+        if task.repository_id not in ("studious-pancake", "miniature-infrence"):
+            raise WorkerError("only the two canonical repositories can be writable task targets")
+        per_repo_context_budget = max(
+            512, self.config.context_budget_bytes // max(1, len(context_repo_ids))
+        )
 
         started = time.monotonic()
         attempt_id = f"hermes-{uuid.uuid4().hex}"
@@ -210,9 +225,9 @@ class HermesWorker:
                 state_root=self.config.repo_intel_state_root,
                 timeout_seconds=self.config.repo_intel_timeout_seconds,
             )
-            pack_builder = ContextPackBuilder(provider, max_bytes=self.config.context_budget_bytes)
+            pack_builder = ContextPackBuilder(provider, max_bytes=per_repo_context_budget)
             packs = []
-            for repo_id in ("studious-pancake", "miniature-infrence"):
+            for repo_id in context_repo_ids:
                 sha = pins[repo_id]
                 repo_paths = task.owned_paths if repo_id == task.repository_id else ()
                 pack = pack_builder.build(
@@ -226,7 +241,7 @@ class HermesWorker:
                         owned_paths=tuple(repo_paths),
                         owned_symbols=tuple(task.owned_symbols if repo_id == task.repository_id else ()),
                         change_intent_summary=f"write only {task.repository_id} paths: {', '.join(task.owned_paths)}",
-                        budget_bytes=self.config.context_budget_bytes,
+                        budget_bytes=per_repo_context_budget,
                     ),
                     now=self._now(),
                 )
