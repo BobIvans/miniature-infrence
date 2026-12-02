@@ -87,10 +87,10 @@ class StudiousPancakeCLIProvider:
                 raise ValueError(f"configured repository root missing: {repo_id}")
             if not (root / ".git").exists() and not self._git(root, "rev-parse", "--git-dir"):
                 raise ValueError(f"configured checkout is not a Git repository: {repo_id}")
-        self.state_root.mkdir(parents=True, exist_ok=True)
         for root in self.repo_roots.values():
             if self.state_root == root or root in self.state_root.parents or self.state_root in root.parents:
                 raise ValueError("RepoIntel state root must be outside source checkout roots")
+        self.state_root.mkdir(parents=True, exist_ok=True)
 
     def assert_workspace_safe(self, repository_id: str, repo_sha: str) -> None:
         """Reject a writable clone when the snapshot has unverified exclusions."""
