@@ -1,17 +1,9 @@
 """Context pack builder: the smallest useful context per worker (INF-071/072).
 
-Assembles a hash-bound, provenance-complete context pack for one task: exact
-repo SHA, symbols/ranges, dependency and reverse-dependency closures, related
-tests, recent diffs, accepted patterns, task scope/ChangeIntent, and tool
-schemas only when explicitly requested. Every block carries provenance
-(source ref, content hash, repo SHA, relevance, freshness). Whole-repo dumps
-are impossible by construction (byte budget + typed blocks).
-
-Provider responses drive the repository-derived blocks; when the provider is
-UNAVAILABLE (the normal offline case) the pack still assembles from local,
-deterministic blocks and records the degraded provenance explicitly.
+Assembles a hash-bound, provenance-complete context pack for one task and one
+repository. A multi-repository task builds one pack per pinned repository SHA;
+the pack identity includes repository_id so equal Git SHAs cannot alias.
 """
-
 from __future__ import annotations
 
 import hashlib
@@ -77,7 +69,9 @@ class ContextPackBlock(VersionedModel):
 class PackRequest(VersionedModel):
     request_id: str = Field(min_length=1)
     task_id: str = Field(min_length=1)
+    repository_id: str = Field(default="studious-pancake", min_length=1)
     goal_id: str | None = None
+    goal: str = ""
     repo_sha: str = Field(min_length=7)
     owned_paths: tuple[str, ...] = ()
     owned_symbols: tuple[str, ...] = ()
@@ -98,6 +92,7 @@ class ContextPack(VersionedModel):
     pack_id: str = Field(description="'pack-' + sha256[:32] over canonical pack content")
     request_id: str
     task_id: str
+    repository_id: str = "studious-pancake"
     repo_sha: str
     blocks: tuple[ContextPackBlock, ...] = Field(min_length=1)
     total_bytes: int = Field(ge=1)
@@ -109,7 +104,9 @@ class ContextPack(VersionedModel):
 
     @model_validator(mode="after")
     def _hash_bound(self) -> "ContextPack":
-        expected = pack_hash(self.repo_sha, self.task_id, self.blocks)
+        expected = pack_hash(
+            self.repo_sha, self.task_id, self.blocks, repository_id=self.repository_id
+        )
         if expected != self.pack_id:
             raise ValueError("pack_id does not match pack content (hash-bound)")
         if self.total_bytes != sum(b.bytes for b in self.blocks):
@@ -117,8 +114,15 @@ class ContextPack(VersionedModel):
         return self
 
 
-def pack_hash(repo_sha: str, task_id: str, blocks: tuple[ContextPackBlock, ...]) -> str:
+def pack_hash(
+    repo_sha: str,
+    task_id: str,
+    blocks: tuple[ContextPackBlock, ...],
+    *,
+    repository_id: str = "studious-pancake",
+) -> str:
     payload = {
+        "repository_id": repository_id,
         "repo_sha": repo_sha,
         "task_id": task_id,
         "blocks": [
@@ -168,24 +172,30 @@ class ContextPackBuilder:
         if request.include_tool_schemas:
             blocks.append(self._tool_schemas_block(request))
 
-        for block_type in ("symbols", "dep_closure", "reverse_dep_closure",
-                           "related_tests", "recent_diffs", "accepted_patterns"):
+        for block_type in (
+            "symbols", "dep_closure", "reverse_dep_closure",
+            "related_tests", "recent_diffs", "accepted_patterns",
+        ):
             mode = _MODE_FOR_BLOCK[block_type]
             response = self._query_provider(request, mode, now)
             if response is None:
                 notes.append(f"{block_type}: provider unavailable (offline normal case)")
                 continue
             provider_statuses.append(response.status)
-            block = self._block_from_response(block_type, request, response, now)
+            block = self._block_from_response(block_type, request, response)
             if block is not None:
                 blocks.append(block)
 
         selected, truncated = _fit_budget(blocks, budget)
-        pack_id = pack_hash(request.repo_sha, request.task_id, tuple(selected))
+        pack_id = pack_hash(
+            request.repo_sha, request.task_id, tuple(selected),
+            repository_id=request.repository_id,
+        )
         return ContextPack(
             pack_id=pack_id,
             request_id=request.request_id,
             task_id=request.task_id,
+            repository_id=request.repository_id,
             repo_sha=request.repo_sha,
             blocks=tuple(selected),
             total_bytes=sum(b.bytes for b in selected),
@@ -196,12 +206,12 @@ class ContextPackBuilder:
             created_at_unix=now,
         )
 
-    # ----------------------------------------------------------------- blocks
     def _task_scope_block(self, request: PackRequest) -> ContextPackBlock:
         content = json.dumps(
             {
                 "task_id": request.task_id,
                 "goal_id": request.goal_id,
+                "repository_id": request.repository_id,
                 "repo_sha": request.repo_sha,
                 "owned_paths": sorted(request.owned_paths),
                 "owned_symbols": sorted(request.owned_symbols),
@@ -211,25 +221,26 @@ class ContextPackBuilder:
             indent=2,
         )
         return self._local_block(
-            "task_scope", f"task scope {request.task_id}", content, request.repo_sha
+            "task_scope", f"task scope {request.task_id}", content, request
         )
 
     def _tool_schemas_block(self, request: PackRequest) -> ContextPackBlock:
         return self._local_block(
             "tool_schemas", "tool schemas (explicitly requested)",
-            request.tool_schemas_json or "{}", request.repo_sha,
+            request.tool_schemas_json or "{}", request,
         )
 
-    def _local_block(self, block_type: str, title: str, content: str,
-                     repo_sha: str) -> ContextPackBlock:
+    def _local_block(
+        self, block_type: str, title: str, content: str, request: PackRequest
+    ) -> ContextPackBlock:
         return ContextPackBlock(
             block_type=block_type,
             title=title,
             content=content,
             bytes=len(content.encode("utf-8")),
             provenance=BlockProvenance(
-                source_ref=f"local:{block_type}",
-                repo_sha=repo_sha,
+                source_ref=f"local:{request.repository_id}:{block_type}",
+                repo_sha=request.repo_sha,
                 content_hash=hashlib.sha256(content.encode("utf-8")).hexdigest()[:32],
                 relevance=_DEFAULT_RELEVANCE[block_type],
                 freshness="current",
@@ -237,51 +248,60 @@ class ContextPackBuilder:
             ),
         )
 
-    def _query_provider(self, request: PackRequest, mode: str, now: int) -> RepoIntelResponse | None:
+    def _query_provider(
+        self, request: PackRequest, mode: str, now: int
+    ) -> RepoIntelResponse | None:
         if self._provider is None:
             return None
-        if mode not in REPO_INTEL_MODES:  # defensive; impossible by construction
+        if mode not in REPO_INTEL_MODES:
             return None
         return self._provider.query(
             RepoIntelRequest(
                 request_id=f"{request.request_id}:{mode}",
+                repository_id=request.repository_id,
                 repo_sha=request.repo_sha,
                 task_id=request.task_id,
                 goal_id=request.goal_id,
+                goal=request.goal,
                 mode=mode,
                 paths=request.owned_paths,
                 symbols=request.owned_symbols,
-                budget_bytes=request.budget_bytes,
+                budget_bytes=max(256, request.budget_bytes // 2),
                 created_at_unix=now,
             )
         )
 
     def _block_from_response(
-        self, block_type: str, request: PackRequest, response: RepoIntelResponse, now: int
+        self, block_type: str, request: PackRequest, response: RepoIntelResponse
     ) -> ContextPackBlock | None:
         status = response.status
         if status == "UNAVAILABLE":
-            return None  # noted by caller
+            return None
         entries = sorted(response.entries, key=lambda e: (e.path, e.symbol or ""))
         body = {
+            "repository_id": response.repository_id,
+            "repo_sha": response.repo_sha,
+            "snapshot_id": response.snapshot_id,
             "status": status,
             "coverage": response.coverage,
             "staleness": response.staleness,
             "index_version": response.index_version,
             "entries": [e.model_dump(mode="json") for e in entries],
+            "graph_data": response.graph_data,
+            "context_text": response.context_text,
             "notes": response.notes,
         }
-        if status == "UNSUPPORTED_LANGUAGE" and not entries:
-            return None  # nothing usable for this language; recorded in notes
-        content = json.dumps(body, sort_keys=True, indent=2)
+        if status == "UNSUPPORTED_LANGUAGE" and not entries and not response.graph_data:
+            return None
+        content = json.dumps(body, sort_keys=True, ensure_ascii=False)
         freshness = "stale" if (status == "STALE" or response.staleness == "stale") else "current"
         return ContextPackBlock(
             block_type=block_type,
-            title=f"{block_type} @ {request.repo_sha[:12]}",
+            title=f"{block_type} · {request.repository_id} @ {request.repo_sha[:12]}",
             content=content,
             bytes=len(content.encode("utf-8")),
             provenance=BlockProvenance(
-                source_ref=f"repo_intel:{response.request_id}",
+                source_ref=f"repo_intel:{response.repository_id}:{response.request_id}",
                 repo_sha=request.repo_sha,
                 content_hash=hashlib.sha256(content.encode("utf-8")).hexdigest()[:32],
                 index_version=response.index_version,
@@ -295,9 +315,7 @@ class ContextPackBuilder:
 def _fit_budget(
     blocks: list[ContextPackBlock], budget: int
 ) -> tuple[list[ContextPackBlock], bool]:
-    """Deterministic fit: mandatory blocks first (task_scope), then by
-    descending relevance; ties broken by BLOCK_TYPES order. Anything that no
-    longer fits is dropped (truncated=True) — never a whole-repo dump."""
+    """Deterministic fit: mandatory blocks first, then relevance; no whole-repo dump."""
     mandatory = [b for b in blocks if b.block_type == "task_scope"]
     rest = [b for b in blocks if b.block_type != "task_scope"]
     order = {name: i for i, name in enumerate(BLOCK_TYPES)}
