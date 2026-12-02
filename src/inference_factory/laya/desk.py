@@ -786,12 +786,21 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 self._send_json(404, {"error": f"UI asset missing: {name}"})
                 return
             content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
+            charset = (
+                "; charset=utf-8"
+                if content_type.startswith("text/") or "javascript" in content_type
+                else ""
+            )
             self.send_response(200)
-            self.send_header("Content-Type", content_type + ("; charset=utf-8" if content_type.startswith("text/") or "javascript" in content_type else ""))
+            self.send_header("Content-Type", content_type + charset)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self'; media-src 'self' blob:; style-src 'self'; script-src 'self'; img-src 'self' data:")
+            content_security_policy = (
+                "default-src 'self'; connect-src 'self'; media-src 'self' blob:; "
+                "style-src 'self'; script-src 'self'; img-src 'self' data:"
+            )
+            self.send_header("Content-Security-Policy", content_security_policy)
             self.end_headers()
             self.wfile.write(data)
             return
@@ -1153,7 +1162,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     repo_root = Path(args.repo_root).resolve(strict=True)
-    ui_root = (repo_root / args.ui_root).resolve(strict=True) if not Path(args.ui_root).is_absolute() else Path(args.ui_root).resolve(strict=True)
+    if Path(args.ui_root).is_absolute():
+        ui_root = Path(args.ui_root).resolve(strict=True)
+    else:
+        ui_root = (repo_root / args.ui_root).resolve(strict=True)
     catalog_path = Path(args.catalog).resolve(strict=True) if args.catalog else None
     db_path = Path(args.db).expanduser().resolve()
     server = LayaDeskServer(
