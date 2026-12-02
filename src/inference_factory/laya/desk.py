@@ -483,10 +483,10 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                     "composition_status": card.composition_status,
                     "side_effects": list(card.side_effects),
                     "owner": card.owner,
-                    "callable_candidate": (
+                    "read_only_candidate": (
                         card.evidence_status == "runtime_verified"
                         and card.composition_status != "unknown"
-                        and "unknown" not in card.side_effects
+                        and card.side_effects == ("read_only",)
                     ),
                 } for card in cards[:500]],
             })
