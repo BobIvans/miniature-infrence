@@ -529,3 +529,81 @@ Do not issue reloadable, transferable, redeemable balances or customer cards unt
 - Permission revocation, per-agent quota and global stop function work.
 
 No residential proxy service, internet-wide scanner, leak database, card programme, e-money wallet, user balance, live issuer account or agent internet access has been activated by this documentation change.
+
+
+---
+
+## 13. EU-founded / US-scaled product pitch and experiment backlog
+
+### 13.1 Positioning
+
+**Pitch:** Build in Latvia/EU, validate with European customers and research partners, then scale distribution in the US. The product is a secure, consent-first AI work platform: Telegram/desktop voice intake, public-web research in a permissioned sandbox, portable inference, developer automation and a clean integration layer for Web3 market intelligence and payments.
+
+**Why EU first:**
+- Latvia is an EU and euro-area operating base; the company can validate against EU customer, privacy, AI and crypto rules rather than build an unregulated prototype and retrofit safeguards later.
+- EuroHPC's AI Factory network includes the Latvia antenna AIFA-LAT; eligible entities can apply for free access time through competitive calls. Access is not guaranteed and has reporting/dissemination duties.
+- The EU Startup and Scaleup Strategy has actions on financing, market uptake, talent and infrastructure; EEN can provide internationalisation advice and partner-search services.
+- The EU base supports partnerships with Latvian universities, research institutions, EDIHs, AI Factory networks and SMEs. It does not automatically make the startup EU-funded, grant-approved or venture-backed.
+- EU MiCA authorisation (where crypto-asset services are actually provided) is an EU regulatory route, not US permission or automatic US passport.
+
+**Why US second:**
+- The US offers a large potential customer and partner market for developer tools, AI infrastructure, cybersecurity and Web3 data products; validate demand before opening an entity.
+- SelectUSA Tech explicitly serves eligible international technology startups planning US market expansion within 2–3 years. Benefits include counselling, market/location data, federal agency and economic-development connections and startup ecosystem programming; it does not guarantee funding or introductions.
+- Enterprise Europe Network helps SMEs with global business advice and partner search; use the local Latvian contact for US channel/reseller and research-partner discovery.
+- Enter initially through remote B2B sales and paid pilots. Create a US subsidiary/Delaware entity only when customer contracts, hiring, investor terms, payments or liability separation justify ongoing legal/tax costs.
+- Before any US crypto exchange/custody or customer money-transmission model, get federal and state legal analysis. FinCEN guidance treats some virtual-currency exchanger/administrator and accept/transmit models as money transmission. EU CASP permission does not authorise US money transmission.
+
+Official references:
+- EU Startup and Scaleup Strategy: https://research-and-innovation.ec.europa.eu/strategy/strategy-research-and-innovation/jobs-and-economy/eu-startup-and-scaleup-strategy_en
+- EuroHPC AI Factories / AIFA-LAT: https://digital-strategy.ec.europa.eu/en/policies/ai-factories
+- Free EuroHPC calls and Latvia eligibility: https://www.eurohpc-ju.europa.eu/ai-factories/faqs-ai-factories_en
+- Enterprise Europe Network: https://een.ec.europa.eu/about-enterprise-europe-network
+- SelectUSA Tech: https://www.trade.gov/selectusa-tech
+- FinCEN virtual currency guidance: https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering
+
+### 13.2 Experiment backlog owned by Miniature Inference
+
+Experiments are bounded research tasks with a named owner, offline/devnet first, explicit spend cap and independent evaluation. They do not enable production permissions.
+
+| ID | Experiment | Measurement / acceptance |
+|---|---|---|
+| INF-EXP-01 | Portable model router across local CPU, approved low-cost API, AMD/ROCm GPU and EuroHPC allocation | Cost per accepted task, latency, quality, availability, portability and reproducible model/runtime digest |
+| INF-EXP-02 | Quantisation (INT8/4-bit), KV cache, speculative decoding and continuous batching | Correctness retention, memory, throughput and joules per accepted task; distinguish prefill from generated output |
+| INF-EXP-03 | Local/federated speech inference | Word error rate by RU/EN language/noise, latency, network bytes, client CPU/battery and privacy leakage |
+| INF-EXP-04 | Confidential inference prototype | Hardware/software attestation, key isolation, threat model, side-channel limitations and measured latency/cost |
+| INF-EXP-05 | Public-web browser isolation and SSRF/DNS-rebinding defence | Tests block private/loopback/link-local/cloud metadata, redirects, cookies, local files and arbitrary ports |
+| INF-EXP-06 | Prompt-injection-resistant tool execution | Untrusted transcript/web content cannot expand tool capabilities, change allowlists or authorise purchases/signing/merges |
+| INF-EXP-07 | Per-tenant agent memory isolation | Cross-tenant leakage, stale-memory recall, retention/delete and source-provenance tests |
+| INF-EXP-08 | Privacy-preserving network telemetry | Opt-in fixed-endpoint probe, aggregate latency/availability, re-identification test, privacy budget and deletion; no residential proxy |
+| INF-EXP-09 | Signed task/capability manifests | Replay protection, expiry, scope binding, operator revocation and no self-granted permissions |
+| INF-EXP-10 | Internal service-credit metering | Idempotent usage ledger, expiry/refund rules, tenant limits, non-transferability and no cash-out |
+| INF-EXP-11 | Passkey + hardware-backed wallet session key | Phishing/replay/recovery tests, transaction preview, short-lived spend caps, no server-held seed or biometric templates |
+| INF-EXP-12 | Media provenance and rights receipts | C2PA/content credentials, licence/consent provenance, AI-output labelling and takedown workflow |
+| INF-EXP-13 | Local VAD, diarisation and streaming transcript review | RU/EN WER, timing, speaker separation; diarisation only where participant notice/permission is in place |
+| INF-EXP-14 | Cost-aware/energy-aware task scheduler | Cost and energy per accepted task, queue SLO and no unapproved compute spend |
+| INF-EXP-15 | Card issuer sandbox adapter | Hosted tokenisation, idempotency, merchant controls, freeze/revoke, reconciliation; no live issuing before written approval |
+
+### 13.3 Experiment governance
+
+Each experiment must include: hypothesis, owner, pinned code/model/runtime, lawful data rights, baseline, test dataset, threat model, privacy classification, maximum compute/API spend, abort condition and independent evaluator.
+
+No experiment:
+- routes arbitrary web requests through participants' residential IPs;
+- scans the public internet or validates leaked credentials;
+- captures audio/screen without visible user action and a stop control;
+- sends adult/intimate media to general cloud inference by default;
+- creates payment cards, stores customer value, accepts crypto for third parties or signs wallet transactions;
+- changes live trading/signing/sending/borrowing/spending permissions;
+- merges a PR or runs unrestricted shell commands from speech.
+
+### 13.4 Go-to-market evidence before US expansion
+
+- named buyer profile (developer tools / AI engineering / security / Web3 infrastructure);
+- at least three serious design-partner conversations and preferably one paid pilot;
+- repeatable demo, security/data processing pack and support model;
+- US pricing and gross-margin hypothesis validated against inference costs;
+- source/data licensing and IP chain-of-title ready for procurement;
+- SelectUSA Tech and EEN counselling/partner search completed where eligible;
+- written legal classification for US payment/crypto activity before funds are handled.
+
+The first US product should be B2B developer automation or research/security tooling, not a simultaneous launch of adult media, wallet custody and a speculative flashloan product.
