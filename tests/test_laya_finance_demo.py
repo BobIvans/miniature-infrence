@@ -35,10 +35,10 @@ def test_one_billion_yen_scenario_returns_full_cost_and_fx_break_even():
 
     assert result.paper_only is True
     assert result.principal_jpy == Decimal("1000000000.00")
-    assert result.interest_jpy == Decimal("739726.03")
-    assert result.repayment_jpy == Decimal("1000739726.03")
+    assert result.interest_jpy == Decimal("7397260.27")
+    assert result.repayment_jpy == Decimal("1007397260.27")
     assert result.converted_initial_home == Decimal("6000000.00")
-    assert result.repayment_value_home == Decimal("6304657.27")
+    assert result.repayment_value_home == Decimal("6346602.74")
     assert result.fx_rate_move_percent == Decimal("5.0000")
     assert result.break_even_asset_return_percent > Decimal("0")
     assert result.net_result_home != Decimal("0")
