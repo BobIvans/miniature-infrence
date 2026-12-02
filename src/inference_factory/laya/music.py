@@ -16,6 +16,19 @@ from pydantic import Field, field_validator
 from inference_factory.contracts.base import VersionedModel
 
 
+class _RejectLocalRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("redirects are forbidden for loopback-only inference")
+
+
+def _open_local_request(request: urllib.request.Request):
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _RejectLocalRedirect(),
+    )
+    return opener.open(request, timeout=180)
+
+
 class SongDraftRequest(VersionedModel):
     brief: str = Field(min_length=8, max_length=4000)
     language: Literal["ru", "en"]
@@ -111,7 +124,7 @@ def generate_original_song_draft(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(http_request, timeout=180) as response:
+        with _open_local_request(http_request) as response:
             result = json.loads(response.read(4_000_000).decode("utf-8"))
     except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
         raise ValueError(f"local song draft request failed: {exc}") from exc
