@@ -181,6 +181,6 @@ def test_final_context_count_is_bounded(count: int):
         final_segment_context(doc, count=count)
 
 
-def test_path_traversal_is_not_accepted_as_source_filename():
-    with pytest.raises(ValueError, match="filename"):
-        parse_transcript_file("../../bad.srt", b"1\n00:00:00,000 --> 00:00:01,000\nHi")
+def test_source_filename_is_reduced_to_a_safe_basename():
+    doc = parse_transcript_file("../../bad.srt", b"1\n00:00:00,000 --> 00:00:01,000\nHi")
+    assert doc.source_filename == "bad.srt"
