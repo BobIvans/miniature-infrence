@@ -14,6 +14,7 @@ import secrets
 import threading
 import time
 import uuid
+from typing import Callable
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -92,6 +93,8 @@ class InferenceGateway:
         queue_wait_seconds: float = 180.0,
         max_request_bytes: int = 8 * 1024 * 1024,
         task_budget: BudgetEnvelope | None = None,
+        progress_callback: Callable[[], Any] | None = None,
+        progress_interval_seconds: float = 20.0,
     ) -> None:
         if host not in ("127.0.0.1", "::1", "localhost"):
             raise ValueError("InferenceGateway must bind to loopback only")
@@ -106,6 +109,9 @@ class InferenceGateway:
         self.queue_wait_seconds = queue_wait_seconds
         self.max_request_bytes = max_request_bytes
         self.task_budget = task_budget
+        self.progress_callback = progress_callback
+        self.progress_interval_seconds = max(0.0, progress_interval_seconds)
+        self._task_model_calls = 0
         self._condition = threading.Condition(threading.RLock())
         self._requests: queue.Queue[_QueuedRequest] = queue.Queue()
         self._server: ThreadingHTTPServer | None = None
@@ -325,7 +331,14 @@ class InferenceGateway:
             worker_role="hermes",
             created_at_unix=int(time.time()),
         )
+        if (
+            self.task_budget is not None
+            and self.task_budget.max_model_calls is not None
+            and self._task_model_calls >= self.task_budget.max_model_calls
+        ):
+            raise GatewayError("task model-call budget exhausted")
         self._await_admission(admission_request)
+        self._task_model_calls += 1
 
         generation = GenerateRequest(
             request_id=request_id,
@@ -342,7 +355,9 @@ class InferenceGateway:
             include_usage=True,
             tools=tuple(tools),
             tool_choice=body.get("tool_choice"),
-            parallel_tool_calls=body.get("parallel_tool_calls"),
+            # Hermes coding tasks are serialized at the tool-call boundary as
+            # well as at the inference admission boundary.
+            parallel_tool_calls=False,
             response_format=body.get("response_format"),
         )
         started = time.monotonic()
@@ -471,6 +486,7 @@ class InferenceGateway:
         response_id = f"chatcmpl-{uuid.uuid4().hex}"
         created = int(time.time())
         finish_reason: str | None = None
+        next_progress = time.monotonic() + self.progress_interval_seconds
 
         def emit(payload: dict[str, Any]) -> None:
             raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
@@ -478,6 +494,14 @@ class InferenceGateway:
 
         try:
             for event in self.backend.generate_stream(request):
+                now = time.monotonic()
+                if (
+                    self.progress_callback is not None
+                    and self.progress_interval_seconds >= 0
+                    and now >= next_progress
+                ):
+                    self.progress_callback()
+                    next_progress = now + max(0.1, self.progress_interval_seconds)
                 if event.type == "delta" and event.delta:
                     emit(_chat_chunk(response_id, created, model_id, {"content": event.delta}))
                 elif event.type == "role" and event.role:
