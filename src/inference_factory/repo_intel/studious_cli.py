@@ -287,6 +287,11 @@ class StudiousPancakeCLIProvider:
         reverse = snapshot.analysis.get("reverse_imports") or {}
         groups = snapshot.analysis.get("groups") or []
         selected_paths = self._seed_paths(request, by_path)
+        missing_requested_paths = [
+            requested for requested in request.paths
+            if not any(path == requested.rstrip("/") or path.startswith(requested.rstrip("/") + "/")
+                       for path in by_path)
+        ]
 
         if request.mode == "recent_diffs":
             return RepoIntelResponse(
@@ -388,21 +393,26 @@ class StudiousPancakeCLIProvider:
             "repo_sha": request.repo_sha,
             "snapshot_id": snapshot.snapshot_id,
             "truncated": len(selected) > self.max_graph_nodes,
+            "missing_requested_paths": missing_requested_paths,
         }
         context_text = ""
         if request.mode == "symbols":
             context_text = self._export_text(
-                snapshot, request.goal, min(request.budget_bytes, self.export_budget_bytes)
+                snapshot,
+                " ".join((request.goal, *request.paths)),
+                min(request.budget_bytes, self.export_budget_bytes),
             )
         coverage = "partial" if snapshot.coverage.get("gaps") else "full"
+        note_parts = []
         if request.mode == "related_tests":
-            notes = "related_paths includes filename heuristics; import edges are canonical static dependencies"
-        else:
-            notes = ""
+            note_parts.append("related_paths includes filename heuristics; import edges are canonical static dependencies")
+        if missing_requested_paths:
+            note_parts.append("requested paths not found in Python source analysis: " + ", ".join(missing_requested_paths))
+        notes = "; ".join(note_parts)
         return RepoIntelResponse(
             request_id=request.request_id,
             repository_id=request.repository_id,
-            status="PARTIAL" if graph_data["truncated"] or coverage != "full" else "OK",
+            status="PARTIAL" if graph_data["truncated"] or coverage != "full" or missing_requested_paths else "OK",
             repo_sha=request.repo_sha,
             entries=tuple(entries),
             index_version=str(manifest.get("schema", "studious.repo-snapshot.v2")),
@@ -416,9 +426,11 @@ class StudiousPancakeCLIProvider:
 
     def _seed_paths(self, request: RepoIntelRequest, analyses: dict[str, dict]) -> list[str]:
         if request.paths:
-            paths = [path for path in request.paths if path in analyses]
-            if paths:
-                return paths
+            scopes = tuple(path.replace("\\", "/").rstrip("/") for path in request.paths)
+            return sorted({
+                path for path in analyses
+                if any(path == scope or path.startswith(scope + "/") for scope in scopes)
+            })
         # Deterministic keyword ranking over paths only; no fabricated semantic match.
         words = {word.lower() for word in re.findall(r"[A-Za-z0-9_]+", request.goal) if len(word) > 2}
         ranked = sorted(
