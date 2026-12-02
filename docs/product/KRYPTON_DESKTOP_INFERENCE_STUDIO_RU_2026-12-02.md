@@ -239,3 +239,16 @@ All events should record planned/attempted/confirmed separately, actor, task_id,
 - Revolut Business API Latvia: https://help.revolut.com/en-LV/business/help/integrating-with-external-apps/revolut-business-api/question-using-revolut-business-api/
 
 **No app was deployed, desktop permission granted, local recorder activated, public content uploaded, wallet connected, payment signed, card issued, loan requested, investment executed, GPU provisioned or PR merged by this specification.**
+
+
+## 12. Media engine handoff
+
+The detailed engine contract is in docs/media/MULTI_SESSION_VIDEO_CAPTURE_AND_GENERATION_ENGINE_RU_2026-12-02.md and is tracked by Miniature issue #23.
+
+- OBS Studio + authenticated OBS WebSocket provides explicit window/display/audio capture and scene automation; Playwright records owned browser-agent sessions; FFmpeg performs deterministic montage and subtitle rendering.
+- ComfyUI is the generation workflow adapter; Wan 2.2 is the first permissive candidate; LTX-2.5 is a separate audio/video-capable candidate subject to its own model-weight licence.
+- Capture of parallel sessions is per-session and opt-in, with a visible indicator, source allowlist, expiry, pause/stop and deletion. No hidden or system-wide recording.
+- No residential proxy pool is part of this design. All model/API traffic uses named first-party endpoints and normal provider authentication.
+- The current laptop is the UI/capture node, not an assumed diffusion-generation GPU. Any local/remote GPU path needs exact identity, model/runtime compatibility, price and explicit operator approval.
+
+Implementation sequence is V0 offline FFmpeg/test fixtures → V1 OBS WebSocket and two isolated sessions → V2 ComfyUI adapter/Wan smoke test → V3 LTX-2.5 licence/runtime gate → V4 speech translation → V5 multi-session storyboard and export.
