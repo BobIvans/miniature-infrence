@@ -10,7 +10,6 @@ from pathlib import Path
 from inference_factory.contracts.goal import GoalContract
 from inference_factory.contracts.task import Task, TaskGraph
 from inference_factory.contracts.validation import validate_plan
-from inference_factory.contracts.budget import BudgetEnvelope
 from inference_factory.control_plane.governor import BudgetGovernor
 from inference_factory.control_plane.halt import HaltSupervisor
 from inference_factory.control_plane.runtime import run_task
