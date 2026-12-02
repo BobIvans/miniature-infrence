@@ -113,11 +113,13 @@ def cmd_hermes_doctor(args) -> int:
         "docker_server_version": docker_version,
         "inference_detail": detail,
         "repo_pins": config.repo_refs,
+        "terminal_image_pinned": bool(_IMAGE_RE.fullmatch(config.terminal_image or "")),
         "evaluator_image_pinned": bool(_IMAGE_RE.fullmatch(config.evaluator_image or "")),
         "paid_cloud_or_deployment_started": False,
     }
     print(json.dumps(payload, indent=2, sort_keys=True))
-    return 0 if all(checks.values()) and payload["evaluator_image_pinned"] else 2
+    return 0 if (all(checks.values()) and payload["terminal_image_pinned"]
+                  and payload["evaluator_image_pinned"]) else 2
 
 
 def cmd_hermes_run(args) -> int:
