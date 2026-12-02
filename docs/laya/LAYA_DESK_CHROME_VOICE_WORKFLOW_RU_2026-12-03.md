@@ -103,7 +103,7 @@ The inference and STT endpoints in the example must already be running locally. 
 
 Default mode is dry-run: queue submission is disabled. To enable the visible «Поставить в очередь» action, restart with --allow-submit after reviewing the plan and local repository state. That action only stores validated tasks in EventStore.
 
-The local function catalog must be rebuilt whenever the repository SHA changes.
+The launcher verifies that the passed SHA equals the actual Git HEAD and stores the generated catalog/ledger under the ignored artifacts/ directory. Queue submission is automatically disabled when the worktree is dirty. The local function catalog must be rebuilt whenever the repository SHA changes.
 
 ## 5. Voice and privacy
 
