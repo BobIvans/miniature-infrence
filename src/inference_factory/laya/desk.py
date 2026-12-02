@@ -422,7 +422,20 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").split(":")[0].strip("[]").lower()
         return host in LOCAL_HOSTS
 
+    def _same_origin(self) -> bool:
+        origin = self.headers.get("Origin")
+        if not origin:
+            return True  # permit local CLI tools; browser requests include Origin
+        parsed = urllib.parse.urlparse(origin)
+        return (
+            parsed.scheme == "http"
+            and parsed.hostname in LOCAL_HOSTS
+            and parsed.port == self.server.server_address[1]
+        )
+
     def _read_json(self) -> dict[str, Any]:
+        if self.headers.get_content_type() != "application/json":
+            raise LayaError("JSON API endpoints require Content-Type: application/json")
         length = int(self.headers.get("Content-Length", "0"))
         if length < 1 or length > MAX_JSON_BYTES:
             raise LayaError("JSON request body is empty or exceeds 1 MB")
@@ -509,8 +522,8 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
         self._send_json(404, {"error": "not found"})
 
     def do_POST(self) -> None:
-        if not self._local_origin():
-            self._send_json(403, {"error": "local Host header required"})
+        if not self._local_origin() or not self._same_origin():
+            self._send_json(403, {"error": "same-origin loopback request required"})
             return
         path = urllib.parse.urlparse(self.path).path
         try:
