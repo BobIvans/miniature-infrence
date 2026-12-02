@@ -1,8 +1,8 @@
 # Laya Desk — японское финансирование, EUR/USD paper simulation и AI Studio
 
-**Дата проверки публичных ориентиров:** 3 декабря 2026  
-**Связанный PR:** Miniature Inference #32 (Draft, stacked on MI300X worker/benchmark parent chain).  
-**Режим финансового модуля:** PAPER_ONLY.  
+**Дата проверки публичных ориентиров:** 3 декабря 2026
+**Связанный PR:** Miniature Inference #32 (Draft, stacked on MI300X worker/benchmark parent chain).
+**Режим финансового модуля:** PAPER_ONLY.
 **Режим творческого модуля:** ORIGINAL_TEXT_DRAFT_ONLY.
 
 ## 1. Не путать ставку BOJ с доступной стоимостью кредита
