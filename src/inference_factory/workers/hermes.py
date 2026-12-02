@@ -311,7 +311,7 @@ class HermesWorker:
                     )
                     artifacts.append(transcript_artifact)
 
-                    usage_totals, usage_unknown = self._collect_gateway_usage(task.task_id)
+                    usage_totals, usage_unknown = self._collect_gateway_usage(task.task_id, task.budget)
                     usage_artifact = self.store.store_artifact(
                         content=json.dumps({
                             **usage_totals,
@@ -508,7 +508,7 @@ class HermesWorker:
                 if heartbeat_fn is not None:
                     heartbeat_fn()
 
-    def _collect_gateway_usage(self, task_id: str) -> tuple[dict[str, int], bool]:
+    def _collect_gateway_usage(self, task_id: str, budget) -> tuple[dict[str, int], bool]:
         rows = self.store.events_by_type("inference_admission_release", limit=10_000)
         payloads = [
             event.payload for event in rows
@@ -517,21 +517,27 @@ class HermesWorker:
         input_total = 0
         output_total = 0
         calls = 0
-        unknown = False
+        input_missing = False
+        output_missing = False
         for payload in payloads:
             calls += 1
-            if not payload.get("usage_measured"):
-                unknown = True
-                continue
             inp = payload.get("input_tokens")
             out = payload.get("output_tokens")
-            if type(inp) is not int or type(out) is not int:
-                unknown = True
-                continue
-            input_total += inp
-            output_total += out
-        if not payloads:
-            unknown = True
+            if type(inp) is int:
+                input_total += inp
+            else:
+                input_missing = True
+            if type(out) is int:
+                output_total += out
+            else:
+                output_missing = True
+        unknown = not payloads or (
+            budget.max_input_tokens is not None and input_missing
+        ) or (
+            budget.max_output_tokens is not None and output_missing
+        ) or (
+            budget.max_tokens is not None and (input_missing or output_missing)
+        )
         return {
             "input_tokens": input_total,
             "output_tokens": output_total,
@@ -608,6 +614,7 @@ def _validate_scope(paths: tuple[str, ...]) -> None:
 
 def _validate_path(path: str) -> None:
     normalized = path.replace("\\", "/")
+    normalized = normalized.rstrip("/")
     parts = normalized.split("/")
     if not normalized or normalized.startswith("/") or any(part in ("", ".", "..") for part in parts):
         raise WorkerError(f"unsafe repository-relative path: {path!r}")
