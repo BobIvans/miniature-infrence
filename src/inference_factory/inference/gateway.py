@@ -258,18 +258,13 @@ class InferenceGateway:
                 usage = self._non_stream_response(handler, generation, request_id, model_id)
             if usage is None:
                 usage = self.backend.collect_usage(request_id)
-            if usage is not None and usage.measured:
-                with self._condition:
+            with self._condition:
+                if usage is not None:
                     if usage.input_tokens is not None:
                         self._task_input_tokens += usage.input_tokens
                     if usage.output_tokens is not None:
                         self._task_output_tokens += usage.output_tokens
-                    if self._has_token_cap() and (
-                        usage.input_tokens is None or usage.output_tokens is None
-                    ):
-                        self._task_usage_unknown = True
-            elif self._has_token_cap():
-                with self._condition:
+                if self._usage_missing_under_budget(usage):
                     self._task_usage_unknown = True
         except Exception:
             self.backend.cancel(request_id)
@@ -327,6 +322,18 @@ class InferenceGateway:
                 or budget.max_input_tokens is not None
                 or budget.max_output_tokens is not None
             )
+        )
+
+    def _usage_missing_under_budget(self, usage: UsageReport | None) -> bool:
+        budget = self.task_budget
+        if budget is None:
+            return False
+        input_missing = usage is None or usage.input_tokens is None
+        output_missing = usage is None or usage.output_tokens is None
+        return bool(
+            (budget.max_tokens is not None and (input_missing or output_missing))
+            or (budget.max_input_tokens is not None and input_missing)
+            or (budget.max_output_tokens is not None and output_missing)
         )
 
     def _await_admission(self, request: InferenceRequest) -> None:
