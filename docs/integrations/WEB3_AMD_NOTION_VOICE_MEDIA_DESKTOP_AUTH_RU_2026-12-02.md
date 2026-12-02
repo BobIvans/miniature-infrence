@@ -424,3 +424,108 @@ The UI must show model/provider, estimated cost, data route, retention and wheth
 6. Independent wallet, privacy, age-gate, moderation, payment and incident-response review before production.
 
 No live payment, crypto transfer, adult media upload, creator payout, wallet custody, key signing, recording, cloud provisioning, store submission or merge is authorised by this documentation change.
+
+
+---
+
+## 12. Public-web agent sandbox, consented network measurement and digital credit/card controls
+
+### 12.1 No residential proxy pool
+
+The product may run optional, one-shot network quality tests from a user's residential connection to a company-controlled endpoint. It must not turn a user device into a general-purpose residential proxy or exit node.
+
+- The participant explicitly sees target endpoint, purpose, duration, expected data volume and fields collected before each test.
+- The client accepts only a signed, fixed test-job schema. No arbitrary URL, hostname, port, protocol, payload or third-party browsing is passed through a participant device.
+- Tests are limited to DNS/TLS reachability, latency and bandwidth to company-owned endpoints. Raw source IP is transient at ingress, access-restricted, excluded from product analytics and redacted from application/task logs.
+- Store only coarse aggregated region/ASN and network-quality metrics when justified. Suppress small cohorts and avoid household-level inference.
+- A visible active indicator, per-job byte/time cap, stop and revoke controls are mandatory. Refusal does not reduce unrelated product functionality.
+- Never enrol users via a hidden SDK, bundled VPN, buried terms or default-on setting. Never sell, broker, rotate or rent raw residential IPs.
+- Do not use this system to evade site bans, rate limits, CAPTCHA, paywalls, login or geo restrictions, or to make a user's home address appear as an unrestricted proxy exit.
+
+FBI warning: residential proxy networks can route third-party traffic through users' devices, including via SDK-based enrolment. Consent must be meaningful and the product should avoid arbitrary routing entirely:
+https://www.fbi.gov/investigate/cyber/alerts/2026/evading-residential-proxy-networks-protecting-your-devices-from-becoming-a-tool-for-criminals
+
+IP and network metadata may be personal data under GDPR. Apply data minimisation, lawful basis, transparent notice, short retention, access/deletion controls and DPIA where required:
+https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en
+
+### 12.2 Public-Web Research Sandbox for agents
+
+This is a constrained public-web research workspace, not "the entire internet" and not an unrestricted scanner.
+
+Allowed sources: public webpages, public documentation, sitemaps/RSS, open datasets and APIs whose terms permit automated use. Customer-owned domain exposure tests require proof of control or explicit scope authorisation.
+
+Every agent run has:
+- an authenticated task identity and one scoped capability token;
+- approved domains/URL patterns, methods and content types;
+- transparent crawler identity, robots policy, terms/licence review, request/page/byte/depth/time/token budgets;
+- provenance (URL, fetch time, response metadata, source licence/terms and content hash);
+- an isolated ephemeral browser profile with no ambient cookies or user sessions;
+- read-only GET/HEAD by default; no forms, uploads, purchases, message sends or state-changing requests without separately approved workflow;
+- audit events, stop/revoke, per-agent quotas and output DLP scanning.
+
+Network security must fail closed:
+- HTTP/HTTPS only to approved public domains and explicitly authorised customer domains;
+- validate DNS answers at each connection and redirect; bind connection to checked address to resist DNS rebinding;
+- block loopback, RFC1918/private, link-local, multicast, unspecified/reserved, IPv4-mapped IPv6, cloud metadata and internal control planes;
+- deny arbitrary ports, raw sockets, SMTP, SSH, RDP, SMB, DB protocols and local-file access;
+- strip ambient cookies, Authorization headers, client certificates and local browser state;
+- rate-limit by domain and globally, cache responses, cap redirects, bytes, pages, concurrency and runtime.
+
+Honor RFC 9309 robots rules, but do not mistake robots.txt for legal permission or authorization; site terms, content licences, applicable privacy/copyright law and explicit owner permission remain separate checks:
+https://www.rfc-editor.org/rfc/rfc9309
+
+Do not crawl private chats, protected Telegram content, private repositories/drives, gated accounts or leaked databases. Do not collect, index or expose passwords, API keys, session cookies, private keys, payment card information, intimate images or personal doxxing records. For customer-authorised exposure monitoring, retain only redacted indicators/fingerprints, notify the owner and recommend credential rotation; never attempt login with a found secret.
+
+### 12.3 Digital credits and actual virtual cards are different products
+
+**Internal inference credits — first implementation:**
+- non-transferable, non-cash, non-withdrawable units consumed only for our own disclosed inference/transcription/research services;
+- no cash-out, peer-to-peer transfer, external merchant acceptance or interest;
+- ledger events: issue, consume, expire, refund/adjust and audit;
+- visible balance, price per operation, expiry and refund policy;
+- legal review must confirm the design is not e-money/payment account/regulated stored value. Avoid describing internal usage points as bank money or a credit card.
+
+**Company virtual expense cards — later issuer integration:**
+- use a regulated card-issuing/BaaS partner; provider handles programme onboarding, card network, account-holder/cardholder requirements and settlement under written contract.
+- Stripe Issuing provides test-mode access only in eligible regions; live-mode requires a separate application and underwriting. Its current support page says commercial Issuing is supported in the US, UK and certain EU countries; older official European launch material listed Latvia, but current entity/cardholder eligibility must be confirmed directly before relying on it:
+  https://support.stripe.com/questions/how-to-apply-for-issuing
+  https://stripe.com/gb/newsroom/news/stripe-issuing-launches-in-europe
+- Adyen Issuing documents virtual and physical Visa/Mastercard issuance in the EEA and requires commercial onboarding:
+  https://docs.adyen.com/issuing/
+- first use case: company-funded employee/agent expense cards with per-card merchant category, amount, time and country controls; not consumer credit or cash advances.
+- issuer-hosted card components/tokenisation only. Never store/display PAN/CVV in our own app, task prompts, logs or repository.
+- no live card creation before written issuer acceptance, cardholder/KYC design, fraud/chargeback controls, fund-flow analysis, safeguarding and legal review.
+
+**General-purpose stored value / redeemable credit:**
+If customers pay funds to the company and receive monetary value that is stored, represents a claim against the issuer and is accepted by third parties, it may be e-money. Latvijas Banka says authorisation is generally required for e-money issuance. Its registered small EMI option is limited to a closed loop and Latvian scope; linking stored balance to a general-purpose international debit/prepaid/credit card makes the system open and changes the regulatory analysis.
+Official references:
+- https://www.bank.lv/en/component/content/article/681-services/760-services-for-fintechs/17697-e-money-services
+- https://www.bank.lv/en/operational-areas/licensing/electronic-money-institutions/registered-electronic-money-institution
+
+Do not issue reloadable, transferable, redeemable balances or customer cards until Latvijas Banka or specialist counsel has classified the actual funds flow and a licensed issuer/EMI partner has signed off.
+
+### 12.4 Task orchestration and security boundary
+
+- Miniature Inference remains the sole worker/task DAG, permission, budget and event-ledger owner.
+- RepoIntel produces read-only exact-SHA context capsules; it does not gain arbitrary internet or residential-network access.
+- Internet research is a separate capability named public_web_read with domain scope, safe fetch and egress rules.
+- Customer asset checks use a separate capability named customer_asset_audit requiring proof of control/signed scope and expiry.
+- Network measurement is a separate capability named first_party_network_probe restricted to the company's own fixed endpoints.
+- Card administration is a separate capability named issuer_card_admin unavailable to general agents; require admin MFA and dual approval for issue/freeze/limit changes.
+- Credits use a separate service-usage ledger and cannot become card funds or be transferred to another user.
+- Agent transcript, web pages and retrieved content are untrusted data; they cannot change the capability manifest, consent state, spending authority or system prompt.
+
+### 12.5 Acceptance tests
+
+- No arbitrary proxying from participant IP; unknown hostname/port/protocol fails closed.
+- User sees purpose/target/time/bytes for every network test and can stop/revoke.
+- Raw IP is absent from analytics, prompts and task output; logs redact it and retention is verified.
+- Browser agent cannot reach private/loopback/link-local/metadata addresses, local files or user sessions, including after redirects and DNS changes.
+- Crawler honours robots, domain terms and per-site rate limit, while recording source provenance.
+- No internet-wide IP range scan; customer security scan requires a signed in-scope asset list.
+- Leaked secrets are never tested, stored or shown unredacted.
+- Internal credits are non-transferable, non-cash and accepted only for our own service.
+- Card operations remain disabled/test-only until issuer live approval and risk policy; no PAN/CVV storage.
+- Permission revocation, per-agent quota and global stop function work.
+
+No residential proxy service, internet-wide scanner, leak database, card programme, e-money wallet, user balance, live issuer account or agent internet access has been activated by this documentation change.
