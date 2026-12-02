@@ -6,16 +6,36 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
 from krypton_connect.core import MAX_SUMMARY_CHARS, calculate_unit_economics, public_plans, redact_sensitive, summarize_selected_text
-from krypton_connect.server import LayaBridgeError, call_laya_draft, validate_laya_base_url
+from krypton_connect.server import (
+    LayaBridgeError,
+    call_laya_draft,
+    is_local_same_origin,
+    validate_laya_base_url,
+)
 
 class LayaBridgeTests(unittest.TestCase):
     def test_only_explicit_loopback_urls_are_accepted(self):
         self.assertEqual(validate_laya_base_url("http://127.0.0.1:8765/"), "http://127.0.0.1:8765")
         for value in ("https://example.com:8765", "http://example.com:8765",
-                      "http://127.0.0.1", "http://user:pass@127.0.0.1:8765",
-                      "http://127.0.0.1:8765/api"):
+                      "http://localhost:8765", "http://127.0.0.1",
+                      "http://user:pass@127.0.0.1:8765", "http://127.0.0.1:8765/api"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 validate_laya_base_url(value)
+
+    def test_post_api_requires_same_origin_loopback(self):
+        self.assertTrue(is_local_same_origin(
+            "127.0.0.1:8766", "http://127.0.0.1:8766", 8766
+        ))
+        self.assertTrue(is_local_same_origin("127.0.0.1:8766", None, 8766))
+        self.assertFalse(is_local_same_origin(
+            "127.0.0.1:8766", "https://attacker.example", 8766
+        ))
+        self.assertFalse(is_local_same_origin(
+            "127.0.0.1:8766", "http://127.0.0.1:8765", 8766
+        ))
+        self.assertFalse(is_local_same_origin(
+            "attacker.example:8766", "http://attacker.example:8766", 8766
+        ))
 
     def test_draft_is_forwarded_to_existing_laya_endpoint(self):
         captured = {}

@@ -19,7 +19,35 @@ from .core import MAX_SUMMARY_CHARS, PLANS, calculate_unit_economics, economics_
 WEB = Path(__file__).parent / "web"
 MAX_BODY = 256_000
 MAX_LAYA_RESPONSE = 1_000_000
-LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+def _is_loopback_host(hostname: str | None) -> bool:
+    if hostname is None:
+        return False
+    try:
+        return ipaddress.ip_address(hostname).is_loopback
+    except ValueError:
+        return False
+
+
+def is_local_same_origin(host_header: str, origin_header: str | None, server_port: int) -> bool:
+    """Reject browser POSTs not addressed to this loopback origin; allow local CLI clients."""
+    try:
+        host = urllib.parse.urlsplit("//" + host_header)
+        if not _is_loopback_host(host.hostname) or host.port != server_port:
+            return False
+        if origin_header is None:
+            return True
+        origin = urllib.parse.urlsplit(origin_header)
+        return (
+            origin.scheme == "http"
+            and _is_loopback_host(origin.hostname)
+            and origin.port == server_port
+            and origin.username is None
+            and origin.password is None
+            and not origin.query
+            and not origin.fragment
+        )
+    except ValueError:
+        return False
 
 
 class LayaBridgeError(RuntimeError):
@@ -48,7 +76,7 @@ def validate_laya_base_url(value: str) -> str:
         raise ValueError("Laya URL contains an invalid port.") from exc
     if (
         parsed.scheme != "http"
-        or parsed.hostname not in LOCAL_HOSTS
+        or not _is_loopback_host(parsed.hostname)
         or port is None
         or not 1024 <= port <= 65535
         or parsed.username is not None
@@ -58,7 +86,7 @@ def validate_laya_base_url(value: str) -> str:
         or parsed.fragment
     ):
         raise ValueError(
-            "Laya URL must be http://127.0.0.1:<port>, localhost or [::1], "
+            "Laya URL must use an explicit loopback IP (127.0.0.1 or [::1]) " 
             "without credentials, path, query or fragment."
         )
     return value.strip().rstrip("/")
@@ -148,6 +176,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_bytes(status, encode(payload))
 
     def read_json(self) -> dict[str, Any]:
+        if self.headers.get_content_type() != "application/json":
+            raise ValueError("JSON API endpoints require Content-Type: application/json.")
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError as exc:
@@ -189,6 +219,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "Not found."})
 
     def do_POST(self) -> None:  # noqa: N802
+        if not is_local_same_origin(
+            self.headers.get("Host", ""),
+            self.headers.get("Origin"),
+            self.server.server_address[1],
+        ):
+            self.send_json(403, {"error": "same-origin loopback request required."})
+            return
         path = self.path.split("?", 1)[0]
         try:
             data = self.read_json()
