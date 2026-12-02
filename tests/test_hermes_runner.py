@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import json
+import sys
 import pytest
 
 from inference_factory.workers.hermes_runner import (
     HERMES_MIN_CONTEXT_TOKENS,
     HermesRunConfig, HermesRunnerError, _endpoint_host,
-    _parse_stream_json, build_hermes_command, validate_run_config,
+    _parse_stream_json, build_hermes_command, validate_run_config, _run_command,
 )
 
 
@@ -19,6 +20,8 @@ def _config(**overrides):
         context_window_evidence="model manifest sha256:abc123",
         hardware_status="QUALIFIED",
         hardware_evidence_ref="MI300X qualification receipt #1",
+        server_output_token_cap=2048,
+        server_output_cap_evidence_ref="gateway-policy: max_tokens=2048",
     )
     values.update(overrides)
     return HermesRunConfig(**values)
@@ -103,3 +106,46 @@ def test_malformed_stream_json_is_rejected():
 
 def test_hermes_minimum_is_explicit():
     assert HERMES_MIN_CONTEXT_TOKENS == 64_000
+
+
+def test_output_cap_policy_is_required():
+    with pytest.raises(HermesRunnerError, match="server-enforced output token cap"):
+        validate_run_config(_config(server_output_cap_evidence_ref=""))
+
+
+def test_run_command_services_lease_heartbeat(tmp_path):
+    heartbeats = []
+    code = "import time; print('started', flush=True); time.sleep(0.15)"
+    rc, stdout, _stderr, elapsed = _run_command(
+        [sys.executable, "-c", code],
+        cwd=tmp_path,
+        timeout_seconds=5,
+        heartbeat_check=lambda: heartbeats.append(True),
+        halt_check=lambda: False,
+        heartbeat_interval_seconds=0.01,
+        poll_interval_seconds=0.01,
+    )
+    assert rc == 0
+    assert "started" in stdout
+    assert heartbeats
+    assert elapsed > 0
+
+
+def test_run_command_terminates_process_when_halt_is_issued(tmp_path):
+    code = "import time; time.sleep(10)"
+    checks = [0]
+
+    def halt():
+        checks[0] += 1
+        return checks[0] >= 1
+
+    with pytest.raises(HermesRunnerError, match="out-of-band halt"):
+        _run_command(
+            [sys.executable, "-c", code],
+            cwd=tmp_path,
+            timeout_seconds=5,
+            heartbeat_check=None,
+            halt_check=halt,
+            heartbeat_interval_seconds=1,
+            poll_interval_seconds=0.01,
+        )
