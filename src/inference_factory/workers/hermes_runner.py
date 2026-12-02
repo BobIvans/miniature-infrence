@@ -42,6 +42,23 @@ class HermesRunConfig:
     allow_remote_endpoint: bool = False
 
 
+def validate_run_config(config: HermesRunConfig) -> str:
+    """Validate endpoint, context window and hardware evidence before launch."""
+    if config.context_window_tokens < HERMES_MIN_CONTEXT_TOKENS:
+        raise HermesRunnerError(
+            f"Hermes requires at least {HERMES_MIN_CONTEXT_TOKENS} context tokens"
+        )
+    if not config.context_window_verified or not config.context_window_evidence.strip():
+        raise HermesRunnerError("context window needs verified evidence")
+    if config.hardware_status != "QUALIFIED" or not config.hardware_evidence_ref.strip():
+        raise HermesRunnerError(
+            "MI300X hardware must be QUALIFIED with an evidence reference before execution"
+        )
+    if not 1 <= config.max_turns <= 20 or not 1 <= config.timeout_seconds <= 3600:
+        raise HermesRunnerError("max_turns must be 1..20 and timeout_seconds 1..3600")
+    return _endpoint_host(config.base_url, config.allow_remote_endpoint)
+
+
 def _git(root: Path, *args: str) -> bytes:
     try:
         completed = subprocess.run(
@@ -73,12 +90,14 @@ def _inside(path: Path, parent: Path) -> bool:
 
 
 def _validate_sha(value: str, label: str) -> None:
-    if len(value) not in (40, 64) or any(c not in "0123456789abcdef" for c in value):
+    if not isinstance(value, str) or len(value) not in (40, 64):
+        raise HermesRunnerError(f"{label} must be a full lowercase Git SHA")
+    if any(c not in "0123456789abcdef" for c in value):
         raise HermesRunnerError(f"{label} must be a full lowercase Git SHA")
 
 
 def _safe_scope_path(value: str) -> str:
-    if not value or "\\" in value or "\x00" in value:
+    if not value or value in {".", ".."} or "\\" in value or "\x00" in value or ":" in value:
         raise HermesRunnerError(f"unsafe owned path: {value!r}")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
@@ -171,19 +190,7 @@ def run_hermes_task(
     _validate_sha(capsule_repo_sha, "capsule_repo_sha")
     if not task.strip() or not owned_paths:
         raise HermesRunnerError("task and at least one owned path are required")
-    if config.context_window_tokens < HERMES_MIN_CONTEXT_TOKENS:
-        raise HermesRunnerError(
-            f"Hermes requires at least {HERMES_MIN_CONTEXT_TOKENS} context tokens"
-        )
-    if not config.context_window_verified or not config.context_window_evidence.strip():
-        raise HermesRunnerError("context window needs verified evidence")
-    if config.hardware_status != "QUALIFIED" or not config.hardware_evidence_ref.strip():
-        raise HermesRunnerError(
-            "MI300X hardware must be QUALIFIED with an evidence reference before execution"
-        )
-    if not 1 <= config.max_turns <= 20 or not 1 <= config.timeout_seconds <= 3600:
-        raise HermesRunnerError("max_turns must be 1..20 and timeout_seconds 1..3600")
-    endpoint_host = _endpoint_host(config.base_url, config.allow_remote_endpoint)
+    endpoint_host = validate_run_config(config)
     scopes = tuple(sorted({_safe_scope_path(path) for path in owned_paths}))
 
     repo = Path(repo_root).expanduser().resolve(strict=True)
@@ -295,6 +302,7 @@ def run_hermes_task(
     else:
         status = "CANDIDATE_PATCH_UNCOMMITTED"
 
+    result_text = str(result.get("text", ""))
     receipt = {
         "schema": "miniature.hermes-run-receipt.v1",
         "status": status,
@@ -323,7 +331,7 @@ def run_hermes_task(
         "projected_output_tokens_per_hour": projected_hour,
         "target_30m_output_tokens_per_hour": TARGET_OUTPUT_TOKENS_PER_HOUR,
         "target_status": "NOT_QUALIFIED_SINGLE_RUN",
-        "result_text": str(result.get("text", ""))[:4000],
+        "result_text_sha256": hashlib.sha256(result_text.encode("utf-8")).hexdigest(),
         "patch_sha256": hashlib.sha256(patch).hexdigest(),
         "patch_path": str(patch_path),
         "auto_commit": False,
