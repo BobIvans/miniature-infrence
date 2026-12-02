@@ -1,5 +1,4 @@
-"""Typed models for the backend boundary."""
-
+"""Typed models for the OpenAI-compatible inference backend boundary."""
 from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -10,12 +9,7 @@ class BackendModel(BaseModel):
 
 
 class BackendCapabilities(BackendModel):
-    """Explicit capability declaration.
-
-    A backend must never claim support merely because it can accept an HTTP
-    request: every capability is declared, and hardware qualification is a
-    separate, evidence-backed status (see inference/profiles).
-    """
+    """Explicit capability declaration; hardware qualification is separate."""
 
     backend_id: str
     model_id: str
@@ -39,34 +33,28 @@ class GenerateRequest(BackendModel):
     task_class: str = "STANDARD"
     priority: int = Field(default=5, ge=0, le=9)
     deadline_unix: int | None = None
-    prefix_identity: str | None = Field(
-        default=None,
-        description="Cache identity from profile+prompt ver+tool schema ver+repo SHA+hashes",
-    )
+    prefix_identity: str | None = None
     model: str = Field(min_length=1)
     messages: tuple[dict, ...] = Field(min_length=1)
     max_tokens: int = Field(default=512, ge=1)
     temperature: float = Field(default=0.2, ge=0, le=2)
     stream: bool = True
     include_usage: bool = True
+    tools: tuple[dict, ...] = ()
+    tool_choice: str | dict | None = None
+    parallel_tool_calls: bool | None = None
+    response_format: dict | None = None
 
 
 class UsageReport(BackendModel):
-    """Exact usage counters (BENCHMARK_CONTRACT §2 semantics).
-
-    Cached prompt tokens are never generated output. Absent measurements are
-    None (UNAVAILABLE), never synthesized.
-    """
+    """Missing counters are None (UNAVAILABLE), never synthesized."""
 
     request_id: str
     input_tokens: int | None = None
     cached_input_tokens: int | None = None
     uncached_prefill_tokens: int | None = None
     output_tokens: int | None = None
-    code_output_tokens: int | None = Field(
-        default=None,
-        description="committed output classified as code; None = UNAVAILABLE",
-    )
+    code_output_tokens: int | None = None
     reasoning_output_tokens: int | None = None
     draft_tokens: int | None = None
     accepted_draft_tokens: int | None = None
@@ -82,21 +70,19 @@ class HealthReport(BackendModel):
 
 
 class StreamEvent(BackendModel):
-    """One streaming event from a generation.
-
-    type: delta | usage | done | error | integrity
-    """
+    """Normalized upstream event; tool-call deltas are preserved verbatim."""
 
     type: str
     delta: str | None = None
     request_id: str | None = None
     usage: UsageReport | None = None
+    tool_calls: tuple[dict, ...] = ()
+    role: str | None = None
+    finish_reason: str | None = None
     error: str | None = None
 
 
 class RuntimeIdentity(BackendModel):
-    """Immutable identity of the serving stack for evidence receipts."""
-
     backend_id: str
     engine: str
     engine_commit: str | None = None
