@@ -42,7 +42,7 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(result["source"]["sha256"], hashlib.sha256(source.encode()).hexdigest())
         refs = {x["source_ref"] for x in result["decisions"] + result["next_actions"] + result["risks_and_blockers"] + result["open_questions"]}
         for number in range(1, 5):
-            self.assertIn(":" + "L" + str(number), {":" + ref.split(":L")[-1] for ref in refs})
+            self.assertTrue(any(ref.endswith(":L" + str(number)) for ref in refs))
         self.assertEqual(result["summary_type"], "EXTRACTIVE_NOT_LLM")
 
     def test_credentials_and_recovery_lines_are_redacted(self):
