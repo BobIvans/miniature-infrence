@@ -131,8 +131,16 @@ def cmd_hermes_run(args) -> int:
     task = Task.model_validate(_json_file(args.task))
     if goal.base_commit != task.base_commit:
         raise ValueError("for a one-repository write task, GoalContract.base_commit must equal Task.base_commit")
+    if task.repository_id not in ("studious-pancake", "miniature-infrence"):
+        raise ValueError("task.repository_id must be one of the two canonical writable repositories")
     if task.repository_id not in config.repository_roots:
         raise ValueError("task.repository_id is not in the repository allowlist")
+    missing_context = [
+        repo_id for repo_id in task.context_repositories
+        if repo_id not in config.repository_roots or repo_id not in config.repo_refs
+    ]
+    if missing_context:
+        raise ValueError("unconfigured context repository aliases: " + ", ".join(missing_context))
     if config.repo_refs.get(task.repository_id) != task.base_commit:
         raise ValueError("task base_commit must equal the configured exact repository pin")
     if task.owner != "hermes-cli-worker":
