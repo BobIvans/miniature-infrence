@@ -1,8 +1,8 @@
 # Laya Desk — интерактивная Chrome-панель для voice-to-code
 
-**Статус:** MVP implementation candidate, Draft PR stacked on the MI300X worker/benchmark chain.  
-**Контракт:** laya/v1.  
-**Точка входа:** python -m inference_factory.laya.desk.  
+**Статус:** MVP implementation candidate, Draft PR stacked on the MI300X worker/benchmark chain.
+**Контракт:** laya/v1.
+**Точка входа:** python -m inference_factory.laya.desk.
 **Веб-интерфейс:** http://127.0.0.1:8765/.
 
 ## 1. Что это
@@ -34,7 +34,7 @@ Laya Desk — локальная интерактивная вкладка Chrom
 
 Laya function IDs bind to the exact function-catalog SHA. Static cards are references for navigation only. A function is marked as a callable candidate only if its card says runtime_verified, its composition is known and its side effects are not unknown. This UI does not dynamically import or invoke arbitrary functions.
 
-## 3. Laya v1 script
+## 3. Laya v1 scrip
 
 The editor uses JSON (valid YAML subset). The compiler can also parse YAML when the optional PyYAML inference extra is installed.
 
