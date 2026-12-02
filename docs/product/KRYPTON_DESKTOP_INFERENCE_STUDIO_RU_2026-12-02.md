@@ -289,3 +289,20 @@ Inference targets are separate:
 Neither is measured until benchmark receipts exist.
 
 Current MI300X published reference pricing is around $2.59 per GPU-hour from a named provider; a 24/7 720-hour month at that rate is $1,864.80 before disk, network, tax and idle leakage. This is a calculator example, not authorization or a guaranteed rate. AMD credits are non-cash and approval/expiry-specific.
+
+
+## 16. Capital Desk — no-dilution loan and currency-risk assistant
+
+The module is specified in docs/finance/PRIVATE_SHARE_COLLATERAL_AND_FX_TREASURY_RISK_RU_2026-12-03.md and tracked by Miniature issue #30.
+
+It models, without executing:
+- company valuation vs shareholder-owned share value vs lender-accepted pledged collateral;
+- collateral needed for a €2.5m target at lender-specific LTV/haircuts;
+- personal shareholder debt vs holding-company loan vs corporate ABL and documented on-lending;
+- LIAA/EIC grant-only/EuroHPC/customer contracts/receivables as no-dilution financing routes;
+- EUR/JPY/USD all-in funding costs with base-rate, lender spread, fees, FX forwards and hedge basis;
+- yen appreciation, BOJ rate repricing, margin and cash-flow mismatch stress.
+
+The company cannot simply pledge its own issued shares as its own asset. A shareholder may pledge their shares; that normally creates personal/holding-company exposure and does not automatically give the startup unrestricted cash.
+
+Use JPY debt only when JPY revenue or a robust fully priced hedge supports it. A model that sells yen for carry is paper-only; the live product will not connect to a broker, open a short or convert treasury.
