@@ -306,3 +306,16 @@ It models, without executing:
 The company cannot simply pledge its own issued shares as its own asset. A shareholder may pledge their shares; that normally creates personal/holding-company exposure and does not automatically give the startup unrestricted cash.
 
 Use JPY debt only when JPY revenue or a robust fully priced hedge supports it. A model that sells yen for carry is paper-only; the live product will not connect to a broker, open a short or convert treasury.
+
+
+## 17. Krypton Unified Fee Router and Voice Spend
+
+See the dedicated specification: docs/payments/KRYPTON_UNIFIED_FEE_ROUTER_AND_VOICE_SPEND_RU_2026-12-03.md and implementation issue #31.
+
+Krypton consolidates compute, model/API, storage/network, chain gas, swap/bridge, card and FX costs in the existing canonical Miniature usage ledger. Voice commands compile to typed, capped SpendIntents and display recipient, amount, asset, chain, full fees, slippage and expiry for separate user authorization.
+
+V0 does not issue a transferable KRYPTON token. It uses an EUR-denominated internal usage/budget ledger plus existing supported assets/provider rails. Internal units are non-transferable usage accounting, not an investment token, deposit, redemption promise or fixed-peg asset. Public token issuance remains deferred pending explicit product necessity and legal classification.
+
+Technical adapters: Solana Kora fee payer, ERC-4337 Paymaster and x402 agent/API pay-per-call. Sponsoring gas makes the user's experience gasless but moves the cost to a capped sponsor pool; it does not eliminate the cost. Fiat/card rails are supplied by licensed issuer/PSP partners only.
+
+Scope is P0 docs/mock/read-only; then local/devnet/sandbox tests. No custody, transfer, swap, bridge, fiat off-ramp, card issue, wallet signing, mainnet transaction or provider spend.
