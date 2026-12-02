@@ -14,7 +14,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlparse
 
 from inference_factory.repo_intel.studious_capsule import CapsuleError, load_capsule
@@ -37,6 +37,8 @@ class HermesRunConfig:
     context_window_evidence: str
     hardware_status: str
     hardware_evidence_ref: str
+    server_output_token_cap: int
+    server_output_cap_evidence_ref: str
     max_turns: int = 4
     timeout_seconds: int = 900
     allow_remote_endpoint: bool = False
@@ -53,6 +55,14 @@ def validate_run_config(config: HermesRunConfig) -> str:
     if config.hardware_status != "QUALIFIED" or not config.hardware_evidence_ref.strip():
         raise HermesRunnerError(
             "MI300X hardware must be QUALIFIED with an evidence reference before execution"
+        )
+    if (
+        not isinstance(config.server_output_token_cap, int)
+        or config.server_output_token_cap < 1
+        or not config.server_output_cap_evidence_ref.strip()
+    ):
+        raise HermesRunnerError(
+            "a server-enforced output token cap and its evidence reference are required"
         )
     if not 1 <= config.max_turns <= 20 or not 1 <= config.timeout_seconds <= 3600:
         raise HermesRunnerError("max_turns must be 1..20 and timeout_seconds 1..3600")
@@ -168,6 +178,76 @@ def _changed_paths(workspace: Path) -> tuple[str, ...]:
     return tuple(sorted(paths))
 
 
+def _run_command(
+    command: list[str],
+    *,
+    cwd: Path,
+    timeout_seconds: int,
+    heartbeat_check: Callable[[], None] | None,
+    halt_check: Callable[[], bool] | None,
+    heartbeat_interval_seconds: float,
+    poll_interval_seconds: float = 5.0,
+) -> tuple[int, str, str, float]:
+    """Run Hermes while servicing lease heartbeats and the out-of-band halt."""
+    if heartbeat_interval_seconds <= 0 or poll_interval_seconds <= 0:
+        raise HermesRunnerError("heartbeat and poll intervals must be positive")
+    started = time.monotonic()
+    last_heartbeat = started
+    try:
+        process = subprocess.Popen(
+            command, cwd=cwd, stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            encoding="utf-8", errors="replace", shell=False,
+        )
+    except OSError as exc:
+        raise HermesRunnerError(f"cannot start Hermes process: {exc}") from exc
+
+    def stop_process() -> tuple[str, str]:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                return process.communicate(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+        return process.communicate()
+
+    while True:
+        elapsed = time.monotonic() - started
+        remaining = timeout_seconds - elapsed
+        if remaining <= 0:
+            stop_process()
+            raise HermesRunnerError(
+                f"Hermes exceeded timeout_seconds={timeout_seconds}"
+            )
+        try:
+            stdout, stderr = process.communicate(
+                timeout=min(poll_interval_seconds, remaining)
+            )
+            return process.returncode, stdout, stderr, max(time.monotonic() - started, 0.001)
+        except subprocess.TimeoutExpired:
+            pass
+
+        if halt_check is not None:
+            try:
+                if halt_check():
+                    stop_process()
+                    raise HermesRunnerError("Hermes cancelled by out-of-band halt")
+            except HermesRunnerError:
+                raise
+            except Exception as exc:
+                stop_process()
+                raise HermesRunnerError(f"halt check failed: {exc}") from exc
+
+        now = time.monotonic()
+        if heartbeat_check is not None and now - last_heartbeat >= heartbeat_interval_seconds:
+            try:
+                heartbeat_check()
+            except Exception as exc:
+                stop_process()
+                raise HermesRunnerError(f"lease heartbeat failed: {exc}") from exc
+            last_heartbeat = now
+
+
 def run_hermes_task(
     *,
     repo_root: str | Path,
@@ -179,6 +259,9 @@ def run_hermes_task(
     owned_paths: tuple[str, ...],
     artifact_dir: str | Path,
     config: HermesRunConfig,
+    heartbeat_check: Callable[[], None] | None = None,
+    halt_check: Callable[[], bool] | None = None,
+    heartbeat_interval_seconds: float = 30.0,
 ) -> dict[str, Any]:
     """Run one coding task and save its uncommitted diff plus a usage receipt.
 
@@ -248,19 +331,17 @@ def run_hermes_task(
             executable=executable, workspace=work_top,
             query_file=query_file, config=config,
         )
-        try:
-            completed = subprocess.run(
-                command, cwd=work_top, check=False, capture_output=True,
-                text=True, encoding="utf-8", errors="replace",
-                timeout=config.timeout_seconds, shell=False,
-            )
-        except subprocess.TimeoutExpired as exc:
-            raise HermesRunnerError(
-                f"Hermes exceeded timeout_seconds={config.timeout_seconds}"
-            ) from exc
-    elapsed = max(time.monotonic() - started, 0.001)
-    result = _parse_stream_json(completed.stdout)
-    exit_code = int(result.get("exit_code", completed.returncode))
+        exit_code, stdout, _stderr, process_elapsed = _run_command(
+            command,
+            cwd=work_top,
+            timeout_seconds=config.timeout_seconds,
+            heartbeat_check=heartbeat_check,
+            halt_check=halt_check,
+            heartbeat_interval_seconds=heartbeat_interval_seconds,
+        )
+    elapsed = max(time.monotonic() - started, process_elapsed, 0.001)
+    result = _parse_stream_json(stdout)
+    exit_code = int(result.get("exit_code", exit_code))
     tokens = result.get("tokens") if isinstance(result.get("tokens"), dict) else {}
     output_tokens = tokens.get("output")
     input_tokens = tokens.get("input")
@@ -272,6 +353,10 @@ def run_hermes_task(
         if value is not None and (not isinstance(value, int) or value < 0):
             raise HermesRunnerError(f"Hermes reported invalid {name} token count")
 
+    output_cap_breached = (
+        isinstance(output_tokens, int)
+        and output_tokens > config.server_output_token_cap
+    )
     changed = _changed_paths(work_top)
     out_of_scope = tuple(path for path in changed if not _in_scope(path, scopes))
     untracked = _git(
@@ -295,6 +380,8 @@ def run_hermes_task(
     projected_hour = tps * 3600 if tps is not None else None
     if exit_code != 0:
         status = "RUN_FAILED"
+    elif output_cap_breached:
+        status = "OUTPUT_CAP_BREACHED"
     elif out_of_scope:
         status = "REVIEW_REQUIRED_OUT_OF_SCOPE"
     elif not changed:
@@ -319,6 +406,9 @@ def run_hermes_task(
         "context_window_evidence": config.context_window_evidence,
         "hardware_status": config.hardware_status,
         "hardware_evidence_ref": config.hardware_evidence_ref,
+        "server_output_token_cap": config.server_output_token_cap,
+        "server_output_cap_evidence_ref": config.server_output_cap_evidence_ref,
+        "output_cap_breached": output_cap_breached,
         "hermes_session_id": result.get("session_id"),
         "hermes_exit_code": exit_code,
         "elapsed_seconds": round(elapsed, 6),
