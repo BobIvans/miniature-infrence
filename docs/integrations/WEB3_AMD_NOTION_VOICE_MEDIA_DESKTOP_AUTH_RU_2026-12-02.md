@@ -766,3 +766,16 @@ Japan-first means first commercial market and partner discovery, not automatic H
 Japan capital and asset-backed finance are documented in Studious Pancake docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATERAL_AND_FINTECH_PLAN_RU_2026-12-03.md (issue #727). Japanese public-shares collateral products found in research are personal facilities with residency/use-of-proceeds restrictions; they are not automatically corporate startup credit. Private shares, gold, AI/IP, receivables and digital assets stay as separate collateral classes.
 
 Residential network privacy uses local-first workers, private overlay and company-controlled fixed egress. No third-party residential proxy pool, IP rotation or hidden traffic relay. Private virtual cards mean issuer-authorized tokenized payment references, merchant/scope limits and no PAN/CVV in model context — not anonymous financial services.
+
+
+## 18. EU → Japan → USA non-dilutive capital and Agent Arena
+
+- Full programme matrix: docs/funding/EU_JAPAN_US_NON_DILUTIVE_FUNDING_2027_RU_2026-12-03.md.
+- LIAA Innovation Voucher updated values: introductory up to €10k at 100%; classic up to €25k at 85%; design up to €5k at 85%; HQE up to €25k at 45%. Current rules, available balance and eligible service providers must be checked before filing.
+- EIC Accelerator 2027: grant-only up to €2.5m for qualifying TRL 6–8; choose grant-only to avoid EIC Fund equity. Blended finance/STEP/Scaleup Europe investment legs are excluded from the no-dilution forecast.
+- EuroHPC AI Factories: applications for qualifying access calls can provide free compute time (in-kind, not cash).
+- Japan NEDO NEP 2027 pre-announcement indicates up to ¥5m/¥30m tracks at planned 100% subsidy, but final call/entity rules are pending. Tokyo Launchpad and Tokyo Strategic Innovation published current cohorts are already past their application windows; watch future rounds.
+- US NSF SBIR amounts can be large, but qualifying small business must be 51% owned and controlled by US citizens/permanent residents; this is not available automatically to a Latvia-controlled parent. EDA Build to Scale is for ecosystem entities, not direct for-profit startup cash.
+- No programme ceilings are summed. Applications are draft-only and overlapping costs are blocked.
+
+Agent Arena implementation specification is docs/benchmark/AGENT_ARENA_MODEL_IDENTIFICATION_AND_HOURLY_INFERENCE_RU_2026-12-03.md, issue #28. It covers opt-in agent screen sessions, model-blind guess/reveal game, independent coding benchmark, hourly GPU economics and sender-free flashloan replay. This extends issues #23/#24/#25 without adding a second scheduler or ledger.
