@@ -89,7 +89,7 @@ class StudiousPancakeCLIProvider:
                 raise ValueError(f"configured checkout is not a Git repository: {repo_id}")
         self.state_root.mkdir(parents=True, exist_ok=True)
         for root in self.repo_roots.values():
-            if self.state_root == root or root in self.state_root.parents:
+            if self.state_root == root or root in self.state_root.parents or self.state_root in root.parents:
                 raise ValueError("RepoIntel state root must be outside source checkout roots")
 
     def query(self, request: RepoIntelRequest) -> RepoIntelResponse:
@@ -134,10 +134,9 @@ class StudiousPancakeCLIProvider:
         ]
         env = {
             key: value for key, value in os.environ.items()
-            if key.upper() not in {
-                "GITHUB_TOKEN", "GH_TOKEN", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
-                "INFERENCE_API_KEY", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN",
-            }
+            if not any(marker in key.upper() for marker in (
+                "TOKEN", "SECRET", "API_KEY", "PASSWORD", "PRIVATE_KEY", "CREDENTIAL",
+            ))
         }
         env["PYTHONUTF8"] = "1"
         result = self._runner(
