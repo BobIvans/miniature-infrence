@@ -36,8 +36,10 @@ class JpyPaperScenario(VersionedModel):
     asset_return_percent: Decimal = Field(ge=-100, le=1000)
     buy_asset_fee_bps: Decimal = Field(ge=0, le=5000)
     sell_asset_fee_bps: Decimal = Field(ge=0, le=5000)
-    loan_origination_fee_jpy: Decimal = Field(ge=0)
-    other_exit_fee_home: Decimal = Field(ge=0, default=D("0"))
+    loan_origination_fee_jpy: Decimal = Field(ge=0, le=D("1000000000000"))
+    other_exit_fee_home: Decimal = Field(
+        ge=0, le=D("100000000000000"), default=D("0")
+    )
     label: str = Field(default="USER_SUPPLIED_ASSUMPTIONS", max_length=80)
 
     @field_validator(
