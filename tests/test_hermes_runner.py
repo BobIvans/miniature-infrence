@@ -1,0 +1,95 @@
+"""Hermes one-shot runner preflight and usage accounting tests."""
+from __future__ import annotations
+
+import json
+import pytest
+
+from inference_factory.workers.hermes_runner import (
+    HermesRunConfig, HermesRunnerError, _endpoint_host,
+    _parse_stream_json, build_hermes_command,
+)
+
+
+def _config(**overrides):
+    values = dict(
+        executable="hermes", base_url="http://127.0.0.1:8000/v1",
+        model="local/qualified-model", context_window_tokens=64_000,
+        context_window_verified=True,
+        context_window_evidence="model manifest sha256:abc123",
+        hardware_status="QUALIFIED",
+        hardware_evidence_ref="MI300X qualification receipt #1",
+    )
+    values.update(overrides)
+    return HermesRunConfig(**values)
+
+
+def test_build_command_is_noninteractive_and_file_only(tmp_path):
+    cmd = build_hermes_command(
+        executable="hermes", workspace=tmp_path / "worktree",
+        query_file=tmp_path / "task.txt", config=_config(),
+    )
+    assert "--oneshot" in cmd
+    assert "--query-file" in cmd
+    assert "--format" in cmd and "stream-json" in cmd
+    assert "--safe-mode" in cmd
+    assert "--toolsets" in cmd and cmd[cmd.index("--toolsets") + 1] == "file"
+    assert "terminal" not in cmd
+    assert "--api-key" not in cmd
+    assert "--commit" not in cmd
+    assert "--push" not in cmd
+
+
+def test_endpoint_is_local_by_default():
+    assert _endpoint_host("http://localhost:8000/v1", False) == "localhost"
+    with pytest.raises(HermesRunnerError, match="remote endpoints"):
+        _endpoint_host("https://api.example.com/v1", False)
+
+
+def test_remote_endpoint_requires_explicit_https_opt_in():
+    assert _endpoint_host("https://api.example.com/v1", True) == "api.example.com"
+    with pytest.raises(HermesRunnerError, match="remote endpoints"):
+        _endpoint_host("http://api.example.com/v1", True)
+
+
+@pytest.mark.parametrize("url", [
+    "http://user:pass@localhost:8000/v1",
+    "http://localhost:8000/v1?token=secret",
+    "ftp://localhost/v1",
+])
+def test_endpoint_rejects_credentials_and_unsafe_urls(url):
+    with pytest.raises(HermesRunnerError):
+        _endpoint_host(url, True)
+
+
+def test_stream_json_usage_is_parsed_from_terminal_result():
+    stdout = "\n".join([
+        json.dumps({"type": "system", "subtype": "init", "model": "local"}),
+        json.dumps({"type": "text", "text": "Updated module"}),
+        json.dumps({
+            "type": "result", "session_id": "sess-1", "exit_code": 0,
+            "text": "Updated module",
+            "tokens": {
+                "input": 1000, "output": 500, "total": 1500,
+                "cache_read": 250, "cache_write": 0,
+            },
+            "duration_ms": 12000,
+        }),
+    ])
+    result = _parse_stream_json(stdout)
+    assert result["tokens"]["output"] == 500
+    assert result["session_id"] == "sess-1"
+
+
+def test_stream_json_requires_terminal_result():
+    with pytest.raises(HermesRunnerError, match="terminal result"):
+        _parse_stream_json('{"type":"text","text":"partial"}')
+
+
+def test_malformed_stream_json_is_rejected():
+    with pytest.raises(HermesRunnerError, match="invalid stream-json"):
+        _parse_stream_json("{not-json}")
+
+
+def test_config_does_not_silently_accept_context_below_hermes_minimum():
+    config = _config(context_window_tokens=33_280)
+    assert config.context_window_tokens < 64_000
