@@ -779,3 +779,14 @@ Residential network privacy uses local-first workers, private overlay and compan
 - No programme ceilings are summed. Applications are draft-only and overlapping costs are blocked.
 
 Agent Arena implementation specification is docs/benchmark/AGENT_ARENA_MODEL_IDENTIFICATION_AND_HOURLY_INFERENCE_RU_2026-12-03.md, issue #28. It covers opt-in agent screen sessions, model-blind guess/reveal game, independent coding benchmark, hourly GPU economics and sender-free flashloan replay. This extends issues #23/#24/#25 without adding a second scheduler or ledger.
+
+
+## 19. Private-share lending and FX treasury risk module
+
+- New analysis: docs/finance/PRIVATE_SHARE_COLLATERAL_AND_FX_TREASURY_RISK_RU_2026-12-03.md.
+- New bounded implementation issue: https://github.com/BobIvans/miniature-infrence/issues/30.
+- Correct legal/economic model: issued company shares belong to shareholders and are not an asset the company can pledge to itself. Distinguish shareholder loan, holding-company facility, operating-company ABL, guarantee and any separately documented shareholder on-lending.
+- Scenario calculator shows that a €2.5m facility at indicative 15–25% LTV needs €10m–€16.67m of accepted pledged-share value; at 25–40% it needs €6.25m–€10m. These are arithmetic scenarios based on specialist commentary, not terms or an availability claim. Rejected collateral = €0.
+- ALTUM's innovation-product loan formerly advertised €300k–€5m and capital rebate up to €1.5m but its official page currently says applications are suspended. Do not model this as open.
+- FX treasury module compares EUR/JPY/USD all-in cost, hedge cost, currency-matched revenue and yen appreciation stress. BOJ policy reference around 1.25%, ECB deposit facility 2.50%, Fed 3.75–4.00% are central-bank references, not private startup loan offers.
+- JPY short/carry trade is a paper-only research scenario; BOJ's 17–18 December 2026 meeting introduces near-term repricing risk. No live broker, FX short, leverage, auto hedge or treasury transfer.
