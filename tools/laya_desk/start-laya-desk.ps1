@@ -19,7 +19,7 @@ try {
         throw "Cannot resolve the exact repository HEAD SHA."
     }
 
-    $CacheDir = Join-Path $RepoRoot ".cache"
+    $CacheDir = Join-Path $RepoRoot "artifacts/laya-desk"
     New-Item -ItemType Directory -Force -Path $CacheDir | Out-Null
     $Catalog = Join-Path $CacheDir "functions-$Sha.json"
 
