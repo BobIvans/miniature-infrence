@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -315,6 +316,73 @@ def _cmd_efficiency_selftest(args: argparse.Namespace) -> int:
     return 0
 
 
+
+
+def _parse_concurrency_levels(value: str) -> tuple[int, ...]:
+    try:
+        levels = tuple(int(part.strip()) for part in value.split(",") if part.strip())
+    except ValueError as exc:
+        raise ValueError("--concurrency must be comma-separated integers") from exc
+    if not levels:
+        raise ValueError("--concurrency must contain at least one level")
+    return levels
+
+
+def _cmd_mi300x_benchmark(args: argparse.Namespace) -> int:
+    """Preflight by default; live measurement requires --execute + approval."""
+    from inference_factory.benchmarking.mi300x_live import (
+        LiveBenchmarkConfig,
+        build_preflight_receipt,
+        run_live_benchmark,
+    )
+
+    endpoint = args.endpoint_url or os.environ.get("MI300X_API_BASE_URL")
+    if not endpoint:
+        raise ValueError(
+            "set MI300X_API_BASE_URL or pass --endpoint-url (loopback only)"
+        )
+    config = LiveBenchmarkConfig(
+        endpoint_url=endpoint,
+        model_id=args.model,
+        profile_id=args.profile_id,
+        model_revision=args.model_revision,
+        tokenizer_sha256=args.tokenizer_sha256,
+        engine=args.engine,
+        engine_commit=args.engine_commit,
+        container_digest=args.container_digest,
+        rocm_version=args.rocm_version,
+        approval_ref=args.approval_ref or "",
+        gpu_price_evidence_ref=args.gpu_price_evidence_ref,
+        gpu_hourly_rate_usd=args.gpu_hourly_rate_usd,
+        max_cost_usd=args.max_cost_usd,
+        max_runtime_seconds=args.max_runtime_seconds,
+        concurrency_levels=_parse_concurrency_levels(args.concurrency),
+        repetitions=args.repetitions,
+        trial_seconds=args.trial_seconds,
+        soak_seconds=args.soak_seconds,
+        warmup_requests=args.warmup_requests,
+        max_output_tokens=args.max_output_tokens,
+        request_timeout_seconds=args.request_timeout_seconds,
+    )
+    if args.execute:
+        if not args.approval_ref:
+            raise ValueError("--execute requires --approval-ref")
+        receipt = run_live_benchmark(
+            config,
+            api_key=os.environ.get("MI300X_API_KEY"),
+        )
+    else:
+        receipt = build_preflight_receipt(config)
+
+    encoded = json.dumps(receipt, indent=2, sort_keys=True)
+    if args.out:
+        target = Path(args.out).expanduser()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(encoded + "\\n", encoding="utf-8")
+    print(encoded)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="infctl", description="miniature-infrence control plane CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -361,6 +429,39 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--db", default=None, help="ledger sqlite path (default: temp)")
     rp.add_argument("--out", default=None, help="write receipt JSON to this path")
     rp.set_defaults(fn=_cmd_replay)
+
+
+    mb = sub.add_parser(
+        "mi300x-benchmark",
+        help="single-card MI300X live benchmark (dry-run unless --execute)",
+    )
+    mb.add_argument("--endpoint-url", default=None,
+                    help="loopback OpenAI-compatible endpoint; defaults to MI300X_API_BASE_URL")
+    mb.add_argument("--model", required=True, help="exact serving model id")
+    mb.add_argument("--profile-id", required=True)
+    mb.add_argument("--model-revision", required=True, help="full immutable model revision")
+    mb.add_argument("--tokenizer-sha256", required=True)
+    mb.add_argument("--engine", required=True)
+    mb.add_argument("--engine-commit", required=True)
+    mb.add_argument("--container-digest", required=True)
+    mb.add_argument("--rocm-version", required=True)
+    mb.add_argument("--approval-ref", default=None,
+                    help="required only with --execute; evidence of explicit owner approval")
+    mb.add_argument("--gpu-price-evidence-ref", required=True)
+    mb.add_argument("--gpu-hourly-rate-usd", type=float, required=True)
+    mb.add_argument("--max-cost-usd", type=float, required=True)
+    mb.add_argument("--max-runtime-seconds", type=int, default=3600)
+    mb.add_argument("--concurrency", default="1,2,4,8")
+    mb.add_argument("--repetitions", type=int, default=3)
+    mb.add_argument("--trial-seconds", type=int, default=30)
+    mb.add_argument("--soak-seconds", type=int, default=1800)
+    mb.add_argument("--warmup-requests", type=int, default=2)
+    mb.add_argument("--max-output-tokens", type=int, default=512)
+    mb.add_argument("--request-timeout-seconds", type=int, default=90)
+    mb.add_argument("--out", default=None, help="optional JSON receipt path")
+    mb.add_argument("--execute", action="store_true",
+                    help="perform live local GPU measurement; requires --approval-ref")
+    mb.set_defaults(fn=_cmd_mi300x_benchmark)
 
     fn_grp = sub.add_parser("functions", help="function capability catalog operations (V2 §2)")
     fn_sub = fn_grp.add_subparsers(dest="functions_cmd", required=True)
