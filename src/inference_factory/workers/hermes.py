@@ -448,7 +448,8 @@ class HermesWorker:
         keep = {
             "PATH", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA",
             "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LANG", "LC_ALL",
-            "TERM", "NO_COLOR",
+            "TERM", "NO_COLOR", "COMSPEC", "PATHEXT", "SYSTEMDRIVE",
+            "HOMEDRIVE", "HOMEPATH", "PSMODULEPATH",
         }
         env = {key: value for key, value in os.environ.items() if key.upper() in keep}
         env.update({
