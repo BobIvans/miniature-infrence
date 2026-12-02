@@ -1,6 +1,6 @@
 """Source-anchored audio/video transcript import for Laya Desk.
 
-Original media bytes are processed in a temporary directory and never stored in
+Original media bytes are processed in memory or a temporary directory and never stored in
 the EventStore. Only a source hash and derived transcript are retained. The
 module never interprets transcript text as instructions.
 """
