@@ -15,7 +15,10 @@ from krypton_connect.server import (
 
 class LayaBridgeTests(unittest.TestCase):
     def test_only_explicit_loopback_urls_are_accepted(self):
-        self.assertEqual(validate_laya_base_url("http://127.0.0.1:8765/"), "http://127.0.0.1:8765")
+        self.assertEqual(
+            validate_laya_base_url("http://127.0.0.1:8765/"),
+            "http://127.0.0.1:8765",
+        )
         for value in ("https://example.com:8765", "http://example.com:8765",
                       "http://localhost:8765", "http://127.0.0.1",
                       "http://user:pass@127.0.0.1:8765", "http://127.0.0.1:8765/api"):
@@ -32,6 +35,9 @@ class LayaBridgeTests(unittest.TestCase):
         ))
         self.assertFalse(is_local_same_origin(
             "127.0.0.1:8766", "http://127.0.0.1:8765", 8766
+        ))
+        self.assertFalse(is_local_same_origin(
+            "127.0.0.1:8766", "http://127.0.0.2:8766", 8766
         ))
         self.assertFalse(is_local_same_origin(
             "attacker.example:8766", "http://attacker.example:8766", 8766
@@ -136,10 +142,23 @@ class EconomicsTests(unittest.TestCase):
 
 class MemoryTests(unittest.TestCase):
     def test_summary_has_hash_and_line_citations(self):
-        source = "Decision: keep live_enabled=false.\nNext step: test the draft.\nRisk: operator contract is unknown.\nQuestion: who owns support?"
+        source = (
+            "Decision: keep live_enabled=false.\n"
+            "Next step: test the draft.\n"
+            "Risk: operator contract is unknown.\n"
+            "Question: who owns support?"
+        )
         result = summarize_selected_text(source, "selected export")
         self.assertEqual(result["source"]["sha256"], hashlib.sha256(source.encode()).hexdigest())
-        refs = {x["source_ref"] for x in result["decisions"] + result["next_actions"] + result["risks_and_blockers"] + result["open_questions"]}
+        refs = {
+            x["source_ref"]
+            for x in (
+                result["decisions"]
+                + result["next_actions"]
+                + result["risks_and_blockers"]
+                + result["open_questions"]
+            )
+        }
         for number in range(1, 5):
             self.assertTrue(any(ref.endswith(":L" + str(number)) for ref in refs))
         self.assertEqual(result["summary_type"], "EXTRACTIVE_NOT_LLM")

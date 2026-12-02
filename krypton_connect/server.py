@@ -40,6 +40,7 @@ def is_local_same_origin(host_header: str, origin_header: str | None, server_por
         return (
             origin.scheme == "http"
             and _is_loopback_host(origin.hostname)
+            and origin.hostname == host.hostname
             and origin.port == server_port
             and origin.username is None
             and origin.password is None
@@ -86,7 +87,7 @@ def validate_laya_base_url(value: str) -> str:
         or parsed.fragment
     ):
         raise ValueError(
-            "Laya URL must use an explicit loopback IP (127.0.0.1 or [::1]) " 
+            "Laya URL must use an explicit loopback IP (127.0.0.1 or [::1]) "
             "without credentials, path, query or fragment."
         )
     return value.strip().rstrip("/")
@@ -168,7 +169,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Frame-Options", "DENY")
-        self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; connect-src 'self'; img-src 'self' data:; "
+            "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+            "base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        )
         self.end_headers()
         self.wfile.write(body)
 
