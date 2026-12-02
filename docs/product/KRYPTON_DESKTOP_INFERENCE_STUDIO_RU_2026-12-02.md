@@ -252,3 +252,12 @@ The detailed engine contract is in docs/media/MULTI_SESSION_VIDEO_CAPTURE_AND_GE
 - The current laptop is the UI/capture node, not an assumed diffusion-generation GPU. Any local/remote GPU path needs exact identity, model/runtime compatibility, price and explicit operator approval.
 
 Implementation sequence is V0 offline FFmpeg/test fixtures → V1 OBS WebSocket and two isolated sessions → V2 ComfyUI adapter/Wan smoke test → V3 LTX-2.5 licence/runtime gate → V4 speech translation → V5 multi-session storyboard and export.
+
+
+## 13. AMD media-inference deployment facts
+
+The current repository's active execution scope records one physical MI300X (gfx942) and a $100 AMD Developer Cloud credit, with owner approval required before cloud launch. The separate AMD AI Startup Program's $10,000 Developer Cloud credit is an application opportunity; it is not part of this current $100 campaign budget until a formal award exists.
+
+AMD's ComfyUI ROCm installation documentation lists MI300X support for ComfyUI 0.18.2 on Linux with ROCm 7.1/7.2, Ubuntu 22.04/24.04 and Python 3.12. The intended placement is therefore laptop UI + Linux MI300X ComfyUI worker. Exact Wan 2.2/LTX-2.5 workflow compatibility remains a smoke-test and evaluation requirement.
+
+Source: https://rocm.docs.amd.com/projects/comfyui/en/docs-26.04/install/comfyui-install.html
