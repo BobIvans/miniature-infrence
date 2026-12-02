@@ -1,0 +1,118 @@
+from __future__ import annotations
+
+import pytest
+
+from inference_factory.laya.desk import (
+    LayaError,
+    _require_loopback_url,
+    compile_laya_script,
+)
+
+
+REPO_SHA = "a" * 40
+
+
+def script(*, paths: tuple[str, ...] = ("src/example.py",), command: str = "python -m pytest -q tests/test_example.py") -> dict:
+    return {
+        "schema_version": "laya/v1",
+        "goal_id": "goal-laya-test",
+        "title": "Test Laya compilation",
+        "accountable_owner": "owner",
+        "repo_sha": REPO_SHA,
+        "budget": {
+            "max_tokens": 10_000,
+            "max_output_tokens": 5_000,
+            "max_tool_calls": 0,
+            "max_runtime_minutes": 30,
+            "max_cost_usd": 0,
+            "max_fanout": 2,
+            "max_depth": 2,
+            "reserved_tokens": 1_000,
+        },
+        "acceptance_criteria": ["focused tests pass"],
+        "tasks": [{
+            "task_id": "task-laya-001",
+            "title": "Add a small tested change",
+            "owner": "worker-a",
+            "owned_paths": list(paths),
+            "depends_on": [],
+            "acceptance_command": command,
+            "function_ids": [],
+            "budget": {
+                "max_tokens": 2_000,
+                "max_output_tokens": 1_000,
+                "max_runtime_minutes": 15,
+                "max_fanout": 1,
+                "max_depth": 1,
+            },
+        }],
+    }
+
+
+def test_compiles_to_existing_goal_and_task_graph_without_execution():
+    goal, graph, report = compile_laya_script(
+        script(), expected_repo_sha=REPO_SHA, now_unix=1_700_000_000
+    )
+
+    assert goal.base_commit == REPO_SHA
+    assert graph.goal_id == goal.goal_id
+    assert graph.tasks[0].base_commit == REPO_SHA
+    assert graph.tasks[0].status == "PROPOSED"
+    assert report["label"] == "VALIDATED_PLAN_ONLY"
+    assert report["execution"] == "NOT_STARTED"
+
+
+def test_rejects_stale_repository_sha():
+    with pytest.raises(LayaError, match="stale repo SHA"):
+        compile_laya_script(script(), expected_repo_sha="b" * 40)
+
+
+@pytest.mark.parametrize("path", [
+    "../outside.py",
+    "/tmp/outside.py",
+    "src/../../outside.py",
+    ".env",
+    "src/.env",
+    ".github/workflows/ci.yml",
+    "isolated_signer_service/src/signer.py",
+])
+def test_rejects_unsafe_or_protected_write_paths(path: str):
+    with pytest.raises(LayaError):
+        compile_laya_script(script(paths=(path,)), expected_repo_sha=REPO_SHA)
+
+
+@pytest.mark.parametrize("command", [
+    "python -m pytest -q tests/test_example.py && echo hacked",
+    "python -c import os",
+    "bash tests/run.sh",
+    "pytest tests/test_example.py; git push",
+])
+def test_rejects_unallowlisted_or_shell_acceptance_commands(command: str):
+    with pytest.raises(LayaError):
+        compile_laya_script(
+            script(command=command), expected_repo_sha=REPO_SHA
+        )
+
+
+def test_rejects_overlapping_task_file_ownership():
+    payload = script()
+    second = dict(payload["tasks"][0])
+    second["task_id"] = "task-laya-002"
+    payload["tasks"].append(second)
+    with pytest.raises(LayaError, match="overlapping write ownership"):
+        compile_laya_script(payload, expected_repo_sha=REPO_SHA)
+
+
+def test_local_endpoints_only():
+    assert _require_loopback_url("http://127.0.0.1:8000/v1", "test") == "http://127.0.0.1:8000/v1"
+    with pytest.raises(LayaError, match="loopback"):
+        _require_loopback_url("https://example.com/v1", "test")
+    with pytest.raises(LayaError, match="loopback"):
+        _require_loopback_url("http://192.168.1.10:8000/v1", "test")
+
+
+def test_function_references_require_matching_catalog_when_supplied():
+    payload = script()
+    payload["tasks"][0]["function_ids"] = ["fn-not-in-index"]
+    with pytest.raises(LayaError, match="catalog is required"):
+        compile_laya_script(payload, expected_repo_sha=REPO_SHA)
