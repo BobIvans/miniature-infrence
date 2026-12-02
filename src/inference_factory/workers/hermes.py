@@ -34,6 +34,7 @@ from inference_factory.workers.base import AttemptResult, WorkerError
 
 
 _SHA_RE = re.compile(r"^(?:[a-f0-9]{40}|[a-f0-9]{64})$")
+_IMAGE_RE = re.compile(r"^[A-Za-z0-9._/:+-]+@sha256:[a-f0-9]{64}$")
 _SECRET_FILE_NAMES = {
     ".env", ".env.local", ".env.production", "credentials",
     "id_rsa", "id_ed25519", "secrets.json",
@@ -125,6 +126,10 @@ class HermesWorkerConfig:
                 raise ValueError(f"configured repo pin is absent: {repo_id} {expected}")
         if self.context_budget_bytes < 512 or self.max_turns < 1:
             raise ValueError("invalid Hermes worker resource limits")
+        if not _IMAGE_RE.fullmatch(self.terminal_image or ""):
+            raise ValueError("terminal_image must be pinned by sha256 digest")
+        if not _IMAGE_RE.fullmatch(self.evaluator_image or ""):
+            raise ValueError("evaluator_image must be pinned by sha256 digest")
         if not self.inference_upstream_base_url.startswith(("http://127.0.0.1:", "http://localhost:", "https://")):
             raise ValueError("inference endpoint must be loopback or HTTPS")
         self.scratch_root.mkdir(parents=True, exist_ok=True)
@@ -414,6 +419,16 @@ class HermesWorker:
         )
         if result.returncode != 0:
             raise WorkerError("Docker daemon is not available")
+        for image in (self.config.terminal_image, self.config.evaluator_image):
+            inspected = self._run(
+                [self.config.docker_executable, "image", "inspect", image],
+                capture_output=True, text=True, timeout=20, check=False,
+            )
+            if inspected.returncode != 0:
+                raise WorkerError(
+                    "digest-pinned terminal/evaluator image is not present locally; "
+                    "automatic image pulls are disabled"
+                )
 
     def _clone_exact(self, source: Path, sha: str, destination: Path) -> None:
         result = self._run(
