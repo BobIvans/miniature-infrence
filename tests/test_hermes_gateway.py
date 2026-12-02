@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import urllib.error
 import urllib.request
 
@@ -94,8 +95,22 @@ def test_gateway_auth_tool_calls_and_admission_release(tmp_path):
                 },
                 method="POST",
             )
-            with urllib.request.urlopen(request, timeout=5) as response:
-                stream = response.read().decode()
+            result = {}
+
+            def send_request():
+                try:
+                    with urllib.request.urlopen(request, timeout=5) as response:
+                        result["stream"] = response.read().decode()
+                except Exception as exc:  # noqa: BLE001
+                    result["error"] = exc
+
+            client = threading.Thread(target=send_request, daemon=True)
+            client.start()
+            while client.is_alive():
+                gateway.pump_once(timeout_seconds=0.05)
+                client.join(timeout=0.01)
+            assert "error" not in result
+            stream = result["stream"]
             assert "tool_calls" in stream and "read_file" in stream
             assert "data: [DONE]" in stream
 
