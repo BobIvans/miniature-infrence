@@ -202,6 +202,10 @@ class DockerEvaluator:
             if head != base_sha:
                 return ["evaluator clone HEAD changed unexpectedly"]
             names = self._run(
+                ["git", "-C", str(clone), "add", "-N", "--", "."],
+                capture_output=True, text=True, timeout=30, check=False,
+            )
+            self._run(
                 ["git", "-C", str(clone), "diff", "--name-only", "--"],
                 capture_output=True, text=True, timeout=30, check=True,
             ).stdout.splitlines()
