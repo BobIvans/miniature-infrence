@@ -847,13 +847,22 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/laya/submit":
-                self.server.require_queue_authority()
+                try:
+                    self.server.require_queue_authority()
+                except LayaError as exc:
+                    self._send_json(403, {"error": str(exc)})
+                    return
                 payload = self._read_json()
                 goal, graph, report = compile_laya_script(
                     payload.get("script", {}),
                     expected_repo_sha=self.server.repo_sha,
                     function_index=self.server.function_index,
                 )
+                try:
+                    self.server.require_queue_authority()
+                except LayaError as exc:
+                    self._send_json(403, {"error": str(exc)})
+                    return
                 task_ids = self.server.scheduler.submit_plan(goal, graph)
                 self._send_json(202, {
                     "status": "QUEUED_NOT_EXECUTED",
