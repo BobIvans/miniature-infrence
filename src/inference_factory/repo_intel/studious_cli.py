@@ -15,7 +15,6 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
@@ -149,11 +148,14 @@ class StudiousPancakeCLIProvider:
             self.python_executable, "-m", "src.intelligence.cli",
             "--state-root", str(state_root), *args,
         ]
+        allowed_env = {
+            "PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT",
+            "TEMP", "TMP", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "HOME",
+            "APPDATA", "LOCALAPPDATA", "LANG", "LC_ALL",
+        }
         env = {
             key: value for key, value in os.environ.items()
-            if not any(marker in key.upper() for marker in (
-                "TOKEN", "SECRET", "API_KEY", "PASSWORD", "PRIVATE_KEY", "CREDENTIAL",
-            ))
+            if key.upper() in allowed_env
         }
         env["PYTHONUTF8"] = "1"
         result = self._runner(
@@ -259,10 +261,15 @@ class StudiousPancakeCLIProvider:
             path = str(part.get("path", ""))
             digest = str(part.get("sha256", ""))
             raw = bytes.fromhex(str(part.get("bytes_hex", "")))
-            if hashlib.sha256(
-                (snapshot.index_root / "blobs" / digest).read_bytes()
-            ).hexdigest() != digest:
+            start_byte = part.get("start_byte")
+            end_byte = part.get("end_byte")
+            if type(start_byte) is not int or type(end_byte) is not int or start_byte < 0 or end_byte < start_byte:
+                raise ValueError(f"invalid exported byte range for {path}")
+            blob = (snapshot.index_root / "blobs" / digest).read_bytes()
+            if hashlib.sha256(blob).hexdigest() != digest:
                 raise ValueError(f"blob hash mismatch for {path}")
+            if end_byte > len(blob) or blob[start_byte:end_byte] != raw or len(raw) != end_byte - start_byte:
+                raise ValueError(f"context byte range mismatch for {path}")
             chunks.append(
                 f"\n--- SOURCE {path} sha256={digest} bytes={part.get('start_byte')}:{part.get('end_byte')} ---\n"
                 + raw.decode("utf-8", errors="replace")
