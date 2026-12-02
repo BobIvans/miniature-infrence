@@ -5,7 +5,6 @@ import hashlib
 import pytest
 
 from inference_factory.laya.media import (
-    TranscriptDocument,
     apply_russian_translations,
     final_segment_context,
     parse_transcript_file,
