@@ -7,6 +7,8 @@ the canonical sequence: claim -> execute (budget+halt aware) -> fenced submit
 
 from __future__ import annotations
 
+import inspect
+
 from inference_factory.control_plane.governor import BudgetGovernor
 from inference_factory.control_plane.halt import HaltSupervisor
 from inference_factory.control_plane.scheduler import AgentScheduler, SchedulerError
@@ -46,16 +48,38 @@ def run_task(
         task = _task_from_payload(json.loads(task_row["payload"])["task"]) if task_row else None
         if task is None:
             raise SchedulerError(f"task {task_id} not registered")
-        result = worker.execute(
-            task,
-            lease,
-            repo_sha=repo_sha,
-            halt_check=lambda: halt.is_halted(),
-        )
+        current_lease = [lease]
+
+        def heartbeat() -> object:
+            if halt.is_halted():
+                raise WorkerError("halted while worker was running")
+            current_lease[0] = scheduler.heartbeat(current_lease[0])
+            return current_lease[0]
+
+        execute_kwargs = {
+            "repo_sha": repo_sha,
+            "halt_check": lambda: halt.is_halted(),
+        }
+        if "heartbeat_fn" in inspect.signature(worker.execute).parameters:
+            execute_kwargs["heartbeat_fn"] = heartbeat
+        result = worker.execute(task, current_lease[0], **execute_kwargs)
+        lease = current_lease[0]
+        if halt.is_halted():
+            raise WorkerError("halted before candidate submission")
         if not result.ok:
-            scheduler.transition(task_id, "FAILED_RETRYABLE", actor=worker.capability.worker_id,
-                                 reason=result.notes)
-            return {"task_id": task_id, "status": "FAILED_RETRYABLE", "attempt_id": result.attempt_id}
+            scheduler.transition(
+                task_id, "FAILED_RETRYABLE",
+                actor=worker.capability.worker_id,
+                reason=result.notes,
+            )
+            scheduler.release(lease)
+            return {
+                "task_id": task_id,
+                "status": "FAILED_RETRYABLE",
+                "attempt_id": result.attempt_id,
+                "artifact_ids": result.artifact_ids,
+                "notes": result.notes,
+            }
         scheduler.submit_attempt(
             task_id,
             worker_id=worker.capability.worker_id,
