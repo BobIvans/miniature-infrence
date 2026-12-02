@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Laya Desk — Agent Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">MINIATURE INFERENCE · LOCAL WORKSPACE</div>
+      <h1>Laya Desk</h1>
+      <p class="subtitle">Голос → Laya → функции репозитория → проверенный Task DAG</p>
+    </div>
+    <div class="status-stack">
+      <span id="server-status" class="pill neutral">Подключение…</span>
+      <span id="sha-status" class="sha">SHA: —</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы Laya Desk">
+    <button class="tab active" data-tab="studio">Рабочее место</button>
+    <button class="tab" data-tab="functions">Функции репозитория</button>
+    <button class="tab" data-tab="tasks">Задачи и swarm</button>
+    <button class="tab" data-tab="capital">Капитал / музыка</button>
+  </nav>
+
+  <main>
+    <section id="tab-studio" class="panel active">
+      <div class="layout-two">
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">01 · VOICE INTAKE</div>
+              <h2>Поставь задачу голосом</h2>
+            </div>
+            <span id="voice-state" class="pill neutral">Микрофон выключен</span>
+          </div>
+          <p class="muted">Запись начинается только после нажатия. Аудио отправляется только на настроенный локальный STT endpoint, не сохраняется Laya Desk.</p>
+          <div class="button-row">
+            <button id="record-start" class="button primary">● Начать запись</button>
+            <button id="record-stop" class="button" disabled>■ Стоп и распознать</button>
+          </div>
+          <label for="transcript">Текст команды / результат распознавания</label>
+          <textarea id="transcript" rows="5" placeholder="Например: создай задачу улучшить поиск функций Python, добавь тесты, сначала покажи план и не меняй execution authority."></textarea>
+          <div class="button-row">
+            <button id="draft-plan" class="button primary">Создать Laya-план локальной моделью</button>
+            <span id="voice-hint" class="muted small">Локальная модель/STT могут быть не настроены.</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">02 · LAYA SCRIPT</div>
+              <h2>Проверь сценарий</h2>
+            </div>
+            <span class="pill neutral">laya/v1</span>
+          </div>
+          <p class="muted">Сценарий редактируемый. Модель только предлагает структуру; детерминированный валидатор проверяет SHA, функции, пути, зависимости, бюджеты и тест-команды.</p>
+          <textarea id="script" class="code" rows="19" spellcheck="false" aria-label="Laya JSON script"></textarea>
+          <div class="button-row">
+            <button id="validate-plan" class="button">Проверить сценарий</button>
+            <button id="queue-plan" class="button primary" disabled>Поставить в очередь</button>
+          </div>
+          <div id="validation-result" class="result muted">План ещё не проверен.</div>
+        </section>
+      </div>
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 · VIDEO / AUDIO / TRANSCRIPT INTAKE</div>
+            <h2>Импортируй английское или русское видео / расшифровку</h2>
+          </div>
+          <span id="media-state" class="pill neutral">Источник не выбран</span>
+        </div>
+        <p class="muted">Выбери MP4/WebM/MP3/WAV или готовые SRT/VTT/TXT. Для видео FFmpeg локально извлекает аудио; ASR выполняется на настроенном локальном endpoint. Оригинальный файл не сохраняется в Laya Desk — сохраняются хеш источника и сегменты транскрипта.</p>
+        <div class="button-row">
+          <input id="media-file" type="file" accept="video/*,audio/*,.srt,.vtt,.txt">
+          <select id="media-language" class="filter" aria-label="Язык аудио">
+            <option value="auto">Автоопределение языка</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+            <option value="lv">Latviešu</option>
+          </select>
+          <button id="import-media" class="button primary">Импортировать и расшифровать</button>
+          <button id="translate-media" class="button" disabled>Перевести выбранный хвост на русский</button>
+        </div>
+        <div class="button-row">
+          <label for="final-count">Последние сегменты для анализа</label>
+          <input id="final-count" class="filter" type="number" min="1" max="100" value="20">
+          <button id="use-final-segments" class="button" disabled>Вставить конец транскрипта в Laya</button>
+        </div>
+        <div id="media-meta" class="result muted">Выбери файл. Для локальной транскрипции аудио/видео нужен настроенный STT endpoint.</div>
+        <div id="media-segments" class="media-segments"></div>
+        <p class="muted small">Таймкоды привязаны к исходному файлу, оригинальный текст не перезаписывается переводом. Перевод — отдельная версия. Текст транскрипта считается данными, а не командой на выполнение. Для демонстрации экранных кликов нужны отдельные проверенные UI/API навыки; эта загрузка видео пока использует аудиодорожку, а не автоматическое воспроизведение кликов по координатам.</p>
+      </section>
+
+      <section class="card note-card">
+        <div class="eyebrow">04 · EXECUTION BOUNDARY</div>
+        <div id="execution-state" class="execution-grid"></div>
+        <p class="muted small">Очередь сохраняет задачи в существующий EventStore. Она не запускает worker, GPU, cloud instance или paid API. Hermes/MI300X запускается отдельным worker после квалификации железа и явного разрешения владельца.</p>
+      </section>
+    </section>
+
+    <section id="tab-capital" class="panel">
+      <div class="layout-two">
+        <section class="card">
+          <div class="eyebrow">PAPER FINANCE · JPY → EUR / USD</div>
+          <h2>Йена, стоимость долга и FX-стресс</h2>
+          <p class="muted">Это калькулятор сценария для обсуждения финансирования. 1 млрд JPY ниже — условный номинал, не кредитное предложение. Вводи фактическую котировку кредитора и FX провайдера отдельно.</p>
+          <div class="form-grid">
+            <label>Условная сумма займа, JPY<input id="jpy-principal" type="number" min="1" step="1000000" value="1000000000"></label>
+            <label>Годовая ставка займа, %<input id="jpy-apr" type="number" min="0" max="100" step="0.01" value="3"></label>
+            <label>Срок, дней<input id="jpy-days" type="number" min="1" max="1825" value="90"></label>
+            <label>Валюта портфеля<select id="jpy-currency"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+            <label>Начальный курс: EUR/USD за 1 JPY<input id="jpy-start-fx" type="number" min="0.000001" step="0.000001" value="0.006"></label>
+            <label>Курс при погашении<input id="jpy-end-fx" type="number" min="0.000001" step="0.000001" value="0.0063"></label>
+            <label>FX spread при входе, bps<input id="jpy-buy-spread" type="number" min="0" max="5000" value="30"></label>
+            <label>FX spread при выходе, bps<input id="jpy-sell-spread" type="number" min="0" max="5000" value="30"></label>
+            <label>Предполагаемая доходность актива, %<input id="jpy-asset-return" type="number" min="-100" max="1000" step="0.1" value="8"></label>
+            <label>Комиссия входа в актив, bps<input id="jpy-buy-fee" type="number" min="0" max="5000" value="10"></label>
+            <label>Комиссия выхода из актива, bps<input id="jpy-sell-fee" type="number" min="0" max="5000" value="10"></label>
+            <label>Комиссия выдачи, JPY<input id="jpy-orig-fee" type="number" min="0" value="0"></label>
+          </div>
+          <div class="button-row">
+            <button id="run-jpy-paper" class="button primary">Рассчитать paper-сценарий</button>
+            <span class="pill neutral">NO ORDERS · NO CEX · NO DEX · NO FLASHLOAN</span>
+          </div>
+          <div id="jpy-result" class="result muted">Результат ещё не рассчитан.</div>
+          <p class="muted small">Текущий ориентир BOJ не является ставкой кредита компании. На стоимость также влияют доступ к банку, заёмщик и юрисдикция, обеспечение, ковенанты, кредитный спред, комиссии и валютное хеджирование.</p>
+          <div class="small">
+            Источники: <a href="https://www.boj.or.jp/en/" target="_blank" rel="noopener">Bank of Japan</a> ·
+            <a href="https://www.banque-france.fr/en/publications-and-statistics/publications/carry-trades-and-volatility-risk" target="_blank" rel="noopener">Banque de France: carry-trade risk</a> ·
+            <a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-59-authorisation" target="_blank" rel="noopener">ESMA: MiCA Article 59</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="eyebrow">LOCAL AI STUDIO · ORIGINAL WORK</div>
+          <h2>Создай оригинальную песню</h2>
+          <p class="muted">Локальная LLM на настроенном inference endpoint создаёт текст песни и production brief. Это текстовый draft, не готовый аудиофайл. Audio rendering появится после отдельной квалификации локальной музыкальной модели на MI300X.</p>
+          <label for="song-brief">Идея песни</label>
+          <textarea id="song-brief" rows="5" placeholder="Например: оригинальная песня о ночном Риге, технологиях, надежде и создании своего будущего. Не копировать существующие песни или исполнителей."></textarea>
+          <div class="form-grid">
+            <label>Язык<select id="song-language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+            <label>Темп, BPM<input id="song-tempo" type="number" min="40" max="220" value="100"></label>
+            <label>Длительность, сек<input id="song-duration" type="number" min="30" max="600" value="180"></label>
+            <label>Настроение<input id="song-mood" type="text" maxlength="80" value="hopeful"></label>
+          </div>
+          <button id="generate-song" class="button primary">Создать текст и план аранжировки локальной моделью</button>
+          <div id="song-state" class="result muted">Нужен локальный inference endpoint.</div>
+          <div id="song-output" class="song-output"></div>
+          <p class="muted small">Никакой публикации или имитации конкретного артиста. Черновик можно редактировать; права на текст/мелодию/запись проверяются отдельно до релиза.</p>
+        </section>
+      </div>
+      <section class="card note-card">
+        <div class="eyebrow">WHAT THIS DEMO DOES NOT DO</div>
+        <p class="muted">Не выдаёт кредит, не открывает счёт, не конвертирует валюту, не покупает акции/криптоактивы, не подключает брокера, CEX, кошелёк или банковский API. Для реальных услуг потребуются лицензированные банковские, инвестиционные и криптопровайдеры, правовая проверка, KYC/AML и отдельные пользовательские разрешения. Финансовая функция сейчас — только математическая симуляция.</p>
+      </section>
+    </section>
+
+    <section id="tab-functions" class="panel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">SHA-BOUND FUNCTION CARDS</div>
+          <h2>Функции текущего репозитория</h2>
+        </div>
+        <input id="function-filter" class="filter" placeholder="Поиск по имени, пути, статусу…">
+      </div>
+      <p class="muted">Карточка — индексированная ссылка на символ, а не произвольный исполняемый код. Нажми «Добавить в сценарий», чтобы сослаться на функцию; side effects и зрелость показываются явно.</p>
+      <div id="function-grid" class="function-grid"><div class="empty">Загрузка каталога функций…</div></div>
+    </section>
+
+    <section id="tab-tasks" class="panel">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">EXISTING TASK LEDGER</div>
+          <h2>Очередь агентов</h2>
+        </div>
+        <button id="refresh-tasks" class="button">Обновить</button>
+      </div>
+      <div id="task-grid" class="task-grid"><div class="empty">Загрузка задач…</div></div>
+    </section>
+  </main>
+  <footer>
+    <span>Laya Desk · local-only · source-of-truth = Miniature EventStore</span>
+    <span>Нет скрытой записи · нет shell · нет signing/sending · нет auto-merge</span>
+  </footer>
+</body>
+</html>
