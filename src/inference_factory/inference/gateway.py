@@ -21,7 +21,7 @@ from inference_factory.inference.admission.scheduler import (
     classify_context,
 )
 from inference_factory.inference.backends.base import Backend, BackendError
-from inference_factory.inference.backends.types import GenerateRequest, StreamEvent, UsageReport
+from inference_factory.inference.backends.types import GenerateRequest, UsageReport
 from inference_factory.contracts.budget import BudgetEnvelope
 from inference_factory.ledger.store import EventStore
 
