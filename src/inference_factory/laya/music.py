@@ -17,6 +17,8 @@ from inference_factory.contracts.base import VersionedModel
 
 
 class _RejectLocalRedirect(urllib.request.HTTPRedirectHandler):
+    handler_order = 1
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ValueError("redirects are forbidden for loopback-only inference")
 
