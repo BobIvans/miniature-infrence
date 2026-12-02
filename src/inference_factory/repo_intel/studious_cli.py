@@ -92,6 +92,26 @@ class StudiousPancakeCLIProvider:
             if self.state_root == root or root in self.state_root.parents or self.state_root in root.parents:
                 raise ValueError("RepoIntel state root must be outside source checkout roots")
 
+    def assert_workspace_safe(self, repository_id: str, repo_sha: str) -> None:
+        """Reject a writable clone when the snapshot has unverified exclusions."""
+        root = self.repo_roots.get(repository_id)
+        if root is None:
+            raise ValueError("repository is not allowlisted")
+        snapshot = self._ensure_snapshot(repository_id, root, repo_sha, "workspace safety preflight")
+        unsafe = [
+            entry for entry in snapshot.manifest.get("entries", [])
+            if entry.get("status") in {"SECRET_METADATA_ONLY", "SYMLINK", "SUBMODULE", "OVERSIZED"}
+        ]
+        if unsafe:
+            counts: dict[str, int] = {}
+            for entry in unsafe:
+                status = str(entry.get("status", "UNKNOWN"))
+                counts[status] = counts.get(status, 0) + 1
+            raise ValueError(
+                "target checkout contains snapshot entries excluded from safe workspace proof: "
+                + json.dumps(counts, sort_keys=True)
+            )
+
     def query(self, request: RepoIntelRequest) -> RepoIntelResponse:
         repo_id = request.repository_id
         root = self.repo_roots.get(repo_id)
@@ -374,7 +394,7 @@ class StudiousPancakeCLIProvider:
             context_text = self._export_text(
                 snapshot, request.goal, min(request.budget_bytes, self.export_budget_bytes)
             )
-        coverage = "partial" if snapshot.coverage.get("partial_paths") else "full"
+        coverage = "partial" if snapshot.coverage.get("gaps") else "full"
         if request.mode == "related_tests":
             notes = "related_paths includes filename heuristics; import edges are canonical static dependencies"
         else:
