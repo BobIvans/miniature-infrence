@@ -25,6 +25,7 @@
     <button class="tab active" data-tab="studio">Рабочее место</button>
     <button class="tab" data-tab="functions">Функции репозитория</button>
     <button class="tab" data-tab="tasks">Задачи и swarm</button>
+    <button class="tab" data-tab="capital">Капитал / музыка</button>
   </nav>
 
   <main>
@@ -102,6 +103,63 @@
         <div class="eyebrow">04 · EXECUTION BOUNDARY</div>
         <div id="execution-state" class="execution-grid"></div>
         <p class="muted small">Очередь сохраняет задачи в существующий EventStore. Она не запускает worker, GPU, cloud instance или paid API. Hermes/MI300X запускается отдельным worker после квалификации железа и явного разрешения владельца.</p>
+      </section>
+    </section>
+
+    <section id="tab-capital" class="panel">
+      <div class="layout-two">
+        <section class="card">
+          <div class="eyebrow">PAPER FINANCE · JPY → EUR / USD</div>
+          <h2>Йена, стоимость долга и FX-стресс</h2>
+          <p class="muted">Это калькулятор сценария для обсуждения финансирования. 1 млрд JPY ниже — условный номинал, не кредитное предложение. Вводи фактическую котировку кредитора и FX провайдера отдельно.</p>
+          <div class="form-grid">
+            <label>Условная сумма займа, JPY<input id="jpy-principal" type="number" min="1" step="1000000" value="1000000000"></label>
+            <label>Годовая ставка займа, %<input id="jpy-apr" type="number" min="0" max="100" step="0.01" value="3"></label>
+            <label>Срок, дней<input id="jpy-days" type="number" min="1" max="1825" value="90"></label>
+            <label>Валюта портфеля<select id="jpy-currency"><option value="EUR">EUR</option><option value="USD">USD</option></select></label>
+            <label>Начальный курс: EUR/USD за 1 JPY<input id="jpy-start-fx" type="number" min="0.000001" step="0.000001" value="0.006"></label>
+            <label>Курс при погашении<input id="jpy-end-fx" type="number" min="0.000001" step="0.000001" value="0.0063"></label>
+            <label>FX spread при входе, bps<input id="jpy-buy-spread" type="number" min="0" max="5000" value="30"></label>
+            <label>FX spread при выходе, bps<input id="jpy-sell-spread" type="number" min="0" max="5000" value="30"></label>
+            <label>Предполагаемая доходность актива, %<input id="jpy-asset-return" type="number" min="-100" max="1000" step="0.1" value="8"></label>
+            <label>Комиссия входа в актив, bps<input id="jpy-buy-fee" type="number" min="0" max="5000" value="10"></label>
+            <label>Комиссия выхода из актива, bps<input id="jpy-sell-fee" type="number" min="0" max="5000" value="10"></label>
+            <label>Комиссия выдачи, JPY<input id="jpy-orig-fee" type="number" min="0" value="0"></label>
+          </div>
+          <div class="button-row">
+            <button id="run-jpy-paper" class="button primary">Рассчитать paper-сценарий</button>
+            <span class="pill neutral">NO ORDERS · NO CEX · NO DEX · NO FLASHLOAN</span>
+          </div>
+          <div id="jpy-result" class="result muted">Результат ещё не рассчитан.</div>
+          <p class="muted small">Текущий ориентир BOJ не является ставкой кредита компании. На стоимость также влияют доступ к банку, заёмщик и юрисдикция, обеспечение, ковенанты, кредитный спред, комиссии и валютное хеджирование.</p>
+          <div class="small">
+            Источники: <a href="https://www.boj.or.jp/en/" target="_blank" rel="noopener">Bank of Japan</a> ·
+            <a href="https://www.banque-france.fr/en/publications-and-statistics/publications/carry-trades-and-volatility-risk" target="_blank" rel="noopener">Banque de France: carry-trade risk</a> ·
+            <a href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-59-authorisation" target="_blank" rel="noopener">ESMA: MiCA Article 59</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="eyebrow">LOCAL AI STUDIO · ORIGINAL WORK</div>
+          <h2>Создай оригинальную песню</h2>
+          <p class="muted">Локальная LLM на настроенном inference endpoint создаёт текст песни и production brief. Это текстовый draft, не готовый аудиофайл. Audio rendering появится после отдельной квалификации локальной музыкальной модели на MI300X.</p>
+          <label for="song-brief">Идея песни</label>
+          <textarea id="song-brief" rows="5" placeholder="Например: оригинальная песня о ночном Риге, технологиях, надежде и создании своего будущего. Не копировать существующие песни или исполнителей."></textarea>
+          <div class="form-grid">
+            <label>Язык<select id="song-language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+            <label>Темп, BPM<input id="song-tempo" type="number" min="40" max="220" value="100"></label>
+            <label>Длительность, сек<input id="song-duration" type="number" min="30" max="600" value="180"></label>
+            <label>Настроение<input id="song-mood" type="text" maxlength="80" value="hopeful"></label>
+          </div>
+          <button id="generate-song" class="button primary">Создать текст и план аранжировки локальной моделью</button>
+          <div id="song-state" class="result muted">Нужен локальный inference endpoint.</div>
+          <div id="song-output" class="song-output"></div>
+          <p class="muted small">Никакой публикации или имитации конкретного артиста. Черновик можно редактировать; права на текст/мелодию/запись проверяются отдельно до релиза.</p>
+        </section>
+      </div>
+      <section class="card note-card">
+        <div class="eyebrow">WHAT THIS DEMO DOES NOT DO</div>
+        <p class="muted">Не выдаёт кредит, не открывает счёт, не конвертирует валюту, не покупает акции/криптоактивы, не подключает брокера, CEX, кошелёк или банковский API. Для реальных услуг потребуются лицензированные банковские, инвестиционные и криптопровайдеры, правовая проверка, KYC/AML и отдельные пользовательские разрешения. Финансовая функция сейчас — только математическая симуляция.</p>
       </section>
     </section>
 
