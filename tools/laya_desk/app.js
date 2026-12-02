@@ -72,6 +72,7 @@ function renderExecutionState() {
     ? "Запись передаётся только локальному STT."
     : "Настрой --stt-url на локальный Whisper endpoint для голосового ввода.";
   $("draft-plan").disabled = !appState.local_inference_configured;
+  $("generate-song").disabled = !appState.local_inference_configured;
   $("queue-plan").disabled = !appState.queue_enabled || !validated;
   $("import-media").disabled = false;
   $("translate-media").disabled = !appState.translation_supported || !currentMediaDoc;
@@ -164,6 +165,89 @@ $("draft-plan").addEventListener("click", async () => {
 });
 $("function-filter").addEventListener("input",event=>renderFunctions(event.target.value));
 $("refresh-tasks").addEventListener("click",refreshTasks);
+
+function numericValue(id) {
+  const raw=$(id).value;
+  if(raw.trim()==="") throw new Error("Заполни поле: " + id);
+  const number=Number(raw);
+  if(!Number.isFinite(number)) throw new Error("Некорректное число: " + id);
+  return number;
+}
+function money(value,currency) {
+  return new Intl.NumberFormat("ru-RU",{style:"currency",currency,maximumFractionDigits:2}).format(Number(value));
+}
+$("run-jpy-paper").addEventListener("click",async()=>{
+  try{
+    $("jpy-result").textContent="Расчёт локально…";
+    const scenario={
+      scenario_id:"desk-jpy-paper-"+Date.now(),
+      home_currency:$("jpy-currency").value,
+      principal_jpy:numericValue("jpy-principal"),
+      annual_loan_apr_percent:numericValue("jpy-apr"),
+      term_days:numericValue("jpy-days"),
+      start_home_per_jpy:numericValue("jpy-start-fx"),
+      end_home_per_jpy:numericValue("jpy-end-fx"),
+      buy_fx_spread_bps:numericValue("jpy-buy-spread"),
+      sell_fx_spread_bps:numericValue("jpy-sell-spread"),
+      asset_return_percent:numericValue("jpy-asset-return"),
+      buy_asset_fee_bps:numericValue("jpy-buy-fee"),
+      sell_asset_fee_bps:numericValue("jpy-sell-fee"),
+      loan_origination_fee_jpy:numericValue("jpy-orig-fee"),
+      other_exit_fee_home:0,
+      label:"USER_SUPPLIED_ILLUSTRATIVE_ASSUMPTIONS"
+    };
+    const data=await api("/api/finance/jpy-paper",jsonBody({scenario}));
+    const r=data.result;
+    $("jpy-result").className="result " + (Number(r.net_result_home)>=0 ? "good" : "bad");
+    $("jpy-result").textContent=[
+      "PAPER ONLY · "+r.home_currency+" · "+r.assumptions_label,
+      "Проценты по займу: "+Number(r.interest_jpy).toLocaleString("ru-RU")+" JPY",
+      "Погашение: "+Number(r.repayment_jpy).toLocaleString("ru-RU")+" JPY",
+      "Начальная сумма после FX: "+money(r.converted_initial_home,r.home_currency),
+      "Инвестируемая сумма после входных затрат: "+money(r.investable_after_entry_costs_home,r.home_currency),
+      "Выходная стоимость: "+money(r.exit_proceeds_home,r.home_currency),
+      "Погашение долга в "+r.home_currency+": "+money(r.repayment_value_home,r.home_currency),
+      "Условный результат: "+money(r.net_result_home,r.home_currency),
+      "Доходность актива для безубыточности: "+Number(r.break_even_asset_return_percent).toFixed(4)+"%",
+      "Изменение курса: "+Number(r.fx_rate_move_percent).toFixed(4)+"%",
+      "Receipt: "+data.artifact_id,
+      ...r.warnings
+    ].join("\n");
+  }catch(error){
+    $("jpy-result").className="result bad";
+    $("jpy-result").textContent=error.message;
+  }
+});
+$("generate-song").addEventListener("click",async()=>{
+  try{
+    const brief=$("song-brief").value.trim();
+    if(brief.length<8) throw new Error("Опиши идею песни подробнее.");
+    $("song-state").textContent="Локальная модель создаёт оригинальный черновик…";
+    $("song-state").className="result muted";
+    const data=await api("/api/music/draft",jsonBody({request:{
+      brief,
+      language:$("song-language").value,
+      target_duration_seconds:numericValue("song-duration"),
+      mood:$("song-mood").value,
+      tempo_bpm:numericValue("song-tempo")
+    }}));
+    const draft=data.draft;
+    const root=$("song-output");root.replaceChildren();
+    const title=document.createElement("h3");title.textContent=draft.title;
+    const concept=document.createElement("p");concept.textContent=draft.concept;
+    const lyrics=document.createElement("pre");lyrics.className="song-lyrics";lyrics.textContent=draft.lyrics;
+    const structure=document.createElement("p");structure.textContent="Структура: "+draft.song_structure.join(" → ");
+    const production=document.createElement("p");production.textContent="Production: "+draft.production_brief;
+    const status=document.createElement("div");status.className="meta";status.textContent=
+      "Audio render: "+draft.audio_render_status+" · Publication: "+draft.publication_status+" · Artifact: "+data.artifact_id;
+    root.append(title,concept,lyrics,structure,production,status);
+    $("song-state").className="result good";
+    $("song-state").textContent="Оригинальный текстовый draft создан локальной моделью. Аудио не рендерилось и ничего не опубликовано.";
+  }catch(error){
+    $("song-state").className="result bad";
+    $("song-state").textContent=error.message;
+  }
+});
 
 function formatMs(value) {
   if (value === null || value === undefined) return "время не размечено";
