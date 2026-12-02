@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import time
 import uuid
+from urllib.parse import urlsplit
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Any
@@ -112,6 +113,10 @@ class HermesWorkerConfig:
             raise ValueError("studious_root does not exist")
         if not (self.studious_root / "src" / "intelligence" / "cli.py").is_file():
             raise ValueError("studious_root does not contain src/intelligence/cli.py")
+        if set(self.repository_roots) != set(self.repo_refs):
+            raise ValueError("repository_roots and repo_refs must have identical allowlisted IDs")
+        if "studious-pancake" not in self.repository_roots or "miniature-infrence" not in self.repository_roots:
+            raise ValueError("both canonical repository IDs must be allowlisted")
         for repo_id, root in self.repository_roots.items():
             if not root.is_dir():
                 raise ValueError(f"repository root not found: {repo_id}")
@@ -126,14 +131,38 @@ class HermesWorkerConfig:
             )
             if actual.returncode or actual.stdout.strip() != expected:
                 raise ValueError(f"configured repo pin is absent: {repo_id} {expected}")
+        if self.repo_intel_python_executable is not None:
+            if not Path(self.repo_intel_python_executable).is_file():
+                raise ValueError("repo_intel_python_executable does not exist")
+        for auxiliary_root in (self.scratch_root.resolve(), self.repo_intel_state_root.resolve()):
+            for root in set(self.repository_roots.values()):
+                if auxiliary_root == root or root in auxiliary_root.parents:
+                    raise ValueError("scratch and RepoIntel state roots must be outside repository checkouts")
+        if self.scratch_root.resolve() == self.repo_intel_state_root.resolve():
+            raise ValueError("scratch_root and repo_intel_state_root must be separate")
         if self.context_budget_bytes < 512 or self.max_turns < 1:
             raise ValueError("invalid Hermes worker resource limits")
         if not _IMAGE_RE.fullmatch(self.terminal_image or ""):
             raise ValueError("terminal_image must be pinned by sha256 digest")
         if not _IMAGE_RE.fullmatch(self.evaluator_image or ""):
             raise ValueError("evaluator_image must be pinned by sha256 digest")
-        if not self.inference_upstream_base_url.startswith(("http://127.0.0.1:", "http://localhost:", "https://")):
-            raise ValueError("inference endpoint must be loopback or HTTPS")
+        endpoint = urlsplit(self.inference_upstream_base_url)
+        if (
+            endpoint.scheme != "http"
+            or endpoint.hostname not in ("127.0.0.1", "localhost", "::1")
+            or endpoint.port is None
+            or endpoint.path not in ("", "/")
+            or endpoint.username is not None
+            or endpoint.password is not None
+            or endpoint.query
+            or endpoint.fragment
+        ):
+            raise ValueError(
+                "inference_upstream_base_url must be a loopback HTTP origin with an explicit port; "
+                "use an SSH tunnel for remote inference"
+            )
+        if self.inference_model_id.startswith("REPLACE_WITH_") or self.inference_profile_id.startswith("REPLACE_WITH_"):
+            raise ValueError("configure the exact model_id and qualified profile_id before launching")
         self.scratch_root.mkdir(parents=True, exist_ok=True)
         self.repo_intel_state_root.mkdir(parents=True, exist_ok=True)
 
