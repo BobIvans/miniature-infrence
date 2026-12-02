@@ -9,7 +9,6 @@ worker or provision a GPU.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import mimetypes
 import re
@@ -50,11 +49,9 @@ from inference_factory.laya.music import (
     generate_original_song_draft,
 )
 from inference_factory.laya.media import (
-    MAX_TRANSCRIPT_CHARS,
     SUPPORTED_MEDIA_SUFFIXES,
     TranscriptDocument,
     apply_russian_translations,
-    final_segment_context,
     parse_transcript_file,
     safe_filename,
     transcript_from_asr,
