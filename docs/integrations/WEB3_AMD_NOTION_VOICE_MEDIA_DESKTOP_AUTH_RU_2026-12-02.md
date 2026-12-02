@@ -260,3 +260,78 @@ First deliver:
 - Flashloan research consumes the canonical graph/readiness evidence and creates reviewable code patches only.
 - End-to-end task has independent evaluation and durable receipt.
 - No live financial authority is introduced.
+
+
+---
+
+## 10. Telegram + local transcription + voice-to-code extension
+
+**Decision:** extend the visible Voice AgentOS to accept user-selected Telegram voice/file messages and permitted Windows desktop audio, then convert reviewed transcripts into task previews. Miniature Inference remains the only task DAG, scheduler, worker and budget owner. Studious RepoIntel remains read-only and SHA-bound.
+
+### 10.1 Telegram connector and privacy boundary
+
+- Use an official Telegram Bot API bot created and controlled by the account owner. Keep its token in Windows Credential Manager or a server secret store; never put the token in chat, repository, Notion or logs.
+- Accept voice notes/files deliberately sent to the bot in a private chat, or messages explicitly forwarded/selected by the user. In groups, process commands/replies that the bot is permitted to receive; leave group privacy mode on by default.
+- Do not scrape a personal account or unrelated chat history; do not silently disable group privacy mode or collect all group messages without informed participant notice and authorization.
+- Telegram Bot API getFile is the documented route for downloading a file. The hosted Bot API documentation states a 20 MB download limit. For larger approved recordings, prefer user-initiated local upload or a deliberately operated self-hosted Bot API after a separate security review.
+- Secret chats are not a bot-ingestion source. Protected content, inaccessible/deleted messages and messages the bot was not authorized to receive remain unavailable; do not bypass Telegram protections.
+- Configure retention: keep original voice/media only for the user-selected period, make delete/export available, log access and redact secrets before sending transcript text to any model.
+
+Official docs:
+- Bot API getFile: https://core.telegram.org/bots/api#getfile
+- Bot group privacy and message visibility: https://core.telegram.org/bots/features
+- Content protection: https://core.telegram.org/api/content-protection
+
+### 10.2 Desktop audio capture and local speech recognition
+
+- OBS Studio can capture selected application audio on Windows 10 (2004+) and Windows 11; use a separate microphone track. Disable duplicate Desktop Audio where needed to prevent echo.
+- Show a persistent recording indicator with source/window name, start time, visible pause/stop, and post-capture review. No hidden or always-on recording.
+- Record only a user's chosen window/source. Obtain required notice, permission and lawful basis before recording other people's voices or meetings. No keylogging, credential capture, background screenshots or unrelated windows.
+- Run Whisper or faster-whisper locally first. Both projects publish MIT licences for their code/model weights (verify individual model/checkpoint terms before redistribution). Local processing avoids per-minute API billing but still consumes CPU/GPU, disk and electricity.
+- On the Windows i7/16 GB RAM development PC, benchmark tiny/base/small models before choosing default; do not assume MI300X is locally available. Larger or low-latency transcription can later use an explicitly approved GPU endpoint with a budget cap.
+
+Official docs:
+- OBS per-application audio capture: https://obsproject.com/kb/application-audio-capture-guide
+- Whisper: https://github.com/openai/whisper
+- faster-whisper: https://github.com/SYSTRAN/faster-whisper
+
+### 10.3 Voice-to-code pipeline
+
+Push-to-talk or selected Telegram message → consent/source check → transcript → timestamp/language labels → user edit/approval → secret and PII redaction → intent classifier → structured task preview → user approval → exact-SHA RepoIntel capsule → existing Miniature task DAG → isolated worktree → allowlisted tools → tests/lint/replay → independent evaluator → diff/evidence → human-approved Draft PR.
+
+- Voice can initiate: summarise selected chat, extract action items, translate, draft an issue, search a named repository, prepare a bounded code task, open an allowlisted application/window or run an approved test command.
+- Raw transcription is untrusted input, never a permission token. Voice alone cannot authorize spending, wallet signing, sending transactions, taking loans, deploying services, recording other people, merging a PR or enabling LIVE.
+- Shell tools use a fixed allowlist and explicit argument schemas; reject shell metacharacter expansion, arbitrary scripts and commands outside approved workspaces.
+- Show task plan, affected repository/files, expected external side effects, estimated token/cost budget and required approvals before execution.
+- A visible global stop button terminates capture/workers; service-specific permission revocation is available independently.
+
+### 10.4 Telegram digital-services payments
+
+Telegram's Bot Features documentation instructs bots and Mini Apps selling digital goods/services inside Telegram to use Telegram Stars (currency XTR). Therefore:
+- use Stars for digital goods/services sold inside the Telegram bot/Mini App;
+- do not make an in-bot direct crypto checkout the default;
+- assess an external regulated PSP or a properly authorised/partnered payment flow separately for off-platform services;
+- keep wallet connection optional, non-custodial and identity/entitlement-only unless a separate legal and security review permits more.
+
+Reference: https://core.telegram.org/bots/features
+
+### 10.5 Commercial packages to validate
+
+- Telegram Voice Inbox: selected message/voice transcription, translation, summaries and searchable action items.
+- Desktop Voice Agent: visible selected-window capture, microphone notes, Russian/English voice commands and task previews.
+- Repository Coding Assistant: two-repo context retrieval, isolated edits, tests and Draft PR preparation.
+- Web3 Market Intel Bot: cross-chain price-index alerts, data provenance, anomaly warnings and disclosed payment quotes. It does not move market prices or execute trades.
+
+All pricing is a market-test hypothesis; do not claim product functionality until the relevant implementation and tests exist. Reuse PR #724's market-integrity and non-dilutive capital roadmap; no second orchestration or data graph.
+
+### 10.6 Acceptance and safety tests
+
+- Bot receives only intended DMs/forwards/commands and obeys group privacy mode.
+- Reject protected/unavailable content; do not call user-account scraping APIs.
+- Recording indicator and stop work; source tracks are separable and user can delete the capture.
+- Transcript is editable, timestamped and redacted before LLM context.
+- Transcript prompt-injection text cannot authorize tools or override capability policy.
+- Task runs only in an allowlisted workspace, isolated worktree and budget.
+- Every edit produces a diff and test/evaluator receipt; final result is Draft PR only.
+- Payments use Telegram Stars for in-Telegram digital goods/services; no custody/transfer of user crypto.
+- No transaction signing, sending, borrowing, spending, public-market order, merge or LIVE.
