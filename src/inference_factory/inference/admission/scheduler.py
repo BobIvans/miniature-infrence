@@ -370,6 +370,7 @@ class InferenceAdmissionScheduler:
                 "wall_seconds": wall_seconds,
                 "observed_tpot_ms": tpot_ms,
                 "usage_measured": bool(usage and usage.measured),
+                "input_tokens": usage.input_tokens if usage else None,
                 "output_tokens": usage.output_tokens if usage else None,
                 "cached_input_tokens": usage.cached_input_tokens if usage else None,
             },
