@@ -1,0 +1,38 @@
+{
+  "task_id": "HERMES_BOOTSTRAP_WORKER_001",
+  "goal_id": "HERMES_DUAL_REPO_BOOTSTRAP",
+  "parent_task_id": null,
+  "title": "Завершить и протестировать Hermes worker + RepoIntel integration",
+  "owner": "hermes-cli-worker",
+  "repository_id": "miniature-infrence",
+  "context_repositories": [
+    "studious-pancake-pr719",
+    "studious-pancake-pr721",
+    "miniature-infrence-main",
+    "miniature-infrence-pr14"
+  ],
+  "base_commit": "eb473378c6266fc8e3a9ac5b98954be74fbd92d9",
+  "owned_paths": [
+    "src/inference_factory/workers/",
+    "src/inference_factory/repo_intel/",
+    "src/inference_factory/inference/"
+  ],
+  "owned_symbols": [],
+  "depends_on": [],
+  "budget": {
+    "max_tokens": 100000,
+    "max_input_tokens": 75000,
+    "max_output_tokens": 25000,
+    "max_tool_calls": 50,
+    "max_model_calls": 32,
+    "max_runtime_minutes": 50,
+    "max_cost_usd": 0.0,
+    "max_fanout": 1,
+    "max_depth": 1,
+    "reserved_tokens": 0
+  },
+  "acceptance_command": "python -m pytest -q tests/test_hermes_backend_streaming.py tests/test_hermes_gateway.py",
+  "status": "PROPOSED",
+  "retries": 0,
+  "created_at_unix": 0
+}
