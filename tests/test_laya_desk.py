@@ -153,3 +153,39 @@ def test_git_state_binds_to_real_head_and_detects_dirty_worktree(tmp_path):
     actual, clean = _read_git_state(tmp_path)
     assert actual == expected
     assert clean is False
+
+
+def test_media_context_provenance_survives_laya_compilation():
+    payload = script()
+    payload["media_context"] = {
+        "document_id": "media-document-12345678",
+        "source_sha256": "b" * 64,
+        "source_filename": "demo.mp4",
+        "source_language": "en",
+        "timing_status": "ASR_SEGMENT_TIMECODES",
+        "segment_ids": ["seg-123456789012345678901234"],
+    }
+
+    _, _, report = compile_laya_script(
+        payload, expected_repo_sha=REPO_SHA, now_unix=1_700_000_000
+    )
+
+    assert report["media_context"]["source_sha256"] == "b" * 64
+    assert report["media_context"]["segment_ids"] == [
+        "seg-123456789012345678901234"
+    ]
+
+
+def test_media_context_rejects_empty_segment_reference():
+    payload = script()
+    payload["media_context"] = {
+        "document_id": "media-document-12345678",
+        "source_sha256": "b" * 64,
+        "source_filename": "demo.mp4",
+        "source_language": "en",
+        "timing_status": "ASR_SEGMENT_TIMECODES",
+        "segment_ids": [],
+    }
+
+    with pytest.raises(Exception):
+        compile_laya_script(payload, expected_repo_sha=REPO_SHA)
