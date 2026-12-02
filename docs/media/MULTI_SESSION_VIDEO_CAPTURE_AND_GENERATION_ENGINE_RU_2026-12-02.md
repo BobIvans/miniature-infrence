@@ -163,3 +163,25 @@ The user's Dell Latitude 5400 class laptop (16 GB system RAM, Intel CPU) should 
 - ComfyUI workflow templates (including LTX-2.5 and Wan 2.2): https://github.com/Comfy-Org/workflow_templates
 
 **No OBS session was started, no screen/audio was recorded, no model weights were downloaded, no API/GPU spend was initiated, no proxy was provisioned and no media was published by this specification.**
+
+
+## 10. Official AMD ComfyUI target and hardware qualification
+
+AMD's ComfyUI-on-ROCm documentation (published 2026-07-24) lists MI300X as supported for ComfyUI 0.18.2 on Linux with ROCm 7.2.0 or 7.1.0, Ubuntu 24.04 or 22.04, Python 3.12 and the documented AMD PyTorch build. AMD recommends its prebuilt Docker image or a pinned source installation.
+
+This supports a concrete deployment plan:
+- Dell Latitude 5400: Antigravity/VS Code UI, session control, local OBS/FFmpeg and review.
+- Separate Linux MI300X node: pinned ComfyUI ROCm service, reachable only through authenticated private/loopback tunnel.
+- Same Miniature task scheduler: admit bounded ComfyUI jobs; no additional orchestrator.
+- Video service profile: ComfyUI commit, image digest, ROCm/PyTorch versions, exact model/checkpoint hash, custom-node commits, workflow hash, model licence and output manifest are mandatory in every receipt.
+
+Important limits:
+- Official ROCm support for ComfyUI does not prove that every custom node or model workflow works on MI300X.
+- Run a Wan 2.2 TI2V-5B smoke test first, then LTX-2.5 only after exact dependency/kernel/licence qualification.
+- Do not install the general Windows Radeon ComfyUI build on the assumption that it supports server-class MI300X; follow the exact Linux MI300X recipe.
+- Current repository campaign records a single MI300X with a $100 AMD Developer Cloud credit and requires explicit owner approval before any cloud launch. The separate AMD AI Startup Program $10,000 credit opportunity is application-based and is not a GPU entitlement or current campaign budget.
+
+Official AMD installation and compatibility references:
+- https://rocm.docs.amd.com/projects/comfyui/en/docs-26.04/install/comfyui-install.html
+- https://rocm.docs.amd.com/projects/llmextension/en/docs-26.04/about/compatibility-matrix.html
+- https://github.com/Comfy-Org/ComfyUI
