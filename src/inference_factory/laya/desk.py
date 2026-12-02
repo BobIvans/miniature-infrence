@@ -432,16 +432,26 @@ def _translate_segments_local(
     inference_url: str,
     model: str,
     document: TranscriptDocument,
+    segment_ids: list[str] | None = None,
 ) -> TranscriptDocument:
-    """Translate each segment to Russian; IDs and timecodes are verified by code."""
+    """Translate a selected segment range to Russian; source IDs/timecodes stay fixed."""
     endpoint = _require_loopback_url(inference_url, "inference_url")
     endpoint += "/chat/completions" if endpoint.endswith("/v1") else "/v1/chat/completions"
+    selected_ids = (
+        set(segment_ids) if segment_ids is not None
+        else {segment.segment_id for segment in document.segments[-100:]}
+    )
+    if not selected_ids:
+        raise LayaError("select at least one transcript segment to translate")
+    if len(selected_ids) > 100:
+        raise LayaError("translate at most 100 transcript segments per request")
+    available = {segment.segment_id for segment in document.segments}
+    if not selected_ids.issubset(available):
+        raise LayaError("translation request contains unknown segment IDs")
     segments = [
         {"segment_id": seg.segment_id, "text": seg.source_text}
-        for seg in document.segments
+        for seg in document.segments if seg.segment_id in selected_ids
     ]
-    if len(segments) > 100:
-        raise LayaError("translate at most 100 transcript segments per request")
     source_chars = sum(len(item["text"]) for item in segments)
     if source_chars > 24_000:
         raise LayaError("translate at most 24,000 source characters per request")
@@ -487,7 +497,7 @@ def _translate_segments_local(
     if not isinstance(translations, list):
         raise LayaError("translation result must contain a translations array")
     try:
-        return apply_russian_translations(document, translations)
+        return apply_russian_translations(document, translations, require_all=False)
     except ValueError as exc:
         raise LayaError(str(exc)) from exc
 
@@ -797,10 +807,17 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                     document = TranscriptDocument.model_validate(payload.get("document"))
                 except PydanticValidationError as exc:
                     raise LayaError(f"invalid transcript document: {exc}") from exc
+                selected_ids = payload.get("segment_ids")
+                if selected_ids is not None and (
+                    not isinstance(selected_ids, list)
+                    or any(not isinstance(item, str) for item in selected_ids)
+                ):
+                    raise LayaError("segment_ids must be an array of transcript segment IDs")
                 translated = _translate_segments_local(
                     self.server.inference_url,
                     self.server.inference_model,
                     document,
+                    selected_ids,
                 )
                 artifact_id = self.server.store.store_artifact(
                     content=translated.model_dump_json(indent=2).encode("utf-8"),
