@@ -187,7 +187,6 @@ class HermesWorker:
             raise WorkerError("Hermes implementation tasks require explicit owned_paths")
         _validate_scope(task.owned_paths)
         target_root = self.config.repository_roots[task.repository_id]
-        other_repo_id = "studious-pancake" if task.repository_id != "studious-pancake" else "miniature-infrence"
         pins = dict(self.config.repo_refs)
         pins[task.repository_id] = task.base_commit
         context_repo_ids = list(dict.fromkeys(
