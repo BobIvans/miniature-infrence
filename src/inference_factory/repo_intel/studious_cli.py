@@ -29,12 +29,7 @@ from inference_factory.repo_intel.provider import (
 
 
 _SHA_RE = re.compile(r"^(?:[a-f0-9]{40}|[a-f0-9]{64})$")
-_SECRET_NAMES = {
-    ".env", ".env.local", ".env.production", "id_rsa", "id_ed25519",
-    "credentials", "secrets.json",
-}
-
-
+_REPO_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,80}$")
 @dataclass(frozen=True)
 class _Snapshot:
     repository_id: str
@@ -83,6 +78,8 @@ class StudiousPancakeCLIProvider:
         if self.repo_roots["studious-pancake"] != self.studious_root:
             raise ValueError("studious_root must equal repo_roots['studious-pancake']")
         for repo_id, root in self.repo_roots.items():
+            if not _REPO_ID_RE.fullmatch(repo_id):
+                raise ValueError(f"unsafe repository identifier: {repo_id!r}")
             if not root.is_dir():
                 raise ValueError(f"configured repository root missing: {repo_id}")
             if not (root / ".git").exists() and not self._git(root, "rev-parse", "--git-dir"):
