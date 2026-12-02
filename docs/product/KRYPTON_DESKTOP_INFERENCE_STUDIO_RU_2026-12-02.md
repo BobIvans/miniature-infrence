@@ -273,3 +273,19 @@ Product boundaries:
 - Each collateral class (listed shares, private/unlisted shares, gold, AI/IP, receivables, crypto) gets a separate owner/title, custodian, independent value, haircut, lien and lender acceptance record. No cross-class sum before written lender acceptance.
 - Card layer consumes issuer-approved virtual card tokens and webhook data. LLMs never see PAN/CVV and cannot autonomously top up or transfer money.
 - Agent network privacy uses private overlay networking and controlled static egress; no residential proxy pool, IP rotation, traffic relay or evasion.
+
+
+## 15. Agent Arena and no-dilution funding operating model
+
+The complete two-lane specification now lives in:
+- docs/benchmark/AGENT_ARENA_MODEL_IDENTIFICATION_AND_HOURLY_INFERENCE_RU_2026-12-03.md — isolated agent grid, opt-in selected-window observation, blind model-guessing game, declared-model reveal, identical coding tasks, independent quality evaluation and per-hour cost/goodput measurements.
+- docs/funding/EU_JAPAN_US_NON_DILUTIVE_FUNDING_2027_RU_2026-12-03.md — LIAA, EIC grant-only, EuroHPC, AMD credits, Japan NEDO/Tokyo opportunities, US SBIR/EDA constraints, public-equity mechanics and grant-agent workflow.
+
+The game does not claim that a model can be forensically identified from prose. It records player guesses and compares them with declared provider/model metadata. Screens are selected and authorized per session; no hidden capture or chain-of-thought display. Studious flashloan panels consume read-only evidence and replay fixtures only.
+
+Inference targets are separate:
+- 10M generated output tokens/day = 115.74 output tokens/second average.
+- 30M generated output tokens/hour = 8,333.33 output tokens/second sustained across the cluster.
+Neither is measured until benchmark receipts exist.
+
+Current MI300X published reference pricing is around $2.59 per GPU-hour from a named provider; a 24/7 720-hour month at that rate is $1,864.80 before disk, network, tax and idle leakage. This is a calculator example, not authorization or a guaranteed rate. AMD credits are non-cash and approval/expiry-specific.
