@@ -41,6 +41,10 @@ from inference_factory.control_plane.scheduler import AgentScheduler
 from inference_factory.functions.cards import FunctionCardIndex
 from inference_factory.functions import load_catalog
 from inference_factory.ledger.store import EventStore
+from inference_factory.laya.finance_demo import (
+    JpyPaperScenario,
+    simulate_jpy_paper_scenario,
+)
 from inference_factory.laya.media import (
     MAX_TRANSCRIPT_CHARS,
     SUPPORTED_MEDIA_SUFFIXES,
@@ -913,6 +917,44 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                     "raw_media_retained": False,
                     "segment_count": len(document.segments),
                     "timing_status": document.timing_status,
+                })
+                return
+
+            if path == "/api/finance/jpy-paper":
+                payload = self._read_json()
+                raw_scenario = payload.get("scenario")
+                if not isinstance(raw_scenario, dict):
+                    raise LayaError("scenario must be a JSON object")
+                try:
+                    scenario = JpyPaperScenario.model_validate(raw_scenario)
+                    result = simulate_jpy_paper_scenario(scenario)
+                except (PydanticValidationError, ValueError) as exc:
+                    raise LayaError(f"invalid paper scenario: {exc}") from exc
+                artifact_content = json.dumps(
+                    {
+                        "scenario": scenario.model_dump(mode="json"),
+                        "result": result.model_dump(mode="json"),
+                    },
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    indent=2,
+                ).encode("utf-8")
+                artifact_id = self.server.store.store_artifact(
+                    content=artifact_content,
+                    kind="jpy_fx_paper_scenario",
+                    meta={
+                        "scenario_id": scenario.scenario_id,
+                        "home_currency": scenario.home_currency,
+                        "paper_only": True,
+                        "live_trading": False,
+                        "source": "user_supplied_assumptions",
+                    },
+                )
+                self._send_json(200, {
+                    "scenario": scenario.model_dump(mode="json"),
+                    "result": result.model_dump(mode="json"),
+                    "artifact_id": artifact_id,
+                    "live_action": "NONE",
                 })
                 return
 
