@@ -22,6 +22,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.request import HTTPRedirectHandler
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -79,6 +80,20 @@ SAFE_COMMAND_PREFIXES = (
 
 class LayaError(ValueError):
     """Invalid or unsafe Laya input."""
+
+
+class _RejectLocalRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise LayaError("redirects are forbidden for loopback-only provider calls")
+
+
+def _open_local_request(request: urllib.request.Request, *, timeout: int):
+    """Disable environment proxies and redirects for local model/STT traffic."""
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _RejectLocalRedirect(),
+    )
+    return opener.open(request, timeout=timeout)
 
 
 class LayaTaskSpec(VersionedModel):
@@ -362,7 +377,7 @@ def _call_local_chat(base_url: str, model: str, transcript: str, repo_sha: str) 
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
+        with _open_local_request(request, timeout=90) as response:
             result = json.loads(response.read(2_000_000).decode("utf-8"))
     except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
         raise LayaError(f"local inference request failed: {exc}") from exc
@@ -424,7 +439,7 @@ def _transcribe_local(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=240) as response:
+        with _open_local_request(request, timeout=240) as response:
             result = json.loads(response.read(4_000_000).decode("utf-8"))
     except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
         raise LayaError(f"local speech-to-text request failed: {exc}") from exc
@@ -489,7 +504,7 @@ def _translate_segments_local(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
+        with _open_local_request(request, timeout=180) as response:
             result = json.loads(response.read(4_000_000).decode("utf-8"))
     except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
         raise LayaError(f"local translation request failed: {exc}") from exc
@@ -862,7 +877,12 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 elif suffix in SUPPORTED_MEDIA_SUFFIXES:
                     if self.server.stt_url is None:
                         raise LayaError("local STT endpoint is not configured")
-                    if suffix in {".mp4", ".mov", ".mkv", ".avi", ".mpeg", ".mpg"}:
+                    content_type = self.headers.get("Content-Type", "").split(";")[0].lower()
+                    is_video_container = (
+                        suffix in {".mp4", ".mov", ".mkv", ".avi", ".mpeg", ".mpg"}
+                        or (suffix == ".webm" and content_type.startswith("video/"))
+                    )
+                    if is_video_container:
                         audio, audio_type, audio_name = _extract_video_audio(
                             ffmpeg=self.server.ffmpeg,
                             filename=filename,
