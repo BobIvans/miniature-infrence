@@ -52,7 +52,10 @@ class JpyPaperScenario(VersionedModel):
         try:
             if isinstance(value, bool):
                 raise ValueError("boolean is not a numeric scenario input")
-            return D(str(value))
+            parsed = D(str(value))
+            if not parsed.is_finite():
+                raise ValueError("scenario amounts and rates must be finite")
+            return parsed
         except (InvalidOperation, ValueError, TypeError) as exc:
             raise ValueError("scenario amounts and rates must be finite decimals") from exc
 
