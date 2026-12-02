@@ -755,3 +755,14 @@ AMD's official ROCm installation page lists MI300X for ComfyUI 0.18.2 on Linux (
 
 Active campaign accounting remains one physical MI300X and the $100 AMD Developer Cloud credit already recorded in Miniature main. The separate $10,000 AMD AI Startup Program application must not be double-counted as awarded compute.
 Source: https://rocm.docs.amd.com/projects/comfyui/en/docs-26.04/install/comfyui-install.html
+
+
+## 17. Master project and idea registry — Japan-first
+
+The consolidated capability registry is docs/strategy/KRYPTON_MASTER_IDEA_AND_CAPABILITY_REGISTRY_RU_2026-12-03.md (Miniature issue #27). It links the current conversation/PR-derived capability families: AgentOS and one-GPU inference, Hermes/worktrees, RepoIntel, voice/visual PC control, media generation/capture, memory retrieval, automation discovery, open-source competitors, provider billing, cards, stablecoin payments, Web3/flashloan research, industrial AI and capital management.
+
+Japan-first means first commercial market and partner discovery, not automatic HQ relocation. The registry explicitly distinguishes company valuation, equity funding, fund AUM, debt, accepted collateral and flashloan liquidity.
+
+Japan capital and asset-backed finance are documented in Studious Pancake docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATERAL_AND_FINTECH_PLAN_RU_2026-12-03.md (issue #727). Japanese public-shares collateral products found in research are personal facilities with residency/use-of-proceeds restrictions; they are not automatically corporate startup credit. Private shares, gold, AI/IP, receivables and digital assets stay as separate collateral classes.
+
+Residential network privacy uses local-first workers, private overlay and company-controlled fixed egress. No third-party residential proxy pool, IP rotation or hidden traffic relay. Private virtual cards mean issuer-authorized tokenized payment references, merchant/scope limits and no PAN/CVV in model context — not anonymous financial services.
