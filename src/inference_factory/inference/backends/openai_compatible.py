@@ -62,7 +62,7 @@ class OpenAICompatibleBackend:
         try:
             resp = self._client.get("/health")
             return HealthReport(
-                ok=resp.status_code < 500,
+                ok=200 <= resp.status_code < 300,
                 detail=f"status={resp.status_code}",
                 checked_at_unix=int(time.time()),
             )
@@ -191,6 +191,10 @@ class OpenAICompatibleBackend:
 
     def runtime_identity(self) -> RuntimeIdentity:
         return self._identity
+
+    def close(self) -> None:
+        """Close the underlying HTTP client and release sockets."""
+        self._client.close()
 
     def metrics_snapshot(self) -> dict:
         return {"requests_active": len(self._cancel_flags), "engine": "openai-compatible-http"}
