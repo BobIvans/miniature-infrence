@@ -1,0 +1,38 @@
+{
+  "studious_root": "C:/work/studious-pancake",
+  "repository_roots": {
+    "studious-pancake": "C:/work/studious-pancake",
+    "studious-pancake-pr719": "C:/work/studious-pancake",
+    "studious-pancake-pr721": "C:/work/studious-pancake",
+    "miniature-infrence": "C:/work/miniature-infrence",
+    "miniature-infrence-main": "C:/work/miniature-infrence",
+    "miniature-infrence-pr14": "C:/work/miniature-infrence"
+  },
+  "repo_refs": {
+    "studious-pancake": "0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54",
+    "studious-pancake-pr719": "c07dedeb07db80efee3845dbb646ccc5fac0cb11",
+    "studious-pancake-pr721": "ead9d01bdc5612f6d82bc9c2ecb84a65d291e7e0",
+    "miniature-infrence": "eb473378c6266fc8e3a9ac5b98954be74fbd92d9",
+    "miniature-infrence-main": "e8154a68b78229403dda95ef01f59974fa67220e",
+    "miniature-infrence-pr14": "5b42775ce3e87f98f76e8df02660f70943680027"
+  },
+  "repo_intel_state_root": "C:/ai-state/repointel",
+  "scratch_root": "C:/ai-state/hermes-workspaces",
+  "inference": {
+    "upstream_base_url": "http://127.0.0.1:8000",
+    "model_id": "REPLACE_WITH_EXACT_MODEL_ID",
+    "profile_id": "REPLACE_WITH_QUALIFIED_PROFILE_ID",
+    "quantization": "REPLACE_WITH_RUNTIME_PRECISION",
+    "device_arch": "gfx942",
+    "api_key_env": "INFERENCE_API_KEY"
+  },
+  "hermes_executable": "hermes",
+  "docker_executable": "docker",
+  "terminal_image": "ghcr.io/REPLACE_OWNER/hermes-terminal@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "evaluator_image": "ghcr.io/REPLACE_OWNER/project-tests@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "max_turns": 12,
+  "context_budget_bytes": 48000,
+  "max_runtime_seconds": 3600,
+  "heartbeat_interval_seconds": 20,
+  "repo_intel_timeout_seconds": 900
+}
