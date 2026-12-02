@@ -51,6 +51,7 @@ class HermesWorkerConfig:
     repo_refs: dict[str, str]
     studious_root: Path
     repo_intel_state_root: Path
+    repo_intel_python_executable: str | None
     scratch_root: Path
     inference_model_id: str
     inference_profile_id: str
@@ -87,6 +88,7 @@ class HermesWorkerConfig:
             repo_refs=refs,
             studious_root=Path(data["studious_root"]).resolve(),
             repo_intel_state_root=Path(data["repo_intel_state_root"]).resolve(),
+            repo_intel_python_executable=data.get("repo_intel_python_executable"),
             scratch_root=Path(data["scratch_root"]).resolve(),
             inference_model_id=str(inference["model_id"]),
             inference_profile_id=str(inference["profile_id"]),
@@ -222,6 +224,7 @@ class HermesWorker:
                 studious_root=self.config.studious_root,
                 repo_roots=self.config.repository_roots,
                 state_root=self.config.repo_intel_state_root,
+                python_executable=self.config.repo_intel_python_executable,
                 timeout_seconds=self.config.repo_intel_timeout_seconds,
             )
             pack_builder = ContextPackBuilder(provider, max_bytes=per_repo_context_budget)
@@ -482,7 +485,7 @@ class HermesWorker:
         env = {key: value for key, value in os.environ.items() if key.upper() in keep}
         env.update({
             "TERMINAL_ENV": "docker",
-            "TERMINAL_DOCKER_VOLUMES": json.dumps([f"{workspace.resolve()}:/workspace"]),
+            "TERMINAL_DOCKER_VOLUMES": json.dumps([f"{workspace.resolve().as_posix()}:/workspace"]),
             "TERMINAL_DOCKER_FORWARD_ENV": "[]",
             "TERMINAL_DOCKER_NETWORK": "false",
             "TERMINAL_DOCKER_PERSIST_ACROSS_PROCESSES": "false",
