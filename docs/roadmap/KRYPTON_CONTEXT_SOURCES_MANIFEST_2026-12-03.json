@@ -32,7 +32,7 @@
     "unique_function_keys": 100,
     "slices_per_capability": 20,
     "target_rows": {
-      "miniature_occ": 1760,
+      "historical_occ_scaling_chrome_extensions": 1760,
       "studious": 240
     },
     "status": "CANDIDATE_REQUIRES_OWNER_AUDIT",
@@ -40,7 +40,12 @@
     "independently_confirmed_code_gaps": 0,
     "owner_path_populated": 0,
     "github_pr_number_populated": 0,
-    "baseline_first_1000_sha256": "650d6820dee9743d3af7e3f01fa22b795e89c46ac9f74fecde2eda4d8e170c9a"
+    "baseline_first_1000_sha256": "650d6820dee9743d3af7e3f01fa22b795e89c46ac9f74fecde2eda4d8e170c9a",
+    "canonical_owner_mapping_status": "INTENDED_MINIATURE_OCC_MAPPING_NOT_YET_VERIFIED_PER_PATH",
+    "historical_target_repository_values": {
+      "BobIvans/scaling-chrome-extensions": 1760,
+      "BobIvans/studious-pancake": 240
+    }
   },
   "historical_archives": {
     "library_index": "INDEX(6).html",
