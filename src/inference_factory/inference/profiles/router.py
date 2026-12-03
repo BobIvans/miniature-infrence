@@ -266,10 +266,17 @@ class RuntimePortfolioRouter:
             approval_ref = (request.canary_approval_ref or "").strip()
             if not approval_ref:
                 reasons.append("experimental_profile_requires_approval")
-            elif self._verify_canary is None or not self._verify_canary(
-                approval_ref, request.actor_id, request.task_id, card.profile_id
-            ):
-                reasons.append("canary_approval_not_verified")
+            else:
+                try:
+                    approval_verified = bool(
+                        self._verify_canary(
+                            approval_ref, request.actor_id, request.task_id, card.profile_id
+                        )
+                    ) if self._verify_canary is not None else False
+                except Exception:
+                    approval_verified = False
+                if not approval_verified:
+                    reasons.append("canary_approval_not_verified")
         if card.model_fingerprint != request.model_fingerprint:
             reasons.append("model_fingerprint_mismatch")
         if card.hardware_fingerprint != request.hardware_fingerprint:
