@@ -244,7 +244,9 @@ class DockerSandboxEvaluator:
         if not isinstance(command, str) or not command.strip():
             raise EvaluatorError("acceptance_command must not be empty")
         if any(char in command for char in (";", "|", "&", ">", "<", "$", "`")):
-            raise EvaluatorError("acceptance_command contains a forbidden shell operator")
+            raise EvaluatorError(
+                "acceptance_command contains a forbidden shell operator"
+            )
         try:
             tokens = shlex.split(command, posix=True)
         except ValueError as exc:
@@ -328,7 +330,9 @@ class DockerSandboxEvaluator:
                 env=environment,
             )
         except (OSError, subprocess.SubprocessError) as exc:
-            raise EvaluatorError(f"git evaluation preparation failed: {type(exc).__name__}") from exc
+            raise EvaluatorError(
+                f"git evaluation preparation failed: {type(exc).__name__}"
+            ) from exc
         stdout = completed.stdout.decode("utf-8", "replace")
         stderr = completed.stderr.decode("utf-8", "replace")
         if completed.returncode != 0:
@@ -362,7 +366,9 @@ class DockerSandboxEvaluator:
         self._git(candidate_root, "checkout", "--quiet", "--detach", "FETCH_HEAD")
         actual_base = self._git(candidate_root, "rev-parse", "HEAD")
         if actual_base != base_sha:
-            raise EvaluatorError("candidate checkout differs from the exact task base SHA")
+            raise EvaluatorError(
+                "candidate checkout differs from the exact task base SHA"
+            )
 
         self._git(candidate_root, "apply", "--check", "-", input_bytes=patch_bytes)
         self._git(candidate_root, "apply", "--", "-", input_bytes=patch_bytes)
@@ -476,18 +482,30 @@ class DockerSandboxEvaluator:
         ]
         inspected = self._docker(inspect, timeout=30, env=env)
         if inspected.returncode != 0:
-            return inspected.stderr or "pinned evaluator image is not present locally", None, "INCONCLUSIVE"
+            return (
+                inspected.stderr or "pinned evaluator image is not present locally",
+                None,
+                "INCONCLUSIVE",
+            )
         try:
             repo_digests = json.loads(inspected.stdout)
         except json.JSONDecodeError:
             return "Docker image inspection returned invalid JSON", None, "INCONCLUSIVE"
         if not isinstance(repo_digests, list) or self.config.image_ref not in repo_digests:
-            return "local Docker image does not attest the configured exact digest", None, "INCONCLUSIVE"
+            return (
+                "local Docker image does not attest the configured exact digest",
+                None,
+                "INCONCLUSIVE",
+            )
 
         cidfile = temp_dir / "container.cid"
         mount_source = str(candidate_root.resolve())
         if "," in mount_source:
-            return "candidate path contains a Docker mount delimiter", None, "INCONCLUSIVE"
+            return (
+                "candidate path contains a Docker mount delimiter",
+                None,
+                "INCONCLUSIVE",
+            )
 
         command = [
             "docker", "--host", self.config.docker_host,
@@ -528,7 +546,11 @@ class DockerSandboxEvaluator:
         output = (completed.stdout or "") + (completed.stderr or "")
         elapsed = max(time.monotonic() - started, 0.001)
         if elapsed > self.config.timeout_seconds + 1:
-            return "sandbox evaluation exceeded its wall-clock bound", completed.returncode, "INCONCLUSIVE"
+            return (
+                "sandbox evaluation exceeded its wall-clock bound",
+                completed.returncode,
+                "INCONCLUSIVE",
+            )
         if completed.returncode == 0:
             if command_kind == "compileall":
                 return output, completed.returncode, "PASS"
@@ -588,8 +610,16 @@ class DockerSandboxEvaluator:
         )
         passed_match = re.search(r"\b(\d+) passed\b", output)
         failed_match = re.search(r"\b(\d+) failed\b", output)
-        passed = int(passed_match.group(1)) if passed_match else (1 if policy_status == "PASS" and command_kind == "compileall" else 0)
-        failed = int(failed_match.group(1)) if failed_match else (1 if policy_status == "FAIL" else 0)
+        passed = (
+            int(passed_match.group(1))
+            if passed_match
+            else (1 if policy_status == "PASS" and command_kind == "compileall" else 0)
+        )
+        failed = (
+            int(failed_match.group(1))
+            if failed_match
+            else (1 if policy_status == "FAIL" else 0)
+        )
         verdict = policy_status if policy_status in {"PASS", "FAIL"} else "INCONCLUSIVE"
         receipt = EvaluationReceipt(
             receipt_id=f"sandbox-{attempt_id}",
@@ -628,7 +658,13 @@ class DockerSandboxEvaluator:
 
 
 def _safe_repo_path(value: str) -> str:
-    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value or ":" in value:
+    if (
+        not isinstance(value, str)
+        or not value
+        or "\\" in value
+        or "\x00" in value
+        or ":" in value
+    ):
         raise EvaluatorError("task contains a non-canonical owned path")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
