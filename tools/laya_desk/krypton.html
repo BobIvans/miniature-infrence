@@ -25,9 +25,11 @@
   <nav class="tabs" aria-label="Разделы Krypton">
     <button class="tab active" data-view="overview">Обзор</button>
     <button class="tab" data-view="coding">Coding Swarm</button>
+    <button class="tab" data-view="voice">Podcast / Voice</button>
     <button class="tab" data-view="memory">Memory / RepoIntel</button>
     <button class="tab" data-view="compute">Compute / Inference</button>
     <button class="tab" data-view="music">AI Music Studio</button>
+    <button class="tab" data-view="creator">Creator Platform</button>
     <button class="tab" data-view="activity">Trace / Evidence</button>
   </nav>
 
@@ -106,6 +108,48 @@
         <a href="https://github.com/BobIvans/miniature-infrence/pull/18" target="_blank" rel="noopener">#18 Worker leases ↗</a>
         <a href="https://github.com/BobIvans/miniature-infrence/pull/37" target="_blank" rel="noopener">#37 Dual-repo orchestration ↗</a>
       </div>
+    </section>
+
+    <section id="view-voice" class="view">
+      <div class="section-title"><div><div class="eyebrow">PODCAST BOOTH · LOCAL AUDIO</div><h2>Podcast Voice Booth</h2></div><span id="mic-state" class="pill neutral">Микрофон выключен</span></div>
+      <div class="notice">Мониторинг собственного голоса в наушниках по одному программному аудиоканалу. Для чистого мониторинга подключи наушники и отключи аппаратный Direct Monitor на аудиоинтерфейсе, иначе один микрофон может прозвучать дважды. Не используй колонки рядом с открытым микрофоном.</div>
+      <div class="split-grid">
+        <article class="card">
+          <div class="eyebrow">MIC INPUT · HEADPHONE MONITOR</div><h3>Слушай свой голос в наушниках</h3>
+          <label for="mic-device">Микрофон</label><select id="mic-device" class="filter"><option value="">Системный микрофон по умолчанию</option></select>
+          <label for="mic-gain">Уровень мониторинга</label><input id="mic-gain" type="range" min="0" max="1.5" step="0.01" value="0.8">
+          <div class="button-row"><button id="mic-start" class="button primary">Включить мониторинг</button><button id="mic-stop" class="button" disabled>Выключить микрофон</button></div>
+          <div id="mic-monitor-info" class="result muted">Микрофон не запрашивался. Нажатие кнопки запросит разрешение.</div>
+        </article>
+        <article class="card">
+          <div class="eyebrow">PODCAST TAKE · LOCAL RECORDING</div><h3>Запиши голосовой дубль / подкаст</h3>
+          <p class="muted small">Запись сохраняется локально в памяти браузера до скачивания. Она не отправляется в Laya, модель или EventStore.</p>
+          <div class="button-row"><button id="voice-record-start" class="button primary" disabled>● Начать запись</button><button id="voice-record-stop" class="button" disabled>■ Стоп</button><a id="voice-download" class="button" hidden>Скачать запись</a></div>
+          <div id="voice-record-state" class="result muted">Запись не начата.</div>
+          <audio id="voice-playback" controls hidden></audio>
+        </article>
+      </div>
+      <article class="card">
+        <div class="eyebrow">RU ↔ EN · LIVE VOICE DUBBING</div><h3>Перевод голоса и озвучивание видео</h3>
+        <div class="metric-grid">
+          <div class="metric-card"><span class="metric-label">Local speech recognition</span><strong id="voice-asr-state">—</strong><small>Existing Laya STT config</small></div>
+          <div class="metric-card"><span class="metric-label">Streaming RU ↔ EN translation</span><strong>Not connected</strong><small>Requires streaming adapter</small></div>
+          <div class="metric-card"><span class="metric-label">Translated TTS voice</span><strong>Not connected</strong><small>Requires local voice model</small></div>
+          <div class="metric-card"><span class="metric-label">Live Auto-Tune / VST3</span><strong>Not connected</strong><small>Requires qualified local DAW path</small></div>
+        </div>
+        <p class="muted small">Правильный pipeline: mic/video audio → streaming ASR → RU↔EN translation → TTS → timestamp alignment → headphone monitor / separate dubbed track. Он пока не реализован в этом PR. Для музыкального мониторинга и Auto-Tune нужен отдельный низколатентный DSP/VST3 путь; LLM и GPU inference не должны находиться в аудиоколбэке.</p>
+        <div class="link-row">
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/72" target="_blank" rel="noopener">Local Windows STT PR #72 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/74" target="_blank" rel="noopener">Voice and selected-tab contract #74 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/issues/81" target="_blank" rel="noopener">Live vocal tuning issue #81 ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="eyebrow">SELECTED SCREEN · VISIBLE CAPTURE</div><h3>Запись выбранного окна или экрана</h3>
+        <p class="muted small">Chrome запросит выбор окна/вкладки/экрана. Запись видима, останавливается по кнопке или системному Stop. Видео остаётся в памяти и скачивается только после завершения.</p>
+        <div class="button-row"><button id="screen-record-start" class="button primary">Выбрать экран и начать запись</button><button id="screen-record-stop" class="button" disabled>Остановить запись</button><a id="screen-download" class="button" hidden>Скачать WebM</a></div>
+        <div id="screen-record-state" class="result muted">Захват экрана выключен.</div>
+      </article>
     </section>
 
     <section id="view-memory" class="view">
@@ -195,6 +239,40 @@
           <a href="https://github.com/BobIvans/miniature-infrence/pull/67" target="_blank" rel="noopener">Music creator pipeline PR #67 ↗</a>
           <a href="https://github.com/BobIvans/miniature-infrence/issues/78" target="_blank" rel="noopener">Selected-tab music history #78 ↗</a>
           <a href="https://github.com/BobIvans/miniature-infrence/issues/81" target="_blank" rel="noopener">Local creator desk #81 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="view-creator" class="view">
+      <div class="section-title"><div><div class="eyebrow">CREATOR TOOLCHAIN · DRAFT-FIRST</div><h2>Krypton Creator Platform</h2></div><span class="pill warn">Local creator desk · no public social network yet</span></div>
+      <div class="notice">Цель — конкурировать за creator workflow: музыка, короткие видео, переводы, плейлисты, шаблоны, аналитика и AI-помощники. Эта вкладка пока создаёт локальные manifests и content briefs. Она не является действующей социальной сетью и не публикует TikTok-контент.</div>
+      <div class="split-grid">
+        <article class="card">
+          <div class="eyebrow">LOCAL PLAYLIST BUILDER</div><h3>Собери плейлист из своих файлов</h3>
+          <label for="playlist-title">Название плейлиста</label><input id="playlist-title" class="filter" value="Krypton live sessions">
+          <label for="playlist-files">Выбранные аудио / треки</label><input id="playlist-files" type="file" accept="audio/*" multiple>
+          <div id="playlist-list" class="stack-list"><div class="empty">Выбери собственные или лицензированные файлы.</div></div>
+          <div class="button-row"><button id="playlist-export" class="button primary" disabled>Экспортировать M3U manifest</button></div>
+          <p class="muted small">Сохраняются только имена, типы, размер и SHA-256 выбранных файлов. Аудио не загружается и не копируется. M3U manifest — индекс пользовательских файлов, не каталог чужого streaming-сервиса.</p>
+        </article>
+        <article class="card">
+          <div class="eyebrow">SHORT VIDEO · 9:16</div><h3>Пакет для TikTok / Shorts / Reels</h3>
+          <label for="creator-video">Выбрать исходный видеоклип</label><input id="creator-video" type="file" accept="video/*">
+          <div id="creator-video-meta" class="file-meta">Видеофайл не выбран.</div>
+          <label for="creator-language">Язык публикации</label><select id="creator-language" class="filter"><option value="ru">Русский</option><option value="en">English</option><option value="lv">Latviešu</option><option value="multi">RU + EN + LV</option></select>
+          <label for="creator-caption">Идея клипа / подпись</label><textarea id="creator-caption" rows="4" placeholder="Например: live chorus, concert atmosphere, RU/EN subtitles, original authorised soundtrack."></textarea>
+          <div class="button-row"><button id="creator-export" class="button primary" disabled>Экспортировать draft manifest</button></div>
+          <p class="muted small">Видеомонтаж, AI remix, автоматические субтитры, генерация B-roll и публикация — следующие worker capabilities. Здесь не создаётся fake footage и не выполняется upload.</p>
+        </article>
+      </div>
+      <article class="card">
+        <h3>Creator pipeline and release checks</h3>
+        <div class="pipeline"><span>Original / licensed source</span><b>→</b><span>AI remix / stem jobs</span><b>→</b><span>RU ↔ EN dubbing</span><b>→</b><span>9:16 clip variants</span><b>→</b><span>Human preview</span><b>→</b><span>Platform draft</span></div>
+        <ul class="plain-list"><li>Track original composition, master recording, concert performance, samples, voices and video rights separately.</li><li>Keep the original studio recording and concert take unchanged; save edits as versioned derivatives.</li><li>Use AI disclosure and voice/likeness permissions where required; never clone or impersonate a person without permission.</li><li>Publishing requires platform authorization, destination preview and explicit approval for each post.</li><li>No fake streams, followers, comments, scraping, DRM bypass or unlicensed track extraction.</li></ul>
+        <div class="link-row">
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/67" target="_blank" rel="noopener">AI music + TikTok creator pipeline #67 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/issues/78" target="_blank" rel="noopener">Selected-tab music history #78 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/issues/81" target="_blank" rel="noopener">Creator desk / local vocal tuning #81 ↗</a>
         </div>
       </article>
     </section>
