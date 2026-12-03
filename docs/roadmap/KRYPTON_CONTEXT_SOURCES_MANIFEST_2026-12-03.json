@@ -86,6 +86,34 @@
       "filename": "01_HISTORY_2000_AND_FUNCTIONS_RU_2026-10-01(1).txt",
       "bytes": 20097928,
       "sha256": "d5dd3f1192956d1132f5556df02d6bdfcb7aa6f0d37aa3c8163ffc6909b12329"
+    },
+    {
+      "filename": "VOICE_AGENTOS_ALL_IDEAS_FUNCTIONS_MASTER_V4_RU_2026-10-03.zip",
+      "bytes": 1031233,
+      "sha256": "64feaf8f8456ef6645b661bf53f053be836f59b524430d3f1dd2c48869155dae",
+      "snapshot_date": "2026-10-03",
+      "privacy": "private_archive_not_embedded",
+      "coverage": {
+        "visible_messages": 45,
+        "user_messages": 16,
+        "assistant_messages": 29,
+        "user_text_segments": 47,
+        "user_idea_cards": 86,
+        "unique_function_names": 377,
+        "inherited_function_records": 273,
+        "assistant_origin_function_proposals": 96,
+        "additional_rollup_entries_pending_provenance": 8,
+        "function_mentions": 748,
+        "rnd_directions": 78,
+        "new_rnd_directions": 24,
+        "workflow_specs_design_only": 42,
+        "reference_code_function_definitions_not_product_capabilities": 160,
+        "implementation_milestones": 12,
+        "open_questions": 18
+      },
+      "admission_state": "SOURCE_DISCOVERED_NOT_SEMANTICALLY_DEDUPED_OR_CODE_AUDITED",
+      "admitted_second_batch_candidate_count": 0,
+      "note": "45 visible messages are one saved conversation snapshot, not 45 conversations or a full account export. The 96 proposals are assistant-origin and not independently accepted."
     }
   ],
   "current_links": {
@@ -98,7 +126,10 @@
     "next_candidate_range": "CAND-2001…CAND-4000",
     "create_second_batch_only_after_dedup": true,
     "require_new_source_and_owner_path": true,
-    "do_not_pad_to_target": true
+    "do_not_pad_to_target": true,
+    "discovery_report": "docs/roadmap/KRYPTON_V4_ARCHIVE_FUNCTION_DISCOVERY_2026-12-03.md",
+    "admitted_second_batch_candidates": 0,
+    "discovery_state": "SOURCE_DISCOVERED_AWAITING_SEMANTIC_DEDUP_AND_CODE_OWNER_AUDIT"
   },
   "safety": {
     "production_ready_default_off": true,

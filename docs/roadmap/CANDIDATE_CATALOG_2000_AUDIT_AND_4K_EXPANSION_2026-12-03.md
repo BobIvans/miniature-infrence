@@ -34,7 +34,7 @@ Source in the private user Library: PR_CANDIDATES_2000_RU(1).json
 | Candidate records | 2,000 |
 | Distinct capabilities / function keys | 100 |
 | Slices per capability | 20 |
-| Miniature/OCC target | 88 capabilities / 1,760 records |
+| Historical OCC target | 88 capabilities / 1,760 records (source JSON target repository: scaling-chrome-extensions) |
 | Studious target | 12 capabilities / 240 records |
 | Source-normalized records | 720 |
 | History-linked crosscut proposals | 1,000 |
@@ -185,6 +185,25 @@ An offline context-library artifact from 10 archived source packages contains:
 - 16 workflow-plan objects, 12 historical goals and 36 V7 tasks.
 
 That artifact declares itself private and marks its 485 imported records UNTRUSTED_HISTORICAL_SOURCE. These counts overlap with candidate records and each other. Do not sum them into a single “unique functions” number. Some action definitions include LIVE_EXECUTION effect labels; the catalog is not an authorization source and must never be treated as permission to execute.
+
+## Additional source discovery — Voice AgentOS V4 archive
+
+A separate private archive dated 2026-10-03 was inspected during the 4K discovery pass. Fingerprint and detailed limits are recorded in [KRYPTON_V4_ARCHIVE_FUNCTION_DISCOVERY_2026-12-03.md](KRYPTON_V4_ARCHIVE_FUNCTION_DISCOVERY_2026-12-03.md).
+
+Verified archive inventory:
+- 377 unique function names: 273 inherited legacy records, 96 assistant-origin proposals, and 8 additional roll-up entries whose individual provenance still needs review.
+- 86 normalized user-idea cards; 78 R&D directions (24 added in that archive); 42 workflow specifications; 160 reference-code function definitions; 12 milestones and 18 open questions.
+- The archive contains 45 visible messages (16 user, 29 assistant) from a saved conversation snapshot. This is not 45 conversations and is not an official account export.
+- Exact string-key overlap between the 377 names and the existing 100 CAP/function keys is 0. This is only a lexical comparison; semantic duplicates have **not** been resolved.
+
+Admission rules for this source:
+- The 273 inherited records may enter a second-batch review queue only after source-span and current-owner reconciliation.
+- The 96 assistant-origin proposals are not user-approved requirements. Keep them in a separate suggestion lane unless independently accepted.
+- The 8 roll-up-only entries remain provenance-unknown until source paths are confirmed.
+- The 42 workflows are compositions/specifications, not 42 additional functions; the 160 reference-code definitions are not proof of installed product capabilities.
+- No CAND-2001…CAND-4000 IDs are admitted by this discovery alone. New records remain zero until semantic deduplication, source-span checks, current code/PR review and owner-path confirmation are complete.
+
+**Repository mapping correction:** the raw 2K source JSON stores `target_repository=BobIvans/scaling-chrome-extensions` for 1,760 rows and `BobIvans/studious-pancake` for 240 rows. “Miniature/OCC” is the intended current product-owner grouping, not a verified replacement of every legacy owner path. Preserve the source value and resolve the current owner at the exact repository SHA before task admission.
 
 ## 4K expansion — admission contract for CAND-2001…CAND-4000
 

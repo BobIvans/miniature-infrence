@@ -348,6 +348,9 @@ Private Library sources inspected for this document:
 - `OCC_AGGREGATED_CONTEXT_RU_2026-10-01(1).txt`, `OCC_AGGREGATED_GRAPH_2026-10-01(1).json` and `OCC_AGGREGATED_TASK_GRAPH_2026-10-01(1).mmd`.
 - Selected `OCC`, `LAYA`, `VOICE_AGENTOS` and `STUDIOUS_PANCAKE` dated archives from 2026-10-02 through 2026-10-08. Many are derivative ZIPs or repeated versions; they are not counted as conversations.
 
+- `VOICE_AGENTOS_ALL_IDEAS_FUNCTIONS_MASTER_V4_RU_2026-10-03.zip` — private archive fingerprint SHA-256 `64feaf8f8456ef6645b661bf53f053be836f59b524430d3f1dd2c48869155dae`; 45 visible messages (16 user, 29 assistant) from one saved conversation snapshot, 86 normalized user-idea cards, 377 unique function names (273 inherited legacy records, 96 assistant-origin proposals, 8 roll-up-only entries), 78 R&D directions, 42 design-only workflow specs and 160 reference-code function definitions. The counts are archive inventory, not independent implemented features; function-name overlap against the 100 CAP keys is zero only by exact string, while semantic overlap remains unresolved. Raw chat and archive payloads remain private.
+
+
 Private Library IDs, full private conversation URLs and raw source text are intentionally not embedded here. The exact source files remain in the user's Library, where they can be independently re-opened and reconciled.
 
 ## 12. Safety and status

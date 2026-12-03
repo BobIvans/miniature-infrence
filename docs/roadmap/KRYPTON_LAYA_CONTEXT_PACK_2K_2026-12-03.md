@@ -24,6 +24,10 @@ The private source file PR_CANDIDATES_2000_RU(1).json has SHA-256 73854020dee974
 
 ## Available historical context
 An inspected private Library index contains 485 source-artifact records from 10 archives (460 distinct source paths; extracted text about 3.43 MB). Its contents are marked UNTRUSTED_HISTORICAL_SOURCE, not instructions. Related overlapping catalogs include 228 planned Laya functions, 83 action definitions, 65 workflows, 250 backlog tasks, 16 workflow plans, 12 goals and 36 V7 tasks. Do not add these counts together or treat proposed handlers/workflows as installed.
+
+
+Additional archive discovery (2026-10-03): a private Voice AgentOS V4 snapshot contains 377 unique function names (273 inherited legacy records, 96 assistant-origin proposals, 8 roll-up-only entries), 86 normalized user-idea cards, 78 R&D directions, 42 workflow specifications and 160 reference-code function definitions. These are historical proposals/design artifacts, not installed capabilities. The snapshot contains 45 visible messages from one saved conversation, not 45 conversations or a full account export. See the V4 discovery report in this PR. No new CAND IDs are admitted until semantic dedupe and current owner/code review finish.
+
 A separate history archive has 10 dossier IDs: 8 URL-identified conversation sources, 1 saved fragment, 1 secondary compilation, 19 representations. Full server transcripts were not confirmed; complete account history is NOT available. No raw private chats or personal/financial details belong in public PRs.
 
 ## Canonical decisions
