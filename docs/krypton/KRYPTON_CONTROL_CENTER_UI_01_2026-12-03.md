@@ -86,7 +86,7 @@ A separate visible screen-capture action uses the browser's native display picke
 - Only a user-selected screen/window/tab is captured after a button press.
 - Video only; screen audio is not captured in this slice.
 - The system capture indicator and browser Stop control remain available.
-- The result is downloaded locally as WebM; it is not uploaded or placed in the task ledger.
+- The result is downloaded locally as WebM; it is not uploaded or placed in the task ledger. Recording is capped at 5 minutes or 300 MB.
 
 The Voice panel truthfully reports that streaming RU↔EN translation, TTS dubbing and a live Auto-Tune/VST3 adapter are not connected. The intended speech pipeline is streaming ASR → translation → TTS → timestamp alignment → monitor/separate dubbed track. It must not be described as real-time until buffering, latency, interruption handling and quality are measured end-to-end. Real-time pitch correction belongs in a local DSP/VST3/DAW path, not an LLM callback.
 
@@ -158,7 +158,7 @@ Manual checks:
 4. Verify unavailable GPU and trace metrics remain unavailable.
 5. Select two authorised local audio files; verify A/B plays only one deck and Stop halts it.
 6. Switch to Overlay, confirm, adjust offset/gains and check phase/echo by listening; verify no source upload or raw file persistence.
-7. Close/reopen the page; no audio selection or raw source is retained.
+7. Close/reopen the page; no audio selection or raw source is retained.\n8. Confirm voice and screen capture stop at their size/time bounds and that the browser permission indicators disappear on Stop.
 
 ## Known limitations and non-claims
 
