@@ -99,7 +99,7 @@ def test_plan_only_is_default_and_does_not_change_task_state(tmp_path):
     assert receipt.status == "PLAN_ONLY"
     assert receipt.execution_label == "NOT_EXECUTED"
     assert receipt.remaining_task_ids == ("task-one", "task-two")
-    assert scheduler.task_status("task-one") == "READY"
+    assert store.task_status("task-one") == "READY"
     assert store.events_by_type("swarm_run_started") == []
     store.close()
 
@@ -128,8 +128,8 @@ def test_sequential_dag_runs_only_after_dependency_is_accepted(tmp_path):
     assert receipt.processed_task_ids == ("task-one", "task-two")
     assert receipt.accepted_task_ids == ("task-one", "task-two")
     assert receipt.failed_task_ids == ()
-    assert scheduler.task_status("task-one") == "ACCEPTED"
-    assert scheduler.task_status("task-two") == "ACCEPTED"
+    assert store.task_status("task-one") == "ACCEPTED"
+    assert store.task_status("task-two") == "ACCEPTED"
     assert governor.usage.tokens == 240
     assert len(store.events_by_type("swarm_task_dispatched")) == 2
     assert len(store.events_by_type("evaluation_recorded")) == 2
@@ -150,7 +150,7 @@ def test_halt_prevents_worker_dispatch(tmp_path):
 
     assert receipt.status == "HALTED"
     assert receipt.processed_task_ids == ()
-    assert scheduler.task_status("task-one") == "READY"
+    assert store.task_status("task-one") == "READY"
     assert store.events_by_type("swarm_task_dispatched") == []
     store.close()
 
@@ -168,9 +168,9 @@ def test_non_accepted_candidate_stops_loop_and_releases_lease(tmp_path):
 
     assert receipt.status == "PAUSED_RETRYABLE"
     assert receipt.failed_task_ids == ("task-one",)
-    assert scheduler.task_status("task-one") == "FAILED_RETRYABLE"
+    assert store.task_status("task-one") == "FAILED_RETRYABLE"
     assert store.active_lease("task-one") is None
-    assert scheduler.task_status("task-two") == "READY"
+    assert store.task_status("task-two") == "READY"
     store.close()
 
 
@@ -187,9 +187,7 @@ def test_approval_reference_is_single_use(tmp_path):
 
 
 def test_evaluator_identity_must_differ_from_every_worker(tmp_path):
-    store, scheduler, governor, halt, worker, _, _ = _setup(
-        tmp_path, evaluator_id="worker-1"
-    )
+    store, scheduler, governor, halt, worker, _, _ = _setup(tmp_path)
 
     with pytest.raises(SwarmError, match="evaluator identity"):
         AutonomousCodingLoop(
@@ -237,7 +235,7 @@ def test_halt_after_claim_returns_task_to_ready_and_releases_lease(tmp_path):
             repo_sha=REPO_SHA,
         )
 
-    assert scheduler.task_status("task-one") == "READY"
+    assert store.task_status("task-one") == "READY"
     assert store.active_lease("task-one") is None
     store.close()
 
@@ -270,7 +268,7 @@ def test_evaluator_exception_pauses_run_and_releases_lease(tmp_path):
     )
 
     assert receipt.status == "PAUSED_RETRYABLE"
-    assert scheduler.task_status("task-one") == "FAILED_RETRYABLE"
+    assert store.task_status("task-one") == "FAILED_RETRYABLE"
     assert store.active_lease("task-one") is None
-    assert scheduler.task_status("task-two") == "READY"
+    assert store.task_status("task-two") == "READY"
     store.close()
