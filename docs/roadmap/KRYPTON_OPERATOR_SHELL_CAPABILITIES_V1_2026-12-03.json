@@ -1,0 +1,207 @@
+{
+  "schema_version": "krypton.operator-shell-capabilities.v1",
+  "status": "SPECIFIED_NOT_IMPLEMENTED",
+  "repository": "BobIvans/miniature-infrence",
+  "parent_pull_request": 87,
+  "hardware_target": {
+    "device": "AMD Instinct MI300X",
+    "architecture": "gfx942",
+    "count": 1,
+    "hbm_gb": 192,
+    "qualification": "UNQUALIFIED"
+  },
+  "model_target": {
+    "model_id": "thinkingmachines/Inkling-2-Mini",
+    "primary_runtime_candidate": "Seekr FP8 + ROCm vLLM",
+    "runtime_commit": "391877c0f3",
+    "qualification": "UNQUALIFIED"
+  },
+  "throughput_target": {
+    "metric": "committed_output_tokens_per_hour",
+    "value": 30000000,
+    "derived_tokens_per_second": 8333.3333333333,
+    "qualification": "UNQUALIFIED"
+  },
+  "planning_gpu_hour_usd": 1.99,
+  "interaction_inputs": [
+    "voice_push_to_talk",
+    "typed_text",
+    "explicit_ui_button"
+  ],
+  "pipeline": [
+    "OperatorIntent",
+    "transcript_correction",
+    "deterministic_validation",
+    "capability_permission_gate",
+    "budget_target_expiry_gate",
+    "OperatorPlan_preview",
+    "fresh_user_confirmation_when_required",
+    "canonical_scheduler_or_registered_adapter",
+    "independent_verification",
+    "OperatorReceipt"
+  ],
+  "canonical_owners": {
+    "ui": "Miniature PR #87",
+    "voice_and_task_language": [
+      "Miniature PR #32",
+      "Miniature PR #73",
+      "Miniature PR #74",
+      "Miniature PR #72"
+    ],
+    "desktop_control": "Miniature issue #24",
+    "compute_control": "Miniature issue #79",
+    "task_dag": "Miniature TASK 001 and existing control_plane",
+    "inference_runtime": "Miniature TASK 002 and existing inference/admission + inference/backends",
+    "halt": "existing HaltSupervisor"
+  },
+  "commands": [
+    {
+      "id": "SHOW_HOST_STATUS",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
+    },
+    {
+      "id": "SHOW_GPU_STATUS",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
+    },
+    {
+      "id": "LIST_COMPUTE_NODES",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
+    },
+    {
+      "id": "SHOW_MODEL_STATUS",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
+    },
+    {
+      "id": "LIST_TASKS",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
+    },
+    {
+      "id": "INSPECT_SELECTED_WINDOW",
+      "effect": "read_only",
+      "confirmation": "explicit_window_selection"
+    },
+    {
+      "id": "OPEN_APPROVED_APP",
+      "effect": "bounded_local",
+      "confirmation": "preview"
+    },
+    {
+      "id": "OPEN_APPROVED_URL",
+      "effect": "bounded_local",
+      "confirmation": "preview"
+    },
+    {
+      "id": "SELECT_WINDOW",
+      "effect": "bounded_local",
+      "confirmation": "explicit_target"
+    },
+    {
+      "id": "CLICK_FRESH_TARGET",
+      "effect": "bounded_local",
+      "confirmation": "fresh_frame_and_preview"
+    },
+    {
+      "id": "TYPE_IN_SELECTED_FIELD",
+      "effect": "bounded_local",
+      "confirmation": "explicit_focus_and_preview"
+    },
+    {
+      "id": "PRESS_ALLOWLISTED_KEY",
+      "effect": "bounded_local",
+      "confirmation": "allowlisted_key"
+    },
+    {
+      "id": "PLAN_CODE_TASK",
+      "effect": "propose_only",
+      "confirmation": "none"
+    },
+    {
+      "id": "VALIDATE_CODE_PLAN",
+      "effect": "local_validation",
+      "confirmation": "none"
+    },
+    {
+      "id": "SUBMIT_CODE_TASK",
+      "effect": "queue_write",
+      "confirmation": "fresh_user_confirmation"
+    },
+    {
+      "id": "RUN_ALLOWLISTED_TESTS",
+      "effect": "bounded_local",
+      "confirmation": "approved_task_scope"
+    },
+    {
+      "id": "START_APPROVED_JOB",
+      "effect": "compute_job",
+      "confirmation": "fresh_spend_intent_and_cost_ceiling"
+    },
+    {
+      "id": "PAUSE_JOB",
+      "effect": "compute_job_control",
+      "confirmation": "owner_and_job_scope"
+    },
+    {
+      "id": "RESUME_JOB",
+      "effect": "compute_job_control",
+      "confirmation": "owner_and_job_scope"
+    },
+    {
+      "id": "CANCEL_JOB",
+      "effect": "compute_job_control",
+      "confirmation": "owner_and_job_scope"
+    },
+    {
+      "id": "STOP_ALL_MY_JOBS",
+      "effect": "out_of_band_halt",
+      "confirmation": "explicit_operator_action"
+    }
+  ],
+  "forbidden_capabilities": [
+    "arbitrary_shell_or_powershell",
+    "administrator_or_root",
+    "BIOS_UEFI_firmware_driver_kernel_module_changes",
+    "overclock_undervolt_voltage_fan_curve_or_device_reset",
+    "credential_cookie_password_or_secret_access",
+    "hidden_microphone_or_screen_capture",
+    "keylogging_or_unselected_window_monitoring",
+    "wallet_signing_transaction_submission_borrowing_or_funds_transfer",
+    "payments_purchases_ad_spend_publication_deployment_or_auto_merge"
+  ],
+  "worker_policy": {
+    "initial_active_logical_workers_min": 3,
+    "max": 5,
+    "one_owner_per_task": true,
+    "one_worktree_per_implementation_worker": true,
+    "independent_evaluator_required": true,
+    "single_inference_admission_authority": true
+  },
+  "gates": [
+    "SPECIFIED",
+    "CODE_IMPLEMENTED",
+    "OFFLINE_TESTED",
+    "WINDOWS_HOST_QUALIFIED",
+    "MI300X_RUNTIME_QUALIFIED",
+    "30M_OUTPUT_TARGET_QUALIFIED"
+  ],
+  "acceptance_summary": [
+    "Voice/text/button parity for equivalent typed intents",
+    "Transcript correction and ambiguity preview-only",
+    "Prompt injection cannot grant permissions",
+    "Target/session isolation and stale-frame rejection",
+    "Exact-SHA code task admission with approved paths and budget",
+    "Paid GPU job denied without fresh spend grant and known price",
+    "Idempotent stop/cancel and durable out-of-band halt",
+    "All CI and tests use mocks; no device or GPU operation"
+  ],
+  "safety_flags": {
+    "live_enabled": false,
+    "sign_enabled": false,
+    "send_enabled": false,
+    "execution_authority": "NONE"
+  }
+}
