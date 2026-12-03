@@ -14,17 +14,25 @@ from inference_factory.contracts.budget import BudgetEnvelope
 
 
 class BudgetExceeded(Exception):
-    def __init__(self, scope: str, dimension: str, requested: object, limit: object) -> None:
+    def __init__(
+        self, scope: str, dimension: str, requested: object, limit: object
+    ) -> None:
         self.scope = scope
         self.dimension = dimension
         super().__init__(
-            f"budget exceeded at {scope}: {dimension} requested={requested} limit={limit}"
+            f"budget exceeded at {scope}: {dimension} "
+            f"requested={requested} limit={limit}"
         )
 
 
 class ChildBudgetExceedsParent(BudgetExceeded):
     def __init__(self, child_scope: str, parent_scope: str) -> None:
-        super().__init__(child_scope, "envelope", "child", f"exceeds parent {parent_scope}")
+        super().__init__(
+            child_scope,
+            "envelope",
+            "child",
+            f"exceeds parent {parent_scope}",
+        )
 
 
 @dataclass
