@@ -152,6 +152,14 @@ At $1.99/GPU-hour, achieving 30M committed output tokens/hour would imply about 
 
 Reuse TASK 002's pinned research plan. Seekr FP8 + ROCm vLLM (commit 391877c0f3) is the first baseline candidate; it is locally UNQUALIFIED until reproduced on the exact Mini/gfx942/one-card path. Radiance IQ4R-V4 + DFlash2 and SGLang are sequential challengers; llama.cpp/ROCmFPX is the fallback/correctness reference. Run one engine per experiment, not several concurrently. Do not infer MI300X support from an MI350X/MI355X recipe or an Inkling-2-Small result.
 
+### Real-time runtime portfolio
+
+Coding, typed-text and voice requests use the same runtime portfolio router. Independent agents may optimize vLLM/AITER, SGLang/ROCm, Radiance+DFlash2 and llama.cpp/ROCmFPX in parallel worktrees. On one MI300X, only one runtime may hold the serving/benchmark lease; GPU comparisons are serialized.
+
+The router selects by task class from fresh, independently verified scorecards bound to exact model, hardware and workload fingerprints. The default objective is accepted coding work per dollar, subject to quality, latency, health and HBM gates. Code-output-per-dollar is unavailable until exact code-token attribution is implemented; the router must reject that objective when its counter is missing.
+
+The router can recommend a different engine immediately, but the supervisor must not launch it while active streams remain. It returns DISPATCH_ACTIVE, DISPATCH_ACTIVE_AND_DRAIN_FOR_BEST, WAIT_FOR_DRAIN or SWITCH_PROFILE_WHEN_IDLE. Profile start/stop, health checks and warmup are a separate controlled lifecycle. Unqualified engines cannot receive normal coding tasks; experimental profiles require a verified operator canary approval.
+
 The Operator Shell consumes a model through the existing OpenAI-compatible inference backend and profile registry. It does not install ROCm, download model weights, rent a GPU or patch serving kernels. Those operations belong to TASK 002 and require separate explicit resource approval.
 
 ### Quality gate
