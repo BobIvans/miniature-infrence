@@ -67,10 +67,15 @@ class MockWorker:
         if self.crash_during_write:
             raise WorkerError(f"mock crash during artifact write on {task.task_id}")
 
-        # Charge budget (hard enforcement happens in the governor).
+        # The task envelope tightens the worker envelope; both still
+        # propagate usage into the parent goal governor.
+        task_governor = self.governor.child_bounded(
+            f"{task.task_id}:{lease.fencing_token}",
+            task.budget,
+        )
         tokens = 120
         try:
-            self.governor.charge(tokens=tokens, tool_calls=1, model_calls=1)
+            task_governor.charge(tokens=tokens, tool_calls=1, model_calls=1)
         except BudgetExceeded:
             raise WorkerError(f"budget exhausted for {self.worker_id}") from None
 
