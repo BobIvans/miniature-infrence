@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Laya Music Capture</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; width: 320px; margin: 0; padding: 14px; color: #172033; }
+    h1 { font-size: 17px; margin: 0 0 8px; }
+    p { line-height: 1.4; color: #475569; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; padding: 8px; }
+    button { padding: 9px 12px; margin: 12px 6px 0 0; cursor: pointer; }
+    #status { padding: 8px; background: #f1f5f9; border-radius: 6px; min-height: 34px; white-space: pre-wrap; }
+    .note { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Laya · Selected-tab music</h1>
+  <p>Capture only the active tab after clicking Start. Tab playback stays audible. Microphone capture is separate.</p>
+  <label for="server">Local Laya URL</label>
+  <input id="server" value="http://127.0.0.1:8765" spellcheck="false">
+  <label for="token">Pairing token from Laya Desk console</label>
+  <input id="token" type="password" autocomplete="off" spellcheck="false">
+  <div>
+    <button id="save">Save settings</button>
+    <button id="start">Start this tab</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <p id="status" role="status">Capture stopped.</p>
+  <p class="note">No cookies, browsing history, page contents, or microphone access. Raw tab audio is sent only to loopback Laya and is not retained.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
