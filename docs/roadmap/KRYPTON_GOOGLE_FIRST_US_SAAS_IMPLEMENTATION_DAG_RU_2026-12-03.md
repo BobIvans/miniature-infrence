@@ -1029,3 +1029,41 @@ Any optional peer compute or network sharing requires a separate explicit opt-in
 - Chrome activeTab permission list: https://developer.chrome.com/docs/extensions/reference/permissions-list
 
 **Status:** this is a freemium product proposal and safety contract, not an available 5 GB mobile offer or unlimited compute entitlement. No provider quota has been pooled, no cookies/residential IPs collected, no media/service was accessed and no provider spend or ad campaign activated.
+
+
+---
+
+## 25. Repo → Agent Swarm как продаваемый Krypton SaaS внутри ChatGPT
+
+**Owner issue:** https://github.com/BobIvans/miniature-infrence/issues/56  
+**Integration contract:** docs/architecture/KRYPTON_REPO_TO_SWARM_CHATGPT_APP_RU_2026-12-03.md  
+**Studious RepoIntel producer candidate:** https://github.com/BobIvans/studious-pancake/pull/723 (Draft/unmerged)
+
+Krypton предлагает владельцу подключить **свой** GitHub repo, сформулировать цель в ChatGPT/Laya/web app и получить bounded coding swarm, который работает в изолированных worktrees, проверяет patch независимо и открывает Draft PR.
+
+### Архитектура
+- Miniature #36 / Task 001 владеет единственным Goal/Task DAG, scheduler, claims/leases/fencing, worker lifecycle, ChangeIntent, evaluator, integration queue and budgets.
+- Miniature #25 остаётся единственной долговременной памятью и context retrieval.
+- Studious остаётся источником RepoIntel snapshots, graph, symbols/imports/SCC, coverage and context capsules; Miniature использует только read-only adapter.
+- ChatGPT app создаётся через OpenAI Apps SDK + MCP; tools вызывают существующий Krypton backend, не собственный scheduler.
+- GitHub repo connection — только выбранные владельцем репозитории и минимальные permissions. Default read-only; branch/Draft PR rights включаются отдельным grant; merge permission не запрашивается.
+- Каждая implementation task — отдельный worktree/branch, exact base SHA and scoped ChangeIntent. Shared paths serialize.
+- Стартовый swarm — 3 активные роли: coordinator/planner, implementation, independent evaluator. Больше workers только при доказанной эффективности и inference capacity.
+- Два или несколько ChatGPT conversations могут явно отправлять отдельные задачи в один Krypton project; backend координирует только отправленные records. Не обещать скрытое чтение всех приватных чатов.
+- ChatGPT history import выполняется через user-selected export; no cookie/session scraping.
+- Коммерческие планы/usage metering идут через #22/#31. Цены не установлены; не обещать unlimited tokens.
+
+### Cross-repo dependency
+Studious PR #723 — текущий кандидат на read-only SHA-bound RepoIntel exporter с observed head 577038d63bfe2b015ab680b686f921bf9d77051f. Он Draft/unmerged и не считается принятой dependency до собственной CI/review/integration. Один GitHub PR не может менять/сливать оба repo; Miniature umbrella/consumer и Studious producer имеют отдельные PR/CI/merge authority.
+
+### Product acceptance
+- GitHub App mock ограничивает доступ только выбранным repository.
+- Repo snapshot и каждый context capsule привязаны к exact source/producer SHA и hash.
+- Две ChatGPT MCP sessions могут submit independent tasks в общий project DAG; file conflicts обнаруживаются и сериализуются.
+- 3 workers получают отдельные worktrees, budgets and leases.
+- Stale/missing Studious capsule, stale lease, out-of-scope diff or quota/price unknown fail closed.
+- Independent evaluator не может одобрить собственный patch.
+- Owner может revoke repo grant, cancel tasks and delete workspace artifacts.
+- Default output is Draft PR; no automatic main writes, merge or production deployment.
+
+**Статус:** architecture/integration contract only; no GitHub App, ChatGPT App, repo clone or runtime swarm is implemented by this document.
