@@ -129,6 +129,11 @@ def _content_to_text(value: Any) -> str:
 
 
 def _message_role(node: dict[str, Any]) -> str:
+    nested_message = node.get("message")
+    if isinstance(nested_message, dict):
+        nested_role = _message_role(nested_message)
+        if nested_role != "unknown":
+            return nested_role
     author = node.get("author")
     if isinstance(author, dict):
         role = author.get("role") or author.get("name")
