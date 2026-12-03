@@ -69,6 +69,40 @@ The first Music Studio slice is a local-only two-file preview for user-selected 
 
 There is no general guarantee that a remix can be “twice the studio quality”. Quality must be evaluated against the reference source, source degradation, model artefacts and independent listening tests. Low latency is a measured property of the device, browser, audio interface, buffer size and DSP chain; zero latency is not promised.
 
+
+## Podcast Voice Booth and creator platform surfaces
+
+The Chrome UI includes a local Podcast Voice Booth:
+
+- Microphone permission is requested only after the user presses Start.
+- A single Web Audio monitor path routes the selected mic to the browser's default output; the user is instructed to select headphones and disable hardware Direct Monitor to avoid hearing the same input twice.
+- Mic gain is controlled in one GainNode. No second parallel monitor route is created by the page.
+- A separate explicit Record action uses MediaRecorder on the same mic stream; the take remains in browser memory until the user downloads it.
+- Stop turns off the capture tracks and monitor graph. No background or always-on recording is used.
+- Browser-reported playback latency is not round-trip latency. This is not a certified zero-latency podcast rig; Windows audio interface/driver/DAW qualification remains necessary.
+
+A separate visible screen-capture action uses the browser's native display picker:
+
+- Only a user-selected screen/window/tab is captured after a button press.
+- Video only; screen audio is not captured in this slice.
+- The system capture indicator and browser Stop control remain available.
+- The result is downloaded locally as WebM; it is not uploaded or placed in the task ledger.
+
+The Voice panel truthfully reports that streaming RU↔EN translation, TTS dubbing and a live Auto-Tune/VST3 adapter are not connected. The intended speech pipeline is streaming ASR → translation → TTS → timestamp alignment → monitor/separate dubbed track. It must not be described as real-time until buffering, latency, interruption handling and quality are measured end-to-end. Real-time pitch correction belongs in a local DSP/VST3/DAW path, not an LLM callback.
+
+The Creator Platform view adds two local manifest tools:
+
+- Playlist builder hashes user-selected audio files and exports an M3U manifest containing filenames and source digests. It does not copy files, scrape streaming services or rehost music.
+- Video creator selects one local source video, reads metadata and SHA-256, then exports a `krypton.creator-draft.v1` JSON manifest. It records `DRAFT_ONLY`, AI transforms as `NOT_RUN`, and publishing as `NOT_PUBLISHED`.
+- Both exports require a checkbox where the user asserts rights/authorization. This is a user declaration, not independent legal verification.
+- No AI-generated audio, stem separation, pitch correction, translation, subtitles, crop/render, public feed, social graph, monetization, upload or publishing is implemented.
+
+The long-term creator platform can compete on a focused workflow—original/licensed music, versions, playlists, localized clips, creator agents, analytics and export—before attempting a full TikTok-scale social network, recommendation engine, moderation stack and distribution platform.
+
+## AMD / NVIDIA operator boundary
+
+The Compute view displays AMD ROCm and NVIDIA CUDA as separate adapter-readiness rows. Both remain `Not connected` until a real node-discovery/attestation adapter and a pinned runtime are verified. No driver installation, BIOS/firmware, overclock, reset, kernel module, arbitrary shell or cross-tenant device control is exposed. Use the existing compute scheduler and issue #79; voice is intent input, not authorization.
+
 ## Coding swarm boundary
 
 The page may inspect the existing function index and task ledger. It cannot dynamically import or invoke a repository function. An agent action must still be represented as a typed task with:
