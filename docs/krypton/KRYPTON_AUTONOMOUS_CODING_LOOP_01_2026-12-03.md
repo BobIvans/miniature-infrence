@@ -26,6 +26,14 @@ The existing single-task runtime now:
 - retains the lease on a worker crash so expiry/recovery can advance the fencing token;
 - continues to rely on the scheduler's fenced submit and independent evaluation transitions.
 
+## Hierarchical task-budget enforcement
+
+- A task governor is the intersection of the requested task envelope and the parent worker/goal envelope.
+- The effective child limit is the stricter value for each token, output, tool-call, model-call, runtime, fan-out, depth and cost dimension.
+- Task usage propagates into the worker and goal governors. A task cannot widen a parent limit.
+- Reserved goal tokens are not passed into the task child envelope.
+- The Hermes adapter still records and charges its measured session after the model run; this is accounting/admission evidence, not a provider-side streaming kill switch.
+
 ## Explicit non-claims and remaining gates
 
 This is an orchestration layer, not proof of an unattended production coding agent.
