@@ -27,6 +27,7 @@ dev = [
 
 [project.scripts]
 infctl = "inference_factory.cli.main:main"
+krypton-chrome-history = "inference_factory.laya.chrome_history:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
