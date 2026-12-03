@@ -193,12 +193,12 @@ def _setup(
 
 def test_evaluator_handles_new_file_patch_within_owned_paths(tmp_path):
     new_file_patch = (
-        "diff --git a/src/new_module.py b/src/new_module.py\\n"
-        "new file mode 100644\\n"
-        "--- /dev/null\\n"
-        "+++ b/src/new_module.py\\n"
-        "@@ -0,0 +1 @@\\n"
-        "+VALUE = 2\\n"
+        "diff --git a/src/new_module.py b/src/new_module.py\n"
+        "new file mode 100644\n"
+        "--- /dev/null\n"
+        "+++ b/src/new_module.py\n"
+        "@@ -0,0 +1 @@\n"
+        "+VALUE = 2\n"
     ).encode("utf-8")
     _, sha, store, task, patch_id, _, evaluator = _setup(
         tmp_path,
