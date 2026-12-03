@@ -14,6 +14,13 @@ from inference_factory.inference.profiles.registry import (
     get_profile,
     list_profiles,
 )
+from inference_factory.inference.profiles.router import (
+    RuntimePortfolioRouter,
+    RuntimeRouteDecision,
+    RuntimeRouteRequest,
+    RuntimeScorecard,
+)
+
 from inference_factory.inference.profiles.renderer import (
     render_command,
     render_config_json,
