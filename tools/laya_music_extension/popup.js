@@ -66,7 +66,7 @@ $("start").addEventListener("click", async () => {
         justification: "Capture audio from the user-selected active tab after an explicit Start click."
       });
     }
-    await chrome.runtime.sendMessage({
+    const acknowledgement = await chrome.runtime.sendMessage({
       target: "offscreen",
       type: "start",
       streamId,
@@ -76,6 +76,9 @@ $("start").addEventListener("click", async () => {
       sourceTitle: tab.title || "",
       sessionId: crypto.randomUUID()
     });
+    if (!acknowledgement?.ok) {
+      throw new Error(acknowledgement?.error || "Offscreen capture did not start.");
+    }
     $("start").disabled = true;
     $("stop").disabled = false;
     await chrome.storage.local.set({
@@ -90,7 +93,10 @@ $("start").addEventListener("click", async () => {
 
 $("stop").addEventListener("click", async () => {
   try {
-    await chrome.runtime.sendMessage({target: "offscreen", type: "stop"});
+    const acknowledgement = await chrome.runtime.sendMessage({target: "offscreen", type: "stop"});
+    if (!acknowledgement?.ok) {
+      throw new Error(acknowledgement?.error || "Offscreen capture did not stop cleanly.");
+    }
     if (await chrome.offscreen.hasDocument()) await chrome.offscreen.closeDocument();
     $("start").disabled = false;
     $("stop").disabled = true;
