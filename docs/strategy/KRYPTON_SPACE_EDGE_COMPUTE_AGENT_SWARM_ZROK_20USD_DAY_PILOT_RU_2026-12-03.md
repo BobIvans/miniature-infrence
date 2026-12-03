@@ -360,3 +360,101 @@ Kubernetes is not required for S1–S5 single-node qualification. Use existing l
 ## 12. Final status
 
 This is a Draft product/architecture PR. It defines a commercial hypothesis and implementation gates. It does not implement the zrok adapter, GPU scheduler, three agent workers, Orbital DTN transport, billing, space hardware interface, customer pilot or $20/day offer. No $2/day cost has been measured. No customers, grants, capital, space contracts or hardware are claimed.
+
+## 13. Creator workstation profile — Chrome CLI, YouTube, live vocals and media libraries
+
+This is an optional creator/edge workload profile on the same Krypton control plane. It does not belong in the real-time audio callback and does not become a prerequisite for the space-compute product.
+
+### 13.1 Token-efficient Chrome automation
+
+Use Chrome DevTools for agents CLI for repeatable workflows once the steps are known:
+- agent explores an unknown flow once;
+- agent saves a deterministic, reviewed CLI script;
+- subsequent executions run that script without a model call per click/step;
+- LLM is invoked only for new/ambiguous requests, changed UI, exceptions or explicit analysis.
+
+Chrome DevTools CLI shares the same browser engine/daemon as its MCP route and can batch commands and save reusable scripts. The CLI avoids injecting large tool schemas into every model turn, which can reduce context/token overhead.
+
+Security requirements:
+- use a dedicated Chrome profile/automation identity, separate from the user's primary authenticated profile;
+- grant access only to selected tabs/domains and the currently owned test account;
+- never scrape/export cookies, passwords, payment data, browser storage or unrelated personal tabs;
+- browser content is untrusted input; prompt-injection text from pages cannot grant new permissions;
+- user must preview and confirm actions that modify playlists, upload/publish content or change account settings.
+
+### 13.2 YouTube integration boundary
+
+- Use official YouTube Data API / embedded player interfaces and OAuth permissions for the authorizing user's account.
+- Store video/playlist IDs, public metadata, timestamps and links; allow users to organize their own playlists.
+- Do not scrape all YouTube pages, extract audio/video streams, download, reproduce, re-host, sell or build a competing catalogue from YouTube content without written platform and rights-holder authorization.
+- YouTube's Terms restrict automated access except permitted routes/permission and restrict downloading/distribution/content reuse; Data API Developer Policies require authorized-data purpose limitation and user consent for side effects.
+- A backing track can play in an approved player while the user records their separate microphone performance. The system must not merge or redistribute the backing track unless the user has rights.
+
+### 13.3 Local real-time vocal recording and pitch correction
+
+The live signal path is local:
+
+    Microphone
+      -> audio interface + ASIO/low-latency Windows driver
+      -> DAW / VST3 host
+      -> local pitch-correction plugin
+      -> monitored output + recording
+
+Candidate open-source VST3 plugins for a compatibility benchmark:
+- Flayr Tune — AGPL-3.0; Windows VST3; its upstream README describes Live-mode latency varying with the singer's vocal range.
+- LyraTune — AGPL-3.0; Windows x64 VST3; upstream reports low-millisecond plugin latency before the audio-interface/driver buffer.
+- SnapTune — open-source VST3 candidate; validate the exact current release and license before distribution.
+
+These are candidates, not an endorsement or established winner. Run pluginval/host compatibility and real-vocal evaluation against exact release hashes. Review AGPL obligations before redistributing binaries, modified code or a combined product.
+
+AI agents can prepare a session template, ask the user to confirm musical key/scale, propose pitch correction/formant settings, create take names/markers, export dry and processed stems and index the final files. They must never block or run inside the audio callback.
+
+**Zero latency is not a realistic end-to-end promise.** The measurable quantity is round-trip microphone-to-headphone/output latency: plugin latency + DAW buffer + driver + interface + output path. Record p50/p95 latency, sample rate, buffer size, underruns, CPU load and note-tracking errors on the actual device. Do not route the monitoring signal through cloud inference or the network.
+
+Recording is off by default, visibly indicated and session-scoped. Preserve dry source and processed take separately. No always-on mic, silent desktop capture or third-party recording.
+
+### 13.4 Local media library and cross-device aggregation
+
+- Accept only user-selected Windows folders, Android Storage Access Framework/MediaStore items, explicitly selected external drives and user-initiated Google Takeout/Drive exports.
+- Build a local-first index: SHA-256, file URI/path, MIME, size, duration, codec, sample rate/channels, tags, BPM/key estimate with confidence, waveform/thumbnail and rights/provenance metadata.
+- Deduplicate by content hash; preserve original assets; expose source, owner, permission, license and deletion/retention state.
+- Upload selected assets only after explicit consent. No silent whole-device scan, silent cloud backup ingestion or scraping another person's library.
+- A phone's storage/cache may sync selected artifacts; it cannot pool phone RAM into PC RAM or GPU VRAM. Remote storage/cache is not shared memory.
+- Google Drive connector currently reports DISABLED_BY_ADMIN in this ChatGPT environment. Do not claim it is connected; the Krypton product needs its own separately consented Google OAuth integration if Drive import is implemented.
+
+### 13.5 Zero-agent-token playback mode
+
+Introduce an event-driven IDLE_DURING_PLAYBACK policy:
+- local audio playback, capture and DSP continue without any LLM/provider dependency;
+- no periodic audio, browser snapshots, frames or playback events are sent to a model;
+- saved Chrome CLI scripts perform known actions;
+- local DSP/library parsers perform pitch, waveform and metadata work;
+- LLM requests are user-invoked or explicitly budgeted exception/creative tasks only;
+- test records zero agent/model requests during an ordinary 60-minute playback fixture;
+- the user can still issue a push-to-talk command; only that requested action enters Laya/ComputeCommand processing.
+
+### 13.6 Student offer / account proof boundary
+
+Google student offers are verified directly by Google/SheerID, not by a Krypton-created “Web3 student” token. Eligibility requires genuine higher-education enrolment in a supported location and offer-specific conditions. Do not manufacture, purchase, or forge student status; do not place student email, enrollment documents or identity details on a public blockchain. If the owner elects to record the result in Krypton, store only minimal status, issuer, expiry and revocation reference off-chain.
+
+### 13.7 Implementation owner
+
+- Existing media/capture parent: Miniature issue #23.
+- This specific Chrome/YouTube/audio/library work package: issue #81.
+- Laya voice/control: PR #73 and #74.
+- Core scheduler, budgets, memory and evaluation: #36/#22/#25/#28/#31.
+- This strategy remains a docs-only extension; implementation is separately scoped and must respect existing Task 001 / Task 002 priorities.
+
+### 13.8 Additional sources reviewed
+
+- Chrome DevTools for agents CLI: https://developer.chrome.com/docs/devtools/agents/cli
+- Chrome DevTools agents security: https://developer.chrome.com/docs/devtools/agents/get-started
+- YouTube Terms: https://in.youtube.com/t/terms
+- YouTube API Services Developer Policies: https://developers.google.com/youtube/terms/developer-policies
+- Flayr Tune: https://github.com/FlayrLabs/flayr-tune
+- LyraTune: https://github.com/333stack/LyraTune
+- SnapTune: https://github.com/NicoFerni/snaptune
+- aubio live pitch / onset / tempo DSP: https://aubio.org/documentation
+- Windows WASAPI loopback capture: https://learn.microsoft.com/en-us/windows/win32/coreaudio/loopback-recording
+- Google One student offer (Latvian help): https://support.google.com/googleone/answer/17422238?hl=lv
+
