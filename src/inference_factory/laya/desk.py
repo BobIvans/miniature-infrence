@@ -82,6 +82,25 @@ class LayaError(ValueError):
     """Invalid or unsafe Laya input."""
 
 
+def voice_filename_for_content_type(content_type: str) -> str:
+    """Return a real container extension for the uploaded audio MIME type."""
+    normalized = content_type.split(";", 1)[0].strip().lower()
+    extensions = {
+        "audio/webm": ".webm",
+        "audio/wav": ".wav",
+        "audio/x-wav": ".wav",
+        "audio/mpeg": ".mp3",
+        "audio/ogg": ".ogg",
+        "audio/mp4": ".m4a",
+        "audio/flac": ".flac",
+        "audio/aac": ".aac",
+    }
+    extension = extensions.get(normalized)
+    if extension is None:
+        raise LayaError(f"unsupported audio content type: {normalized or '(empty)'}")
+    return f"voice{extension}"
+
+
 class _RejectLocalRedirect(HTTPRedirectHandler):
     handler_order = 1
 
@@ -1083,21 +1102,22 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 length = int(self.headers.get("Content-Length", "0"))
                 if length < 1 or length > MAX_AUDIO_BYTES:
                     raise LayaError("audio must be 1 byte..20 MB")
-                content_type = self.headers.get("Content-Type", "audio/webm").split(";")[0]
-                if not content_type.startswith("audio/") and content_type not in {"video/webm", "application/octet-stream"}:
+                content_type = self.headers.get("Content-Type", "audio/webm").split(";")[0].strip().lower()
+                if not content_type.startswith("audio/"):
                     raise LayaError("unsupported audio content type")
+                filename = voice_filename_for_content_type(content_type)
                 audio = self.rfile.read(length)
                 asr_result = _transcribe_local(
                     self.server.stt_url,
                     self.server.stt_model,
                     audio,
                     content_type,
-                    filename="voice.webm",
+                    filename=filename,
                     language=self.server.media_language,
                 )
                 transcript = asr_result.get("text")
                 document = transcript_from_asr(
-                    filename="voice.webm",
+                    filename=filename,
                     source_bytes=audio,
                     asr_result=asr_result,
                     extractor_revision=self.server.stt_model,
