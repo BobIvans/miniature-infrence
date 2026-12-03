@@ -154,6 +154,8 @@ class DockerSandboxEvaluator:
                 base_sha=candidate_commit,
                 patch_bytes=patch_bytes,
                 owned_paths=task.owned_paths,
+                command_kind=command_kind,
+                command_args=command_args,
             )
             candidate_sha = self._commit_candidate(candidate_root, attempt_id)
             output, exit_code, policy_status = self._run_container(
@@ -349,6 +351,8 @@ class DockerSandboxEvaluator:
         base_sha: str,
         patch_bytes: bytes,
         owned_paths: tuple[str, ...],
+        command_kind: str,
+        command_args: tuple[str, ...],
     ) -> None:
         source_root = self.repo_root
         if source_root.is_symlink():
@@ -413,6 +417,39 @@ class DockerSandboxEvaluator:
                     )
             if current.exists() and not current.resolve().is_relative_to(candidate_root):
                 raise EvaluatorError(f"candidate patch escapes the checkout: {path}")
+
+    @staticmethod
+    def _validate_acceptance_targets(
+        candidate_root: Path,
+        *,
+        command_kind: str,
+        command_args: tuple[str, ...],
+    ) -> None:
+        if command_kind == "compileall":
+            targets = ("src", "tests")
+        else:
+            targets = tuple(item for item in command_args if not item.startswith("-"))
+        if not targets:
+            raise EvaluatorError("acceptance command has no immutable test target")
+        for target in targets:
+            path = PurePosixPath(target)
+            if path.is_absolute() or any(
+                part in {"", ".", ".."} for part in path.parts
+            ):
+                raise EvaluatorError("acceptance target is not a canonical relative path")
+            if path.parts[0] != "tests" and command_kind == "pytest":
+                raise EvaluatorError("pytest targets must remain under tests/")
+            current = candidate_root
+            for part in path.parts:
+                current = current / part
+                if current.is_symlink():
+                    raise EvaluatorError("acceptance target traverses a symlink")
+            if not current.exists():
+                raise EvaluatorError(
+                    f"acceptance target is not present at the immutable base SHA: {target}"
+                )
+            if not current.resolve().is_relative_to(candidate_root):
+                raise EvaluatorError("acceptance target escapes the candidate checkout")
 
     def _commit_candidate(self, candidate_root: Path, attempt_id: str) -> str:
         if not _SAFE_TASK_ID.fullmatch(attempt_id):
@@ -529,9 +566,23 @@ class DockerSandboxEvaluator:
             "--workdir", "/workspace",
             "--entrypoint", "python",
             self.config.image_ref,
-            "-m",
-            "pytest" if command_kind == "pytest" else "compileall",
-            *command_args,
+            *(
+                [
+                    "-I",
+                    "-c",
+                    "import sys, pytest; sys.path.insert(0, '/workspace'); "
+                    "raise SystemExit(pytest.main(sys.argv[1:]))",
+                    *command_args,
+                ]
+                if command_kind == "pytest"
+                else [
+                    "-I",
+                    "-c",
+                    "import compileall; ok = compileall.compile_dir('src', quiet=1) "
+                    "and compileall.compile_dir('tests', quiet=1); "
+                    "raise SystemExit(0 if ok else 1)",
+                ]
+            ),
         ]
         started = time.monotonic()
         try:
@@ -670,6 +721,24 @@ def _safe_repo_path(value: str) -> str:
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise EvaluatorError("task contains an unsafe owned path")
     return value.rstrip("/")
+
+
+def _is_evaluator_protected(path: str) -> bool:
+    parts = PurePosixPath(path).parts
+    protected_names = {
+        "conftest.py",
+        "pytest.ini",
+        "pyproject.toml",
+        "tox.ini",
+        "setup.cfg",
+        "sitecustomize.py",
+        "usercustomize.py",
+    }
+    return (
+        path == "tests"
+        or path.startswith("tests/")
+        or any(part in protected_names for part in parts)
+    )
 
 
 def _in_scope(path: str, scope: str) -> bool:
