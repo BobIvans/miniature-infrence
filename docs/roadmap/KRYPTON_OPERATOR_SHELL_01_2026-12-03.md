@@ -142,7 +142,7 @@ STOP_ALL_MY_JOBS routes to the existing out-of-band halt/revocation authority, n
 
 - Model: thinkingmachines/Inkling-2-Mini; exact immutable model revision and weight hashes required.
 - Hardware: one physical AMD Instinct MI300X, gfx942, 192 GB HBM.
-- Stretch throughput target: **30,000,000 committed output tokens/hour = 8,333.33 sustained committed output tokens/second**.
+- Existing campaign stretch metric: **30,000,000 committed output tokens/hour = 8,333.33 sustained committed output tokens/second**. Per the canonical benchmark contract, this total includes committed code and visible reasoning; `code_output_tokens` is a separately reported subset. Do not describe 30M total output as 30M code-only tokens. A 30M code-only/hour goal would be a stricter separate metric and must be measured explicitly.
 - Planning price: **$1.99 per GPU-hour**, supplied as the user's target rate; actual provider, region, in-stock state, billing unit, VAT, startup, storage, network and idle charges must be checked at approval time.
 - The throughput target is UNQUALIFIED and is not a forecast or Definition of Done.
 
