@@ -11,6 +11,8 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
+import secrets
 import re
 import shutil
 import subprocess
@@ -49,6 +51,10 @@ from inference_factory.laya.music import (
     SongDraftRequest,
     generate_original_song_draft,
 )
+from inference_factory.laya.music_history import (
+    MusicHistoryError,
+    identify_music_sample,
+)
 from inference_factory.laya.media import (
     SUPPORTED_MEDIA_SUFFIXES,
     TranscriptDocument,
@@ -64,6 +70,8 @@ MAX_JSON_BYTES = 1_000_000
 MAX_AUDIO_BYTES = 20 * 1024 * 1024
 MAX_MEDIA_BYTES = 200 * 1024 * 1024
 MAX_MEDIA_AUDIO_BYTES = 80 * 1024 * 1024
+MAX_MUSIC_SAMPLE_BYTES = 5 * 1024 * 1024
+_EXTENSION_ORIGIN_RE = re.compile(r"^chrome-extension://[a-p]{32}$")
 SAFE_WRITE_ROOTS = ("src/", "tests/", "docs/", "tools/")
 PROTECTED_PREFIXES = (
     ".git/", ".github/workflows/", ".env", "secrets/", "credentials/",
@@ -605,6 +613,9 @@ class LayaDeskServer(ThreadingHTTPServer):
         media_language: str,
         ffmpeg: str,
         allow_submit: bool,
+        music_capture_token: str | None = None,
+        acoustid_api_key: str | None = None,
+        fpcalc: str = "fpcalc",
     ) -> None:
         if host not in LOCAL_HOSTS:
             raise LayaError("Laya Desk may bind only to localhost/127.0.0.1/::1")
@@ -626,6 +637,9 @@ class LayaDeskServer(ThreadingHTTPServer):
         self.stt_model = stt_model
         self.media_language = media_language
         self.ffmpeg = ffmpeg
+        self.music_capture_token = music_capture_token or secrets.token_urlsafe(32)
+        self.acoustid_api_key = acoustid_api_key
+        self.fpcalc = fpcalc
         self.allow_submit = False
         self.submit_disabled_reason = "queue state has not been refreshed"
         self.refresh_workspace_state()
@@ -692,6 +706,10 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        origin = self.headers.get("Origin", "")
+        if _EXTENSION_ORIGIN_RE.fullmatch(origin):
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
         self.end_headers()
         self.wfile.write(data)
 
@@ -710,6 +728,37 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             and parsed.port == self.server.server_address[1]
         )
 
+    def _music_request_allowed(self) -> bool:
+        origin = self.headers.get("Origin", "")
+        origin_ok = not origin or self._same_origin() or bool(
+            _EXTENSION_ORIGIN_RE.fullmatch(origin)
+        )
+        supplied = self.headers.get("X-Laya-Capture-Token", "")
+        expected = self.server.music_capture_token
+        return origin_ok and secrets.compare_digest(supplied, expected)
+
+    def do_OPTIONS(self) -> None:
+        if not self._local_origin():
+            self._send_json(403, {"error": "local Host header required"})
+            return
+        origin = self.headers.get("Origin", "")
+        path = urllib.parse.urlparse(self.path).path
+        if path not in {"/api/music/identify", "/api/music/history"} or not _EXTENSION_ORIGIN_RE.fullmatch(origin):
+            self._send_json(403, {"error": "approved Chrome extension origin required"})
+            return
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", origin)
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header(
+            "Access-Control-Allow-Headers",
+            "Content-Type, X-Laya-Capture-Token, X-Laya-Source-Url, "
+            "X-Laya-Source-Title, X-Laya-Session-ID, X-Laya-Clip-Index",
+        )
+        self.send_header("Access-Control-Max-Age", "300")
+        self.send_header("Vary", "Origin")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def _read_json(self) -> dict[str, Any]:
         if self.headers.get_content_type() != "application/json":
             raise LayaError("JSON API endpoints require Content-Type: application/json")
@@ -726,6 +775,19 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             self._send_json(403, {"error": "local Host header required"})
             return
         path = urllib.parse.urlparse(self.path).path
+        if path == "/api/music/history":
+            if not self._music_request_allowed():
+                self._send_json(403, {"error": "valid local music-capture token required"})
+                return
+            events = self.server.store.events_by_type("music_track_sample", limit=200)
+            self._send_json(200, {
+                "items": [
+                    {"event_id": event.id, "ts_unix": event.ts_unix, "payload": event.payload}
+                    for event in reversed(events)
+                ],
+                "raw_audio_retained": False,
+            })
+            return
         if path == "/api/state":
             try:
                 self.server.refresh_workspace_state()
@@ -826,11 +888,51 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
         self._send_json(404, {"error": "not found"})
 
     def do_POST(self) -> None:
-        if not self._local_origin() or not self._same_origin():
-            self._send_json(403, {"error": "same-origin loopback request required"})
+        if not self._local_origin():
+            self._send_json(403, {"error": "local Host header required"})
             return
         path = urllib.parse.urlparse(self.path).path
+        if path == "/api/music/identify":
+            if not self._music_request_allowed():
+                self._send_json(403, {"error": "valid local music-capture token required"})
+                return
+        elif not self._same_origin():
+            self._send_json(403, {"error": "same-origin loopback request required"})
+            return
         try:
+            if path == "/api/music/identify":
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 1 or length > MAX_MUSIC_SAMPLE_BYTES:
+                    raise LayaError("music sample must be 1 byte..5 MB")
+                content_type = self.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                encoded_url = self.headers.get("X-Laya-Source-Url", "")
+                encoded_title = self.headers.get("X-Laya-Source-Title", "")
+                source_url = urllib.parse.unquote(encoded_url)
+                source_title = urllib.parse.unquote(encoded_title)
+                session_id = self.headers.get("X-Laya-Session-ID", "")
+                try:
+                    clip_index = int(self.headers.get("X-Laya-Clip-Index", "0"))
+                except ValueError as exc:
+                    raise LayaError("invalid music clip index") from exc
+                audio = self.rfile.read(length)
+                if len(audio) != length:
+                    raise LayaError("music sample ended before Content-Length")
+                result = identify_music_sample(
+                    audio=audio,
+                    content_type=content_type,
+                    source_url=source_url,
+                    source_title=source_title,
+                    session_id=session_id,
+                    clip_index=clip_index,
+                    store=self.server.store,
+                    repo_sha=self.server.repo_sha,
+                    ffmpeg=self.server.ffmpeg,
+                    fpcalc=self.server.fpcalc,
+                    acoustid_api_key=self.server.acoustid_api_key,
+                )
+                self._send_json(200, result)
+                return
+
             if path == "/api/laya/draft":
                 self.server.require_current_head()
                 if self.server.inference_url is None:
@@ -1173,6 +1275,12 @@ def build_parser() -> argparse.ArgumentParser:
                         default="auto", help="optional pinned language for local ASR")
     parser.add_argument("--ffmpeg", default="ffmpeg",
                         help="local ffmpeg executable used only to extract selected video audio")
+    parser.add_argument("--fpcalc", default="fpcalc",
+                        help="local Chromaprint fpcalc executable for music recognition")
+    parser.add_argument("--music-capture-token", default=os.environ.get("LAYA_MUSIC_CAPTURE_TOKEN"),
+                        help="local Chrome-extension pairing token; generated when omitted")
+    parser.add_argument("--acoustid-api-key", default=os.environ.get("LAYA_ACOUSTID_API_KEY"),
+                        help="optional AcoustID key; no remote music lookup when omitted")
     parser.add_argument("--allow-submit", action="store_true",
                         help="allow explicit UI queue action; never starts a worker")
     parser.add_argument("--open-browser", action="store_true")
@@ -1203,10 +1311,15 @@ def main(argv: list[str] | None = None) -> int:
         media_language=args.media_language,
         ffmpeg=args.ffmpeg,
         allow_submit=args.allow_submit,
+        music_capture_token=args.music_capture_token,
+        acoustid_api_key=args.acoustid_api_key,
+        fpcalc=args.fpcalc,
     )
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     print(f"Laya Desk: {url}")
     print(f"Repository SHA: {args.repo_sha}")
+    print("Music capture pairing token (local only; keep private): " + server.music_capture_token)
+    print("AcoustID lookup: " + ("enabled" if server.acoustid_api_key else "disabled; set LAYA_ACOUSTID_API_KEY to opt in"))
     print(f"Queue enabled: {args.allow_submit}; workers/GPU are not started by this server.")
     if args.open_browser:
         import webbrowser
