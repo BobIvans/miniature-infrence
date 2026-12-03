@@ -179,6 +179,11 @@
       "id": "REQUEST_RUNTIME_EXPERIMENT",
       "effect": "gpu_experiment",
       "confirmation": "exclusive_mi300x_lease_and_spend_approval"
+    },
+    {
+      "id": "COMPARE_RUNTIME_SCORECARDS",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
     }
   ],
   "forbidden_capabilities": [
@@ -246,6 +251,57 @@
     "canary_requires_verified_operator_approval": true,
     "engine_switch_requires_zero_active_streams": true,
     "missing_code_output_counter": "DO_NOT_ROUTE_ON_CODE_OUTPUT_OBJECTIVE",
-    "max_normal_routing_status": "QUALIFIED"
-  }
+    "max_normal_routing_status": "QUALIFIED",
+    "dispatcher_contract": "docs/roadmap/RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md",
+    "parallel_worker_limit": 5,
+    "parallel_work_lanes": [
+      "runtime_source_audit",
+      "separate_worktree_implementation",
+      "cpu_compile_and_mock_tests",
+      "offline_replay",
+      "scorecard_analysis"
+    ],
+    "gpu_experiment_policy": "ONE_EXCLUSIVE_MI300X_LEASE; SERIAL_ENGINE_BENCHMARKS; PARALLEL_GPU_BENCHMARKS_REQUIRE_SEPARATELY_APPROVED_PHYSICAL_DEVICES",
+    "runtime_candidates": {
+      "seekr_fp8_rocm_v1": {
+        "role": "primary_baseline_candidate",
+        "engine": "vLLM",
+        "model_variant": "Seekr Inkling-2-Mini FP8",
+        "commit": "391877c0f3",
+        "repo_hardware_status": "UNQUALIFIED_UNTIL_LOCAL_RECEIPT"
+      },
+      "sglang_mini_rocm_v1": {
+        "role": "sequential_challenger",
+        "engine": "SGLang",
+        "repo_hardware_status": "UNQUALIFIED"
+      },
+      "llamacpp_rocmfpx_v1": {
+        "role": "correctness_reference_and_fallback_candidate",
+        "engine": "llama.cpp/ROCmFPX",
+        "repo_hardware_status": "UNQUALIFIED"
+      },
+      "radiance_iq4r_dflash2_v1": {
+        "role": "conditional_research_candidate",
+        "engine": "Radiance+DFlash2",
+        "artifact_status": "IDENTITY_MUST_BE_VERIFIED",
+        "routable": false
+      }
+    },
+    "dispatch_objective": [
+      "accepted_patches_per_dollar",
+      "accepted_patches_per_hour",
+      "task_class_quality_and_correctness",
+      "committed_output_goodput",
+      "p95_p99_latency_and_reliability"
+    ],
+    "live_route_requirements": [
+      "independently_verified_hardware_supported_profile",
+      "exact_model_weight_tokenizer_engine_and_gpu_fingerprint_match",
+      "matching_task_class_scorecard",
+      "quality_security_tool_call_and_latency_floors_pass",
+      "no_active_streams_before_engine_switch",
+      "stateful_session_affinity_or_verified_handoff"
+    ]
+  },
+  "consolidated_pull_request": 88
 }
