@@ -188,6 +188,20 @@ The evaluator does not edit the implementation. One owner edits each file/symbol
 
 The agent Task DAG and MI300X inference admission scheduler are distinct. Waiting for CI, GitHub or tools is not active GPU decode. All logical workers share the single approved serving lane and its resource/backpressure limits.
 
+## 8.1 Runtime optimizer swarm and live coding dispatcher
+
+Use the existing profile registry, EventStore, BudgetGovernor and InferenceAdmissionScheduler. Start at most five logical workers: one runtime coordinator, one vLLM/Seekr specialist, one SGLang specialist, one alternative-runtime specialist and one independent performance/coding evaluator. Give each implementation worker a separate worktree, exact SHA, ChangeIntent and file ownership.
+
+The specialists optimize their runtime candidates concurrently through source review, static compatibility analysis, CPU/mock replay, compile and unit tests. On one physical MI300X, acquire an exclusive GPU lease and test candidate engines serially; never run multiple engines on the same card to compare speed. A separate GPU would require its own explicit owner-approved resource envelope.
+
+The default profile candidate is Seekr FP8 + ROCm vLLM (`391877c0f3`); SGLang is a separate challenger; llama.cpp/ROCmFPX is a correctness/fallback candidate; Radiance stays non-routable until its artifact identity is verified. External evidence is not a local qualification receipt.
+
+The dispatcher ranks only current, independently verified scorecards matching model/weights, tokenizer, runtime build, GPU identity, precision and workload class. It prioritizes accepted patches/tasks per dollar and hour subject to coding-quality, tool-call, security, reliability, deadline and p95/p99 latency floors. Raw tokens/sec is secondary. Unknown code-token counters remain unavailable; do not infer them from total output tokens.
+
+One-card limitation: there is one active serving engine per MI300X. Engine changes require zero active streams, drain, verified process/memory release, a pinned profile start and health-check before new admission. Stateful sessions remain pinned unless a safe handoff is proven. Unqualified or stale scorecards never receive normal traffic. Canary or paid experiments require a fresh operator approval and budget ceiling.
+
+The full experiment protocol, worker assignments, scorecard, real-time selection policy and rollback rules are defined in [RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md](RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md). OP-10 is a work package in this PR's single DAG, not a second scheduler or a claim that agents have already been launched.
+
 ## 9. Implementation work packages inside this unified contract
 
 | ID | Owner | Deliverable |
@@ -201,6 +215,7 @@ The agent Task DAG and MI300X inference admission scheduler are distinct. Waitin
 | OP-07 | Inference integration | Existing profile registry/admission consumes Inkling endpoint; exact MI300X qualification remains in TASK 002 |
 | OP-08 | UI | Operator panel: transcript, target, permissions, plan, budget, state, stop and receipt |
 | OP-09 | Evaluator | Clean-checkout positive/negative, prompt-injection, target-isolation, restart, cancellation and budget tests |
+| OP-10 | Runtime swarm | Parallel engine specialists, exclusive one-MI300X experiment lease, verified scorecards and task-aware coding dispatcher |
 
 These are work packages within one owner-controlled DAG, not nine PRs or permission to create duplicate schedulers. Shared contracts have one serial owner. The implementation branch must close the work packages only with test evidence; this document does not mark them implemented.
 
@@ -238,6 +253,7 @@ TASK 002 must independently prove exact model revision + runtime + ROCm + gfx942
 - Task DAG and universal shell: TASK 001 and existing control-plane modules.
 - Serving runtime and benchmark: TASK 002, existing inference/admission and inference/backends.
 - Independent benchmark contract: docs/benchmarking/BENCHMARK_CONTRACT.md.
+- Parallel runtime optimization and live coding dispatch: docs/roadmap/RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md.
 
 First implement the typed intent/permission/receipt path with mock tools; then connect Windows/compute adapters; then connect a qualified Inkling endpoint. Never block local shell correctness on an unqualified MI300X engine.
 
