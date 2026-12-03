@@ -261,15 +261,12 @@ def apply_russian_translations(
             raise ValueError("translation item must be an object")
         segment_id = item.get("segment_id")
         text_ru = item.get("text_ru")
-        if (
-            not isinstance(segment_id, str)
-            or not isinstance(text_ru, str)
-            or not text_ru.strip()
-            or len(text_ru) > 20_000
-        ):
-            raise ValueError(
-                "each translation needs segment_id and 1..20000 characters of text_ru"
-            )
+        if not isinstance(segment_id, str) or not segment_id.strip():
+            raise ValueError("each translation needs a non-empty segment_id")
+        if not isinstance(text_ru, str) or not text_ru.strip():
+            raise ValueError("translation text_ru must be non-empty")
+        if len(text_ru) > 20_000:
+            raise ValueError("translation text_ru must contain at most 20000 characters")
         if segment_id in supplied:
             raise ValueError(f"duplicate translated segment: {segment_id}")
         supplied[segment_id] = text_ru.strip()
