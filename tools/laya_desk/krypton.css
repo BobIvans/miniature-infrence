@@ -92,3 +92,10 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:9px; b
 @media(max-width:1000px) { .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .hero-grid { grid-template-columns:1fr; } }
 @media(max-width:720px) { .repo-grid,.split-grid { grid-template-columns:1fr; } .control-grid { grid-template-columns:1fr; } .topbar { align-items:flex-start; flex-direction:column; } .header-actions { justify-content:flex-start; } }
 @media(max-width:460px) { .metric-grid { grid-template-columns:1fr 1fr; } .section-head { align-items:flex-start; } .metric-card strong { font-size:18px; } }
+
+.rights-check { display:flex !important; align-items:flex-start; gap:9px; color:#d5e0ed !important; font-weight:500 !important; line-height:1.55; }
+.rights-check input { flex:0 0 auto; margin-top:3px; accent-color:var(--accent); }
+audio { display:block; width:100%; margin-top:12px; }
+#voice-download[hidden],#screen-download[hidden] { display:none; }
+#playlist-list .list-item { overflow-wrap:anywhere; }
+#mic-device { display:block; width:100%; max-width:none; margin-top:6px; padding:9px; border:1px solid var(--line); border-radius:8px; background:#0b1521; color:var(--text); }
