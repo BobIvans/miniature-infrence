@@ -950,3 +950,82 @@ This registry records product scope, not implementation status. Every feature re
 - Agent viewer only sees selected, consented sessions; every action has identity, task, scope, budget and receipt.
 - Handoff is deterministic, redacted, bounded, and importable from a fixture.
 - All actions are mocks/offline in CI. No live OAuth, browser capture, API spend, cloud GPU, ads, wallet or mainnet action.
+
+
+---
+
+## 24. Freemium AI, agent egress и пользовательский интернет-трафик
+
+### 24.1 Не обещать unlimited free inference
+
+Krypton может дать стартовый бесплатный тариф, но не бесконечное число AI-агентов, inference tokens или web requests. Любой agent loop расходует compute, provider quota, bandwidth, storage, retries and evaluator time.
+
+Проверенные публичные примеры на 2026-12-03:
+- **OpenRouter Free:** на тарифе указано 25+ free models; free variants ограничены 20 requests/minute и 50 requests/day. Уровень до 1,000 requests/day требует покупки минимум $10 credits и поэтому не является бесплатным.
+- **Cloudflare Workers AI:** 10,000 Neurons/day на Workers Free, сброс в 00:00 UTC. Некоторые модели требуют Workers Paid или prepaid AI Gateway credits.
+- **Gemini API:** бесплатный tier доступен лишь для выбранных моделей с отдельными limits per project/model. В ценовых условиях Google указано, что данные Free tier могут использоваться для улучшения продуктов; личные/конфиденциальные данные в этот route не направлять без отдельного информированного согласия.
+
+Эти квоты нельзя объединять через создание/ротацию пользовательских аккаунтов или residential IP. При изменении тарифов обновлять снимок по официальным источникам и fail closed на UNKNOWN.
+
+### 24.2 Предлагаемый бесплатный тариф (пока product proposal)
+
+- Сначала retrieval/cache/локальные детерминированные операции; затем квалифицированная локальная open-weight inference; потом официальная бесплатная квота провайдера для задач, которым разрешена cloud processing.
+- Один и тот же #36 gateway и #22 usage ledger считают запросы, tokens, neurons, GPU seconds, egress, storage and retries.
+- Пользовательский тарифный allowance задаётся Krypton only when budgeted by company funds or written partner sponsorship. Не выдавать quota стороннего personal account за корпоративную квоту Krypton.
+- Ограничивать concurrency, max agent steps, tool calls, runtime, daily compute, monthly export/storage and network bytes. По исчерпании лимита — QUEUED/PAUSED/QUOTA_EXHAUSTED, а не silent fallback к чужому аккаунту.
+- Подписывать каждый запуск одним из режимов: FREE_PROVIDER_QUOTA, LOCAL_COMPUTE, SPONSORED_CREDIT, PAID_USAGE. UI показывает провайдера, модель, единицу квоты, расход, reset time и политику данных.
+- Открытые веса уменьшают/снимают цену лицензии там, где разрешает лицензия, но не отменяют цену GPU, электричества, RAM, диска, сети и эксплуатации.
+
+### 24.3 Интернет для AI-агентов
+
+Все разрешённые внешние запросы идут через один фиксированный Krypton egress gateway:
+- host/domain allowlist, HTTPS, DNS/SSRF/private-IP protection, redirect validation;
+- лимиты байтов, частоты, времени, доменов и per-task attribution;
+- provider API/OAuth tokens — только server-side; user-owned official connectors can be scoped to a task;
+- публичные страницы читаются в пределах их access rules/terms; robots/access restrictions respected;
+- никаких residential proxy exits, IP/identity rotations, cookie replay, hidden account access или обхода гео/тарифов/rate limits.
+
+User's own static IP, fixed office egress or an explicitly configured private VPN can be used for security/audit, not for artificial account scaling or quota evasion.
+
+### 24.4 5 GB free data traffic and 25 GB residential bandwidth
+
+5 GB/day = 150 GB per user per 30-day month. 1,000 such users require 150 TB/month; 1,000,000 users require 150 PB/month (before protocol overhead).
+
+A browser extension or residential IP collection cannot create free mobile/ISP traffic. A 5 GB/day mobile data allowance requires a written carrier/MVNO/ISP sponsored-data or wholesale contract defining territory, eligible endpoints, fair use, wholesale price, support, top-up and liability. No such partner/allowance is claimed in this roadmap.
+
+For V1:
+- offer a measured monthly in-app egress/download cap backed by approved infrastructure cost;
+- local-first video/ASR and direct user broadband whenever possible;
+- compress assets, deduplicate downloads, use resumable delivery and user-visible byte counters;
+- treat 25 GB as a possible private media-library storage/download bucket only after #22 cost modelling, not as proxy exit capacity;
+- advertise 5 GB/day mobile internet only after sponsor contract, unit-economics and legal review.
+
+Any optional peer compute or network sharing requires a separate explicit opt-in contract, security isolation, compensation, destination limits and instant opt-out. It is not a method for obtaining other providers' free AI tokens and is out of MVP.
+
+### 24.5 Music, recording and agent voice
+
+- Voice can control the user's own local music player or a licensed streaming-service integration via its official API/deep link and user-authorized OAuth. It does not unlock premium catalogues, download DRM content or rebroadcast copyrighted music for free.
+- Public-domain/Creative Commons/royalty-free audio requires license/attribution evidence and a source record.
+- Screen/video recording is selected, visible and explicitly granted; original file is retained locally with provenance. Upload/share/hosting is a separate grant.
+- Laya voice commands create typed drafts, previews, pause/cancel and user-confirmed tasks. A recording never grants itself wider account, browser, shell, spend or GPU permissions.
+
+### 24.6 Required acceptance
+
+- Offline test verifies free provider limits/usage units remain provider-specific and not falsely normalized to tokens.
+- Exhausted quota returns QUOTA_EXHAUSTED; it never falls back to another user account, cookie, identity or residential IP.
+- Per-task egress enforces host, bytes, rate, deadline and SSRF guard; localhost/private metadata IP, DNS rebinding and redirect bypass cases are denied.
+- Free provider data policy is shown before a cloud request; private memory is local-only without a separate approved data-route grant.
+- No "unlimited" marketing claim; all allowance labels show exact period, unit, reset, owner/provider and funded source.
+- 5 GB/day mobile data offer fails release check without a signed telecom sponsor/wholesale agreement.
+- Local player control and selected media recording are tested with mock adapters; no DRM bypass, unauthorised download or hidden capture.
+
+### 24.7 Official quota references reviewed 2026-12-03
+
+- OpenRouter Free models and request limits: https://openrouter.ai/collections/free-models
+- OpenRouter plan pricing / free-plan 50 requests/day: https://openrouter.ai/pricing/
+- Cloudflare Workers AI pricing and 10,000 Neurons/day allowance: https://developers.cloudflare.com/workers-ai/platform/pricing/
+- Gemini API free tier, rate limits and data-use disclosure: https://ai.google.dev/gemini-api/docs/pricing
+- Chrome cookies permission API, intentionally excluded from Krypton: https://developer.chrome.com/docs/extensions/reference/api/cookies
+- Chrome activeTab permission list: https://developer.chrome.com/docs/extensions/reference/permissions-list
+
+**Status:** this is a freemium product proposal and safety contract, not an available 5 GB mobile offer or unlimited compute entitlement. No provider quota has been pooled, no cookies/residential IPs collected, no media/service was accessed and no provider spend or ad campaign activated.
