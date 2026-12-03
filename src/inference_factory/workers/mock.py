@@ -80,7 +80,9 @@ class MockWorker:
             raise WorkerError(f"budget exhausted for {self.worker_id}") from None
 
         artifact_id = self.store.store_artifact(
-            content=patch, kind="patch", meta={"task_id": task.task_id, "worker": self.worker_id}
+            content=patch,
+            kind="patch",
+            meta={"task_id": task.task_id, "worker": self.worker_id},
         )
         attempt_id = self.duplicate_attempt_id or f"attempt-{next(_COUNTER):06d}"
         ok = self.fail_note is None
