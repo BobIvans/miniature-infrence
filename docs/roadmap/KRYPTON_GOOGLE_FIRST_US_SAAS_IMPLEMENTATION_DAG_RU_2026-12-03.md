@@ -1093,3 +1093,73 @@ Studious PR #723 — текущий кандидат на read-only SHA-bound Re
 - ChatGPT Free/Think is a session-level planning and task-intake surface. Durable progress is stored by Task ID, exact repo SHA, checkpoint and immutable artifacts; no claim of hidden cross-chat access or automatic background execution.
 
 **Status:** architecture/policy definition; no profiler collector, Kubernetes cluster, GPU rental, grant application, share offering/transfer or partner agreement has been activated.
+
+
+---
+
+## 27. Krypton Space / Edge Compute Agent Swarm — secure tunnel, DTN and $20/day BYOC pilot
+
+**Architecture:** `docs/strategy/KRYPTON_SPACE_EDGE_COMPUTE_AGENT_SWARM_ZROK_20USD_DAY_PILOT_RU_2026-12-03.md`  
+**Single-repository owner:** Miniature Inference / Krypton. No Studious code PR is required for this product slice.
+
+### Product
+- Terrestrial-first managed edge/AI compute control plane, designed to be adaptable to satellite and future orbital edge nodes.
+- 3 bounded logical agents (planner, implementation/research, independent evaluator); MVP maximum 1 active GPU workload per customer workspace.
+- Voice/text Laya intake, node health, task pause/resume/cancel, benchmark receipts, source/artifact hashes and optional owner-reviewed Draft PR.
+- Customer-owned compute and customer-owned model/API credentials by default; separately priced managed compute only after measured cost/approval.
+
+### Private connectivity
+- Historical note listed Tailscale / Cloudflare Tunnel as optional candidates, not an accepted open-source proxy stack.
+- Evaluate self-hosted **zrok/OpenZiti (Apache-2.0)** for identity-based private service connectivity; keep it as replaceable transport adapter, not scheduler or arbitrary public proxy.
+- No residential IP resale, proxy pool, IP rotation, CAPTCHA/rate-limit bypass, quota evasion, or third-party traffic relay.
+- Public shares off by default; per-tenant identity, egress policy, expiry, bandwidth limit, audit and revocation required.
+
+### Space-specific engineering
+- Add ground-only DTN/store-and-forward simulator and adapter contract for intermittent links, durable task queues, checksums, duplicate suppression, expiry and resumable transfer.
+- No flight qualification, spacecraft safety approval, thermal/radiation qualification or autonomous spacecraft control claim.
+- NASA operational DTN references and GAO space data-center constraints are linked in the architecture document.
+
+### $20/day commercial hypothesis
+- Pilot price: $20 per workspace-day ($600 per 30 days), with one customer-owned node, up to 3 logical agents and 1 active GPU workload.
+- Target direct control-plane/private-relay cost: ≤$2/day/workspace in a measured low-usage BYOC pilot.
+- The apparent 90% margin applies only to the target control-plane cost bucket; it excludes GPU, model inference, storage, high egress, support, engineering, fees, tax, insurance and compliance.
+- No unlimited compute and no resale of third-party free provider quotas. Do not launch until 7–30 day per-tenant cost telemetry and design-partner validation.
+
+### Existing owners and related work
+- Reuse #36 scheduler, #22 cost ledger, #25 memory, #28 evaluator, #31 SpendIntent, #57 Repo-to-Swarm, #64 compute/capital governance, #73/#74 Laya, #79 voice GPU operations, #61 compute adapters, #62 durable execution and #75 Market-of-Markets.
+- Studious remains read-only RepoIntel/Web3 producer; separate PR only if its canonical producer contract later needs a change.
+
+**Status:** architecture/pilot hypothesis only; no tunnel deployed, GPU rented, customer charged, orbital node connected or customer contract signed.
+
+
+---
+
+## 28. Creator workstation: low-token Chrome/YouTube control, live vocal DSP and personal media library
+
+**Implementation package:** [Issue #81](https://github.com/BobIvans/miniature-infrence/issues/81)  
+**Parent media/capture owner:** [Issue #23](https://github.com/BobIvans/miniature-infrence/issues/23)  
+**Included in product strategy:** Draft PR #80.
+
+### Core design
+- Chrome DevTools CLI for saved deterministic browser workflows; use model/MCP only for unknown flows or explicit reasoning. Keep an isolated automation profile and allowlisted selected tabs.
+- YouTube Data API / embedded player for authorized metadata, selected user's playlists and playback control. No broad scraping, arbitrary audio/video downloading, stream extraction or content re-hosting.
+- Local real-time vocal chain: microphone → audio interface/ASIO → DAW/VST3 → local pitch correction → monitor + record.
+- Open-source live pitch-correction candidates: Flayr Tune, LyraTune, SnapTune; pin exact builds, hashes, licences and host compatibility before adopting. No cloud inference in the audio callback.
+- Record dry and processed takes separately; user confirms key/scale and session; visible mic indicator and stop control.
+- Local-first library index for user-selected Windows/Android/Drive/Takeout assets: hashes, metadata, BPM/key confidence, waveform/thumbnail, licence/provenance and deletion status.
+- Zero-agent-token playback mode: deterministic scripts/local DSP run during playback; no periodic audio/browser capture or LLM calls unless user invokes a command.
+
+### Important physics/security
+- “Zero latency” cannot be promised end-to-end. Benchmark round-trip input-to-output latency with actual driver, buffer, interface and plugin.
+- Internet/phone RAM is not pooled as local system RAM or GPU VRAM.
+- Google Drive app connection is disabled by admin in this ChatGPT environment; product-side Google OAuth is a separate future integration.
+- Student status for Google offers is verified by Google/SheerID using genuine enrollment; no generated Web3 student token and no student PII on-chain.
+
+### Acceptance
+- 60-minute playback fixture verifies zero model/provider calls in IDLE_DURING_PLAYBACK.
+- Saved Chrome CLI workflows perform known user-authorized actions without LLM turns.
+- YouTube policy tests prevent unauthorized scrape/download/re-host.
+- Real-vocal plugin benchmark measures round-trip latency, tuning error, CPU and dropout rate.
+- Mic capture and library import remain explicit, visible, scoped and revocable.
+
+**Status:** architecture and work-package tracking; no Chrome account, YouTube account, microphone, Google Drive, device storage or media library was accessed or changed.
