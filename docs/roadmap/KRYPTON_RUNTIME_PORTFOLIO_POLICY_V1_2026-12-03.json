@@ -107,5 +107,17 @@
     "send_enabled": false,
     "execution_authority": "NONE",
     "auto_merge": false
+  },
+  "work_packages": {
+    "runtime_lanes": [
+      "INF-094",
+      "INF-095",
+      "INF-096",
+      "INF-097"
+    ],
+    "routing_integration": "INF-098",
+    "code_output_accounting": "INF-099",
+    "exclusive_gpu_supervisor": "INF-100",
+    "status": "PROPOSED_NOT_DISPATCHED"
   }
 }
