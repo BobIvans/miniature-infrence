@@ -27,13 +27,21 @@ def test_markdown_import_preserves_provenance_and_redacts_api_secrets() -> None:
     assert "[REDACTED_SECRET]" in item["text"]
 
 
-def test_html_import_discards_script_and_style_content() -> None:
+def test_html_chat_import_discards_active_content() -> None:
     raw = b"<html><head><style>.secret{}</style></head><body><h1>Plan</h1><p>Build UI</p><script>alert(1)</script></body></html>"
-    item = normalize_knowledge_source("plan.html", raw, "document")
+    item = normalize_knowledge_source("chat.html", raw, "chatgpt")
     assert "Plan" in item["text"]
     assert "Build UI" in item["text"]
     assert "alert(1)" not in item["text"]
     assert ".secret" not in item["text"]
+
+
+def test_html_source_import_preserves_code_as_non_executable_text() -> None:
+    raw = b"<html><head><style>.panel{display:grid}</style></head><body><script>const app = true;</script></body></html>"
+    item = normalize_knowledge_source("prototype.html", raw, "document")
+    assert "<style>" in item["text"]
+    assert ".panel{display:grid}" in item["text"]
+    assert "const app = true;" in item["text"]
 
 
 def test_chatgpt_export_mapping_extracts_role_labelled_messages() -> None:
