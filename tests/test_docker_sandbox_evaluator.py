@@ -40,6 +40,9 @@ def _repo(tmp_path: Path) -> tuple[Path, str]:
     (repo / "src").mkdir()
     (repo / "tests").mkdir()
     (repo / "src" / "module.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (repo / "config").mkdir()
+    (repo / "config" / "secret.txt").write_text("VALUE = 1\n", encoding="utf-8")
+    (repo / "pytest.ini").write_text("VALUE = 1\n", encoding="utf-8")
     (repo / "tests" / "test_smoke.py").write_text(
         "def test_fixture():\n    assert True\n",
         encoding="utf-8",
@@ -94,7 +97,14 @@ def _patch(*, path="src/module.py") -> bytes:
 
 
 class FakeDocker:
-    def __init__(self, *, image_ref=IMAGE, exit_code=0, output="3 passed in 0.1s\n", timeout=False):
+    def __init__(
+        self,
+        *,
+        image_ref=IMAGE,
+        exit_code=0,
+        output="3 passed in 0.1s\n",
+        timeout=False,
+    ):
         self.image_ref = image_ref
         self.exit_code = exit_code
         self.output = output
