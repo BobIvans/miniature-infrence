@@ -802,3 +802,151 @@ The proposed first **Krypton Compute OS vertical-slice PR** should be a child of
 - **W6:** integration/evaluator verifies one end-to-end task with evidence, costs, privacy and rollback.
 
 **All current additions are design and issue contracts. No Kubernetes cluster, GPU node, DeepSeek API, screen capture, X Ads account, campaign, payment, loan, share pledge, cloud rental or external model was activated.**
+
+
+---
+
+## 22. Chrome App: безопасное подключение контекста, памяти и AI-провайдеров
+
+### 22.1 Принцип
+
+Chrome extension / side panel является **permission-aware context client**, а не перехватчиком аккаунта. Она помогает пользователю захватить выбранный контент, найти разрешённую память, сформировать план и наблюдать конкретные агентские сессии.
+
+Минимальный Manifest V3 набор:
+- activeTab — временный доступ к текущей вкладке после явного действия пользователя;
+- scripting — только для user-triggered извлечения из разрешённой вкладки;
+- optional host permissions — запрашиваются по одному домену/интеграции при включении;
+- storage — только настройки/несекретное состояние; чувствительные artifacts и долгосрочная память — в canonical encrypted vault #25;
+- chrome.identity — только официальный OAuth consent flow с перечисленными scopes и объяснением цели.
+
+Не запрашивать cookies, debugger, browsingData, history, <all_urls> либо широкие постоянные host permissions «на будущее». Не читать localStorage/sessionStorage, IndexedDB, Chrome профили, auth headers, browser token cache или парольный менеджер. Chrome cookies API требует явного cookies permission плюс host permissions; Krypton не нужен этот API для memory retrieval и официальной OAuth авторизации.
+
+### 22.2 Разрешённый flow
+
+1. Пользователь открывает side panel и нажимает «Захватить текущую вкладку».
+2. Показывается точный URL, видимый текст/DOM excerpt, имя интеграции и локальная/облачная цель.
+3. Пользователь подтверждает источник и сохраняет selected page snapshot с source hash, URL, timestamp, tab/session ID, grant ID и retention.
+4. Redaction удаляет API keys, tokens, private keys, passwords, account identifiers и customer data до индексации или LLM prompt.
+5. Canonical Memory #25 сохраняет source/artifact и строит индекс; Chrome storage не превращается в новую memory database.
+6. Retrieval возвращает citations: source, excerpt, line/timecode, hash, age, confidence, grant/visibility.
+7. User can pin, copy, export, revoke or delete the selected source. Deleted/revoked material must not resurface through derived chunks/cache.
+8. Для официального сервиса запрашивается конкретный OAuth/API scope и отдельный provider adapter. Никаких скрытых login/session capture.
+
+### 22.3 Cookie / residential identity boundary
+
+Krypton **не читает и не экспортирует Chrome cookies**, не извлекает ChatGPT/OpenAI/DeepSeek/Gemini web-session tokens и не использует cookie replay для получения coding API access.
+
+Krypton **не собирает residential IDs/IPs и не создаёт residential proxy pool** для получения бесплатных coding tokens, обхода rate limits, антибота, геоограничений или тарифов. Это не является легитимным механизмом снабжения API tokens.
+
+Вместо этого:
+- user connects provider through its official API-key, OAuth or approved CLI login route;
+- secrets remain in OS credential vault/server-side secret manager;
+- task workers get short-lived, task-scoped virtual credentials;
+- provider/model allowlists, token quotas, rate limits and attribution are enforced in the sole #36 gateway;
+- own fixed company egress / static NAT / approved VPN can be used for network security and audit, never for account rotation or quota evasion;
+- unknown quota, disabled provider or unavailable approved auth method means BLOCKED, never browser-cookie fallback.
+
+Official Chrome references:
+- activeTab temporary selected-tab access: https://developer.chrome.com/docs/extensions/develop/concepts/activeTab
+- chrome.identity official OAuth token flow: https://developer.chrome.com/docs/extensions/reference/api/identity
+- permissions / optional host permissions: https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions
+- cookies permission and API (explicitly not used by Krypton): https://developer.chrome.com/docs/extensions/reference/api/cookies
+- extension storage areas and access levels: https://developer.chrome.com/docs/extensions/reference/api/storage
+
+---
+
+## 23. Two-repository operation and complete capability registry
+
+### 23.1 One goal / one DAG / two repository workspaces
+
+A single Krypton goal can dispatch tasks into two repositories, but each repository has a separate Git history, branch, CI and merge authority.
+
+- **Miniature Inference** owns: Laya/Chrome UI, provider registry, inference, memory workflow, agent scheduler, leases, budgets, GPU placement, media generation/capture UX and cross-repo consumer.
+- **Studious Pancake** owns: RepoIntel source snapshots, repo manifests/parser/SCC/history/coverage/context packs, source-of-truth evidence and all chain/token/pool/lender/quote/simulation/flashloan/payment evidence.
+- Miniature calls Studious via a read-only CLI/MCP/API adapter; it verifies exact repository URL, source SHA, producer SHA, snapshot/capsule SHA-256, freshness, coverage and budget.
+- Do not copy Studious src/intelligence or create another graph in Miniature. Do not copy the Web3/flashloan engine into Miniature.
+- Each repo gets its own isolated worktree, path-owner manifest, branch, tests, Draft PR and reviewer. Cross-repo receipt links all task IDs, PRs, SHAs and artifacts.
+- Studious PR #723 currently declares a read-only exporter backed by canonical UniversalDataPlane, with no auto-refresh, no network, no mutation and a pack hash receipt. PR #723 is Draft/unmerged at this review; revalidate exact head/CI before using. Current reported head SHA: 577038d63bfe2b015ab680b686f921bf9d77051f.
+- Integration should be: Studious producer PR accepted → Miniature consumer adapter pins accepted SHA → cross-repo offline replay/evaluator → separate authorized merge decisions.
+
+**GitHub limitation:** no single PR can make an atomic code change to both repositories. The best-supported design is one Miniature umbrella/integration PR with an exact pinned Studious dependency and a linked Studious producer PR. This coordinates one feature, but does not collapse two Git histories or merge both repos in one GitHub operation.
+
+### 23.2 Voice-controlled agent runtime and video observation
+
+Use Laya #24/#32 as the user-facing interface and #36 as the only executor:
+- one selected card per agent session, with session/task ID, repo/branch/SHA, model/provider, worktree, stage, tools granted, spend, last action and evaluator status;
+- explicit per-session capture grant and visible red/recording indicator; pause, stop, revoke, retention and deletion;
+- selected agent video/screen, transcript, action/tool timeline, diffs, terminal/test receipts and generated outputs;
+- transcript/audio/screen content is untrusted. It can propose a task but cannot widen grants or invoke a tool by itself;
+- voice commands: inspect, summarize, search library, build plan, run allowlisted tests, prepare Draft PR, observe, pause/cancel and export handoff;
+- no hidden desktop monitoring, keylogging, unrestricted shell, capture of unrelated users, hidden chain-of-thought or password/token capture.
+
+### 23.3 Searchable interactive library
+
+The canonical Memory #25 library should hold references to:
+- approved chat exports and current conversation handoff artifacts;
+- selected videos and original audio, immutable source hashes and recoverable segments;
+- English/Russian transcript pairs and their real timestamps;
+- chapter/clip timeline and selected verified keyframes;
+- AI-agent sessions, visible tool/action events, repository diffs, tests and PR receipts;
+- Google Takeout and selected Drive/Calendar/Gmail items under the separate scope gates in G00–G12;
+- exact RepoIntel capsules and repo SHA references from Studious;
+- derived summaries, decisions, action drafts, automation recipes and benchmark reports.
+
+Viewer features:
+- click chapter/timecode to open the corresponding transcript span/video position;
+- click transcript source to inspect original artifact and hash;
+- click agent event to open the exact task/action receipt/diff/test;
+- click repository reference to open the pinned source file/commit;
+- generate a video montage/storyboard only from authorized source frames, label generated assets and preserve the original.
+All generated summaries are replaceable projections, not replacements for the source.
+
+### 23.4 Portable chat capsule
+
+Button: **Copy for new ChatGPT chat**.
+Create bounded Markdown and JSON:
+- user objective and current approved decisions;
+- both repo names, exact main/base SHAs, current branch and open Draft PR/issue IDs;
+- implemented / proposed / blocked / unverified distinctions;
+- canonical owner map and dependency DAG;
+- selected cited transcript excerpts with timestamps and artifact hashes;
+- retrieval references for videos/library/RepoIntel capsules;
+- next task, acceptance commands, budget and permissions;
+- token/character budget, redaction report, checksum and omitted sources.
+
+Show preview before copy. Only include selected/current authorized content and files the next chat can actually access. Do not claim automatic read access to old private chats. Copy-to-clipboard is user-triggered; no automatic sending to another chat or browser account.
+
+### 23.5 Functions disclosed across the Krypton conversation — consolidated registry
+
+| Product area | Capability | Canonical owner / boundary |
+|---|---|---|
+| AI model gateway | DeepSeek, Gemini, OpenAI-compatible and qualified local open-weight providers; routing, quota, fallback, token/cost receipts | #36 / #22 / #28 |
+| Coding agents | Plan, isolated worktrees, leases, tool allowlists, patch drafts, test/evaluation and Draft PR coordination | #36 / Task 001 |
+| Two-repo context | Cross-repo task DAG; pinned Studious context capsules; exact source and PR provenance | Miniature consumer + Studious RepoIntel producer #723 |
+| Memory | Selected chat/file/video imports, encrypted archive, hybrid search, deduplication, source citations, retention/revoke/delete, portable capsule | #25 |
+| Chrome app | Side panel, active-tab capture, selected-page extract, official OAuth, copy/export, library search | #24/#32; no cookies/session scraping |
+| Voice | RU/EN voice intake, editable transcript, typed actions, read-back confirmation, pause/stop/cancel | #24/#32/#36 |
+| Media | Durable capture, FFmpeg extraction, ASR, bilingual transcripts, chapters, clips, storyboard, original-source provenance | #23/#35/#51/#52 |
+| Agent observation | Selected agent window/video, live or recorded timeline, visible permission, tool events, diffs/tests/cost | #24/#28/#35 |
+| Interactive library | Video chapter links, transcript search, keyframes, agent events, repo links, copy-to-new-chat handoff | #25 plus #23/#35 |
+| Compute OS | One API and one scheduler; Kubernetes as optional substrate; vendor-specific AMD/NVIDIA node/runtime adapters | #36 / #53 |
+| GPU economics | Rental quote, on-demand pilot, reserved capacity break-even, utilization, cost per accepted task | #22/#28/#53 |
+| CUDA/ROCm development | Analyze owned source, build logs and allowed Nsight/AMD profiler exports; separate backend adapters | #38 section 15 / #53 |
+| Google data | Local Takeout, OAuth/OIDC, selected Drive, separate Calendar/Gmail scopes and verification gates | #39–#50 |
+| Payments / Web3 | EUR usage/budget abstraction, sandbox intents, exact Studious invoice evidence; sender/sign/borrow/trade disabled | #22/#31 / Studious #725 |
+| Capital | Grants/funding/collateral and private-share capacity research; never infer loan proceeds from company valuation | #30 / Studious #724–#727 |
+| Advertising | X Ads campaign drafts, demo creatives, UTM and read-only reports, explicit separate marketing budget | #54 |
+| Security / privacy | Tenant isolation, secret redaction, consent, audit, retention, fixed egress, no residential proxy/credential extraction | #21/#22/#24/#25/#36 |
+
+This registry records product scope, not implementation status. Every feature remains labeled IMPLEMENTED / DRAFT / PROPOSED / BLOCKED / UNQUALIFIED with source evidence. Do not claim all capabilities work merely because they appear in this document.
+
+### 23.6 Required integration acceptance
+
+- Extension permission manifest requests no cookies, debugger, all-sites host access or broad browsing history.
+- Selected tab/page capture is user initiated and permission revocation is immediate.
+- OAuth and API access use official scopes/credentials only; no cookie/session token extraction.
+- Library retrieval returns source anchors and refuses revoked, deleted, stale or cross-tenant artifacts.
+- Cross-repo task verifies both SHAs and exact Studious capsule producer hash; missing/unmerged PR #723 means no claim of live RepoIntel integration.
+- Agent viewer only sees selected, consented sessions; every action has identity, task, scope, budget and receipt.
+- Handoff is deterministic, redacted, bounded, and importable from a fixture.
+- All actions are mocks/offline in CI. No live OAuth, browser capture, API spend, cloud GPU, ads, wallet or mainnet action.
