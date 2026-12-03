@@ -207,8 +207,12 @@ class HermesWorker:
                 tool_calls_used=0,
             )
 
+        task_governor = self.governor.child_bounded(
+            f"{task.task_id}:{lease.fencing_token}",
+            task.budget,
+        )
         try:
-            self.governor.charge(
+            task_governor.charge(
                 tokens=input_tokens + output_tokens,
                 output_tokens=output_tokens,
                 model_calls=1,
