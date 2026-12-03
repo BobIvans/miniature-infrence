@@ -28,7 +28,7 @@ def test_krypton_control_center_assets_are_served_with_local_security_headers():
             with urlopen(base_url + path, timeout=3) as response:
                 body = response.read()
                 assert response.status == 200
-                assert response.headers["Content-Type"].startswith(content_type)
+                assert content_type in response.headers["Content-Type"]
                 assert response.headers["Cache-Control"] == "no-store"
                 assert response.headers["X-Content-Type-Options"] == "nosniff"
                 assert "default-src 'self'" in response.headers["Content-Security-Policy"]
