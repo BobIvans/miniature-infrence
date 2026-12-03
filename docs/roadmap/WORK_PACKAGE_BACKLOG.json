@@ -21,7 +21,8 @@
     "output_target_status": "UNQUALIFIED_RESEARCH_TARGET",
     "model_runtime_qualification_status": "BLOCKED_UNQUALIFIED_ON_GFX942",
     "output_target_required_tps": 8333.333333,
-    "definition_of_done_requires_30m": false
+    "definition_of_done_requires_30m": false,
+    "runtime_optimization_policy": "Parallel specialist work on independent runtime branches; only one engine benchmark or serving process on the one MI300X at a time."
   },
   "metric_contract": "docs/benchmarking/BENCHMARK_CONTRACT.md",
   "agent_protocol": "docs/architecture/AGENT_WORKSPACE_PROTOCOL.md",
@@ -1280,7 +1281,7 @@
   "target_profile": {
     "model_id": "thinkingmachines/Inkling-2-Mini",
     "variant": "official mixed NVFP4/MXFP8 checkpoint; exact revision required",
-    "primary_engine_candidate": "Seekr FP8 + ROCm vLLM (commit 391877c0f3; exact Inkling-2-Mini/gfx942 profile remains UNQUALIFIED)",
+    "primary_engine_candidate": "Seekr FP8 + ROCm vLLM (commit 391877c0f3) is the first baseline candidate; SGLang is a sequential challenger; llama.cpp/ROCmFPX is a correctness/fallback candidate; Radiance is conditional on exact artifact verification.",
     "mi300x_gfx942_status": "BLOCKED_UNQUALIFIED until exact Mini-specific serving qualification",
     "hardware_profiles": [
       {
@@ -1328,7 +1329,8 @@
         "status": "UNQUALIFIED_UNTIL_REPRODUCED",
         "gpu_exclusive_slot": true
       }
-    ]
+    ],
+    "runtime_experiment_policy": "Parallel runtime-specialist research and isolated worktree implementation; exclusive serial GPU measurements on the one physical MI300X."
   },
   "upstream_protocols": {
     "temporal": "candidate durable execution substrate; ADR required; no second scheduler",
@@ -1354,7 +1356,7 @@
     },
     "active_single_mi300x_target": {
       "model": "thinkingmachines/Inkling-2-Mini",
-      "engine_candidate": "Seekr FP8 + ROCm vLLM (primary baseline candidate; exact gfx942 qualification UNQUALIFIED)",
+      "engine_candidate": "Seekr FP8 + ROCm vLLM (commit 391877c0f3) is the first baseline candidate; SGLang is a sequential challenger; llama.cpp/ROCmFPX is a correctness/fallback candidate; Radiance is conditional on exact artifact verification.",
       "hardware": "1 physical AMD MI300X (gfx942)",
       "committed_output_tokens_per_hour": 30000000,
       "required_sustained_output_tokens_per_second": 8333.333333,
