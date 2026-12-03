@@ -30,23 +30,17 @@ At every run, pin:
 - exact runtime commit, ROCm/driver/compiler versions, container digest, kernel commits and environment;
 - physical GPU count and device identity (must be exactly one MI300X/gfx942 for a target claim).
 
-## 2. First gate — prove SGLang Inkling-2-Mini on gfx942
+## 2. First gate — qualify the primary Seekr FP8 + ROCm vLLM candidate on gfx942
 
-**Do not assume the current SGLang recipe works on MI300X.** The current official SGLang Inkling-2-Mini cookbook lists MI350X/MI355X (gfx950) for AMD and explicitly says other ROCm GPUs refuse at launch. The merged SGLang #51926 adds the Mini architecture. The open #52751 adds Mini AMD support for MI350X/MI355X (gfx950), not gfx942. The separate open #53100 targets Inkling-2-Small on gfx942, not Mini.
+The first baseline candidate is `seekr-org/Inkling-2-Mini-FP8-ROCm` with ROCm vLLM commit `391877c0f3`; its exact Mini/gfx942 path is locally UNQUALIFIED until independently reproduced. Treat this FP8 artifact as a distinct weight variant from the official mixed NVFP4/MXFP8 checkpoint. Pin exact model, tokenizer, processor, weight and container hashes for every run, and compare task quality against the declared reference.
 
-First perform a read-only source audit and produce a compatibility matrix for:
-- model registration and looped-core paths;
-- ROCm/HIP architecture gates;
-- attention and sliding-window kernels;
-- router/top-k and expert GEMM paths;
-- NVFP4 and MXFP8 expert execution;
-- loop message mixing and residual kernels;
-- graph capture, deterministic inference, cache and DSpark verification;
-- test registration and actual hardware coverage.
+Perform a read-only source/recipe audit and produce a compatibility matrix for the primary candidate: model registration and looped-core/tokenizer paths; ROCm/HIP gfx942 gates; attention/sliding-window kernels; router/top-k and expert GEMM for the actual FP8 format; loop mixing/residuals; supported speculative path; graph capture/cache; numerical, tool-call and streaming integrity; and exact test/hardware coverage.
 
-Do not infer compatibility from an `is_gfx942_supported()` helper alone. The helper is only one capability predicate; it does not prove that the Mini model's complete kernel, quantization, attention, graph and speculative paths work.
+**Runtime research may proceed in parallel; live GPU measurement is exclusive.** Independent agents may inspect and optimize vLLM/AITER, SGLang/ROCm, Radiance+DFlash2 and llama.cpp/ROCmFPX in separate worktrees, with independent tests, manifests and rollback. On one physical MI300X, only one serving engine may hold the hardware benchmark lease at a time. CPU/mock tests and static code work may run concurrently; GPU launch/soak/measurement is serialized so results are attributable.
 
-**Gate outcome:** `SUPPORTED`, `SUPPORTED_WITH_PINNED_PATCHES`, or `BLOCKED_UNQUALIFIED`. A launch-gate patch or successful model load is not enough. Require correct text/tool output, numerical checks, sustained serving and failure recovery before promotion. No GPU or cloud experiment is authorized until the owner approves its exact instance, price, spend cap, duration and teardown.
+SGLang is a sequential GPU challenger, not a prerequisite for the primary baseline. Its current official Inkling-2-Mini cookbook lists MI350X/MI355X (gfx950), not gfx942. SGLang #51926 adds Mini architecture support; #52751 covers Mini on gfx950; #53100 targets Inkling-2-Small on gfx942, not Mini. None establishes Mini on one MI300X. Qualify that challenger separately under INF-083 before testing SGLang-only DSpark, Radix/HiCache or LMCache MP options. Radiance+DFlash2 and llama.cpp/ROCmFPX are also distinct candidates; no result transfers across engines or weight variants.
+
+**Gate outcome for each engine × weight variant:** `SUPPORTED`, `SUPPORTED_WITH_PINNED_PATCHES`, or `BLOCKED_UNQUALIFIED`. A launch-gate patch or successful model load alone is not enough. Require numerical, code/tool-call, sustained-serving, restart/recovery and independent task-quality results. No GPU/model download/cloud experiment is authorized until the owner approves exact instance, artifact, price, spend cap, duration and teardown.
 
 ## 3. Runtime and upstream patch intake
 
