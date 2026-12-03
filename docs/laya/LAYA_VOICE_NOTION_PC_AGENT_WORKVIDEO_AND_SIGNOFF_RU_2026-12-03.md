@@ -172,3 +172,99 @@ This is not a claim that the features are already implemented. Existing PRs cont
 - All acceptance tests and independent evaluation receipts are attached before a Draft implementation PR is marked ready.
 - No hidden capture, unauthorized data import, auto-approval, auto-signing, auto-merge, live trading, borrowing or payment is enabled.
 
+
+
+## 11. Active-tab music recognition, local song history and voice controls
+
+### User experience
+
+Ivans opens a YouTube or TikTok page, selects **Capture this tab** in the Laya browser extension, and separately uses push-to-talk / the configured hotkey for voice commands. Laya identifies the music in the selected tab, records a song-history event on the local PC, and accepts an editable voice TaskSpec for safe, allowlisted browser/PC actions.
+
+Example commands:
+
+- "Laya, identify the music in this tab and save it to my song history."
+- "Keep listening for songs in this tab; stop after this video."
+- "Show the last 20 tracks I heard today, deduplicate repeats, and export a playlist file."
+- "Pause this tab, resume it, or open the track details."
+- "Add this recognized track to my local favourites."
+- "Stop all capture and delete the temporary audio buffer."
+
+### Separate audio paths (do not mix by default)
+
+1. **Voice command microphone:** short, push-to-talk or hotkey-bounded capture → existing local Whisper STT → editable transcript → typed LayaIntent → existing Task DAG. Microphone permission is off by default; visible indicator, bounded duration, stop/revoke and local processing required.
+2. **Music source audio:** selected active Chrome tab → Chrome MV3 extension using `chrome.tabCapture` after an explicit user gesture → short PCM analysis frames → local fingerprint/recognition adapter → metadata-only local history event.
+3. **System audio fallback:** Windows WASAPI loopback is an optional explicit source for applications outside the browser. It captures the full default output mix, not just YouTube/TikTok; the UI must warn about that and keep it opt-in.
+4. Never assume a mic recording contains the direct digital music stream. Headphones, echo cancellation, speaker bleed and background noise make mic-based matching less reliable. Use microphone recognition only as a manual fallback.
+
+Chrome tab capture must be called from a user-invoked extension action with the required permission. If the tab stream is routed away from the speakers, reconnect it to an AudioContext destination so the user can continue hearing the music. Do not silently capture tabs, change the selected tab, or continue after the user stops capture. See Chrome's official `tabCapture` and audio-recording guidance.
+
+### Song recognition and provider routing
+
+- First inspect metadata already visible in the selected tab through supported browser APIs and user-approved page context: canonical URL, tab title, host, visible video/song identifier where available, and timestamp. Treat this as a candidate, not an authoritative music match.
+- Generate a short-lived acoustic fingerprint from the selected tab's digital audio. Prefer a local fingerprint implementation where technically feasible; send only the minimum required fingerprint/short sample to a separately configured recognition provider.
+- Provider adapters must report provider, model/database version where available, request ID, query duration, confidence/score, terms/region and whether the call is free or paid. No implicit paid fallback.
+- AcoustID/Chromaprint + MusicBrainz is a possible low-cost baseline for non-commercial usage, subject to its published usage rules and application/user-key requirements. AcoustID documents a 3 requests/second per-user guideline and says user keys become required for lookups from 2027-01-01. Do not ship the example application key or user key in source code.
+- Apple ShazamKit is a distinct Apple-platform adapter; do not assume it is available on Windows/AMD/NVIDIA PCs.
+- AudD is not a free unlimited route: the published API pricing starts at $5 for 1,000 requests. ACRCloud or other commercial providers require their own plan/contract review. Default provider state is disabled until Ivans chooses a provider and accepts its privacy/cost terms.
+- If recognition is unavailable or uncertain, save `UNRECOGNIZED` / `LOW_CONFIDENCE` with source URL/time and ask for confirmation. Never invent artist/title.
+
+### Local song-history schema
+
+Store song records on the local PC in the existing Miniature state/data storage owner; this is durable disk storage, not GPU VRAM/HBM or an LLM model weight. Do not create a second generic memory system. Suggested typed record:
+
+- `song_event_id`, `recorded_at_utc`, `timezone`, `source_host`, `source_url`, `tab_title`, optional platform video ID;
+- `artist`, `title`, `album`, `isrc`, `musicbrainz_recording_id`, optional TikTok music_id when available through an authorized data route;
+- `recognition_provider`, provider request ID, provider/model/database revision, confidence, match status;
+- `fingerprint_sha256` or opaque fingerprint reference, analysis interval and query duration;
+- capture grant/session ID, user-confirmed/auto-confirmed state, source provenance and redaction status;
+- `user_tags`, favourite flag, deduplication key and deletion/retention state.
+
+Store metadata and a one-way fingerprint by default, not the original song recording, full downloaded audio, video or extracted copyrighted track. Delete temporary audio buffers as soon as the fingerprint/recognition attempt finishes; user can separately choose to save their own original voice notes. Provide search, time filters, deduplication, export (CSV/JSON/M3U where lawful), retention, delete and full local wipe.
+
+### YouTube / TikTok platform limits
+
+- Do not depend on YouTube Data API to retrieve the user's private watch history: Google's API documentation says watch-history playlist items are not accessible through the API. This design creates its own local history from explicitly selected tabs instead.
+- TikTok Display API is for an authorized creator's public profile/videos; TikTok Research API exposes a `music_id` field for approved research use cases. Do not assume a general consumer app can read any user's complete TikTok sounds history or query unrestricted music metadata. Use the user's selected tab audio + recognition provider unless an official permissioned API is actually approved.
+- No cookies, session tokens, browser-profile database scraping, credential extraction, hidden DOM scraping or bypassing platform restrictions. Read only the active tab metadata and user-selected content necessary for this feature.
+- Store source links and provider IDs, not copied full songs. Never download, redistribute, re-upload, or generate derivative copies of music without the relevant rights.
+
+### Voice-driven action allowlist
+
+Voice commands may request low-risk actions after transcript correction and task preview:
+
+- inspect selected tab title/URL and current capture state;
+- start/stop/pause the selected-tab capture;
+- identify a short bounded sample;
+- save, tag, favourite, search or export local song-history metadata;
+- play/pause/mute/seek the currently selected tab;
+- open a user-reviewed track/video link in a new tab;
+- create a local note or Notion summary after destination and privacy checks.
+
+Actions such as like/follow/comment/subscribe, public playlist edits, account settings, downloads, uploads, posting, purchases, payments, installing extensions, accepting terms or changing permissions require separate explicit review or remain disabled. No voice transcript authorizes account actions or purchases.
+
+### Acceptance tests
+
+1. Microphone STT and selected-tab audio are separate sources, with independent indicators and grants.
+2. Capture can start only after clicking the extension action for a selected eligible tab; non-selected tabs are not captured.
+3. Selected-tab capture continues playback normally; closing the tab, stop command, revoked grant or expired TTL terminates capture and erases temporary buffers.
+4. WASAPI fallback displays that it captures the system mix, not one application.
+5. The same song heard repeatedly creates one track identity with multiple timestamped listen events; wrong/uncertain matches remain unconfirmed.
+6. Test fixtures cover noisy music, speech-over-music, short clips, silence, duplicate tracks, remixes/covers and no-match responses.
+7. No raw music bytes are persisted by default; the event history stores only metadata, provenance and an optional one-way fingerprint.
+8. YouTube/TikTok official API absence or restricted permission does not trigger browser scraping; local history continues only from explicit capture.
+9. Paid recognition providers stay disabled without an explicit plan and spend cap; provider rate limits and data-retention terms are enforced.
+10. Voice injection in music, lyrics, captions, comments or tab content cannot create tasks or grant permissions.
+11. Browser actions are scoped to the selected tab ID and fresh URL/title state; no arbitrary shell, cookie access or account-level actions.
+12. User can export and erase local history; deletion tests verify audio temp files and metadata are removed from the selected storage scope.
+
+### Delivery order — fastest safe MVP
+
+1. Reuse #32 Laya Desk, #72 local STT and #33 push-to-talk/hotkey contracts. Do not duplicate the recorder or scheduler.
+2. Add a small MV3 extension with only `activeTab`, `tabCapture`, `storage` and native-messaging/loopback bridge permissions strictly needed; declare no broad history/cookies permission. Start with one selected tab only.
+3. Add a loopback-only audio-frame receiver in the existing Laya service, with bounded sample size, TTL, rate limit, strict origin/authentication token scoped to the local extension, and no internet-facing bind.
+4. Add local fingerprint + pluggable recognition adapter and a metadata-only song-history table in the existing local store.
+5. Add song history search/export and selected-tab controls to the existing Laya Desk panel.
+6. Add voice commands as typed, allowlisted intents to the existing Task DAG. The AI chip/GPU may run local STT/LLM/fingerprint compute, but durable history remains on local disk; do not treat GPU memory as persistent storage.
+7. Test on a clean Windows PC against YouTube and TikTok selected-tab scenarios before changing any PR from Draft to ready.
+
+This is a product/implementation contract only until the extension, recognition adapter, storage and tests exist. No microphone, tab, system audio, song recognition provider, GPU job, paid API, browser action, public post or account action was started while writing this document.
