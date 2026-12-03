@@ -252,7 +252,7 @@
     "engine_switch_requires_zero_active_streams": true,
     "missing_code_output_counter": "DO_NOT_ROUTE_ON_CODE_OUTPUT_OBJECTIVE",
     "max_normal_routing_status": "QUALIFIED",
-    "dispatcher_contract": "docs/roadmap/RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md",
+    "dispatcher_contract": "docs/roadmap/KRYPTON_30M_RUNTIME_PORTFOLIO_PARALLEL_AGENTS_2026-12-03.md",
     "parallel_worker_limit": 5,
     "parallel_work_lanes": [
       "runtime_source_audit",
