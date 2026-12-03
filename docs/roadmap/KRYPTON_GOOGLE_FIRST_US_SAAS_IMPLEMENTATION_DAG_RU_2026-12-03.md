@@ -528,3 +528,277 @@ PR #32 уже содержит локальный импорт выбранно�
 На дату проверки DeepSeek публикует $0.116/audio-hour list и временную цену $0.058/audio-hour. Для 25 минут это примерно $0.0483 или $0.0242 соответственно, до небольшого overlap и отдельно оплачиваемого текстового перевода. Это не spend approval; реальная цена проверяется перед запуском через #22/#31.
 
 Подробные API лимиты, UX, retry/resume, bilingual output schema и offline acceptance tests закреплены в issue #51 и Draft PR #52. Оба остаются неисполненными contracts до code PR и test receipts.
+
+
+---
+
+## 17. Krypton Compute OS: Kubernetes + единый API для AMD и NVIDIA
+
+### 17.1 Что именно строим
+
+Krypton Compute OS — это **software control plane над существующими Linux/Windows и GPU nodes**, а не новая операционная система, драйвер, BIOS или firmware.
+
+- Одна Laya/Krypton console и один API.
+- Один существующий Task DAG / scheduler / lease / evaluator (#36 / Task 001).
+- Один normalized accelerator capability contract.
+- Vendor adapters: NVIDIA CUDA/DCGM и AMD ROCm/AMD SMI.
+- Provider adapters: rented GPU instance quote/create/status/stop/destroy/billing.
+- Отдельные pinned CUDA и ROCm containers/runtime profiles.
+- Одна cost ledger #22 и spend approval #31.
+- Наблюдение агентов/голосовые команды #24/#32; media/capture #23/#35; память и portable context #25.
+
+**Kubernetes не заменяет OS и не управляет произвольными чипами напрямую.** Он размещает контейнеры на узлах, на которых уже установлены поддерживаемая Linux OS, vendor driver/runtime и device plugin. Его стабильный device-plugin framework позволяет vendor plugins регистрировать ресурсы в kubelet; для GPU примеры ресурсов — `amd.com/gpu` и `nvidia.com/gpu`. Это разные vendor resources, не общий GPU memory pool.
+
+### 17.2 Один PR или много?
+
+Один **интеграционный implementation PR** допустим только как ограниченный vertical slice:
+1. нормализованные Node/Accelerator/Workload/Lease contracts;
+2. Kubernetes adapter, который читает node labels/resources и создаёт bounded job manifests;
+3. mock NVIDIA + AMD node adapters для offline CI;
+4. read-only реальные inventory/telemetry adapters за optional extras;
+5. один placement decision path внутри существующего #36;
+6. lease, budget, cancellation, drain and teardown receipts;
+7. one operator view in Laya;
+8. independent offline tests.
+
+В этом PR нельзя обещать полноценную поддержку всех SKU/облаков/драйверов, автоматически устанавливать kernel drivers, перепрошивать чипы, запускать public cluster или менять BIOS/BMC. Каждый vendor+runtime+model profile получает собственный qualification manifest. Если добавляются реальные облачные API, несколько providers или продакшен-кластер, это будет последующее расширение того же интерфейса — не второй scheduler.
+
+### 17.3 Операционная топология
+
+- **Dell/Windows 11 operator PC:** Laya Desktop, microphone permission, local capture, transcript UI, copy/export, control client. Не назначать этот ноутбук GPU cluster control-plane host без измерений RAM/CPU/uptime/security; он остаётся операторской консолью.
+- **Krypton control plane:** one authenticated API / Task DAG / budget / state journal. На старте может работать локально и позже быть размещён на отдельном Linux host.
+- **GPU Linux workers:** каждый арендованный AMD/NVIDIA node запускает свой node agent, vendor drivers, device plugin и только разрешённые task containers.
+- **Object storage/local archive:** исходные видео, транскрипты, agent recordings, artifacts, checkpoints и receipts хранятся отдельно от ephemeral GPU VM.
+- **Optional Kubernetes distribution:** K3s рассматривается для небольшого пилотного кластера, полноценный Kubernetes — когда реально нужны multi-node policy, tenancy и capacity. Ни один вариант не устанавливает чужие GPU drivers сам по себе и не отменяет vendor prerequisites.
+
+### 17.4 Vendor adapters и общий контракт
+
+| Нормализованный capability | NVIDIA adapter | AMD adapter |
+|---|---|---|
+| Inventory / UUID / model | NVML and DCGM | AMD SMI |
+| Health / diagnostics | DCGM diagnostics | AMD SMI supported health/metrics |
+| Telemetry / jobs | DCGM fields/exporter/accounting | AMD SMI telemetry + runtime instrumentation |
+| Driver/runtime | pinned CUDA + driver manifest | pinned ROCm + driver manifest |
+| Device scheduling | NVIDIA Kubernetes device plugin | AMD Kubernetes device plugin |
+| Container profile | NVIDIA/CUDA image digest | AMD/ROCm image digest |
+
+AMD SMI — преемник ROCm SMI; для новых интеграций использовать AMD SMI, а не создавать новый adapter поверх устаревшего ROCm SMI. NVIDIA DCGM предоставляет telemetry, health, diagnostics, profiling and process accounting; он не заменяет node OS или Kubernetes scheduler.
+
+Normalized types:
+- `NodeCapability`: node_id, provider_id, region, OS, CPU, RAM, disk, network, driver/runtime, trust state, observed_at.
+- `AcceleratorCapability`: accelerator_id, vendor, architecture, memory_bytes, bandwidth, topology, partition, supported dtypes/quantizations, health, metric timestamp and source.
+- `WorkloadRequirements`: workload type, checkpoint hash, runtime profile, quantization, max context, minimum memory, throughput/latency objective, data region, max total cost.
+- `ComputeQuote`: exact SKU, GPU count, region, currency, billing unit, GPU/CPU/RAM/disk/network/egress, startup/idle/shutdown, taxes/fees when known, availability and quote expiry.
+- `ComputeLeaseReceipt`: task, owner/grant, node, exact SKU, reserved budget, lease expiry, start/stop/destroy timestamps, idle time, provider invoice IDs and final cost.
+
+Always preserve raw vendor payload and units with the normalized view. Missing/stale measurements and compatibility remain UNKNOWN. No fallback from CUDA to ROCm or vice versa unless the exact workload/runtime profile is independently qualified.
+
+### 17.5 Voice-to-chip actions
+
+Voice compiles to typed action intents; voice does not itself confer privilege.
+
+| User command | Permitted action |
+|---|---|
+| «Покажи доступные GPU» | Read-only inventory and quote |
+| «Сравни MI300X и H100 на этой задаче» | Benchmark plan and cost estimate; no launch |
+| «Запусти тест на выбранной карте, максимум 2 часа и $X» | Read back SKU/region/cap; require explicit confirmation before provider launch |
+| «Покажи, что делает агент 3» | View only that granted session's video/events/logs |
+| «Останови агент 3» | Cancel that task's worker lease; preserve evidence |
+| «Скопируй handoff для нового чата» | Generate portable text/JSON bundle; no account or external posting |
+
+Never allow a voice or transcript instruction to install drivers, run root shell, alter BIOS/BMC/firmware, reset a GPU, change clocks/voltage/power limits, create a payment, transfer funds, borrow, bridge or trade. High-impact actions need a fresh confirmation in the UI and remain disabled unless a dedicated reviewed capability exists.
+
+### 17.6 Placement: rent by accepted-task economics
+
+The scheduler should minimize **cost per accepted useful result**, not hourly price alone:
+
+`landed_cost = GPU + CPU/RAM + storage + egress + startup/idle + fees/tax + failed/retried work`
+
+`cost_per_accepted_task = landed_cost / independently_accepted_tasks`
+
+Select a node only if exact model/runtime/driver/precision, VRAM, topology, data-region, reliability and evaluator-quality gates pass. Otherwise return BLOCKED_UNQUALIFIED rather than choose the cheapest incompatible GPU.
+
+### 17.7 Current operating boundary
+
+- Existing live campaign remains **one AMD MI300X qualification for Inkling-2-Mini** under Task 001/002.
+- A NVIDIA profile can be added as a separate future comparison/qualification lane; it is not an instruction to rent a second card.
+- The model runtime and CUDA/ROCm image must be separately pinned and tested.
+- No GPU pool shares physical HBM. Cross-node/remote KV is a measured cache-transfer feature, not unlimited VRAM.
+- No runtime install, cloud launch, spend or paid provider activation is authorized by this plan.
+
+---
+
+## 18. Русское руководство: аренда GPU при сценарной оценке компании $1.2 млрд
+
+**$1.2 млрд — только сценарная оценка, сообщённая владельцем проекта. Это не подтверждённая стоимость, деньги на счёте, кредитная линия, подписанные контракты или допустимый рекламный claim.** Не использовать valuation как основание покупать GPU, брать долг или утверждать бюджет. Финансовое решение должно опираться на подтверждённые денежные потоки, гранты/кредиты с договором, финансирование и approved runway. Я не являюсь финансовым консультантом.
+
+### 18.1 Снимок публичных GPU-цен на 2026-12-03
+
+| Провайдер / GPU | Публичная цена GPU-час | Уточнение |
+|---|---:|---|
+| DigitalOcean MI300X | $2.59 | 192GB HBM3 на GPU по спецификации AMD |
+| DigitalOcean H100 | $4.41 | GPU-hour, отдельная VM-конфигурация |
+| DigitalOcean H200 | $4.47 | GPU-hour, отдельная VM-конфигурация |
+| Runpod H100 PCIe Secure Cloud | $2.89 | SKU/регион/доступность меняются |
+| Runpod H100 SXM Secure Cloud | $4.39 | другой форм-фактор и профиль |
+| Runpod H200 Secure Cloud | $5.29 | GPU-hour |
+| Runpod B200 Secure Cloud | $8.99 | GPU-hour |
+
+Это не сравнение одинаковых систем. До аренды сверять регион, CPU/RAM, локальный диск, egress, storage, минимальный срок, SLA, startup/idle и стоимость уничтожения. Публичная цена может измениться или SKU может отсутствовать.
+
+### 18.2 Сценарная стоимость пары AMD + NVIDIA
+
+На snapshot DigitalOcean: MI300X + H100 = $7.00/GPU-hour; MI300X + H200 = $7.06/GPU-hour.
+
+| Пилот | MI300X + H100 | MI300X + H200 |
+|---|---:|---:|
+| 5 часов в день | $35.00/день | $35.30/день |
+| 8 часов × 22 рабочих дня | $1,232 | $1,242.56 |
+| 24/7 × 30 дней | $5,040 | $5,083.20 |
+
+Только GPU component, без CPU/RAM/storage/network/egress/tax. Не нужно запускать две карты круглосуточно. Рекомендуется sequential matched benchmark; параллельный запуск — только если он экономит время и укладывается в утверждённый бюджет.
+
+### 18.3 Рекомендуемая программа аренды
+
+1. **Сначала offline qualification:** заморозить задачи, модели, датасет, evaluator и schema receipts. Проверить Docker image manifests и драйверные предпосылки.
+2. **AMD first:** завершить текущую одобренную квалификацию одной MI300X. Не менять модель или runtime посреди benchmark.
+3. **NVIDIA second:** запросить актуальный quote H100 или H200 и квалифицировать один node отдельно, коротким cancellable-hour pilot.
+4. **Matched workload:** тот же набор задач, prompt/context, concurrency, качество патчей, тесты и критерии принятия. Сравнить time-to-first-token, p50/p95 latency, committed output tokens/s, accepted tasks/hour, retries, utilisation, idle and actual all-in cost.
+5. **Scale only on evidence:** 30–60 дней измерять utilization, paid workload, queue delays, renewal/retention, support costs and contribution margin. Только после этого сравнивать on-demand и reserved capacity.
+6. **Reserved capacity break-even:** считать минимум брони, take-or-pay, FX, tax, egress, idle, cancellation and exit. Резерв выгоден только если ожидаемая фактическая загрузка перекрывает all-in break-even и есть подтверждённый demand.
+7. **Stop policy:** unknown price, data-region mismatch, lost credit, node health failure, budget exhausted or revoked task grant = block/cancel. Destroy cloud instance by provider API and reconcile final invoice; power-off не приравнивать к destroy.
+
+### 18.4 Separate capital pools
+
+- Model/API spend, GPU rental and storage/network → compute budget via #22/#31.
+- X advertising spend → separate marketing cap via #22/#31, never silently borrowed from compute budget.
+- Fundraising/grants/loans/private-share collateral → #30 / Studious #724–#727; not treated as available until contracted and received.
+- No automatic loan application, share pledge, debt drawdown, FX conversion, GPU purchase or auto-top-up.
+
+---
+
+## 19. Наблюдение за AI-агентами и интерактивная видеобиблиотека
+
+### 19.1 Agent Control Room
+
+Reuse issue #24, Laya PR #32, capture #23/#35 and agent benchmark #28.
+
+- One card per selected session: agent/session ID, task, provider/model, worktree/repo SHA, current phase, permission scope, cost so far and last verified event.
+- Video/screen observation is OFF by default and starts only with explicit per-session CaptureGrant and visible indicator. Observe only selected agent window/session; no hidden whole-desktop recording or other users' content.
+- UI shows live or recorded approved video, timecoded transcript, tool/action timeline, changed files, test output and spend receipts. Separate tool actions from model text; do not capture hidden chain-of-thought or credentials.
+- Voice can select an agent, request explanation, pause/cancel the scoped task or create a review draft. Any write, upload, install, deployment or spending requires a separate approval.
+- A screenshot/action link is valid only for its session and frame ID; expired/stale frames cannot be replayed as mouse coordinates.
+
+### 19.2 Interactive video → library
+
+Build a reusable artifact chain:
+1. original recording/video stored immutably with SHA-256, owner, session, source and retention status;
+2. transcript in source language plus separately aligned translation;
+3. chapters/bookmarks and clip ranges with real source timecodes;
+4. agent event timeline (task started, tool called, file changed, test passed/failed, approval, stop), with links to evidence artifacts;
+5. selected screenshots/keyframes with frame hash and permission;
+6. AI summary, claims, questions, decisions and proposed automations as replaceable derived records;
+7. clickable HTML/Markdown library index linking timestamp → transcript → video frame → artifact → task/PR.
+
+The interactive video is a derived viewer/index, not an altered original. Do not invent timestamps or imply that a generated storyboard frame is a genuine captured frame.
+
+### 19.3 Copy-to-new-chat handoff
+
+A button **Copy for new ChatGPT chat** composes a bounded portability pack:
+- project objective and current verified state;
+- last known repo branch/base SHA and open Draft PR links;
+- decisions, blockers, next requested step and acceptance tests;
+- cited transcript excerpts with timestamps and artifact hashes;
+- selected video/library links that the next chat can actually access;
+- compact Markdown handoff + machine-readable JSON capsule with schema version and checksum.
+
+Before copying, show a preview with included/excluded sources, redaction report and token/character budget. Exclude API keys, passwords, private keys, bank/card data, raw browser cookies, customer data and unrelated personal footage. No automatic posting into a new ChatGPT chat or claim of invisible cross-chat history access; user copies/pastes the generated packet.
+
+Canonical memory remains #25. This is a materialized export from approved sources, not another permanent memory store.
+
+---
+
+## 20. X Ads: acquisition plan for Krypton SaaS
+
+Marketing work package: issue #54. Existing product/claims owner: PR #21/#38; approved media #23/#35; evidence library #25; spend/cost #22/#31.
+
+### 20.1 Positioning and ad assets
+
+Sell the software outcome:
+- voice/video → bilingual transcript → searchable evidence library → approved task;
+- one control plane to observe and coordinate AI agents;
+- capability-based placement across qualified AMD and NVIDIA nodes;
+- measured compute economics instead of raw token-count marketing.
+
+Produce RU/EN 15s/30s/60s creatives with:
+- actual UI recording from approved build;
+- captions and subtitle review;
+- clear label "demo" where mocks/fixtures are used;
+- one CTA to a waitlist/demo/landing page;
+- UTM campaign/ad/creative identifiers;
+- rights-clear audio, video, logos and screenshots.
+
+Do not state "unlimited memory", "50% cheaper", guaranteed throughput, guaranteed financing, "$1.2B company valuation", or AMD/NVIDIA partnership unless each claim is substantiated and approved. Do not advertise loans, investments, securities, crypto returns or financial products as part of this software campaign.
+
+### 20.2 X policy and activation boundary
+
+X ad accounts and creatives are subject to account eligibility and ad review. Restricted categories such as financial products/services may require pre-authorization and restrictions; financial-product policy changes by jurisdiction. Therefore:
+- start with ads for developer SaaS only, with no lending/credit/investment/crypto product offer;
+- confirm the ad account is eligible in the target countries and the advertiser identity is verified;
+- use official X Ads Manager initially; only add Ads API routes after current developer access, OAuth scopes, endpoints, product eligibility and policy approval are verified;
+- campaign, line item, creative, funding instrument, objective, audience, region, daily/total cap and dates must be visible and reviewed;
+- any API-created campaign remains PAUSED; activation/publishing is a separate user action;
+- read-only spend/impression/click/video/conversion reports feed the single #22 ledger and reconcile to invoices.
+
+No auto-post, bot engagement, follower purchase, scraping, campaign activation, card creation or payment is allowed in the initial adapter.
+
+### 20.3 Measurement
+
+Pilot is an experiment, not "unlimited funds":
+- measure qualified landing visits, waitlist/meeting conversions, cost per qualified lead, CAC proxy, creative retention and product activation;
+- compare video/story/problem/technical proof creatives across small matched audiences;
+- pause on policy rejection, unknown billing, tracking failure, cost cap, privacy issue or unsupported claim;
+- scale only when product activation and gross margin justify CAC.
+
+Marketing has a separate owner-approved spend budget. The compute $50/day cap, when adopted, does not authorise X Ads spend.
+
+---
+
+## 21. Consolidated delivery DAG and single-PR proposal
+
+### One integration PR, one scheduler
+
+The proposed first **Krypton Compute OS vertical-slice PR** should be a child of issue #53 and must:
+1. add versioned capability and lease contracts under one canonical owner;
+2. add a Kubernetes backend interface with fake cluster/client tests;
+3. implement mock NVIDIA and AMD inventory/telemetry adapters;
+4. add a provider-neutral placement validator and reject unqualified images/runtime profiles;
+5. add Laya read-only inventory/quote/agent observation panel via #24/#32;
+6. emit provider usage and lease receipts into #22/#36;
+7. add cancellation/expiry/kill-switch and destroy-reconciliation tests;
+8. document optional vendor plugin manifests but never install or launch real drivers/nodes in CI.
+
+**Do not place X Ads, video capture, memory, GPU drivers, or cloud account creation in this same code PR.** They are separate interfaces/features that reuse the same control plane. PR #38 is the parent product/architecture record; #53 is the compute owner; #54 is the marketing owner; #51/#52 is transcript export.
+
+### Acceptance for the Compute OS PR
+
+- Fake AMD and NVIDIA nodes appear in the same inventory UI with honest native provenance.
+- Workload requirements choose only a qualified node and exact runtime profile.
+- Stale/unknown price, health, lease or capability denies admission.
+- One Task DAG, one lease authority, one cost ledger and one audit event stream.
+- Voice observation is read-only unless a separately approved typed action is invoked.
+- Stopping a task cancels its worker and records a stop/teardown receipt.
+- Tests use mocks; no device installation, provider API spend, cloud instance or live workload occurs.
+- Draft PR only; no merge without explicit approval.
+
+### Ordered implementation waves
+
+- **W0:** preserve PR #21/#32 contracts; exact parent ancestry and current SHA revalidated.
+- **W1:** #53 Compute OS contracts + mock K8s/NVIDIA/AMD vertical slice.
+- **W2:** connect node inventory/telemetry and voice commands to #24/#32/#36; no live spend.
+- **W3:** #23/#35 session capture and #25 evidence library + portable chat capsule.
+- **W4:** #28 same-task quality/cost benchmark; then one authorized AMD or NVIDIA rental qualification at a time.
+- **W5:** #54 X Ads RU/EN creative kit, policy review and paused campaign draft; launch only after explicit marketing budget and X account approval.
+- **W6:** integration/evaluator verifies one end-to-end task with evidence, costs, privacy and rollback.
+
+**All current additions are design and issue contracts. No Kubernetes cluster, GPU node, DeepSeek API, screen capture, X Ads account, campaign, payment, loan, share pledge, cloud rental or external model was activated.**
