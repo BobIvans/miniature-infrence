@@ -93,7 +93,7 @@ class DockerSandboxEvaluator:
         store: EventStore,
         config: DockerSandboxConfig,
         evaluator_id: str = "docker-sandbox-evaluator",
-        docker_runner: DockerRunner = subprocess.run,
+        docker_runner: DockerRunner | None = None,
     ) -> None:
         config.validate()
         if not evaluator_id.strip():
