@@ -61,6 +61,7 @@ def card(
 def request(**updates):
     values = {
         "task_id": "task-1",
+        "actor_id": "operator-1",
         "task_class": "coding",
         "model_fingerprint": MODEL,
         "hardware_fingerprint": GPU,
@@ -73,10 +74,11 @@ def request(**updates):
     return RuntimeRouteRequest(**values)
 
 
-def router():
+def router(*, canary_verifier=None):
     return RuntimePortfolioRouter(
         PROFILES,
         receipt_verifier=lambda ref, sha: ref.startswith("receipt:") and sha == RECEIPT_SHA,
+        canary_approval_verifier=canary_verifier,
     )
 
 
@@ -143,7 +145,13 @@ def test_experimental_requires_explicit_canary_approval():
     assert "experimental_profile_requires_canary" in denied.rejected[
         "radiance_iq4r_dflash2_v1"
     ]
-    allowed = router().choose(
+    allowed_router = router(
+        canary_verifier=lambda ref, actor, task, profile: (
+            ref == "approval:42" and actor == "operator-1"
+            and task == "task-1" and profile == "radiance_iq4r_dflash2_v1"
+        )
+    )
+    allowed = allowed_router.choose(
         request(allow_experimental_canary=True, canary_approval_ref="approval:42"),
         [experimental],
     )
@@ -153,6 +161,16 @@ def test_experimental_requires_explicit_canary_approval():
 def test_experimental_canary_cannot_be_requested_without_approval():
     with pytest.raises(ValueError, match="approval reference"):
         request(allow_experimental_canary=True)
+
+
+def test_forged_canary_approval_reference_is_rejected():
+    experimental = card("radiance_iq4r_dflash2_v1", qualification="EXPERIMENTAL")
+    result = router().choose(
+        request(allow_experimental_canary=True, canary_approval_ref="approval:fake"),
+        [experimental],
+    )
+    assert result.action == "NO_ELIGIBLE_PROFILE"
+    assert "canary_approval_not_verified" in result.rejected["radiance_iq4r_dflash2_v1"]
 
 
 def test_active_best_profile_dispatches_without_switch():
