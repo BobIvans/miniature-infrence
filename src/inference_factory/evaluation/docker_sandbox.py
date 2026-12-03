@@ -373,6 +373,11 @@ class DockerSandboxEvaluator:
             raise EvaluatorError(
                 "candidate checkout differs from the exact task base SHA"
             )
+        self._validate_acceptance_targets(
+            candidate_root,
+            command_kind=command_kind,
+            command_args=command_args,
+        )
 
         self._git(candidate_root, "apply", "--check", "-", input_bytes=patch_bytes)
         self._git(candidate_root, "apply", "--", "-", input_bytes=patch_bytes)
@@ -393,11 +398,19 @@ class DockerSandboxEvaluator:
             "--exclude-standard",
             "-z",
         )
-        changed = sorted(set(changed) | {item for item in untracked.split("\\x00") if item})
+        changed = sorted(set(changed) | {item for item in untracked.split(chr(0)) if item})
         if not changed:
             raise EvaluatorError("candidate patch has no changed paths")
         scopes = tuple(_safe_repo_path(path) for path in owned_paths)
         canonical_changed = [_safe_repo_path(path) for path in changed]
+        protected = [
+            path for path in canonical_changed if _is_evaluator_protected(path)
+        ]
+        if protected:
+            raise EvaluatorError(
+                "candidate patch modifies evaluator-protected paths: "
+                + ", ".join(protected[:20])
+            )
         out_of_scope = [
             path for path in canonical_changed
             if not any(_in_scope(path, scope) for scope in scopes)
