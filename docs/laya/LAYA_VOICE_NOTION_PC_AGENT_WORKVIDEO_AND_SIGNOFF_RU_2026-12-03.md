@@ -268,3 +268,18 @@ Actions such as like/follow/comment/subscribe, public playlist edits, account se
 7. Test on a clean Windows PC against YouTube and TikTok selected-tab scenarios before changing any PR from Draft to ready.
 
 This is a product/implementation contract only until the extension, recognition adapter, storage and tests exist. No microphone, tab, system audio, song recognition provider, GPU job, paid API, browser action, public post or account action was started while writing this document.
+
+
+### External technical references checked on 2026-12-03
+
+- Chrome selected-tab audio capture and permission model: https://developer.chrome.com/docs/extensions/reference/api/tabCapture
+- Chrome recording audio / screen capture / user-gesture workflow: https://developer.chrome.com/docs/extensions/how-to/web-platform/screen-capture
+- Windows WASAPI system loopback: https://learn.microsoft.com/en-us/windows/win32/coreaudio/loopback-recording
+- YouTube Data API watch-history limitation: https://developers.google.com/youtube/data/revision_history
+- TikTok Research API video query and required `research.data.basic` scope: https://developers.tiktok.com/docs/en/research-api-specs-query-videos
+- TikTok Display API scope and supported public-video/profile use cases: https://developers.tiktok.com/docs/en/display-api-overview
+- AcoustID free/non-commercial usage and 2027 user-key requirement: https://acoustid.org/webservice
+- ShazamKit acoustic signature model and matching catalog: https://developer.apple.com/documentation/shazamkit
+- AudD public API pricing: https://audd.io/document.php
+
+These sources establish API capabilities and current published conditions, not approval of any provider, legal rights to record music, or a guarantee of song-match accuracy.
