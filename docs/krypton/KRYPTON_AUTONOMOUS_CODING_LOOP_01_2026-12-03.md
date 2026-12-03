@@ -34,6 +34,36 @@ The existing single-task runtime now:
 - Reserved goal tokens are not passed into the task child envelope.
 - The Hermes adapter still records and charges its measured session after the model run; this is accounting/admission evidence, not a provider-side streaming kill switch.
 
+
+## Independent Docker evaluator and pinned RepoIntel resolver
+
+The same Draft branch now also adds two runtime adapters:
+
+### DockerSandboxEvaluator
+
+- Rebuilds a clean candidate checkout from the exact base SHA using local Git object transfer only.
+- Loads exactly one content-addressed patch artifact for the task; checks patch SHA and base SHA.
+- Checks every changed path against task owned paths and rejects changes to evaluator policy files, including `tests/**`, `conftest.py`, `pytest.ini`, `pyproject.toml`, `tox.ini`, `setup.cfg`, `sitecustomize.py` and `usercustomize.py`.
+- Verifies acceptance test targets exist at the immutable base SHA before applying the candidate patch.
+- Accepts only a narrow pytest or compileall command grammar; no shell, arbitrary Python, command chaining, arbitrary plugin options or paths outside `tests/`.
+- Requires an exact `name@sha256:<digest>` image already present locally; it never pulls images.
+- Uses only an explicitly allowed local Docker Unix socket or Docker Desktop named pipe; remote TCP/SSH Docker contexts are denied.
+- Runs as UID/GID 65532, with `--network=none`, read-only root filesystem, read-only candidate bind mount, dropped Linux capabilities, no-new-privileges, bounded memory/CPU/PIDs and a small writable tmpfs.
+- Uses a temporary empty Docker CLI config, does not forward host credentials/environment, does not mount Docker socket, and runs Python isolated mode before adding only `/workspace` to import path.
+- Bounds captured output, applies a wall-clock timeout, and removes a still-running container by CID after timeout.
+- Creates an ephemeral local candidate commit and stores bounded logs plus a receipt containing base SHA, candidate SHA, patch SHA, image digest, exit code, duration and log digest.
+
+This is a defense-in-depth local Docker evaluator, not a proof against kernel/container escape or a substitute for a dedicated isolated VM runner. The host Docker daemon and pinned evaluator image remain trusted infrastructure. The Docker engine itself has not been exercised by this GitHub CI; tests use a fake Docker CLI and real local Git.
+
+### PinnedStudiousCapsuleResolver
+
+- Requires an explicit operator pin per task ID: relative local file path, exact external Studious repo SHA and exact capsule pack SHA-256.
+- Revalidates the capsule through Miniature's existing `load_capsule` consumer, with file/content byte limits.
+- Rejects missing task pins, wrong SHA/digest, duplicate path pins, symlink traversal, non-canonical paths and paths outside the designated capsule root.
+- Never calls GitHub, never refreshes/builds RepoIntel, never copies the graph and never picks a capsule heuristically.
+
+The operator must still export a fresh capsule from a reviewed/accepted Studious exact SHA and place it in the local capsule directory with an explicit pin. The producer #723 is CI-green but remains Draft/unmerged; no live cross-repository task execution is claimed.
+
 ## Explicit non-claims and remaining gates
 
 This is an orchestration layer, not proof of an unattended production coding agent.
