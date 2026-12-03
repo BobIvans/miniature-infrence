@@ -1093,3 +1093,40 @@ Studious PR #723 — текущий кандидат на read-only SHA-bound Re
 - ChatGPT Free/Think is a session-level planning and task-intake surface. Durable progress is stored by Task ID, exact repo SHA, checkpoint and immutable artifacts; no claim of hidden cross-chat access or automatic background execution.
 
 **Status:** architecture/policy definition; no profiler collector, Kubernetes cluster, GPU rental, grant application, share offering/transfer or partner agreement has been activated.
+
+
+---
+
+## 27. Krypton Space / Edge Compute Agent Swarm — secure tunnel, DTN and $20/day BYOC pilot
+
+**Architecture:** `docs/strategy/KRYPTON_SPACE_EDGE_COMPUTE_AGENT_SWARM_ZROK_20USD_DAY_PILOT_RU_2026-12-03.md`  
+**Single-repository owner:** Miniature Inference / Krypton. No Studious code PR is required for this product slice.
+
+### Product
+- Terrestrial-first managed edge/AI compute control plane, designed to be adaptable to satellite and future orbital edge nodes.
+- 3 bounded logical agents (planner, implementation/research, independent evaluator); MVP maximum 1 active GPU workload per customer workspace.
+- Voice/text Laya intake, node health, task pause/resume/cancel, benchmark receipts, source/artifact hashes and optional owner-reviewed Draft PR.
+- Customer-owned compute and customer-owned model/API credentials by default; separately priced managed compute only after measured cost/approval.
+
+### Private connectivity
+- Historical note listed Tailscale / Cloudflare Tunnel as optional candidates, not an accepted open-source proxy stack.
+- Evaluate self-hosted **zrok/OpenZiti (Apache-2.0)** for identity-based private service connectivity; keep it as replaceable transport adapter, not scheduler or arbitrary public proxy.
+- No residential IP resale, proxy pool, IP rotation, CAPTCHA/rate-limit bypass, quota evasion, or third-party traffic relay.
+- Public shares off by default; per-tenant identity, egress policy, expiry, bandwidth limit, audit and revocation required.
+
+### Space-specific engineering
+- Add ground-only DTN/store-and-forward simulator and adapter contract for intermittent links, durable task queues, checksums, duplicate suppression, expiry and resumable transfer.
+- No flight qualification, spacecraft safety approval, thermal/radiation qualification or autonomous spacecraft control claim.
+- NASA operational DTN references and GAO space data-center constraints are linked in the architecture document.
+
+### $20/day commercial hypothesis
+- Pilot price: $20 per workspace-day ($600 per 30 days), with one customer-owned node, up to 3 logical agents and 1 active GPU workload.
+- Target direct control-plane/private-relay cost: ≤$2/day/workspace in a measured low-usage BYOC pilot.
+- The apparent 90% margin applies only to the target control-plane cost bucket; it excludes GPU, model inference, storage, high egress, support, engineering, fees, tax, insurance and compliance.
+- No unlimited compute and no resale of third-party free provider quotas. Do not launch until 7–30 day per-tenant cost telemetry and design-partner validation.
+
+### Existing owners and related work
+- Reuse #36 scheduler, #22 cost ledger, #25 memory, #28 evaluator, #31 SpendIntent, #57 Repo-to-Swarm, #64 compute/capital governance, #73/#74 Laya, #79 voice GPU operations, #61 compute adapters, #62 durable execution and #75 Market-of-Markets.
+- Studious remains read-only RepoIntel/Web3 producer; separate PR only if its canonical producer contract later needs a change.
+
+**Status:** architecture/pilot hypothesis only; no tunnel deployed, GPU rented, customer charged, orbital node connected or customer contract signed.
