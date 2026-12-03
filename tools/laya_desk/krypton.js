@@ -21,6 +21,10 @@
   let screenRecorder = null;
   let screenChunks = [];
   let screenObjectUrl = null;
+  let voiceTimer = null;
+  let screenTimer = null;
+  let voiceBytes = 0;
+  let screenBytes = 0;
   let playlistEntries = [];
   let creatorVideo = null;
 
@@ -484,9 +488,17 @@
       if (!micStream) await startMicMonitor();
       const mimeType = chooseMime(["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]);
       voiceChunks = [];
+      voiceBytes = 0;
       voiceRecorder = new MediaRecorder(micStream, mimeType ? { mimeType } : undefined);
       voiceRecorder.addEventListener("dataavailable", (event) => {
-        if (event.data && event.data.size) voiceChunks.push(event.data);
+        if (event.data && event.data.size) {
+          voiceBytes += event.data.size;
+          voiceChunks.push(event.data);
+          if (voiceBytes > 100 * 1024 * 1024 && voiceRecorder.state !== "inactive") {
+            $("voice-record-state").textContent = "Достигнут локальный лимит 100 MB; запись остановлена.";
+            voiceRecorder.stop();
+          }
+        }
       });
       voiceRecorder.addEventListener("stop", () => {
         const type = voiceRecorder && voiceRecorder.mimeType ? voiceRecorder.mimeType : "audio/webm";
@@ -494,11 +506,20 @@
         const extension = type.includes("mp4") ? "m4a" : "webm";
         setAudioDownload(blob, "krypton-podcast-take." + extension, "voice-download", "voice-playback", "voice-record-state");
         voiceChunks = [];
+        voiceBytes = 0;
+        if (voiceTimer) window.clearTimeout(voiceTimer);
+        voiceTimer = null;
         $("voice-record-start").disabled = !micStream;
         $("voice-record-stop").disabled = true;
       }, { once: true });
       voiceRecorder.start(1000);
-      $("voice-record-state").textContent = "REC · микрофон записывается локально. Нажми Stop, чтобы завершить.";
+      voiceTimer = window.setTimeout(() => {
+        if (voiceRecorder && voiceRecorder.state !== "inactive") {
+          $("voice-record-state").textContent = "Достигнут лимит записи 10 минут; файл закрывается локально.";
+          voiceRecorder.stop();
+        }
+      }, 10 * 60 * 1000);
+      $("voice-record-state").textContent = "REC · микрофон записывается локально. Лимит: 10 минут / 100 MB.";
       $("voice-record-start").disabled = true;
       $("voice-record-stop").disabled = false;
     } catch (error) {
@@ -519,15 +540,26 @@
       audio: false
     });
     screenChunks = [];
+    screenBytes = 0;
     const mimeType = chooseMime(["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]);
     screenRecorder = new MediaRecorder(screenStream, mimeType ? { mimeType } : undefined);
     screenRecorder.addEventListener("dataavailable", (event) => {
-      if (event.data && event.data.size) screenChunks.push(event.data);
+      if (event.data && event.data.size) {
+        screenBytes += event.data.size;
+        screenChunks.push(event.data);
+        if (screenBytes > 300 * 1024 * 1024 && screenRecorder.state !== "inactive") {
+          $("screen-record-state").textContent = "Достигнут локальный лимит 300 MB; запись остановлена.";
+          screenRecorder.stop();
+        }
+      }
     });
     screenRecorder.addEventListener("stop", () => {
       const blob = new Blob(screenChunks, { type: screenRecorder.mimeType || "video/webm" });
       setAudioDownload(blob, "krypton-screen-session.webm", "screen-download", null, "screen-record-state");
       screenChunks = [];
+      screenBytes = 0;
+      if (screenTimer) window.clearTimeout(screenTimer);
+      screenTimer = null;
       if (screenStream) screenStream.getTracks().forEach((track) => track.stop());
       screenStream = null;
       $("screen-record-start").disabled = false;
@@ -537,7 +569,13 @@
       if (screenRecorder && screenRecorder.state !== "inactive") screenRecorder.stop();
     }, { once: true });
     screenRecorder.start(1000);
-    $("screen-record-state").textContent = "REC · выбранный экран/вкладка записывается. Аудио не захватывается.";
+    screenTimer = window.setTimeout(() => {
+      if (screenRecorder && screenRecorder.state !== "inactive") {
+        $("screen-record-state").textContent = "Достигнут лимит записи 5 минут; WebM закрывается локально.";
+        screenRecorder.stop();
+      }
+    }, 5 * 60 * 1000);
+    $("screen-record-state").textContent = "REC · выбранный экран/вкладка записывается. Аудио не захватывается. Лимит: 5 минут / 300 MB.";
     $("screen-record-start").disabled = true;
     $("screen-record-stop").disabled = false;
   }
@@ -610,8 +648,10 @@
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = filename;
+    document.body.append(anchor);
     anchor.click();
-    URL.revokeObjectURL(url);
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   $("creator-video").addEventListener("change", async (event) => {
