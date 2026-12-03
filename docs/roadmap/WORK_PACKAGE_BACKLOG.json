@@ -327,14 +327,16 @@
       ],
       "deliverables": [
         "Actual gfx942/HBM/host RAM/NUMA/PCIe/ROCm fingerprint and one-GPU profile.",
-        "Pinned SGLang candidate, container/image digest and exact Inkling-2-Mini support matrix; fail closed while Mini/gfx942 support is unqualified.",
-        "Local static compatibility and model/runtime manifest validation before any model download or cloud action.",
-        "A generic platform-smoke path with a named control model only after prospective owner approval."
+        "Pinned Seekr FP8 + ROCm vLLM primary candidate (commit 391877c0f3; HF seekr-org/Inkling-2-Mini-FP8-ROCm) with exact artifact, tokenizer and container identity; report it as a distinct FP8 weight variant, not the official mixed NVFP4/MXFP8 checkpoint.",
+        "Parallel source/adapter optimization workspaces for vLLM/AITER, SGLang, Radiance+DFlash2 and llama.cpp/ROCmFPX; each has separate ownership and manifests.",
+        "One exclusive MI300X benchmark lease so GPU measurements run one engine at a time; model/profile challenger comparisons are sequenced by the inference admission/experiment scheduler.",
+        "Local static compatibility and model/runtime manifest validation before any model download or cloud action."
       ],
       "acceptance": [
         "Exactly one physical MI300X is declared and measured for any authorized hardware run.",
-        "No SGLang Mini/gfx942 launch is admitted until the exact runtime, attention, expert, loop, graph and DSpark paths are qualified.",
-        "Container, driver, ROCm, engine and model identity are pinned.",
+        "Different runtime codebases may be researched, implemented and CPU/mock-tested in parallel, but only one serving engine holds the MI300X benchmark lease at a time.",
+        "The primary Seekr FP8/vLLM candidate remains unqualified until exact Mini/gfx942 attention, expert, loop, graph, cache, tool-call and sustained-serving paths pass.",
+        "The official mixed NVFP4/MXFP8 checkpoint and Seekr FP8 artifact are treated as distinct weight variants with separate hashes and quality receipts.",
         "No model download or cloud spend occurs without prospective owner approval."
       ]
     },
@@ -369,7 +371,7 @@
     },
     {
       "id": "INF-068",
-      "title": "Single-MI300X Inkling-2-Mini quality-preserving inference optimization campaign",
+      "title": "Parallel runtime software optimization and quality-preserving single-MI300X Inkling campaign",
       "owner_role": "inference-optimization",
       "priority": "P1",
       "status": "proposed",
@@ -379,12 +381,10 @@
         "INF-067",
         "INF-074",
         "INF-075",
-        "INF-083",
-        "INF-084",
-        "INF-085",
-        "INF-086",
+        "INF-076",
         "INF-087",
-        "INF-090"
+        "INF-090",
+        "INF-091"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -400,15 +400,22 @@
         "INF-048"
       ],
       "deliverables": [
-        "Matched one-variable ablations for batching, Radix cache, chunked prefill, DSpark, context admission, session affinity, supported graphs, exact-shape AITER/FlyDSL/CK/Triton kernels and conditional HiCache.",
-        "Patch-intake evidence for relevant SGLang/AITER upstream work, with explicit model geometry and quantization compatibility checks.",
-        "End-to-end measurement on the exact one-card Inkling-2-Mini workload, including output goodput, latency, quality and cost."
+        "Run independent runtime-specific coding agents in parallel: vLLM/AITER, SGLang/ROCm, Radiance+DFlash2 and llama.cpp/ROCmFPX. Each agent owns a separate upstream adapter/worktree, version pins, compatibility matrix, tests and rollback plan.",
+        "Establish a matched baseline on each engine × weight variant after that profile is independently qualified; never transfer performance between variants.",
+        "Run engine-specific ablations for continuous batching, context-aware admission, session/cache affinity, prefill/decode fairness, prefix caching, supported graphs, exact-shape AITER/CK/Triton kernels and supported speculative decoding.",
+        "Use a single-card exclusive experiment lease: code review, static audits, unit tests and CPU/mock tests may run concurrently; live MI300X launches, model serving and GPU benchmarks are serialized on the one device.",
+        "Publish engine scorecards with exact artifact/hash, runtime/container/ROCm, accepted coding tasks/hour, committed output and code-output subsets, quality, latency, throughput, reliability and measured cost.",
+        "Promote the best eligible profile per task class through a deterministic capability/quality/cost-aware router; preserve manual pinning, canary, rollback and out-of-band halt."
       ],
       "acceptance": [
-        "Only one serving engine is measured at a time.",
-        "No upstream optimization is promoted from title, kernel-only speedup or a different checkpoint/hardware configuration.",
-        "Every change is independently reproduced with the same model, workload, concurrency and hardware.",
-        "Native weight formats and the reference loop pass count are preserved unless a separately evaluated variant is approved."
+        "Parallel agents never edit the same canonical files or upstream dependency without an explicit serial owner.",
+        "Only one serving engine is measured on the one MI300X at a time; no concurrent engine contention contaminates headline throughput.",
+        "No unqualified profile receives production coding tasks; experimental profiles are isolated to replay, shadow or explicit canary tasks.",
+        "The router considers task class, measured patch quality, test/tool correctness, committed output goodput, latency, queue age, memory headroom, health and cost per accepted task.",
+        "Every runtime change is independently reproduced on the same model variant, workload, concurrency and hardware.",
+        "No optimization is promoted from title, kernel-only speedup, theoretical peak or another checkpoint/hardware configuration.",
+        "Engine-specific options (DSpark, HiCache, LMCache, graphs, quantization and kernel variants) are enabled only for the engine/profile where exact compatibility tests pass.",
+        "Manual profile pinning, immediate profile quarantine, fallback only to an independently qualified profile, and rollback are tested."
       ]
     },
     {
@@ -425,9 +432,9 @@
         "INF-074",
         "INF-075",
         "INF-076",
-        "INF-083",
-        "INF-085",
-        "INF-090"
+        "INF-087",
+        "INF-090",
+        "INF-091"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -444,6 +451,13 @@
         "Multi-GPU normalized values, total-token values, cached input, prefill and rejected speculative drafts are excluded.",
         "Every result names exact model/weight hashes, engine/commit, physical GPU, workload and quality receipt.",
         "The target is not a forecast or Task 001/002 Definition-of-Done requirement."
+      ],
+      "optional_comparisons": [
+        "INF-083",
+        "INF-084",
+        "INF-085",
+        "INF-086",
+        "INF-088"
       ]
     },
     {
@@ -789,7 +803,7 @@
     },
     {
       "id": "INF-083",
-      "title": "Inkling-2-Mini and SGLang compatibility qualification on gfx942",
+      "title": "Sequential GPU challenger: Inkling-2-Mini and SGLang compatibility qualification on gfx942",
       "owner_role": "amd-runtime-architecture",
       "priority": "P0",
       "status": "proposed",
@@ -897,9 +911,10 @@
       "status": "mock_implemented",
       "depends_on": [
         "INF-062",
+        "INF-066",
+        "INF-067",
         "INF-074",
-        "INF-075",
-        "INF-083"
+        "INF-075"
       ],
       "source_task": "TASK_001_AND_TASK_002",
       "deliverables": [
@@ -1073,7 +1088,7 @@
   "target_profile": {
     "model_id": "thinkingmachines/Inkling-2-Mini",
     "variant": "official mixed NVFP4/MXFP8 checkpoint; exact revision required",
-    "primary_engine_candidate": "SGLang + ROCm/HIP",
+    "primary_engine_candidate": "Seekr FP8 + ROCm vLLM (commit 391877c0f3; exact Inkling-2-Mini/gfx942 profile remains UNQUALIFIED)",
     "mi300x_gfx942_status": "BLOCKED_UNQUALIFIED until exact Mini-specific serving qualification",
     "hardware_profiles": [
       {
@@ -1090,7 +1105,38 @@
       "required_sustained_output_tps": 8333.333333,
       "status": "UNQUALIFIED_RESEARCH_TARGET",
       "definition_of_done": false
-    }
+    },
+    "engine_sequence": [
+      {
+        "order": 1,
+        "engine": "Seekr FP8 + ROCm vLLM",
+        "role": "primary_baseline",
+        "artifact": "seekr-org/Inkling-2-Mini-FP8-ROCm",
+        "status": "UNQUALIFIED",
+        "gpu_exclusive_slot": true
+      },
+      {
+        "order": 2,
+        "engine": "SGLang + ROCm/HIP",
+        "role": "parallel_code_optimization_sequential_gpu_challenger",
+        "status": "UNQUALIFIED_ON_GFX942",
+        "gpu_exclusive_slot": true
+      },
+      {
+        "order": 3,
+        "engine": "Radiance IQ4R-V4 + DFlash2",
+        "role": "parallel_code_optimization_sequential_gpu_challenger",
+        "status": "UNQUALIFIED_ARTIFACT_IDENTITY",
+        "gpu_exclusive_slot": true
+      },
+      {
+        "order": 4,
+        "engine": "llama.cpp/ROCmFPX",
+        "role": "parallel_code_optimization_sequential_gpu_fallback_and_correctness_reference",
+        "status": "UNQUALIFIED_UNTIL_REPRODUCED",
+        "gpu_exclusive_slot": true
+      }
+    ]
   },
   "upstream_protocols": {
     "temporal": "candidate durable execution substrate; ADR required; no second scheduler",
@@ -1116,13 +1162,20 @@
     },
     "active_single_mi300x_target": {
       "model": "thinkingmachines/Inkling-2-Mini",
-      "engine_candidate": "SGLang + ROCm/HIP; gfx942 support unqualified",
+      "engine_candidate": "Seekr FP8 + ROCm vLLM (primary baseline candidate; exact gfx942 qualification UNQUALIFIED)",
       "hardware": "1 physical AMD MI300X (gfx942)",
       "committed_output_tokens_per_hour": 30000000,
       "required_sustained_output_tokens_per_second": 8333.333333,
       "status": "UNQUALIFIED_RESEARCH_TARGET",
       "definition_of_done": false,
-      "qualification": "Sustained exact-model run with pinned model/engine/runtime/precision, one physical MI300X, output counters, quality floors, latency, confidence intervals, cache/DSpark accounting and cost receipt."
+      "qualification": "Sustained exact-model run with pinned model/engine/runtime/precision, one physical MI300X, output counters, quality floors, latency, confidence intervals, cache/DSpark accounting and cost receipt.",
+      "sequential_challengers": [
+        "SGLang + ROCm/HIP",
+        "Radiance IQ4R-V4 + DFlash2",
+        "llama.cpp/ROCmFPX"
+      ],
+      "optimization_execution": "Independent runtime-specific coding agents may optimize separate runtimes in parallel. On a single MI300X, hardware measurements use an exclusive per-engine lease and are serialized.",
+      "model_variant_policy": "Seekr FP8 artifact and official mixed NVFP4/MXFP8 checkpoint are distinct weight variants; each run pins exact artifact and has independent quality evidence."
     },
     "superseded_targets": {
       "previous_500m_deepseek_output_per_hour": "SUPERSEDED_HISTORICAL_ONLY",
