@@ -262,6 +262,7 @@ function renderMediaDocument(doc, artifactId) {
   currentMediaDoc = doc;
   currentMediaArtifactId = artifactId || null;
   currentMediaContext = null;
+  $("save-transcript-library").disabled = false;
   const translated = doc.segments.filter(segment => segment.translated_text_ru).length;
   $("media-state").textContent = doc.source_kind + " · " + doc.segments.length + " сегментов";
   $("media-state").className = "pill good";
@@ -391,6 +392,24 @@ $("use-final-segments").addEventListener("click", () => {
   }
 });
 
+
+$("save-transcript-library").addEventListener("click", async () => {
+  try {
+    if (!currentMediaDoc) throw new Error("Сначала импортируй или распознай видео/аудио.");
+    $("library-status").textContent = "Сохраняю транскрипт…";
+    const result = await api("/api/library/import-transcript", jsonBody({document:currentMediaDoc}));
+    $("library-status").className = "result good";
+    $("library-status").textContent =
+      "Транскрипт сохранён: " + result.item.source_filename + " · " +
+      result.item.text_char_count + " знаков · source SHA " +
+      result.item.source_sha256.slice(0,16) + "…";
+    await refreshLibrary();
+    setTab("library");
+  } catch (error) {
+    $("media-meta").textContent = error.message;
+  }
+});
+
 $("record-start").addEventListener("click",async()=>{
   try{
     if(!appState.local_stt_configured) throw new Error("Локальный STT не настроен.");
@@ -435,4 +454,169 @@ async function init(){
     window.setInterval(refreshTasks,5000);
   }catch(error){$("server-status").textContent="OFFLINE";$("server-status").className="pill warn";showResult(error.message,"bad");}
 }
+
+const librarySelection = new Set();
+let libraryItems = [];
+
+function renderLibraryItems(items) {
+  const root = $("library-results");
+  root.replaceChildren();
+  $("library-count").textContent = items.length + " источников";
+  if (!items.length) {
+    root.className = "library-list empty";
+    root.textContent = "Совпадений нет. Импортируй выбранные файлы или измени запрос.";
+    $("library-use-context").disabled = true;
+    $("library-selection-count").textContent = "Ничего не выбрано";
+    return;
+  }
+  root.className = "library-list";
+  for (const item of items) {
+    const card = document.createElement("article");
+    card.className = "library-item";
+    const head = document.createElement("div");
+    head.className = "library-item-head";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = librarySelection.has(item.item_id);
+    checkbox.setAttribute("aria-label", "Выбрать " + item.source_filename);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) librarySelection.add(item.item_id);
+      else librarySelection.delete(item.item_id);
+      updateLibrarySelectionState();
+    });
+    const title = document.createElement("strong");
+    title.textContent = item.source_filename;
+    head.append(checkbox, title);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = item.source_provider + " · " + item.extractor +
+      " · " + Number(item.text_char_count || 0).toLocaleString("ru-RU") +
+      " знаков · SHA " + String(item.source_sha256 || "").slice(0,16) + "…";
+    const snippet = document.createElement("p");
+    snippet.className = "library-snippet";
+    snippet.textContent = item.snippet || ("Артефакт " + (item.text_artifact_id || "—"));
+    card.append(head, meta, snippet);
+    root.append(card);
+  }
+  updateLibrarySelectionState();
+}
+
+function updateLibrarySelectionState() {
+  const count = librarySelection.size;
+  $("library-use-context").disabled = count === 0;
+  $("library-selection-count").textContent = count
+    ? count + " выбранных источника"
+    : "Ничего не выбрано";
+}
+
+async function refreshLibrary(query = "") {
+  const endpoint = query
+    ? "/api/library/search?q=" + encodeURIComponent(query)
+    : "/api/library";
+  const data = await api(endpoint);
+  libraryItems = data.items || [];
+  const visible = new Set(libraryItems.map(item => item.item_id));
+  for (const selected of [...librarySelection]) {
+    if (!visible.has(selected)) librarySelection.delete(selected);
+  }
+  renderLibraryItems(libraryItems);
+}
+
+$("library-import").addEventListener("click", async () => {
+  const files = Array.from($("library-files").files || []);
+  if (!files.length) {
+    $("library-status").className = "result bad";
+    $("library-status").textContent = "Сначала выбери один или несколько файлов.";
+    return;
+  }
+  const provider = $("library-provider").value;
+  const receipts = [];
+  $("library-import").disabled = true;
+  try {
+    for (const file of files) {
+      if (!file.size || file.size > 30 * 1024 * 1024) {
+        throw new Error(file.name + ": размер должен быть от 1 байта до 30 MB.");
+      }
+      $("library-status").textContent = "Импорт: " + file.name + "…";
+      const response = await fetch("/api/library/import", {
+        method:"POST",
+        headers:{
+          "Content-Type":file.type || "application/octet-stream",
+          "X-Knowledge-Filename":encodeURIComponent(file.name),
+          "X-Knowledge-Provider":provider
+        },
+        body:file,
+        cache:"no-store"
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || ("HTTP " + response.status));
+      receipts.push(result.item);
+    }
+    $("library-status").className = "result good";
+    $("library-status").textContent = "Импортировано: " + receipts.length +
+      " · " + receipts.map(item => item.source_filename).join(", ") +
+      ". Исходные байты не сохранены; нормализованный текст и provenance сохранены локально.";
+    $("library-files").value = "";
+    await refreshLibrary($("library-query").value.trim());
+  } catch (error) {
+    $("library-status").className = "result bad";
+    $("library-status").textContent = error.message;
+  } finally {
+    $("library-import").disabled = false;
+  }
+});
+
+$("library-search").addEventListener("click", async () => {
+  try {
+    await refreshLibrary($("library-query").value.trim());
+  } catch (error) {
+    $("library-status").className = "result bad";
+    $("library-status").textContent = error.message;
+  }
+});
+$("library-refresh").addEventListener("click", async () => {
+  try {
+    $("library-query").value = "";
+    await refreshLibrary();
+  } catch (error) {
+    $("library-status").className = "result bad";
+    $("library-status").textContent = error.message;
+  }
+});
+$("library-query").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("library-search").click();
+});
+
+$("library-use-context").addEventListener("click", async () => {
+  try {
+    const itemIds = [...librarySelection];
+    if (!itemIds.length) throw new Error("Выбери хотя бы один источник.");
+    const result = await api("/api/library/context", jsonBody({
+      item_ids:itemIds.slice(0,10),
+      max_chars:3500
+    }));
+    const task = $("library-task").value.trim();
+    $("transcript").value = task + "\n\n" + result.context;
+    currentMediaContext = {
+      document_id:"knowledge-context-" + Date.now(),
+      source_sha256:result.sources.map(source => source.source_sha256).join(":").slice(0,64).padEnd(64,"0"),
+      source_filename:"selected-knowledge-library-items",
+      source_language:"mixed",
+      timing_status:"SOURCE_PROVENANCE_REFERENCES",
+      segment_ids:result.sources.map((source,index) => "libseg-" + index + "-" + source.item_id.slice(4,16))
+    };
+    validated = false;
+    $("queue-plan").disabled = true;
+    showResult(
+      "В Laya передано " + result.sources.length +
+      " выбранных источников. Создай план, проверь точный SHA, owned_paths и бюджет; очередь не запускает worker сама.",
+      "good"
+    );
+    setTab("studio");
+  } catch (error) {
+    $("library-status").className = "result bad";
+    $("library-status").textContent = error.message;
+  }
+});
+
 init();
