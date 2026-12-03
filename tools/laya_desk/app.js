@@ -451,6 +451,7 @@ async function init(){
     renderExecutionState();
     $("script").value=JSON.stringify(sampleScript(appState.repo_sha),null,2);
     renderFunctions(); await refreshTasks();
+    await refreshLibrary();
     window.setInterval(refreshTasks,5000);
   }catch(error){$("server-status").textContent="OFFLINE";$("server-status").className="pill warn";showResult(error.message,"bad");}
 }
@@ -597,14 +598,8 @@ $("library-use-context").addEventListener("click", async () => {
     }));
     const task = $("library-task").value.trim();
     $("transcript").value = task + "\n\n" + result.context;
-    currentMediaContext = {
-      document_id:"knowledge-context-" + Date.now(),
-      source_sha256:result.sources.map(source => source.source_sha256).join(":").slice(0,64).padEnd(64,"0"),
-      source_filename:"selected-knowledge-library-items",
-      source_language:"mixed",
-      timing_status:"SOURCE_PROVENANCE_REFERENCES",
-      segment_ids:result.sources.map((source,index) => "libseg-" + index + "-" + source.item_id.slice(4,16))
-    };
+    // Library evidence is included in the editable task text; do not fabricate media provenance.
+    currentMediaContext = null;
     validated = false;
     $("queue-plan").disabled = true;
     showResult(
