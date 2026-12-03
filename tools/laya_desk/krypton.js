@@ -11,6 +11,18 @@
   const audioBuffers = { studio: null, concert: null };
   const audioFiles = { studio: null, concert: null };
   let activeSources = [];
+  let micStream = null;
+  let micSource = null;
+  let micGainNode = null;
+  let voiceRecorder = null;
+  let voiceChunks = [];
+  let voiceObjectUrl = null;
+  let screenStream = null;
+  let screenRecorder = null;
+  let screenChunks = [];
+  let screenObjectUrl = null;
+  let playlistEntries = [];
+  let creatorVideo = null;
 
   async function getJson(path) {
     const response = await fetch(path, { method: "GET", cache: "no-store", credentials: "same-origin" });
@@ -108,6 +120,7 @@
     setText("gpu-state", runtime.hardware_status || "UNAVAILABLE");
     setText("hardware-status", runtime.hardware_status || "UNAVAILABLE");
     setText("model-status", runtime.local_inference_configured ? "Endpoint configured" : "Not configured");
+    setText("voice-asr-state", runtime.local_stt_configured ? "Loopback configured" : "Not configured");
     setText("function-count", functionCards.length);
     setText("task-count", ledgerTasks.length);
     const summary = $("evidence-summary");
@@ -340,6 +353,350 @@
   window.addEventListener("pagehide", () => {
     stopAudio("Страница закрыта");
     if (audioContext && audioContext.state !== "closed") audioContext.close().catch(() => {});
+  });
+
+
+  function chooseMime(candidates) {
+    if (!window.MediaRecorder) throw new Error("MediaRecorder API недоступен.");
+    for (const candidate of candidates) {
+      if (MediaRecorder.isTypeSupported(candidate)) return candidate;
+    }
+    return "";
+  }
+
+  function revokeObjectUrl(value) {
+    if (value) URL.revokeObjectURL(value);
+  }
+
+  function setAudioDownload(blob, filename, anchorId, playerId, stateId) {
+    const link = $(anchorId);
+    const player = playerId ? $(playerId) : null;
+    if (anchorId === "voice-download") {
+      revokeObjectUrl(voiceObjectUrl);
+      voiceObjectUrl = URL.createObjectURL(blob);
+    } else {
+      revokeObjectUrl(screenObjectUrl);
+      screenObjectUrl = URL.createObjectURL(blob);
+    }
+    const url = anchorId === "voice-download" ? voiceObjectUrl : screenObjectUrl;
+    link.href = url;
+    link.download = filename;
+    link.hidden = false;
+    if (player) {
+      player.src = url;
+      player.hidden = false;
+    }
+    $(stateId).textContent = "Готово: " + filename + " · " + Math.round(blob.size / 1024) + " KiB. Файл остаётся локальным до скачивания.";
+  }
+
+  async function populateMicDevices() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const select = $("mic-device");
+    const selected = select.value;
+    select.replaceChildren();
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Системный микрофон по умолчанию";
+    select.append(defaultOption);
+    for (const device of devices.filter((entry) => entry.kind === "audioinput")) {
+      const option = document.createElement("option");
+      option.value = device.deviceId;
+      option.textContent = device.label || ("Микрофон " + (select.length));
+      select.append(option);
+    }
+    if (selected && Array.from(select.options).some((option) => option.value === selected)) select.value = selected;
+  }
+
+  async function startMicMonitor() {
+    if (micStream) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Браузер не предоставляет getUserMedia. Открой локальную страницу через localhost/127.0.0.1.");
+    }
+    const deviceId = $("mic-device").value;
+    const audio = {
+      echoCancellation: false,
+      noiseSuppression: false,
+      autoGainControl: false
+    };
+    if (deviceId) audio.deviceId = { exact: deviceId };
+    micStream = await navigator.mediaDevices.getUserMedia({ audio, video: false });
+    try {
+      const context = getAudioContext();
+      await context.resume();
+      micSource = context.createMediaStreamSource(micStream);
+      micGainNode = context.createGain();
+      micGainNode.gain.value = Number($("mic-gain").value);
+      micSource.connect(micGainNode);
+      micGainNode.connect(context.destination);
+      await populateMicDevices();
+      setPill($("mic-state"), "Микрофон активен · local monitor", "good");
+      $("mic-monitor-info").textContent = "Один программный мониторинг-путь активен. Убедись, что слышишь голос в наушниках ровно один раз.";
+      $("mic-start").disabled = true;
+      $("mic-stop").disabled = false;
+      $("voice-record-start").disabled = false;
+    } catch (error) {
+      micStream.getTracks().forEach((track) => track.stop());
+      micStream = null;
+      throw error;
+    }
+  }
+
+  function stopMicMonitor() {
+    if (voiceRecorder && voiceRecorder.state !== "inactive") {
+      try { voiceRecorder.stop(); } catch (_) {}
+    }
+    if (micSource) { try { micSource.disconnect(); } catch (_) {} }
+    if (micGainNode) { try { micGainNode.disconnect(); } catch (_) {} }
+    micSource = null;
+    micGainNode = null;
+    if (micStream) micStream.getTracks().forEach((track) => track.stop());
+    micStream = null;
+    $("mic-start").disabled = false;
+    $("mic-stop").disabled = true;
+    $("voice-record-start").disabled = true;
+    setPill($("mic-state"), "Микрофон выключен", "neutral");
+    $("mic-monitor-info").textContent = "Микрофон отключён; поток и audio tracks остановлены.";
+  }
+
+  $("mic-start").addEventListener("click", async () => {
+    try { await startMicMonitor(); }
+    catch (error) {
+      setPill($("mic-state"), "Не удалось открыть микрофон", "bad");
+      $("mic-monitor-info").textContent = error.message;
+    }
+  });
+  $("mic-stop").addEventListener("click", stopMicMonitor);
+  $("mic-gain").addEventListener("input", () => {
+    if (micGainNode && audioContext) {
+      micGainNode.gain.setTargetAtTime(Number($("mic-gain").value), audioContext.currentTime, 0.015);
+    }
+  });
+  $("mic-device").addEventListener("change", async () => {
+    if (!micStream) return;
+    stopMicMonitor();
+    try { await startMicMonitor(); }
+    catch (error) { $("mic-monitor-info").textContent = error.message; }
+  });
+
+  $("voice-record-start").addEventListener("click", async () => {
+    try {
+      if (!micStream) await startMicMonitor();
+      const mimeType = chooseMime(["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]);
+      voiceChunks = [];
+      voiceRecorder = new MediaRecorder(micStream, mimeType ? { mimeType } : undefined);
+      voiceRecorder.addEventListener("dataavailable", (event) => {
+        if (event.data && event.data.size) voiceChunks.push(event.data);
+      });
+      voiceRecorder.addEventListener("stop", () => {
+        const type = voiceRecorder && voiceRecorder.mimeType ? voiceRecorder.mimeType : "audio/webm";
+        const blob = new Blob(voiceChunks, { type });
+        const extension = type.includes("mp4") ? "m4a" : "webm";
+        setAudioDownload(blob, "krypton-podcast-take." + extension, "voice-download", "voice-playback", "voice-record-state");
+        voiceChunks = [];
+        $("voice-record-start").disabled = !micStream;
+        $("voice-record-stop").disabled = true;
+      }, { once: true });
+      voiceRecorder.start(1000);
+      $("voice-record-state").textContent = "REC · микрофон записывается локально. Нажми Stop, чтобы завершить.";
+      $("voice-record-start").disabled = true;
+      $("voice-record-stop").disabled = false;
+    } catch (error) {
+      $("voice-record-state").textContent = "Запись не начата: " + error.message;
+    }
+  });
+
+  $("voice-record-stop").addEventListener("click", () => {
+    if (voiceRecorder && voiceRecorder.state !== "inactive") voiceRecorder.stop();
+  });
+
+  async function startScreenRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      throw new Error("Screen Capture API недоступен в этом браузере.");
+    }
+    screenStream = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: { ideal: 30, max: 30 } },
+      audio: false
+    });
+    screenChunks = [];
+    const mimeType = chooseMime(["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]);
+    screenRecorder = new MediaRecorder(screenStream, mimeType ? { mimeType } : undefined);
+    screenRecorder.addEventListener("dataavailable", (event) => {
+      if (event.data && event.data.size) screenChunks.push(event.data);
+    });
+    screenRecorder.addEventListener("stop", () => {
+      const blob = new Blob(screenChunks, { type: screenRecorder.mimeType || "video/webm" });
+      setAudioDownload(blob, "krypton-screen-session.webm", "screen-download", null, "screen-record-state");
+      screenChunks = [];
+      if (screenStream) screenStream.getTracks().forEach((track) => track.stop());
+      screenStream = null;
+      $("screen-record-start").disabled = false;
+      $("screen-record-stop").disabled = true;
+    }, { once: true });
+    screenStream.getVideoTracks()[0].addEventListener("ended", () => {
+      if (screenRecorder && screenRecorder.state !== "inactive") screenRecorder.stop();
+    }, { once: true });
+    screenRecorder.start(1000);
+    $("screen-record-state").textContent = "REC · выбранный экран/вкладка записывается. Аудио не захватывается.";
+    $("screen-record-start").disabled = true;
+    $("screen-record-stop").disabled = false;
+  }
+
+  $("screen-record-start").addEventListener("click", async () => {
+    try { await startScreenRecording(); }
+    catch (error) {
+      $("screen-record-state").textContent = "Screen capture не начат: " + error.message;
+      $("screen-record-start").disabled = false;
+    }
+  });
+  $("screen-record-stop").addEventListener("click", () => {
+    if (screenRecorder && screenRecorder.state !== "inactive") screenRecorder.stop();
+  });
+
+  $("playlist-files").addEventListener("change", async (event) => {
+    const files = Array.from(event.target.files || []);
+    $("playlist-list").replaceChildren();
+    playlistEntries = [];
+    if (!files.length) {
+      $("playlist-list").append(makeListItem("Нет выбранных треков", "Выбери собственные или лицензированные audio files.", null));
+      $("playlist-export").disabled = true;
+      return;
+    }
+    if (files.some((file) => file.size > 250 * 1024 * 1024)) {
+      $("playlist-list").append(makeListItem("Файл слишком большой", "Лимит одного manifest entry: 250 MB.", null));
+      $("playlist-export").disabled = true;
+      return;
+    }
+    $("playlist-list").append(makeListItem("Проверка выбранных файлов…", files.length + " track(s)", null));
+    try {
+      playlistEntries = [];
+      for (const file of files) {
+        playlistEntries.push({
+          filename: file.name.replace(/[\r\n]/g, "_"),
+          size_bytes: file.size,
+          media_type: file.type || "unknown",
+          sha256: await sha256(file)
+        });
+      }
+      $("playlist-list").replaceChildren(...playlistEntries.map((entry) =>
+        makeListItem(entry.filename, entry.media_type + " · " + entry.size_bytes + " bytes · SHA-256 " + entry.sha256, null)
+      ));
+      $("playlist-export").disabled = false;
+    } catch (error) {
+      $("playlist-list").replaceChildren(makeListItem("Manifest error", error.message, null));
+      $("playlist-export").disabled = true;
+    }
+  });
+
+  $("playlist-export").addEventListener("click", () => {
+    if (!playlistEntries.length) return;
+    if (!$("rights-confirm").checked) {
+      $("playlist-list").append(makeListItem("Нужно подтверждение прав", "Подтверди разрешение на использование каждого выбранного файла.", null));
+      return;
+    }
+    const title = ($("playlist-title").value || "Krypton playlist").replace(/[\r\n]/g, " ").trim();
+    const lines = ["#EXTM3U", "#PLAYLIST:" + title, "#KRYPTON_RIGHTS_DECLARATION:OWNER_ASSERTED"];
+    for (const entry of playlistEntries) {
+      lines.push("#KRYPTON_SHA256:" + entry.sha256);
+      lines.push("#EXTINF:-1," + entry.filename);
+      lines.push(entry.filename);
+    }
+    downloadText(lines.join("\n") + "\n", "krypton-playlist.m3u", "audio/x-mpegurl");
+  });
+
+  function downloadText(text, filename, type) {
+    const blob = new Blob([text], { type: type || "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  $("creator-video").addEventListener("change", async (event) => {
+    creatorVideo = null;
+    const file = event.target.files && event.target.files[0];
+    if (!file) {
+      $("creator-video-meta").textContent = "Видеофайл не выбран.";
+      $("creator-export").disabled = true;
+      return;
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      $("creator-video-meta").textContent = "Локальный manifest limit: 100 MB. Выбери меньший файл.";
+      $("creator-export").disabled = true;
+      return;
+    }
+    $("creator-video-meta").textContent = "Чтение метаданных и SHA-256 локально…";
+    try {
+      const url = URL.createObjectURL(file);
+      const video = document.createElement("video");
+      video.preload = "metadata";
+      video.muted = true;
+      const metadata = await new Promise((resolve, reject) => {
+        video.onloadedmetadata = () => resolve({
+          duration_seconds: Number.isFinite(video.duration) ? video.duration : null,
+          width: video.videoWidth,
+          height: video.videoHeight
+        });
+        video.onerror = () => reject(new Error("Браузер не смог прочитать видео метаданные."));
+        video.src = url;
+      }).finally(() => URL.revokeObjectURL(url));
+      creatorVideo = {
+        filename: file.name.replace(/[\r\n]/g, "_"),
+        size_bytes: file.size,
+        media_type: file.type || "unknown",
+        sha256: await sha256(file),
+        ...metadata
+      };
+      $("creator-video-meta").textContent = creatorVideo.filename + " · " +
+        formatDuration(creatorVideo.duration_seconds) + " · " + creatorVideo.width + "×" + creatorVideo.height +
+        " · SHA-256 " + creatorVideo.sha256 + " · local only";
+      $("creator-export").disabled = false;
+    } catch (error) {
+      creatorVideo = null;
+      $("creator-video-meta").textContent = "Не удалось подготовить manifest: " + error.message;
+      $("creator-export").disabled = true;
+    }
+  });
+
+  $("creator-export").addEventListener("click", () => {
+    if (!creatorVideo) return;
+    if (!$("rights-confirm").checked) {
+      $("creator-video-meta").textContent = "Сначала подтверди права на выбранные видео, аудио и голоса.";
+      return;
+    }
+    const packageDraft = {
+      schema_version: "krypton.creator-draft.v1",
+      status: "DRAFT_ONLY",
+      created_at: new Date().toISOString(),
+      source_video: creatorVideo,
+      language: $("creator-language").value,
+      creative_brief: $("creator-caption").value.trim(),
+      rights: { declaration: "OWNER_ASSERTED", independently_verified: false },
+      transformations: {
+        ai_remix: "NOT_RUN",
+        stem_separation: "NOT_RUN",
+        subtitles: "NOT_RUN",
+        ru_en_translation: "NOT_RUN",
+        aspect_ratio_9_16: "NOT_RENDERED"
+      },
+      publishing: { status: "NOT_PUBLISHED", destination_approval_required: true }
+    };
+    downloadText(JSON.stringify(packageDraft, null, 2), "krypton-creator-draft.json", "application/json");
+    $("creator-video-meta").textContent += " · Draft manifest exported; no video rendered or uploaded.";
+  });
+
+  window.addEventListener("pagehide", () => {
+    stopMicMonitor();
+    if (screenRecorder && screenRecorder.state !== "inactive") {
+      try { screenRecorder.stop(); } catch (_) {}
+    } else if (screenStream) {
+      screenStream.getTracks().forEach((track) => track.stop());
+      screenStream = null;
+    }
+    revokeObjectUrl(voiceObjectUrl);
+    revokeObjectUrl(screenObjectUrl);
   });
 
   refreshAll();
