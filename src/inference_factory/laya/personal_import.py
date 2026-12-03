@@ -25,7 +25,6 @@ from urllib.request import HTTPRedirectHandler
 from inference_factory.laya.chrome_history import (
     DEFAULT_LIMIT,
     export_chrome_history,
-    write_export,
 )
 from inference_factory.laya.media import SUPPORTED_MEDIA_SUFFIXES
 
