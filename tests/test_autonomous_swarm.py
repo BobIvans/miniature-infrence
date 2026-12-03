@@ -9,9 +9,11 @@ from inference_factory.contracts.task import Task, TaskGraph
 from inference_factory.control_plane.governor import BudgetGovernor
 from inference_factory.control_plane.halt import HaltSupervisor
 from inference_factory.control_plane.scheduler import AgentScheduler
+from inference_factory.control_plane.runtime import run_task
 from inference_factory.control_plane.swarm import AutonomousCodingLoop, SwarmError
 from inference_factory.evaluation.mock import MockEvaluator
 from inference_factory.ledger.store import EventStore
+from inference_factory.workers.base import WorkerError
 from inference_factory.workers.mock import MockWorker
 
 
@@ -209,4 +211,66 @@ def test_run_task_limit_is_bounded(tmp_path):
     with pytest.raises(ValueError, match="max_tasks"):
         loop.run(max_tasks=33)
 
+    store.close()
+
+
+def test_halt_after_claim_returns_task_to_ready_and_releases_lease(tmp_path):
+    store, scheduler, governor, _, worker, evaluator, _ = _setup(tmp_path)
+
+    class HaltAfterClaim:
+        calls = 0
+
+        def is_halted(self):
+            self.calls += 1
+            return self.calls >= 2
+
+    halt = HaltAfterClaim()
+    with pytest.raises(WorkerError, match="halted during execution"):
+        run_task(
+            store=store,
+            scheduler=scheduler,
+            worker=worker,
+            evaluator=evaluator,
+            governor=governor,
+            halt=halt,
+            task_id="task-one",
+            repo_sha=REPO_SHA,
+        )
+
+    assert scheduler.task_status("task-one") == "READY"
+    assert store.active_lease("task-one") is None
+    store.close()
+
+
+def test_evaluator_exception_pauses_run_and_releases_lease(tmp_path):
+    store, scheduler, governor, halt, worker, _, _ = _setup(tmp_path)
+
+    class BrokenEvaluator:
+        evaluator_id = "broken-evaluator"
+        saturated = False
+
+        def evaluate(self, **kwargs):
+            raise RuntimeError("evaluator unavailable")
+
+    loop = AutonomousCodingLoop(
+        store=store,
+        scheduler=scheduler,
+        evaluator=BrokenEvaluator(),
+        governor=governor,
+        halt=halt,
+        workers=(worker,),
+        goal_id="goal-swarm",
+        repo_sha=REPO_SHA,
+    )
+
+    receipt = loop.run(
+        max_tasks=2,
+        execute=True,
+        approval_ref="operator-approval-evaluator-error-001",
+    )
+
+    assert receipt.status == "PAUSED_RETRYABLE"
+    assert scheduler.task_status("task-one") == "FAILED_RETRYABLE"
+    assert store.active_lease("task-one") is None
+    assert scheduler.task_status("task-two") == "READY"
     store.close()
