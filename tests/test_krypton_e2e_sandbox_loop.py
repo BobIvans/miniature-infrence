@@ -91,7 +91,9 @@ def test_one_task_flows_through_pinned_capsule_worker_and_sandbox_evaluator(
     _git(source_repo, "commit", "-m", "integration base")
     base_sha = _git(source_repo, "rev-parse", "HEAD")
 
-    capsule_source, capsule_payload = _write_capsule(tmp_path / "capsule-build")
+    capsule_build = tmp_path / "capsule-build"
+    capsule_build.mkdir()
+    capsule_source, capsule_payload = _write_capsule(capsule_build)
     capsule_root = tmp_path / "capsules"
     capsule_root.mkdir()
     capsule_path = capsule_root / "task-one.json"
