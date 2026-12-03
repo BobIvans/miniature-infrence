@@ -14,6 +14,7 @@ import shlex
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -110,6 +111,11 @@ class DockerSandboxEvaluator:
         self.work_root.mkdir(parents=True, exist_ok=True)
         if not self.work_root.is_dir():
             raise ValueError("work_root must be a regular directory")
+        if (
+            self.work_root.is_relative_to(self.repo_root)
+            or self.repo_root.is_relative_to(self.work_root)
+        ):
+            raise ValueError("work_root must be separate from the source checkout")
         self.store = store
         self.config = config
         self.evaluator_id = evaluator_id
@@ -482,9 +488,12 @@ class DockerSandboxEvaluator:
         return candidate_sha
 
     def _docker_env(self, home: Path) -> dict[str, str]:
+        docker_config = home / ".docker"
+        docker_config.mkdir(parents=True, exist_ok=True)
         env = {
             "PATH": os.environ.get("PATH", ""),
             "HOME": str(home),
+            "DOCKER_CONFIG": str(docker_config),
         }
         for key in ("SYSTEMROOT", "WINDIR", "PATHEXT"):
             if key in os.environ:
@@ -498,22 +507,75 @@ class DockerSandboxEvaluator:
         timeout: int,
         env: dict[str, str],
     ) -> subprocess.CompletedProcess[str]:
-        try:
-            return self.docker_runner(
+        if self.docker_runner is not None:
+            try:
+                completed = self.docker_runner(
+                    args,
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout,
+                    check=False,
+                    shell=False,
+                    env=env,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise TimeoutError("Docker sandbox command timed out") from exc
+            except OSError as exc:
+                raise EvaluatorError(
+                    f"local Docker engine is unavailable: {type(exc).__name__}"
+                ) from exc
+            return subprocess.CompletedProcess(
                 args,
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-                check=False,
+                completed.returncode,
+                stdout=_truncate_utf8(
+                    (completed.stdout or "") + (completed.stderr or ""),
+                    self.config.max_log_bytes,
+                ),
+                stderr="",
+            )
+
+        try:
+            process = subprocess.Popen(
+                args,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
                 shell=False,
                 env=env,
             )
-        except subprocess.TimeoutExpired as exc:
-            raise TimeoutError("Docker sandbox command timed out") from exc
         except OSError as exc:
             raise EvaluatorError(
                 f"local Docker engine is unavailable: {type(exc).__name__}"
             ) from exc
+
+        captured = bytearray()
+
+        def drain_output() -> None:
+            assert process.stdout is not None
+            while True:
+                chunk = process.stdout.read(65536)
+                if not chunk:
+                    break
+                remaining = self.config.max_log_bytes - len(captured)
+                if remaining > 0:
+                    captured.extend(chunk[:remaining])
+
+        reader = threading.Thread(target=drain_output, daemon=True)
+        reader.start()
+        try:
+            return_code = process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired as exc:
+            process.kill()
+            process.wait()
+            reader.join(timeout=5)
+            raise TimeoutError("Docker sandbox command timed out") from exc
+        reader.join(timeout=5)
+        output = bytes(captured).decode("utf-8", "replace")
+        return subprocess.CompletedProcess(
+            args,
+            return_code,
+            stdout=output,
+            stderr="",
+        )
 
     def _run_container(
         self,
