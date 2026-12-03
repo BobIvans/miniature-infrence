@@ -384,7 +384,11 @@
         "INF-076",
         "INF-087",
         "INF-090",
-        "INF-091"
+        "INF-091",
+        "INF-094",
+        "INF-095",
+        "INF-096",
+        "INF-097"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -434,7 +438,10 @@
         "INF-076",
         "INF-087",
         "INF-090",
-        "INF-091"
+        "INF-091",
+        "INF-098",
+        "INF-099",
+        "INF-100"
       ],
       "source_task": "TASK_002",
       "source_legacy_ids": [
@@ -444,7 +451,8 @@
       "deliverables": [
         "Exact conversion of 30M committed output tokens/hour to 8,333.33 committed output TPS.",
         "Sustained one-MI300X Inkling-2-Mini output frontier with code and reasoning subsets, latency percentiles, confidence intervals, task quality and cost.",
-        "Transparent bottleneck and feasibility report; distinguish achieved result, theoretical bound, kernel microbenchmark and simulated acceptance."
+        "Transparent bottleneck and feasibility report; distinguish achieved result, theoretical bound, kernel microbenchmark and simulated acceptance.",
+        "Task-class runtime portfolio comparison and real-time route performance/quality/cost report."
       ],
       "acceptance": [
         "30M/hour remains UNQUALIFIED unless exact single-card evidence meets the threshold in a sustained run with quality gates.",
@@ -1082,6 +1090,190 @@
         "No unbounded recursive spawning: depth and fan-out are enforced by budget validation at every fan-out.",
         "Overlapping ownership is serialized or denied before any mutation; read-only roles cannot mutate.",
         "Flow receipts are SIMULATED-labeled unless measured evidence artifacts are attached; budget inheritance caps recursion."
+      ]
+    },
+    {
+      "id": "INF-094",
+      "title": "Parallel runtime lane A — Seekr FP8 + ROCm vLLM / AITER primary baseline",
+      "owner_role": "runtime-vllm-aiter",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066",
+        "INF-067",
+        "INF-074",
+        "INF-075",
+        "INF-091"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Separate owner/worktree for the Seekr FP8 + ROCm vLLM lane, pinned to engine commit 391877c0f3 and exact Seekr model/tokenizer/container identities.",
+        "Matched one-card baseline and independent ablations for batching, AITER, graphs, supported DSpark, KV/cache and context scheduling.",
+        "Scorecards for every declared coding task class with quality, accepted tasks/hour, committed output rate, latency, HBM and measured cost."
+      ],
+      "acceptance": [
+        "No hardware-qualified claim without a verified one-MI300X receipt.",
+        "Seekr FP8 is a distinct variant from the official mixed NVFP4/MXFP8 checkpoint.",
+        "Optimizations are one-variable, independently reproduced, rolled back when quality or stability degrades.",
+        "Shared interfaces are changed only by their canonical owner."
+      ]
+    },
+    {
+      "id": "INF-095",
+      "title": "Parallel runtime lane B — SGLang / ROCm challenger qualification and optimization",
+      "owner_role": "runtime-sglang-rocm",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-074",
+        "INF-075",
+        "INF-083",
+        "INF-085",
+        "INF-086"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Separate owner/worktree for SGLang Mini source and kernel compatibility on gfx942.",
+        "Qualify SGLang-native DSpark, Unified Radix Cache, chunked prefill, HiCache and conditional multi-process LMCache only for the exact build.",
+        "Produce the same workload/task-class scorecards as the primary vLLM lane."
+      ],
+      "acceptance": [
+        "Parallel source and CPU/mock work may proceed immediately; GPU tests require the SGLang Mini/gfx942 compatibility gate and exclusive MI300X lease.",
+        "Do not conflate Mini/gfx950 or Inkling-Small/gfx942 with Mini/gfx942.",
+        "Do not import vLLM CLI flags, AITER assumptions or speculative settings into SGLang.",
+        "No LMCache/NVMe tier is enabled without exact compatibility, recovery and matched quality/latency evidence."
+      ]
+    },
+    {
+      "id": "INF-096",
+      "title": "Parallel runtime lane C — Radiance IQ4R-V4 + DFlash2 artifact and performance qualification",
+      "owner_role": "runtime-radiance-dflash",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066",
+        "INF-067",
+        "INF-074",
+        "INF-075"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Separate owner/worktree to establish exact model artifact, license, checkpoint/shard hashes, tokenizer, runtime revision and DFlash2 compatibility.",
+        "Static/CPU correctness harness, memory estimate, draft acceptance and verification-cost instrumentation.",
+        "Independent one-card scorecard only if the artifact and runtime pass the gfx942 compatibility gate."
+      ],
+      "acceptance": [
+        "Unverified IQ4R-V4 artifact identity remains BLOCKED; do not download or benchmark an unidentified artifact.",
+        "R9700 or multi-GPU results are not MI300X evidence.",
+        "Any quantized variant is identified separately from the official or Seekr FP8 artifacts.",
+        "No GPU experiment without owner approval and exclusive MI300X lease."
+      ]
+    },
+    {
+      "id": "INF-097",
+      "title": "Parallel runtime lane D — llama.cpp / ROCmFPX fallback and correctness reference",
+      "owner_role": "runtime-llamacpp-rocmfpx",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066",
+        "INF-074",
+        "INF-075"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Separate owner/worktree for llama.cpp/ROCmFPX with exact checkpoint/build/quantization identity.",
+        "Pin Inkling Mini mix() optimization and gfx942 NVFP4 scale correction; run backend-op, numerical, tool-call and task-quality suites.",
+        "Matched one-card fallback/correctness scorecards with exact commit, compiler and artifact receipts."
+      ],
+      "acceptance": [
+        "Both required upstream correctness fixes and backend-op tests are present in the exact build.",
+        "Commit-message speedups are not treated as measured results.",
+        "Alternative GGUF/ROCmFPX quantization is never relabeled as the official mixed checkpoint.",
+        "GPU experiment uses the exclusive MI300X lease."
+      ]
+    },
+    {
+      "id": "INF-098",
+      "title": "Evidence-backed real-time runtime portfolio routing integration",
+      "owner_role": "inference-routing-integration",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-064",
+        "INF-087",
+        "INF-090",
+        "INF-094",
+        "INF-095",
+        "INF-096",
+        "INF-097"
+      ],
+      "source_task": "TASK_001_AND_TASK_002",
+      "deliverables": [
+        "Wire RuntimePortfolioRouter to an independently verified scorecard store and the existing inference request ingress/admission scheduler.",
+        "Select per task class and objective using exact model, hardware and workload fingerprints, quality floors, latency, HBM, health and measured cost.",
+        "Expose route decision, active profile, desired profile, rank, rejection reasons, scorecard freshness and evidence receipt to Laya/Krypton.",
+        "Add a supervisor handoff contract for drain/switch/warmup; use the existing task ledger, scheduler and HaltSupervisor."
+      ],
+      "acceptance": [
+        "Unqualified/stale/mismatched profiles never receive normal coding requests.",
+        "Experimental routing requires an approval receipt verified against actor, task and profile.",
+        "Active streams are never split across engines on one GPU; a switch waits for drain and health/warmup.",
+        "Route selection is deterministic and replayable, with task-class scorecards.",
+        "One inference admission authority remains canonical; no second router or queue is deployed."
+      ]
+    },
+    {
+      "id": "INF-099",
+      "title": "Tokenizer-bound committed code-output attribution and code-throughput scorecards",
+      "owner_role": "coding-token-accounting",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-074",
+        "INF-076"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Versioned tokenizer-bound classifier that attributes committed output tokens to code, reasoning and prose without character-count estimates.",
+        "Benchmark receipt fields for code_output_tokens/sec and code_output_tokens/hour, bound to tokenizer, model variant and classifier revision.",
+        "Regression corpus for code, JSON, Markdown, code fences, inline code, tool calls, mixed prose/code and multilingual comments."
+      ],
+      "acceptance": [
+        "Only committed output tokens may be classified; cached input, prompt, prefill, rejected drafts and cancelled partial output are excluded.",
+        "The sum of code/reasoning/prose classes cannot exceed the committed-output total.",
+        "Missing or ambiguous attribution remains UNAVAILABLE, not estimated.",
+        "The code-output route objective is disabled until independent classifier evaluation passes."
+      ]
+    },
+    {
+      "id": "INF-100",
+      "title": "Exclusive MI300X experiment lease and safe runtime activation supervisor",
+      "owner_role": "mi300x-experiment-supervisor",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-058",
+        "INF-059",
+        "INF-062",
+        "INF-063",
+        "INF-066"
+      ],
+      "source_task": "TASK_002",
+      "deliverables": [
+        "Represent the physical MI300X as one exclusive resource claim using the existing canonical lease/fencing authority.",
+        "Implement drain, process stop/teardown, identity recheck, profile render/hash verification, single-engine launch, health/warmup and failure rollback.",
+        "Bind every experiment to owner approval, GPU UUID, model/runtime/container hashes, spend/time caps and immutable receipt.",
+        "Connect STOP_ALL_MY_JOBS and out-of-band halt to the same supervisor."
+      ],
+      "acceptance": [
+        "At most one live serving engine owns the MI300X resource lease.",
+        "Stale fencing tokens cannot launch or publish a benchmark.",
+        "A switch is refused while active streams remain or a prior engine process is unaccounted for.",
+        "Halt stops dispatch and owned workers/servers; only an explicit operator resume restores service.",
+        "No GPU/cloud launch or spend without a fresh, explicit owner approval."
       ]
     }
   ],
