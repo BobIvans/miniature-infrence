@@ -1,0 +1,17 @@
+{
+  "scenario_id": "jpy-1bn-eur-90d-illustrative",
+  "home_currency": "EUR",
+  "principal_jpy": "1000000000",
+  "annual_loan_apr_percent": "3.0",
+  "term_days": 90,
+  "start_home_per_jpy": "0.0060",
+  "end_home_per_jpy": "0.0063",
+  "buy_fx_spread_bps": "30",
+  "sell_fx_spread_bps": "30",
+  "asset_return_percent": "8.0",
+  "buy_asset_fee_bps": "10",
+  "sell_asset_fee_bps": "10",
+  "loan_origination_fee_jpy": "0",
+  "other_exit_fee_home": "0",
+  "label": "USER_SUPPLIED_ILLUSTRATIVE_ASSUMPTIONS"
+}

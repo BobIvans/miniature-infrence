@@ -1,0 +1,123 @@
+{
+  "schema_version": "krypton.runtime-portfolio.v1",
+  "campaign_target": {
+    "model_family": "thinkingmachines/Inkling-2-Mini",
+    "hardware": "one AMD Instinct MI300X / gfx942",
+    "committed_output_tokens_per_hour": 30000000,
+    "required_committed_output_tokens_per_second": 8333.333333,
+    "status": "UNQUALIFIED_RESEARCH_TARGET"
+  },
+  "execution_model": {
+    "runtime_code_optimization": "PARALLEL",
+    "static_audit_and_cpu_mock_tests": "PARALLEL",
+    "live_gpu_benchmarks_on_one_card": "EXCLUSIVE_SERIALIZED",
+    "one_active_serving_engine_per_gpu": true,
+    "benchmark_lease_owner": "existing canonical AgentScheduler/EventStore task lease with fencing",
+    "scheduler_authorities": 1
+  },
+  "runtime_lanes": [
+    {
+      "id": "seekr_fp8_rocm_v1",
+      "engine": "vLLM + ROCm + AITER",
+      "role": "primary_baseline",
+      "weight_variant": "Seekr FP8 E4M3FNUZ artifact",
+      "hardware_qualification": "UNQUALIFIED"
+    },
+    {
+      "id": "sglang_mini_rocm_v1",
+      "engine": "SGLang + ROCm/HIP",
+      "role": "challenger",
+      "weight_variant": "official mixed NVFP4/MXFP8 checkpoint",
+      "hardware_qualification": "BLOCKED_UNQUALIFIED_ON_GFX942"
+    },
+    {
+      "id": "radiance_iq4r_dflash2_v1",
+      "engine": "Radiance + DFlash2",
+      "role": "challenger",
+      "weight_variant": "IQ4R-V4 artifact identity unverified",
+      "hardware_qualification": "UNQUALIFIED"
+    },
+    {
+      "id": "llamacpp_rocmfpx_v1",
+      "engine": "llama.cpp / ROCmFPX",
+      "role": "fallback_and_correctness_reference",
+      "weight_variant": "exact per-build artifact identity required",
+      "hardware_qualification": "UNQUALIFIED"
+    }
+  ],
+  "task_classes": [
+    "short_code_iteration",
+    "repository_reasoning",
+    "long_context_implementation",
+    "test_repair_debugging",
+    "tool_heavy_coding",
+    "code_review_verification"
+  ],
+  "route_objectives": [
+    "accepted_work_per_dollar",
+    "code_output_per_dollar",
+    "committed_output_per_dollar"
+  ],
+  "default_route_objective": "accepted_work_per_dollar",
+  "hard_gates": [
+    "independently_verified_receipt",
+    "exact_model_fingerprint",
+    "exact_hardware_fingerprint",
+    "exact_workload_sha256",
+    "qualification_status",
+    "quality_floor",
+    "fresh_scorecard",
+    "healthy_profile",
+    "latency_limit_if_set",
+    "minimum_hbm_headroom",
+    "known_positive_cost"
+  ],
+  "canary": {
+    "experimental_allowed_only": true,
+    "requires_allow_experimental_flag": true,
+    "requires_independent_approval_receipt": true,
+    "approval_bound_to": [
+      "actor_id",
+      "task_id",
+      "profile_id"
+    ],
+    "unqualified_profile_normal_dispatch": false
+  },
+  "engine_switch": {
+    "requires_zero_active_streams": true,
+    "requires_exclusive_hardware_lease": true,
+    "requires_stop_and_teardown": true,
+    "requires_health_check_and_warmup": true,
+    "no_automatic_kv_or_session_transfer": true
+  },
+  "metrics": {
+    "primary": "accepted_tasks_per_hour / measured_gpu_hour_cost",
+    "secondary": [
+      "committed_output_tokens_per_second",
+      "code_output_tokens_per_second",
+      "p95_latency_ms",
+      "quality_score"
+    ],
+    "code_output_requires_versioned_tokenizer_bound_classifier": true,
+    "missing_metric_behavior": "UNAVAILABLE_AND_ROUTE_OBJECTIVE_REJECTED"
+  },
+  "safety": {
+    "live_enabled": false,
+    "sign_enabled": false,
+    "send_enabled": false,
+    "execution_authority": "NONE",
+    "auto_merge": false
+  },
+  "work_packages": {
+    "runtime_lanes": [
+      "INF-094",
+      "INF-095",
+      "INF-096",
+      "INF-097"
+    ],
+    "routing_integration": "INF-098",
+    "code_output_accounting": "INF-099",
+    "exclusive_gpu_supervisor": "INF-100",
+    "status": "PROPOSED_NOT_DISPATCHED"
+  }
+}
