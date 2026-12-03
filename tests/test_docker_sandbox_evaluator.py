@@ -44,7 +44,7 @@ def _repo(tmp_path: Path) -> tuple[Path, str]:
         "def test_fixture():\n    assert True\n",
         encoding="utf-8",
     )
-    _git(repo, "add", "src/module.py", "tests/test_smoke.py")
+    _git(repo, "add", "src/module.py", "config/secret.txt", "tests/test_smoke.py")
     _git(repo, "commit", "-m", "sandbox fixture")
     return repo, _git(repo, "rev-parse", "HEAD")
 
@@ -342,5 +342,6 @@ def test_evaluator_fails_closed_when_exact_image_digest_is_not_local(tmp_path):
     )
 
     assert receipt.verdict == "INCONCLUSIVE"
-    assert "exact digest" in receipt.notes
+    log_bytes, _ = store.get_artifact(receipt.evidence_artifact_ids[1])
+    assert b"exact digest" in log_bytes
     store.close()
