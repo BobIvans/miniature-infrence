@@ -254,8 +254,8 @@ class RuntimePortfolioRouter:
             return ["unknown_profile"]
         if profile.hardware_status in {"BLOCKED", "NO-GO"}:
             reasons.append("profile_hardware_status_blocked")
-        if profile.local_status == "NO-GO":
-            reasons.append("profile_local_status_no_go")
+        if profile.local_status in {"BLOCKED", "NO-GO"}:
+            reasons.append("profile_local_status_blocked")
         if card.qualification == "BLOCKED":
             reasons.append("scorecard_qualification_blocked")
         if card.qualification == "UNQUALIFIED":
