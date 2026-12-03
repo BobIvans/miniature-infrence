@@ -3,8 +3,20 @@
   "name": "Laya Selected Tab Music History",
   "version": "0.1.0",
   "description": "Explicitly capture the active tab's audio and save metadata to local Laya Desk.",
-  "permissions": ["activeTab", "tabCapture", "offscreen", "storage"],
-  "host_permissions": ["http://127.0.0.1:8765/*"],
-  "background": { "service_worker": "service_worker.js" },
-  "action": { "default_popup": "popup.html" }
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "minimum_chrome_version": "116"
 }
