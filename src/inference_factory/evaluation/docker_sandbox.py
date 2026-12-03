@@ -397,8 +397,6 @@ class DockerSandboxEvaluator:
             "HEAD",
             "--",
         ).splitlines()
-        if not changed:
-            raise EvaluatorError("candidate patch has no changed paths")
         untracked = self._git(
             candidate_root,
             "ls-files",
