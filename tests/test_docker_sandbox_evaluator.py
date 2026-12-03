@@ -44,7 +44,14 @@ def _repo(tmp_path: Path) -> tuple[Path, str]:
         "def test_fixture():\n    assert True\n",
         encoding="utf-8",
     )
-    _git(repo, "add", "src/module.py", "config/secret.txt", "tests/test_smoke.py")
+    _git(
+        repo,
+        "add",
+        "src/module.py",
+        "config/secret.txt",
+        "pytest.ini",
+        "tests/test_smoke.py",
+    )
     _git(repo, "commit", "-m", "sandbox fixture")
     return repo, _git(repo, "rev-parse", "HEAD")
 
@@ -244,6 +251,46 @@ def test_evaluator_rejects_commands_outside_the_allowlist(tmp_path, command):
             artifact_ids=[patch_id],
             acceptance_command=command,
         )
+    store.close()
+
+
+def test_evaluator_rejects_patch_that_changes_trusted_test_policy(tmp_path):
+    task = _task(
+        "0" * 40,
+        owned_paths=("pytest.ini",),
+    )
+    fake = FakeDocker()
+    _, sha, store, actual_task, patch_id, docker, evaluator = _setup(
+        tmp_path,
+        fake=fake,
+        task=task.model_copy(update={"base_commit": "0" * 40}),
+        patch=_patch(path="pytest.ini"),
+    )
+    # The fixture's source SHA is intentionally different from the supplied
+    # task SHA; fix the task registration and patch metadata to the real base.
+    events = store.events_for_task(actual_task.task_id)
+    registration = next(event for event in events if event.type == "task_registered")
+    payload = dict(registration.payload)
+    payload["task"] = actual_task.model_copy(update={"base_commit": sha}).model_dump(mode="json")
+    store._conn.execute(
+        "UPDATE events SET payload=? WHERE id=?",
+        (json.dumps(payload, sort_keys=True), registration.id),
+    )
+    content, meta = store.get_artifact(patch_id)
+    store._conn.execute(
+        "UPDATE artifacts SET meta=? WHERE artifact_id=?",
+        (json.dumps({**meta, "repo_sha": sha}, sort_keys=True), patch_id),
+    )
+
+    with pytest.raises(EvaluatorError, match="evaluator-protected"):
+        evaluator.evaluate(
+            task_id=actual_task.task_id,
+            attempt_id="attempt-protected",
+            candidate_commit=sha,
+            artifact_ids=[patch_id],
+            acceptance_command=actual_task.acceptance_command,
+        )
+    assert not any(call[3] == "run" for call in docker.calls)
     store.close()
 
 
