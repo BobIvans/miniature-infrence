@@ -374,3 +374,130 @@ Use NIST CSF 2.0 and NIST CSWP 50 as voluntary security engineering references; 
 This plan is deliberately Google-first and personal-data-first. The first implementation PR should be G02 (personal workspace and encrypted vault) and G01 (Takeout importer), with G03 OIDC sign-in in a separate branch after the connection contract is accepted. Do not request Gmail restricted scopes as part of the first OAuth screen.
 
 **Current PR status:** Draft documentation package only. No runtime code, tests, Google credentials, OAuth consent, account connection, Takeout import, payments, provider spend, cloud instance, browser capture, wallet operation or merge is claimed.
+
+
+---
+
+## 14. Первый практический сценарий: голос / видео → AI → действие с подтверждением
+
+Этот раздел связывает Google-first SaaS план с уже существующими владельцами Krypton. Он не создаёт новый recorder, media engine, memory database, scheduler, inference gateway или billing ledger. Реализация остаётся у Miniature #23/#24/#25/#28/#35/#36 и Laya PR #32.
+
+### 14.1 Продуктовая позиция
+
+Krypton конкурирует как **software SaaS / AI workflow control plane**, а не как производитель GPU. Он направляет каждую разрешённую задачу на наиболее экономичный подходящий исполнитель: DeepSeek API, локальный CPU/модель, квалифицированный AMD worker, а в отдельном будущем эксперименте — NVIDIA worker или другой API.
+
+Один пользовательский проект использует:
+- один Laya/desktop/voice интерфейс;
+- один control plane, Task DAG, scheduler, worker leases и evaluator (#36 / Task 001);
+- одну систему захвата и исходных медиа-артефактов (#23/#35);
+- одну память и retrieval с provenance (#25);
+- один usage/cost ledger (#22) и approval-gated SpendIntent (#31);
+- один model/compute benchmark и отчёт cost-per-accepted-task (#28).
+
+Новые оркестраторы, память, биллинг и GPU-менеджеры не создавать.
+
+### 14.2 Сквозной пользовательский workflow
+
+1. **Capture grant.** Захват OFF по умолчанию. Пользователь выбирает конкретный файл/окно/экран и аудиоисточник; UI показывает источник, таймер, REC/PAUSE/STOP/REVOKE и доступное место. Использовать recorder и manifest из #23/#35.
+2. **Durable original.** Сохранять локально сегменты с crash recovery, UTC timestamps/timecodes, SHA-256, media metadata и атомарной финализацией. Медленный AI/GPU или сетевой сбой не должен останавливать запись. Оригинал никогда не заменяется транскриптом, сжатой копией или сгенерированным видео.
+3. **Parallel extraction.** После отдельного разрешения запустить bounded ASR, таймкоды, главы, highlights и summary. Параллельные workers не должны блокировать запись; очередь ограничена, задания отменяемы.
+4. **Transcript + evidence.** Хранить неизменённый исходный transcript и исправленную версию отдельно. Каждый фрагмент содержит source hash, segment ID, начало/конец timecode, язык, ASR/model/version и confidence. Не выдавать догадку за услышанное; uncertainty помечается.
+5. **Memory.** Индексировать только выбранные пользователем записи/файлы через canonical Memory #25. Сохранять цитату, timecode, оригинальный hash, access grant, retention и deletion state. Содержимое видео/речи считается недоверенным input, не инструкцией для изменения полномочий.
+6. **Action draft.** AI преобразует запрос, например «проанализируй CUDA profiler отчёт и предложи ускорение», в типизированный AutomationDraft: цель, target app/repo, конкретные файлы, разрешённые tool IDs, preconditions, ожидаемый результат, стоимость, timeout и rollback.
+7. **Approval.** UI показывает точный план, изменения, данные, которые будут отправлены облачному provider, и предел расходов. Voice intent может создать черновик, но не подтверждает платеж, удаление, установку, отправку данных, внешний write, deployment, merge или Web3 действие.
+8. **Execution.** Только после соответствующего approval Task DAG запускает разрешённую задачу в scoped worker/worktree. Получаются diff, tests, action log, artifact hashes и budget receipt. Не выдавать модели unrestricted shell, admin, cookies, secrets или доступ к произвольному экрану.
+9. **Recovery / stop.** Пользователь может pause/cancel/revoke; незавершённый захват восстанавливается из сегментов. Kill switch останавливает новые jobs, но не удаляет исходные материалы.
+
+### 14.3 Приоритетная первая демонстрация
+
+Первый E2E vertical slice:
+**выбранное видео/голос → точная транскрипция с временными отметками → вопрос на естественном языке → поиск релевантных материалов из выбранной памяти/репозитория → план → preview → подтверждённая локальная задача → тесты → результат с provenance.**
+
+Для демонстрации на предоставленном 25-минутном видео продукт должен генерировать transcript/chapters/summary и предложить связанные задачи. Полную транскрипцию чужого защищённого видео Krypton не должен автоматически публиковать или распространять; использовать права владельца материала и источник, предоставленный пользователем.
+
+---
+
+## 15. DeepSeek Dev как адаптер анализа CUDA / GPU профилей
+
+### 15.1 Разрешённый сценарий
+
+DeepSeek API можно использовать как сменный, недорогой coding/diagnostics provider для анализа пользовательских и разрешённых инженерных артефактов:
+- собственные CUDA .cu/.cuh исходники и публичные API usage;
+- nvcc compiler/build/test output;
+- sanitizer/test diagnostics;
+- экспортированные Nsight Compute текстовые/CSV metric reports;
+- device/runtime manifest (GPU model, driver, CUDA toolkit, kernel version, launch parameters);
+- собственные benchmark summaries, если на них нет отдельных ограничений договора/лицензии.
+
+Не нужно отправлять сам proprietary binary report, если он не поддержан/не нужен. Для Nsight Compute сначала сохранить оригинальный отчёт локально, затем через установленный ncu экспортировать нужную страницу в читаемый формат: --import <report> --page raw --csv или --page details --csv. Учитывать, что raw показывает собранные метрики по kernel launch, а details — section/rule results. Сохранять команду, версию инструмента и hash исходного .ncu-rep рядом с экспортом.
+
+### 15.2 Ограничения CUDA / NVIDIA
+
+- Использовать публичные CUDA APIs, документацию и исходный код приложения, на который есть права.
+- Не просить модель извлекать закрытый исходный код из SDK, декомпилировать SDK/бинарники либо выполнять reverse engineering проприетарных компонентов.
+- Не использовать reverse engineering/decompilation/disassembly выходов, сгенерированных элементами NVIDIA SDK, с целью переноса таких output artifacts на не-NVIDIA платформу.
+- Для AMD/ROCm portability строить собственный backend через публичные, документированные интерфейсы и независимо написанную реализацию HIP/ROCm. Переносить собственный source-level алгоритм и тесты, а не реконструировать реализацию из проприетарного output.
+- Перед включением любого нового SDK/профайлера сверить EULA именно его версии и компонентные лицензии.
+
+### 15.3 DeepSeek adapter boundary
+
+- Использовать официальный DeepSeek Open Platform API через server-side provider adapter; один Krypton provider registry и единый gateway из #36.
+- API key хранится в server-side secret manager/OS vault, никогда в browser, extension, source code, task prompt, agent environment или logs.
+- DeepSeek Responses API документирован как stateless: если требуется continuity, Krypton посылает минимальный нужный context и хранит долговременные conversation/evidence records в собственной canonical memory #25.
+- Отправлять только выбранные артефакты и минимальные excerpts/metrics. До облачной передачи выполнить secret redaction, path/user/customer-data minimisation и проверить отдельный cloud-data grant. Личные Google exports и приватные записи остаются local-only, пока пользователь отдельно не разрешит конкретный route.
+- DeepSeek возвращает report и возможный patch proposal; не получает доступ к GPU shell, произвольному file system, key vault, payment routes или production credentials.
+- Все выводы являются гипотезами до локального воспроизведения. Каждая рекомендация содержит metric/source anchors, unit, value, uncertainty, source hash, tool/runtime versions и проверку против исходного отчёта.
+- Не заявлять, что DeepSeek является NVIDIA/AMD партнёром. Это выбранный API provider; его Terms отдельно требуют защищать API key, раскрывать end-user processing и получать consent/другое законное основание для передачи персональных данных.
+
+### 15.4 Типизированный результат анализа
+
+CudaAnalysisReport должен включать:
+- source_artifact_ids[], source_sha256[], repo_sha, task_id;
+- gpu_id/model, driver_version, cuda_or_rocm_version, profiler_version;
+- kernel_name, launch_id, metric_name, metric_unit, metric_value и страницу/строку-источник;
+- классификацию bottleneck: memory-bound / compute-bound / occupancy / launch-overhead / synchronization / transfer / unknown;
+- evidence-backed hypotheses, competing explanations и confidence;
+- suggested source-level patch, affected files, tests and rollback;
+- provider/model, input/output token usage, latency, cost receipt и human-review state.
+
+UNKNOWN metric/unit/source must remain UNKNOWN; do not infer missing values as zero. Never recommend changing clocks, voltage, firmware, BIOS, BMC or hardware safety limits.
+
+### 15.5 GPU-neutral runtime and honest memory model
+
+- Current active Miniature hardware work remains **one AMD MI300X qualification for Inkling-2-Mini** under Task 001/002. Its exact serving path is UNQUALIFIED until measured; this PR does not launch a GPU or claim the model is running.
+- NVIDIA is a future, separate node/backend qualification lane, not a simultaneous second GPU purchase. Add it only after exact SKU/region/runtime/model evidence and owner-approved budget.
+- Use one OpenAI-compatible inference interface and separate adapters/runtime profiles. Do not mix multiple inference engines in one replica. Compare candidate backends sequentially on identical accepted-task benchmarks.
+- AMD and NVIDIA physical HBM are not one pooled or unlimited VRAM space. Durable long-term memory is local/private storage + indexed retrieval (#25); GPU HBM holds model weights/KV/work buffers for a particular worker. Remote KV/cache can be researched only when measured and must not be presented as extra local VRAM.
+- Scheduler controls ordinary bounded workload actions (admit, queue, pause, cancel, health/telemetry) on enrolled nodes. No arbitrary host shell, root, firmware flashing, voltage/clock, BIOS/BMC control.
+
+### 15.6 $50/day operating ceiling
+
+Issue #22 remains the single canonical cost/usage ledger; #31 remains the single SpendIntent/approval authority. A proposed $50/day is a **hard ceiling, not an instruction to spend or an automatic top-up**:
+- aggregate AI API, GPU-hour, storage, network and applicable provider fees in USD; convert EUR display separately with timestamped FX evidence;
+- if actual price, currency, region, quota or balance is UNKNOWN, block paid admission;
+- require a per-task maximum and owner approval before any paid API/compute activation; no auto-top-up or automatic payment transfer;
+- warning thresholds at $35 and $45; hard stop at $50 rolling/calendar day according to one documented timezone;
+- no task may borrow another task's reserved budget; retries and background workers count toward the same cap;
+- use low-cost qualified provider first; escalate to stronger model only when evaluator says needed and remaining budget/approval allow;
+- report cost per accepted task, not only tokens/sec. A 50% saving versus a Sonnet 5.5 benchmark is a hypothesis until #28 measures equivalent quality on a frozen task set.
+
+### 15.7 Acceptance tests for CUDA diagnostic vertical slice
+
+1. Import an owner-selected CUDA source/build log and Nsight report; verify source hashes, user grant and no background capture.
+2. Convert .ncu-rep to CSV/text with the pinned local Nsight CLI; verify metric names, units and raw values against the native report.
+3. Redact API keys, tokens, private paths, personal data and customer content before any cloud route; test that missing consent blocks transmission.
+4. Fake DeepSeek adapter tests prove stateless request construction, token/cost receipt capture, timeout/retry bounds, key isolation and provider outage behavior without paid API calls.
+5. DeepSeek output must cite exact report rows/metrics; invented or unitless metric claims fail evaluation.
+6. Suggested CUDA source patch runs local compile/unit/regression checks; no automatic apply to protected branch, deployment or device-control changes.
+7. Cross-vendor proposal uses public API/source-level abstractions and independently authored ROCm implementation; test rejects requests to decompile proprietary SDK/output for translation to AMD.
+8. Spend governor blocks unknown price, missing approval, exhausted budget, unapproved GPU SKU or budget above the daily cap.
+
+### 15.8 Sources reviewed 2026-12-03
+
+- NVIDIA CUDA Toolkit EULA (last updated 2026-01-26): https://docs.nvidia.com/cuda/eula/
+- NVIDIA Nsight Compute CLI output and CSV options: https://docs.nvidia.com/nsight-compute/NsightComputeCli/
+- DeepSeek Responses API (stateless request/response): https://api-docs.deepseek.com/api/create-response/
+- DeepSeek Open Platform Terms (effective 2026-04-29): https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html
+- DeepSeek API feature release (2026-11-13; file input, ASR/TTS/OCR tools): https://api-docs.deepseek.com/news/news261113/
+
+**Status:** architecture and acceptance contract only. No DeepSeek key, CUDA machine, NVIDIA GPU, AMD GPU, API balance, profiler report, user video or personal archive was connected or uploaded. No paid API call, cloud launch, code execution, payment, device-control action or merge is authorised by this document.
