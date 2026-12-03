@@ -1,0 +1,111 @@
+{
+  "schema_version": "krypton.context-sources-manifest.v1",
+  "generated_at": "2026-12-03",
+  "private_source_material_not_embedded": true,
+  "context_pack": {
+    "path": "docs/roadmap/KRYPTON_LAYA_CONTEXT_PACK_2K_2026-12-03.md",
+    "token_budget_target": 2000,
+    "token_count": null,
+    "token_count_note": "Not measured; tokenizer varies by model. The context pack is intentionally concise and includes a source manifest."
+  },
+  "repositories": {
+    "miniature": {
+      "name": "BobIvans/miniature-infrence",
+      "main_sha": "e8154a68b78229403dda95ef01f59974fa67220e",
+      "role": "Krypton/Laya product and control plane"
+    },
+    "studious": {
+      "name": "BobIvans/studious-pancake",
+      "main_sha": "0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54",
+      "role": "Web3/DeFi read-only data and research producer"
+    }
+  },
+  "candidate_catalog": {
+    "filename": "PR_CANDIDATES_2000_RU(1).json",
+    "bytes": 7101383,
+    "sha256": "73854020dee9743d3af7e3f01c6d5f7d7ea04107fc5e9fce88463093db1edd85",
+    "schema": "occ.pr-candidate-catalog.v2",
+    "candidates": 2000,
+    "unique_candidate_ids": 2000,
+    "unique_titles": 2000,
+    "unique_capability_ids": 100,
+    "unique_function_keys": 100,
+    "slices_per_capability": 20,
+    "target_rows": {
+      "miniature_occ": 1760,
+      "studious": 240
+    },
+    "status": "CANDIDATE_REQUIRES_OWNER_AUDIT",
+    "proposal_only": true,
+    "independently_confirmed_code_gaps": 0,
+    "owner_path_populated": 0,
+    "github_pr_number_populated": 0,
+    "baseline_first_1000_sha256": "650d6820dee9743d3af7e3f01fa22b795e89c46ac9f74fecde2eda4d8e170c9a"
+  },
+  "historical_archives": {
+    "library_index": "INDEX(6).html",
+    "bytes": 3967482,
+    "sha256": "6732e9efc2eae9897d5f995b281e744eeb37f8a3ab01a3a67a63a63daef9fd8b",
+    "private": true,
+    "archive_count": 10,
+    "source_artifact_records": 485,
+    "unique_source_paths": 460,
+    "extracted_source_text_bytes": 3426318,
+    "authority_for_all_records": "UNTRUSTED_HISTORICAL_SOURCE",
+    "overlapping_catalog_counts": {
+      "laya_function_ids": 228,
+      "action_registry_entries": 83,
+      "workflow_index_entries": 65,
+      "mega_backlog_tasks": 250,
+      "v7_tasks": 36,
+      "goals": 12,
+      "workflow_plan_objects": 16
+    },
+    "history_dossier_coverage": {
+      "dossier_ids": 10,
+      "url_identified_sources": 8,
+      "fragments_without_canonical_url": 1,
+      "secondary_multi_chat_compilations": 1,
+      "saved_representations": 19,
+      "complete_server_transcripts_confirmed": 0,
+      "global_unique_conversation_count": "UNKNOWN"
+    }
+  },
+  "additional_private_sources": [
+    {
+      "filename": "OCC_AGGREGATED_CONTEXT_RU_2026-10-01(1).txt",
+      "bytes": 706307,
+      "sha256": "0a999d6377e67a0be8d386b2809c4f3928f1a38247285d028099f7e3fbb7435b"
+    },
+    {
+      "filename": "02_STUDIOUS_LAYA_RUN_AND_ITERATE_RU_2026-10-01(1).txt",
+      "bytes": 426791,
+      "sha256": "2e41d29cdb30f545df8645676b708e9ba07b5f29ea367f1b3de47eeaf0e50e31"
+    },
+    {
+      "filename": "01_HISTORY_2000_AND_FUNCTIONS_RU_2026-10-01(1).txt",
+      "bytes": 20097928,
+      "sha256": "d5dd3f1192956d1132f5556df02d6bdfcb7aa6f0d37aa3c8163ffc6909b12329"
+    }
+  ],
+  "current_links": {
+    "integration_pr": "https://github.com/BobIvans/miniature-infrence/pull/85",
+    "amd_inference_research_issue": "https://github.com/BobIvans/miniature-infrence/issues/86",
+    "studious_market_fabric_pr": "https://github.com/BobIvans/studious-pancake/pull/728"
+  },
+  "expansion_policy": {
+    "preserve_candidate_ids": "CAND-0001…CAND-2000",
+    "next_candidate_range": "CAND-2001…CAND-4000",
+    "create_second_batch_only_after_dedup": true,
+    "require_new_source_and_owner_path": true,
+    "do_not_pad_to_target": true
+  },
+  "safety": {
+    "production_ready_default_off": true,
+    "live_enabled": false,
+    "sign_enabled": false,
+    "send_enabled": false,
+    "execution_authority": "NONE",
+    "no_private_raw_chat_export_in_public_repo": true
+  }
+}
