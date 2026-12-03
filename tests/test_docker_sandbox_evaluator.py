@@ -56,7 +56,12 @@ def _repo(tmp_path: Path) -> tuple[Path, str]:
     return repo, _git(repo, "rev-parse", "HEAD")
 
 
-def _task(sha: str, *, owned_paths=("src/module.py",), command="pytest -q tests/test_smoke.py") -> Task:
+def _task(
+    sha: str,
+    *,
+    owned_paths=("src/module.py",),
+    command="pytest -q tests/test_smoke.py",
+) -> Task:
     return Task(
         task_id="task-sandbox-1",
         goal_id="goal-sandbox",
@@ -174,6 +179,34 @@ def _setup(
         docker_runner=docker,
     )
     return repo, sha, store, selected_task, patch_id, docker, evaluator
+
+
+def test_evaluator_handles_new_file_patch_within_owned_paths(tmp_path):
+    new_file_patch = (
+        "diff --git a/src/new_module.py b/src/new_module.py\\n"
+        "new file mode 100644\\n"
+        "--- /dev/null\\n"
+        "+++ b/src/new_module.py\\n"
+        "@@ -0,0 +1 @@\\n"
+        "+VALUE = 2\\n"
+    ).encode("utf-8")
+    _, sha, store, task, patch_id, _, evaluator = _setup(
+        tmp_path,
+        owned_paths=("src/new_module.py",),
+        patch=new_file_patch,
+    )
+
+    receipt = evaluator.evaluate(
+        task_id=task.task_id,
+        attempt_id="attempt-new-file",
+        candidate_commit=sha,
+        artifact_ids=[patch_id],
+        acceptance_command=task.acceptance_command,
+    )
+
+    assert receipt.verdict == "PASS"
+    assert receipt.candidate_commit != sha
+    store.close()
 
 
 def test_sandbox_evaluator_creates_exact_candidate_and_records_provenance(tmp_path):
