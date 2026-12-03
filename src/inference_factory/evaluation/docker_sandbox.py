@@ -116,6 +116,10 @@ class DockerSandboxEvaluator:
             or self.repo_root.is_relative_to(self.work_root)
         ):
             raise ValueError("work_root must be separate from the source checkout")
+        self.disabled_hooks_root = self.work_root / ".git-hooks-disabled"
+        if self.disabled_hooks_root.is_symlink():
+            raise ValueError("disabled hooks path must not be a symlink")
+        self.disabled_hooks_root.mkdir(exist_ok=True)
         self.store = store
         self.config = config
         self.evaluator_id = evaluator_id
@@ -310,11 +314,9 @@ class DockerSandboxEvaluator:
         input_bytes: bytes | None = None,
         timeout: int = 60,
     ) -> str:
-        disabled_hooks = candidate_root / ".krypton-disabled-hooks"
-        disabled_hooks.mkdir(exist_ok=True)
         command = [
             "git",
-            "-c", f"core.hooksPath={disabled_hooks}",
+            "-c", f"core.hooksPath={self.disabled_hooks_root}",
             "-C", str(candidate_root),
             *args,
         ]
