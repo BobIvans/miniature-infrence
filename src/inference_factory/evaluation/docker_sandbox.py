@@ -573,6 +573,8 @@ class DockerSandboxEvaluator:
             "--cpus", str(self.config.cpus),
             "--user", "65532:65532",
             "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=256m",
+            "--env", "HOME=/tmp",
+            "--env", "TMPDIR=/tmp",
             "--env", "PYTHONDONTWRITEBYTECODE=1",
             "--env", "PYTHONNOUSERSITE=1",
             "--mount", f"type=bind,source={mount_source},target=/workspace,readonly",
@@ -584,7 +586,7 @@ class DockerSandboxEvaluator:
                     "-I",
                     "-c",
                     "import sys, pytest; sys.path.insert(0, '/workspace'); "
-                    "raise SystemExit(pytest.main(sys.argv[1:]))",
+                    "raise SystemExit(pytest.main(['-p', 'no:cacheprovider', *sys.argv[1:]]))",
                     *command_args,
                 ]
                 if command_kind == "pytest"
