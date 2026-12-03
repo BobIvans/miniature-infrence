@@ -377,12 +377,16 @@ class AutonomousCodingLoop:
             status, reason = "YIELDED_MAX_TASKS", "run_task_limit_reached"
 
         label = (
-            "SIMULATED"
-            if labels and all(item == "SIMULATED" for item in labels)
+            "NOT_EXECUTED"
+            if not labels
             else (
-                "MIXED_OR_UNQUALIFIED"
-                if "SIMULATED" in labels
-                else "UNQUALIFIED_CANDIDATE"
+                "SIMULATED"
+                if all(item == "SIMULATED" for item in labels)
+                else (
+                    "MIXED_OR_UNQUALIFIED"
+                    if "SIMULATED" in labels
+                    else "UNQUALIFIED_CANDIDATE"
+                )
             )
         )
         receipt = self._receipt(
