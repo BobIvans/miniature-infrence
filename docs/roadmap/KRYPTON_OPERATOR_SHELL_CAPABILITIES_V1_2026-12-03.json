@@ -159,6 +159,26 @@
       "id": "STOP_ALL_MY_JOBS",
       "effect": "out_of_band_halt",
       "confirmation": "explicit_operator_action"
+    },
+    {
+      "id": "SHOW_RUNTIME_SCORECARDS",
+      "effect": "read_only",
+      "confirmation": "none_after_access_check"
+    },
+    {
+      "id": "ROUTE_BEST_QUALIFIED_PROFILE",
+      "effect": "profile_selection_only",
+      "confirmation": "policy_and_scorecard_gates"
+    },
+    {
+      "id": "PIN_RUNTIME_PROFILE",
+      "effect": "profile_selection_policy",
+      "confirmation": "fresh_operator_confirmation"
+    },
+    {
+      "id": "REQUEST_RUNTIME_EXPERIMENT",
+      "effect": "gpu_experiment",
+      "confirmation": "exclusive_mi300x_lease_and_spend_approval"
     }
   ],
   "forbidden_capabilities": [
@@ -203,5 +223,29 @@
     "sign_enabled": false,
     "send_enabled": false,
     "execution_authority": "NONE"
+  },
+  "runtime_portfolio": {
+    "profiles": [
+      "seekr_fp8_rocm_v1",
+      "sglang_mini_rocm_v1",
+      "radiance_iq4r_dflash2_v1",
+      "llamacpp_rocmfpx_v1"
+    ],
+    "parallel_optimization_agents": true,
+    "single_mi300x_one_active_engine": true,
+    "live_gpu_experiments": "EXCLUSIVE_SERIALIZED",
+    "selection_objective_default": "accepted_work_per_dollar",
+    "task_class_specific": true,
+    "scorecards_require_independent_receipt_verification": true,
+    "scorecard_binding": [
+      "model_fingerprint",
+      "hardware_fingerprint",
+      "workload_sha256",
+      "task_class"
+    ],
+    "canary_requires_verified_operator_approval": true,
+    "engine_switch_requires_zero_active_streams": true,
+    "missing_code_output_counter": "DO_NOT_ROUTE_ON_CODE_OUTPUT_OBJECTIVE",
+    "max_normal_routing_status": "QUALIFIED"
   }
 }
