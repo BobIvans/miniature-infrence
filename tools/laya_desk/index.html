@@ -26,6 +26,7 @@
     <button class="tab" data-tab="functions">Функции репозитория</button>
     <button class="tab" data-tab="tasks">Задачи и swarm</button>
     <button class="tab" data-tab="capital">Капитал / музыка</button>
+    <button class="tab" data-tab="library">Библиотека знаний</button>
   </nav>
 
   <main>
@@ -88,6 +89,7 @@
           </select>
           <button id="import-media" class="button primary">Импортировать и расшифровать</button>
           <button id="translate-media" class="button" disabled>Перевести выбранный хвост на русский</button>
+          <button id="save-transcript-library" class="button" disabled>Сохранить транскрипт в библиотеку</button>
         </div>
         <div class="button-row">
           <label for="final-count">Последние сегменты для анализа</label>
@@ -160,6 +162,58 @@
       <section class="card note-card">
         <div class="eyebrow">WHAT THIS DEMO DOES NOT DO</div>
         <p class="muted">Не выдаёт кредит, не открывает счёт, не конвертирует валюту, не покупает акции/криптоактивы, не подключает брокера, CEX, кошелёк или банковский API. Для реальных услуг потребуются лицензированные банковские, инвестиционные и криптопровайдеры, правовая проверка, KYC/AML и отдельные пользовательские разрешения. Финансовая функция сейчас — только математическая симуляция.</p>
+      </section>
+    </section>
+
+    <section id="tab-library" class="panel">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">KNOWLEDGE STUDIO · LOCAL-FIRST</div>
+            <h2>Единая библиотека видео, документов и AI-чатов</h2>
+          </div>
+          <span id="library-count" class="pill neutral">0 источников</span>
+        </div>
+        <p class="muted">Импортируй только выбранные файлы и экспорты. ChatGPT, DeepSeek, Grok и Gemini — это метки источника, а не скрытое подключение к аккаунтам. ZIP сначала распакуй локально. Сохраняется нормализованный текст, SHA-256 и источник; исходное видео/документные байты не сохраняются.</p>
+        <div class="library-import-row">
+          <select id="library-provider" class="filter" aria-label="Источник импорта">
+            <option value="document">Документы / PDF / DOCX</option>
+            <option value="chatgpt">ChatGPT export</option>
+            <option value="deepseek">DeepSeek export</option>
+            <option value="grok">Grok export</option>
+            <option value="gemini">Gemini / Google Takeout export</option>
+            <option value="other">Другой текстовый источник</option>
+          </select>
+          <input id="library-files" type="file" multiple accept=".pdf,.docx,.md,.markdown,.html,.htm,.txt,.json,.srt,.vtt">
+          <button id="library-import" class="button primary">Импортировать выбранные файлы</button>
+        </div>
+        <div id="library-status" class="result muted">Выбери документы или экспортированные разговоры. Для видео сначала используй вкладку «Рабочее место», затем сохрани транскрипт сюда.</div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">SOURCE-AWARE RETRIEVAL</div>
+            <h2>Найти контекст для агента</h2>
+          </div>
+          <button id="library-refresh" class="button">Обновить</button>
+        </div>
+        <div class="library-search-row">
+          <input id="library-query" class="filter" type="search" placeholder="Например: Laya HTML, Gemini, repo memory, PR...">
+          <button id="library-search" class="button primary">Искать</button>
+        </div>
+        <div id="library-results" class="library-list"><div class="empty">Библиотека пока пуста.</div></div>
+        <div class="button-row">
+          <button id="library-use-context" class="button primary" disabled>Передать выбранные источники в Laya</button>
+          <span id="library-selection-count" class="muted small">Ничего не выбрано</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">IMPLEMENTATION BRIEF</div>
+        <h2>Что построить из выбранных материалов</h2>
+        <textarea id="library-task" rows="4">На основе выбранных источников изучи существующий Laya Desk и создай минимальный реальный HTML/CSS/JavaScript патч в этом репозитории. Сначала составь план, укажи точные файлы, добавь тесты, не дублируй существующие функции и не запускай внешние действия.</textarea>
+        <p class="muted small">Кнопка передаёт ограниченный контекст в существующий Laya Planner. Она не запускает worker, GPU или облачного провайдера и не создаёт PR автоматически. После проверки плана действуют существующие разрешения очереди и scheduler.</p>
       </section>
     </section>
 
