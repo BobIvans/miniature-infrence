@@ -1130,3 +1130,36 @@ Studious PR #723 — текущий кандидат на read-only SHA-bound Re
 - Studious remains read-only RepoIntel/Web3 producer; separate PR only if its canonical producer contract later needs a change.
 
 **Status:** architecture/pilot hypothesis only; no tunnel deployed, GPU rented, customer charged, orbital node connected or customer contract signed.
+
+
+---
+
+## 28. Creator workstation: low-token Chrome/YouTube control, live vocal DSP and personal media library
+
+**Implementation package:** [Issue #81](https://github.com/BobIvans/miniature-infrence/issues/81)  
+**Parent media/capture owner:** [Issue #23](https://github.com/BobIvans/miniature-infrence/issues/23)  
+**Included in product strategy:** Draft PR #80.
+
+### Core design
+- Chrome DevTools CLI for saved deterministic browser workflows; use model/MCP only for unknown flows or explicit reasoning. Keep an isolated automation profile and allowlisted selected tabs.
+- YouTube Data API / embedded player for authorized metadata, selected user's playlists and playback control. No broad scraping, arbitrary audio/video downloading, stream extraction or content re-hosting.
+- Local real-time vocal chain: microphone → audio interface/ASIO → DAW/VST3 → local pitch correction → monitor + record.
+- Open-source live pitch-correction candidates: Flayr Tune, LyraTune, SnapTune; pin exact builds, hashes, licences and host compatibility before adopting. No cloud inference in the audio callback.
+- Record dry and processed takes separately; user confirms key/scale and session; visible mic indicator and stop control.
+- Local-first library index for user-selected Windows/Android/Drive/Takeout assets: hashes, metadata, BPM/key confidence, waveform/thumbnail, licence/provenance and deletion status.
+- Zero-agent-token playback mode: deterministic scripts/local DSP run during playback; no periodic audio/browser capture or LLM calls unless user invokes a command.
+
+### Important physics/security
+- “Zero latency” cannot be promised end-to-end. Benchmark round-trip input-to-output latency with actual driver, buffer, interface and plugin.
+- Internet/phone RAM is not pooled as local system RAM or GPU VRAM.
+- Google Drive app connection is disabled by admin in this ChatGPT environment; product-side Google OAuth is a separate future integration.
+- Student status for Google offers is verified by Google/SheerID using genuine enrollment; no generated Web3 student token and no student PII on-chain.
+
+### Acceptance
+- 60-minute playback fixture verifies zero model/provider calls in IDLE_DURING_PLAYBACK.
+- Saved Chrome CLI workflows perform known user-authorized actions without LLM turns.
+- YouTube policy tests prevent unauthorized scrape/download/re-host.
+- Real-vocal plugin benchmark measures round-trip latency, tuning error, CPU and dropout rate.
+- Mic capture and library import remain explicit, visible, scoped and revocable.
+
+**Status:** architecture and work-package tracking; no Chrome account, YouTube account, microphone, Google Drive, device storage or media library was accessed or changed.
