@@ -286,14 +286,21 @@ def normalize_knowledge_source(
             raise KnowledgeImportError("text documents must be UTF-8") from exc
         extractor = "utf8-text"
     elif suffix in {".html", ".htm"}:
-        parser = _VisibleHtmlText()
         try:
-            parser.feed(content.decode("utf-8-sig"))
-            parser.close()
+            html_source = content.decode("utf-8-sig")
         except UnicodeDecodeError as exc:
             raise KnowledgeImportError("HTML document must be UTF-8") from exc
-        extracted = "\n".join(parser.parts)
-        extractor = "html-visible-text"
+        if provider == "document":
+            # Preserve developer-selected HTML/CSS/JS as source text for agent review.
+            # The frontend renders this only with textContent; it is never executed.
+            extracted = html_source
+            extractor = "html-source-text"
+        else:
+            parser = _VisibleHtmlText()
+            parser.feed(html_source)
+            parser.close()
+            extracted = "\n".join(parser.parts)
+            extractor = "html-visible-text"
     elif suffix == ".docx":
         extracted = _read_docx(content)
         extractor = "docx-xml"
