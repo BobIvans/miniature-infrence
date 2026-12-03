@@ -158,6 +158,40 @@ class BudgetGovernor:
         self.children.append(scope)
         return child
 
+    def child_bounded(
+        self, scope: str, requested: BudgetEnvelope
+    ) -> "BudgetGovernor":
+        """Create a child whose limits are the intersection of parent and request.
+
+        A task may tighten a worker budget but can never widen it. Unset child
+        dimensions inherit the parent; unset parent dimensions accept the
+        requested child limit. The reserved-token pool is never passed down.
+        """
+        parent = self._effective_budget()
+        dimensions = (
+            "max_tokens",
+            "max_input_tokens",
+            "max_output_tokens",
+            "max_tool_calls",
+            "max_model_calls",
+            "max_runtime_minutes",
+            "max_cost_usd",
+            "max_fanout",
+            "max_depth",
+        )
+        limits: dict[str, object] = {"reserved_tokens": 0}
+        for dimension in dimensions:
+            parent_limit = getattr(parent, dimension)
+            child_limit = getattr(requested, dimension)
+            if parent_limit is None:
+                limits[dimension] = child_limit
+            elif child_limit is None:
+                limits[dimension] = parent_limit
+            else:
+                limits[dimension] = min(parent_limit, child_limit)
+        bounded = requested.model_copy(update=limits)
+        return self.child(scope, bounded)
+
     def worker_budget(self) -> BudgetEnvelope:
         """The worker-visible envelope: the reserve is carved out."""
         max_tokens = self.budget.max_tokens
