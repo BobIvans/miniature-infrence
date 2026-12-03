@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Krypton Control Center</title>
+  <link rel="stylesheet" href="/krypton.css">
+  <script defer src="/krypton.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">KRYPTON OS · LOCAL CONTROL PLANE</div>
+      <h1>Krypton Control Center</h1>
+      <p class="subtitle">Два репозитория · единая память · управляемые агенты · проверяемый inference</p>
+    </div>
+    <div class="header-actions">
+      <span id="runtime-pill" class="pill neutral">Проверка локального Laya…</span>
+      <button id="refresh-all" class="button primary">Обновить состояние</button>
+      <a class="button" href="/">Открыть Laya Desk</a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы Krypton">
+    <button class="tab active" data-view="overview">Обзор</button>
+    <button class="tab" data-view="coding">Coding Swarm</button>
+    <button class="tab" data-view="memory">Memory / RepoIntel</button>
+    <button class="tab" data-view="compute">Compute / Inference</button>
+    <button class="tab" data-view="music">AI Music Studio</button>
+    <button class="tab" data-view="activity">Trace / Evidence</button>
+  </nav>
+
+  <main>
+    <section id="view-overview" class="view active">
+      <div class="hero-grid">
+        <article class="card hero-card">
+          <div class="eyebrow">CONTROL PLANE</div>
+          <h2>Одна панель для coding и creator workflows</h2>
+          <p>Miniature Inference владеет задачами, Laya, бюджетами и workers. Studious Pancake предоставляет read-only RepoIntel и Web3 intelligence. Источники и исполнение не смешиваются.</p>
+          <div class="button-row">
+            <a class="button primary" href="/">Создать coding task</a>
+            <a class="button" href="https://github.com/BobIvans/miniature-infrence/pull/32" target="_blank" rel="noopener">Laya Desk PR #32 ↗</a>
+          </div>
+        </article>
+        <article class="card status-card">
+          <div class="eyebrow">LIVE LOCAL STATE</div>
+          <div class="status-line"><span>Miniature workspace</span><strong id="mini-state">Загрузка…</strong></div>
+          <div class="status-line"><span>Repo SHA</span><code id="repo-sha">—</code></div>
+          <div class="status-line"><span>Task queue</span><strong id="queue-state">—</strong></div>
+          <div class="status-line"><span>Inference endpoint</span><strong id="inference-state">—</strong></div>
+          <div class="status-line"><span>Execution</span><strong id="execution-state">—</strong></div>
+          <div id="state-error" class="inline-error" role="status"></div>
+        </article>
+      </div>
+
+      <div class="section-title"><div><div class="eyebrow">CONNECTED REPOSITORIES</div><h2>Repository fabric</h2></div></div>
+      <div class="repo-grid">
+        <article class="card repo-card">
+          <div class="repo-head"><span class="repo-icon">M</span><div><h3>Miniature Inference</h3><span class="muted small">Control plane · Laya · tasks · workers · compute</span></div></div>
+          <p>Канонический владелец задач, lease/fencing, EventStore, inference routing и operator UI.</p>
+          <div class="link-row">
+            <a href="https://github.com/BobIvans/miniature-infrence" target="_blank" rel="noopener">Repository ↗</a>
+            <a href="https://github.com/BobIvans/miniature-infrence/pull/32" target="_blank" rel="noopener">Laya #32 ↗</a>
+            <a href="https://github.com/BobIvans/miniature-infrence/pull/85" target="_blank" rel="noopener">Krypton map #85 ↗</a>
+          </div>
+        </article>
+        <article class="card repo-card">
+          <div class="repo-head"><span class="repo-icon purple">S</span><div><h3>Studious Pancake</h3><span class="muted small">Read-only producer · RepoIntel · Web3 research</span></div></div>
+          <p>Единственный владелец своего графа кода, рыночных наблюдений и evidence-bound context export.</p>
+          <div class="link-row">
+            <a href="https://github.com/BobIvans/studious-pancake" target="_blank" rel="noopener">Repository ↗</a>
+            <a href="https://github.com/BobIvans/studious-pancake/pull/723" target="_blank" rel="noopener">Capsule #723 ↗</a>
+            <a href="https://github.com/BobIvans/studious-pancake/pull/728" target="_blank" rel="noopener">Market Fabric #728 ↗</a>
+          </div>
+          <span class="pill warn">Runtime capsule availability must be re-verified</span>
+        </article>
+      </div>
+
+      <div class="section-title"><div><div class="eyebrow">CAPABILITY SNAPSHOT</div><h2>What is connected now</h2></div></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span class="metric-label">Function catalogue</span><strong id="function-count">—</strong><small>From local SHA-bound API</small></article>
+        <article class="metric-card"><span class="metric-label">Ledger tasks</span><strong id="task-count">—</strong><small>Existing EventStore</small></article>
+        <article class="metric-card"><span class="metric-label">GPU qualification</span><strong id="gpu-state">—</strong><small>No GPU claim without attestation</small></article>
+        <article class="metric-card"><span class="metric-label">Inference traces</span><strong>Not connected</strong><small>Telemetry adapter is future work</small></article>
+      </div>
+    </section>
+
+    <section id="view-coding" class="view">
+      <div class="section-title"><div><div class="eyebrow">BOUNDED AGENT ORCHESTRATION</div><h2>Coding Swarm</h2></div><a class="button primary" href="/">Open Laya task planner</a></div>
+      <div class="notice">Эта панель читает существующий Task Ledger и Function Catalog. Она не запускает worker, shell или GPU самостоятельно. Планирование и постановка задачи выполняются через проверенный Laya flow.</div>
+      <div class="split-grid">
+        <article class="card">
+          <div class="section-head"><div><h3>Function registry</h3><p class="muted small">Найденные функции привязаны к текущему SHA и ведут к исходному файлу.</p></div><input id="function-search" class="filter" placeholder="Поиск символа или пути…"></div>
+          <div id="function-list" class="stack-list"><div class="empty">Каталог загружается…</div></div>
+        </article>
+        <article class="card">
+          <div class="section-head"><div><h3>Task ledger</h3><p class="muted small">Сохранённые задачи, не подтверждение запущенных workers.</p></div><button id="refresh-tasks" class="button">Обновить</button></div>
+          <div id="task-list" class="stack-list"><div class="empty">Задачи загружаются…</div></div>
+        </article>
+      </div>
+      <div class="section-title"><div><div class="eyebrow">WORKFLOW REFERENCES</div><h2>Existing integration work</h2></div></div>
+      <div class="link-panel">
+        <a href="https://github.com/BobIvans/miniature-infrence/pull/16" target="_blank" rel="noopener">#16 Capsule consumer ↗</a>
+        <a href="https://github.com/BobIvans/miniature-infrence/pull/17" target="_blank" rel="noopener">#17 Hermes runner ↗</a>
+        <a href="https://github.com/BobIvans/miniature-infrence/pull/18" target="_blank" rel="noopener">#18 Worker leases ↗</a>
+        <a href="https://github.com/BobIvans/miniature-infrence/pull/37" target="_blank" rel="noopener">#37 Dual-repo orchestration ↗</a>
+      </div>
+    </section>
+
+    <section id="view-memory" class="view">
+      <div class="section-title"><div><div class="eyebrow">SHARED KNOWLEDGE · SEPARATE OWNERS</div><h2>Memory / RepoIntel</h2></div><a class="button" href="/">Open Knowledge Studio in Laya</a></div>
+      <div class="split-grid">
+        <article class="card">
+          <div class="eyebrow">MINIATURE KNOWLEDGE STUDIO</div><h3>Conversation and media memory</h3>
+          <p>Пользовательские экспорты чатов, выбранные документы и транскрипты; source hash, provenance, redaction и ограниченный context retrieval.</p>
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/82" target="_blank" rel="noopener">Knowledge Studio implementation PR #82 ↗</a>
+        </article>
+        <article class="card">
+          <div class="eyebrow">STUDIOUS REPOINTEL</div><h3>Repository and market intelligence</h3>
+          <p>Studious остаётся владельцем графа и market research. Miniature потребляет только проверенные SHA-bound capsules, не создавая второй граф.</p>
+          <div class="link-row">
+            <a href="https://github.com/BobIvans/studious-pancake/pull/684" target="_blank" rel="noopener">Graph #684 ↗</a>
+            <a href="https://github.com/BobIvans/studious-pancake/pull/685" target="_blank" rel="noopener">Retrieval #685 ↗</a>
+            <a href="https://github.com/BobIvans/studious-pancake/pull/723" target="_blank" rel="noopener">Capsule exporter #723 ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="notice warn-notice">Статус внешнего RepoIntel producer/consumer и точный SHA нужно перепроверить на актуальном head. Ссылка на PR сама по себе не доказывает, что runtime интеграция работает.</div>
+    </section>
+
+    <section id="view-compute" class="view">
+      <div class="section-title"><div><div class="eyebrow">INFERENCE RESOURCE CONTROL</div><h2>Compute / Inference</h2></div><a class="button" href="https://github.com/BobIvans/miniature-infrence/issues/79" target="_blank" rel="noopener">Compute voice console issue #79 ↗</a></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span class="metric-label">Hardware status</span><strong id="hardware-status">—</strong><small>Runtime attestation required</small></article>
+        <article class="metric-card"><span class="metric-label">Local model endpoint</span><strong id="model-status">—</strong><small>Configured does not mean benchmarked</small></article>
+        <article class="metric-card"><span class="metric-label">Output tokens/sec</span><strong>Not measured</strong><small>No live metrics endpoint in Laya #32</small></article>
+        <article class="metric-card"><span class="metric-label">GPU memory / bandwidth</span><strong>Not measured</strong><small>No device telemetry adapter connected</small></article>
+      </div>
+      <article class="card">
+        <h3>Resource policy</h3>
+        <ul class="plain-list">
+          <li>Task fan-out and GPU inference concurrency are separate schedulers.</li>
+          <li>Every GPU job needs a qualified node, pinned runtime/model, lease, budget and stop path.</li>
+          <li>Music playback must not consume LLM calls continuously; use local audio DSP for the live signal path.</li>
+          <li>AI coding throughput is measured as committed output and independently accepted coding work, not prompt/cache tokens.</li>
+        </ul>
+        <div class="link-row">
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/19" target="_blank" rel="noopener">MI300X benchmark PR #19 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence" target="_blank" rel="noopener">Compute OS source ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="view-music" class="view">
+      <div class="section-title"><div><div class="eyebrow">LOCAL MEDIA PREVIEW · NO UPLOAD</div><h2>AI Music Studio</h2></div><span class="pill warn">Preview prototype · not an AI remix renderer</span></div>
+      <div class="notice">Выбери два локальных файла, на которые у тебя есть права: студийный оригинал и концертную запись. Аудио декодируется в браузере и остаётся в памяти вкладки. Ничего не отправляется в модель или на сервер.</div>
+      <div class="split-grid">
+        <article class="card">
+          <div class="eyebrow">DECK A · STUDIO MASTER</div><h3>Оригинальная студийная запись</h3>
+          <label for="studio-file">Выбрать аудиофайл</label><input id="studio-file" type="file" accept="audio/*">
+          <div id="studio-meta" class="file-meta">Файл не выбран.</div>
+          <label for="studio-gain">Громкость студийного трека</label><input id="studio-gain" type="range" min="0" max="1" step="0.01" value="0.85">
+          <button id="select-studio" class="button">Слушать только Deck A</button>
+        </article>
+        <article class="card">
+          <div class="eyebrow">DECK B · LIVE / CONCERT TAKE</div><h3>Концертная запись</h3>
+          <label for="concert-file">Выбрать аудиофайл</label><input id="concert-file" type="file" accept="audio/*">
+          <div id="concert-meta" class="file-meta">Файл не выбран.</div>
+          <label for="concert-gain">Громкость концертного трека</label><input id="concert-gain" type="range" min="0" max="1" step="0.01" value="0.65">
+          <button id="select-concert" class="button">Слушать только Deck B</button>
+        </article>
+      </div>
+      <article class="card">
+        <div class="section-head"><div><h3>Playback and alignment</h3><p class="muted small">A/B режим включён по умолчанию: играет только один источник, поэтому случайного удвоения звука нет.</p></div><span id="audio-state" class="pill neutral">Остановлено</span></div>
+        <div class="control-grid">
+          <label for="mix-mode">Режим прослушивания<select id="mix-mode"><option value="ab">A/B · один источник за раз</option><option value="overlay">Overlay · оба источника одновременно</option></select></label>
+          <label for="offset-ms">Смещение концертной записи относительно студийной, мс<input id="offset-ms" type="number" min="-30000" max="30000" step="10" value="0"></label>
+          <label for="active-deck">Выбранный источник для A/B<select id="active-deck"><option value="studio">Deck A · Studio</option><option value="concert">Deck B · Concert</option></select></label>
+        </div>
+        <div class="button-row">
+          <button id="play-audio" class="button primary">▶ Play preview</button>
+          <button id="stop-audio" class="button" disabled>■ Stop both decks</button>
+          <span id="audio-latency" class="muted small">Latency: не измерена.</span>
+        </div>
+        <div id="audio-warning" class="result muted">Выбери файлы. Overlay требует ручной проверки синхронизации, фазы и громкости.</div>
+      </article>
+      <article class="card">
+        <h3>Следующий этап: AI remix pipeline</h3>
+        <div class="pipeline">
+          <span>Rights + source manifest</span><b>→</b><span>Beat / vocal alignment</span><b>→</b><span>Stem separation</span><b>→</b><span>Local DSP mix</span><b>→</b><span>Human audition</span><b>→</b><span>Lossless master</span>
+        </div>
+        <p class="muted small">AI может подготовить stems, предложить BPM/key и alignment candidates в offline jobs. Live monitoring должен оставаться в локальном audio engine; не вызывай LLM на каждом аудиобуфере. Качество мастера подтверждается слепым сравнением и техническим QA, а не обещанием «вдвое лучше».</p>
+        <div class="link-row">
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/67" target="_blank" rel="noopener">Music creator pipeline PR #67 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/issues/78" target="_blank" rel="noopener">Selected-tab music history #78 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/issues/81" target="_blank" rel="noopener">Local creator desk #81 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="view-activity" class="view">
+      <div class="section-title"><div><div class="eyebrow">OBSERVABILITY AND AUDIT</div><h2>Trace / Evidence</h2></div><button id="refresh-activity" class="button">Обновить ledger</button></div>
+      <div class="split-grid">
+        <article class="card"><h3>Available evidence</h3><div id="evidence-summary" class="stack-list"><div class="empty">Ожидание состояния…</div></div></article>
+        <article class="card"><h3>Not yet connected</h3><ul class="plain-list"><li>Per-request OpenTelemetry traces.</li><li>Committed output tokens/sec and accepted-code goodput.</li><li>GPU HBM bandwidth and VRAM time series.</li><li>Audio round-trip latency and dropout measurements.</li><li>Cross-repository capsule verification receipt stream.</li></ul></article>
+      </div>
+      <div id="activity-tasks" class="stack-list"><div class="empty">События задач загружаются…</div></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Krypton Control Center · Chrome / local Laya backend</span>
+    <span>Visible controls · local-first media · no hidden capture · no auto-merge</span>
+  </footer>
+</body>
+</html>
