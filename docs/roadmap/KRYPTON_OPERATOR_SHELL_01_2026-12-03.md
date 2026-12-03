@@ -200,7 +200,7 @@ The dispatcher ranks only current, independently verified scorecards matching mo
 
 One-card limitation: there is one active serving engine per MI300X. Engine changes require zero active streams, drain, verified process/memory release, a pinned profile start and health-check before new admission. Stateful sessions remain pinned unless a safe handoff is proven. Unqualified or stale scorecards never receive normal traffic. Canary or paid experiments require a fresh operator approval and budget ceiling.
 
-The full experiment protocol, worker assignments, scorecard, real-time selection policy and rollback rules are defined in [RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md](RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md). OP-10 is a work package in this PR's single DAG, not a second scheduler or a claim that agents have already been launched.
+The full experiment protocol, worker assignments, scorecard, real-time selection policy and rollback rules are defined in [KRYPTON_30M_RUNTIME_PORTFOLIO_PARALLEL_AGENTS_2026-12-03.md](KRYPTON_30M_RUNTIME_PORTFOLIO_PARALLEL_AGENTS_2026-12-03.md). OP-10 is a work package in this PR's single DAG, not a second scheduler or a claim that agents have already been launched.
 
 ## 9. Implementation work packages inside this unified contract
 
@@ -253,7 +253,7 @@ TASK 002 must independently prove exact model revision + runtime + ROCm + gfx942
 - Task DAG and universal shell: TASK 001 and existing control-plane modules.
 - Serving runtime and benchmark: TASK 002, existing inference/admission and inference/backends.
 - Independent benchmark contract: docs/benchmarking/BENCHMARK_CONTRACT.md.
-- Parallel runtime optimization and live coding dispatch: docs/roadmap/RUNTIME_OPTIMIZATION_SWARM_DISPATCH_01_2026-12-03.md.
+- Parallel runtime optimization and live coding dispatch: docs/roadmap/KRYPTON_30M_RUNTIME_PORTFOLIO_PARALLEL_AGENTS_2026-12-03.md.
 
 First implement the typed intent/permission/receipt path with mock tools; then connect Windows/compute adapters; then connect a qualified Inkling endpoint. Never block local shell correctness on an unqualified MI300X engine.
 
