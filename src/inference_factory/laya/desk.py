@@ -774,7 +774,7 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 return
             self._send_json(200, {"tasks": tasks, "repo_sha": self.server.repo_sha})
             return
-        if path == "/" or path in {"/index.html", "/app.js", "/style.css"}:
+        if path == "/" or path in {"/index.html", "/app.js", "/style.css", "/krypton.html", "/krypton.js", "/krypton.css"}:
             name = "index.html" if path == "/" else path.lstrip("/")
             target = (self.server.ui_root / name).resolve()
             if target.parent != self.server.ui_root:
