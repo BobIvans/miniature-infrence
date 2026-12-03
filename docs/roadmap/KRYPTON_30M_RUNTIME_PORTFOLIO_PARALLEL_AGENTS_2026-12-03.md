@@ -131,6 +131,22 @@ The live benchmark currently reports exact committed output usage while code_out
 - A single out-of-band halt stops new dispatch, revokes the experiment lease and terminates owned workers/servers. Agents cannot clear the halt.
 - Model downloads, GPU rental, external spend, driver changes, public exposure and serving deployment require prospective owner approval and explicit spend limits.
 
+## 9.1 Dispatchable runtime work packages
+
+The canonical work-package DAG now declares:
+
+| ID | Lane | Owner role |
+|---|---|---|
+| INF-094 | Seekr FP8 + ROCm vLLM / AITER | runtime-vllm-aiter |
+| INF-095 | SGLang + ROCm/HIP | runtime-sglang-rocm |
+| INF-096 | Radiance + DFlash2 | runtime-radiance-dflash |
+| INF-097 | llama.cpp / ROCmFPX | runtime-llamacpp-rocmfpx |
+| INF-098 | Verified scorecards and task-aware dispatch integration | inference-routing-integration |
+| INF-099 | Tokenizer-bound code-output attribution | coding-token-accounting |
+| INF-100 | Exclusive MI300X lease and runtime activation supervisor | mi300x-experiment-supervisor |
+
+All seven packages are PROPOSED and require coordinator dispatch with one owner/worktree each. This document and the DAG define work; they do not represent agents as already running or optimizations as already measured.
+
 ## 9. Implementation status in this aggregate PR
 
 Existing ancestor stack contributes the durable control plane, worker/worktree harness, repo-intelligence adapter, inference admission scheduler, prefill circuit breaker, KV accounting, streaming integrity watchdog, offline replay, live MI300X benchmark gate, voice UI and Krypton control center.
