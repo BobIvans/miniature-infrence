@@ -91,6 +91,17 @@
     <section id="view-coding" class="view">
       <div class="section-title"><div><div class="eyebrow">BOUNDED AGENT ORCHESTRATION</div><h2>Coding Swarm</h2></div><a class="button primary" href="/">Open Laya task planner</a></div>
       <div class="notice">Эта панель читает существующий Task Ledger и Function Catalog. Она не запускает worker, shell или GPU самостоятельно. Планирование и постановка задачи выполняются через проверенный Laya flow.</div>
+      <article class="card">
+        <div class="eyebrow">BOUNDED AUTONOMOUS CODING LOOP</div>
+        <h3>Sequential Agent Runner</h3>
+        <span class="pill warn">Draft implementation · UI execution not connected</span>
+        <p>Miniature PR #89 adds a sequential TaskGraph dispatcher, explicit one-use approval, exact-SHA checks, task/worker/goal budget intersection, durable dispatch receipts and halt/retry recovery. Plan-only remains the default.</p>
+        <p class="muted small">The page does not start a worker yet. Current end-to-end loop tests use MockWorker + MockEvaluator and are SIMULATED; a real sandboxed evaluator and the live Studious capsule connection are still required.</p>
+        <div class="link-row">
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/89" target="_blank" rel="noopener">Autonomous coding loop PR #89 ↗</a>
+          <a href="https://github.com/BobIvans/miniature-infrence/pull/18" target="_blank" rel="noopener">Hermes worker lifecycle #18 ↗</a>
+        </div>
+      </article>
       <div class="split-grid">
         <article class="card">
           <div class="section-head"><div><h3>Function registry</h3><p class="muted small">Найденные функции привязаны к текущему SHA и ведут к исходному файлу.</p></div><input id="function-search" class="filter" placeholder="Поиск символа или пути…"></div>
