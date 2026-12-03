@@ -19,7 +19,13 @@ REPO_SHA = "abc1234abcd"
 NOW = 1_700_000_000
 
 
-def _setup(tmp_path, *, fail_note=None, halt_before_run=False, evaluator_id="evaluator-1"):
+def _setup(
+    tmp_path,
+    *,
+    fail_note=None,
+    halt_before_run=False,
+    evaluator_id="evaluator-1",
+):
     store = EventStore(tmp_path / "ledger.sqlite3", now=lambda: NOW)
     scheduler = AgentScheduler(store, repo_sha=REPO_SHA, now=lambda: NOW)
     goal = GoalContract(
