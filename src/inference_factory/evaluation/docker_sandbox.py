@@ -97,12 +97,18 @@ class DockerSandboxEvaluator:
         config.validate()
         if not evaluator_id.strip():
             raise ValueError("evaluator_id must not be empty")
-        self.repo_root = Path(repo_root).expanduser().resolve(strict=True)
+        raw_repo_root = Path(repo_root).expanduser()
+        if raw_repo_root.is_symlink():
+            raise ValueError("repo_root must not be a symlink")
+        self.repo_root = raw_repo_root.resolve(strict=True)
         if not self.repo_root.is_dir():
             raise ValueError("repo_root must be a directory")
-        self.work_root = Path(work_root).expanduser().resolve()
+        raw_work_root = Path(work_root).expanduser()
+        if raw_work_root.is_symlink():
+            raise ValueError("work_root must not be a symlink")
+        self.work_root = raw_work_root.resolve()
         self.work_root.mkdir(parents=True, exist_ok=True)
-        if self.work_root.is_symlink() or not self.work_root.is_dir():
+        if not self.work_root.is_dir():
             raise ValueError("work_root must be a regular directory")
         self.store = store
         self.config = config
@@ -294,9 +300,11 @@ class DockerSandboxEvaluator:
         input_bytes: bytes | None = None,
         timeout: int = 60,
     ) -> str:
+        disabled_hooks = candidate_root / ".krypton-disabled-hooks"
+        disabled_hooks.mkdir(exist_ok=True)
         command = [
             "git",
-            "-c", "core.hooksPath=/dev/null",
+            "-c", f"core.hooksPath={disabled_hooks}",
             "-C", str(candidate_root),
             *args,
         ]
@@ -368,9 +376,20 @@ class DockerSandboxEvaluator:
         ).splitlines()
         if not changed:
             raise EvaluatorError("candidate patch has no changed paths")
-        scopes = tuple(_safe_scope_path(path) for path in owned_paths)
+        untracked = self._git(
+            candidate_root,
+            "ls-files",
+            "--others",
+            "--exclude-standard",
+            "-z",
+        )
+        changed = sorted(set(changed) | {item for item in untracked.split("\\x00") if item})
+        if not changed:
+            raise EvaluatorError("candidate patch has no changed paths")
+        scopes = tuple(_safe_repo_path(path) for path in owned_paths)
+        canonical_changed = [_safe_repo_path(path) for path in changed]
         out_of_scope = [
-            path for path in changed
+            path for path in canonical_changed
             if not any(_in_scope(path, scope) for scope in scopes)
         ]
         if out_of_scope:
@@ -378,10 +397,14 @@ class DockerSandboxEvaluator:
                 "candidate patch exceeds task owned_paths: "
                 + ", ".join(out_of_scope[:20])
             )
-        for path in changed:
-            current = candidate_root / path
-            if current.is_symlink():
-                raise EvaluatorError(f"candidate patch created a symlink: {path}")
+        for path in canonical_changed:
+            current = candidate_root
+            for part in PurePosixPath(path).parts:
+                current = current / part
+                if current.is_symlink():
+                    raise EvaluatorError(
+                        f"candidate patch created or traverses a symlink: {path}"
+                    )
             if current.exists() and not current.resolve().is_relative_to(candidate_root):
                 raise EvaluatorError(f"candidate patch escapes the checkout: {path}")
 
