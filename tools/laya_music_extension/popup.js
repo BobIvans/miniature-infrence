@@ -45,31 +45,14 @@ $("start").addEventListener("click", async () => {
     const captureToken = $("token").value.trim();
     if (captureToken.length < 24) throw new Error("Pair this extension with the Laya token first.");
     const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
-    if (!tab?.id || !/^https?:\/\//i.test(tab.url || "")) {
+    if (!tab?.id || !/^https?:\\/\\//i.test(tab.url || "")) {
       throw new Error("Select a normal HTTP(S) tab before starting capture.");
     }
     await chrome.storage.local.set({serverUrl, captureToken});
-    const streamId = await new Promise((resolve, reject) => {
-      chrome.tabCapture.getMediaStreamId({targetTabId: tab.id}, (value) => {
-        if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
-        else resolve(value);
-      });
-    });
-    const contexts = await chrome.runtime.getContexts({
-      contextTypes: ["OFFSCREEN_DOCUMENT"],
-      documentUrls: [chrome.runtime.getURL("offscreen.html")]
-    });
-    if (contexts.length === 0) {
-      await chrome.offscreen.createDocument({
-        url: "offscreen.html",
-        reasons: ["USER_MEDIA"],
-        justification: "Capture audio from the user-selected active tab after an explicit Start click."
-      });
-    }
     const acknowledgement = await chrome.runtime.sendMessage({
-      target: "offscreen",
+      target: "service_worker",
       type: "start",
-      streamId,
+      tabId: tab.id,
       serverUrl,
       captureToken,
       sourceUrl: tab.url,
@@ -77,7 +60,7 @@ $("start").addEventListener("click", async () => {
       sessionId: crypto.randomUUID()
     });
     if (!acknowledgement?.ok) {
-      throw new Error(acknowledgement?.error || "Offscreen capture did not start.");
+      throw new Error(acknowledgement?.error || "Background capture did not start.");
     }
     $("start").disabled = true;
     $("stop").disabled = false;
@@ -93,11 +76,13 @@ $("start").addEventListener("click", async () => {
 
 $("stop").addEventListener("click", async () => {
   try {
-    const acknowledgement = await chrome.runtime.sendMessage({target: "offscreen", type: "stop"});
+    const acknowledgement = await chrome.runtime.sendMessage({
+      target: "service_worker",
+      type: "stop"
+    });
     if (!acknowledgement?.ok) {
-      throw new Error(acknowledgement?.error || "Offscreen capture did not stop cleanly.");
+      throw new Error(acknowledgement?.error || "Background capture did not stop cleanly.");
     }
-    if (await chrome.offscreen.hasDocument()) await chrome.offscreen.closeDocument();
     $("start").disabled = false;
     $("stop").disabled = true;
     await chrome.storage.local.set({
