@@ -42,7 +42,7 @@ def _repo(tmp_path: Path) -> tuple[Path, str]:
     (repo / "src" / "module.py").write_text("VALUE = 1\n", encoding="utf-8")
     (repo / "config").mkdir()
     (repo / "config" / "secret.txt").write_text("VALUE = 1\n", encoding="utf-8")
-    (repo / "pytest.ini").write_text("VALUE = 1\n", encoding="utf-8")
+    (repo / "conftest.py").write_text("VALUE = 1\n", encoding="utf-8")
     (repo / "tests" / "test_smoke.py").write_text(
         "def test_fixture():\n    assert True\n",
         encoding="utf-8",
@@ -52,7 +52,7 @@ def _repo(tmp_path: Path) -> tuple[Path, str]:
         "add",
         "src/module.py",
         "config/secret.txt",
-        "pytest.ini",
+        "conftest.py",
         "tests/test_smoke.py",
     )
     _git(repo, "commit", "-m", "sandbox fixture")
@@ -314,8 +314,8 @@ def test_evaluator_rejects_patch_that_changes_trusted_test_policy(tmp_path):
     _, sha, store, task, patch_id, docker, evaluator = _setup(
         tmp_path,
         fake=fake,
-        owned_paths=("pytest.ini",),
-        patch=_patch(path="pytest.ini"),
+        owned_paths=("conftest.py",),
+        patch=_patch(path="conftest.py"),
     )
 
     with pytest.raises(EvaluatorError, match="evaluator-protected"):
