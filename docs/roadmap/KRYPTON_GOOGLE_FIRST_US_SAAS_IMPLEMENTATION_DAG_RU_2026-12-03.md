@@ -1067,3 +1067,29 @@ Studious PR #723 — текущий кандидат на read-only SHA-bound Re
 - Default output is Draft PR; no automatic main writes, merge or production deployment.
 
 **Статус:** architecture/integration contract only; no GitHub App, ChatGPT App, repo clone or runtime swarm is implemented by this document.
+
+
+---
+
+## 26. Capital, CUDA/ROCm evidence и 30M accelerator-device-hour governance
+
+**Policy / architecture:** docs/architecture/KRYPTON_CAPITAL_CUDA_ROCM_AND_30M_ACCELERATOR_HOUR_GOVERNANCE_RU_2026-12-03.md  
+**Parent Repo → Swarm:** PR #57  
+**Work packages:**
+- #58 — US non-dilutive R&D funding and grant-readiness pipeline.
+- #59 — non-exclusive CUDA/ROCm interoperability licensing framework.
+- #60 — immutable NVIDIA Nsight / AMD ROCprofiler evidence ingestion.
+- #61 — vendor-neutral PyTorch runtime profiles and Kubernetes GPU node adapters.
+- #62 — resumable high-scale PR execution and 30M accelerator-hour portfolio ceiling.
+- #63 — primary equity issuance vs private-share secondary sale readiness.
+
+### Enforcement
+- One canonical Task DAG/control authority in Miniature #36; reuse Memory #25, provider-cost ledger #22, SpendIntent #31 and benchmark #28.
+- CUDA/NVIDIA and ROCm/AMD are distinct adapters with preserved native profiler evidence; normalized metrics only where scope and units are comparable.
+- PyTorch is an optional AI workload runtime; Kubernetes is deferred as a production requirement until multi-node/multi-tenant scheduling.
+- No competitor non-compete, customer/territory/market allocation or price coordination. Use counsel-reviewed non-exclusive compatibility/IP licenses.
+- Grants, contracts, primary equity issuance and secondary share sales remain separate funding routes with different ownership, eligibility and proceeds.
+- 30M accelerator-device-hours is only a UNFUNDED_PORTFOLIO_CEILING. Default approved paid hours = 0 and approved cloud spend = $0.
+- ChatGPT Free/Think is a session-level planning and task-intake surface. Durable progress is stored by Task ID, exact repo SHA, checkpoint and immutable artifacts; no claim of hidden cross-chat access or automatic background execution.
+
+**Status:** architecture/policy definition; no profiler collector, Kubernetes cluster, GPU rental, grant application, share offering/transfer or partner agreement has been activated.
