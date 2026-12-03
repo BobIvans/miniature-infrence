@@ -1102,7 +1102,7 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 length = int(self.headers.get("Content-Length", "0"))
                 if length < 1 or length > MAX_AUDIO_BYTES:
                     raise LayaError("audio must be 1 byte..20 MB")
-                content_type = self.headers.get("Content-Type", "audio/webm").split(";")[0]
+                content_type = self.headers.get("Content-Type", "audio/webm").split(";")[0].strip().lower()
                 if not content_type.startswith("audio/"):
                     raise LayaError("unsupported audio content type")
                 filename = voice_filename_for_content_type(content_type)
