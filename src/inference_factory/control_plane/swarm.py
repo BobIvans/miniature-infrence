@@ -337,8 +337,10 @@ class AutonomousCodingLoop:
                 )
             except WorkerError as exc:
                 current = self.store.task_status(task_id)
-                if self.halt.is_halted() and current == "READY":
-                    status, reason = "HALTED", "halt_before_worker_claim"
+                if self.halt.is_halted():
+                    if current != "READY":
+                        processed.append(task_id)
+                    status, reason = "HALTED", "halt_during_worker_execution"
                     break
                 processed.append(task_id)
                 failed.append(task_id)
