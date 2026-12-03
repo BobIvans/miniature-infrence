@@ -501,3 +501,30 @@ Issue #22 remains the single canonical cost/usage ledger; #31 remains the single
 - DeepSeek API feature release (2026-11-13; file input, ASR/TTS/OCR tools): https://api-docs.deepseek.com/news/news261113/
 
 **Status:** architecture and acceptance contract only. No DeepSeek key, CUDA machine, NVIDIA GPU, AMD GPU, API balance, profiler report, user video or personal archive was connected or uploaded. No paid API call, cloud launch, code execution, payment, device-control action or merge is authorised by this document.
+
+
+---
+
+## 16. Laya — быстрый двуязычный транскрипт для отправки в ChatGPT
+
+**Implementation owner:** issue #51  
+**Draft design PR:** https://github.com/BobIvans/miniature-infrence/pull/52  
+**Parent Laya workbench:** PR #32  
+**Capture/media integration:** #35 / #23; desktop permissions #24; memory #25; costs #22; spend approval #31; one scheduler/API #36.
+
+PR #32 уже содержит локальный импорт выбранного видео/аудио, FFmpeg extraction, loopback-only STT, source hashes, timestamped segments when supported, отдельное поле русского перевода и передачу выбранного текста в Laya planner. Не создавать дубль.
+
+### Default и fallback
+
+- **Default:** локальный loopback STT, когда он настроен. Сохраняет локальную приватность и точные timecodes, если backend возвращает timestamps.
+- **Optional long-file fallback:** DeepSeek ASR через отдельный, явно разрешённый cloud provider adapter. Не ослаблять текущую loopback URL validation. DeepSeek принимает английский и русский с автоопределением, но endpoint не streaming, ограничивает каждый файл 120 секундами и 8 MiB, принимает PCM16 WAV/Ogg Opus; response возвращает текст и duration, не word-level timestamps.
+- Для 25 минут — минимум 13 chunk requests до 120 секунд каждый; bounded concurrency, overlap на границах, source-order reconstruction и resume partial failures.
+- Без real timestamp/alignment не экспортировать SRT/VTT и не выдавать границы chunk за таймкод каждого слова.
+- Сохранить EN/ORIGINAL и выровненный RU перевод. Выдать Copy All + .txt/.md export, чтобы пользователь сам вставил текст в ChatGPT. Автоматический posting запрещён.
+- Показать перед cloud upload провайдера, длительность/стоимость, data route и consent. API key только server-side; локальный режим — по умолчанию.
+
+### Примерная цена распознавания
+
+На дату проверки DeepSeek публикует $0.116/audio-hour list и временную цену $0.058/audio-hour. Для 25 минут это примерно $0.0483 или $0.0242 соответственно, до небольшого overlap и отдельно оплачиваемого текстового перевода. Это не spend approval; реальная цена проверяется перед запуском через #22/#31.
+
+Подробные API лимиты, UX, retry/resume, bilingual output schema и offline acceptance tests закреплены в issue #51 и Draft PR #52. Оба остаются неисполненными contracts до code PR и test receipts.
