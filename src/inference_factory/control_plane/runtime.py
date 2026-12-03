@@ -1,11 +1,12 @@
 """Local runtime driver: runs one task end-to-end through the control plane.
 
-Used by tests, the CLI selftest and (later) the mock scale harness. Enforces
-the canonical sequence: claim -> execute (budget+halt aware) -> fenced submit
--> independent evaluation -> integration-ready evidence.
+The canonical sequence is claim -> execute -> fenced submit -> independent
+evaluation. Worker crashes retain their lease for expiry/fencing recovery;
+known non-crash exits release the lease after recording a retryable state.
 """
-
 from __future__ import annotations
+
+import json
 
 from inference_factory.control_plane.governor import BudgetGovernor
 from inference_factory.control_plane.halt import HaltSupervisor
@@ -26,36 +27,66 @@ def run_task(
     task_id: str,
     repo_sha: str,
 ) -> dict:
-    """Execute one task attempt and its evaluation. Returns a receipt dict."""
+    """Execute one task attempt and its evaluation; return a durable receipt."""
     if halt.is_halted():
         raise WorkerError("halted before claim")
+
     lease = scheduler.claim(task_id, worker.capability.worker_id)
-    scheduler.transition(task_id, "RUNNING", actor=worker.capability.worker_id,
-                         reason="worker_started")
+    scheduler.transition(
+        task_id,
+        "RUNNING",
+        actor=worker.capability.worker_id,
+        reason="worker_started",
+    )
+
     if halt.is_halted():
+        scheduler.transition(
+            task_id,
+            "READY",
+            actor="coordinator",
+            reason="halt_before_worker_start",
+        )
         scheduler.release(lease)
         raise WorkerError("halted during execution")
+
     try:
         task_row = store._conn.execute(
-            "SELECT payload FROM events WHERE type='task_registered' AND task_id=?"
-            " ORDER BY id DESC LIMIT 1",
+            "SELECT payload FROM events WHERE type='task_registered' AND task_id=? "
+            "ORDER BY id DESC LIMIT 1",
             (task_id,),
         ).fetchone()
-        import json
-
-        task = _task_from_payload(json.loads(task_row["payload"])["task"]) if task_row else None
-        if task is None:
+        if task_row is None:
+            scheduler.transition(
+                task_id,
+                "FAILED_FINAL",
+                actor="coordinator",
+                reason="task_registration_event_missing",
+            )
+            scheduler.release(lease)
             raise SchedulerError(f"task {task_id} not registered")
+
+        task = _task_from_payload(json.loads(task_row["payload"])["task"])
         result = worker.execute(
             task,
             lease,
             repo_sha=repo_sha,
             halt_check=lambda: halt.is_halted(),
         )
+
         if not result.ok:
-            scheduler.transition(task_id, "FAILED_RETRYABLE", actor=worker.capability.worker_id,
-                                 reason=result.notes)
-            return {"task_id": task_id, "status": "FAILED_RETRYABLE", "attempt_id": result.attempt_id}
+            scheduler.transition(
+                task_id,
+                "FAILED_RETRYABLE",
+                actor=worker.capability.worker_id,
+                reason=result.notes,
+            )
+            scheduler.release(lease)
+            return {
+                "task_id": task_id,
+                "status": "FAILED_RETRYABLE",
+                "attempt_id": result.attempt_id,
+            }
+
         scheduler.submit_attempt(
             task_id,
             worker_id=worker.capability.worker_id,
@@ -63,13 +94,30 @@ def run_task(
             artifact_ids=result.artifact_ids,
             attempt_id=result.attempt_id,
         )
-        receipt = evaluator.evaluate(
-            task_id=task_id,
-            attempt_id=result.attempt_id,
-            candidate_commit=repo_sha,
-            artifact_ids=result.artifact_ids,
-            acceptance_command=task.acceptance_command,
-        )
+
+        try:
+            receipt = evaluator.evaluate(
+                task_id=task_id,
+                attempt_id=result.attempt_id,
+                candidate_commit=repo_sha,
+                artifact_ids=result.artifact_ids,
+                acceptance_command=task.acceptance_command,
+            )
+        except Exception as exc:
+            scheduler.transition(
+                task_id,
+                "FAILED_RETRYABLE",
+                actor="coordinator",
+                reason=f"evaluator_unavailable:{type(exc).__name__}",
+            )
+            scheduler.release(lease)
+            return {
+                "task_id": task_id,
+                "status": "FAILED_RETRYABLE",
+                "attempt_id": result.attempt_id,
+                "reason": "evaluator_unavailable",
+            }
+
         scheduler.record_evaluation(
             task_id,
             verdict=receipt.verdict,
@@ -86,8 +134,8 @@ def run_task(
             "verdict": receipt.verdict,
         }
     except WorkerError:
-        # A crashed worker does NOT release its lease: recovery happens through
-        # lease expiry so the fencing token advances for the next owner.
+        # A crashed worker does NOT release its lease. Expiry/recovery advances
+        # the fencing token before another worker can claim the task.
         raise
 
 
