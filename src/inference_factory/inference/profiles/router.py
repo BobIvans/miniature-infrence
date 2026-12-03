@@ -73,6 +73,7 @@ class RuntimeRouteRequest(VersionedModel):
     """Task-specific routing constraints and current one-GPU state."""
 
     task_id: str = Field(min_length=1)
+    actor_id: str = Field(min_length=1)
     task_class: str = Field(min_length=1, max_length=80)
     model_fingerprint: str = Field(min_length=32, max_length=128)
     hardware_fingerprint: str = Field(min_length=32, max_length=128)
@@ -121,6 +122,7 @@ class RuntimeRouteDecision(VersionedModel):
 
 
 ReceiptVerifier = Callable[[str, str], bool]
+CanaryApprovalVerifier = Callable[[str, str, str, str], bool]
 
 
 class RuntimePortfolioRouter:
@@ -136,9 +138,11 @@ class RuntimePortfolioRouter:
         profiles: Mapping[str, ProfileManifest],
         *,
         receipt_verifier: ReceiptVerifier,
+        canary_approval_verifier: CanaryApprovalVerifier | None = None,
     ) -> None:
         self._profiles = dict(profiles)
         self._verify = receipt_verifier
+        self._verify_canary = canary_approval_verifier
 
     def choose(
         self,
@@ -259,8 +263,13 @@ class RuntimePortfolioRouter:
         if card.qualification == "EXPERIMENTAL":
             if not request.allow_experimental_canary:
                 reasons.append("experimental_profile_requires_canary")
-            if not (request.canary_approval_ref or "").strip():
+            approval_ref = (request.canary_approval_ref or "").strip()
+            if not approval_ref:
                 reasons.append("experimental_profile_requires_approval")
+            elif self._verify_canary is None or not self._verify_canary(
+                approval_ref, request.actor_id, request.task_id, card.profile_id
+            ):
+                reasons.append("canary_approval_not_verified")
         if card.model_fingerprint != request.model_fingerprint:
             reasons.append("model_fingerprint_mismatch")
         if card.hardware_fingerprint != request.hardware_fingerprint:
