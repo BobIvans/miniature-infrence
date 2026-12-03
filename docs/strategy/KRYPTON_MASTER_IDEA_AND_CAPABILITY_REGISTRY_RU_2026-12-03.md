@@ -59,6 +59,7 @@ Status vocabulary: **OPEN_PR** = code/docs on open PR branch; **ISSUE** = implem
 | Conversation/memory retrieval | Import selected exports/chats/notes/PRs/recordings, cite exact line/time/hash, conflict/staleness control | #25 ISSUE |
 | Automation discovery | Extract recurring workflow proposals, deduplicate against issue/work-package registry, rank P0–P3 | #25 ISSUE |
 | Video generation | Google Veo paid API or self-host ComfyUI + Wan/LTX after license/runtime test | #21 docs; #23 ISSUE |
+| Production & Licensing Marketplace | Generate original apps, workflows and media; verify quality/provenance/cost; rent or licence ready-to-use independent alternatives | #21 DOC_ONLY; dedicated marketplace spec; reuses #22/#23/#24/#25/#28/#31/#32/#34 |
 | Video/audio capture | OBS WebSocket + Playwright recording + FFmpeg montage, separate session artifacts | #23 ISSUE |
 | Live translation | Russian speech → transcript → English translation/captions/voice output; preserve source | #23/#24 scope, not runtime-ready |
 | Open-source media stack | whisper.cpp/faster-whisper, FFmpeg, MakeMyClip Editor; compare before integrating | Research candidates; not vendored |
@@ -279,16 +280,22 @@ PR states, branch ancestry and CI can change. Fetch current GitHub metadata befo
 6. OSS component audit, UI-TARS isolated fork evaluation (#26), local STT and editing candidates.
 7. Offline media capture/edit V0 and mock ComfyUI/Gemini provider adapters (#23).
 
-**P2 — commercial payments**
-8. Provider cost receipts/limits (#22).
-9. Japan and Latvia issuer/virtual card partner discovery; no card issuance until approval.
-10. Native USDC invoice verifier and x402 unsigned intent (#725).
+**P2 — commercial product marketplace and payments**
+8. Krypton Production & Licensing Marketplace: original ready-to-use apps/media/workflows, asset provenance, quality cards, licences and fully loaded cost per accepted deliverable.
+9. Provider cost receipts/limits (#22) and marketplace cost manifests; no second ledger.
+10. Japan/Latvia issuer/virtual card partner discovery; no card issuance until approval.
+11. Native USDC invoice verifier and x402 unsigned intent (#725).
 
-**P3 — Japan capital and growth**
-11. Japan counsel/regulatory classification, JETRO setup and customer discovery (#727).
-12. Securities/receivables/gold/IP/crypto collateral register with separate owner/title, custodian, valuation, haircut and liens.
-13. Japan VC/CVC/NEDO/strategic and bank/ABL partner discovery after paid pilot evidence.
-14. Global subsidiaries only after operating triggers; Russia separate sanctions review.
+**P3 — Japan capital and global growth**
+12. Japan counsel/regulatory classification, JETRO setup and customer discovery (#727).
+13. Securities/receivables/gold/IP/crypto collateral register with separate owner/title, custodian, valuation, haircut and liens.
+14. Japan VC/CVC/NEDO/strategic and bank/ABL partner discovery after paid pilot evidence.
+15. Global subsidiaries only after operating triggers; Russia separate sanctions review.
+
+**P4 — marketplace and global scale**
+16. Publish only products with verified rights, independent quality cards and actual cost manifests.
+17. Add seller onboarding, entitlement, licensing and payouts only after tax, KYB, consumer and PSP gates.
+18. Evaluate Swiss/US entities when customer, people, IP and funding facts justify them.
 
 ## 12. Immutable safety and finance constraints
 
@@ -323,5 +330,10 @@ PR states, branch ancestry and CI can change. Fetch current GitHub metadata befo
 - Japan PPC / telecom privacy guidance: https://www.ppc.go.jp/files/pdf/230616_telecom_GLs_description.pdf
 - Japan cybersecurity legal guidance on communications secrecy: https://security-portal.cyber.go.jp/guidance/law-handbook/v2-07.html
 - Stripe Issuing Japan information: https://stripe.com/en-jp/issuing
+- Krypton Production & Licensing Marketplace specification: docs/marketplace/KRYPTON_PRODUCTION_AND_LICENSING_MARKETPLACE_RU_2026-12-03.md
+- X Ads / financial and crypto policy: https://help.x.com/en/business-and-advertising/financial-services ; https://ads.x.com/en/help/ads-pre-authorization/financial-products-services/crypto
+- European IP Helpdesk generative AI copyright checklist: https://intellectual-property-helpdesk.ec.europa.eu/news-events/news/artificial-intelligence-and-copyright-use-generative-ai-tools-develop-new-content-2024-07-16_en
+- US Copyright Office AI output / human-authorship report: https://www.copyright.gov/newsnet/2025/1060.html
+- Swiss SME legal forms and establishment: https://www.kmu.admin.ch/en/home/concrete/setting-up-sme/legal-forms.html
 
 **No loan, collateral pledge, card, bank account, fund, securities transaction, crypto transfer, residential proxy, GPU service, company entity or live automation is activated by this registry.**

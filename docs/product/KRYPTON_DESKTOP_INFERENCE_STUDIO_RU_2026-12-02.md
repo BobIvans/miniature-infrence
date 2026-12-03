@@ -319,3 +319,30 @@ V0 does not issue a transferable KRYPTON token. It uses an EUR-denominated inter
 Technical adapters: Solana Kora fee payer, ERC-4337 Paymaster and x402 agent/API pay-per-call. Sponsoring gas makes the user's experience gasless but moves the cost to a capped sponsor pool; it does not eliminate the cost. Fiat/card rails are supplied by licensed issuer/PSP partners only.
 
 Scope is P0 docs/mock/read-only; then local/devnet/sandbox tests. No custody, transfer, swap, bridge, fiat off-ramp, card issue, wallet signing, mainnet transaction or provider spend.
+
+
+## 18. Production & Licensing Marketplace
+
+See the dedicated contract: \`docs/marketplace/KRYPTON_PRODUCTION_AND_LICENSING_MARKETPLACE_RU_2026-12-03.md\`.
+
+Krypton can generate original, independently branded alternatives to expensive business and developer products, verify their quality and provenance, and offer them as hosted rentals, subscriptions, usage-based APIs, commercial licences, white-label packages, self-host/source licences or custom production.
+
+Core products:
+- Creative production kits: ads, video, audio, subtitles and localisation.
+- Ready-to-use AI workflow packs that run on the existing Miniature Task DAG.
+- Mini-apps, micro-SaaS, APIs, UI kits, SDK adapters and tested developer components.
+- Business packs and approved creator/media assets with clear licence terms.
+
+Every listing requires:
+1. immutable asset/version hash and provenance;
+2. model, source asset, open-source and third-party licence evidence;
+3. human contribution and rights/consent record;
+4. independent quality/security evidence;
+5. actual production and per-use cost manifest from the canonical Miniature usage/cost ledger;
+6. an exact rental/commercial/white-label/self-host entitlement.
+
+Pricing must include inference/GPU, external tools, licensed inputs, human production and QA, packaging, hosting, support, taxes, payment fees, creator share and refund reserve. Credits are non-cash and expire; they do not prove sustainable gross margin.
+
+Reuse #22/#31 for cost and spend, #23 for media, #24/#32 for voice/Laya, #25 for approved memory, #28 for quality benchmarking and Studious for canonical Web3 payment evidence. The marketplace adds only a bounded catalogue, asset provenance and licence-entitlement domain; it does not add a scheduler, evaluator or financial ledger.
+
+V0 is fixture/catalogue-only. Do not copy competitors' protected work, imply official affiliation, reuse customer content without explicit separate permission, promise copyright in unreviewed AI-only output or issue a transferable token. Paid marketplace checkout, seller payouts, global entities and X crypto advertising remain blocked on legal, tax, rights, security and provider approvals.
