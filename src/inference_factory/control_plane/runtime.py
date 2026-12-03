@@ -31,6 +31,15 @@ def run_task(
     if halt.is_halted():
         raise WorkerError("halted before claim")
 
+    worker_governor = getattr(worker, "governor", None)
+    if not isinstance(worker_governor, BudgetGovernor):
+        raise WorkerError("worker has no BudgetGovernor for task-level charging")
+    cursor = worker_governor
+    while cursor is not None and cursor is not governor:
+        cursor = cursor.parent
+    if cursor is None:
+        raise WorkerError("worker BudgetGovernor is not linked to the goal governor")
+
     lease = scheduler.claim(task_id, worker.capability.worker_id)
     scheduler.transition(
         task_id,
