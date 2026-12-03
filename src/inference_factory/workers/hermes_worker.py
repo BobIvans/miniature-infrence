@@ -135,7 +135,9 @@ class HermesWorker:
         if not _TASK_ID_RE.fullmatch(task.task_id) or task.task_id in {".", ".."}:
             raise WorkerError("task_id is not a safe worktree/artifact identifier")
         if not task.owned_paths:
-            raise WorkerError("Hermes implementation tasks require explicit owned_paths")
+            raise WorkerError(
+                "Hermes implementation tasks require explicit owned_paths"
+            )
 
         attempt_id = f"hermes-{task.task_id}-{uuid4().hex[:12]}"
         worktree = prepare_linked_worktree(
@@ -170,7 +172,9 @@ class HermesWorker:
         patch_path = Path(str(receipt["patch_path"]))
         receipt_path = artifact_dir / "run-receipt.json"
         if not patch_path.is_file() or not receipt_path.is_file():
-            raise WorkerError("Hermes run did not produce both patch and receipt artifacts")
+            raise WorkerError(
+                "Hermes run did not produce both patch and receipt artifacts"
+            )
         patch_id = self.store.store_artifact(
             content=patch_path.read_bytes(),
             kind="patch",
@@ -240,7 +244,10 @@ class HermesWorker:
             notes=(
                 "candidate patch awaits independent evaluator"
                 if ok
-                else f"Hermes candidate rejected by worker gates: {receipt.get('status')}"
+                else (
+                    "Hermes candidate rejected by worker gates: "
+                    f"{receipt.get('status')}"
+                )
             ),
             tokens_used=input_tokens + output_tokens,
             tool_calls_used=0,
