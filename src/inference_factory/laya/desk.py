@@ -57,6 +57,16 @@ from inference_factory.laya.media import (
     safe_filename,
     transcript_from_asr,
 )
+from inference_factory.laya.knowledge_library import (
+    MAX_KNOWLEDGE_UPLOAD_BYTES,
+    KnowledgeImportError,
+    build_knowledge_context,
+    list_knowledge_sources,
+    normalize_knowledge_source,
+    search_knowledge_sources,
+    store_knowledge_source,
+    transcript_to_knowledge_source,
+)
 
 
 LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
@@ -691,12 +701,12 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             and parsed.port == self.server.server_address[1]
         )
 
-    def _read_json(self) -> dict[str, Any]:
+    def _read_json(self, max_bytes: int = MAX_JSON_BYTES) -> dict[str, Any]:
         if self.headers.get_content_type() != "application/json":
             raise LayaError("JSON API endpoints require Content-Type: application/json")
         length = int(self.headers.get("Content-Length", "0"))
-        if length < 1 or length > MAX_JSON_BYTES:
-            raise LayaError("JSON request body is empty or exceeds 1 MB")
+        if length < 1 or length > max_bytes:
+            raise LayaError("JSON request body is empty or exceeds the endpoint size limit")
         value = json.loads(self.rfile.read(length).decode("utf-8"))
         if not isinstance(value, dict):
             raise LayaError("request body must be a JSON object")
@@ -774,6 +784,31 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
                 return
             self._send_json(200, {"tasks": tasks, "repo_sha": self.server.repo_sha})
             return
+        if path == "/api/library":
+            try:
+                items = list_knowledge_sources(self.server.store, limit=200)
+            except Exception as exc:
+                self._send_json(503, {"error": f"knowledge library unavailable: {type(exc).__name__}"})
+                return
+            self._send_json(200, {
+                "items": items,
+                "count": len(items),
+                "repo_sha": self.server.repo_sha,
+                "raw_source_retained": False,
+            })
+            return
+        if path == "/api/library/search":
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("q", [""])[0]
+            if len(query) > 300:
+                self._send_json(400, {"error": "search query exceeds 300 characters"})
+                return
+            try:
+                items = search_knowledge_sources(self.server.store, query, limit=30)
+            except Exception as exc:
+                self._send_json(503, {"error": f"knowledge search unavailable: {type(exc).__name__}"})
+                return
+            self._send_json(200, {"items": items, "query": query, "repo_sha": self.server.repo_sha})
+            return
         if path == "/" or path in {"/index.html", "/app.js", "/style.css"}:
             name = "index.html" if path == "/" else path.lstrip("/")
             target = (self.server.ui_root / name).resolve()
@@ -812,6 +847,59 @@ class LayaDeskHandler(BaseHTTPRequestHandler):
             return
         path = urllib.parse.urlparse(self.path).path
         try:
+            if path == "/api/library/import":
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 1 or length > MAX_KNOWLEDGE_UPLOAD_BYTES:
+                    raise LayaError("selected knowledge file must be 1 byte..30 MB")
+                encoded_name = self.headers.get("X-Knowledge-Filename", "")
+                filename = safe_filename(urllib.parse.unquote(encoded_name))
+                provider = (self.headers.get("X-Knowledge-Provider", "document") or "document").lower()
+                source_bytes = self.rfile.read(length)
+                if len(source_bytes) != length:
+                    raise LayaError("knowledge upload ended before declared Content-Length")
+                imported = normalize_knowledge_source(filename, source_bytes, provider)
+                receipt = store_knowledge_source(self.server.store, imported, self.server.repo_sha)
+                self._send_json(201, {
+                    "item": {key: value for key, value in receipt.items() if key != "text"},
+                    "raw_source_retained": False,
+                    "normalized_text_retained": True,
+                    "provider_connection_used": False,
+                })
+                return
+
+            if path == "/api/library/import-transcript":
+                payload = self._read_json(max_bytes=8 * 1024 * 1024)
+                try:
+                    document = TranscriptDocument.model_validate(payload.get("document"))
+                except PydanticValidationError as exc:
+                    raise LayaError(f"invalid transcript document: {exc}") from exc
+                imported = transcript_to_knowledge_source(document.model_dump(mode="json"))
+                receipt = store_knowledge_source(self.server.store, imported, self.server.repo_sha)
+                self._send_json(201, {
+                    "item": {key: value for key, value in receipt.items() if key != "text"},
+                    "raw_source_retained": False,
+                    "normalized_transcript_retained": True,
+                    "provider_connection_used": False,
+                })
+                return
+
+            if path == "/api/library/context":
+                payload = self._read_json()
+                item_ids = payload.get("item_ids")
+                max_chars = payload.get("max_chars", 5000)
+                if not isinstance(item_ids, list) or any(not isinstance(item, str) for item in item_ids):
+                    raise LayaError("item_ids must be an array of library item identifiers")
+                try:
+                    result = build_knowledge_context(self.server.store, item_ids, max_chars)
+                except KnowledgeImportError as exc:
+                    raise LayaError(str(exc)) from exc
+                self._send_json(200, {
+                    **result,
+                    "untrusted_source_content": True,
+                    "execution_started": False,
+                })
+                return
+
             if path == "/api/laya/draft":
                 self.server.require_current_head()
                 if self.server.inference_url is None:
