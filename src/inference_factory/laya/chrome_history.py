@@ -313,6 +313,60 @@ def write_export(
     return target
 
 
+def validate_history_export(value: Any) -> dict[str, Any]:
+    """Validate a Chrome-history export before it enters the local memory ledger."""
+    if not isinstance(value, dict) or value.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError("unsupported Chrome history export schema")
+    entries = value.get("entries")
+    if not isinstance(entries, list) or len(entries) > DEFAULT_LIMIT:
+        raise ValueError("Chrome history export must contain at most 100 entries")
+    if value.get("item_count") != len(entries):
+        raise ValueError("Chrome history item_count does not match entries")
+    source = value.get("source")
+    if not isinstance(source, dict) or source.get("browser") != "Chrome/Chromium":
+        raise ValueError("Chrome history source metadata is missing")
+    if source.get("source_kind") != "LOCAL_CHROME_HISTORY_SQLITE_SNAPSHOT":
+        raise ValueError("unsupported Chrome history source kind")
+    snapshot_hash = source.get("snapshot_sha256")
+    if not isinstance(snapshot_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", snapshot_hash):
+        raise ValueError("Chrome history snapshot SHA-256 is invalid")
+    sanitized_entries: list[dict[str, Any]] = []
+    for index, entry in enumerate(entries, start=1):
+        if not isinstance(entry, dict):
+            raise ValueError("Chrome history entry must be an object")
+        url = entry.get("url")
+        clean_url, _ = sanitize_url(url)
+        if clean_url is None or clean_url != url:
+            raise ValueError("Chrome history entry contains an unsafe or unsanitized URL")
+        title = _clean_title(entry.get("title"))
+        visited_at = entry.get("visited_at")
+        if visited_at is not None and (
+            not isinstance(visited_at, str) or len(visited_at) > 40
+        ):
+            raise ValueError("Chrome history timestamp is invalid")
+        visit_count = entry.get("visit_count", 0)
+        typed_count = entry.get("typed_count", 0)
+        if (
+            not isinstance(visit_count, int) or isinstance(visit_count, bool)
+            or visit_count < 0
+            or not isinstance(typed_count, int) or isinstance(typed_count, bool)
+            or typed_count < 0
+        ):
+            raise ValueError("Chrome history counters must be non-negative integers")
+        sanitized_entries.append({
+            "rank": index,
+            "visited_at": visited_at,
+            "url": clean_url,
+            "title": title,
+            "visit_count": visit_count,
+            "typed_count": typed_count,
+        })
+    result = dict(value)
+    result["entries"] = sanitized_entries
+    result["item_count"] = len(sanitized_entries)
+    return result
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="krypton-chrome-history",
