@@ -43,6 +43,17 @@ Source references are pinned and unmerged:
 - PR #89 head `4db8362807d31c930b06f9d66db4a898cb8dc2f1` is a source candidate for EventStore, scheduler, Hermes worker, halt and evaluator code; it is stacked on PR #87 and its Docker/Hermes E2E uses fake adapters.
 - PR #87 head `01a468d8045ad4e14782a4e5732d44b5455d01be` is a local UI/source candidate; its current local GET endpoints are not the hosted authenticated observer API or SSE.
 
+After the Agent Floor observer gates, execute W2-07 only when its dependencies are accepted:
+
+- Implement ArtifactReceipt storage/verification: immutable content-addressed object, SHA-256 + byte-length verification, tenant/owner ACL, retention, private locator, quarantine on mismatch.
+- Keep EvaluationReceipt (independent test verdict) separate from DecisionReceipt (actual adjudication). Link a run outcome as `artifact_ids[] + optional evaluation_receipt_id + optional decision_id`.
+- Never create a DecisionReceipt for an artifact-only result, heartbeat, tool call or routine status event.
+- Require source IDs and hashes, subject IDs, alternatives, supporting/contradicting evidence, verdict, reviewer, confidence calibration method/version, concise rationale, consequence severity, reversibility and human-approval state.
+- High/critical, irreversible, privacy-sensitive, security, financial and externally visible decisions require explicit authorized human approval. Confidence never grants permission. Corrections append a superseding/conflicting decision; never overwrite.
+- Do not persist private reasoning or raw artifact bytes in events/DecisionReceipt. Use `schemas/artifact_receipt.schema.json` and `schemas/decision_receipt.schema.json`.
+
+W6-03 function/skill promotion remains blocked until W2-07's outcome/decision runtime and independent evidence checks pass.
+
 Inspect these exact revisions, port only the required files/contracts, and run tests against the parent PR head. Do not merge either stacked PR wholesale or claim their unmerged code exists on main.
 
 ~~~
