@@ -266,3 +266,19 @@ New contracts in this revision:
 The updated contract validator now requires the Eye telemetry/context relay documents, three strict JSON Schemas, explicit token-rate and context-claim policies, and W1-17/W2-17/W2-18 ownership/dependency/acceptance rules.
 
 **Scope limit:** this is contract/schema/static and existing unit-test validation. It does not mean the telemetry engine adapter, mission Eye UI, hosted observer API deployment, GitHub App outbox, or connected ChatGPT/MCP context relay is deployed. Those remain planned implementation tasks in W1-17, W2-05, W2-17 and W2-18.
+
+
+## Low-cost continuity and safe-egress contract validation
+
+- GitHub Actions run [#47403365392 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47403365392)
+- Exact validated PR head: `bb08dedf6648b654d16f0fe5f7873bbf3af4c3e3`
+- Mission manifest/policy/task/schema validation: PASS.
+- Patch whitespace: PASS.
+- Agent Floor and iteration-handoff tests: PASS.
+- DeliveryGuard tests: PASS.
+- Deterministic next-action priority tests: PASS.
+- Node-local RAM allocator tests: PASS.
+
+This revision validates the static mission contracts for Postgres/object-store/queue separation, continuous visible conversation thread and internal segment manifests, multilingual source preservation, lazy 1,000+ logical-agent admission, shared web egress policy, residential-IP denial, per-host quotas and separate flashloan RPC budget.
+
+**Scope limit:** this is mission/schema/static validation plus existing unit-test suites. It does not deploy the hosted UI, Postgres/R2 adapters, automatic conversation segment runtime, code-server, Web Egress Broker, cloud browser pool, GitHub App outbox, or 1,000-agent runtime. No GPU or provider spend has been authorized. PR remains Draft and unmerged.
