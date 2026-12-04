@@ -125,7 +125,7 @@ Do not collapse different throughput measures into one headline:
 4. Model generation: decode/output tokens per second and end-to-end output tokens per second.
 5. Agent work: accepted patches/tasks per hour, test correctness, rework, retry rate and cost per accepted task.
 
-Use the same pinned model/checkpoint/backend/runtime and workload across concurrency levels. Qualify one agent read, then one bounded write patch, then two overlapping workers, then 4/8 and beyond only while accepted coding goodput improves without quality, stability or cost regression. Logical agent count is not the same as simultaneous GPU decode streams.
+Use the same pinned model/checkpoint/backend/runtime and workload across GPU concurrency levels. **Separately**, the coding-goodput lane qualifies one agent read, one bounded write patch, then two overlapping workers, then 4/8 and beyond only while accepted coding goodput improves without quality, stability or cost regression. The coding sequence does not gate raw GPU throughput qualification or inference tuning. Logical agent count is not the same as simultaneous GPU decode streams.
 
 ## 8. Persist the Tab when the AMD instance is gone
 
@@ -142,18 +142,24 @@ The Command Center should continue to load the last mission state, Agent Floor, 
 
 Persistent storage, backups, network egress and hosted API may still incur costs; the objective is to stop accelerator charges when the accelerator is destroyed, not to promise zero total platform cost.
 
-## 9. Ordered implementation gates
+## 9. Parallel implementation tracks (no global stage barriers)
 
-| Stage | Build | Exit evidence |
+The mission executes as concurrent workstreams with local gates. A task may start as soon as its own exact dependencies, interface/path reservations, capability grants and budget policy pass. The table is not a serial schedule.
+
+| Parallel track | Immediate work | Local gate / evidence |
 |---|---|---|
-| 0 — Type-2 architecture and audit | Existing-source audits, ownership map, dependency/alternative review | Architecture decision receipt and implementation-ready TaskSpecs |
-| 1 — Observable Tab MVP | Durable Postgres/ObjectStore, Mission API, Agent Floor, SSE, STOP, one worker | One real worker observed; truthfulness, reconnect and instance-loss restore pass |
-| 2 — One agent, then two-worker swarm | Deterministic evaluator, isolated worktrees, leases, Patch Bundles and Inspector | One-agent read/write passes; two real workers overlap; Floor has no false liveness/lost events |
-| 3 — Single-GPU inference | No-spend source audit, backend matrix, exact model launch gate, benchmarks | Exact GPU/model/runtime pins, prefill/decode/accepted-goodput scorecard and verified teardown |
-| 4 — Full ecosystem Tab | Embedded workbench, LSP/DAP/toolchains, PC agent, provider connections and capture | Reconnectable IDE, scoped permissions and durable lineage across all components |
+| Control plane, durability and STOP | EventStore, leases/fencing, external artifacts, worker events, host supervisor, Agent Floor and recovery | The component API, deterministic tests and process evidence for the affected operation |
+| Inkling/model/backend discovery | MI300X fingerprint, Seekr source/model hashes, ROCm/HIP, CUDA and CPU backend matrix, alternative runtime audit | Exact hardware/model/runtime pins and typed compatibility verdict |
+| Early GPU baseline and optimisation | First bounded Inkling 2 Mini smoke, concurrency sweep, profiling and matched optimisation loop | Durable external run receipt, supervised process-tree STOP/destroy, compatible candidate and explicit spend approval |
+| Agent coding goodput | One real coding worker, deterministic evaluator, then two isolated overlapping workers and capacity scaling | TaskSpec, worktree isolation, leases/fencing, accepted patch and evaluator receipts |
+| Command Center and workbench | Hosted Tab, Inspector, terminal/diff, editor/LSP, device pairing and connectors | The specific API/event/permission contract; full tab restore is qualified independently |
+| Memory, consent and ecosystem | History import, retrieval, user intent reconciliation, provider policies and optional contribution features | Purpose-specific consent, provenance, ACL and feature-specific tests |
 
-Do not start at stage 4. Do not skip the Agent Floor to show a visual swarm. Do not optimise tokens before measuring accepted coding goodput. Do not let an optional second LLM or the death of a GPU VM stop the durable Mission Control surface.
+The first GPU baseline does not wait for the two-worker coding swarm or the full workbench. The one-agent/two-worker sequence remains meaningful only for accepted coding goodput. The physical GPU receives an exclusive lease for isolated measurement windows; CPU-side coding, tests, research and UI work continue in parallel. Agent-generated GPU requests are measured later in a separately labelled load profile.
 
+For the exact run/stop/optimisation contract, see [CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md](CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md).
+
+Do not start at a polished UI stage or show a visual swarm without real process evidence. Do not treat raw tokens/s as accepted coding goodput, or accepted coding goodput as a prerequisite to measuring raw tokens/s. Do not let an optional second LLM or the death of a GPU VM stop the durable Mission Control surface.
 ## 10. Task ownership additions
 
 - W0-07: Type-2 architecture synthesis and implementation-ready development sequence.
