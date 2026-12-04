@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.3",
+  "schema_version": "command-center-master-mission.v1.4",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -1399,7 +1399,13 @@
             "Unknown source coverage prevents a definitive NOT_FOUND verdict.",
             "Use Type-2 independent review for ambiguous, conflicting or high-impact findings; store short rationale, not hidden reasoning.",
             "Update the existing priority graph and task DAG; do not create a new registry or scheduler.",
-            "A NOT_FOUND_IN_SCANNED_SCOPE verdict requires both complete imported-source coverage and complete indexing of every declared target repository at its exact target commit SHA, including matching expected/indexed file and symbol counts with zero omissions/errors; stale or unsupported indexes remain UNKNOWN_COVERAGE."
+            "A NOT_FOUND_IN_SCANNED_SCOPE verdict requires both complete imported-source coverage and complete indexing of every declared target repository at its exact target commit SHA, including matching expected/indexed file and symbol counts with zero omissions/errors; stale or unsupported indexes remain UNKNOWN_COVERAGE.",
+            "Partition the full successfully imported and authorized source inventory across independently owned audit slices (for example provider/time range/repository/topic), while preserving every original user-message/source occurrence ID; merge slices through one deterministic evidence-linked report.",
+            "Explicitly search prior user requests to save, build, integrate, automate, research, benchmark, capture, route, monetize or defer functions; compare each request with current and historical repository commits, PRs, paths, qualified symbols, tests, runtime receipts and documented blockers.",
+            "Distinguish user-authored requirements, assistant proposals/commitments, external research and code-derived inferences; never relabel an assistant suggestion as a user request.",
+            "Classify each item as NEW, EXISTING, REVIVAL, EVOLUTION, CONFLICT, SUPERSEDED or UNKNOWN and link aliases without deleting distinct occurrences, implementations, failures or decisions.",
+            "Produce an actionable omission report for missing, docs-only, partial, blocked and unknown functions; create candidate tasks only through the canonical NextAction/TaskSpec admission path.",
+            "Never say that all prior chats were audited until every declared archive, conversation, attachment, source range and target repository/index SHA has complete count and omission receipts; otherwise publish exact PARTIAL/UNKNOWN coverage."
           ],
           "required_artifacts": [
             "intent_reconciliation_receipt",
@@ -1615,6 +1621,44 @@
             "No LLM polling per worker event",
             "No capacity claims without node telemetry"
           ]
+        },
+        {
+          "id": "W2-15",
+          "owner": "M1-000",
+          "scope": "Implement complexity-aware collective problem solving over the existing Mission DAG, Agent Floor, context capsules and evaluator: route hard tasks to complementary parallel agents, aggregate evidence/artifacts and promote reusable verified learning without creating a second orchestrator.",
+          "dependencies": [
+            "W2-03",
+            "W2-07",
+            "W2-11",
+            "W2-14"
+          ],
+          "paths": [
+            "src/inference_factory/planning/swarm_intelligence",
+            "src/inference_factory/observation",
+            "tests/planning/swarm_intelligence",
+            "docs/mission/RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Classify each task into QUICK, STANDARD, DEEP, LONG_HORIZON or EXPERIMENTAL using explicit uncertainty, dependency depth, cross-repository scope, impact, testability and resource needs; preserve the user's unusual requirements as admissible unless a concrete policy/permission constraint applies.",
+            "Default to one worker for simple tasks. For DEEP/EXPERIMENTAL tasks, admit distinct read-only investigators, hypothesis generators, planners, implementers, adversarial reviewers and independent evaluators only when their outputs are complementary and budgets/capacity permit.",
+            "Every child task has its own immutable TaskSpec, exact source/repository SHA, bounded context capsule, worktree/path/interface ownership, finite budget, permissions and dependency references under the canonical DAG.",
+            "Use progressive fan-out and compare against a single-worker baseline; do not scale agents merely to increase count. Stop adding workers when accepted task goodput, correctness, rework, queue tail or cost fails to improve.",
+            "Support parallel hypothesis generation, map/reduce, self-consistency, solver/critic, verifier-guided best-of-N, bounded tree/graph search, tool/compiler feedback, counterexample search, property/metamorphic testing and formal verification as workload-specific strategies rather than mandatory global steps.",
+            "Aggregate structured HypothesisBundle, PatchBundle, ArtifactReceipt and EvaluationReceipt records by exact evidence; preserve dissent and failed candidates, and never decide by raw majority vote alone.",
+            "The Agent Floor/Command Center view is one live projection over the canonical EventStore/API; it displays truthful liveness, model route, task, resource reservations, artifacts and evaluation without exposing hidden chain-of-thought or treating a chat thread as a live process.",
+            "A verifier or integrator must be independent from the worker whose patch is being evaluated; deterministic testing remains available when a second LLM/provider is unavailable.",
+            "Promote reusable functions, prompts, adapters, skills and failure lessons only after provenance, license/consent, independent tests and versioned evaluation receipts pass.",
+            "Keep Inkling's trained three internal passes unchanged. The external agent loop, child-task fan-out, model calls, tools, retries, tokens, cost and wall time remain separately and finitely governed by W2-09."
+          ],
+          "required_artifacts": [
+            "complexity_and_fanout_decision_receipt",
+            "parallel_hypothesis_and_patch_bundles",
+            "independent_aggregation_evaluation_receipt",
+            "single_worker_vs_swarm_goodput_comparison",
+            "verified_reusable_learning_candidates"
+          ],
+          "budget_profile": "DEEP_BOUNDED",
+          "risk_tier": "MEDIUM"
         }
       ]
     },
@@ -2733,6 +2777,86 @@
             "No guaranteed income claims"
           ],
           "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
+        },
+        {
+          "id": "W6-13",
+          "owner": "M1-007",
+          "scope": "Build an offline model-intelligence experiment factory for data selection, distillation, preference/reward training, specialist students, latent program/reasoning methods and inference-efficiency techniques; evaluate candidates against frozen baselines before any promotion.",
+          "dependencies": [
+            "W2-11",
+            "W4-08",
+            "W5-02",
+            "W6-03",
+            "W6-06"
+          ],
+          "paths": [
+            "src/inference_factory/experiments",
+            "src/inference_factory/training",
+            "schemas/model_experiment_receipt.schema.json",
+            "tests/inference_factory/experiments",
+            "docs/mission/RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Create a versioned experiment catalogue and typed ExperimentSpec/ExperimentReceipt containing hypothesis, model/provider/checkpoint, tokenizer/renderer, dataset/split hashes, source lineage, consent/purpose IDs, hardware/runtime/backend fingerprints, controls, changed variables, seeds, repetitions, budget, metrics, artifact hashes and evaluator verdict.",
+            "Evaluate data quality/selection/curriculum, synthetic data, hard-example mining, active learning, response/sequence/logit/feature/attention/on-policy distillation, teacher ensembles, student specialization, SFT, LoRA/QLoRA/DoRA, preference optimization and reward/verifier training as individually scoped candidates.",
+            "Include research-only latent program networks, latent recurrent refinement, neural program induction, learned latent action/state and symbolic-neural hybrids; compare them to ordinary token-space baselines on identical tasks, budgets and evaluators.",
+            "Benchmark inference variants including quantization, pruning/sparsity, KV cache compression/offload, prefix caching, batching, chunked prefill, speculative decoding, early exit, kernels/graphs, NUMA placement and supported parallel serving; record actual runtime compatibility rather than assuming a technique is enabled.",
+            "Use only training-eligible data with source rights, purpose-specific consent, provider terms and withdrawal lineage; experimental inference or retrieval permission alone never grants training eligibility.",
+            "Preserve frozen holdout tasks, contamination checks, repeated paired runs, variance/confidence intervals, negative results and regression suites; do not optimise raw tokens/second at the expense of accepted task quality.",
+            "Evaluate with correctness, pass@k/solve rate where meaningful, unsupported-claim rate, tests/security, accepted-task goodput, rework, TTFT/ITL, p50/p95 latency, tokens, peak RAM/VRAM, energy/thermal events and cost per accepted task.",
+            "Promotion requires an independent EvaluationReceipt, documented Pareto improvement or approved trade-off, canary/rollback plan and authorized decision; an LLM-generated recommendation cannot promote its own model or change production routing.",
+            "The user-mentioned Astra/DeepSeek iterative/latent numerical-program idea remains an explicit research lead until an exact source and benchmark configuration are pinned and reproduced.",
+            "Do not alter Inkling's trained three-pass internal architecture as part of external agent loop tuning."
+          ],
+          "required_artifacts": [
+            "versioned_model_intelligence_experiment_catalogue",
+            "experiment_spec_and_receipt",
+            "paired_baseline_candidate_benchmark",
+            "dataset_rights_and_consent_manifest",
+            "independent_promotion_or_rejection_decision"
+          ],
+          "budget_profile": "OFFLINE_EXPERIMENT_BOUNDED",
+          "risk_tier": "HIGH"
+        },
+        {
+          "id": "W6-14",
+          "owner": "M1-007",
+          "scope": "Implement a per-node dynamic resource/thermal/acoustic-comfort governor for voluntary PC contributions, using supported hardware telemetry, owner feedback, conservative calibration, adaptive load shedding and verified pause/recovery.",
+          "dependencies": [
+            "W1-15",
+            "W2-08",
+            "W6-07",
+            "W6-08"
+          ],
+          "paths": [
+            "src/inference_factory/resources/thermal_governor",
+            "src/inference_factory/resources/telemetry",
+            "schemas/node_telemetry_snapshot.schema.json",
+            "tests/resources/thermal_governor",
+            "docs/mission/RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Collect only authorized device-operational telemetry: CPU/GPU utilization, clocks, power, temperatures/throttle flags where exposed, fan speed where exposed, RAM pressure/bandwidth where measurable, disk health/IOPS/temperature where supported, network quality, battery/AC state and availability.",
+            "Provide vendor/OS adapters as capability-reported implementations; include NVIDIA NVML and AMD SMI/ROCm SMI candidates, and mark unsupported/missing sensors UNKNOWN instead of synthesizing values.",
+            "Use per-node owner caps, foreground reserves, manufacturer/firmware operating envelopes, temperature trends, sensor age, power/battery state, task class and availability to determine the admissible resource vector; do not use one global temperature limit or run maximum stress tests as the calibration default.",
+            "Ramp load gradually from a low-load baseline, use hysteresis and predictive thermal headroom, reduce batch/worker/device share before thermal throttling and pause the affected resource before critical limits.",
+            "Support owner feedback QUIET_OK, AUDIBLE_BUT_OK, TOO_LOUD, TOO_HOT, PAUSE and RESUME_WITH_LOWER_CAP; TOO_LOUD/TOO_HOT immediately reduce admitted load, checkpoint preemptible work and persist a correlated feedback event.",
+            "Do not record microphone audio to infer fan noise by default. Optional acoustic measurement requires a separate visible grant and should store only minimal local/coarse sound-level evidence unless raw audio recording is separately requested.",
+            "Treat unknown/stale sensors, sudden temperature rise, thermal throttling, foreground activity, AC-to-battery transition or owner revoke as explicit degraded/pause states; safety control must not depend on an LLM.",
+            "Never change BIOS/fan curves, overclock, undervolt, bypass OS thermal protection or require administrator access as a contribution prerequisite.",
+            "Track offered vs admitted vs actual CPU/RAM/GPU/storage/network resource vectors, temperature slope, power, throttle state, fan feedback, state transitions and checkpoint/recovery IDs.",
+            "Test missing/stale/implausible sensors, hot GPU/VRAM/HBM where exposed, CPU/GPU throttling, loud fan reports, foreground gaming/video calls, battery transition, disk pressure, network loss, node drop, restart and pause/revoke.",
+            "A contributor can continue to offer an independent cool CPU resource while a GPU cools only when the hardware/agent can isolate those resource leases safely; otherwise pause the full workload."
+          ],
+          "required_artifacts": [
+            "node_telemetry_capability_matrix",
+            "dynamic_resource_admission_and_thermal_policy",
+            "owner_comfort_feedback_event_receipt",
+            "thermal_load_shed_and_pause_test_receipt",
+            "sensor_unknown_and_recovery_test_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
         }
       ]
     }
@@ -3439,7 +3563,8 @@
         "W4-07",
         "W4-01",
         "W4-03",
-        "W4-08"
+        "W4-08",
+        "W6-13"
       ]
     },
     {
@@ -3467,7 +3592,8 @@
         "W2-07",
         "W2-11",
         "W2-12",
-        "W2-14"
+        "W2-14",
+        "W2-15"
       ]
     },
     {
@@ -3495,7 +3621,9 @@
         "W2-10",
         "W6-04",
         "W6-05",
-        "W6-06"
+        "W6-06",
+        "W6-13",
+        "W6-14"
       ]
     }
   ]
