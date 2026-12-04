@@ -170,6 +170,25 @@ def validate_manifest() -> tuple[int, int, int]:
             "immutable Patch Bundles are required")
     require(concurrency.get("independent_evaluator_required") is True,
             "independent evaluation is required")
+    for key in (
+        "lease_generation_required_for_heartbeat_release_submit",
+        "transactional_event_and_projection",
+        "durable_checkpoint_recovery",
+    ):
+        require(concurrency.get(key) is True, f"{key} must remain required")
+
+    parallel_acceptance = manifest["acceptance"].get(
+        "first_parallel_qualification", {}
+    )
+    for key in (
+        "atomic_claim_race_single_owner",
+        "path_interface_overlap_denied",
+        "stale_generation_heartbeat_release_submit_rejected",
+        "concurrent_budget_no_overcommit",
+        "process_tree_stop_qualified",
+    ):
+        require(parallel_acceptance.get(key) is True,
+                f"parallel qualification requires {key}")
 
     defaults = manifest["launch_defaults"]
     require(defaults["initial_coding_workers_min"] <= defaults["initial_coding_workers_max"],
