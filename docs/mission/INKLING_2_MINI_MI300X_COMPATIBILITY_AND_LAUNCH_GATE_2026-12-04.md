@@ -232,3 +232,25 @@ The 8-step pilot is a smoke-test envelope, not a reason to abort an unfamiliar a
 Every profile remains finite across steps, model/tool calls, retries, total tokens, wall time, cost, children and recursion. No-progress windows scale with the task profile and source/patch/checkpoint/test state. Read-only exploration does not count as stagnation solely because the source tree did not change; repeated identical destructive actions and unchanged patches remain strong stop signals.
 
 When limits are insufficient, checkpoint and request a user-approved extension. Approval creates a new immutable TaskSpec/budget revision and a linked new attempt/run. Workers cannot self-escalate or silently switch model/profile. STOP and revocation remain immediate.
+
+
+## 9. Current upstream ROCm distinction and accelerator qualification strategy
+
+**Checked 2026-12-04 against the current vLLM Supported Models matrix.** Do not treat all Inkling variants as one architecture/runtime target:
+
+- Inkling 2 Small with routed MXFP8 experts is listed as supported on ROCm for the documented MI300/MI350 conditions.
+- Inkling 2 Mini uses `Inkling2LoopForConditionalGeneration` and remains listed as not supported on ROCm in the current upstream vLLM compatibility matrix.
+- Therefore, an MI300X/ROCm platform smoke test using a separately named, supported control model can validate basic device visibility, driver/runtime/container, memory, process supervision, storage, network and teardown. It **does not** qualify Inkling 2 Mini.
+- The Seekr converted Mini FP8 ROCm candidate remains its own experimental lane. It requires the complete no-spend W4-05 source/model/runtime audit and independent W4-03 reproduction before any weight download or spend-bearing launch.
+- A CUDA/NVIDIA backend is a separate qualification. General CUDA support or a successful MI300X test does not prove the exact Mini architecture, quantization, speculative/draft path or kernels on a particular NVIDIA SKU.
+
+Backend strategy:
+- Use one shared inference request/receipt interface and three separately built profiles: AMD ROCm/HIP, NVIDIA CUDA and CPU correctness reference.
+- Pin exact GPU model/architecture, firmware/driver, ROCm/CUDA, PyTorch/vLLM, kernel/AITER/Triton versions, container digest, checkpoint revision and quantization.
+- HIP/HIPIFY can port a documented subset of CUDA source/API use; they do not automatically provide every CUDA library, kernel or performance characteristic. Missing operations need a qualified implementation or a compatible named model.
+- Qualify one physical GPU at a time; no silent change of GPU vendor, SKU, model, quantization or runtime. Preserve numerical parity and model-specific tool-call tests.
+
+References:
+- vLLM Supported Models (current model/ROCm matrix): https://docs.vllm.ai/en/latest/models/supported_models/
+- AMD HIP programming model: https://rocm.docs.amd.com/en/docs-10.1.0/reference/hip-programming.html
+- HIP CUDA porting guide: https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_guide.html
