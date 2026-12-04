@@ -1,0 +1,246 @@
+# Inference Factory — Autoscaling, Token Efficiency and MI300X Qualification
+
+**Date:** 2026-12-04  
+**Companion:** Miniature PR #90 — Cloud AI Command Center  
+**Baseline:** Miniature main observed at `e8154a68b78229403dda95ef01f59974fa67220e`  
+**Status:** Engineering policy and benchmark plan; no GPU run is claimed.
+
+## 1. Control-plane objective
+
+The Agent Control Center must govern the Inference Factory as a budget-aware resource controller, not merely display GPU telemetry.
+
+Its responsibilities are:
+
+- decide whether a task should run on API inference, CPU workers or the remote GPU;
+- batch and prioritize work without violating task latency, quality or budget constraints;
+- reserve inference capacity and prevent unbounded agent fan-out;
+- start, monitor, drain, checkpoint, stop and (where provider APIs support it) delete remote GPU instances;
+- keep all durable project intelligence outside ephemeral compute nodes;
+- compare model/runtime configurations using reproducible benchmark receipts;
+- optimize accepted coding work per dollar alongside raw generated-token throughput.
+
+The GPU must be optional. Cloud agents, repository analysis, tests, media transcription and project memory remain useful when no GPU is rented.
+
+## 2. Important token and budget semantics
+
+The existing Miniature #88 target of 30,000,000 committed output tokens/hour equals:
+
+`30,000,000 / 3,600 = 8,333.33` aggregate output tokens/second sustained for one hour.
+
+This is an UNQUALIFIED target. It is not a measured result, token credit balance, guaranteed model quota or funded spend.
+
+Track separately:
+- input tokens;
+- output tokens;
+- cached input tokens;
+- code-attributed output tokens (only after a tokenizer-bound classifier is qualified);
+- accepted code/artifact tokens;
+- agent/task count;
+- concurrent inference requests;
+- accepted tasks/hour.
+
+A token budget is a configured spend/usage ceiling, not a balance of prepaid tokens. Each mission, agent and task receives a bounded input/output token envelope and monetary cap. Provider billing and GPU-hour billing remain separate.
+
+At the DeepSeek API list rates observed 2026-12-04, 30M output tokens would cost approximately:
+- V4.1-Flash: $18 off-peak / $36 peak;
+- V4-Pro: $59.40 off-peak / $118.80 peak;
+excluding input tokens, other services and taxes. These are illustrative API costs, not the cost of local MI300X generation. Re-fetch provider pricing and account-specific limits before each campaign.
+
+## 3. Workload-aware routing
+
+Classify requests before dispatch:
+
+| Workload class | Default execution | Reason |
+|---|---|---|
+| Repository map, code search, graph traversal | CPU / RepoIntel | Avoid GPU use for deterministic retrieval |
+| Small summaries, tagging, classification | Low-cost API or qualified small model | Batchable and low reasoning need |
+| Independent code/test tasks | Worker pool + shared inference queue | Many workspaces need not imply one model per worker |
+| High-complexity architecture and integration decisions | Strong planner model / review | Quality-sensitive |
+| Large batch generation / transcript normalization | GPU or batch API | Throughput-oriented |
+| Voice transcription | Qualified ASR provider/model | Separate performance and cost objective |
+| Image/video frame analysis | Multimodal model only when required | Avoid sending entire video when selected frames suffice |
+| Exact deterministic tests/builds | CPU sandbox | No model tokens required |
+
+Agents are logical task workers; inference capacity is a separate shared pool. Hundreds of queued/active task records can be serviced by a much smaller number of model sessions if concurrency, batching and queue discipline are effective. Never equate agent count with model instances or GPU concurrency.
+
+Use priority queues:
+- P0: control-plane health, STOP, cancellation, budget and security;
+- P1: current dependency-unblocking implementation tasks;
+- P2: parallel coding and integration;
+- P3: bulk indexing, transcription, summaries and low-priority experiments.
+
+Enforce weighted fairness between missions. No project with a large backlog may monopolize every worker or the only GPU lease.
+
+## 4. Token and data efficiency
+
+Required optimizations:
+
+1. **Progressive context retrieval:** C0 mission → C1 task context → C2 exact files/tests → C3 originals only when needed.
+2. **Stable prompt prefixes:** deterministic system/tool schemas and stable project constraints to enable supported provider prefix caching.
+3. **Content-addressed deduplication:** hash normalized source chunks and avoid re-indexing identical content.
+4. **Task-scoped retrieval:** send only changed files, relevant call paths, test targets, dependency references and evidence; never the entire repository by default.
+5. **Shared artifacts:** reuse repo maps, test discovery, build layers, embeddings, ASR outputs and model artifacts across agents where provenance and versions match.
+6. **Structured outputs:** use compact JSON contracts for task plans, context handoffs, tool results and evaluation receipts.
+7. **No narration tax:** record tool events and outputs in the host event ledger outside the model prompt; do not make agents repeat logging instructions.
+8. **Token-aware model selection:** send easy bounded work to cheaper qualified profiles; reserve premium reasoning for tasks where evaluation shows a measurable quality gain.
+9. **Batching and continuous batching:** measure throughput and tail latency under realistic request distributions. Do not maximize batch size without considering queueing delay, KV-cache exhaustion and task quality.
+10. **Original-preserving transforms:** transcripts, English translations and concept cards are derived objects linked to immutable source IDs, not replacements for originals.
+11. **Media-efficient indexing:** use timestamps, shot/scene boundaries and selected-frame sampling; preserve source video and retrieve only relevant segments.
+12. **No blind retries:** retries must be idempotent and reason-coded; count wasted tokens and duplicate outputs against efficiency.
+
+## 5. GPU instance lifecycle controller
+
+Durable state must never live only on the GPU VM's ephemeral root disk.
+
+Required lifecycle states:
+
+`REQUESTED → PROVISIONING → HEALTH_CHECK → READY → ACTIVE → DRAINING → CHECKPOINTING → STOPPED/TERMINATED`
+
+Error paths:
+`FAILED`, `QUARANTINED`, `UNKNOWN_PROVIDER_STATE`.
+
+Before stop or delete:
+
+1. Stop admitting new GPU work.
+2. Mark instance as DRAINING and reject new leases.
+3. Wait for in-flight generation to finish up to a bounded timeout.
+4. Persist model/runtime/hardware fingerprint, experiment configuration, benchmark receipt and usage counters.
+5. Checkpoint eligible task state and write outputs/logs/patches/artifacts to durable storage.
+6. Requeue unfinished idempotent tasks with lease fencing; never let a stale worker commit after lease expiry.
+7. Verify durable upload hashes and ledger receipts.
+8. Release GPU/model leases and confirm no active process holds the resource.
+9. Stop or delete the instance through a documented provider API, if supported and explicitly authorized.
+10. Verify the provider's final state and cost meter; if unavailable, mark the state UNKNOWN and alert rather than pretending it was deleted.
+
+On next start, reconstruct from:
+- exact model/runtime/container digests;
+- object-store model artifact or provider-supported persistent volume;
+- config and benchmark manifests;
+- task/event ledger;
+- task checkpoint and lease generation.
+
+A local GPU root disk is a cache, not the source of truth. If keeping a persistent volume costs money, the lifecycle policy must compare storage cost against model re-download and warm-up time.
+
+Use scale-up/scale-down hysteresis:
+- scale up when queue age, expected workload and budget justify provisioning;
+- scale down only after zero active leases, empty admitted queue and configured idle grace period;
+- account for cold-start, model-load and warm-up time;
+- enforce per-campaign max GPU-hours, max spend, max instance count and an emergency kill switch;
+- default automatic spend ceiling is zero until the owner configures an exact approval envelope.
+
+Do not assume AMD Developer Cloud exposes an API for every provisioning, stop or delete operation. Use provider-specific adapters only for documented operations. Where no supported API exists, keep lifecycle actions manual/approval-gated and report the limitation.
+
+## 6. Inkling 2 Mini and MI300X benchmark programme
+
+Official model card information observed 2026-12-04:
+- Inkling 2 Mini release: 2026-11-20; Apache-2.0.
+- 26.4B total parameters; 5.4B active parameters with looping.
+- Up to 1M context.
+- Single checkpoint approximately 20GB, mixed NVFP4 and MXFP8.
+- 32GB or more VRAM recommended for other GPU platforms.
+- Model card lists vLLM and SGLang among inference framework options, but it does not certify the exact ROCm/MI300X model kernels or measured speed.
+
+MI300X has 192GB HBM3. This is a plausible capacity target, not proof of kernel compatibility, successful load, stable long-context serving or throughput.
+
+Qualification sequence:
+
+**Q0 — Artifact**
+- Pin official model repository revision, weight hashes, config/tokenizer/renderer revisions and license.
+- Verify all model files and mixed-precision metadata.
+- No silent model conversion or quantization change.
+
+**Q1 — Platform**
+- Record exact MI300X SKU/identity, ROCm, kernel, OS, driver, Python, PyTorch, vLLM/SGLang/Tokenspeed/other engine, compiler and container digests.
+- Run AMD GPU health and memory checks.
+- Mark unsupported kernel or quantization path BLOCKED, never silently fall back.
+
+**Q2 — Correctness**
+- Load the model and run deterministic smoke prompts, tool calls, JSON output and coding tasks.
+- Compare outputs against reference expectations; measure quality and tool-use success.
+- Check for model-specific numerical and tokenizer/rendering correctness.
+
+**Q3 — Throughput sweep**
+Test at least:
+- prompt lengths: short / medium / long / near workload context;
+- output lengths: 128 / 512 / 1,024 / 4,096 tokens;
+- concurrency: 1 / 2 / 4 / 8 / 16 / 32 / 64, subject to safe admission;
+- batch and scheduler settings;
+- KV-cache pressure and GPU memory utilization;
+- cold-start and warm-start separately.
+
+Capture aggregate output tokens/sec across all requests, per-request generation speed, request throughput, queue wait, p50/p95 time-to-first-token, inter-token latency, HBM/KV cache, failures, retries, model quality and accepted coding tasks.
+
+**Q4 — Optimization lanes**
+Compare exact pinned engine/config variants rather than mixing results:
+- vLLM ROCm with AITER, supported attention backends and batch/KV tuning;
+- SGLang ROCm only after exact MI300X/model support is verified;
+- other supported frameworks as independent challenger profiles;
+- data-parallel replicas only if the actual node has multiple GPUs; do not pretend one MI300X is an 8-GPU node.
+
+AMD's current ROCm guide recommends evaluating AITER, attention backends, batch size, memory utilization, quantization and graph settings. Apply only options verified for the pinned model and single-GPU topology. Multi-GPU RCCL recommendations do not automatically apply to one GPU.
+
+**Q5 — One-hour soak**
+- Run one full 60-minute steady-state test after warm-up.
+- Include realistic mixed requests and agent traffic.
+- Report total tokens and time-weighted average output tokens/sec.
+- Require stable memory, no OOM, no hidden restarts, bounded errors and complete usage reconciliation.
+- Compare output throughput, accepted code output and independent quality together.
+
+The 30M/hour target is PASS only if at least 30,000,000 output tokens are committed during the measured 60-minute steady-state window, with exact workload, model, hardware, software, concurrency and quality receipts. Report prompt/input tokens separately. No extrapolation from a short peak sample.
+
+## 7. Benchmark acceptance and routing objective
+
+For every profile, store an immutable scorecard:
+
+- exact hardware/model/runtime/workload fingerprints;
+- source artifact hashes and licence;
+- tokens/sec input/output and total;
+- code-attributed output tokens only if classification is qualified;
+- request/s and concurrent streams;
+- TTFT and TPOT p50/p95;
+- task success and tool-call success;
+- accepted patches/tasks per hour;
+- evaluator quality and regression rate;
+- GPU HBM, memory pressure, utilization and errors;
+- energy/power when available;
+- cost per million output tokens;
+- cost per accepted coding task;
+- startup/warm-up cost and provider billing;
+- receipt hash and exact test/benchmark command.
+
+Select profiles by a constrained objective:
+
+1. Must pass correctness, security and quality gates.
+2. Must fit the context and task class.
+3. Must fit budget and resource envelope.
+4. Among qualified profiles, optimize accepted coding goodput per dollar, with output throughput as a reported secondary objective.
+5. Keep experimental profiles out of production routing until separately approved.
+
+## 8. Provider and credit truth
+
+The AMD Developer Cloud page advertises $100 complimentary credits for eligible AMD AI Developer Program members, with terms applying; it also lists a single-MI300X configuration with 192GB GPU memory. The actual user's credit balance, approval and instance availability must be checked in their account before provisioning.
+
+DeepSeek's official pricing page observed 2026-12-04 lists separate input cache-miss, input cache-hit and output rates, plus concurrency limits. A published concurrency limit is not a free token quota and does not guarantee sustained throughput or account-specific availability. Recheck prices, rate limits and balance before each campaign.
+
+## 9. Machine-readable campaign policy
+
+Recommended first campaign policy:
+
+- one physical MI300X lease;
+- no more than one active benchmark engine per physical GPU;
+- API workers and CPU repo/test workers can run concurrently subject to their own quotas;
+- begin with two actual cloud coding workers and one shared inference endpoint;
+- benchmark 1/2/4/8/16/32 concurrency levels as workload permits;
+- preserve every result and receipt independently of instance lifetime;
+- never increase spend or provision hardware without an explicit budget envelope;
+- expand to more GPUs only after the one-GPU scorecard and cost model justify it.
+
+## 10. References checked on 2026-12-04
+
+- Thinking Machines Lab Inkling 2 Mini model card: https://thinkingmachines.ai/model-card/inkling-2-mini/
+- Hugging Face model artifacts: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+- AMD ROCm vLLM V1 optimization: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html
+- AMD Developer Cloud: https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html
+- DeepSeek official pricing and concurrency: https://api-docs.deepseek.com/quick_start/pricing/
+
+**Truth label:** no MI300X deployment, Inkling 2 Mini ROCm qualification, 30M/hour benchmark, automatic provider lifecycle, multi-agent production swarm or spend authorization is established by this document.
