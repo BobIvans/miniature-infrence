@@ -100,6 +100,7 @@ class AgentCard:
     heartbeat_age_seconds: int | None
     heartbeat_fresh: bool
     host_process_observed: bool
+    host_process_status: str
     host_process_observed_at_unix: int | None
     host_process_age_seconds: int | None
     host_process_fresh: bool
@@ -229,6 +230,7 @@ def build_floor_snapshot(
                 "last_event_at_unix": occurred_at,
                 "last_heartbeat_at_unix": None,
                 "host_process_observed": False,
+                "host_process_status": "UNKNOWN",
                 "host_process_observed_at_unix": None,
                 "evidence": set(),
                 "artifact_ids": [],
@@ -276,13 +278,21 @@ def build_floor_snapshot(
             current["phase"] = _as_text(payload.get("phase"), current["phase"])
             current["evidence"].add("HEARTBEAT_RECEIVED")
         elif event_type in _PROCESS_EVENTS:
-            # Positive process evidence must be explicit; missing/unknown is not alive.
-            current["host_process_observed"] = payload.get("running") is True
+            # Missing/unknown process state is distinct from a confirmed exit.
+            running = payload.get("running")
+            current["host_process_observed"] = running is True
+            current["host_process_status"] = (
+                "RUNNING" if running is True
+                else "EXITED" if running is False
+                else "UNKNOWN"
+            )
             current["host_process_observed_at_unix"] = occurred_at
-            if current["host_process_observed"]:
+            if running is True:
                 current["evidence"].add("HOST_PROCESS_OBSERVED")
-            else:
+            elif running is False:
                 current["evidence"].add("HOST_PROCESS_EXITED")
+            else:
+                current["evidence"].add("HOST_PROCESS_UNKNOWN")
         elif event_type in _ACTIVITY_EVENTS:
             current["current_activity"] = _as_text(payload.get("activity")) or None
             current["phase"] = _as_text(payload.get("phase"), current["phase"])
@@ -333,9 +343,12 @@ def build_floor_snapshot(
                 state = "STARTED_UNCONFIRMED" if activity_age <= stale_after_seconds else "STALE"
             elif state == "CLAIMED" and activity_age > stale_after_seconds:
                 state = "STALE"
+        if item["host_process_status"] == "EXITED" and state not in {"COMPLETED", "FAILED", "STOPPED", "SUBMITTED"}:
+            state = "PROCESS_EXITED"
         live_confirmed = (
-            state not in {"COMPLETED", "FAILED", "STOPPED", "SUBMITTED"}
+            state not in {"COMPLETED", "FAILED", "STOPPED", "SUBMITTED", "PROCESS_EXITED"}
             and heartbeat_fresh
+            and item["host_process_status"] == "RUNNING"
             and item["host_process_observed"]
             and process_fresh
         )
@@ -370,6 +383,7 @@ def build_floor_snapshot(
                 heartbeat_age_seconds=heartbeat_age,
                 heartbeat_fresh=heartbeat_fresh,
                 host_process_observed=item["host_process_observed"],
+                host_process_status=item["host_process_status"],
                 host_process_observed_at_unix=process_at,
                 host_process_age_seconds=process_age,
                 host_process_fresh=process_fresh,
@@ -394,7 +408,13 @@ def build_floor_snapshot(
         "sessions_total": len(cards),
         "live_confirmed": sum(card.live_confirmed for card in cards),
         "heartbeat_fresh_unconfirmed_process": sum(
-            card.heartbeat_fresh and not card.host_process_observed for card in cards
+            card.heartbeat_fresh and not card.live_confirmed for card in cards
+        ),
+        "host_process_running": sum(card.host_process_status == "RUNNING" for card in cards),
+        "host_process_exited": sum(card.host_process_status == "EXITED" for card in cards),
+        "host_process_unknown": sum(card.host_process_status == "UNKNOWN" for card in cards),
+        "host_process_observation_stale": sum(
+            card.host_process_status == "RUNNING" and not card.host_process_fresh for card in cards
         ),
         "stale": states.count("STALE"),
         "claimed_or_dispatched": sum(state in {"CLAIMED", "DISPATCHED"} for state in states),
