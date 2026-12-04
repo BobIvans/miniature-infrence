@@ -22,6 +22,8 @@ WEB_SOURCE_EVIDENCE_SCHEMA_PATH = ROOT / "schemas" / "web_source_evidence.schema
 AGENT_OBSERVABILITY_SCHEMA_PATH = ROOT / "schemas" / "agent_observability_snapshot.schema.json"
 ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH = ROOT / "schemas" / "assistant_context_item.schema.json"
 ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH = ROOT / "schemas" / "assistant_context_claim_receipt.schema.json"
+CONVERSATION_SEGMENT_SCHEMA_PATH = ROOT / "schemas" / "conversation_segment_manifest.schema.json"
+WEB_EGRESS_POLICY_SCHEMA_PATH = ROOT / "schemas" / "web_egress_policy.schema.json"
 LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request.schema.json"
 LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
 LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request_v2.schema.json"
@@ -67,6 +69,7 @@ REQUIRED_DOCS = [
     "INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md",
     "AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md",
     "REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md",
+    "LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -201,6 +204,37 @@ def validate_manifest() -> tuple[int, int, int]:
             and context_policy.get("context_budgets_are_advisory_and_dynamic") is True,
             "Free chat context packing must remain conservative and dynamically adjustable")
 
+
+    durability_policy = manifest["durability_policy"]
+    storage_policy = durability_policy.get("storage_cost_profile", {})
+    require(storage_policy.get("canonical_metadata_store") == "POSTGRES_EVENTSTORE_ADAPTER"
+            and storage_policy.get("large_object_store_first_candidate") == "CLOUDFLARE_R2"
+            and storage_policy.get("queue_is_source_of_truth") is False
+            and storage_policy.get("raw_archives_in_postgres") is False
+            and storage_policy.get("owner_approval_required_before_paid_upgrade_or_provisioning") is True,
+            "low-cost storage policy must separate Postgres metadata, private object bytes, transient queues and owner-approved spend")
+
+    continuity_policy = durability_policy.get("conversation_continuity", {})
+    require(continuity_policy.get("stable_visible_thread_id") is True
+            and continuity_policy.get("internal_execution_segments") is True
+            and continuity_policy.get("new_chat_action_required") is False
+            and continuity_policy.get("original_messages_immutable") is True
+            and continuity_policy.get("summaries_are_derived_only") is True
+            and continuity_policy.get("infinite_context_claim_allowed") is False
+            and continuity_policy.get("infinite_bandwidth_claim_allowed") is False
+            and continuity_policy.get("chatgpt_consumer_ui_control_claim_allowed") is False,
+            "conversation continuity must preserve source history while rejecting infinite-context and ChatGPT UI-control claims")
+
+    egress_policy = durability_policy.get("web_egress", {})
+    require(egress_policy.get("default_route") == "CLOUD_DATACENTER_EGRESS_OR_AUTHORIZED_SEARCH_API"
+            and egress_policy.get("local_residential_ip_egress") is False
+            and egress_policy.get("contributor_residential_egress_for_swarm") is False
+            and egress_policy.get("shared_per_host_rate_limiter") is True
+            and egress_policy.get("honor_retry_after") is True
+            and egress_policy.get("stop_on_403_or_captcha") is True
+            and egress_policy.get("proxy_rotation_to_bypass_blocks") is False
+            and egress_policy.get("rpc_traffic_is_separate_pool") is True,
+            "web egress must protect residential IPs, enforce shared per-host quotas and isolate chain RPC")
     roles = manifest["roles"]
     waves = manifest["waves"]
     bands = manifest["priority_bands"]
@@ -1102,6 +1136,34 @@ def validate_manifest() -> tuple[int, int, int]:
                 for item in task_by_id["W2-05"].get("acceptance", [])),
             "W2-05 Eye UI must define aggregate tokens/sec and avoid misleading rate sums")
 
+
+    continuity_task = task_by_id.get("W2-19")
+    egress_task = task_by_id.get("W3-07")
+    for task_id, task in (("W2-19", continuity_task), ("W3-07", egress_task)):
+        require(task is not None, f"required continuity/egress task missing: {task_id}")
+        require(bool(task.get("paths")) and bool(task.get("acceptance")),
+                f"{task_id} must declare owned paths and measurable acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(task.get(field)), f"{task_id} must declare {field}")
+    require(set(continuity_task.get("dependencies", [])) >= {"W1-02", "W1-03", "W1-11", "W1-13", "W2-03"},
+            "W2-19 continuity runtime must depend on durable sources, context retrieval and observer cursors")
+    require(any("same visible thread" in item.lower() and "new-chat" in item.lower()
+                for item in continuity_task.get("acceptance", []))
+            and any("original messages" in item.lower() and "never" in item.lower()
+                    for item in continuity_task.get("acceptance", [])),
+            "W2-19 must keep one visible thread and immutable original messages across internal segments")
+    require(set(egress_task.get("dependencies", [])) >= {"W3-01", "W3-03", "W3-04", "W2-14", "W1-15"},
+            "W3-07 shared egress broker must depend on browser, integration, security, admission and consent contracts")
+    require(any("residential ip" in item.lower() and "false" in item.lower()
+                for item in egress_task.get("acceptance", []))
+            and any("Retry-After" in item for item in egress_task.get("acceptance", []))
+            and any("proxy" in item.lower() and "never" in item.lower()
+                    for item in egress_task.get("acceptance", [])),
+            "W3-07 must isolate residential egress and enforce respectful block/backoff behavior")
+    require("schemas/conversation_segment_manifest.schema.json" in continuity_task.get("paths", [])
+            and "schemas/web_egress_policy.schema.json" in egress_task.get("paths", []),
+            "continuity and egress tasks must own their strict policy schemas")
+
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
         decision_schema = json.loads(DECISION_SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -1184,6 +1246,21 @@ def validate_manifest() -> tuple[int, int, int]:
             "claim_generation", "actor_id", "actor_type", "assistant_session_id",
             "transition", "occurred_at", "idempotency_key",
         }),
+
+        (CONVERSATION_SEGMENT_SCHEMA_PATH, "ConversationSegmentManifest", {
+            "schema_version", "segment_id", "conversation_thread_id", "sequence", "created_at",
+            "previous_segment_id", "source_message_refs", "source_archive_refs", "context_pack",
+            "execution", "continuity", "visible_thread",
+        }),
+        (WEB_EGRESS_POLICY_SCHEMA_PATH, "WebEgressPolicy", {
+            "schema_version", "policy_id", "mission_id", "default_route",
+            "local_residential_ip_egress", "contributor_residential_egress",
+            "max_concurrent_requests_per_host", "minimum_interval_ms_per_host",
+            "max_requests_per_host_per_hour", "max_bytes_per_task", "respect_robots_policy",
+            "respect_site_terms_and_api_quotas", "shared_cache", "conditional_requests",
+            "on_http_429", "on_http_403_or_captcha", "proxy_rotation_to_bypass_blocks",
+            "rpc_is_separate_pool", "created_at",
+        }),
         (AGENT_OBSERVABILITY_SCHEMA_PATH, "AgentObservabilitySnapshot", {
             "schema_version", "snapshot_id", "mission_id", "generated_at", "window_seconds",
             "event_cursor", "freshness", "agent_counts", "aggregate", "per_agent", "provenance",
@@ -1226,6 +1303,23 @@ def validate_manifest() -> tuple[int, int, int]:
     require("PICKED_UP" in claim_schema.get("properties", {}).get("transition", {}).get("enum", [])
             and "APPLIED" in claim_schema.get("properties", {}).get("transition", {}).get("enum", []),
             "assistant context claim receipt must distinguish PICKED_UP from APPLIED")
+
+
+    segment_schema = json.loads(CONVERSATION_SEGMENT_SCHEMA_PATH.read_text(encoding="utf-8"))
+    visible_thread = segment_schema.get("properties", {}).get("visible_thread", {}).get("properties", {})
+    require(visible_thread.get("same_thread_id", {}).get("const") is True
+            and visible_thread.get("new_chat_action_required", {}).get("const") is False,
+            "conversation segment schema must preserve one visible thread without a manual new-chat action")
+    require(segment_schema.get("properties", {}).get("continuity", {}).get("properties", {})
+            .get("original_messages_preserved", {}).get("const") is True,
+            "conversation segment schema must preserve original messages")
+
+    web_policy_schema = json.loads(WEB_EGRESS_POLICY_SCHEMA_PATH.read_text(encoding="utf-8"))
+    web_properties = web_policy_schema.get("properties", {})
+    require(web_properties.get("local_residential_ip_egress", {}).get("const") is False
+            and web_properties.get("contributor_residential_egress", {}).get("const") is False
+            and web_properties.get("proxy_rotation_to_bypass_blocks", {}).get("const") is False,
+            "web egress policy schema must forbid residential default egress and proxy bypass")
 
     reservation_schema = json.loads(RESOURCE_RESERVATION_SCHEMA_PATH.read_text(encoding="utf-8"))
     resource_kinds = reservation_schema.get("properties", {}).get("resource_kind", {}).get("enum", [])
