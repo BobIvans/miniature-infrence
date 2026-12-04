@@ -220,3 +220,8 @@ Do not reward reduced line count or higher tokens/sec alone. A function is impro
 - OpenTelemetry GenAI semantic conventions: https://github.com/open-telemetry/semantic-conventions-genai
 
 **Truth boundary:** this document is a future architecture contract. It does not mean an Apps SDK app is approved or available in Latvia, ChatGPT Free is an external API, the Miniature website can read private ChatGPT conversations, the full VS Code editor is deployed, or the security swarm has tested production services.
+
+
+## Language and scope correction
+
+The user's requirement is authorized defensive security experimentation against Miniature's own disposable environments. Do not characterize this intent as evasion, unauthorized bypass or an attempt to attack unrelated systems. Security test plans should state the exact authorized target, synthetic scope, isolation, limits, rollback and independent evaluation. Sandbox/approval settings are technical controls to implement and test, not a claim that the user requested unsafe operation.
