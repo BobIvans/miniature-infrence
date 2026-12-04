@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1",
+  "schema_version": "command-center-master-mission.v1.1",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -241,6 +241,11 @@
             "tests/security",
             "tests/mission_api"
           ]
+        },
+        {
+          "id": "W1-06",
+          "owner": "M1-008",
+          "scope": "Add dependency-free GitHub Actions validation for the mission manifest, task ownership, safe launch defaults and canonical START_HERE links; keep CI read-only."
         }
       ]
     },
@@ -252,7 +257,14 @@
         {
           "id": "W2-01",
           "owner": "M1-000",
-          "scope": "Worker registration, leases, heartbeat, task DAG admission, budget and stop/recovery."
+          "scope": "Implement worker registration, atomic task/path/interface claims, renewable leases, monotonic fencing tokens, heartbeats, checkpoints, task DAG admission, budgets, stop/recovery and a queryable current mission reservation snapshot.",
+          "acceptance": [
+            "Two tasks with overlapping path/interface ownership cannot both be claimed.",
+            "Two disjoint tasks can execute concurrently in separate cloud workspaces.",
+            "Expired leases advance the fencing token and stale workers cannot publish patches.",
+            "Mission snapshot restores active reservations, worktree/base SHA, checkpoint and event cursor after restart.",
+            "STOP prevents new claims and model/tool admission."
+          ]
         },
         {
           "id": "W2-02",
@@ -262,7 +274,7 @@
         {
           "id": "W2-03",
           "owner": "M1-003",
-          "scope": "Progressive C0-C3 context retrieval and evidence-linked handoff."
+          "scope": "Implement progressive C0-C3 context retrieval, source-aware hierarchical chunking, exact/FTS/entity/graph/vector projections, evidence-linked handoff and token-budget packing."
         },
         {
           "id": "W2-04",
@@ -443,7 +455,10 @@
       "agent_inspector",
       "repository_function_task",
       "patch_evaluator",
-      "stop_and_recovery"
+      "stop_and_recovery",
+      "live_task_reservations",
+      "mission_event_history",
+      "snapshot_recovery"
     ],
     "first_parallel_qualification": [
       "two_real_workers_overlap",
@@ -451,7 +466,10 @@
       "different_task_ownership",
       "single_integration_writer",
       "independent_evaluator",
-      "no_lost_updates"
+      "no_lost_updates",
+      "path_lease_conflict_denial",
+      "stale_fencing_token_rejected",
+      "resume_from_checkpoint"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
