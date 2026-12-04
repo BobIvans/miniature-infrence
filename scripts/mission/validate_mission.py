@@ -258,6 +258,10 @@ def validate_manifest() -> tuple[int, int, int]:
             pending.extend(task_by_id[dependency].get("dependencies", []))
         return found
 
+    require(any("browser notification" in item.lower() and "in-tab" in item.lower()
+                for item in task_by_id["W2-08"].get("acceptance", [])),
+            "W2-08 must keep in-tab approval functional even if browser notifications are denied")
+
     local_pc_dependency_closure = transitive_dependencies("W2-08")
     require("W0-03" not in local_pc_dependency_closure,
             "W2-08 must not transitively depend on the optional Scaling adapter audit")
@@ -453,6 +457,28 @@ def validate_manifest() -> tuple[int, int, int]:
     require(execution_schema.get("properties", {}).get("loop_policy", {}).get("$ref")
             == "agent_loop_policy.schema.json",
             "TaskSpec execution.loop_policy must resolve to the canonical AgentLoopPolicy schema")
+
+    require(set(local_pc_task.get("paths", [])) >= {
+        "src/inference_factory/local_pc",
+        "tests/local_pc",
+        "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
+        "schemas/local_pc_access_request.schema.json",
+        "schemas/local_pc_capability_grant.schema.json",
+    }, "W2-08 must own the standalone PC agent and explicit request/grant contracts")
+    require(any("in-tab approval card" in item.lower() for item in local_pc_task.get("acceptance", [])),
+            "W2-08 must require the in-tab device approval card")
+
+    loop_task = task_by_id.get("W2-09")
+    require(loop_task is not None and loop_task.get("owner") == "M1-000",
+            "W2-09 Agent Runaway / Loop Governor is required and owned by the control plane")
+    require(set(loop_task.get("dependencies", [])) >= {"W1-09", "W1-12", "W2-01"},
+            "W2-09 must depend on worker events, TaskSpec and canonical runtime")
+    require(bool(loop_task.get("paths")) and bool(loop_task.get("acceptance"))
+            and bool(loop_task.get("required_artifacts")),
+            "W2-09 must declare implementation paths, acceptance and qualification artifacts")
+    require(any("fixed three-pass" in item.lower() or "looped-transformer architecture" in item.lower()
+                for item in loop_task.get("acceptance", [])),
+            "W2-09 must distinguish model internal loops from outer agent loops")
 
     decision_task = task_by_id.get("W2-07")
     require(decision_task is not None, "W2-07 Artifact/Decision outcome runtime task is required")
