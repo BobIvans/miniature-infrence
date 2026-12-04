@@ -91,6 +91,7 @@ The main interface is a real web application with a compact navigation rail:
 
 - Mission Control
 - Agents
+- Agent & Inference Floor
 - Repository Map
 - Function Goals
 - Browser / Research
@@ -292,6 +293,16 @@ The first cost-conscious stack is one canonical Postgres/EventStore for metadata
 
 **W6-10** continues to distinguish 1,000+ logical task/agent records from actual OS processes, browsers, model calls, decode streams and physical nodes. The scheduler lazily admits work to authorized capacity; tasks queue with checkpoints when no capacity exists. No fake parallel sessions or automatic paid provisioning.
 
+
+## Agent & Inference Floor and one-chip execution priority
+
+The primary early hardware lane is one physical AMD MI300X/gfx942 with the exact Inkling 2 Mini compatibility gate. W4-05/W4-07 perform the no-spend source/backend audit; W4-02/W4-03 qualify launch and compatibility; W4-04 starts the first reproducible one-card baseline without waiting for W2-06 or the complete UI; W4-08 owns matched ROCm/runtime optimization; W4-09 builds the integrated VS Code-style Agent & Inference Floor tab; W4-10 ramps real model/agent concurrency and evaluates the sustained 30M delivered coding completion tokens/hour target.
+
+The 30M/hour target requires more than 8,333.33 delivered completion output tokens/second across a full 3,600-second window on one pinned physical MI300X. Input/prefill, raw generated, delivered completion and accepted coding goodput remain separate metrics. Third-party Inkling and other-model benchmarks are reference claims, not project measurements. No GPU launch or model download occurs without exact provenance, compatibility and explicit owner approval.
+
+The Floor tab combines task-owned editor/workspace, scoped terminal, live Agent Floor, AMD node control/telemetry, serving/concurrency metrics and optimization results. It uses existing Mission API/EventStore/leases/approval/STOP authorities, not a second scheduler or a browser-to-GPU control channel. CPU coding agents work in parallel while one exclusive GPU benchmark lease keeps candidate runs attributable; mixed agent load is a separately labelled test.
+
+Read the detailed execution contract: [MI300X_FASTEST_PATH_AND_AGENT_INFERENCE_FLOOR_2026-12-04.md](MI300X_FASTEST_PATH_AND_AGENT_INFERENCE_FLOOR_2026-12-04.md).
 
 ## Resource intelligence and golden-data workflow
 

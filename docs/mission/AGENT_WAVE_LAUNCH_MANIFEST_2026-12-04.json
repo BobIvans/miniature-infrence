@@ -2632,7 +2632,7 @@
     {
       "id": "W4-P3-INFERENCE_FACTORY",
       "state": "PLANNED",
-      "mode": "AFTER_CLOUD_WORKERS_QUALIFIED",
+      "mode": "EARLY_PARALLEL_AFTER_LOCAL_MODEL_AND_HARDWARE_GATES",
       "tasks": [
         {
           "id": "W4-01",
@@ -2846,7 +2846,10 @@
             "Record prompt and output lengths, cache state, request count, batch settings, HBM/host RAM peaks, GPU utilisation/power/temperature where available, startup time, runtime/model/config hashes, credits/cost and wasted/retried tokens.",
             "Keep any one-hour sustained run as a follow-on after the bounded smoke and concurrency sweep pass; the first useful measurement is not blocked on a one-hour run.",
             "Persist raw logs, telemetry, config and metric receipts outside the GPU VM; verify SHA-256, byte length and ACL before teardown. Stop/reap the serving process and destroy the provider instance after each bounded campaign; power-off alone is not accepted as billing STOP.",
-            "Keep third-party performance numbers labelled THIRD_PARTY_CLAIM. Raw model throughput is not accepted coding goodput; the latter is measured separately when W2-06 is available."
+            "Keep third-party performance numbers labelled THIRD_PARTY_CLAIM. Raw model throughput is not accepted coding goodput; the latter is measured separately when W2-06 is available.",
+            "After the initial 1/2/4/8 smoke sweep, progressively increase model sequence concurrency through 16, 32, 64, 128 and 256; test higher levels only where the exact model/runtime and live HBM/KV measurements permit, recording the highest stable level rather than assuming a fixed ceiling.",
+            "Sweep maximum sequence count, maximum batched-token budget, supported GPU memory utilization, chunked prefill and cache modes with pinned configurations; do not combine candidate changes or compare different model/runtime identities as one result.",
+            "Keep the one-card baseline isolated from unrelated agent traffic. CPU-side agent coding and profiler/optimizer implementation continue in parallel; the GPU is shared only inside explicitly labelled load tests."
           ],
           "required_artifacts": [
             "inkling_mini_raw_throughput_baseline_receipt",
@@ -2996,7 +2999,10 @@
             "Promote only a Pareto-improving profile that preserves agreed correctness/quality and improves throughput, latency, cost or accepted coding goodput without disqualifying regressions; preserve the prior best profile and rollback receipt.",
             "If a candidate is unsupported or untraceable on one backend, record a typed blocker and continue other independent runtime/backend research rather than blocking the whole mission.",
             "Do not classify LightSeek TokenSpeed as Inkling 2 Mini support: its published TokenSpeed launch article and AMD MI350X path describe Inkling 2 Small. Reuse shared serving/kernel ideas only after their applicability to Mini is proven.",
-            "Audit NVIDIA FLARE/SM120 as a separately pinned Inkling 2 Mini candidate: resolve immutable model revision, FLARE source PR/full commit, CUDA/driver/container/compiler/kernel provenance, publisher-key trust and SHA-256 manifest. The model card reports C1/C8 tok/s 201.0/865.4 on RTX PRO 6000 Blackwell; resolve exact metric definition and independently reproduce before comparison or promotion."
+            "Audit NVIDIA FLARE/SM120 as a separately pinned Inkling 2 Mini candidate: resolve immutable model revision, FLARE source PR/full commit, CUDA/driver/container/compiler/kernel provenance, publisher-key trust and SHA-256 manifest. The model card reports C1/C8 tok/s 201.0/865.4 on RTX PRO 6000 Blackwell; resolve exact metric definition and independently reproduce before comparison or promotion.",
+            "Include the AMD ROCm AITER master switch and compatible fused linear/MoE/RMSNorm kernels, AITER MHA versus supported Triton/split-prefill-decode alternatives, chunked prefill, batch-token budgets, sequence limits, graph/capture modes, KV/prefix cache, DSpark acceptance settings and host NUMA/thread placement as separately measured candidates.",
+            "Do not blindly copy another model card's 2,048-token batch budget or 0.65 GPU memory setting; build a model-specific matched sweep and retain the best stable configuration with exact hashes.",
+            "Prepare CPU-only optimization branches and experiment fixtures in parallel, but serialize actual candidate runs on the one physical GPU lease so measurements remain attributable."
           ],
           "required_artifacts": [
             "baseline_bottleneck_profile",
@@ -3026,6 +3032,114 @@
             "https://huggingface.co/jcartu/Inkling-2-Mini-FLARE-gb202"
           ],
           "wave": "W4-P3-INFERENCE_FACTORY"
+        },
+        {
+          "id": "W4-09",
+          "owner": "M1-005",
+          "scope": "Build the integrated Agent & Inference Floor tab inside the existing Command Center: a VS Code-style workspace/editor and terminal, real Agent Floor, AMD MI300X control/telemetry, model serving status, token/concurrency dashboard, benchmark artifacts and optimization experiment controls. Miniature remains the sole task, lease, permission, budget, EventStore, STOP and integration authority.",
+          "paths": [
+            "web/inference_floor",
+            "tests/web/inference_floor"
+          ],
+          "dependencies": [
+            "W1-04",
+            "W1-11",
+            "W1-17",
+            "W2-05",
+            "W3-10",
+            "W3-11",
+            "W4-02",
+            "W4-07"
+          ],
+          "acceptance": [
+            "Deliver one authenticated Agent & Inference Floor tab with a source editor/file tree, scoped terminal/run panel, agent cards/inspector, AMD node panel, inference queue/throughput panel and optimization results panel.",
+            "Use Miniature-native Monaco/process/ACP as the fallback; use BB/Cloudroom/code-server only when W3-10's pinned independent decision supports the adapter. Do not create a second scheduler or agent registry.",
+            "Map the editor and terminal to the exact task-owned worktree, base SHA, path/interface lease, TaskSpec and capability grants; commands execute through the authenticated Mission API/host supervisor, never unrestricted browser-side shell access.",
+            "Show live Agent Floor liveness only from fresh canonical EventStore, heartbeat and host-process observations; reconnect from cursor and distinguish queued, active, stale, unknown, stopped and completed.",
+            "Show the physical GPU UUID/SKU, gfx942, driver/ROCm/runtime fingerprints, HBM, utilization, temperature, power and sensor age where supported; missing sensors remain UNKNOWN.",
+            "Show model/checkpoint/runtime identity, serving endpoint health, active/queued requests, decode sequences, prefill/decode/end-to-end output tokens/s, TTFT, TPOT, queue latency, errors, retries and the 30M/hour target progress with source/counter provenance.",
+            "Provide owner-approved preflight, launch, drain, STOP and destroy-status actions through W4-02 and the authenticated Mission API; the browser never directly opens a raw GPU control socket or bypasses approval.",
+            "Show benchmark and profiler receipts, candidate profiles, matched baseline comparisons, evaluator verdicts and rollback/promotion status; do not display mock fixtures as live.",
+            "Preserve one physical-GPU exclusive benchmark lease for isolated tests; multiple agents may work on CPU/code in parallel, while model requests share the canonical inference admission queue in explicitly labelled load tests.",
+            "Enforce tenant ACL, role capabilities, exact request preview, budget approval and immediate STOP/revoke; read-only observers cannot launch, approve, mutate budgets or control the chip.",
+            "Test reconnect/replay, stale process evidence, revoked grants, failed launch, GPU disappearance, STOP/reap, unverified destroy, no telemetry counters, inaccessible provider and accessible workbench interaction."
+          ],
+          "required_artifacts": [
+            "agent_inference_floor_navigation_and_layout",
+            "vscode_style_workbench_task_scope_receipt",
+            "live_agent_floor_and_token_dashboard_receipt",
+            "mi300x_launch_stop_destroy_ui_receipt",
+            "optimization_candidate_comparison_ui_receipt",
+            "tenant_acl_and_revoke_e2e_receipt"
+          ],
+          "interfaces": [
+            "agent-inference-floor-ui.v1",
+            "gpu-node-control-ui.v1",
+            "inference-throughput-view.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No direct browser-to-GPU control channel",
+            "No unrestricted terminal or host administrator shell by default",
+            "No simulated/live-confused agent or token metrics",
+            "No automatic GPU provisioning or spend",
+            "No one-model-copy-per-agent assumption",
+            "No replacement scheduler, EventStore, lease authority or integration writer"
+          ]
+        },
+        {
+          "id": "W4-10",
+          "owner": "M1-007",
+          "scope": "Qualify maximum useful single-MI300X Inkling coding inference throughput under controlled multi-agent load, including the sustained 30M delivered coding completion tokens/hour target. Separate model sequence concurrency from agent process concurrency and accepted coding goodput.",
+          "paths": [
+            "src/inference_factory/benchmarks/throughput_envelope",
+            "schemas/inference_throughput_receipt.schema.json",
+            "tests/inference/throughput_envelope"
+          ],
+          "dependencies": [
+            "W2-06",
+            "W2-14",
+            "W4-04",
+            "W4-08",
+            "W4-09"
+          ],
+          "acceptance": [
+            "Run only on one exact owner-approved AMD MI300X/gfx942 physical GPU UUID with one pinned Inkling 2 Mini checkpoint, runtime/container, ROCm/backend, tokenizer/renderer and configuration identity.",
+            "Define the qualification target as more than 30,000,000 successfully delivered coding completion output tokens during a continuous 3,600-second measurement window (>8,333.33 output tokens/s); prompt/input/prefill tokens are excluded.",
+            "Record separately all generated completion tokens, successfully delivered completion tokens, retries/wasted/cancelled tokens, input/prefill throughput, decode throughput, end-to-end output throughput and accepted coding goodput.",
+            "Ramp active model request concurrency progressively (1, 2, 4, 8, 16, 32, 64, 128, 256 and higher only when measured HBM/KV, p95 latency, error and quality limits permit); report the maximum stable/useful level and the first binding limit.",
+            "Ramp actual coding worker processes separately (1, 2, 4, 8, 16 and higher only when the two-worker proof, lease isolation, RAM, evaluator and integrator capacity pass); do not infer live processes from logical task records.",
+            "Compare isolated maximum-throughput tests with a separate real coding-agent load profile. In the latter, multiple agents share one serving admission queue and use continuous batching; do not load a separate full model copy per agent by default.",
+            "Use fixed pinned coding prompts/repository fixtures, tokenizer, context/output lengths, sampling settings, cache policy, warm-up and concurrency when comparing profiles; include realistic coding tasks and independent patch/test evaluation in the mixed-workload profile.",
+            "A 30M/hour PASS requires the full hour, one physical card, complete provenance and no unapproved model/hardware substitution; a short peak or another model's result is NOT_MET for this target.",
+            "Define non-regression gates for coding correctness, evaluator pass rate, source grounding, retries/rework, p95 queue/latency, OOM/failure, thermal/power limits and cost; reject a raw-token gain that damages accepted goodput.",
+            "Persist every sample, raw log, workload/config/model/runtime hash, hardware fingerprint, cost, failure and teardown receipt to the external object store; stop/reap process trees and verify provider destroy/billing state before the next campaign.",
+            "If the 30M/hour target is not met, publish the best measured sustained envelope, bottleneck profile, confidence/variance and ranked next optimization hypotheses without inflating metrics or changing Inkling's trained three-pass core."
+          ],
+          "required_artifacts": [
+            "inference_throughput_receipt_schema",
+            "single_mi300x_max_concurrency_sweep",
+            "agent_process_vs_model_sequence_ramp_receipt",
+            "one_hour_30m_coding_output_target_verdict",
+            "accepted_coding_goodput_and_quality_receipt",
+            "single_gpu_teardown_and_billing_verification_receipt"
+          ],
+          "interfaces": [
+            "inference-throughput-receipt.v1",
+            "agent-model-load-profile.v1",
+            "single-gpu-target-verdict.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No multi-GPU or multi-node result represented as one chip",
+            "No prompt tokens counted toward the output target",
+            "No raw token throughput substituted for accepted coding goodput",
+            "No unapproved spend, provisioning or model download",
+            "No artificial concurrency maximum independent of measured capacity",
+            "No reduction of Inkling's fixed trained three-pass architecture"
+          ]
         }
       ]
     },
@@ -5007,7 +5121,9 @@
         "W4-02",
         "W4-03",
         "W4-04",
-        "W4-08"
+        "W4-08",
+        "W4-09",
+        "W4-10"
       ]
     },
     {
@@ -5024,7 +5140,8 @@
         "W2-12",
         "W2-14",
         "W2-15",
-        "W2-16"
+        "W2-16",
+        "W4-10"
       ]
     },
     {
@@ -5042,7 +5159,10 @@
         "W3-04",
         "W3-05",
         "W3-06",
-        "W3-08"
+        "W3-08",
+        "W3-10",
+        "W3-11",
+        "W4-09"
       ]
     },
     {
