@@ -52,7 +52,7 @@ A deterministic first-pass helper now complements W2-10:
 
 It preserves each original intent occurrence and correlates it with code, documentation, task and blocker evidence. It distinguishes IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED, NOT_FOUND_IN_SCANNED_SCOPE, UNKNOWN_COVERAGE and NON_USER_AUTHORED.
 
-Crucial negative-evidence rule: the function returns NOT_FOUND_IN_SCANNED_SCOPE only when the importer supplies explicit COMPLETE coverage, exact expected/imported counts, and zero omissions/errors. Otherwise absence is UNKNOWN_COVERAGE; it is never evidence that the user did not ask for something.
+Crucial negative-evidence rule: the function returns NOT_FOUND_IN_SCANNED_SCOPE only when both sides are complete: (1) the importer supplies explicit COMPLETE source coverage with exact expected/imported counts and zero omissions/errors; and (2) every explicitly targeted repository is indexed at the exact requested commit SHA with matching expected/indexed file and symbol counts, an index generation ID, and zero omissions/errors. Missing repository targets, stale commit indexes, parser gaps or scan errors yield UNKNOWN_COVERAGE. Absence is never evidence that the user did not ask for something.
 
 Code is structurally classified IMPLEMENTED_VERIFIED only when a pinned repository/commit/path/symbol, test receipt, independent evaluation receipt and trusted-verifier reference are all present. The function does not authenticate those external objects itself: W2-10 adapters must resolve and verify them against canonical Git/CI/runtime/evaluation stores before passing the evidence. It does not store raw source text, create tasks, grant permissions or dispatch agents.
 
