@@ -3,7 +3,8 @@
 **Status:** READY FOR PARALLEL CHAT DISPATCH — shared GitHub coordination channel and four isolated remote task branches prepared; no agent sessions or live workers have been started.  
 **Integration target:** Miniature Inference PR [#89](https://github.com/BobIvans/miniature-infrence/pull/89), Draft, single integration PR.  
 **Target branch:** `feat/krypton-autonomous-coding-loop-2026-12-03`  
-**Dispatch base SHA:** `02ddb55b453c5616e5bd4cb5905ff0d053e8acdd`  
+**Original branch creation SHA:** `02ddb55b453c5616e5bd4cb5905ff0d053e8acdd`  
+**Current task-branch start SHA:** `5db5c4ebaf43173fd3e9b650941038f7b6d7886f` (all four branches fast-forwarded together to the latest PR head before work begins)  
 **Shared coordination channel:** PR #89 Conversation — agents publish CLAIM / QUESTION / BLOCKED / HANDOFF messages there.  
 **Knowledge source:** the versioned Miniature Inference repository at the dispatch base SHA, plus explicitly pinned source documents/repositories listed below.  
 **Parent stack:** PR #89 is stacked on Krypton Control Center PR #87. Do not retarget to `main` or merge it independently of its parent chain.  
@@ -45,7 +46,7 @@ Replace `A` with `B`, `C`, `D` or `E`. Do not send secrets, full prompts, whole 
 
 ### Per-agent upload / read branches
 
-Four remote branches have been created from the same integration base SHA `02ddb55b453c5616e5bd4cb5905ff0d053e8acdd`. Each worker has write access only to its own task branch:
+Four remote branches were initially created from `02ddb55b453c5616e5bd4cb5905ff0d053e8acdd`, then fast-forwarded together to the current PR head `5db5c4ebaf43173fd3e9b650941038f7b6d7886f` before any agent started. This is the shared task base SHA. Each worker has write access only to its own task branch:
 
 | Worker | Remote branch | Work package |
 |---|---|---|
