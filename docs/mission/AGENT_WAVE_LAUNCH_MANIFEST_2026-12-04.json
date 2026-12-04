@@ -246,7 +246,7 @@
         {
           "id": "W1-02",
           "owner": "M1-001",
-          "scope": "Durable metadata/object storage adapter, source/artefact receipts, import cursor and restart checkpoints.",
+          "scope": "Implement the canonical durable metadata/object storage adapter, source/artifact receipts, resumable import cursor and restart checkpoints. Support a Supabase Postgres/EventStore adapter for compact metadata and a private S3-compatible ObjectStore adapter (R2 first candidate; Supabase Storage alternative) for immutable originals and bulk media. Do not create a second EventStore or scheduler.",
           "paths": [
             "memory/source",
             "storage/adapters",
@@ -259,6 +259,29 @@
             "W0-04",
             "W0-05",
             "W0-06"
+          ],
+          "acceptance": [
+            "Keep canonical task/event/lease/decision identity in the existing EventStore contract; Supabase is a deployment adapter, never a competing ledger.",
+            "Store compact metadata, consent references, message indexes and FTS projections in Postgres; keep raw export ZIPs, recordings, media and large artifacts in private object storage.",
+            "Support private S3-compatible object operations with streaming/resumable upload, tenant-scoped keys, SHA-256 verification, byte length, MIME type and short-lived signed retrieval.",
+            "Provide a Supabase Storage adapter with RLS and private buckets for small deployments; do not make public buckets the default.",
+            "No cross-tenant raw-content deduplication side channel; identity and hash access remain tenant/ACL scoped.",
+            "Imports are idempotent and resumable using durable cursors/checkpoints.",
+            "Benchmark DB/index size, object storage GB-month, requests, egress, compute, backup/log usage and cost before selecting default provider.",
+            "Do not put raw video/audio bytes, full exports or giant event payloads in Postgres/EventStore rows."
+          ],
+          "required_artifacts": [
+            "canonical_event_store_supabase_adapter",
+            "private_object_store_r2_adapter",
+            "supabase_storage_adapter",
+            "source_artifact_hash_and_acl_receipts",
+            "resumable_upload_and_restart_tests",
+            "storage_cost_benchmark"
+          ],
+          "interfaces": [
+            "canonical-event-store.v1",
+            "private-object-store.v1",
+            "source-object-receipt.v1"
           ]
         },
         {
@@ -711,6 +734,56 @@
             "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:tests/test_krypton_e2e_sandbox_loop.py (fake Docker/Hermes adapters; candidate-only evidence)",
             "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/workers/hermes_worker.py"
           ]
+        },
+        {
+          "id": "W1-15",
+          "owner": "M1-008",
+          "scope": "Implement the canonical consent/purpose registry and immutable grant/withdrawal receipts for private history ingestion, library capture, external provider routing, experimental model trials, optional training, screen/audio/video capture and voluntary compute contribution. Keep device command grants separate but linked to source/purpose policy.",
+          "paths": [
+            "schemas/participation_consent.schema.json",
+            "src/inference_factory/consent",
+            "tests/consent"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-06",
+            "W1-02"
+          ],
+          "acceptance": [
+            "A single platform agreement may contain schedules, but core service, private Library, external provider sharing, research/evaluation, model training, beta model use, device access, screen/audio/video capture, compute contribution and marketplace participation each have independent affirmative opt-in.",
+            "Record actor/tenant, purpose, data categories, recipients, consent/agreement/policy versions, timestamp, expiry, source scope, reward terms and withdrawal method in an append-only consent receipt.",
+            "Refusal of optional model training, research, compute contribution or marketplace use does not block the core service where the contribution is not necessary to provide it.",
+            "Withdrawal stops future collection/use and creates lineage work for archives, derivatives, retrieval indexes and future dataset exclusion; do not promise perfect unlearning without proof.",
+            "A provider's use of Free Tier prompts for its own improvement never grants Miniature a downstream training licence.",
+            "Screen, microphone, camera, selected tab and desktop activity capture require a matching source/purpose grant and persistent visible indicator; no secret video recording, hidden keylogging or unrelated activity collection.",
+            "Agent operational telemetry is recorded out of band by the host without model narration; this does not authorise hidden user-content capture or chain-of-thought collection.",
+            "Consent checks are enforced at import, retrieval, model routing, export, training dataset creation, deletion and compute scheduling.",
+            "Tests cover independent opt-in/refusal, scope mismatch, stale version, revoke, tenant isolation, provider-policy mismatch and derivative/dataset exclusion propagation."
+          ],
+          "required_artifacts": [
+            "participation_consent_schema",
+            "consent_and_withdrawal_event_contract",
+            "purpose_registry_and_acl_gate",
+            "consent_revocation_and_lineage_tests",
+            "independent_schedule_ui_contract"
+          ],
+          "interfaces": [
+            "participation-consent.v1",
+            "purpose-policy.v1",
+            "consent-revocation.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No bundled/implied optional consent",
+            "No secret recording or hidden surveillance",
+            "No unbounded data ownership licence",
+            "No consent grant inferred from installation"
+          ],
+          "source_contract_refs": [
+            "schemas/participation_consent.schema.json",
+            "docs/mission/PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md"
+          ]
         }
       ]
     },
@@ -740,7 +813,8 @@
           "owner": "M1-001",
           "scope": "Implement resumable, append-only ingestion of user-authorized historical AI/chat/file exports into private content-addressed storage, with exact source/message identity, attachment accounting, provenance and source-coverage reconciliation. Public Git receives only sanitized projections and schemas, never raw private archives.",
           "dependencies": [
-            "W1-02"
+            "W1-02",
+            "W1-15"
           ],
           "paths": [
             "src/inference_factory/history_ingest",
@@ -783,10 +857,37 @@
         {
           "id": "W2-03",
           "owner": "M1-003",
-          "scope": "Implement progressive C0-C3 context retrieval, source-aware hierarchical chunking, exact/FTS/entity/graph/vector projections, evidence-linked handoff and token-budget packing.",
+          "scope": "Implement progressive C0-C3 context retrieval, source-aware hierarchical chunking, exact/FTS/entity/graph/vector projections, evidence-linked handoff and token-budget packing; supply bounded source-grounded context to historical intent/function audits.",
           "dependencies": [
             "W1-03",
             "W2-02"
+          ],
+          "paths": [
+            "src/inference_factory/memory/retrieval",
+            "tests/memory/retrieval"
+          ],
+          "acceptance": [
+            "Apply exact source/message/idea/function/decision IDs and tenant ACL filters before semantic ranking.",
+            "Use exact lookup, metadata filters, FTS/BM25 and code-symbol/entity graph first; add embeddings only when a paired same-corpus benchmark proves a benefit.",
+            "Return bounded ContextCapsules with exact source refs, hashes, omissions, retrieval coverage, original-language excerpts and English normalized derivatives.",
+            "Never report COMPLETE history when source coverage is PARTIAL or UNKNOWN_SCOPE.",
+            "Indexes are rebuildable projections, not a second source-of-truth memory or event ledger."
+          ],
+          "required_artifacts": [
+            "context_capsule_contract",
+            "retrieval_coverage_receipt",
+            "paired_retrieval_benchmark"
+          ],
+          "interfaces": [
+            "context-capsule.v1",
+            "source-retrieval.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No duplicate Library",
+            "No hidden history scraping",
+            "No silent merge/delete of source occurrences"
           ]
         },
         {
@@ -976,7 +1077,7 @@
         {
           "id": "W2-09",
           "owner": "M1-000",
-          "scope": "Implement an Agent Runaway / Loop Governor that bounds outer agent orchestration independently from a model's internal architecture. Enforce TaskSpec step/model/tool/retry/time/token/cost limits, child-task and recursion caps, cancellation propagation, idempotent retries and deterministic no-progress/repeated-action detection.",
+          "scope": "Implement the adaptive Agent Runaway / Loop Governor. Bound external execution authority without imposing one tiny global intelligence ceiling: validate finite task-profile budgets, detect genuine repeated/no-progress cycles, support evidence-based budget extension and resumable long-horizon tasks, and preserve model-internal architectures such as Inkling's fixed three-pass core.",
           "paths": [
             "schemas/agent_loop_policy.schema.json",
             "src/inference_factory/control_plane/loop_governor",
@@ -1003,7 +1104,13 @@
             "After a STALLED verdict, the same model profile is not automatically relaunched against unchanged source/checkpoint/test hashes; require evaluator/human review or an explicitly approved alternate profile with a fresh TaskSpec.",
             "Treat 8 steps / 12 calls / 20 tools / 4,096 tokens per request / 900 seconds as the SMOKE qualification profile, not a universal ceiling for difficult tasks.",
             "Support finite QUICK, SMOKE, BALANCED, DEEP and EXPERIMENTAL profiles with task-aware no-progress windows, total token budgets and model/tool/deadline limits.",
-            "Complexity or novelty alone must not block a task. A budget extension requires a bounded checkpoint, explicit user approval, a new immutable TaskSpec/budget revision and a linked new attempt/run; a worker cannot self-escalate."
+            "Complexity or novelty alone must not block a task. A budget extension requires a bounded checkpoint, explicit user approval, a new immutable TaskSpec/budget revision and a linked new attempt/run; a worker cannot self-escalate.",
+            "Existing Inkling values (8 steps, 12 model calls, 20 tool calls, 4,096 new tokens/call, 900 seconds) are QUICK/SMOKE_PILOT defaults only, never global caps for every task/model/profile.",
+            "Support QUICK, STANDARD, DEEP, LONG_HORIZON and EXPERIMENTAL TaskSpec profiles with task-specific finite but appropriately larger limits, context budgets, strategy diversity, review windows and checkpoints.",
+            "When a valid path forward remains but current budget is insufficient, submit schemas/agent_loop_extension_request.schema.json with consumed/remaining budget, progress evidence, checkpoint, strategies attempted, requested delta, reason, risk and rollback.",
+            "An extension requires authenticated user approval or an already approved narrow policy; approval creates a new immutable TaskSpec hash and attempt generation. The agent cannot self-authorise or mutate its current budget.",
+            "No-progress windows are task/risk-specific. Research, reproduction and debugging can be progress without a code diff; a complex task is not stalled solely because it exceeded QUICK pilot window.",
+            "After repeated failure, allow a permitted strategy/model-profile change or independent review rather than blind same-state retry. STOP and confirmed process-tree cleanup always override extension requests."
           ],
           "required_artifacts": [
             "agent_loop_policy_schema",
@@ -1011,11 +1118,17 @@
             "model_and_tool_timeout_receipt",
             "bounded_resume_checkpoint_receipt",
             "inkling_outer_loop_pilot_policy_receipt",
-            "stagnation_escalation_and_no_same-state-relaunch_receipt"
+            "stagnation_escalation_and_no_same-state-relaunch_receipt",
+            "agent_loop_extension_request_schema",
+            "adaptive_task_profile_policy",
+            "user_approved_budget_extension_receipt",
+            "long_horizon_resume_qualification"
           ],
           "interfaces": [
             "agent-loop-policy.v1",
-            "agent-runaway-event.v1"
+            "agent-runaway-event.v1",
+            "execution-budget-extension.v1",
+            "adaptive-agent-profile.v1"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "HIGH",
@@ -1029,7 +1142,9 @@
           "source_contract_refs": [
             "schemas/task_spec.schema.json",
             "schemas/agent_loop_policy.schema.json",
-            "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md"
+            "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md",
+            "docs/mission/ADAPTIVE_AGENT_AUTONOMY_AND_ESCALATION_2026-12-04.md",
+            "schemas/agent_loop_extension_request.schema.json"
           ]
         },
         {
@@ -1105,10 +1220,45 @@
         {
           "id": "W3-03",
           "owner": "M1-000",
-          "scope": "Typed integration registry, tool permissions, workflow and MCP gateway.",
+          "scope": "Implement the canonical typed integration registry, user-authorised OAuth/API connectors, tool permissions, workflow and MCP gateway. Include Notion as a scoped knowledge/workflow connector and official Gemini/xAI/OpenAI/Anthropic API adapters; do not duplicate the Library or treat ChatGPT Free consumer UI as a programmable backend.",
           "dependencies": [
             "W1-01",
+            "W1-02",
+            "W1-15",
             "W2-01"
+          ],
+          "paths": [
+            "src/inference_factory/integrations",
+            "tests/integrations",
+            "schemas/integration_connection.schema.json"
+          ],
+          "acceptance": [
+            "Use official OAuth/API mechanisms with least-privilege scopes, selected workspace/page/repository grants, explicit user initiation, token rotation, revoke and auditable access receipts.",
+            "Support Notion as selected-page/workspace content connector with incremental cursors, idempotent sync, rate-limit backoff and exact source provenance; canonical Library remains the content owner.",
+            "Connect Gemini, xAI/Grok, OpenAI and Anthropic only through official API products and user/project credentials stored server-side in a secret vault.",
+            "Classify ChatGPT Free consumer UI as USER_MEDIATED_UI only; never scrape private UI sessions, copy cookies, share account credentials or bypass usage limits.",
+            "A provider's own use of Free Tier prompts never grants Miniature a downstream training licence; bind each content source to provider and user consent policies.",
+            "Expose one versioned integration registry for tools/workflows/MCP adapters with health, scopes, supported actions, terms/policy snapshot and last verification time.",
+            "Denied, revoked, expired or changed OAuth scope fails closed; selected sources remain isolated by tenant and ACL."
+          ],
+          "required_artifacts": [
+            "integration_registry_contract",
+            "notion_oauth_scope_and_sync_receipt",
+            "provider_api_connection_receipts",
+            "integration_permission_revoke_tests"
+          ],
+          "interfaces": [
+            "integration-connection.v1",
+            "integration-tool.v1",
+            "notion-source-sync.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No ChatGPT session scraping",
+            "No account credential sharing",
+            "No generic cookie extraction",
+            "No duplicate source Library or model router"
           ]
         },
         {
@@ -1130,11 +1280,52 @@
         {
           "id": "W4-01",
           "owner": "M1-007",
-          "scope": "Provider registry, inference queue, batching, fairness, backpressure and model routing.",
+          "scope": "Implement provider-neutral inference registry, capability-aware model router, inference queue, batching, fairness, backpressure, spend control and model-route receipts across local Inkling, Gemini, xAI/Grok, OpenAI and eligible Anthropic model profiles.",
           "dependencies": [
             "W2-01",
             "W3-03",
             "W2-09"
+          ],
+          "paths": [
+            "src/inference_factory/providers",
+            "src/inference_factory/routing",
+            "tests/inference/providers",
+            "tests/inference/routing",
+            "schemas/provider_profile.schema.json",
+            "schemas/model_route_receipt.schema.json"
+          ],
+          "acceptance": [
+            "Distinguish OFFICIAL_API, LOCAL_RUNTIME, OAUTH_TOOL and USER_MEDIATED_UI; a free consumer website is not implicitly a programmable API.",
+            "Dynamically resolve current model IDs, provider support, capability/modality, context, quotas, rate limits, prices, region and terms/policy metadata; pin exact model/version and policy snapshot to every run.",
+            "Route by complexity, capability, quality, latency, queue depth, source ACL/consent, provider data-use terms, hardware compatibility and remaining time/token/cost/resource budget.",
+            "Allow strong reasoning/coding profiles including authorised Claude Sonnet 5.5 where available, or current compatible Anthropic Sonnet replacement, when API access, permissions, source policy and budget allow it; QUICK pilot limits must not exclude this capability.",
+            "Gemini Free API routes are eligible only when user-selected data policy permits current Free Tier data-use terms; provider-side improvement is not Miniature's training licence.",
+            "xAI/Grok API usage is billed separately from consumer Grok Free; do not promise a free API quota or treat consumer UI as programmable endpoint.",
+            "OpenAI API routes use official credentials and terms; ChatGPT Free stays user-mediated unless a supported official integration becomes available.",
+            "Local Inkling and remote provider profiles have separate compatibility, privacy and cost gates. Do not silently substitute models, quantization or GPU hardware.",
+            "Fallback only to another route permitted by the same source ACL/consent and task budget; every fallback records why.",
+            "Return route receipt with provider/model/version, request purpose, policy snapshot, source refs, limits, usage, cost, latency, fallback and evaluator outcome.",
+            "No provider credential is exposed to browser code, logs, prompts or user-visible task artifacts."
+          ],
+          "required_artifacts": [
+            "provider_profile_schema",
+            "model_route_receipt_schema",
+            "capability_and_privacy_router",
+            "dynamic_quota_and_price_resolver",
+            "provider_fallback_qualification"
+          ],
+          "interfaces": [
+            "provider-profile.v1",
+            "model-route.v1",
+            "model-route-receipt.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No unofficial ChatGPT Free API",
+            "No cookie/session automation",
+            "No quota or policy circumvention",
+            "No hidden paid route or auto-spend"
           ]
         },
         {
@@ -1342,28 +1533,97 @@
         {
           "id": "W5-01",
           "owner": "M1-004",
-          "scope": "Explicit tab/window/screen/microphone recording and visible controls.",
+          "scope": "Implement explicit, visible, user-authorised capture for selected tabs/windows, screen, microphone, system/tab audio, camera and supported browser/device event streams. Each category has a separate grant and visible recording state; host instrumentation logs agent operations out of band.",
           "dependencies": [
             "W2-05",
-            "W3-01"
+            "W3-01",
+            "W1-15"
+          ],
+          "acceptance": [
+            "Capture starts only after the user selects a source and grants the corresponding tab/device capability or activates a previously approved narrow source policy.",
+            "Browser tab, window, full screen, microphone, system/tab audio, camera, keyboard/pointer, clipboard and automation-event collection are separate permission scopes.",
+            "Show visible recording/session indicator, source, start time, purpose, audience, destination, retention and pause/stop/revoke controls.",
+            "Never perform ambient microphone/camera recording, hidden all-tab capture, hidden keylogging, default-profile cookie extraction or unrelated desktop surveillance.",
+            "Capture selected voice commands and authorised automation action histories with task IDs and redacted event receipts; do not record private reasoning or unrelated user input.",
+            "Where other people may be recorded, require applicable participant notice/consent and enforce source-specific recording policy.",
+            "User can inspect, export, delete or revoke permitted recordings through the source/consent ledger.",
+            "STOP immediately halts capture and produces an auditable finalisation receipt.",
+            "Agent telemetry is captured by the worker host/event instrumentation rather than prompt narration; this reduces token overhead without secretly video-recording users or agents."
           ]
         },
         {
           "id": "W5-02",
           "owner": "M1-001",
-          "scope": "Chunked upload, ASR/video transcript indexing, original language and English derivatives.",
+          "scope": "Implement resumable private ingestion for every authorised data type: AI/chat exports, Notion pages, docs, PDFs, Office, HTML, code/CI, JSON/CSV/Parquet, images/screenshots, audio, video, selected browser captures, voice commands and action logs. Preserve original language and immutable source objects; generate English/machine-readable derivatives.",
           "dependencies": [
             "W1-02",
+            "W1-15",
             "W5-01"
+          ],
+          "acceptance": [
+            "Preserve exact original bytes in private tenant-scoped content-addressed storage before parsing; verify SHA-256, byte length, MIME/type and ACL.",
+            "Use format-aware adapters for chat/thread/message order, documents/pages/tables/slides, source code and symbols, HTML/DOM, structured records, logs/events, images, audio and video.",
+            "Audio uses ASR only for authorised sources where transcription is useful; preserve timecodes, source language and speaker labels where permitted.",
+            "Video keeps the original and produces task-relevant timecoded transcripts and sampled frames; do not decode/embed every frame by default.",
+            "Images/screenshots preserve originals and source geometry; OCR/visual extraction runs only when explicitly permitted and needed by a task.",
+            "Browser captures record selected URL, retrieval time, selected tab identity, DOM/source hash and allowed page spans; never claim access to hidden/unloaded/private server-side history.",
+            "Store parser/model/chunker versions, source hashes, extraction confidence, language, offsets/timecodes, omissions and consent IDs on every derivative.",
+            "All importers are idempotent, resumable and checkpointed. Unknown attachment/export counts remain PARTIAL/UNKNOWN_SCOPE.",
+            "Public Git contains schemas and sanitised projections only; never upload raw private histories, recordings, credentials or sensitive files."
+          ],
+          "required_artifacts": [
+            "multimodal_source_manifest",
+            "format_adapter_receipts",
+            "transcript_timecode_receipts",
+            "incremental_import_and_coverage_tests"
+          ],
+          "interfaces": [
+            "multimodal-artifact.v1",
+            "format-extraction.v1",
+            "transcript-segment.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden recording",
+            "No public raw-media storage",
+            "No false completeness claim"
           ]
         },
         {
           "id": "W5-03",
           "owner": "M1-003",
-          "scope": "Searchable media/timecode retrieval and source-linked vocabulary.",
+          "scope": "Build cost-aware searchable retrieval over authorised multimodal sources using exact IDs/metadata, FTS/BM25, code symbols, entities, temporal/timecode indexes and optional vector projections. Return source-grounded Context Capsules without full-library rereads or re-embedding.",
           "dependencies": [
             "W2-03",
             "W5-02"
+          ],
+          "paths": [
+            "src/inference_factory/memory/media_retrieval",
+            "tests/memory/media_retrieval"
+          ],
+          "acceptance": [
+            "Search exact IDs and metadata before semantic expansion; enforce tenant ACL and consent at query time.",
+            "Index original language and optional English derivative separately with source/timecode/page/line spans.",
+            "Use FTS/BM25 and structural/timecode indexes as baseline; add embeddings only for query classes where paired recall/precision/cost benchmark proves benefit.",
+            "Deduplicate derived chunks by hash but preserve every source occurrence and source-to-chunk link.",
+            "Return coverage, omitted sources, retrieval confidence and exact source locators with every media Context Capsule."
+          ],
+          "required_artifacts": [
+            "multimodal_retrieval_index",
+            "media_context_capsule_schema",
+            "paired_media_retrieval_benchmark"
+          ],
+          "interfaces": [
+            "multimodal-retrieval.v1",
+            "media-context-capsule.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No duplicate canonical library",
+            "No hidden capture",
+            "No ungrounded transcripts or summaries"
           ]
         }
       ]
@@ -1661,7 +1921,14 @@
       "seekr_candidate_full_source_commit_pinned",
       "converted_model_every_file_hash_verified",
       "no_spend_model_source_audit_passes_before_download",
-      "third_party_throughput_claims_not_mislabelled_as_project_measurements"
+      "third_party_throughput_claims_not_mislabelled_as_project_measurements",
+      "W1-15 purpose-specific consent registry passed before data/media/training/compute contribution",
+      "DEEP and LONG_HORIZON tasks can extend finite TaskSpec budgets with user approval",
+      "historical intent gap audit links requested ideas to verified code and tests",
+      "provider router supports eligible strong experimental models without QUICK pilot global cap",
+      "host telemetry is out of band without hidden user recording",
+      "multimodal capture is visible, scoped and revocable",
+      "compute contributors are explicitly opt-in and sandboxed"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
@@ -1828,7 +2095,8 @@
       "same_profile_retry_after_stall": false,
       "profile_id": "SMOKE",
       "max_total_new_tokens": 32768,
-      "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+      "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL",
+      "profile": "QUICK_SMOKE_PILOT"
     },
     "loop_profiles": {
       "QUICK": {
@@ -1922,7 +2190,34 @@
       "extension_creates_immutable_task_spec_revision": true,
       "deep_tasks_use_task_aware_progress_window": true,
       "same_state_same_profile_auto_retry": false
-    }
+    },
+    "pilot_profiles": {
+      "QUICK": {
+        "purpose": "short lookup, formatting and narrow code change",
+        "defaults_ref": "pilot_loop_defaults",
+        "can_auto_continue_within_approved_envelope": true
+      },
+      "STANDARD": {
+        "purpose": "multi-file implementation and ordinary debugging",
+        "limits": "finite TaskSpec-specific larger profile"
+      },
+      "DEEP": {
+        "purpose": "architecture, root-cause analysis, conflicting evidence and cross-repository integration",
+        "limits": "large finite TaskSpec-specific budget with checkpoints and review"
+      },
+      "LONG_HORIZON": {
+        "purpose": "multi-stage migrations and full product implementation",
+        "limits": "resumable milestone TaskSpecs with approved extensions"
+      },
+      "EXPERIMENTAL": {
+        "purpose": "novel research, new toolchains and model/runtime qualification",
+        "limits": "exploratory finite sub-budgets with separate evaluation"
+      }
+    },
+    "budget_extension_schema": "schemas/agent_loop_extension_request.schema.json",
+    "agent_budget_rule": "Bound execution authority, not intelligence. A QUICK pilot profile is not a global cap. Larger DEEP/LONG_HORIZON/EXPERIMENTAL finite budgets require approved TaskSpecs or a user-approved extension.",
+    "progress_policy": "Research, reproduction, dependency resolution and debugging can count as progress without a code diff when supported by a new source/evidence, eliminated hypothesis, changed error fingerprint, resolved dependency, improved tests or accepted artifact.",
+    "residential_egress_policy": "USER_DIRECTED_BROWSER_ONLY; no open proxy or unapproved third-party traffic through contributor devices."
   },
   "inference_provider_policy": {
     "provider_registry_required": true,
