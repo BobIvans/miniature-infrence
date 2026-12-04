@@ -44,3 +44,5 @@ This PR is a mission/dispatch specification. It does not turn the current ChatGP
 11. `scripts/mission/validate_mission.py` — dependency-free contract lint used by GitHub Actions.
 
 12. `schemas/decision_receipt.schema.json` — portable, evidence-linked decision record; `validate_mission.py` checks the required fields and rejects untyped hidden-reasoning fields.
+
+13. `VALIDATION_RECEIPT_2026-12-04.md` — current successful GitHub Actions mission-contract lint receipt and its explicit runtime limitations.
