@@ -14,6 +14,8 @@ MISSION_DIR = ROOT / "docs" / "mission"
 MANIFEST_PATH = MISSION_DIR / "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
 START_HERE = MISSION_DIR / "START_HERE_SINGLE_PR_SWARM.md"
 DECISION_SCHEMA_PATH = ROOT / "schemas" / "decision_receipt.schema.json"
+TASK_SPEC_SCHEMA_PATH = ROOT / "schemas" / "task_spec.schema.json"
+EVENT_ENVELOPE_SCHEMA_PATH = ROOT / "schemas" / "agent_event_envelope.schema.json"
 
 REQUIRED_TRACE = [
     "AIM", "TOPIC", "IDEA", "FUNCTION", "TASK", "RUN",
@@ -68,7 +70,8 @@ def validate_manifest() -> tuple[int, int, int]:
         "schema_version", "mission_id", "state", "canonical_repository",
         "canonical_branch", "language", "source_repositories", "entrypoint",
         "launch_defaults", "trigger_policy", "concurrent_edit_policy",
-        "trace_chain", "roles", "waves", "priority_bands", "acceptance",
+        "task_dispatch_policy", "trace_chain", "roles", "waves",
+        "priority_bands", "acceptance",
     }
     missing = required_top - set(manifest)
     require(not missing, f"manifest missing top-level keys: {sorted(missing)}")
@@ -84,6 +87,25 @@ def validate_manifest() -> tuple[int, int, int]:
             "entrypoint must be a single parent PR")
     require(manifest["entrypoint"].get("current_runtime_status") == "NOT_IMPLEMENTED",
             "do not mark the GitHub comment trigger implemented by documentation alone")
+
+    dispatch = manifest["task_dispatch_policy"]
+    require(dispatch.get("manifest_is_plan_only") is True,
+            "mission manifest must remain a plan, not a direct worker command")
+    require(dispatch.get("task_spec_schema") == "../../schemas/task_spec.schema.json",
+            "task dispatch must point to the canonical TaskSpec schema")
+    for key in (
+        "dispatch_requires_valid_task_spec",
+        "dispatch_requires_exact_base_sha",
+        "dispatch_requires_source_context_refs",
+        "dispatch_requires_path_interface_ownership",
+        "dispatch_requires_acceptance_criteria",
+        "dispatch_requires_approved_budget",
+    ):
+        require(dispatch.get(key) is True, f"task dispatch requires {key}")
+    require(dispatch.get("agents_may_infer_missing_fields") is False,
+            "agents must not infer missing execution-contract fields")
+    require(dispatch.get("auto_dispatch") is False,
+            "automatic dispatch must remain disabled until a qualified runtime exists")
 
     roles = manifest["roles"]
     waves = manifest["waves"]
@@ -146,6 +168,19 @@ def validate_manifest() -> tuple[int, int, int]:
         visit_task(task_id)
 
     task_by_id = {task["id"]: task for task in task_records}
+    required_observation_tasks = ("W1-07", "W1-08", "W1-09", "W1-10", "W1-11")
+    for task_id in required_observation_tasks:
+        task = task_by_id.get(task_id)
+        require(task is not None, f"required observation infrastructure task missing: {task_id}")
+        require(bool(task.get("paths")), f"{task_id} must declare owned paths")
+        require(bool(task.get("acceptance")), f"{task_id} must declare acceptance criteria")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(field in task and task[field], f"{task_id} must declare {field}")
+    for task_id in task_ids:
+        task = task_by_id[task_id]
+        require(task.get("budget_profile") != "AUTO_SPEND",
+                f"{task_id} cannot request automatic spend")
+
     observation_task = task_by_id.get("W1-07")
     require(observation_task is not None,
             "W1-07 Agent Floor and iteration-handoff task is required")
@@ -233,6 +268,29 @@ def validate_manifest() -> tuple[int, int, int]:
     for name in REQUIRED_DOCS:
         require((MISSION_DIR / name).is_file(),
                 f"required mission document is missing: {name}")
+
+    for schema_path, required_fields, label in (
+        (TASK_SPEC_SCHEMA_PATH, {
+            "schema_version", "mission_id", "task_id", "owner_role_id", "objective",
+            "base", "dependencies", "context", "ownership", "execution", "budget",
+            "acceptance", "outputs", "decision_policy",
+        }, "TaskSpec"),
+        (EVENT_ENVELOPE_SCHEMA_PATH, {
+            "schema_version", "event_id", "event_type", "occurred_at", "received_at",
+            "mission_id", "producer", "idempotency_key", "payload",
+        }, "EventEnvelope"),
+    ):
+        require(schema_path.is_file(), f"{label} JSON Schema is missing")
+        try:
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise ValidationError(f"invalid {label} schema JSON: {exc}") from exc
+        require(schema.get("$schema") == "https://json-schema.org/draft/2020-12/schema",
+                f"{label} must use JSON Schema 2020-12")
+        require(schema.get("type") == "object" and schema.get("additionalProperties") is False,
+                f"{label} must be a closed object schema")
+        require(required_fields.issubset(set(schema.get("required", []))),
+                f"{label} schema is missing required fields")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
