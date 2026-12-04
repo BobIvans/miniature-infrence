@@ -1,0 +1,124 @@
+# Parallel Launch Plan — Browser Command Center
+
+**Date:** 2026-12-04  
+**Parent mission:** docs/mission/COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md  
+**Memory seed:** Studious Pancake PR #731  
+**Existing execution work:** Miniature PR #87 and #89  
+**Existing roadmap owners:** INF-081 and INF-082
+
+## 1. Goal of one coordinated launch
+
+Start one coordinated campaign with parallel, non-overlapping work packages. The campaign must produce a working vertical slice rather than multiple unrelated demos.
+
+The launch can create all independent task nodes at once. Actual concurrency is limited by available worker slots, inference capacity, provider quotas, disk/CPU and evaluator throughput. Do not create hundreds of simultaneously decoding agents on a single MI300X.
+
+Start with 3–5 implementation workers, one coordinator and one independent evaluator. Research/read-only agents may work in parallel if they do not consume the same constrained inference capacity. Increase worker concurrency only after isolated worktrees, leases, queue behavior and accepted-work lift are measured.
+
+## 2. Stable agent roster
+
+### M1-000 — Mission Coordinator
+Owns the goal contract, task DAG, interface freeze, worktree allocation, conflict detection, integration plan and status handoff. Does not implement all work itself and cannot bypass safety gates.
+
+### M1-001 — History Capture and Recovery
+Owns the audit and implementation plan for INF-081 source capture: immutable message occurrences, archive manifests, import cursors, idempotency, checkpoint/restart and coverage receipts.
+
+### M1-002 — Topic and Idea Registry
+Owns canonical topic/idea IDs, lifecycle classifications, language normalization, semantic duplicate review, aliases and temporal relations. Must preserve source occurrences and distinct code functions.
+
+### M1-003 — Context Retrieval Compiler
+Owns source-linked retrieval and bounded context packets across selected messages, topics, repository evidence and task history. Reuse existing memory/context owners; no second task ledger.
+
+### M1-004 — Local Runtime and Browser Operator
+Audits existing local/browser capabilities and implements only missing scoped adapters. Browser/screen observation must bind to an explicit selected context and produce actual events/artifacts.
+
+### M1-005 — Command Center UI and Agent Inspector
+Owns the live operator surface under INF-082: real agent roster, clickable inspectors, status/events, browser/sandbox preview, diffs, evaluator receipts, themes and STOP controls. Reuse PR #87 UI and existing APIs.
+
+### M1-006 — Repository / Function Intelligence
+Owns the Miniature-to-Studious context bridge, exact-SHA function selection and task creation. Reuse Studious RepoIntel and capsule contract; do not fork the graph.
+
+### M1-007 — Inference and GPU Router
+Owns model/provider registry integration, queue/admission metrics, model routing, local MI300X qualification and cost/quality reporting. Keep the current one-card credit scope unless separately re-authorized.
+
+### M1-008 — Independent Security and Evaluation
+Owns threat model, redaction, ACL tests, event provenance, STOP/cancellation tests, real-vs-simulated labelling and independent acceptance evidence. Must not be the same worker that authors the patch under evaluation.
+
+## 3. Dependency graph
+
+Phase A — parallel audit:
+- M1-001: inspect current source/import owners and INF-081.
+- M1-002: inspect IDs, topic/idea and current dedup primitives.
+- M1-004: audit local/browser surfaces and authorization boundaries.
+- M1-005: audit PR #87 and available event APIs.
+- M1-006: audit Studious #723 capsule producer and Miniature consumer.
+- M1-007: inspect inference gateway and MI300X active profile.
+- M1-008: inspect trust boundary and tests.
+
+Phase B — freeze contracts:
+- M1-000 coordinates schemas for source/message/topic/idea/context pack/event/inspector.
+- M1-008 reviews permission, secret, privacy and cancellation requirements.
+- No parallel worker may independently redefine shared canonical models.
+
+Phase C — independent implementation:
+- History ingestion/checkpoint changes in the memory owner.
+- Topic/idea identity and dedup projection tests.
+- Context retrieval and source-linked packet compilation.
+- UI/inspector changes over real event/session APIs.
+- Local/browser adapter tests.
+- Studious context resolver and exact-SHA verification.
+- Inference provider/node telemetry and budget wiring.
+
+Every code task gets one accountable owner, one branch/worktree, exact base SHA, declared paths, dependencies, acceptance commands, budget and artifact contract.
+
+Phase D — integrated vertical slice:
+1. Import the current three-message seed from Studious PR #731 using an explicit exact revision.
+2. Retrieve one message by MSG ID and one topic by TOP ID.
+3. Select an existing repository and exact function.
+4. Create a SHA-bound Task Contract.
+5. Run one real isolated worker.
+6. Stream events to the clickable agent inspector.
+7. Review patch and independent evaluator receipt.
+8. Stop a second test task and verify no further dispatch.
+9. Restart the runtime and recover run state and source context.
+
+Phase E — scale:
+- Demonstrate two independent workers actually overlapping before enabling the parallel-swarm label.
+- Benchmark 3–5 workers first.
+- Add more only when the integration/evaluation queue remains healthy and accepted-task throughput rises.
+- Separate model-generation concurrency from logical agent/task concurrency.
+
+## 4. Required worktree and merge discipline
+
+- Never let all agents edit one shared branch or one shared working tree.
+- Freeze interfaces before parallel implementation.
+- Use isolated branches/worktrees and explicit file ownership.
+- Serialize overlapping changes to canonical schemas and UI components.
+- Keep one integration writer.
+- Evaluator consumes immutable candidate patch and exact base SHA.
+- Keep all PRs Draft until tests and security review pass.
+- Do not merge automatically.
+
+## 5. Shared status vocabulary
+
+Every capability and work package must be marked exactly as one of:
+
+PLANNED, IMPLEMENTED, TESTED, VERIFIED, SIMULATED, BLOCKED, UNKNOWN, NOT_IMPLEMENTED, SUPERSEDED.
+
+A capability may have multiple evidence levels; do not collapse simulated test success into real-world qualification.
+
+## 6. Required handoff at every stopping point
+
+Report:
+
+- exact repo, branch, base SHA and head SHA;
+- changed files and responsible agent IDs;
+- task/run IDs and current statuses;
+- commands run and actual results;
+- tests not run;
+- hashes and artifact links;
+- real vs mocked/simulated evidence;
+- unresolved blockers and dependencies;
+- resource and token consumption;
+- exact next task and command.
+
+The mission-context documents and Studious PR #731 are durable handoff material. Future chats and agents should read them before asking the user to repeat their requirements.
