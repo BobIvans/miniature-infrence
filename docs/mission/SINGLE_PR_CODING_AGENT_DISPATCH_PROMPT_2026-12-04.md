@@ -54,6 +54,11 @@ After the Agent Floor observer gates, execute W2-07 only when its dependencies a
 
 W6-03 function/skill promotion remains blocked until W2-07's outcome/decision runtime and independent evidence checks pass.
 
+Execute history coverage before claiming prior-chat memory complete:
+
+- W2-02: implement resumable import of user-authorized official exports into private content-addressed storage. Preserve every original message occurrence, archive hash, attachments and provenance; derive English search/context records separately. Reconcile expected/imported conversation, message and attachment counts. Public Git receives sanitized projections only, never raw private histories.
+- Existing PR memory documents are curated requirements and source registers, not a full account export. Keep coverage PARTIAL/UNKNOWN until exact archive receipts demonstrate complete coverage. Never scrape hidden or unloaded account history or use session cookies.
+
 Execute the direct Local PC Agent and bounded-loop tasks:
 
 - W2-08: implement Miniature-owned Windows local agent without a Chrome-extension/SCE runtime dependency. Pair by one-time user initiation and authenticated outbound TLS. Device access requests must produce an in-tab approval card plus optional browser notification; browser notification permission denial must not disable the tab approval queue.
@@ -65,11 +70,14 @@ Execute the direct Local PC Agent and bounded-loop tasks:
 - W2-09: enforce `agent-loop-policy.v1` in every TaskSpec. Bound agent steps, model calls, tool calls, retries, child tasks, recursion depth, tokens per generation, model/tool deadlines and total wall time. Detect repeated action signatures/no-progress/checkpoint hashes, pause or fail with a recorded reason, checkpoint, cancel in-flight calls and enforce idempotent-only retries. Default recursive child spawning is disabled.
 - Do not disable Inkling 2 Mini's fixed internal three-pass model computation. It is not the same as an outer agent/tool loop.
 
-For W4-03/W4-04 use the exact model compatibility gate before launch:
-- Requested checkpoint: `thinkingmachines/Inkling-2-Mini`, approximately 20GB, 26.4B total parameters and fixed three-pass looped core.
-- Current published vLLM ROCm support excludes Mini; current SGLang Mini hardware matrix names MI350X/MI355X but not MI300X. Keep MI300X/gfx942 status BLOCKED_PLATFORM_COMPATIBILITY unless a new exact pinned runtime qualification proves otherwise.
-- Do not download weights or create/power on a cloud GPU before the compatibility gate and explicit owner approval for provider SKU, displayed price, maximum spend, time window and teardown.
-- A separately named MI300X platform-control model may validate the hardware path; it is not Inkling 2 Mini evidence. Do not silently substitute models or GPU SKUs.
+For W0-07/W4-03/W4-04 use the exact model compatibility gate before launch:
+- Requested upstream checkpoint: `thinkingmachines/Inkling-2-Mini`, approximately 20GB, 26.4B total parameters, 3.4B active parameters on a single pass and a fixed three-pass core (5.4B effective active parameters per generated token).
+- Keep stock upstream vLLM ROCm on MI300X/gfx942 BLOCKED and unqualified SGLang-on-MI300X blocked.
+- W0-07 performs a no-spend source audit of the published Seekr row-FP8 conversion `seekr-org/Inkling-2-Mini-FP8-ROCm`. Resolve the full 40-character vLLM source commit behind published prefix `391877c0f3`, immutable checkpoint revision and all file hashes; inspect conversion manifest and kernel loader. If any pin is unresolved, report it and keep candidate EXPERIMENTAL.
+- Seekr's 246.3 decode / 88.8 end-to-end tokens/s at concurrency 1 and 1,190.9 shared-window aggregate decode / 122.2 end-to-end tokens/s at concurrency 8 are third-party claims to reproduce, not our measured results.
+- Qualify one agent reading a pinned repo first, then one agent writing a bounded patch and passing an independent evaluator; only then run two actual overlapping workers and scale to 4/8 based on accepted goodput.
+- Inkling model card warns about repeated reasoning/no-progress, especially debugging. W2-09 must enforce finite step/model/tool/retry/token/deadline limits. Initial pilot: 8 steps, 12 model calls, 20 tool calls, 2 retries, no child spawning, 4096 new tokens/call, 900s total, 120s model/tool timeout, repeated action limit 2 and no-progress window 2. STALLED checkpoints, cancels and pauses; never auto-relaunch same model profile against unchanged hashes. Keep the trained internal three-pass model computation unchanged.
+- Do not download the approximately 29GB candidate checkpoint or create/power on a cloud GPU before full compatibility/pin checks and explicit owner approval for exact provider SKU, displayed price, maximum spend, time window, storage/network and teardown. No silent model/GPU substitution.
 
 Inspect these exact revisions, port only the required files/contracts, and run tests against the parent PR head. Do not merge either stacked PR wholesale or claim their unmerged code exists on main.
 
