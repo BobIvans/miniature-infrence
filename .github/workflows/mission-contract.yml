@@ -1,5 +1,7 @@
 name: mission-contract
 
+# Includes strict validation for golden-data, external-floor and reciprocal partner-consent policies.
+
 on:
   pull_request:
     branches:
