@@ -142,6 +142,18 @@ The Command Center should continue to load the last mission state, Agent Floor, 
 
 Persistent storage, backups, network egress and hosted API may still incur costs; the objective is to stop accelerator charges when the accelerator is destroyed, not to promise zero total platform cost.
 
+
+### Resume the same logical agent run on a replacement instance
+
+Durability is stronger than restoring the browser's last page. After the AMD instance is destroyed or a provider campaign closes, Miniature restores the **same logical mission/task/run** on a new compatible compute attempt from the last verified external checkpoint.
+
+- Persist a `ComputeCheckpointManifest` with TaskSpec hash, logical run ID, attempt/session, last committed step, EventStore cursor, fencing generation, exact model/tokenizer/renderer/quantization/loop profile, backend/runtime/container/config digests, workspace snapshot/base/head, context refs, completed tool-action idempotency IDs and verified artifact hashes.
+- On replacement, verify the checkpoint and workspace hashes, keep mission/task/logical run IDs, create a new attempt/session, increment fencing, rehydrate the pinned model/runtime and resume from the last committed safe point.
+- Completed external tool actions are deduplicated. In-flight non-idempotent operations are not blindly repeated; discard the incomplete generation and re-plan or request review.
+- GPU memory and KV cache are not portable source-of-truth. Discard/recompute by default; restore a KV cache only when the exact backend/runtime/device profile explicitly proves compatibility.
+- Same-vendor replacement is preferred. Cross-vendor resume needs a separately qualified CUDA/ROCm model-runtime profile and a new compatibility receipt; never move a ROCm binary/cache to CUDA as if interchangeable.
+- Automatic re-provision is controlled by an enabled, owner-approved `ComputeFailoverPolicy` with exact allowed SKU/backend profiles, expiration, attempt count, hourly and total extra cost caps. The default is disabled. Browser reload never triggers a GPU launch; only a verified provider-termination event can trigger an already-approved failover policy.
+
 ## 9. Parallel implementation tracks (no global stage barriers)
 
 The mission executes as concurrent workstreams with local gates. A task may start as soon as its own exact dependencies, interface/path reservations, capability grants and budget policy pass. The table is not a serial schedule.
