@@ -484,9 +484,19 @@ def validate_manifest() -> tuple[int, int, int]:
     require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
             and "W2-09" in task_by_id["W4-04"].get("dependencies", []),
             "inference admission and goodput qualification must depend on bounded agent loops")
-    require(any("BLOCKED_UNSUPPORTED_UPSTREAM" in item
-                for item in task_by_id["W4-03"].get("acceptance", [])),
-            "Inkling 2 Mini MI300X vLLM ROCm compatibility must fail closed by default")
+    w4_03_text = "\\n".join(task_by_id["W4-03"].get("acceptance", [])).lower()
+    require("stock upstream vllm rocm remains blocked" in w4_03_text,
+            "stock Inkling 2 Mini ROCm lane must remain explicitly blocked")
+    experimental_candidate = model_policy.get("experimental_mi300x_candidate", {})
+    require(experimental_candidate.get("status")
+            == "EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION",
+            "Seekr MI300X candidate must remain experimental until fully pinned and reproduced")
+    require(experimental_candidate.get("full_runtime_commit_required") is True
+            and experimental_candidate.get("full_model_revision_and_all_file_sha256_required") is True
+            and experimental_candidate.get("independent_reproduction_required") is True
+            and experimental_candidate.get("default_compatibility_resolver_must_stay_blocked_until_qualification") is True
+            and experimental_candidate.get("spend_approval_required_before_model_download_or_gpu_launch") is True,
+            "Seekr candidate must require full source/model pins, independent reproduction and explicit spend approval")
 
     task_spec_schema = json.loads(TASK_SPEC_SCHEMA_PATH.read_text(encoding="utf-8"))
     execution_schema = task_spec_schema.get("properties", {}).get("execution", {})
