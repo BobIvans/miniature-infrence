@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MISSION_DIR = ROOT / "docs" / "mission"
 MANIFEST_PATH = MISSION_DIR / "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
 START_HERE = MISSION_DIR / "START_HERE_SINGLE_PR_SWARM.md"
+DECISION_SCHEMA_PATH = ROOT / "schemas" / "decision_receipt.schema.json"
 
 REQUIRED_TRACE = [
     "AIM", "TOPIC", "IDEA", "FUNCTION", "TASK", "RUN",
@@ -29,6 +30,11 @@ REQUIRED_DOCS = [
     "AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md",
     "CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md",
 ]
+REQUIRED_DECISION_FIELDS = {
+    "schema_version", "decision_id", "mission_id", "decision_type",
+    "subject_ids", "source_ids", "alternatives", "evidence", "verdict",
+    "reviewer", "confidence", "rationale", "created_at", "policy_version",
+}
 
 
 class ValidationError(RuntimeError):
@@ -135,6 +141,27 @@ def validate_manifest() -> tuple[int, int, int]:
     for name in REQUIRED_DOCS:
         require((MISSION_DIR / name).is_file(),
                 f"required mission document is missing: {name}")
+
+    require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
+    try:
+        decision_schema = json.loads(DECISION_SCHEMA_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValidationError(f"invalid DecisionReceipt schema JSON: {exc}") from exc
+    require(
+        decision_schema.get("$schema") == "https://json-schema.org/draft/2020-12/schema",
+        "DecisionReceipt schema must use JSON Schema 2020-12",
+    )
+    require(decision_schema.get("type") == "object",
+            "DecisionReceipt schema must describe an object")
+    require(decision_schema.get("additionalProperties") is False,
+            "DecisionReceipt must reject untyped/private extra fields")
+    require(REQUIRED_DECISION_FIELDS.issubset(set(decision_schema.get("required", []))),
+            "DecisionReceipt schema is missing required evidence fields")
+    decision_properties = decision_schema.get("properties", {})
+    require("rationale" in decision_properties and "evidence" in decision_properties,
+            "DecisionReceipt must store concise rationale and structured evidence")
+    require("chain_of_thought" not in decision_properties,
+            "private model chain-of-thought must not be a DecisionReceipt field")
 
     validate_start_here_links()
     return len(roles), len(waves), len(task_ids)
