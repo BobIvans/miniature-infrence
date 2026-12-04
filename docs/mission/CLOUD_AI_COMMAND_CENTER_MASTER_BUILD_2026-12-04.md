@@ -247,3 +247,12 @@ Do not merge these child/stacked branches by number alone. Refresh branch ancest
 - All production, live, sign and send authority defaults remain disabled.
 
 The first PR around this contract should add executable schemas and tests incrementally, not attempt to claim the entire platform in one merge. Keep the PR Draft until actual cloud-worker and end-to-end evidence exists.
+
+
+## Continuous execution correction
+
+The wave labels below are task groupings and dependency neighborhoods, not global stage barriers. Independent tasks run concurrently as soon as their own interfaces, ownership reservations, safety/capability grants and budget envelopes are ready.
+
+The first raw Inkling 2 Mini GPU baseline and inference optimisation loop is a separate parallel track. It does not wait for two-cloud-worker coding qualification or full Command Center completion; it needs only exact candidate/backend pins, external durable run receipts, supervised process-tree STOP/destroy and explicit owner approval for the specific spend envelope. The one-agent → two-worker sequence measures accepted coding goodput in its own track. The one physical GPU remains exclusively leased during isolated benchmark windows while CPU-side infrastructure, tests, source audits and UI work continue.
+
+See [CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md](CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md). This correction supersedes any reading of Wave 0/1/first-live qualification as a requirement to finish the whole control plane before beginning a bounded raw inference benchmark.
