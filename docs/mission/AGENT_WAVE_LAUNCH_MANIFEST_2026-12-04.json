@@ -1002,13 +1002,42 @@
             "W1-11",
             "W1-10",
             "W1-13",
-            "W1-14",
-            "W2-08"
+            "W1-14"
           ],
           "source_contract_refs": [
             "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:tools/laya_desk/krypton.html",
             "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:tools/laya_desk/krypton.js",
             "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:src/inference_factory/laya/desk.py"
+          ],
+          "paths": [
+            "web/agent_inspector",
+            "src/inference_factory/observation/api/client",
+            "tests/agent_inspector"
+          ],
+          "acceptance": [
+            "Build the core agent inspector over the authenticated Agent Floor API and event stream without requiring the optional Windows Local PC Agent.",
+            "Render real worker cards and details from source-linked Agent Floor events, including task/run/session identity, current truthful liveness, checkpoint, tool activity, patch, test and evaluation receipts.",
+            "Show terminal/log/diff/test panels only for authorized workspace/task references; all fetches enforce tenant ACL and bounded pagination.",
+            "Provide real STOP/pause/status controls only through the authenticated Mission API and separately authorized command endpoints; read-only observer clients cannot mutate tasks.",
+            "An optional device/PC panel may attach after W2-08 is qualified, but its absence or delay cannot block the core cloud-worker inspector or swarm MVP.",
+            "Disconnect/reconnect uses cursor replay and deduplicates event IDs; browser refresh restores mission state from the canonical durable API, not component memory."
+          ],
+          "required_artifacts": [
+            "agent_inspector_mvp",
+            "agent_card_event_binding_tests",
+            "patch_diff_test_panels",
+            "cursor_reconnect_ui_receipt"
+          ],
+          "interfaces": [
+            "agent-inspector.v1",
+            "agent-card.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No dependency on local PC pairing for cloud worker observation",
+            "No fabricated agent state",
+            "No second event store or task registry"
           ]
         },
         {
