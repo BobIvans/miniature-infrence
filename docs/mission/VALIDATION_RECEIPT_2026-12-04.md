@@ -282,3 +282,24 @@ The updated contract validator now requires the Eye telemetry/context relay docu
 This revision validates the static mission contracts for Postgres/object-store/queue separation, continuous visible conversation thread and internal segment manifests, multilingual source preservation, lazy 1,000+ logical-agent admission, shared web egress policy, residential-IP denial, per-host quotas and separate flashloan RPC budget.
 
 **Scope limit:** this is mission/schema/static validation plus existing unit-test suites. It does not deploy the hosted UI, Postgres/R2 adapters, automatic conversation segment runtime, code-server, Web Egress Broker, cloud browser pool, GitHub App outbox, or 1,000-agent runtime. No GPU or provider spend has been authorized. PR remains Draft and unmerged.
+
+
+## Self-optimization, adaptive egress, Telegram mirror and format registry contract validation
+
+- GitHub Actions run [#47413711481 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47413711481)
+- Exact validated PR head: `bfac8dac06413322ea450d573fbb0e9ce23ed05e`
+- Mission JSON, ownership, DAG references, policy checks, local docs links and strict schema contract checks: PASS.
+- Patch whitespace: PASS.
+- Agent Floor and iteration-handoff tests: PASS.
+- DeliveryGuard tests: PASS.
+- Deterministic next-action priority tests: PASS.
+- Node-local RAM allocator tests: PASS.
+
+New validated contracts include:
+- W2-20 event-driven Platform Self-Optimization Council with ResourceFrictionEvents and matched OptimizationProposals; M1-009 observes/proposes, M1-008 independently evaluates, M1-000 integrates.
+- W3-07 adaptive host+API-route quotas, not a universal one-request cap; same-session human CAPTCHA checkpoint, Retry-After/backoff and no route switching after access refusal.
+- W3-09 optional encrypted Telegram private-channel mirror; Telegram is secondary only, with current Bot API upload/download bounds represented in policy.
+- W5-04 versioned data-format registry, immutable original bytes, safe unknown-format quarantine and parser sandbox.
+- W6-15/W6-17 customer-authorized egress QA scope and independent legal/security/abuse gate; no proxy-bypass marketplace or clean-IP guarantee.
+
+**Scope limit:** this is mission/schema/static validation plus existing unit-test suites. It does not deploy the optimization runtime, Telegram bot, storage adapters, full format parser fleet, adaptive browser gateway, residential-egress marketplace or live swarm. No paid egress/GPU/provider service has been activated.
