@@ -19,7 +19,9 @@ LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_reques
 LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
 LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request_v2.schema.json"
 LOCAL_PC_CAPABILITY_GRANT_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant_v2.schema.json"
-USER_CONTRIBUTION_CONSENT_SCHEMA_PATH = ROOT / "schemas" / "user_contribution_consent.schema.json"
+PARTICIPATION_CONSENT_SCHEMA_PATH = ROOT / "schemas" / "participation_consent.schema.json"
+EVALUATION_POLICY_SCHEMA_PATH = ROOT / "schemas" / "evaluation_policy.schema.json"
+ACCELERATOR_BACKEND_PROFILE_SCHEMA_PATH = ROOT / "schemas" / "accelerator_backend_profile.schema.json"
 RESOURCE_CONTRIBUTION_OFFER_SCHEMA_PATH = ROOT / "schemas" / "resource_contribution_offer.schema.json"
 INTENT_RECONCILIATION_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "intent_reconciliation_receipt.schema.json"
 PROVIDER_ROUTE_POLICY_SCHEMA_PATH = ROOT / "schemas" / "provider_route_policy.schema.json"
@@ -51,6 +53,7 @@ REQUIRED_DOCS = [
     "HISTORICAL_INTENT_GAP_AUDIT_2026-12-04.md",
     "PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md",
     "DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md",
+    "EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -90,7 +93,9 @@ def validate_manifest() -> tuple[int, int, int]:
         "canonical_branch", "language", "source_repositories", "entrypoint",
         "launch_defaults", "trigger_policy", "concurrent_edit_policy",
         "task_dispatch_policy", "local_pc_execution_policy", "inference_provider_policy",
-        "user_contribution_policy", "trace_chain", "roles", "waves",
+        "user_contribution_policy", "evaluation_policy", "architecture_review_policy",
+        "durability_policy", "editor_runtime_policy", "accelerator_backend_policy",
+        "execution_stages", "trace_chain", "roles", "waves",
         "priority_bands", "acceptance", "model_launch_policy",
     }
     missing = required_top - set(manifest)
@@ -531,11 +536,24 @@ def validate_manifest() -> tuple[int, int, int]:
             "max_actions", "expires_at", "policy_version", "risk_acknowledged",
             "administrator_privileges_allowed",
         }, "LocalPcCapabilityGrantV2"),
-        (USER_CONTRIBUTION_CONSENT_SCHEMA_PATH, {
-            "schema_version", "consent_id", "subject_id", "tenant_id", "purpose", "decision",
-            "scope", "notice_version", "notice_sha256", "affirmative_action", "granted_at",
-            "policy_version", "data_categories", "recipient_classes", "retention", "withdrawal",
-        }, "UserContributionConsent"),
+        (PARTICIPATION_CONSENT_SCHEMA_PATH, {
+            "schema_version", "consent_id", "tenant_id", "subject_id", "actor_id", "schedule",
+            "purpose", "data_categories", "recipient_scopes", "state", "affirmative_action",
+            "agreement_version", "policy_version", "granted_at", "withdrawal",
+        }, "ParticipationConsent"),
+        (EVALUATION_POLICY_SCHEMA_PATH, {
+            "schema_version", "deterministic_checks_required", "evaluator_is_process_not_model",
+            "second_llm_required", "independent_llm_review", "llm_unavailable_state",
+            "llm_unavailable_blocks_worker_continuation", "evaluator_cannot_write_worker_worktree",
+            "evaluator_must_use_clean_snapshot_and_immutable_patch_bundle", "required_verdicts",
+            "high_consequence_human_approval_required",
+        }, "EvaluationPolicy"),
+        (ACCELERATOR_BACKEND_PROFILE_SCHEMA_PATH, {
+            "schema_version", "backend_id", "vendor", "device_model", "architecture",
+            "physical_gpu_count", "driver_version", "runtime_name", "runtime_version",
+            "framework_name", "framework_version", "kernel_profile", "model_compatibility_verdict",
+            "runtime_image_digest", "source_sha256", "qualification_state",
+        }, "AcceleratorBackendProfile"),
         (RESOURCE_CONTRIBUTION_OFFER_SCHEMA_PATH, {
             "schema_version", "offer_id", "subject_id", "device_id", "state", "resource_types",
             "limits", "allowed_workload_classes", "schedule", "network_policy", "compensation",
@@ -587,8 +605,8 @@ def validate_manifest() -> tuple[int, int, int]:
 
     require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
             "Mission API/device dispatch must wait for immutable TaskSpec compilation")
-    require("W2-08" in task_by_id["W2-05"].get("dependencies", []),
-            "Agent Inspector must include the canonical Local PC Agent integration")
+    require("W2-08" not in task_by_id["W2-05"].get("dependencies", []),
+            "core cloud Agent Inspector must not wait for optional Local PC Agent qualification")
     require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
             "remote browser integration must reuse the canonical Miniature PC Agent")
     require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
@@ -746,12 +764,15 @@ def validate_manifest() -> tuple[int, int, int]:
             "W2-10 must wait for import, retrieval, repo/function graph and outcome evidence")
     require(set(provider_task.get("dependencies", [])) >= {"W4-01", "W2-09", "W0-06"},
             "W4-06 must depend on inference admission, finite outer loops and security audit")
-    require(set(consent_task.get("dependencies", [])) >= {"W1-02", "W2-02", "W0-06"},
-            "W6-04 must depend on durable storage, source import and independent security review")
-    require(set(resources_task.get("dependencies", [])) >= {"W6-04", "W4-01", "W2-08", "W1-09"},
-            "W6-05 must depend on consent, inference registry, local agent and durable events")
-    require(set(training_task.get("dependencies", [])) >= {"W6-04", "W2-02", "W5-02"},
-            "W6-06 must depend on consent, source import and media ingestion")
+    require(set(consent_task.get("dependencies", [])) >= {"W1-15", "W1-04", "W2-05"},
+            "W6-04 consent settings UI must consume the canonical W1-15 registry")
+    require("schemas/participation_consent.schema.json" not in consent_task.get("paths", [])
+            and "src/inference_factory/consent" not in consent_task.get("paths", []),
+            "W6-04 must not create a duplicate consent schema, registry or service")
+    require(set(resources_task.get("dependencies", [])) >= {"W1-15", "W4-01", "W2-08", "W1-09"},
+            "W6-05 must depend on the canonical consent registry, inference registry, local agent and events")
+    require(set(training_task.get("dependencies", [])) >= {"W1-15", "W2-02", "W5-02"},
+            "W6-06 must depend on the canonical consent registry, source import and media ingestion")
     require(any("training consent" in item.lower() and "experimental" in item.lower()
                 for item in provider_task.get("acceptance", [])),
             "provider routing must separate experimental inference from training consent")
@@ -772,6 +793,95 @@ def validate_manifest() -> tuple[int, int, int]:
             and profile_policy.get("extension_requires_checkpoint_and_user_approval") is True
             and profile_policy.get("novelty_or_complexity_alone_must_not_block") is True,
             "finite task-aware profiles and user-approved extension must be explicit")
+
+ 
+    evaluation_policy = manifest["evaluation_policy"]
+    require(evaluation_policy.get("deterministic_checks_required") is True
+            and evaluation_policy.get("evaluator_is_process_not_model") is True
+            and evaluation_policy.get("second_llm_required") is False
+            and evaluation_policy.get("independent_llm_review") == "OPTIONAL"
+            and evaluation_policy.get("llm_unavailable_blocks_worker_continuation") is False
+            and evaluation_policy.get("evaluator_cannot_write_worker_worktree") is True
+            and evaluation_policy.get("evaluator_must_use_clean_snapshot_and_immutable_patch_bundle") is True
+            and evaluation_policy.get("agent_is_not_disqualified_only_because_another_llm_is_unavailable") is True,
+            "evaluation must be deterministic-first and must not require a second LLM")
+    require("LLM_REVIEW_SKIPPED_UNAVAILABLE" in evaluation_policy.get("llm_unavailable_state", ""),
+            "optional LLM reviewer unavailability must have a distinct non-failing state")
+
+    architecture_policy = manifest["architecture_review_policy"]
+    require(architecture_policy.get("type2_review_required_for_architecture_and_high_impact_changes") is True
+            and architecture_policy.get("second_llm_required") is False
+            and architecture_policy.get("optional_cross_model_challenge") is True,
+            "Type-2 architecture review must not require a second LLM")
+    require(architecture_policy.get("no_hidden_chain_of_thought_storage") is True,
+            "architecture review may persist evidence and short rationale, not hidden chain-of-thought")
+
+    durability = manifest["durability_policy"]
+    require(durability.get("control_plane_independent_of_compute_instances") is True
+            and durability.get("browser_tab_is_source_of_truth") is False
+            and durability.get("gpu_instance_is_ephemeral_worker") is True
+            and durability.get("persistent_state_outlives_gpu_instance") is True
+            and durability.get("tab_restore_uses_authenticated_snapshot_and_cursor_replay") is True
+            and durability.get("no_automatic_gpu_reprovision_on_tab_reload") is True,
+            "Tab state must survive GPU instance destruction via external durable storage")
+    require(set(durability.get("teardown_sequence", [])) >= {
+        "FLUSH_EVENT_OUTBOX", "UPLOAD_CHECKPOINTS_AND_ARTIFACTS",
+        "VERIFY_OBJECT_HASHES_AND_ACL", "TERMINATE_INSTANCE", "VERIFY_DESTROY_AND_BILLING_STATE"
+    }, "GPU teardown must flush and verify durable state before destroy")
+
+    editor_policy = manifest["editor_runtime_policy"]
+    require(editor_policy.get("first_tab_editor") == "EMBEDDED_MONACO_PLUS_WORKSPACE_API"
+            and editor_policy.get("no_full_vscode_fork_required_for_first_mvp") is True
+            and editor_policy.get("no_agent_control_authority_from_editor") is True,
+            "first workbench must be a small editor over the authenticated workspace API")
+
+    accelerator_policy = manifest["accelerator_backend_policy"]
+    for key in ("one_physical_gpu_per_initial_qualification",
+                "backend_selected_from_hardware_fingerprint",
+                "backend_builds_and_kernels_pinned_separately",
+                "common_inference_api_does_not_claim_universal_kernel_compatibility",
+                "hip_and_hipify_are_porting_tools_not_drop_in_cuda_replacement",
+                "silent_model_or_gpu_substitution"):
+        expected = False if key == "silent_model_or_gpu_substitution" else True
+        require(accelerator_policy.get(key) is expected,
+                f"accelerator portability policy requires {key}")
+
+    stages = manifest["execution_stages"]
+    require([stage.get("order") for stage in stages] == list(range(len(stages))),
+            "execution stages must be contiguous and ordered")
+    required_stages = {"STAGE_0_TYPE2_ARCHITECTURE_AND_AUDIT",
+                       "STAGE_1_OBSERVABLE_COMMAND_TAB_MVP",
+                       "STAGE_2_ONE_AGENT_THEN_TWO_WORKER_SWARM",
+                       "STAGE_3_SINGLE_GPU_INFERENCE_QUALIFICATION",
+                       "STAGE_4_FULL_WORKBENCH_AND_ECOSYSTEM_TAB"}
+    require(required_stages.issubset({stage.get("id") for stage in stages}),
+            "mission must define architecture → observable MVP → swarm → GPU → full Tab stages")
+
+    task_checks = {
+        "W0-07": {"W0-01", "W0-02", "W0-03", "W0-04", "W0-05", "W0-06"},
+        "W1-16": {"W1-02", "W1-09", "W1-10", "W1-11", "W1-13"},
+        "W2-11": {"W1-05", "W1-14", "W2-01"},
+        "W4-07": {"W0-04", "W0-06", "W4-01"},
+    }
+    for task_id, dependencies in task_checks.items():
+        new_task = task_by_id.get(task_id)
+        require(new_task is not None, f"required architecture/qualification task missing: {task_id}")
+        require(set(new_task.get("dependencies", [])) >= dependencies,
+                f"{task_id} has incomplete dependency closure")
+        require(bool(new_task.get("paths")) and bool(new_task.get("acceptance")),
+                f"{task_id} must have owned paths and measurable acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(new_task.get(field)), f"{task_id} must declare {field}")
+    require("W2-11" in task_by_id["W2-06"].get("dependencies", [])
+            and any("no second LLM" in item.lower() for item in task_by_id["W2-06"].get("acceptance", [])),
+            "two-worker swarm qualification must run without a second LLM")
+    require("W2-11" in task_by_id["W2-07"].get("dependencies", []),
+            "Outcome runtime must consume the deterministic-first evaluation plane")
+    require("W2-08" not in task_by_id["W2-05"].get("dependencies", []),
+            "Agent Floor/Inspector MVP must not depend on optional local PC pairing")
+    require("W1-16" in task_by_id["W4-02"].get("dependencies", [])
+            and "W4-07" in task_by_id["W4-02"].get("dependencies", []),
+            "GPU lifecycle must depend on durable instance-loss recovery and backend qualification")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
