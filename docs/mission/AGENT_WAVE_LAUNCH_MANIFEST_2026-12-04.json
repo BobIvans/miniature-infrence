@@ -27,7 +27,7 @@
       "repo": "BobIvans/scaling-chrome-extensions",
       "base": "main",
       "sha": "2bda32d0b3b51ceb98db09fb1591100a843fabff",
-      "role": "optional browser/desktop connector only"
+      "role": "optional browser extension, legacy desktop/capture adapters and existing source Library; not required for Miniature-native direct PC control"
     }
   },
   "entrypoint": {
@@ -130,7 +130,7 @@
       "id": "M1-004",
       "role": "Browser / Device Connector",
       "type": "implementation",
-      "scope": "Cloud browser; optional permissioned personal-PC connector"
+      "scope": "Miniature-owned direct local PC Agent and cloud browser; optional permissioned device pairing. Scaling Chrome Extensions remains an optional adapter, never a hard dependency."
     },
     {
       "id": "M1-005",
@@ -178,7 +178,7 @@
         {
           "id": "W0-03",
           "owner": "M1-004",
-          "scope": "Audit SCE optional browser/device adapter boundaries and qualifications.",
+          "scope": "Audit the existing Scaling Chrome Extensions browser extension, optional legacy desktop connector and Library/capture adapters at exact SHA. Record reusable functions and evidence. This audit is not a prerequisite for Miniature's native Local PC Agent or the first hosted Command Center.",
           "dependencies": []
         },
         {
@@ -218,7 +218,6 @@
           "dependencies": [
             "W0-01",
             "W0-02",
-            "W0-03",
             "W0-04",
             "W0-05",
             "W0-06",
@@ -246,7 +245,7 @@
         {
           "id": "W1-03",
           "owner": "M1-003",
-          "scope": "Context capsule schema and exact-source retrieval API; enforce source/tenant ACL.",
+          "scope": "Implement the versioned context capsule schema and exact-source retrieval API for sources already registered in canonical Miniature/Studious owners. Keep the Scaling Chrome Extensions Library adapter optional and separately qualified.",
           "paths": [
             "context/capsule",
             "context/retrieval",
@@ -255,7 +254,6 @@
           "dependencies": [
             "W0-01",
             "W0-02",
-            "W0-03",
             "W0-04",
             "W0-05",
             "W0-06"
@@ -272,7 +270,6 @@
           "dependencies": [
             "W0-01",
             "W0-02",
-            "W0-03",
             "W0-04",
             "W0-05",
             "W0-06"
@@ -804,6 +801,66 @@
             "No confidence-based privilege escalation",
             "No destructive or spend-bearing action without explicit authorization"
           ]
+        },
+        {
+          "id": "W2-08",
+          "owner": "M1-004",
+          "scope": "Build a standalone Miniature Local PC Agent for Windows without a Chrome extension or Scaling Chrome Extensions runtime dependency. Receive bounded user-authorised commands through the existing authenticated Mission API and TaskSpec gate; pair through an authenticated outbound session; use Playwright/CDP for an explicitly authorised browser target and Windows UI Automation for accessible desktop controls. Keep browser, desktop input and capture permissions separate.",
+          "paths": [
+            "src/inference_factory/local_pc",
+            "tests/local_pc",
+            "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-01",
+            "W1-04",
+            "W1-09",
+            "W1-10",
+            "W1-11",
+            "W1-12"
+          ],
+          "acceptance": [
+            "The direct control path runs from Miniature-owned code and has no import, runtime, release or authentication dependency on Scaling Chrome Extensions or a Chrome extension.",
+            "Pairing is user-initiated, one-time, replay-resistant and revocable; the local agent uses authenticated outbound TLS and opens no unauthenticated localhost listener.",
+            "Every device command is bound to mission/task/run/session/device identity, TaskSpec hash, lease/fencing generation when applicable, idempotency key, explicit target and an unexpired capability grant.",
+            "Browser automation uses Playwright/CDP only for the selected authorised Chromium target. Chrome 136+ default-profile remote-debugging restrictions are respected; use the built-in explicit permission flow where supported or a separate non-default profile. Never copy cookies or silently attach to the default profile.",
+            "Windows desktop automation uses UI Automation and named accessible controls first; raw mouse/keyboard/coordinate input is a separate capability requiring an explicit grant and an unlocked interactive desktop.",
+            "The agent runs without administrator privileges by default, does not bypass UAC/secure desktop and does not provide arbitrary shell, unrestricted file access or arbitrary process launch.",
+            "Screen, microphone and camera capture remain disabled unless separate visible grants are active; no background keystroke/input recording is allowed.",
+            "A visible pause/revoke/STOP path rejects future commands, terminates the current action process tree and records confirmed termination in the canonical EventStore.",
+            "Conflicting foreground writes serialize per device/window; human takeover yields safely without collecting raw user input.",
+            "Windows integration tests qualify a controlled test app and isolated browser profile. A real device receipt records OS/Chrome/agent SHAs, granted capabilities and unsupported surfaces; mocks are not a device qualification."
+          ],
+          "required_artifacts": [
+            "local_device_pairing_contract",
+            "browser_cdp_adapter_receipt",
+            "windows_uia_adapter_receipt",
+            "device_capability_gate_tests",
+            "local_pc_stop_and_revoke_receipt",
+            "windows_device_qualification_receipt"
+          ],
+          "interfaces": [
+            "local-device-pairing.v1",
+            "local-device-command.v1",
+            "local-pc-capability-grant.v1",
+            "local-pc-stop.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No Scaling Chrome Extensions or browser-extension dependency",
+            "No unrestricted host shell, administrator rights or privilege escalation",
+            "No default-profile cookie copying or hidden browser attachment",
+            "No hidden screen/audio/video/keystroke capture",
+            "No financial signing, payment execution or transaction sending",
+            "No second scheduler, EventStore, Library or task registry"
+          ],
+          "source_contract_refs": [
+            "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
+            "https://developer.chrome.com/blog/remote-debugging-port",
+            "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview",
+            "https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp"
+          ]
         }
       ]
     },
@@ -815,7 +872,7 @@
         {
           "id": "W3-01",
           "owner": "M1-004",
-          "scope": "Cloud remote browser and permissioned optional personal-PC connector.",
+          "scope": "Qualify the hosted cloud browser and any optional Scaling Chrome Extensions adapter that passes exact-SHA and security review. This is separate from the Miniature-native Local PC Agent; it is not a prerequisite for direct Windows PC control or the first usable hosted tab.",
           "dependencies": [
             "W2-01",
             "W2-05"
@@ -1089,6 +1146,15 @@
       "high_consequence_requires_human_approval",
       "decision_receipts_append_only_with_supersession",
       "artifact_only_outcome_creates_no_fake_decision"
+    ],
+    "optional_local_pc_control": [
+      "direct_windows_local_pc_agent",
+      "authenticated_outbound_device_pairing",
+      "browser_cdp_without_extension",
+      "windows_uia_named_control_invocation",
+      "separate_desktop_input_grant",
+      "visible_stop_and_revocation",
+      "no_scaling_runtime_dependency"
     ]
   },
   "task_dispatch_policy": {
@@ -1103,5 +1169,21 @@
     "incomplete_spec_action": "BLOCKED_SPEC_INCOMPLETE",
     "agents_may_infer_missing_fields": false,
     "auto_dispatch": false
+  },
+  "local_pc_execution_policy": {
+    "direct_local_agent_in_miniature": true,
+    "scaling_chrome_extensions_required": false,
+    "browser_extension_required": false,
+    "first_host": "windows",
+    "browser_driver": "Playwright CDP with explicit Chrome remote-debugging consent or isolated non-default browser profile",
+    "desktop_driver": "Windows UI Automation first; separately granted interactive input fallback",
+    "device_transport": "authenticated outbound TLS session",
+    "localhost_listener_exposed": false,
+    "default_chrome_profile_remote_debugging_port_allowed": false,
+    "copied_browser_cookies_allowed": false,
+    "device_pairing_required": true,
+    "short_lived_scoped_capability_grant_required": true,
+    "visible_session_and_stop_required": true,
+    "screen_microphone_camera_capture_default": false
   }
 }
