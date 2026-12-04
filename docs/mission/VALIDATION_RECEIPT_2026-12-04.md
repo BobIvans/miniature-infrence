@@ -43,3 +43,22 @@ A real worker qualification receipt must include live run IDs, worker heartbeats
 The first run (#47350282371) failed because the general-purpose `git diff --check` treated intentional Markdown hard-break trailing spaces and blank lines at EOF as errors. No manifest or schema failure was reached in that run. The workflow was narrowed to whitespace-check only executable workflow/script/schema paths; Markdown is checked structurally by the mission validator. The resulting run #47350650516 passed.
 
 Future validation must be re-run against the exact PR head after each material change. This receipt is not a permanent guarantee for later revisions.
+
+
+## Updated receipt — 2026-12-04
+
+**Validated PR head:** 7374ca6470888a9219cc4e87f99ee7c57a3dd4c6  
+**GitHub Actions run:** [#47354179697](https://github.com/BobIvans/miniature-infrence/actions/runs/47354179697)  
+**Result:** SUCCESS
+
+Additional contract checks in this run:
+- All 32 task IDs resolve to valid owners and dependencies.
+- Dependency graph is acyclic.
+- No task depends on a task in a later wave.
+- Required atomic claim, interface/path lease, monotonic fencing, transactional projection, checkpoint and parallel qualification flags are present.
+- The new code-level gap audit is linked from START_HERE and included in required documents.
+- Local links in START_HERE resolve.
+
+The immediately preceding run #47354003692 failed because the validator treated first_parallel_qualification as an object, while the actual manifest defines it as a list. The validator was corrected to check list membership; run #47354179697 then passed.
+
+This remains static mission-contract CI. It does not execute AgentScheduler/EventStore concurrency tests, start worker processes, qualify OS/container isolation, launch a hosted UI, or prove two real overlapping workers.
