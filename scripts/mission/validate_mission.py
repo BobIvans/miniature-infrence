@@ -15,6 +15,9 @@ MANIFEST_PATH = MISSION_DIR / "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
 START_HERE = MISSION_DIR / "START_HERE_SINGLE_PR_SWARM.md"
 DECISION_SCHEMA_PATH = ROOT / "schemas" / "decision_receipt.schema.json"
 ARTIFACT_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "artifact_receipt.schema.json"
+LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request.schema.json"
+LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
+AGENT_LOOP_POLICY_SCHEMA_PATH = ROOT / "schemas" / "agent_loop_policy.schema.json"
 TASK_SPEC_SCHEMA_PATH = ROOT / "schemas" / "task_spec.schema.json"
 EVENT_ENVELOPE_SCHEMA_PATH = ROOT / "schemas" / "agent_event_envelope.schema.json"
 
@@ -35,6 +38,7 @@ REQUIRED_DOCS = [
     "ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md",
     "AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md",
     "DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
+    "INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -74,7 +78,7 @@ def validate_manifest() -> tuple[int, int, int]:
         "canonical_branch", "language", "source_repositories", "entrypoint",
         "launch_defaults", "trigger_policy", "concurrent_edit_policy",
         "task_dispatch_policy", "local_pc_execution_policy", "trace_chain", "roles", "waves",
-        "priority_bands", "acceptance",
+        "priority_bands", "acceptance", "model_launch_policy",
     }
     missing = required_top - set(manifest)
     require(not missing, f"manifest missing top-level keys: {sorted(missing)}")
@@ -325,6 +329,27 @@ def validate_manifest() -> tuple[int, int, int]:
     require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
             "mission command dispatch must depend on validated TaskSpec compiler")
 
+    model_policy = manifest["model_launch_policy"]
+    require(model_policy.get("requested_model_id") == "thinkingmachines/Inkling-2-Mini",
+            "requested model must be exact Inkling 2 Mini checkpoint")
+    require(model_policy.get("accelerator_target") == "AMD Instinct MI300X"
+            and model_policy.get("architecture_target") == "gfx942",
+            "active Inkling launch target must remain one MI300X/gfx942")
+    require(model_policy.get("current_compatibility_status") == "BLOCKED_PLATFORM_COMPATIBILITY",
+            "Inkling 2 Mini on MI300X must remain blocked until a pinned supported runtime is proven")
+    require(model_policy.get("auto_gpu_provision") is False
+            and model_policy.get("allow_cloud_launch_before_explicit_owner_spend_approval") is False
+            and model_policy.get("allow_weight_download_before_compatibility_and_approval") is False,
+            "model download and GPU launch must stay approval-gated")
+    require(model_policy.get("internal_model_loop_passes") == 3
+            and model_policy.get("internal_model_loop_may_be_modified") is False,
+            "Inkling internal three-pass architecture must not be modified by the agent loop governor")
+    require(model_policy.get("loop_policy_schema") == "schemas/agent_loop_policy.schema.json",
+            "Inkling runtime must reference the bounded outer agent loop policy")
+    require("model_internal_loop_not_confused_with_agent_loop" in
+            manifest["acceptance"].get("first_parallel_qualification", []),
+            "qualification must distinguish model architecture passes from outer agent loops")
+
     decision_runtime = manifest["acceptance"].get("decision_runtime_requires", [])
     require(isinstance(decision_runtime, list), "decision_runtime_requires must be a list")
     for key in (
@@ -381,6 +406,24 @@ def validate_manifest() -> tuple[int, int, int]:
             "media_type", "content_sha256", "byte_length", "storage", "created_at",
             "created_by", "source_ids", "access", "retention_policy", "integrity",
         }, "ArtifactReceipt"),
+        (LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH, {
+            "schema_version", "request_id", "mission_id", "task_id", "run_id", "session_id",
+            "device_id", "task_spec_sha256", "requested_at", "expires_at", "capability",
+            "target", "action_preview", "idempotency_key", "request_sha256",
+        }, "LocalPcAccessRequest"),
+        (LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH, {
+            "schema_version", "grant_id", "request_id", "request_sha256", "task_spec_sha256",
+            "mission_id", "task_id", "run_id", "session_id", "device_id", "approved_by",
+            "approved_at", "scope", "capabilities", "target_ids", "max_actions", "expires_at",
+            "policy_version",
+        }, "LocalPcCapabilityGrant"),
+        (AGENT_LOOP_POLICY_SCHEMA_PATH, {
+            "schema_version", "max_agent_steps", "max_model_calls", "max_tool_calls",
+            "max_retries", "max_child_tasks", "max_recursion_depth", "max_wall_seconds",
+            "max_new_tokens_per_call", "model_request_timeout_seconds", "tool_timeout_seconds",
+            "repeated_action_limit", "no_progress_window", "retry_only_idempotent_tools",
+            "pause_on_stagnation", "propagate_stop", "on_limit",
+        }, "AgentLoopPolicy"),
         (TASK_SPEC_SCHEMA_PATH, {
             "schema_version", "mission_id", "task_id", "owner_role_id", "objective",
             "base", "dependencies", "context", "ownership", "execution", "budget",
@@ -402,6 +445,14 @@ def validate_manifest() -> tuple[int, int, int]:
                 f"{label} must be a closed object schema")
         require(required_fields.issubset(set(schema.get("required", []))),
                 f"{label} schema is missing required fields")
+
+    task_spec_schema = json.loads(TASK_SPEC_SCHEMA_PATH.read_text(encoding="utf-8"))
+    execution_schema = task_spec_schema.get("properties", {}).get("execution", {})
+    require("loop_policy" in execution_schema.get("required", []),
+            "every dispatched TaskSpec must require finite execution.loop_policy")
+    require(execution_schema.get("properties", {}).get("loop_policy", {}).get("$ref")
+            == "agent_loop_policy.schema.json",
+            "TaskSpec execution.loop_policy must resolve to the canonical AgentLoopPolicy schema")
 
     decision_task = task_by_id.get("W2-07")
     require(decision_task is not None, "W2-07 Artifact/Decision outcome runtime task is required")
