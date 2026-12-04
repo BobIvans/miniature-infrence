@@ -103,3 +103,11 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W3-10** compares BB, Cloudroom Core, BB+Cloudroom and Miniature-native Monaco/process/ACP against the same CPU-only synthetic tasks. It tests session mapping, security, STOP, persistence, cost, resource use and accepted coding goodput.
 - Miniature keeps Mission DAG, TaskSpec, leases/fencing, permissions, budgets, source memory, STOP, evaluator and integration writer. No BB/Cloudroom adoption before a hash-pinned independent DecisionReceipt.
 - Never expose BB unauthenticated remote dev API or Cloudroom Core through public Funnel/open ports.
+
+
+## Golden data, interactive external floors and partner discovery
+
+- [GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md](GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md) — end-to-end aim identification and evidence iteration; independent golden-data quality and rights gates; Internet/app/AI/coding/ChatGPT floor adapters; opt-in collaboration capsules; sender-approved one-page partner pitches; double opt-in, private decline, revoke and funded-credit rules.
+- **W3-11** specifies the shared external-app and AI floor event contract. **W6-18** owns golden-data selection and adjudication. **W6-19** owns the opt-in partner discovery and pitch workflow. **W6-20** is the independent privacy/fairness/security/economics launch gate.
+- Partner discovery is `NOT_ENABLED`; only owner-approved collaboration capsules are eligible. A decline leaves all unshared content private. The already-delivered pitch cannot be guaranteed erased from recipient copies. A 50% discount is only an illustrative target, never a promise.
+- Golden-data quality never grants data-use or model-training rights. The existing source-to-dataset eligibility gate remains mandatory.
