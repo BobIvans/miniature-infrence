@@ -29,6 +29,7 @@ REQUIRED_DOCS = [
     "MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md",
     "AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md",
     "CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md",
+    "ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -95,18 +96,53 @@ def validate_manifest() -> tuple[int, int, int]:
     unique_ids(bands, "id", "priority bands")
 
     task_records: list[dict] = []
-    for wave in waves:
+    task_wave_index: dict[str, int] = {}
+    for wave_index, wave in enumerate(waves):
         require(isinstance(wave.get("tasks"), list) and wave["tasks"],
                 f"wave {wave.get('id')} has no tasks")
         task_records.extend(wave["tasks"])
 
     task_ids = unique_ids(task_records, "id", "tasks")
+    task_wave_index = {
+        task["id"]: wave_index
+        for wave_index, wave in enumerate(waves)
+        for task in wave["tasks"]
+    }
+    dependency_graph: dict[str, list[str]] = {}
     for task in task_records:
+        task_id = task["id"]
         require(task.get("owner") in role_ids,
-                f"task {task.get('id')} has unknown owner {task.get('owner')}")
-        for dependency in task.get("dependencies", []):
+                f"task {task_id} has unknown owner {task.get('owner')}")
+        dependencies = task.get("dependencies", [])
+        require(isinstance(dependencies, list),
+                f"task {task_id}: dependencies must be a list")
+        require(len(dependencies) == len(set(dependencies)),
+                f"task {task_id}: duplicate dependencies")
+        dependency_graph[task_id] = dependencies
+        for dependency in dependencies:
             require(dependency in task_ids,
-                    f"task {task.get('id')} has unknown dependency {dependency}")
+                    f"task {task_id} has unknown dependency {dependency}")
+            require(
+                task_wave_index[dependency] <= task_wave_index[task_id],
+                f"task {task_id} depends on later-wave task {dependency}",
+            )
+
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit_task(task_id: str) -> None:
+        if task_id in visiting:
+            raise ValidationError(f"task dependency cycle detected at {task_id}")
+        if task_id in visited:
+            return
+        visiting.add(task_id)
+        for dependency in dependency_graph[task_id]:
+            visit_task(dependency)
+        visiting.remove(task_id)
+        visited.add(task_id)
+
+    for task_id in task_ids:
+        visit_task(task_id)
 
     require(manifest["trace_chain"] == REQUIRED_TRACE,
             "trace_chain must preserve the complete aim-to-decision evidence path")
@@ -120,6 +156,12 @@ def validate_manifest() -> tuple[int, int, int]:
             "each coding task needs an isolated workspace")
     require(concurrency.get("exclusive_path_lease") is True,
             "exclusive path/interface leases are required")
+    require(concurrency.get("exclusive_interface_lease") is True,
+            "shared schema/API interface leases are required")
+    require(concurrency.get("monotonic_fencing_tokens") is True,
+            "monotonic fencing tokens are required")
+    require(concurrency.get("atomic_claim_transaction") is True,
+            "task/path/interface claim acquisition must be atomic")
     require(concurrency.get("workers_push_to_parent_branch") is False,
             "workers must not write directly to the parent PR branch")
     require(concurrency.get("single_integration_writer") is True,
