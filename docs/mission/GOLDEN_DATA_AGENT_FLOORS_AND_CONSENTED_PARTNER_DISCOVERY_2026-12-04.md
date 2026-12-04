@@ -158,13 +158,13 @@ Generate a standard `PartnerOpportunityBrief` from the sender's own selected Col
 
 Suggested sections: (1) Aim and problem; (2) why this match, limited to shareable fields; (3) verified sender-approved evidence; (4) smallest bounded joint pilot, success metric and rollback; (5) proposed roles, not commitments; (6) required tools/floors; (7) measured resource/cost model; (8) risks, IP, data access and unresolved assumptions; and (9) the exact ask and what happens after acceptance or decline.
 
-The sender must preview/edit and approve the exact brief and recipient before it is sent. The recipient receives only this brief and its selected attachments, not the sender's Library or private context. Do not include inferred facts about the recipient or reveal private match signals.
+The sender must preview/edit and approve the exact brief and recipient before it is sent. The recipient receives only this brief and its selected attachments, not the sender's Library or private context. Do not include inferred facts about the recipient or reveal private match signals. Either party may prepare its own reciprocal pitch using the same universal one-page format, but the second party must independently preview and approve its exact content and destination before delivery. Neither person's pitch is generated from or allowed to expose the other's private Library. The interface lets both parties listen/read the two approved pitches side by side, with each fact linked only to the source that its owner selected.
 
 ### 4.4 Double opt-in and explicit share transition
 
 Recommended state machine:
 
-`PRIVATE → DISCOVERY_OPTED_IN → CAPSULE_APPROVED → CANDIDATE_MATCHED → PITCH_DRAFT → SENDER_APPROVED → PITCH_SENT → (DECLINED_PRIVATE | EXPIRED_PRIVATE | MUTUAL_ACCEPTED) → PER_SCOPE_SHARE_APPROVAL → COLLABORATION_ROOM_ACTIVE → CLOSED_OR_REVOKED`
+`PRIVATE → DISCOVERY_OPTED_IN → CAPSULE_APPROVED → CANDIDATE_MATCHED → FIRST_PITCH_DRAFT → FIRST_SENDER_APPROVED → FIRST_PITCH_SENT → (DECLINED_PRIVATE | EXPIRED_PRIVATE | RECIPROCAL_PITCH_REQUESTED) → SECOND_PITCH_DRAFT → SECOND_SENDER_APPROVED → SECOND_PITCH_SENT → BOTH_PITCHES_REVIEWED → MUTUAL_ACCEPTED → PER_SCOPE_SHARE_APPROVAL → COLLABORATION_ROOM_ACTIVE → CLOSED_OR_REVOKED`
 
 1. Both users separately opt into partner discovery before their approved capsules are eligible for matching.
 2. A match candidate is a suggestion, not a connection. Do not expose private source contents, hidden profile fields or full match scores.
@@ -181,7 +181,7 @@ If either side declines or lets the invitation expire:
 
 - no private library, unselected source, private chat, repository, identity field or unshared collaboration capsule is disclosed to the other side;
 - no shared Agent Floor, joint task, connector grant, compute job or training use is created;
-- no repeated automated pitch or follow-up is sent for that same invitation;
+- no reciprocal pitch is requested or sent, and no automated pitch or follow-up is sent for that same invitation;
 - the service records only the minimum pair-level suppression/audit token needed to prevent unwanted re-contact, with a defined expiry and deletion policy;
 - neither party sees the other's private match criteria, candidate list or undisclosed score.
 
