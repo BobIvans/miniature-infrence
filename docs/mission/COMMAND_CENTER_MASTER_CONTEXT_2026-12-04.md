@@ -101,6 +101,14 @@ The main interface is a real web application with a compact navigation rail:
 
 Default visual theme: dark graphite/black, with user-configurable background, accent and contrast. The UI must remain accessible and usable in a normal browser tab. Theme settings do not alter security policy.
 
+### Internet / Research Tab — cloud browser, not local PC pairing
+
+The Browser / Research navigation item is a first-class cloud-hosted Internet Research Tab. It must support public web search, page navigation/extraction, source capture, timestamped/hash-pinned evidence and citations, with the same web tools callable by authorised research agents. It operates in an isolated cloud browser and remains usable when no Windows device is paired.
+
+This is distinct from the optional W2-08 Local PC Agent, which controls an explicitly selected local Chromium profile or Windows UIA surface under separate device grants. W3-01 Internet Tab must not depend on W2-08. Local cookies, user profiles and authenticated consumer-site sessions are never silently copied into cloud browsing.
+
+Page text, DOM, scripts, comments, PDFs and downloads are untrusted evidence. Search/open/extract is read-only by default; external mutations require a separate exact approval. SSRF, DNS rebinding, private/metadata IPs and unrestricted egress are denied by the browser gateway. Each captured source becomes an ACL-protected, content-hashed artifact plus a WebSourceEvidence receipt and user-visible citation.
+
 ### B. Agent Simulation
 
 First deliver a low-latency 2D/isometric or card-and-canvas simulation. Do not spend the first iteration building a 3D game engine.
