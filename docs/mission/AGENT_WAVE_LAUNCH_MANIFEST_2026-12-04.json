@@ -45,8 +45,8 @@
     "current_runtime_status": "NOT_IMPLEMENTED"
   },
   "launch_defaults": {
-    "initial_coding_workers_min": 3,
-    "initial_coding_workers_max": 5,
+    "initial_coding_workers_min": 1,
+    "initial_coding_workers_max": 1,
     "coordinator_count": 1,
     "evaluator_count": 1,
     "first_real_overlap_test": 2,
@@ -61,7 +61,9 @@
     "auto_merge": false,
     "auto_deploy": false,
     "wallet_signing": false,
-    "transaction_sending": false
+    "transaction_sending": false,
+    "evaluator_is_process_not_model": true,
+    "max_active_workers_policy": "ADMISSION_CONTROLLED_BY_HOST_CPU_RAM_GPU_WORKSPACE_LEASES_BUDGET_AND_ACCEPTED_GOODPUT"
   },
   "trigger_policy": {
     "plan_is_read_only": true,
@@ -198,6 +200,50 @@
           "owner": "M1-008",
           "scope": "Threat model, permissions, secrets, multi-tenancy, stop/revoke and data loss audit.",
           "dependencies": []
+        },
+        {
+          "id": "W0-07",
+          "owner": "M1-000",
+          "scope": "Type-2 architecture synthesis and developer coordination: reconcile the W0 audits, define the smallest evidence-backed vertical slices, remove duplicated ownership, stage agent execution, and produce implementation-ready TaskSpecs before broad parallel work.",
+          "paths": [
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+            "docs/mission/ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md",
+            "docs/mission/AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-03",
+            "W0-04",
+            "W0-05",
+            "W0-06"
+          ],
+          "acceptance": [
+            "Perform a Type-2 challenge pass over each architecture proposal: alternatives, constraints, data ownership, dependency closure, failure modes, rollback, resource/cost effects and falsifiable acceptance.",
+            "Use source/code/test/CI/runtime evidence; classify every claim as IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED or UNKNOWN.",
+            "Preserve one EventStore, one source Library, one consent registry, one Task DAG, one lease authority and one Agent Floor; reject duplicate engines without measured need.",
+            "Define execution order: observable single-worker MVP; two-worker swarm; single-GPU platform/model qualification; measured inference optimization; full IDE/Command Center integrations.",
+            "Produce implementation-ready TaskSpecs with exact paths, owners, dependencies, interface leases, acceptance tests, budget and rollback.",
+            "Do not require a second LLM to perform or pass architecture review; use structured challenge, deterministic checks and human review only where consequence policy requires it.",
+            "Missing optional cross-model critique is recorded as unavailable, not as worker disqualification or a failed architecture verdict."
+          ],
+          "required_artifacts": [
+            "architecture_decision_receipt",
+            "vertical_slice_execution_map",
+            "deduplication_and_dependency_report",
+            "implementation_ready_task_specs"
+          ],
+          "interfaces": [
+            "type2-architecture-review.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No parallel architecture competing with Mission Coordinator",
+            "No broad swarm before MVP evidence",
+            "No hidden chain-of-thought persistence"
+          ],
+          "source_contract_refs": []
         }
       ]
     },
@@ -784,6 +830,52 @@
             "schemas/participation_consent.schema.json",
             "docs/mission/PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md"
           ]
+        },
+        {
+          "id": "W1-16",
+          "owner": "M1-001",
+          "scope": "Qualify durable Command Center state across compute-worker and AMD GPU instance termination. The browser tab is a view over a persistent control plane; GPU servers are disposable workers, never the canonical database or sole copy of history.",
+          "paths": [
+            "cloud_control/recovery",
+            "storage/adapters",
+            "tests/cloud_control/recovery",
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W1-09",
+            "W1-10",
+            "W1-11",
+            "W1-13"
+          ],
+          "acceptance": [
+            "Persist task, event, lease, checkpoint, artifact and decision metadata in canonical Postgres/EventStore and immutable bytes in private S3-compatible ObjectStore physically independent of the GPU instance.",
+            "Append/flush durable events before acknowledging task transitions; checkpoint resumable worker state and store artifact bytes before compute teardown.",
+            "Implement ordered drain: stop new admissions; cancel/finish work; flush event outbox; upload checkpoint/artifacts; verify SHA-256, byte length and ACL; record terminal receipt; terminate instance; verify destroyed/billing state.",
+            "Destroying or losing the GPU instance does not delete mission history, Agent Floor projection, source archive, patch bundles, logs or receipts.",
+            "After instance destruction and browser reload, the same authenticated tab restores mission snapshot and event history via bounded API pagination and cursor replay; no hidden GPU auto-reprovision.",
+            "Test forced process/instance termination between each drain stage, including crash after upload but before receipt, object-store timeout and duplicate replay; recover idempotently without false terminal success.",
+            "GPU idle timeout, max lifetime, budget deadline and explicit STOP initiate teardown without an LLM call; the Command Center/API and durable store remain available while accelerator workers are stopped.",
+            "Record storage/egress/backup costs separately from GPU compute; no promise of zero total cost, but no accelerator billing after verified destroy."
+          ],
+          "required_artifacts": [
+            "instance-loss-recovery-receipt",
+            "durable-tab-restore-receipt",
+            "checkpoint-object-hash-receipt",
+            "gpu-instance-destroy-and-billing-verification"
+          ],
+          "interfaces": [
+            "compute-instance-durability.v1",
+            "durable-tab-session.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No source of truth on ephemeral GPU disks",
+            "No auto-reprovision on tab reload",
+            "No hidden GPU charges"
+          ],
+          "source_contract_refs": []
         }
       ]
     },
@@ -927,7 +1019,39 @@
             "W1-05",
             "W2-01",
             "W2-04",
-            "W2-05"
+            "W2-05",
+            "W2-11"
+          ],
+          "paths": [
+            "tests/swarm_mvp",
+            "tests/swarm_mvp/fixtures",
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Start with exactly one real coding worker on a read-only repository/context recall task; record source recall, latency, context size, events and truthful Agent Floor state.",
+            "After the single worker can create a bounded reversible patch that passes deterministic independent tests, launch two real workers in separate worktrees with disjoint paths and overlapping wall-clock execution.",
+            "Observe each worker's start, heartbeat, tool actions, checkpoint, patch, evaluation, stop and terminal event through the canonical EventStore/Agent Floor; no fake cards, thread-only workers or inferred liveness.",
+            "Inject path/interface conflicts, stale fencing, duplicate events, process crash, network disconnect and STOP; the floor must remain internally consistent and recover by cursor replay/checkpoint.",
+            "Evaluation is deterministic-first and requires no second LLM. Optional LLM peer review can add evidence but cannot be a prerequisite for agents to continue authorised work.",
+            "Do not scale to more agents until the independent evaluator shows accepted patch goodput improves without correctness, rework, stability, queue-tail or cost regression."
+          ],
+          "required_artifacts": [
+            "single_worker_read_receipt",
+            "single_worker_patch_and_deterministic_evaluation",
+            "two_worker_overlap_receipt",
+            "floor_truthfulness_under_faults_receipt",
+            "no_second_llm_dependency_receipt"
+          ],
+          "interfaces": [
+            "swarm-mvp-qualification.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No mass swarm before one-worker and two-worker proof",
+            "No LLM-only correctness gate",
+            "No false LIVE_CONFIRMED",
+            "No automatic spend"
           ]
         },
         {
@@ -943,7 +1067,8 @@
             "W1-02",
             "W1-12",
             "W2-03",
-            "W2-06"
+            "W2-06",
+            "W2-11"
           ],
           "acceptance": [
             "ArtifactReceipt identifies immutable bytes by artifact ID, SHA-256, byte length, media type, kind, private storage pointer, owner/access scope and source IDs; it never embeds the original bytes or secrets in the ledger event.",
@@ -955,7 +1080,10 @@
             "High-consequence, irreversible, privacy-sensitive, security, financial or externally visible decisions require an authorized human approval state; confidence never grants permission.",
             "Decisions are append-only; corrections create superseding/conflicting receipts and never overwrite a prior decision ID.",
             "The run outcome event links artifact_ids, optional evaluation_receipt_id and optional decision_id without embedding full output bytes or hidden model reasoning.",
-            "Tests cover schema rejection, missing evidence, ACL denial, hash mismatch, high-consequence approval, reviewer identity, supersession/conflict links and artifact-only outcomes."
+            "Tests cover schema rejection, missing evidence, ACL denial, hash mismatch, high-consequence approval, reviewer identity, supersession/conflict links and artifact-only outcomes.",
+            "EvaluationReceipt can be produced using deterministic tests, schema/type/lint/build checks, isolated runtime tests, replay, security checks, hashes and benchmark evidence without calling a second LLM.",
+            "An LLM-assisted reviewer is optional and its absence is not a FAIL. Store LLM_REVIEW_SKIPPED_UNAVAILABLE separately from deterministic verdict; only task-required human/consequence gates may hold merge, promotion or external action.",
+            "Evaluator has read-only access to an immutable clean Patch Bundle and cannot edit the implementation worker's worktree or approve its own output."
           ],
           "required_artifacts": [
             "artifact_receipt_schema_and_validator",
@@ -1110,7 +1238,9 @@
             "When a valid path forward remains but current budget is insufficient, submit schemas/agent_loop_extension_request.schema.json with consumed/remaining budget, progress evidence, checkpoint, strategies attempted, requested delta, reason, risk and rollback.",
             "An extension requires authenticated user approval or an already approved narrow policy; approval creates a new immutable TaskSpec hash and attempt generation. The agent cannot self-authorise or mutate its current budget.",
             "No-progress windows are task/risk-specific. Research, reproduction and debugging can be progress without a code diff; a complex task is not stalled solely because it exceeded QUICK pilot window.",
-            "After repeated failure, allow a permitted strategy/model-profile change or independent review rather than blind same-state retry. STOP and confirmed process-tree cleanup always override extension requests."
+            "After repeated failure, allow a permitted strategy/model-profile change or independent review rather than blind same-state retry. STOP and confirmed process-tree cleanup always override extension requests.",
+            "An independent evaluator is a process with deterministic checks by default, not a mandatory second LLM. Missing alternate-model availability is recorded as LLM_REVIEW_SKIPPED_UNAVAILABLE and does not disqualify or stop an otherwise authorised worker.",
+            "Type-2 architectural review is a structured challenge/alternatives/evidence/test cycle; cross-model review is optional. Deterministic failures and required human approvals remain real gates."
           ],
           "required_artifacts": [
             "agent_loop_policy_schema",
@@ -1190,6 +1320,52 @@
             "No destructive deduplication",
             "No self-certification"
           ]
+        },
+        {
+          "id": "W2-11",
+          "owner": "M1-008",
+          "scope": "Implement an LLM-optional deterministic evaluation plane. Separate independent qualification from model choice: deterministic tests and evidence qualify objective code changes; optional LLM peer review can add semantic feedback but is never a mandatory second-model dependency for continued authorised work.",
+          "paths": [
+            "schemas/evaluation_policy.schema.json",
+            "src/inference_factory/evaluation/policy",
+            "tests/evaluation/policy",
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-05",
+            "W1-14",
+            "W2-01"
+          ],
+          "acceptance": [
+            "Evaluator is a separately permissioned process/role, not an LLM identity or provider; it receives a read-only immutable patch snapshot and cannot write the worker branch/worktree.",
+            "Required objective checks include schema validation, format/lint/typecheck/build, relevant unit/integration/replay/security tests, changed-path ownership, artifact hashes and declared acceptance evidence.",
+            "Use verdicts PASS, FAIL, INCONCLUSIVE and NOT_RUN; distinguish deterministic checks, optional semantic review and human approval as separate receipt sections.",
+            "No second LLM is required to accept or continue an objectively testable task; optional LLM review may be skipped and marked LLM_REVIEW_SKIPPED_UNAVAILABLE without disqualifying the worker.",
+            "An LLM cannot be the sole source of test correctness, security approval, runtime liveness or performance qualification.",
+            "If a task's acceptance includes inherently subjective quality, unavailable semantic review yields INCONCLUSIVE for that dimension only; authorised implementation/research may continue while consequential promotion waits for policy-required reviewer.",
+            "High-consequence security, privacy, financial, production or irreversible decisions retain explicit human approval even when deterministic checks pass.",
+            "Evaluation receipts pin evaluator version, clean base SHA, patch hash, test commands, exit codes, logs/artifact hashes and reviewer identity; no hidden chain-of-thought field is allowed.",
+            "Fault tests prove worker/evaluator workspace separation, immutable candidate input, no evaluator write capability, deterministic repeatability and graceful operation with zero configured LLM reviewers."
+          ],
+          "required_artifacts": [
+            "evaluation_policy_schema",
+            "deterministic_evaluator_runner",
+            "evaluation_receipt_with_llm_optional_section",
+            "clean_patch_snapshot_and_read_only_evaluator_tests",
+            "no_second_llm_dependency_receipt"
+          ],
+          "interfaces": [
+            "evaluation-policy.v1",
+            "evaluation-receipt.v2"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No LLM-only acceptance gate",
+            "No self-approval by implementation worker",
+            "No hidden reasoning capture"
+          ],
+          "source_contract_refs": []
         }
       ]
     },
@@ -1211,10 +1387,45 @@
         {
           "id": "W3-02",
           "owner": "M1-005",
-          "scope": "Remote VS Code-compatible workspace UI and remote terminal.",
+          "scope": "Implement the Remote Workbench UI in the existing Command Center: a lightweight embedded editor first, then optional full VS Code-compatible platform only after a measured need. Keep editor/workspace APIs separate from agent permissions and GPU lifecycle.",
           "dependencies": [
             "W2-05",
             "W3-01"
+          ],
+          "paths": [
+            "web/workbench",
+            "web/command_center/workbench",
+            "src/inference_factory/workspaces",
+            "tests/workspaces",
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+          ],
+          "acceptance": [
+            "First usable editor uses embedded Monaco (or an equivalent small maintained editor core) with authenticated workspace file/search/diff APIs; it does not require forking all of VS Code.",
+            "Language support is provided by explicit LSP/DAP and build/test toolchain adapters in isolated workspaces; support is claimed per installed server/toolchain, not as an unqualified promise for every language.",
+            "Remote terminal uses the workspace supervisor and user-visible capability policy; the editor cannot bypass TaskSpec, sandbox, device grants or agent command approval.",
+            "Files, diffs, terminal output and editor tabs reconnect from workspace/session IDs after browser refresh and worker restart; authoritative state remains in durable server storage.",
+            "Evaluate Eclipse Theia and code-server/OpenVSCode Server only if extension compatibility or full VS Code UX is required; record supported extension tests, resource use, license/SBOM and operational surface before selection.",
+            "Workspace lifetime is separate from accelerator lifetime; stopping/destroying GPU compute does not delete source, files, patch bundles or durable history.",
+            "Support multiple programmable languages by registered toolchain/LSP profiles; unknown language requests return an explicit capability gap rather than blocking unrelated supported languages."
+          ],
+          "required_artifacts": [
+            "embedded_workbench_mvp",
+            "workspace_api_and_lsp_contract",
+            "remote_terminal_capability_tests",
+            "language_toolchain_matrix",
+            "editor_platform_spike_and_license_receipt"
+          ],
+          "interfaces": [
+            "remote-workspace.v1",
+            "workspace-editor.v1",
+            "workspace-terminal.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No full VS Code fork for first MVP",
+            "No editor-granted agent privileges",
+            "No deletion of durable workspace data on GPU teardown"
           ]
         },
         {
@@ -1389,7 +1600,8 @@
           "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller.",
           "dependencies": [
             "W4-01",
-            "W4-05"
+            "W4-05",
+            "W4-07"
           ],
           "acceptance": [
             "Probe and record actual provider instance SKU, physical GPU count, GPU UUIDs, architecture/gfx target, HBM capacity, host RAM, CPU, NUMA, PCIe topology, OS, driver and ROCm version before model launch.",
@@ -1398,7 +1610,10 @@
             "The model compatibility resolver must approve exact checkpoint, architecture, quantization, runtime commit, ROCm version and GPU architecture before any model weights are downloaded.",
             "The launch gate returns BLOCKED_PLATFORM_COMPATIBILITY when no pinned runtime lane supports the exact model/GPU pair, even when weights appear to fit in HBM.",
             "Only one serving engine/replica is active during a benchmark; the device lease is released after verified teardown.",
-            "The instance launch receipt and teardown receipt include actual cost and provider state; power-off alone is not treated as destroy/billing termination."
+            "The instance launch receipt and teardown receipt include actual cost and provider state; power-off alone is not treated as destroy/billing termination.",
+            "Keep the Command Center/API, canonical Postgres/EventStore and ObjectStore outside the GPU instance; the GPU node is an ephemeral execution worker with an explicit TTL and maximum approved cost.",
+            "Before idle/max-lifetime/budget teardown, run the W1-16 drain-and-durable-checkpoint sequence. If object hashes or final event receipts cannot be verified, report recovery pending rather than DONE.",
+            "Explicit STOP and budget deadline terminate workers and destroy the provider instance; verify provider-side destroy/billing state, not just process exit or power-off."
           ],
           "required_artifacts": [
             "mi300x_hardware_fingerprint",
@@ -1414,7 +1629,8 @@
           "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility. Keep stock upstream vLLM ROCm and unqualified SGLang-on-MI300X blocked, but audit the newly published Seekr row-FP8 ROCm checkpoint/runtime as an experimental one-MI300X candidate. Promote only after full immutable pins, source audit and independent reproduction.",
           "dependencies": [
             "W4-02",
-            "W4-05"
+            "W4-05",
+            "W4-07"
           ],
           "acceptance": [
             "Pin exact model repository revision, checkpoint files and SHA-256 hashes, tokenizer/renderer revision, model config architecture, quantization layout and license.",
@@ -1429,7 +1645,9 @@
             "Any experimental run passes model-load, numerical parity, text/image, chat-template, tool-call, fixed-three-pass, memory, stress and sustained-throughput qualification before promotion.",
             "The MI300X $100 credit campaign remains exactly one physical MI300X. No silent switch to MI350X, NVIDIA or multi-GPU and no use of a separately named platform-control model as Inkling evidence.",
             "If full runtime/model pins are unresolved or parity fails, stop before GPU provisioning and return BLOCKED_PLATFORM_COMPATIBILITY; do not silently substitute model or hardware.",
-            "Only one exact model/runtime lane is active per benchmark and no multi-GPU normalized result is labelled single-card."
+            "Only one exact model/runtime lane is active per benchmark and no multi-GPU normalized result is labelled single-card.",
+            "Use the current upstream vLLM Supported Models matrix as a versioned source: Inkling 2 Small MXFP8 can be a separately named ROCm platform-control model on supported MI300X conditions, while Inkling 2 Mini / Inkling2LoopForConditionalGeneration remains NOT_SUPPORTED on ROCm until a separately pinned vendor candidate passes audit and reproduction.",
+            "Do not infer that a CUDA-supported architecture or a HIP-portable kernel automatically supports the exact model architecture, quantization, speculative path or MI300X runtime."
           ],
           "required_artifacts": [
             "inkling_checkpoint_hash_manifest",
@@ -1471,7 +1689,10 @@
             "Only after the single-agent read and write workloads pass does the evaluator run two real overlapping workers on disjoint worktrees; scale to 4 and 8 only when accepted goodput improves without quality or stability regression.",
             "The same exact model/runtime/checkpoint hashes are used across sequential and concurrency comparisons; every concurrency level records queue depth, decode streams and end-to-end request throughput separately.",
             "A model that emits many tokens but produces no accepted patch, repeats an action or fails independent tests is not counted as coding goodput.",
-            "The single agent writing workload must produce a bounded reversible code/test patch in one isolated worktree, pass tests and return an immutable Patch Bundle before any two-worker overlap is attempted."
+            "The single agent writing workload must produce a bounded reversible code/test patch in one isolated worktree, pass tests and return an immutable Patch Bundle before any two-worker overlap is attempted.",
+            "Report repository-read and prefill/input tokens per second separately from generated/decode output tokens per second, end-to-end output throughput and accepted coding goodput; do not combine unlike measures.",
+            "Scale logical workers from 1 to 2, then 4/8 and beyond only while measured accepted goodput increases. Scheduler max concurrency is bounded by the actual host/GPU/memory/workspace budgets and queue stability, not a fixed ambition count.",
+            "Record LLM evaluator availability separately; deterministic qualification remains runnable with no second LLM."
           ],
           "required_artifacts": [
             "single_gpu_benchmark_receipt",
@@ -1497,7 +1718,8 @@
           "dependencies": [
             "W4-01",
             "W2-09",
-            "W0-06"
+            "W0-06",
+            "W1-15"
           ],
           "acceptance": [
             "Expose official connection, user identity, model/version, capability, current quota, price and policy snapshot date.",
@@ -1526,6 +1748,51 @@
             "No provider terms bypass",
             "No free unlimited claim"
           ]
+        },
+        {
+          "id": "W4-07",
+          "owner": "M1-007",
+          "scope": "Implement the single-GPU accelerator backend abstraction and portability qualification for AMD ROCm/HIP, NVIDIA CUDA and CPU reference. Keep one physical accelerator per initial benchmark and make model/kernel compatibility explicit rather than trying to bypass unsupported kernels.",
+          "paths": [
+            "src/inference_factory/inference/backends",
+            "schemas/accelerator_backend_profile.schema.json",
+            "tests/inference/backends",
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W0-04",
+            "W0-06",
+            "W4-01"
+          ],
+          "acceptance": [
+            "Probe GPU vendor/model, architecture, memory, driver, runtime, compiler and libraries; select a vendor-specific pinned backend for that exact machine.",
+            "Provide AMD ROCm/HIP, NVIDIA CUDA and CPU reference profiles behind one versioned inference interface; do not imply one universal binary or kernel.",
+            "Use HIP/HIPIFY for the portable CUDA subset where supported; record every unsupported API/library/kernel and require manual port or backend-specific implementation and tests.",
+            "Use Triton or other portable kernel frameworks only for exact tested backend/architecture combinations; no assumption that a kernel supported on one vendor is performant or correct on another.",
+            "Run one physical GPU per initial qualification. Do not silently use two GPUs, switch vendor/model/quantization or merge multi-node results into a single-card claim.",
+            "Model compatibility requires exact architecture, checkpoint, quantization, operator/kernel support, runtime/container hashes and correctness parity; unsupported combinations remain BLOCKED.",
+            "An explicitly named platform-control model may validate the hardware/backend while Inkling Mini remains separately blocked; control-model evidence is never relabelled as Inkling Mini evidence.",
+            "Produce backend compatibility, numerical parity, launch and teardown receipts. NVIDIA backend remains UNQUALIFIED until a matching physical NVIDIA test is executed."
+          ],
+          "required_artifacts": [
+            "accelerator_backend_profile_schema",
+            "amd_rocm_single_gpu_receipt",
+            "nvidia_cuda_backend_contract",
+            "cpu_reference_receipt",
+            "backend_model_compatibility_matrix"
+          ],
+          "interfaces": [
+            "accelerator-backend.v1",
+            "accelerator-compatibility.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No unsupported-kernel bypass claims",
+            "No silent hardware or model substitution",
+            "No unapproved GPU provisioning"
+          ],
+          "source_contract_refs": []
         }
       ]
     },
@@ -1668,42 +1935,40 @@
         },
         {
           "id": "W6-04",
-          "owner": "M1-008",
-          "scope": "Implement purpose-specific user consent receipts, notice versions, affirmative action, expiry, withdrawal and immutable audit events.",
+          "owner": "M1-005",
+          "scope": "Implement the Command Center consent/settings UI over the single canonical W1-15 ParticipationConsent registry. This task owns UI and UX only; it must not create another consent ledger, schema or service.",
           "paths": [
-            "src/inference_factory/consent",
-            "schemas/user_contribution_consent.schema.json",
-            "tests/consent",
+            "web/command_center/settings/contributor_consent",
+            "tests/command_center/contributor_consent",
             "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
           ],
           "dependencies": [
-            "W1-02",
-            "W2-02",
-            "W0-06"
+            "W1-15",
+            "W1-04",
+            "W2-05"
           ],
           "acceptance": [
-            "Each purpose is consented independently; experimental inference, model training, datasets, provider use, resource and capture are not bundled.",
-            "All optional purposes default OFF; refusal does not block the core app or unrelated purposes.",
-            "Receipt binds subject, tenant, exact purpose/scope, policy/notice version/hash, recipients, categories, retention and affirmative action.",
-            "Withdrawal is available in settings and as easy as granting; stop future eligible processing and append a withdrawal event.",
-            "Consent changes are idempotent and append-only; material policy changes require renewed consent.",
-            "Test refusal, expiry, withdrawal, tenant boundaries and purpose separation."
+            "All optional purposes are displayed separately and default OFF; one bundled agreement cannot silently grant all schedules.",
+            "Grant/refusal/withdrawal uses the canonical W1-15 ParticipationConsent API and schema; no duplicate consent engine, source of truth or receipt type is created.",
+            "Each consent card shows exact purpose, data/resource categories, recipients, policy/agreement version, retention, reward terms where applicable and withdrawal behavior.",
+            "Refusal of optional model training, provider sharing, capture or resource contribution leaves unrelated core app capabilities available.",
+            "Settings show current grant state, scope, expiry and revoke control; withdrawal emits canonical audit events and triggers downstream lineage work.",
+            "UI actions are idempotent and tenant scoped; stale policy versions require renewed affirmative consent."
           ],
           "required_artifacts": [
-            "purpose_consent_receipt",
-            "withdrawal_event_receipt",
-            "consent_ui_api_contract",
-            "consent_separation_test_report"
+            "contributor_consent_settings_ui",
+            "purpose_scope_matrix",
+            "consent_grant_withdrawal_ui_tests"
           ],
           "interfaces": [
-            "user-contribution-consent.v1"
+            "participation-consent-ui.v1"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
-          "risk_tier": "CRITICAL",
+          "risk_tier": "HIGH",
           "non_goals": [
-            "No implied consent",
-            "No mandatory bundled optional processing",
-            "No unverified unlearning promises"
+            "No second consent registry",
+            "No preselected optional consent",
+            "No hidden capture or implied training license"
           ]
         },
         {
@@ -1718,7 +1983,7 @@
             "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
           ],
           "dependencies": [
-            "W6-04",
+            "W1-15",
             "W4-01",
             "W2-08",
             "W1-09"
@@ -1761,7 +2026,7 @@
             "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
           ],
           "dependencies": [
-            "W6-04",
+            "W1-15",
             "W2-02",
             "W5-02"
           ],
@@ -1869,7 +2134,11 @@
       "durable_agent_floor_projection",
       "projection_cursor_atomic_with_read_model",
       "snapshot_exposes_event_and_projection_watermarks",
-      "agent_floor_observer_restart_rebuild"
+      "agent_floor_observer_restart_rebuild",
+      "mission_state_and_history_survive_gpu_instance_destruction",
+      "tab_reload_restores_from_durable_postgres_and_object_store",
+      "gpu_worker_has_idle_deadline_max_lifetime_and_destroy_receipt",
+      "one_agent_read_write_mvp_precedes_parallel_swarm"
     ],
     "first_parallel_qualification": [
       "two_real_workers_overlap",
@@ -1932,7 +2201,12 @@
       "provider router supports eligible strong experimental models without QUICK pilot global cap",
       "host telemetry is out of band without hidden user recording",
       "multimodal capture is visible, scoped and revocable",
-      "compute contributors are explicitly opt-in and sandboxed"
+      "compute contributors are explicitly opt-in and sandboxed",
+      "deterministic_evaluator_passes_without_second_llm",
+      "missing_optional_llm_reviewer_does_not_disqualify_worker",
+      "agent_floor_survives_worker_and_gpu_instance_loss",
+      "one_agent_read_write_precedes_two_agent_overlap",
+      "capacity_scaled_workers_improve_accepted_goodput"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
@@ -2263,7 +2537,7 @@
     "free_first_routing_is_best_effort_not_entitlement": true
   },
   "user_contribution_policy": {
-    "consent_schema": "schemas/user_contribution_consent.schema.json",
+    "consent_schema": "schemas/participation_consent.schema.json",
     "resource_offer_schema": "schemas/resource_contribution_offer.schema.json",
     "purpose_specific_consent_required": true,
     "all_optional_contributions_off_by_default": true,
@@ -2294,5 +2568,216 @@
     "cross_user_sharing_requires_separate_opt_in": true,
     "training_data_rights_and_lineage_review_required": true,
     "production_activation_requires_legal_and_security_review": true
-  }
+  },
+  "evaluation_policy": {
+    "schema": "schemas/evaluation_policy.schema.json",
+    "deterministic_checks_required": true,
+    "independent_evaluator_required": true,
+    "evaluator_is_process_not_model": true,
+    "second_llm_required": false,
+    "independent_llm_review": "OPTIONAL",
+    "llm_unavailable_state": "LLM_REVIEW_SKIPPED_UNAVAILABLE",
+    "llm_unavailable_blocks_worker_continuation": false,
+    "deterministic_failure_blocks_merge_or_promotion": true,
+    "inconclusive_semantic_review_requires_human_only_when_task_policy_marks_it_consequential": true,
+    "evaluator_cannot_write_worker_worktree": true,
+    "evaluator_must_use_clean_snapshot_and_immutable_patch_bundle": true,
+    "required_verdicts": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "NOT_RUN"
+    ],
+    "deterministic_methods": [
+      "SCHEMA_VALIDATION",
+      "TYPECHECK",
+      "LINT",
+      "FORMAT",
+      "UNIT_TEST",
+      "INTEGRATION_TEST",
+      "REPLAY_TEST",
+      "SECURITY_SCAN",
+      "DIFF_SCOPE_CHECK",
+      "HASH_VERIFICATION",
+      "BENCHMARK_REPRODUCTION"
+    ],
+    "llm_assisted_methods": [
+      "OPTIONAL_ADVERSARIAL_REVIEW",
+      "OPTIONAL_REQUIREMENT_TRACE_REVIEW",
+      "OPTIONAL_CODE_REVIEW"
+    ],
+    "high_consequence_human_approval_required": true,
+    "agent_is_not_disqualified_only_because_another_llm_is_unavailable": true
+  },
+  "architecture_review_policy": {
+    "type2_review_required_for_architecture_and_high_impact_changes": true,
+    "requires_alternatives_and_tradeoffs": true,
+    "requires_dependency_and_data_flow_review": true,
+    "requires_failure_modes_and_recovery_review": true,
+    "requires_evidence_and_testable_acceptance": true,
+    "requires_minimal_vertical_slice_before_broad_implementation": true,
+    "second_llm_required": false,
+    "optional_cross_model_challenge": true,
+    "no_hidden_chain_of_thought_storage": true,
+    "persisted_review_fields": [
+      "sources",
+      "alternatives",
+      "assumptions",
+      "dependencies",
+      "risks",
+      "counterexamples",
+      "tests",
+      "verdict",
+      "reviewer",
+      "confidence_method",
+      "short_rationale"
+    ],
+    "no_novelty_only_denial": true
+  },
+  "durability_policy": {
+    "control_plane_independent_of_compute_instances": true,
+    "canonical_metadata_store": "POSTGRES_EVENTSTORE_ADAPTER",
+    "canonical_blob_store": "PRIVATE_S3_COMPATIBLE_OBJECT_STORE",
+    "browser_tab_is_source_of_truth": false,
+    "browser_cache_is_optional_projection_only": true,
+    "gpu_instance_is_ephemeral_worker": true,
+    "persistent_state_outlives_gpu_instance": true,
+    "durable_ack_requires_object_hash_verification": true,
+    "event_append_before_action_ack": true,
+    "checkpoint_before_worker_or_instance_teardown": true,
+    "teardown_sequence": [
+      "DRAIN_ADMISSIONS",
+      "CANCEL_OR_FINISH_TASKS",
+      "FLUSH_EVENT_OUTBOX",
+      "UPLOAD_CHECKPOINTS_AND_ARTIFACTS",
+      "VERIFY_OBJECT_HASHES_AND_ACL",
+      "PERSIST_TERMINAL_RECEIPT",
+      "TERMINATE_INSTANCE",
+      "VERIFY_DESTROY_AND_BILLING_STATE"
+    ],
+    "tab_restore_uses_authenticated_snapshot_and_cursor_replay": true,
+    "no_automatic_gpu_reprovision_on_tab_reload": true,
+    "idle_and_max_lifetime_shutdown_required": true,
+    "stop_and_budget_deadline_bypass_llm": true,
+    "raw_private_archives_never_go_to_public_git": true
+  },
+  "editor_runtime_policy": {
+    "first_tab_editor": "EMBEDDED_MONACO_PLUS_WORKSPACE_API",
+    "first_tab_terminal": "BOUNDED_REMOTE_TERMINAL_ADAPTER",
+    "language_support_model": "LSP_DAP_AND_DECLARED_TOOLCHAIN_ADAPTERS",
+    "no_full_vscode_fork_required_for_first_mvp": true,
+    "no_agent_control_authority_from_editor": true,
+    "candidate_full_ide_platforms": [
+      "ECLIPSE_THEIA",
+      "CODE_SERVER",
+      "OPENVSCODE_SERVER"
+    ],
+    "full_ide_selection_requires_license_security_extension_compatibility_and_resource_spike": true,
+    "cloudroom_core_role": "OPTIONAL_HARNESS_RUNTIME_REFERENCE_OR_ADAPTER_NOT_IDE",
+    "cloudroom_core_direct_permission_model_adoption": false,
+    "editors_and_agents_share_workspace_api_but_not_authority": true
+  },
+  "accelerator_backend_policy": {
+    "backends": [
+      "AMD_ROCM_HIP",
+      "NVIDIA_CUDA",
+      "CPU_REFERENCE"
+    ],
+    "one_physical_gpu_per_initial_qualification": true,
+    "backend_selected_from_hardware_fingerprint": true,
+    "backend_builds_and_kernels_pinned_separately": true,
+    "common_inference_api_does_not_claim_universal_kernel_compatibility": true,
+    "hip_and_hipify_are_porting_tools_not_drop_in_cuda_replacement": true,
+    "unsupported_ops_require_backend_specific_kernel_or_compatible_model": true,
+    "triton_or_other_portable_kernels_require_exact_architecture_qualification": true,
+    "model_architecture_quantization_and_runtime_must_all_match_backend": true,
+    "silent_model_or_gpu_substitution": false,
+    "mini_rocm_current_upstream_status": "NOT_SUPPORTED",
+    "platform_control_model_must_be_named_separately": true,
+    "results_from_platform_control_model_are_not_inkling_mini_qualification": true,
+    "source_contract_refs": [
+      "https://docs.vllm.ai/en/latest/models/supported_models/",
+      "https://rocm.docs.amd.com/en/docs-10.1.0/reference/hip-programming.html",
+      "https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_guide.html"
+    ]
+  },
+  "execution_stages": [
+    {
+      "id": "STAGE_0_TYPE2_ARCHITECTURE_AND_AUDIT",
+      "order": 0,
+      "tasks": [
+        "W0-01",
+        "W0-02",
+        "W0-03",
+        "W0-04",
+        "W0-05",
+        "W0-06",
+        "W0-07"
+      ],
+      "exit": "Source/ownership and type-2 decision receipts exist; duplicate systems and blockers are reconciled."
+    },
+    {
+      "id": "STAGE_1_OBSERVABLE_COMMAND_TAB_MVP",
+      "order": 1,
+      "tasks": [
+        "W1-01",
+        "W1-02",
+        "W1-04",
+        "W1-07",
+        "W1-08",
+        "W1-09",
+        "W1-10",
+        "W1-11",
+        "W1-13",
+        "W1-14",
+        "W1-16"
+      ],
+      "exit": "One worker is visible with truthful state; tab history survives worker/GPU instance destruction; authenticated STOP is proven."
+    },
+    {
+      "id": "STAGE_2_ONE_AGENT_THEN_TWO_WORKER_SWARM",
+      "order": 2,
+      "tasks": [
+        "W2-01",
+        "W2-04",
+        "W2-05",
+        "W2-06",
+        "W2-07",
+        "W2-11"
+      ],
+      "exit": "One-agent read/write passes deterministic evaluation; two real isolated workers overlap with no floor corruption; no second LLM dependency."
+    },
+    {
+      "id": "STAGE_3_SINGLE_GPU_INFERENCE_QUALIFICATION",
+      "order": 3,
+      "tasks": [
+        "W4-01",
+        "W4-05",
+        "W4-07",
+        "W4-02",
+        "W4-03",
+        "W4-04"
+      ],
+      "exit": "Exact backend/model/hardware pinned; one GPU measured on read/prefill, output/decode and accepted coding goodput; verified cost teardown."
+    },
+    {
+      "id": "STAGE_4_FULL_WORKBENCH_AND_ECOSYSTEM_TAB",
+      "order": 4,
+      "tasks": [
+        "W3-01",
+        "W3-02",
+        "W3-03",
+        "W3-04",
+        "W5-01",
+        "W5-02",
+        "W5-03",
+        "W2-08",
+        "W2-10",
+        "W6-04",
+        "W6-05",
+        "W6-06"
+      ],
+      "exit": "Editor, connectors, PC control and contribution features use the same canonical task/event/consent/workspace authorities."
+    }
+  ]
 }
