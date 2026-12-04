@@ -142,3 +142,21 @@ Read [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FA
 - Keep 300M aggregate token budget distinct from tokens/hour. No billions of granted coding tokens are assumed.
 
 The full wave exit criteria, model routing, data-store separation, throughput metrics, instance lifecycle states and acceptance tests are in the linked policy document.
+
+
+## 8. Typed memory, Type-2 review and retrieval-efficiency qualification
+
+Read [MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md](MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md) before implementing M1-001, M1-002 or M1-003.
+
+The plan keeps the typed source/topic/idea/decision/function ledger as canonical truth and adds hybrid retrieval around it. It defines exact-ID, metadata, BM25/FTS, entity, RepoIntel graph, optional vector and temporal retrieval, plus query-time token-budget packing.
+
+Workstream obligations:
+
+- **M1-001:** preserve source occurrences and raw object hashes; public Git may store only sanitized projections. Maintain completeness receipts and immutable private source objects.
+- **M1-002:** use stable TOP/IDEA/DATA/DEC/FUNC identities; classify NEW/EXISTING/REVIVAL/EVOLUTION/CONFLICT/UNKNOWN; dedupe by links/aliases, never delete source messages, repeated words or distinct functions.
+- **M1-003:** implement exact → lexical/entity → graph/vector → temporal reranking → bounded context packing, preserving source pointers and ACLs.
+- **M1-008:** independently validate Type-2 outcomes, false merges/splits, citation/source accuracy, permissions and benchmark scores.
+
+Type-2 review is reserved for ambiguous or high-impact decisions. Persist concise evidence-linked DecisionReceipts, not hidden model chain-of-thought. Routine extraction and status updates use deterministic or lower-cost paths; the strategic model is reserved for material ambiguity and replanning.
+
+Benchmark current typed-ledger retrieval against raw-context, hybrid retrieval and hybrid-plus-Type-2 configurations on the same fixed corpus. Report source-grounded accuracy, Recall@K, false-merge/split rates, p50/p95 latency, tokens/query, cost/query, ingest/recovery correctness and downstream accepted-task rate. Do not claim SOTA gains until this same-corpus comparison is complete.
