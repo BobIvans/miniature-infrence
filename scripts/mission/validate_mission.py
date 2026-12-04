@@ -19,6 +19,9 @@ COMPUTE_CHECKPOINT_SCHEMA_PATH = ROOT / "schemas" / "compute_checkpoint_manifest
 COMPUTE_RESUME_SCHEMA_PATH = ROOT / "schemas" / "compute_resume_receipt.schema.json"
 COMPUTE_FAILOVER_SCHEMA_PATH = ROOT / "schemas" / "compute_failover_policy.schema.json"
 WEB_SOURCE_EVIDENCE_SCHEMA_PATH = ROOT / "schemas" / "web_source_evidence.schema.json"
+AGENT_OBSERVABILITY_SCHEMA_PATH = ROOT / "schemas" / "agent_observability_snapshot.schema.json"
+ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH = ROOT / "schemas" / "assistant_context_item.schema.json"
+ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH = ROOT / "schemas" / "assistant_context_claim_receipt.schema.json"
 LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request.schema.json"
 LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
 LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request_v2.schema.json"
@@ -63,6 +66,7 @@ REQUIRED_DOCS = [
     "CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md",
     "INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md",
     "AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md",
+    "REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -106,6 +110,7 @@ def validate_manifest() -> tuple[int, int, int]:
         "durability_policy", "editor_runtime_policy", "accelerator_backend_policy",
         "execution_model", "parallel_workstreams", "trace_chain", "roles", "waves",
         "priority_bands", "acceptance", "model_launch_policy",
+        "observer_telemetry_policy", "assistant_context_relay_policy",
     }
     missing = required_top - set(manifest)
     require(not missing, f"manifest missing top-level keys: {sorted(missing)}")
@@ -156,6 +161,45 @@ def validate_manifest() -> tuple[int, int, int]:
             "hosted control must not rely on an unauthenticated localhost listener")
     require(local_pc.get("copied_browser_cookies_allowed") is False,
             "browser sessions must never be copied into an automation profile")
+
+
+    telemetry_policy = manifest["observer_telemetry_policy"]
+    require(telemetry_policy.get("source_of_truth") == "CANONICAL_EVENTSTORE_AND_INFERENCE_RUNTIME_COUNTERS",
+            "observability must use canonical events and real inference counters")
+    require(telemetry_policy.get("snapshot_target_interval_seconds") == 1
+            and telemetry_policy.get("heartbeat_stale_after_seconds") == 15
+            and telemetry_policy.get("ui_event_to_render_target_p95_ms") == 2000,
+            "observability cadence/freshness SLOs must be explicit")
+    require(telemetry_policy.get("aggregate_output_rate_formula") ==
+            "SUM_UNIQUE_OUTPUT_TOKENS_IN_SHARED_WALL_WINDOW_DIVIDED_BY_WINDOW_SECONDS",
+            "combined token rate must use one shared wall-clock window and unique tokens")
+    require(telemetry_policy.get("estimated_values_must_be_labelled") is True
+            and telemetry_policy.get("unavailable_values") == "NULL_OR_UNKNOWN_NOT_ZERO"
+            and telemetry_policy.get("live_confirmed_requires_host_process_observation") is True,
+            "telemetry must label estimates, preserve unknowns and require host liveness evidence")
+    require(telemetry_policy.get("github_per_heartbeat_or_token_event") is False
+            and telemetry_policy.get("collect_full_prompts") is False
+            and telemetry_policy.get("collect_hidden_chain_of_thought") is False,
+            "telemetry must avoid GitHub event spam, prompt capture and hidden reasoning")
+
+    context_policy = manifest["assistant_context_relay_policy"]
+    require(context_policy.get("identity") == "IMMUTABLE_CONTEXT_ITEM_IDENTITY_AND_SHA256"
+            and context_policy.get("duplicate_policy") ==
+            "EXACT_LINK_ONLY; NEAR_DUPLICATE_REVIEW_CANDIDATE; NEVER_AUTO_MERGE",
+            "context relay must preserve source identity and avoid automatic semantic merges")
+    require(context_policy.get("atomic_claim_lease") is True
+            and context_policy.get("monotonic_claim_generation") is True
+            and context_policy.get("append_only_acknowledgements") is True
+            and context_policy.get("applied_requires_exact_evidence_receipt") is True,
+            "context relay requires atomic claims and evidence-backed acknowledgements")
+    require(context_policy.get("cross_chat_shared_context_window") is False
+            and context_policy.get("assistant_session_id_source") ==
+            "CALLER_SUPPLIED_LABEL_NOT_PRIVATE_PLATFORM_ID",
+            "parallel chats must remain independent contexts with explicit caller identities")
+    require(context_policy.get("free_chat_context_seed_target_tokens") == 8000
+            and context_policy.get("free_chat_context_seed_hard_cap_tokens") == 10000
+            and context_policy.get("context_budgets_are_advisory_and_dynamic") is True,
+            "Free chat context packing must remain conservative and dynamically adjustable")
 
     roles = manifest["roles"]
     waves = manifest["waves"]
@@ -602,6 +646,21 @@ def validate_manifest() -> tuple[int, int, int]:
             "schema_version", "event_id", "sequence", "event_type", "occurred_at", "received_at",
             "mission_id", "producer", "idempotency_key", "payload",
         }, "EventEnvelope"),
+
+        (AGENT_OBSERVABILITY_SCHEMA_PATH, "AgentObservabilitySnapshot", {
+            "schema_version", "snapshot_id", "mission_id", "generated_at", "window_seconds",
+            "event_cursor", "freshness", "agent_counts", "aggregate", "per_agent", "provenance",
+        }),
+        (ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH, "AssistantContextItem", {
+            "schema_version", "context_item_id", "identity_key_sha256", "content_sha256",
+            "kind", "created_at", "origin", "sources", "destination", "payload", "state",
+            "duplicate_resolution",
+        }),
+        (ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH, "AssistantContextClaimReceipt", {
+            "schema_version", "receipt_id", "context_item_id", "context_item_sha256",
+            "claim_generation", "actor_id", "actor_type", "assistant_session_id",
+            "transition", "occurred_at", "idempotency_key",
+        }),
     ):
         require(schema_path.is_file(), f"{label} JSON Schema is missing")
         try:
@@ -1028,6 +1087,35 @@ def validate_manifest() -> tuple[int, int, int]:
             and "W1-16" not in task_by_id["W4-02"].get("dependencies", []),
             "GPU lifecycle must use minimum durable event/storage/process STOP gates, not full Tab completion")
 
+
+    telemetry_task = task_by_id.get("W1-17")
+    context_relay_task = task_by_id.get("W2-17")
+    github_relay_task = task_by_id.get("W2-18")
+    for task_id, task in (("W1-17", telemetry_task), ("W2-17", context_relay_task),
+                          ("W2-18", github_relay_task)):
+        require(task is not None, f"required Eye/context/GitHub relay task missing: {task_id}")
+        require(bool(task.get("paths")) and bool(task.get("acceptance")),
+                f"{task_id} must declare owned paths and measurable acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(task.get(field)), f"{task_id} must declare {field}")
+    require(set(telemetry_task.get("dependencies", [])) >= {"W1-09", "W1-11", "W1-13", "W1-14"},
+            "W1-17 telemetry must use event instrumentation, read API and qualified Agent Floor")
+    require(set(context_relay_task.get("dependencies", [])) >= {"W1-02", "W1-03", "W1-11", "W1-13", "W2-03", "W2-07"},
+            "W2-17 context relay must reuse the canonical storage, retrieval, observation and outcome owners")
+    require(any("PICKED_UP" in item and "APPLIED" in item
+                for item in context_relay_task.get("acceptance", []))
+            and any("near-duplicates" in item.lower() and "never" in item.lower()
+                    for item in context_relay_task.get("acceptance", [])),
+            "W2-17 must distinguish pickup from applied and never auto-merge near duplicates")
+    require(set(github_relay_task.get("dependencies", [])) >= {"W1-01", "W1-02", "W1-11", "W1-13", "W2-05", "W2-07", "W2-17"},
+            "W2-18 GitHub relay must use authenticated API, canonical events, Eye and ReviewBundle")
+    require(any("per-heartbeat" in item.lower() and "token" in item.lower()
+                for item in github_relay_task.get("acceptance", [])),
+            "W2-18 must keep high-frequency telemetry out of GitHub")
+    require(any("aggregate output tokens per second" in item.lower()
+                for item in task_by_id["W2-05"].get("acceptance", [])),
+            "W2-05 Eye UI must define aggregate tokens/sec and avoid misleading rate sums")
+
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
         decision_schema = json.loads(DECISION_SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -1108,6 +1196,22 @@ def validate_manifest() -> tuple[int, int, int]:
                 f"{schema_label} schema must be a strict typed object")
         require(required_fields.issubset(set(schema.get("required", []))),
                 f"{schema_label} schema is missing required fields")
+
+
+    observability_schema = json.loads(AGENT_OBSERVABILITY_SCHEMA_PATH.read_text(encoding="utf-8"))
+    aggregate_properties = observability_schema.get("properties", {}).get("aggregate", {}).get("properties", {})
+    require("output_tokens_per_second" in aggregate_properties
+            and aggregate_properties.get("output_rate_formula", {}).get("const") ==
+            "SUM_UNIQUE_OUTPUT_TOKENS_IN_WINDOW_DIVIDED_BY_WALL_WINDOW_SECONDS",
+            "aggregate telemetry schema must define an explicit unique-token rate formula")
+    context_schema = json.loads(ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH.read_text(encoding="utf-8"))
+    require(context_schema.get("properties", {}).get("duplicate_resolution", {}).get("properties", {})
+            .get("automatic_merge_allowed", {}).get("const") is False,
+            "near-duplicate context items must never auto-merge")
+    claim_schema = json.loads(ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH.read_text(encoding="utf-8"))
+    require("PICKED_UP" in claim_schema.get("properties", {}).get("transition", {}).get("enum", [])
+            and "APPLIED" in claim_schema.get("properties", {}).get("transition", {}).get("enum", []),
+            "assistant context claim receipt must distinguish PICKED_UP from APPLIED")
 
     reservation_schema = json.loads(RESOURCE_RESERVATION_SCHEMA_PATH.read_text(encoding="utf-8"))
     resource_kinds = reservation_schema.get("properties", {}).get("resource_kind", {}).get("enum", [])
