@@ -156,7 +156,7 @@ New validated contracts/gates:
 - W4-05 is the single no-spend Seekr row-FP8 source audit. It resolves the complete serving-fork commit behind `391877c0f3`, immutable model revision, every file hash, conversion manifest, runtime build and license. It explicitly prohibits weight downloads, runtime execution and GPU provisioning.
 - The upstream stock vLLM ROCm MI300X lane remains BLOCKED. The Seekr converted checkpoint remains EXPERIMENTAL until full source/model pins and independent reproduction. Its published performance figures remain third-party claims, not our measurements.
 - W4-04 requires a single-agent repo-read benchmark, then a single-agent accepted write patch, then two real overlapping isolated workers. Higher concurrency is justified only by higher accepted coding goodput without quality/regression loss.
-- Previous CI run [#47363364091 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47363364091) validated an earlier head `d54fc3da2926495a53add88db6cab9c136d258f1`. Re-run CI against the new head before treating these latest additions as validated. These are mission contracts, not evidence that private archives have been imported, local PC control is connected or a GPU is running.
+- CI run [#47365355519 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47365355519) validated PR head `1e1a98ee086e62bb7bcdb919492fb6a8c51184cd`: whitespace, manifest/ownership/local-link validation, and Agent Floor/handoff projection tests passed. These are mission contracts, not evidence that private archives have been imported, local PC control is connected or a GPU is running.
 
 
  
