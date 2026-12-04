@@ -157,3 +157,27 @@ New validated contracts/gates:
 - The upstream stock vLLM ROCm MI300X lane remains BLOCKED. The Seekr converted checkpoint remains EXPERIMENTAL until full source/model pins and independent reproduction. Its published performance figures remain third-party claims, not our measurements.
 - W4-04 requires a single-agent repo-read benchmark, then a single-agent accepted write patch, then two real overlapping isolated workers. Higher concurrency is justified only by higher accepted coding goodput without quality/regression loss.
 - Previous CI run [#47363364091 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47363364091) validated an earlier head `d54fc3da2926495a53add88db6cab9c136d258f1`. Re-run CI against the new head before treating these latest additions as validated. These are mission contracts, not evidence that private archives have been imported, local PC control is connected or a GPU is running.
+
+
+ 
+## Seekr MI300X candidate, no-spend source audit and benchmark gates — 2026-12-04
+
+**Validated PR head:** `1e1a98ee086e62bb7bcdb919492fb6a8c51184cd`  
+**GitHub Actions run:** [#47365355519](https://github.com/BobIvans/miniature-infrence/actions/runs/47365355519)  
+**Result:** `SUCCESS`
+
+Mission graph at this revision:
+- 9 roles, 7 waves, 44 tasks and 133 dependency edges.
+- Mission manifest/DAG/ownership/safe launch defaults/TaskSpec and all receipt, PC, loop and model-launch contracts — PASS.
+- Whitespace validation — PASS.
+- Agent Floor and iteration-handoff tests — 13/13 PASS.
+
+New execution gates:
+- **W4-05** is a no-spend metadata/source audit. It must resolve the public Seekr vLLM source repository and full 40-character commit behind the published prefix `391877c0f3`, immutable model revision, every file/LFS SHA-256, conversion manifest, runtime/container digest, lockfiles/SBOM and license.
+- W4-05 performs no checkpoint download, no 29GB artifact transfer, no candidate code execution/build and no GPU provisioning. It must return a typed blocker if the source commit or hashes cannot be verified.
+- W4-05 is a dependency of W4-02, W4-03 and W4-04. The GPU launch/qualification/benchmark path cannot bypass the no-spend audit.
+- Stock upstream Inkling Mini on MI300X/gfx942 ROCm stays blocked. Seekr's converted E4M3FNUZ candidate stays `EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION`; its numbers are third-party claims until independently reproduced.
+- The reported 122.2 end-to-end output tokens/s at concurrency 8 is about 439,920 output tokens/hour. The 30M/hour target requires about 8,333 output tokens/s, approximately 68 times higher. It remains UNQUALIFIED.
+- W2-09 pilot loop defaults are pinned at 8 steps, 12 model calls, 20 tool calls, two retries, zero child tasks/recursion, 4096 new tokens/call and 900-second wall time; stagnation checkpoints and pauses, and the same profile is not automatically relaunched against unchanged hashes.
+
+**Scope limit:** this is static contract validation plus existing Agent Floor/handoff unit tests. W4-05 has not yet completed its source audit; no model weights were downloaded, no GPU instance was created, no MI300X inference was started and no measured project throughput was produced. W2-08 PC Agent and W2-09 loop governor remain implementation tasks, not deployed runtime. PR #94 remains Draft and unmerged.
