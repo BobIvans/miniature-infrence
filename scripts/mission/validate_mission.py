@@ -656,6 +656,12 @@ def validate_manifest() -> tuple[int, int, int]:
     require(any("third-party claims" in item.lower() or "third_party_claim" in item.lower()
                 for item in task_by_id["W4-03"].get("acceptance", [])),
             "published Seekr throughput figures must remain third-party claims")
+    w4_03 = task_by_id["W4-03"]
+    require(any("experimental_run_authorized_pending_reproduction" in item.lower()
+                for item in w4_03.get("acceptance", []))
+            and any("do not require the one-hour sustained run" in item.lower()
+                    for item in w4_03.get("acceptance", [])),
+            "W4-03 must allow a bounded experimental smoke before full reproduction/promotion")
     w4_04 = task_by_id["W4-04"]
     require("W2-06" not in w4_04.get("dependencies", [])
             and any("do not wait for w2-06" in item.lower()
