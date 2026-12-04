@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://miniature-infrence.local/schemas/agent_loop_policy.schema.json",
   "title": "Bounded Agent Loop Policy",
-  "description": "Finite limits for an outer agent run. This does not alter a model's trained internal architecture or fixed loop passes.",
+  "description": "Finite per-attempt limits for an outer agent execution. There is no global lifetime cap on logical agents, child TaskSpecs, DAG depth or resumed milestones. New tasks are admitted by the canonical coordinator; every attempt remains finite and checkpointable. This does not alter a model's trained internal architecture or fixed loop passes.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -30,63 +30,51 @@
     },
     "max_agent_steps": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 1000
+      "minimum": 1
     },
     "max_model_calls": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 1000
+      "minimum": 1
     },
     "max_tool_calls": {
       "type": "integer",
-      "minimum": 0,
-      "maximum": 2000
+      "minimum": 0
     },
     "max_retries": {
       "type": "integer",
-      "minimum": 0,
-      "maximum": 10
+      "minimum": 0
     },
     "max_child_tasks": {
       "type": "integer",
-      "minimum": 0,
-      "maximum": 32
+      "minimum": 0
     },
     "max_recursion_depth": {
       "type": "integer",
-      "minimum": 0,
-      "maximum": 3
+      "minimum": 0
     },
     "max_wall_seconds": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 86400
+      "minimum": 1
     },
     "max_new_tokens_per_call": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 2000000
+      "minimum": 1
     },
     "model_request_timeout_seconds": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 3600
+      "minimum": 1
     },
     "tool_timeout_seconds": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 3600
+      "minimum": 1
     },
     "repeated_action_limit": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 10
+      "minimum": 1
     },
     "no_progress_window": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 100
+      "minimum": 1
     },
     "retry_only_idempotent_tools": {
       "const": true
@@ -116,8 +104,7 @@
     },
     "max_total_new_tokens": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 100000000
+      "minimum": 1
     },
     "budget_extension_policy": {
       "enum": [
