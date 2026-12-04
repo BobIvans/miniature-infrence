@@ -1305,7 +1305,9 @@
             "Local Inkling and remote provider profiles have separate compatibility, privacy and cost gates. Do not silently substitute models, quantization or GPU hardware.",
             "Fallback only to another route permitted by the same source ACL/consent and task budget; every fallback records why.",
             "Return route receipt with provider/model/version, request purpose, policy snapshot, source refs, limits, usage, cost, latency, fallback and evaluator outcome.",
-            "No provider credential is exposed to browser code, logs, prompts or user-visible task artifacts."
+            "No provider credential is exposed to browser code, logs, prompts or user-visible task artifacts.",
+            "Support official Sign in with ChatGPT where the Command Center is an eligible participating app: plan-usage eligibility is Go, Plus, Pro and Business only; Free may support identity sign-in but has no eligible Free-plan allowance for routing.",
+            "Sign in with ChatGPT plan usage must serve only the authenticated user's own requests from a runtime that user controls; never pool, transfer, resell, gift or fulfil another user's requests with one subscriber's plan. Check app and workspace limits dynamically."
           ],
           "required_artifacts": [
             "provider_profile_schema",
@@ -1504,7 +1506,9 @@
             "Use official API/OAuth/MCP/supported plan connection only; no cookie scraping, account rotation, plan pooling, quota transfer or cross-user fulfillment.",
             "ChatGPT plan route, if eligible, is same-user/user-controlled; Gemini Free/Paid data-use differences are displayed from current provider metadata.",
             "Free-first means the best eligible route, not unlimited quota.",
-            "Log provider, model, route policy, consent ID, data categories, quota/cost and experimental flag."
+            "Log provider, model, route policy, consent ID, data categories, quota/cost and experimental flag.",
+            "Sign in with ChatGPT plan usage is currently eligible for Go, Plus, Pro and Business only, subject to participating-app and workspace controls; Free users may use sign-in where supported but cannot route their Free-plan usage.",
+            "Any ChatGPT plan usage is same-authenticated-user only, from that user's controlled runtime and for that connected app; no shared pool, resale, transfer, token sharing or cross-user fulfillment."
           ],
           "required_artifacts": [
             "provider_registry_contract",
@@ -2217,7 +2221,25 @@
     "budget_extension_schema": "schemas/agent_loop_extension_request.schema.json",
     "agent_budget_rule": "Bound execution authority, not intelligence. A QUICK pilot profile is not a global cap. Larger DEEP/LONG_HORIZON/EXPERIMENTAL finite budgets require approved TaskSpecs or a user-approved extension.",
     "progress_policy": "Research, reproduction, dependency resolution and debugging can count as progress without a code diff when supported by a new source/evidence, eliminated hypothesis, changed error fingerprint, resolved dependency, improved tests or accepted artifact.",
-    "residential_egress_policy": "USER_DIRECTED_BROWSER_ONLY; no open proxy or unapproved third-party traffic through contributor devices."
+    "residential_egress_policy": "USER_DIRECTED_BROWSER_ONLY; no open proxy or unapproved third-party traffic through contributor devices.",
+    "chatgpt_plan_route": {
+      "integration": "SIGN_IN_WITH_CHATGPT",
+      "plan_usage_eligible_plans": [
+        "GO",
+        "PLUS",
+        "PRO",
+        "BUSINESS"
+      ],
+      "free_plan_usage_eligible": false,
+      "sign_in_only_may_be_available_to_free": true,
+      "same_authenticated_user_only": true,
+      "same_user_controlled_runtime_required": true,
+      "plan_usage_pooling_transfer_resale_or_cross_user_fulfillment": false,
+      "terms_source": "https://openai.com/policies/sign-in-with-chatgpt-terms/revisions/2026-11-04/",
+      "help_source": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+      "verified_at": "2026-12-04",
+      "dynamic_reverification_required": true
+    }
   },
   "inference_provider_policy": {
     "provider_registry_required": true,
