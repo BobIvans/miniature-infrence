@@ -13,7 +13,7 @@ Start one coordinated campaign with parallel, non-overlapping work packages. The
 
 The launch can create all independent task nodes at once. Actual concurrency is limited by available worker slots, inference capacity, provider quotas, disk/CPU and evaluator throughput. Do not create hundreds of simultaneously decoding agents on a single MI300X.
 
-Start with 3–5 implementation workers, one coordinator and one independent evaluator. Research/read-only agents may work in parallel if they do not consume the same constrained inference capacity. Increase worker concurrency only after isolated worktrees, leases, queue behavior and accepted-work lift are measured.
+Start with one real coding worker and one deterministic evaluator process; independent read-only research, model/backend audits and disjoint infrastructure tasks may proceed in parallel under their own task contracts. The first raw Inkling GPU baseline runs as soon as its own model, durable-receipt, STOP/destroy and spend gates pass; it does not wait for two-worker coding qualification. Increase coding worker concurrency only after isolated worktrees, leases, queue behavior and accepted-work lift are measured.
 
 ## 2. Stable agent roster
 
@@ -135,7 +135,7 @@ Read [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FA
 - GPU/node telemetry starts at 2–5 seconds while serving and 15–30 seconds when idle.
 - Strategy model calls are milestone-driven: new goal, wave completed, material blocker, repeated failure, resource/quality shift or explicit user request.
 - Cloud reconciliation runs every 30–60 seconds and on provider events.
-- Use 3–5 implementation workers initially, one coordinator and one independent evaluator. Expand toward 4–8 only after genuine parallelism, isolated worktrees and accepted-task goodput are measured.
+- Use one initial real coding worker, one coordinator and one deterministic evaluator process. Run model/runtime research and independent non-conflicting infrastructure work in parallel. Expand coding concurrency toward 2, then 4–8 only after genuine overlap, isolated worktrees and accepted-task goodput are measured.
 - Separate logical agent sessions from active model decode streams and inference queue depth.
 - Keep the current active budget at one physical MI300X. Inkling 2 Mini is the first small model to qualify; 30M output tokens/hour is an unmeasured target requiring 8,333 committed output tokens/sec.
 - At idle, flush and verify artifacts, then destroy an approved GPU instance; powering it off is not sufficient to stop billing on AMD Developer Cloud. Do not provision or increase spend without an explicit owner-approved cap.
