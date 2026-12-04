@@ -224,3 +224,29 @@ New execution gates:
 - Added the source-linked backlog/repository intelligence architecture, NextActionCandidate schema, ResourceReservation schema, three pure Python function prototypes and their unit tests. The CI workflow now runs all new suites.
 - **Scope limits:** DeliveryGuard, priority ranking and RAM placement are currently pure tested functions. They are not yet wired to every conversation event, the durable EventStore, Git/RepoIntel delta feed, CI/runtime incident stream, atomic RAM/task lease transaction, or live scheduler. W2-12/W2-13/W2-14 remain implementation work packages. A PLANNED RAM result is not an active reservation. The passing CI is not evidence that agents are running, a thousand-worker scheduler is deployed, or user devices currently contribute compute.
 - PR #94 remains Open Draft and unmerged.
+
+
+## Internet Research Tab, Inkling intelligence source and cross-instance resume — 2026-12-04
+
+**Validated PR head:** `770f6eed55125f7b0c7f48382b0d7047d6f0b3ab`  
+**GitHub Actions run:** [#47393983795 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47393983795)
+
+Mission graph and checks:
+- **9 roles · 7 grouping waves · 67 tasks · 244 dependency edges · 6 parallel workstreams**.
+- Execution remains `CONTINUOUS_PARALLEL_CLOSED_LOOP`; W0–W6 are not global serial stages.
+- Whitespace validation: PASS.
+- Mission manifest, task ownership, dependency graph, schema structure and local-link validation: PASS.
+- Agent Floor and iteration-handoff projection tests: PASS.
+- Request-to-delivery evidence guard: PASS.
+- Deterministic next-action priority projection: PASS.
+- Node-local RAM placement planner: PASS.
+
+New contracts in this revision:
+- Official intelligence baseline pinned as `thinkingmachines/Inkling-2-Mini`; full immutable revision and every file hash must be resolved at qualification time. The model is the reasoner, not the browser, scheduler, agent harness or permission authority.
+- W3-01 now defines the cloud Internet / Research Tab and agent-callable web tools. Its dependencies are W1-02, W1-11, W2-01 and W2-05; it has **no W2-08 dependency**. Local Windows/Chrome control remains a separate optional device capability.
+- Added `WebSourceEvidence` schema so web research captures URL, publisher, title, retrieval time, content hash, artifact ID, extractor version and untrusted-source label.
+- Added `ComputeCheckpointManifest`, `ComputeResumeReceipt` and `ComputeFailoverPolicy` schemas. W1-16 now requires the same logical mission/task/run to resume on a replacement instance with a new attempt/session, incremented fencing token, verified workspace/checkpoint hashes, and completed-tool idempotency.
+- KV cache transfer is optional and not required for portability; default is discard/recompute from the last committed safe point.
+- Automatic replacement provisioning requires an enabled owner-approved provider/SKU/backend profile and exact hourly/total extra-spend caps. It is disabled by default; Tab reload never provisions a GPU.
+
+**Scope limits:** the CI is mission/schema/ownership validation plus existing deterministic projector/backlog/allocator tests. It does not deploy the Internet Tab, run a live agent swarm, start an AMD/NVIDIA GPU, download Inkling weights, test an actual failover, or measure throughput. The same-logical-run migration and web research browser are execution work packages, not capabilities claimed live. PR #94 remains Open Draft and unmerged.
