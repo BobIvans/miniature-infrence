@@ -143,7 +143,7 @@ The handoff is a set of references and compact state, not a second archive. Reso
 | Execution truth | Existing SQLite EventStore for single-host qualification | PostgreSQL transaction semantics before multi-host shared claims |
 | Large immutable content | Content-addressed artifact pointers; bounded small receipts only in SQLite | Private object storage, hash verification and tenant quotas |
 | Retrieval | Exact IDs + indexed relational filters + SQLite FTS5/BM25 | Same-corpus benchmark before vectors/rerankers or alternate engines |
-| Observer read model | Pure projection from EventStore rows | Versioned snapshot rebuild + incremental cursor |
+| Observer read model | Incremental materialized projection in the same canonical EventStore database, with a durable projection watermark | Atomic projection+cursor commits, bounded replay, deterministic rebuild and snapshot/stream cursor consistency |
 | Browser updates | Authenticated REST snapshot + SSE | WebSocket only for interactive bidirectional streams |
 | Worker identity | mission/task/run/session/agent/worker/lease IDs | Signed host attestations and cross-host fencing |
 | Context handoff | Source/artifact/decision refs + SHA-256 manifest | ACL-filtered progressive C0-C3 resolver |
@@ -152,6 +152,33 @@ The handoff is a set of references and compact state, not a second archive. Reso
 | Security | Least privilege, ACL checks, redaction, explicit capture | Tenant-isolation tests, key rotation, audit and retention controls |
 
 SQLite is appropriate for the first single-host qualification path because the existing code already uses it. Do not declare it a multi-host database or use it for concurrent cloud claims without transaction tests. Move the authoritative shared ledger to PostgreSQL when the runtime crosses to multiple hosts; preserve the same event, idempotency and fencing semantics.
+
+### 6.1 Durable projection and cursor correctness
+
+A pure projector over an in-memory list is the right unit-test boundary, but it is not sufficient for a live floor. The hosted API must not rebuild every AgentCard by scanning the complete event history on every request.
+
+Use one canonical event ledger and one rebuildable read model:
+
+- **Canonical event ledger:** append-only EventStore rows. Durable event ID is the replay order. Producer `occurred_at` is provenance time, not the global ordering key.
+- **Incremental projection:** Agent Floor session rows plus a projection watermark, stored in the same EventStore database/adapter. They are disposable derived state, not a second event ledger, scheduler, task registry or lease authority.
+- **Projector transaction:** read one bounded `events_after(cursor, limit)` page; apply all events; update AgentCard/session rows and the applied-event cursor in the same database transaction. A crash commits both or neither.
+- **Rebuild:** clear/rebuild the derived projection from event cursor zero (or a new projection generation), then atomically publish the new generation and watermark. Rebuild must produce the same canonical snapshot hash as incremental projection over the same log.
+- **Snapshot watermark:** return `event_high_water_id`, `projection_cursor`, `projection_lag_events`, projection generation/version and `generated_at`. Never describe a snapshot as current when its applied cursor trails the ledger.
+- **Snapshot-to-stream handoff:** read the materialized snapshot and its applied cursor consistently. Subscribe to SSE after that cursor; events committed between snapshot creation and stream connection are recovered by replay. Clients deduplicate at-least-once deliveries by durable event ID.
+- **Cursor rules:** keep filters fixed for one cursor stream; reject malformed/negative cursors; use ascending event ID order; enforce a hard maximum page size. If future retention/compaction makes a cursor unavailable, return an explicit `CURSOR_EXPIRED / RESET_REQUIRED`, never an empty successful response.
+- **Projection isolation:** the observer can read snapshots and events but cannot mutate task status, claims, leases, budgets, dispatch or STOP state. The supervisor and scheduler remain the only owners of those writes.
+
+This solves the scaling trap: a busy floor reads a bounded materialized snapshot, while one projector consumes bounded event pages in the background. It also makes recovery measurable through the event high-water mark and projection lag.
+
+### 6.2 Agent telemetry and process truth
+
+Keep three independent signals separate:
+
+1. Worker lifecycle events: the worker says which phase/tool/checkpoint it is executing.
+2. Lease heartbeat: the scheduler says the worker's task authority is still current.
+3. Host-process observation: the supervisor independently confirms that the process/container exists and has not exited.
+
+`LIVE_CONFIRMED` requires fresh positive evidence from both the heartbeat/lease side and host-process side. Missing, stale, malformed or self-reported process evidence is UNKNOWN, not alive. A terminal event or observed process exit revokes live confirmation immediately. PID reuse must be guarded by process start identity, not PID alone.
 
 ## 7. Language and performance choice
 
@@ -207,38 +234,33 @@ Do not report agents/hour, parallel goodput or model efficiency from synthetic f
 
 ## 10. Next integration sequence
 
-The canonical mission manifest makes the following implementation units executable only after their TaskSpecs are compiled, source-pinned, approved and validated:
+The canonical mission manifest now tracks this implementation chain:
 
-- **W1-07 — Reference projection and bounded handoff:** read-only AgentCards, truthful liveness, source/artifact/decision/checkpoint references, hard reference limits and explicit truncation coverage.
-- **W1-08 — EventStore cursor queries:** bounded indexed `events_after(cursor, limit, filters)`, deterministic replay and at-least-once delivery.
-- **W1-09 — Worker event instrumentation:** unique run/session identity, durable start/heartbeat/activity/tool/checkpoint/artifact/terminal EventEnvelope records.
-- **W1-10 — Host supervisor:** independent process observation, process-exit evidence and confirmed process-tree stop.
-- **W1-11 — Observer API and SSE:** authenticated read-only snapshot/history API, cursor replay and reconnect.
-- **W1-12 — TaskSpec compiler and dispatch gate:** immutable exact-SHA worker packets; incomplete or unapproved packets are blocked.
-- **W1-13 — Durable Agent Floor projection:** incremental materialized read model and projection watermark in the canonical EventStore database; bounded batches, atomic cursor+projection commits and deterministic rebuild.
-- **W1-14 — Independent observer qualification:** two local OS worker processes, EventStore append, supervisor, projection, authenticated snapshot, SSE reconnect and restart/rebuild. This proves local process integration only, not cloud worker qualification.
+- **W1-07:** harden the read-only Agent Floor projector and bounded previous-iteration handoff references.
+- **W1-08:** add bounded, indexed EventStore cursor reads and deterministic at-least-once replay.
+- **W1-09:** instrument worker lifecycle events with stable mission/run/session/lease identity and idempotency.
+- **W1-10:** add independent host-process observation and confirmed process-tree STOP.
+- **W1-13:** build the incremental, rebuildable Agent Floor materialized projection and atomically persisted watermark inside the canonical EventStore.
+- **W1-11:** expose authenticated read-only snapshot/history APIs and SSE replay, using the projection watermark for gap-free snapshot-to-stream handoff.
+- **W1-14:** independently qualify the whole observer path with two local OS child processes, reconnect and restart/rebuild tests. This is not a cloud-worker qualification.
+- **W1-12:** compile and validate an immutable TaskSpec before dispatch; invalid or incomplete packets are BLOCKED_SPEC_INCOMPLETE.
+- **W2-05:** connect the browser Agent Inspector only after the observer integration receipt passes.
 
-The browser Agent Inspector task **W2-05** must wait for the required projection, observer API and independent qualification. It cannot manufacture agent states or substitute mock cards for worker telemetry.
+The machine-readable contracts are:
+- `schemas/agent_event_envelope.schema.json` — durable, idempotent event envelope.
+- `schemas/task_spec.schema.json` — exact-base, source-grounded, ownership-scoped, budget-bounded worker packet.
+- `schemas/decision_receipt.schema.json` — evidence-linked decision outcome.
 
-### Machine-readable contracts
+A manifest row is a plan, not an executable worker packet. Every dispatch must produce a valid TaskSpec with an exact base SHA, context source hashes/locators, path/interface ownership, tool/sandbox policy, acceptance criteria, bounded resource ceilings and explicit budget approval. Missing fields are blockers; workers must not guess or silently default them.
 
-- `schemas/agent_event_envelope.schema.json` — durable event identity, mission-scoped monotonic sequence, timestamps, producer, idempotency key and typed correlation/lease references.
-- `schemas/task_spec.schema.json` — exact-base, source-grounded, ownership-scoped, security- and budget-bounded worker packet.
-- `schemas/decision_receipt.schema.json` — evidence-linked decision outcome with alternatives, verdict, reviewer, confidence and concise rationale.
+The implementation order is:
 
-A mission manifest row is a plan, not an executable worker packet. Before dispatch, the coordinator must compile a TaskSpec with exact repository/base SHA, ACL-filtered source IDs and hashes, prior run/checkpoint/decision references, owned paths and interface locks, tool/network/sandbox policy, acceptance criteria, bounded resource ceilings and explicit budget approval. Missing or stale fields produce `BLOCKED_SPEC_INCOMPLETE`; agents must not guess or silently default them.
-
-### Implementation and qualification order
-
-1. Add atomic bounded `events_after(cursor, limit, filters)` to the canonical EventStore.
-2. Instrument worker start, heartbeat, tool start/finish, checkpoint, artifact and terminal events with unique session/run/lease/fencing identity.
-3. Add independent host process observations and confirmed process-tree STOP receipts.
-4. Build the materialized Agent Floor projection in the same canonical EventStore database; atomically commit each projection page and its watermark.
-5. Expose authenticated snapshot/history APIs and SSE replay from a returned cursor.
-6. Compile and validate TaskSpec before any dispatch command can start a worker.
-7. Wire the existing local Control Center UI to real snapshot and SSE contracts; label local-only and hosted modes separately.
-8. Independently run two local OS worker processes, reconnect SSE, restart the observer, rebuild projections and compare canonical snapshot hashes.
-9. Only after local qualification, adapt the same contracts to cloud Postgres and multi-host workers; prove transactions, fencing, isolation, ACLs and recovery again.
-10. Benchmark Python projection, SQL query plans, event batch sizes and p50/p95 latency. Introduce Rust or NATS only if measured bottlenecks justify them.
-
-Do not claim a live Agent Operations Floor, cloud multi-agent parallelism or production STOP until W1-14 and the subsequent cloud qualification gates have produced their receipts.
+1. Implement bounded `events_after(cursor, limit, filters)` in the canonical EventStore.
+2. Instrument worker start, heartbeat, activity/tool, checkpoint, artifact and terminal events.
+3. Add independent host process observation and verified process-tree STOP.
+4. Consume the ledger incrementally into the same-database Agent Floor materialized projection; commit its cursor and derived rows atomically.
+5. Expose authenticated read-only snapshot/history APIs and SSE replay from the returned projection cursor.
+6. Run two local OS worker processes through event append, supervisor, projection, API/SSE, disconnect/reconnect and observer restart/rebuild.
+7. Connect the browser Inspector to those real APIs and show projection lag, heartbeat age, process evidence, artifacts and source references.
+8. Keep cloud two-worker qualification as a separate later gate under W2-01/W2-06, after reservations, fencing, STOP and recovery pass.
+9. Benchmark bounded query/projection p50/p95, event backlog, replay gaps and snapshot freshness. Introduce Rust only if measured CPU profiling proves the Python projector is the bottleneck.
