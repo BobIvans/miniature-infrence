@@ -38,3 +38,7 @@ This is the single canonical parent PR for the browser AI Command Center build c
 The separate hosted web app becomes useful when it shows authenticated mission state, at least one real cloud worker, task events, a clickable agent inspector, a selected repository/function task, patch/evaluator evidence, a real STOP and restart recovery. Two overlapping isolated workers are the first parallelism qualification. GPU benchmarks, full archives, voice/video and Web3 live actions are later capability expansions, not prerequisites for the first useful tab.
 
 This PR is a mission/dispatch specification. It does not turn the current ChatGPT conversation tab into the deployed product and does not by itself deploy the hosted UI, webhook, workers or GPU runtime. The existing local Krypton page on `127.0.0.1:8765` remains a separate read-only prototype until the code branch is integrated and real event/worker APIs are qualified.
+
+9. `AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md` — authoritative task claims, leases, fencing, separate worktrees and restart recovery.
+10. `CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md` — source-aware chunk tree, multiple retrieval indexes, incremental processing and benchmark policy.
+11. `scripts/mission/validate_mission.py` — dependency-free contract lint used by GitHub Actions.
