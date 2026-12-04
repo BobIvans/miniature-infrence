@@ -1,5 +1,5 @@
 {
-  "schema_version": "agent-wave.v1.1",
+  "schema_version": "agent-wave.v1.2",
   "mission_id": "CLOUD-COMMAND-CENTER-2026-12-04",
   "state": "PLANNED_NOT_DISPATCHED",
   "language": {
@@ -272,7 +272,9 @@
         "cost_per_million_output_tokens_required": true,
         "cost_per_accepted_task_required": true,
         "exact_model_hardware_runtime_workload_fingerprint_required": true,
-        "mock_results_must_be_labelled_simulated": true
+        "mock_results_must_be_labelled_simulated": true,
+        "api_token_cost_must_not_be_confused_with_gpu_cost": true,
+        "actual_account_pricing_and_credits_must_be_verified": true
       },
       "lifecycle_policy": {
         "persistent_state_off_compute_node": true,
@@ -284,7 +286,16 @@
         "provider_api_capability_must_be_verified": true,
         "auto_spend_default": "ZERO",
         "auto_provision_default": false,
-        "auto_delete_default": false
+        "auto_delete_default": false,
+        "provider_specific_amd_warning": {
+          "power_off_stops_billing": false,
+          "billing_continues_until_destroy": true,
+          "destroy_can_remove_vm_data": true,
+          "free_credits_cover_attached_storage_or_backups": false,
+          "credit_expiry_must_be_verified": true,
+          "durable_external_backup_required_before_destroy": true,
+          "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html"
+        }
       },
       "acceptance": [
         "GPU instance stop/delete does not delete project history, tasks, event ledger, model receipts, patches, transcripts or source archives.",
