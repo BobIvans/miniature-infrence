@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/conversation_segment_manifest.schema.json",
+  "title": "ConversationSegmentManifest",
+  "description": "An immutable internal execution-segment handoff for one continuous visible conversation thread. Original messages remain in the canonical source archive and are never replaced by segment summaries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "segment_id",
+    "conversation_thread_id",
+    "sequence",
+    "created_at",
+    "previous_segment_id",
+    "source_message_refs",
+    "source_archive_refs",
+    "context_pack",
+    "execution",
+    "continuity",
+    "visible_thread"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "conversation-segment-manifest.v1"
+    },
+    "segment_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "conversation_thread_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "previous_segment_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "source_message_refs": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message_id",
+          "content_sha256",
+          "language"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 35
+          },
+          "role": {
+            "enum": [
+              "USER",
+              "ASSISTANT",
+              "TOOL",
+              "SYSTEM_DERIVED"
+            ]
+          }
+        }
+      }
+    },
+    "source_archive_refs": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "content_sha256"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "context_pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "content_sha256",
+        "tokenizer_id",
+        "token_count",
+        "included_source_refs",
+        "omitted_source_count",
+        "retrieval_policy_version"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "tokenizer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "token_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_source_refs": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "omitted_source_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retrieval_policy_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "summary_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "summary_is_derived_only": {
+          "const": true
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_id",
+        "model_id",
+        "model_revision",
+        "session_id"
+      ],
+      "properties": {
+        "provider_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "model_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "continuity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_messages_preserved",
+        "coverage_status",
+        "checkpoint_verified",
+        "handoff_receipt_id"
+      ],
+      "properties": {
+        "original_messages_preserved": {
+          "const": true
+        },
+        "coverage_status": {
+          "enum": [
+            "COMPLETE_WITHIN_KNOWN_SOURCE_SCOPE",
+            "PARTIAL",
+            "UNKNOWN_SCOPE"
+          ]
+        },
+        "checkpoint_verified": {
+          "type": "boolean"
+        },
+        "handoff_receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "omission_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        }
+      }
+    },
+    "visible_thread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "same_thread_id",
+        "new_chat_action_required",
+        "transcript_order_preserved"
+      ],
+      "properties": {
+        "same_thread_id": {
+          "const": true
+        },
+        "new_chat_action_required": {
+          "const": false
+        },
+        "transcript_order_preserved": {
+          "const": true
+        }
+      }
+    }
+  }
+}
