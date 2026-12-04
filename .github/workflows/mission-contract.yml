@@ -8,6 +8,7 @@ on:
       - "docs/mission/**"
       - "AGENTS.md"
       - "README.md"
+      - "schemas/**"
       - "scripts/mission/**"
       - ".github/workflows/mission-contract.yml"
   push:
