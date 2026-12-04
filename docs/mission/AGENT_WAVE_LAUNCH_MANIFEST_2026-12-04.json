@@ -892,7 +892,9 @@
             "tests/local_pc",
             "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
             "schemas/local_pc_access_request.schema.json",
-            "schemas/local_pc_capability_grant.schema.json"
+            "schemas/local_pc_capability_grant.schema.json",
+            "schemas/local_pc_access_request_v2.schema.json",
+            "schemas/local_pc_capability_grant_v2.schema.json"
           ],
           "dependencies": [
             "W1-01",
@@ -922,7 +924,12 @@
             "Browser, desktop UIA, keyboard/pointer injection, filesystem read/write, workspace execution, screen capture, microphone and camera are separate capabilities; one approval cannot implicitly grant another.",
             "Device commands never execute directly from a browser notification payload; the notification links to the authenticated approval surface, and the API verifies actor, request hash, TaskSpec, expiry and device/session binding.",
             "User takeover, pause, revoke and STOP preempt the action queue; confirmed process-tree termination is required before reporting STOPPED.",
-            "The actual Windows device test records OS build, agent SHA, adapter versions, granted capability set, approval/revocation traces and unsupported operations."
+            "The actual Windows device test records OS build, agent SHA, adapter versions, granted capability set, approval/revocation traces and unsupported operations.",
+            "Support an explicitly opt-in USER_AUTHORIZED_GENERAL_COMMAND profile in addition to the standard allowlisted argv profile; novelty alone is not a denial reason.",
+            "Before general-command execution, show exact interpreter/executable, argv and command bytes, target, cwd, paths, network destinations, timeout, output cap, data changes and concrete risk reasons.",
+            "Support DENY, ALLOW_ONCE, ALLOW_FOR_TASK and a bounded WORKSPACE_SESSION grant; bind the grant to request/task hashes, device, target, expiry and action count.",
+            "Run as the signed-in user using shell=False process creation; if the user explicitly selects PowerShell/Bash, show the interpreter and exact script as argv. Administrator elevation requires a separate OS confirmation.",
+            "Keep a visible active-session indicator, append each command/result to the event ledger and provide immediate revoke/STOP."
           ],
           "required_artifacts": [
             "local_device_pairing_contract",
@@ -993,7 +1000,10 @@
             "The looped-transformer architecture of Inkling 2 Mini is explicitly not treated as an unbounded agent loop and is not modified or short-circuited by orchestration policy.",
             "For the initial Inkling 2 Mini pilot, use finite defaults of at most 8 agent steps, 12 model calls, 20 tool calls, 2 retries, 0 recursive child tasks, 4,096 new tokens per call and 900 seconds wall time; stricter task-level limits are allowed.",
             "The official Inkling model card's repetitive-reasoning warning is treated as an explicit risk input: max_new_tokens and max agent turns are mandatory, not optional tuning.",
-            "After a STALLED verdict, the same model profile is not automatically relaunched against unchanged source/checkpoint/test hashes; require evaluator/human review or an explicitly approved alternate profile with a fresh TaskSpec."
+            "After a STALLED verdict, the same model profile is not automatically relaunched against unchanged source/checkpoint/test hashes; require evaluator/human review or an explicitly approved alternate profile with a fresh TaskSpec.",
+            "Treat 8 steps / 12 calls / 20 tools / 4,096 tokens per request / 900 seconds as the SMOKE qualification profile, not a universal ceiling for difficult tasks.",
+            "Support finite QUICK, SMOKE, BALANCED, DEEP and EXPERIMENTAL profiles with task-aware no-progress windows, total token budgets and model/tool/deadline limits.",
+            "Complexity or novelty alone must not block a task. A budget extension requires a bounded checkpoint, explicit user approval, a new immutable TaskSpec/budget revision and a linked new attempt/run; a worker cannot self-escalate."
           ],
           "required_artifacts": [
             "agent_loop_policy_schema",
