@@ -98,7 +98,233 @@
             "minLength": 1,
             "maxLength": 64
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "CPU_CORES"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "cores"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "HOST_RAM_BYTES"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "CPU_MEMORY_BANDWIDTH_BPS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes_per_second"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "GPU_VRAM_BYTES"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "GPU_COMPUTE_PERCENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "percent"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "NPU_COMPUTE_PERCENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "percent"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "DISK_BYTES"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "STORAGE_READ_BPS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes_per_second"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "STORAGE_WRITE_BPS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes_per_second"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "STORAGE_IOPS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "iops"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "NETWORK_INGRESS_BPS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes_per_second"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "NETWORK_EGRESS_BPS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "bytes_per_second"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "VIDEO_CODEC_SESSIONS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "sessions"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "resource_kind": {
+                  "const": "POWER_WATTS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "unit": {
+                  "const": "watts"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "allowed_workload_classes": {
