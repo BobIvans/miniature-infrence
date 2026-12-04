@@ -55,6 +55,28 @@ class DistributedComputeSchemaTests(unittest.TestCase):
         self.assertIn("GPU_COMPUTE_PERCENT", item["properties"]["resource_kind"]["enum"])
         self.assertIn("NETWORK_EGRESS_BPS", item["properties"]["resource_kind"]["enum"])
 
+    def test_resource_units_are_bound_to_resource_kind(self):
+        for name in ("resource_vector_reservation.schema.json", "resource_contribution_offer_v2.schema.json"):
+            schema = load(name)
+            item = schema["properties"]["resource_vector"]["items"]
+            enum = set(item["properties"]["resource_kind"]["enum"])
+            constraints = {
+                rule["if"]["properties"]["resource_kind"]["const"]:
+                rule["then"]["properties"]["unit"]["const"]
+                for rule in item["allOf"]
+            }
+            self.assertEqual(enum, set(constraints))
+        schema = load("resource_vector_reservation.schema.json")
+        mapping = {
+            rule["if"]["properties"]["resource_kind"]["const"]:
+            rule["then"]["properties"]["unit"]["const"]
+            for rule in schema["properties"]["resource_vector"]["items"]["allOf"]
+        }
+        self.assertEqual(mapping["HOST_RAM_BYTES"], "bytes")
+        self.assertEqual(mapping["CPU_CORES"], "cores")
+        self.assertEqual(mapping["GPU_COMPUTE_PERCENT"], "percent")
+        self.assertEqual(mapping["NETWORK_EGRESS_BPS"], "bytes_per_second")
+
     def test_v2_offer_has_strict_typed_policy_objects_and_no_unrestricted_egress(self):
         schema = load("resource_contribution_offer_v2.schema.json")
         props = schema["properties"]
