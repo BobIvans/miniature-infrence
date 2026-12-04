@@ -196,3 +196,16 @@ Agents also emit ResourceFrictionEvents for OOM, storage pressure, WAL/backups, 
 The optional Telegram private-channel adapter is a secondary encrypted mirror for compact receipts or pointers only. Telegram Bot API currently documents 50 MB bot uploads and 20 MB getFile downloads; Premium user uploads are 4 GB but paid. These limits are not an unlimited-free-storage guarantee. PostgreSQL and private object storage remain canonical.
 
 See [RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md](RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md).
+
+
+## Continuous Memory Fabric and provider-foundation clarification
+
+The expanded contract is [MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md](MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md).
+
+- The browser product offers one continuous visible conversation with automatic internal model-session/segment rollover, source-linked context packs, immutable original history and a memory audit view. There is no arbitrary application-level lifetime segment count, but model requests, storage, bandwidth, retention and spend remain tied to real provider capacity and limits.
+- Storage is tiered: canonical Postgres/EventStore metadata, private content-addressed object storage, independent backup, rebuildable indexes, hot caches, optional BYOS and explicitly opted-in encrypted contributor replicas. Contributor nodes are not the only copy of critical originals.
+- W0-08 now owns a read-only Type-2 review of the minimum service stack beyond AMD: web/edge, one Postgres, private object storage, a small always-on CPU control plane, transient queues, observability/secrets, GPU and external-model routes, BYOS, Telegram mirror and restore.
+- There is no one-request-per-domain hard cap. W3-07 uses adaptive per-host and per-API-route concurrency, shared deduplication for identical fetches and continued parallel work across independent sources.
+- A user may complete an allowed interactive challenge in the same visible authorized session. A denial is not a reason to rotate identity. A dedicated clean/stable egress offer is a separate customer-authorized QA service, not a bypass fallback.
+- ChatGPT plan usage is a conditional provider adapter, not an unrestricted token pool: only official supported same-user routes; current eligibility and distribution approval apply. A consumer Free UI session is not an API quota.
+- Telegram remains a secondary mirror of compact encrypted receipts and object pointers. It is not the canonical Library or a promise of unlimited free object storage.
