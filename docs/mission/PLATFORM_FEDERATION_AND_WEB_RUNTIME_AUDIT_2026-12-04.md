@@ -46,7 +46,8 @@ The mission is coordinated from Miniature, but a GitHub pull request belongs to 
 |---|---|---|
 | Mission/task/run ledger, leases, worker supervisor, model admission, evaluator, Command Center API/UI | BobIvans/miniature-infrence | Existing EventStore, task contracts, scheduler, agent loop, Knowledge Studio and Control Center surfaces after exact-code audit |
 | Web3/flashloan domain, strategy evidence, RepoIntel graph and context capsule producer | BobIvans/studious-pancake | Existing src/intelligence graph/snapshot owners and PR #723 capsule contract |
-| Chrome extension, local Windows/Desktop connector, browser-site adapter and existing local source Library | BobIvans/scaling-chrome-extensions | Existing content-lab, local-agent, one-click-context and desktop owners |
+| Standalone Local PC Agent, Windows UIA/CDP adapters, device pairing and command grants | BobIvans/miniature-infrence | Mission API, TaskSpec, EventEnvelope and supervisor; no browser extension dependency |
+| Chrome extension, optional legacy desktop/capture adapters and existing local source Library | BobIvans/scaling-chrome-extensions | Existing content-lab, local-agent, one-click-context and desktop owners; optional integration only |
 
 Related source anchors last inspected in the earlier audit:
 - Studious main: 0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54.
@@ -65,10 +66,11 @@ Separate the planes:
 1. Web frontend: mission graph, agent cards, inspector, function explorer, event timeline, resource view and command input.
 2. Control API: authenticated Mission API backed by Miniature's canonical task/run/event ledger.
 3. Remote workspace: isolated cloud checkout, editor, terminal, browser and test environment.
-4. Local Runtime connector: optional, explicitly installed pairing for the user's own Windows machine and selected browser profile.
-5. Inference nodes: remote model-serving endpoints, never trusted based only on a dashboard label.
+4. Miniature Local PC Agent: optional, separately installed Windows process, paired outbound to the Mission API. It uses CDP for a granted browser target and Windows UIA for selected desktop controls; it requires no browser extension or Scaling Chrome Extensions runtime.
+5. Optional Scaling adapter: extension-specific capture and legacy browser/desktop integrations only; never required for direct device control.
+6. Inference nodes: remote model-serving endpoints, never trusted based only on a dashboard label.
 
-A normal hosted web page cannot silently control the local operating system. The optional local connector must use an authenticated outbound pairing/session, device identity, short-lived revocable grants, explicit target selection and visible STOP. Do not expose an unauthenticated localhost port to a hosted origin.
+A normal hosted web page cannot silently control the local operating system. The Miniature Local PC Agent must use user-initiated authenticated outbound pairing, device identity, short-lived revocable capability grants, explicit target selection and visible STOP. Do not expose an unauthenticated localhost port to a hosted origin. Browser CDP and Windows desktop UIA are separate capabilities; screen/audio capture and raw input injection require separate grants.
 
 The existing Krypton prototype is useful but is not the completed hosted product. Its initial UI is served by a loopback-only Laya Desk server and reads /api/state, /api/functions and /api/tasks. It does not yet prove a hosted agent command API, real worker event stream, real remote shell, full task mutation path, or authenticated local-PC bridge. Re-audit PR #87 source and tests before reusing exact endpoints.
 
@@ -157,10 +159,11 @@ The typed decision ledger remains canonical truth. Semantic retrieval can sugges
 1. W0 audit: refresh SHAs, inspect exact code, tests, dependencies and PR ancestry for all three repositories.
 2. Contract freeze: define MissionCommand, TaskClaim/Lease, WorkerSession, PatchBundle, ComputeNode, ContextCapsule, EventEnvelope and EvaluationReceipt.
 3. Web task loop: authenticated browser → create validated task → real worker → event stream → agent inspector → patch → independent evaluation → STOP → restart recovery.
-4. Local connector: pair the user's selected device/browser only after cloud mode is useful and local permissions/device tests pass.
-5. Library adapter: connect the canonical Library by versioned read APIs; migrate only with hash-verified export, idempotent import, rollback and coverage receipts.
-6. Supabase: local mock and RLS tests first; real project only after explicit owner selection and approval.
-7. GPU federation: node contract and mock tests first; qualify the current AMD campaign separately; NVIDIA remains NOT_CONNECTED until a real node receipt exists.
+4. Direct local PC control: implement the Miniature-owned Windows Local PC Agent after the authenticated Mission API, TaskSpec gate, observer and STOP path exist. Qualify CDP and UIA separately; no SCE dependency.
+5. Optional SCE adapter: integrate extension-specific capture or legacy browser functions only when W0 evidence proves a concrete benefit and its own permission/device tests pass.
+6. Library adapter: connect the canonical Library by versioned read APIs; migrate only with hash-verified export, idempotent import, rollback and coverage receipts.
+7. Supabase: local mock and RLS tests first; real project only after explicit owner selection and approval.
+8. GPU federation: node contract and mock tests first; qualify the current AMD campaign separately; NVIDIA remains NOT_CONNECTED until a real node receipt exists.
 
 ## 9. Acceptance gates
 
