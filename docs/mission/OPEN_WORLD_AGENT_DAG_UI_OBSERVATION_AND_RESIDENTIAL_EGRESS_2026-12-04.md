@@ -178,7 +178,7 @@ For model training, provider evaluation, screen/microphone/camera recording and 
 
 ## 7. Residential egress: a future on-demand paid access product
 
-The intended product is not the sale or transfer of ownership of an IP address. It is a customer purchasing a controlled, metered session through a consenting participant's residential network exit when a task genuinely requires a residential IP.
+The intended product is not the sale or transfer of ownership of an IP address. It is a separately approved, controlled, metered session for verified customer-authorized testing of customer-owned or explicitly authorized destinations (for example geographic QA, availability or ad-rendering validation). It is not a general-purpose proxy or a way to bypass a third party's anti-bot controls, rate limits, CAPTCHA or access refusal.
 
 Product behaviour:
 - residential egress is not the default route for the swarm, model inference, ordinary browsing or background telemetry;
@@ -186,8 +186,9 @@ Product behaviour:
 - only when an authenticated customer explicitly requests and pays for a residential-egress capability should the scheduler seek a matching, eligible, consenting and online contributor node;
 - the participant's offer controls schedule, maximum sessions, bytes, destinations/use classes, rate, compensation, duration and immediate pause/revoke;
 - the service records customer, task, contributor offer, node/session fingerprint, time window, byte counters, routing result, complaints and settlement receipts;
-- customers receive access to a temporary, policy-bound egress session; they do not acquire, own or permanently control the participant's IP address;
-- an exit node is not available for arbitrary anonymous public relay. Customer identity/account, task purpose, destination policy, rate caps and abuse controls are part of the commercial product;
+- customers receive access to a temporary, policy-bound egress session only for the approved destination scope; they do not acquire, own or permanently control the participant's IP address;
+- a 403, 429, CAPTCHA or explicit site refusal never triggers automatic exit rotation; stop or pause the session, honor Retry-After or request human action in the same authorized session where permitted;
+- an exit node is not available for arbitrary anonymous public relay, scraping evasion or bypass use. Customer identity/account, proof of destination authorization, task purpose, destination allowlist, rate caps and abuse controls are part of the commercial product;
 - include pre-activation reputation checks, ongoing coarse IP reputation/health signals, rate/anomaly limits, complaint handling, rapid quarantine, cooldown and contributor/customer dispute flow;
 - IP reputation is not a permanent property or guarantee: ISP reassignment, shared/CGNAT conditions, previous users and external blocklists can affect it. Report measured status and replace/quarantine unhealthy exits rather than promising a universally clean IP;
 - do not inspect arbitrary content payloads or record users' browsing history as a reputation mechanism. Keep network-security/billing metadata minimal and retention-limited.
@@ -216,3 +217,8 @@ Existing W2-09 remains the external loop/budget governor. Existing W1-15 remains
 - OpenAI Apps SDK: https://help.openai.com/en/articles/12515353-building-with-the-apps-sdk
 - Connecting custom MCP servers in ChatGPT: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
 - Anthropic Claude Sonnet 5.5 model overview: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+
+
+## 7A. Adaptive web concurrency and challenge handling
+
+The shared Web Egress Broker does not enforce one fixed request per domain globally. It coordinates all agents using a shared per-host+route budget. It starts conservatively, respects published/API ceilings, gradually raises concurrency after stable success and rapidly backs off on latency or 429. A CAPTCHA can become a visible human checkpoint in the same authorized session; the system does not solve it automatically or switch to another IP to evade it. Other domains and non-network work continue independently.
