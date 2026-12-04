@@ -112,3 +112,13 @@ Additional mission gates verified on this revision:
 - Agent Floor and handoff tests pass, including independent process-observation freshness, process exit, bounded reference lists, truncation reporting and invalid limits.
 
 **Still not deployed:** cloud Mission API, live worker instrumentation, durable projection runtime, host supervisor, authenticated SSE, browser Inspector and two real concurrent cloud workers. Those remain implementation and qualification tasks, not capabilities implied by this static CI pass.
+
+
+## Direct Local PC Agent addendum (2026-12-04)
+
+- Added `DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md` and manifest task **W2-08** under M1-004.
+- Miniature now owns the standalone Windows-first Local PC Agent, browser CDP adapter, Windows UI Automation adapter, device pairing, scoped grants and visible STOP. Scaling Chrome Extensions remains an optional source for its existing extension/capture/Library adapters.
+- Removed the optional Scaling audit dependency from W1-01 Mission API, W1-03 base context retrieval and W1-04 initial hosted UI. The W2-08 dependency graph is checked for **both direct and transitive** dependency on W0-03/W3-01; neither is allowed.
+- Browser control uses explicit Chrome remote-debugging consent where supported, or a separately launched non-default profile; it does not copy default-profile cookies. Windows UIA is primary; mouse/keyboard injection is separately granted.
+- CI run [#47361661619 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47361661619) validated head `82600ca1a138bf705d2d5bf7dc54d7bb05c3a54c`: whitespace, manifest/ownership/local links, and Agent Floor/handoff tests passed.
+- **Scope limit:** this is a specification and manifest/validator change. It does not install a Windows agent, control the user's desktop, qualify the actual PC, or make the optional device runtime available today. The existing CI is static mission validation plus observation unit tests, not device integration testing.
