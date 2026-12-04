@@ -42,3 +42,5 @@ This PR is a mission/dispatch specification. It does not turn the current ChatGP
 9. `AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md` — authoritative task claims, leases, fencing, separate worktrees and restart recovery.
 10. `CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md` — source-aware chunk tree, multiple retrieval indexes, incremental processing and benchmark policy.
 11. `scripts/mission/validate_mission.py` — dependency-free contract lint used by GitHub Actions.
+
+12. `schemas/decision_receipt.schema.json` — portable, evidence-linked decision record; `validate_mission.py` checks the required fields and rejects untyped hidden-reasoning fields.
