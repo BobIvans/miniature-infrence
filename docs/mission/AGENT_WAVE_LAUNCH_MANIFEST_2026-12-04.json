@@ -809,7 +809,9 @@
           "paths": [
             "src/inference_factory/local_pc",
             "tests/local_pc",
-            "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md"
+            "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
+            "schemas/local_pc_access_request.schema.json",
+            "schemas/local_pc_capability_grant.schema.json"
           ],
           "dependencies": [
             "W1-01",
@@ -829,7 +831,17 @@
             "Screen, microphone and camera capture remain disabled unless separate visible grants are active; no background keystroke/input recording is allowed.",
             "A visible pause/revoke/STOP path rejects future commands, terminates the current action process tree and records confirmed termination in the canonical EventStore.",
             "Conflicting foreground writes serialize per device/window; human takeover yields safely without collecting raw user input.",
-            "Windows integration tests qualify a controlled test app and isolated browser profile. A real device receipt records OS/Chrome/agent SHAs, granted capabilities and unsupported surfaces; mocks are not a device qualification."
+            "Windows integration tests qualify a controlled test app and isolated browser profile. A real device receipt records OS/Chrome/agent SHAs, granted capabilities and unsupported surfaces; mocks are not a device qualification.",
+            "The hosted Command Center shows an in-tab approval card and optional browser notification for every ungranted device action; browser notification denial/unavailability falls back to the in-tab approval queue.",
+            "The approval card displays exact device, app/window/profile, capability, action preview, command executable and argv, working directory, target, requested duration, network scope, output limits, and whether files or data may change before the user can approve.",
+            "Approval options are DENY, ALLOW_ONCE, or ALLOW_FOR_TASK with explicit short expiry and action count; persistent broad device grants are not issued by default.",
+            "Approval binds the exact canonical request hash, TaskSpec hash, device identity, target, capability set, command arguments, lease/fencing generation and expiry; any changed argument, target or requested scope requires a new approval.",
+            "A grant is revocable from the tab and local device; revoked/expired grants reject commands immediately and create append-only audit events.",
+            "CLI/code execution uses executable plus argv arrays, a workspace-root-confined cwd, explicit environment allowlist, bounded timeout/output, and declared network policy; raw shell strings, arbitrary admin commands and unrestricted process launch are denied by default.",
+            "Browser, desktop UIA, keyboard/pointer injection, filesystem read/write, workspace execution, screen capture, microphone and camera are separate capabilities; one approval cannot implicitly grant another.",
+            "Device commands never execute directly from a browser notification payload; the notification links to the authenticated approval surface, and the API verifies actor, request hash, TaskSpec, expiry and device/session binding.",
+            "User takeover, pause, revoke and STOP preempt the action queue; confirmed process-tree termination is required before reporting STOPPED.",
+            "The actual Windows device test records OS build, agent SHA, adapter versions, granted capability set, approval/revocation traces and unsupported operations."
           ],
           "required_artifacts": [
             "local_device_pairing_contract",
@@ -837,13 +849,21 @@
             "windows_uia_adapter_receipt",
             "device_capability_gate_tests",
             "local_pc_stop_and_revoke_receipt",
-            "windows_device_qualification_receipt"
+            "windows_device_qualification_receipt",
+            "device_access_request_schema",
+            "device_capability_grant_schema",
+            "in_tab_approval_notification_receipt",
+            "exact_command_preview_and_hash_receipt",
+            "permission_revoke_receipt"
           ],
           "interfaces": [
             "local-device-pairing.v1",
             "local-device-command.v1",
             "local-pc-capability-grant.v1",
-            "local-pc-stop.v1"
+            "local-pc-stop.v1",
+            "local-pc-access-request.v1",
+            "local-pc-capability-grant.v1",
+            "local-pc-approval-ui.v1"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "HIGH",
@@ -859,7 +879,55 @@
             "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
             "https://developer.chrome.com/blog/remote-debugging-port",
             "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview",
-            "https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp"
+            "https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp",
+            "schemas/local_pc_access_request.schema.json",
+            "schemas/local_pc_capability_grant.schema.json"
+          ]
+        },
+        {
+          "id": "W2-09",
+          "owner": "M1-000",
+          "scope": "Implement an Agent Runaway / Loop Governor that bounds outer agent orchestration independently from a model's internal architecture. Enforce TaskSpec step/model/tool/retry/time/token/cost limits, child-task and recursion caps, cancellation propagation, idempotent retries and deterministic no-progress/repeated-action detection.",
+          "paths": [
+            "schemas/agent_loop_policy.schema.json",
+            "src/inference_factory/control_plane/loop_governor",
+            "tests/control_plane/loop_governor"
+          ],
+          "dependencies": [
+            "W1-09",
+            "W1-12",
+            "W2-01"
+          ],
+          "acceptance": [
+            "Every dispatched TaskSpec has a validated finite loop policy: max_agent_steps, max_model_calls, max_tool_calls, max_retries, max_child_tasks, max_recursion_depth, max_wall_seconds, repeated_action_limit and no_progress_window.",
+            "Default recursive child-agent spawning is disabled; child tasks must be admitted by the canonical DAG, have their own TaskSpec and fit the parent/mission budgets.",
+            "Every model request enforces max_new_tokens, request deadline, queue deadline, cancellation token and bounded retry policy; model-server health timeout is distinct from agent no-progress timeout.",
+            "Tool calls have stable action signatures and idempotency keys; non-idempotent tools are not automatically retried after an unknown outcome.",
+            "The governor detects repeated identical action signatures, unchanged task-state/checkpoint hashes, circular task dependency, repeated identical failure and retry exhaustion; it emits STALLED or BUDGET_EXHAUSTED rather than looping forever.",
+            "Thresholds are configurable per risk tier but always finite; a worker cannot increase its own limits or spawn an unrestricted child agent.",
+            "On limit/stagnation, the runner checkpoints bounded state, stops new model/tool admissions, cancels in-flight calls, reaps child processes and records the reason in the canonical EventStore.",
+            "STOP and human pause override all retry, recovery, model-loop and child-task policies.",
+            "Tests exercise a deterministic repeated-tool loop, repeated unchanged patch, recursive fan-out attempt, model timeout, tool timeout, duplicate idempotency key, cancellation and successful resume under a fresh bounded TaskSpec.",
+            "The looped-transformer architecture of Inkling 2 Mini is explicitly not treated as an unbounded agent loop and is not modified or short-circuited by orchestration policy."
+          ],
+          "required_artifacts": [
+            "agent_loop_policy_schema",
+            "runaway_loop_fault_injection_tests",
+            "model_and_tool_timeout_receipt",
+            "bounded_resume_checkpoint_receipt"
+          ],
+          "interfaces": [
+            "agent-loop-policy.v1",
+            "agent-runaway-event.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No change to the model's trained internal loop count",
+            "No unbounded recursive worker spawning",
+            "No automatic retry for non-idempotent unknown-outcome actions",
+            "No loop-governor override by an agent",
+            "No automatic cloud or GPU provisioning"
           ]
         }
       ]
@@ -927,14 +995,55 @@
           "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller.",
           "dependencies": [
             "W4-01"
+          ],
+          "acceptance": [
+            "Probe and record actual provider instance SKU, physical GPU count, GPU UUIDs, architecture/gfx target, HBM capacity, host RAM, CPU, NUMA, PCIe topology, OS, driver and ROCm version before model launch.",
+            "A cloud instance is never created, powered on or resized without a human-approved provider SKU, displayed hourly price, maximum spend, time window, storage/network charges and teardown method.",
+            "The launch controller supports PREFLIGHT_ONLY, APPROVAL_PENDING, LAUNCH_AUTHORIZED, RUNNING, DRAINING, STOPPED and DESTROY_VERIFIED; no implicit transition from preflight to launch.",
+            "The model compatibility resolver must approve exact checkpoint, architecture, quantization, runtime commit, ROCm version and GPU architecture before any model weights are downloaded.",
+            "The launch gate returns BLOCKED_PLATFORM_COMPATIBILITY when no pinned runtime lane supports the exact model/GPU pair, even when weights appear to fit in HBM.",
+            "Only one serving engine/replica is active during a benchmark; the device lease is released after verified teardown.",
+            "The instance launch receipt and teardown receipt include actual cost and provider state; power-off alone is not treated as destroy/billing termination."
+          ],
+          "required_artifacts": [
+            "mi300x_hardware_fingerprint",
+            "gpu_launch_preflight_receipt",
+            "owner_spend_approval_receipt",
+            "serving_model_compatibility_verdict",
+            "gpu_teardown_verified_receipt"
           ]
         },
         {
           "id": "W4-03",
           "owner": "M1-007",
-          "scope": "Inkling 2 Mini compatibility and supported engine sweep.",
+          "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility and serve only on a documented supported hardware lane; explicitly evaluate MI300X ROCm as a blocked candidate unless a new pinned runtime implementation is proven.",
           "dependencies": [
             "W4-02"
+          ],
+          "acceptance": [
+            "Pin exact model repository/revision, checkpoint files and SHA-256 hashes, tokenizer/renderer revision, model config architecture, quantization layout and license.",
+            "Record the model as 26.4B total parameters, approximately 20GB mixed NVFP4/MXFP8 checkpoint and a fixed three-pass looped core; distinguish active parameters per pass from effective per-token work.",
+            "Build a versioned compatibility matrix for exact runtime commit, model architecture, quantization kernels, operating system, ROCm/CUDA version and physical GPU SKU.",
+            "Default Inkling 2 Mini on MI300X/gfx942 through vLLM ROCm is BLOCKED_UNSUPPORTED_UPSTREAM while the current vLLM supported-model note excludes Inkling2LoopForConditionalGeneration from ROCm.",
+            "Default Inkling 2 Mini on MI300X through SGLang is BLOCKED_UNQUALIFIED unless a pinned release/cookbook explicitly qualifies MI300X; a supported MI350X/MI355X recipe is not evidence for MI300X.",
+            "Do not interpret the model's 18–20GB weight size or MI300X 192GB HBM as proof of kernel/runtime support.",
+            "A custom ROCm/Transformers/llama.cpp port is an EXPERIMENTAL lane only; it must pass model-load, numerical parity, tool-call, image-input, correctness, stress, memory and sustained-throughput qualification before promotion.",
+            "The MI300X $100 credit campaign may first use a separately named supported platform-control model, but its results never count as Inkling 2 Mini performance.",
+            "If the exact Mini checkpoint cannot be supported on the approved MI300X image, stop before download/launch and return BLOCKED_PLATFORM_COMPATIBILITY; do not silently substitute model or hardware.",
+            "Only one exact model/runtime lane is active per benchmark and no multi-GPU normalized result is labelled single-card."
+          ],
+          "required_artifacts": [
+            "inkling_checkpoint_hash_manifest",
+            "mi300x_inkling_compatibility_matrix",
+            "model_load_receipt",
+            "numerical_parity_and_tool_call_receipt",
+            "model_qualification_verdict"
+          ],
+          "source_contract_refs": [
+            "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+            "https://docs.vllm.ai/en/latest/models/supported_models/",
+            "https://www.sglang.io/blog/inkling-2-small-day0-support",
+            "https://www.amd.com/en/products/accelerators/instinct/mi300x.html"
           ]
         },
         {
@@ -944,6 +1053,22 @@
           "dependencies": [
             "W2-06",
             "W4-03"
+          ],
+          "acceptance": [
+            "Measure single-stream and concurrent throughput, TTFT, TPOT/ITL, p50/p90/p95/p99, queue delay, HBM/host RAM/PCIe, error/timeout rate, active decode streams and admitted logical agents.",
+            "Separate committed output, code output, reasoning output, cached input, prefill and rejected speculative tokens.",
+            "Run warmup, at least three measured repetitions and a sustained soak long enough to expose memory pressure, clock variation, queue instability and recovery.",
+            "Run pinned coding-agent replay traces and independent quality/evaluator tests; report accepted tasks, patch correctness, rework and cost per accepted task.",
+            "Compare concurrency 1, 2, 4, 8, 16 and higher only within memory and stability limits; do not equate logical agent count with active GPU decode concurrency.",
+            "No throughput headline or 30M/100M/300M/500M tokens-per-hour claim is qualified without exact model/GPU/runtime/workload/duration evidence and independent quality pass.",
+            "For Inkling 2 Mini, report three fixed internal layer passes separately from external model requests/tool iterations; no benchmark may disable or alter the trained looped core to inflate speed.",
+            "A measured result is attached to exact model and runtime hashes and is not transferred between MI300X and MI350X/MI355X."
+          ],
+          "required_artifacts": [
+            "single_gpu_benchmark_receipt",
+            "quality_and_task_goodput_receipt",
+            "sustained_soak_receipt",
+            "cost_and_teardown_receipt"
           ]
         }
       ]
@@ -1132,7 +1257,15 @@
       "observer_restart_same_snapshot_hash",
       "artifact_receipt_hash_verified",
       "decision_receipt_evidence_and_acl_verified",
-      "consequence_approval_gate_blocks_unapproved_action"
+      "consequence_approval_gate_blocks_unapproved_action",
+      "local_pc_access_requires_exact_in_tab_approval",
+      "device_capability_grant_is_scoped_and_revocable",
+      "workspace_exec_argv_and_cwd_are_confined",
+      "agent_outer_loop_limits_are_finite",
+      "repeated_action_loop_triggers_stalled_state",
+      "model_internal_loop_not_confused_with_agent_loop",
+      "inkling_mini_mi300x_compatibility_fails_closed",
+      "gpu_launch_requires_explicit_owner_spend_approval"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
