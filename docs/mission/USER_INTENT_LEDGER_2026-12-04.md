@@ -311,3 +311,23 @@ Engineering choices are defined in CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOU
 This consolidated handoff contains product requirements and an agent implementation contract for the AI Library, Mind Cards, repository/function map, provider routing, compute/GPU, browser IDE, agent observation, local PC and evaluation. It is a useful historical project source, but it does not prove that the underlying conversations or attachments have been fully exported/imported.
 
 Keep the exact original file in the user's private Library/object archive. The public mission stores only the metadata and hash above. Do not count this one 69,100-byte handoff as millions of messages, a complete conversation export or a complete account-history import.
+
+
+## 15. Type-2 qualification, durable Tab, agent swarm MVP and accelerator portability
+
+- Source ID: `SRC-CHAT-2026-12-04-AGENT-QUALIFICATION-DURABLE-TAB-GPU-IDE`
+- Record ID: `REQ-2026-12-04-AGENT-QUALIFICATION-DURABILITY-008`
+- Capture status: current user request preserved as this exact source excerpt; other prior chats remain PARTIAL/UNKNOWN until W2-02 verifies complete export coverage.
+- User intent:
+  - Do not make a worker's permission to continue depend on another LLM being available to qualify it.
+  - Use Type-2 architecture thinking to guide developers and coding agents, review alternatives and fill missing infrastructure fundamentals.
+  - Start with a visible single-agent MVP, preserve Agent Floor correctness, then test two real workers in parallel, scale only with evidence, optimize model/inference software afterward and build the wider Tab/workbench last.
+  - The Command Center must preserve all tasks, history, artifacts, checkpoints and outputs after AMD/GPU compute instances are terminated; use the browser tab to restore state and stop GPU charges by destroying compute instances, not by losing data.
+  - Add a VS Code-compatible or smaller browser IDE/editor to control code, agents and AMD/NVIDIA backends. Support languages through explicit toolchain/LSP/runtime adapters and do not assume one GPU runtime/kernel is portable to every vendor.
+- Engineering interpretation:
+  - Deterministic-first independent evaluation with optional cross-model critique; no second-LLM prerequisite.
+  - Postgres/EventStore + private object store outside GPU VM; append/flush events and upload/verify checkpoints before teardown.
+  - Monaco + Workspace API first; Theia/code-server/OpenVSCode Server are later candidates.
+  - Cloudroom Core is an optional agent-harness reference, not the IDE or permission authority.
+  - AMD ROCm/HIP, NVIDIA CUDA and CPU are separate pinned backends behind a common interface; do not call HIP a universal CUDA bypass.
+  - Execution order is encoded as five manifest stages from Type-2 audit to full ecosystem Tab.
