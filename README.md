@@ -46,6 +46,12 @@ Therefore:
 - Do not silently substitute FP8 (0909), V4-0731, a derivative quantization or a multi-GPU/per-GPU-normalized result.
 - One physical GPU is the active budget envelope. No MI355X rental or 8× MI300X node is part of this campaign.
 
+### Inkling 2 Mini compatibility note
+
+Inkling 2 Mini is now tracked as an explicit model candidate in mission W4-03. The official model card describes a roughly 20GB, 26.4B-parameter mixed NVFP4/MXFP8 checkpoint with a fixed three-pass looped core. The published vLLM ROCm support note currently excludes the Mini architecture, and SGLang's published Mini hardware matrix lists MI350X/MI355X but not MI300X. Therefore the exact `Inkling-2-Mini + MI300X/gfx942 + ROCm` profile is **BLOCKED_PLATFORM_COMPATIBILITY** unless a new pinned runtime qualification proves it.
+
+The $100 MI300X credit campaign remains one physical MI300X. A separately named compatible platform-control model may qualify the card/runtime path after explicit owner approval, but it does not count as an Inkling 2 Mini result. No cloud instance or model download starts before exact compatibility and spend approval. See [the launch gate](docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md).
+
 ## Agent-scale architecture
 
 The shell may coordinate thousands of logical tasks and many thousands of agent-hours over time. That does not imply thousands of concurrent model generations. The agent task scheduler and GPU inference admission scheduler are separate. One control authority, one durable task/decision ledger, one serialized integration writer and one independent evaluator remain authoritative.
