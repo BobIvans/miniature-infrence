@@ -5,14 +5,18 @@ on:
     branches:
       - main
     paths:
-      - "docs/mission/**"\n      - "AGENTS.md"\n      - "README.md"
+      - "docs/mission/**"
+      - "AGENTS.md"
+      - "README.md"
       - "scripts/mission/**"
       - ".github/workflows/mission-contract.yml"
   push:
     branches:
       - main
     paths:
-      - "docs/mission/**"\n      - "AGENTS.md"\n      - "README.md"
+      - "docs/mission/**"
+      - "AGENTS.md"
+      - "README.md"
       - "scripts/mission/**"
       - ".github/workflows/mission-contract.yml"
   workflow_dispatch:
@@ -35,7 +39,8 @@ jobs:
       - name: Checkout exact revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
         with:
-          fetch-depth: 2\n          persist-credentials: false
+          fetch-depth: 2
+          persist-credentials: false
 
       - name: Check patch whitespace
         run: git diff --check HEAD^1 HEAD
