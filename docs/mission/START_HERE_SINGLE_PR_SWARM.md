@@ -117,3 +117,12 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W0-08** performs the no-spend Type-2 review of the minimum server/provider portfolio beyond AMD. It is an architecture assessment, not a provider provisioning task.
 
 34. [MI300X_FASTEST_PATH_AND_AGENT_INFERENCE_FLOOR_2026-12-04.md](MI300X_FASTEST_PATH_AND_AGENT_INFERENCE_FLOOR_2026-12-04.md) — binding route for early one-chip baseline, ROCm optimization, VS Code-style Agent & Inference Floor, independent agent/model concurrency ramps and the sustained 30M coding completion output tokens/hour gate.
+
+
+## Free ChatGPT supervision, pinned multi-review and Telegram BYOS
+
+- [FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md](FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md) — manual ChatGPT Free review bridge, exact-commit ReviewAssignments for parallel chats, typed ContextRevisionProposal approval and safe GitHub projection, Telegram user-account BYOS separate from Bot API mirroring, searchable tenant-scoped archive, and current storage/provider limits.
+- **W2-21** pins each review packet to exact repository/PR/file/artifact hashes and accepts only matching reviewer receipts; changed heads make old reviews stale for the new head.
+- **W2-22** turns source-linked observations into typed, append-only context change proposals; approved patches pass existing CI/evaluator and the single integration writer before GitHub changes.
+- **W5-05** evaluates a separate user-authorized Telegram TDLib/MTProto archive adapter. W3-09 remains the compact Bot API mirror; neither replaces the canonical Source Library/EventStore or independent backup.
+- ChatGPT Free stays USER_MEDIATED_UI, not a backend API/pooled token allowance. Four review chats receive four immutable bounded packets and return explicit assignment/hash receipts.
