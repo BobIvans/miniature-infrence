@@ -147,3 +147,13 @@ The canonical mission manifest now includes W1-17, W2-17 and W2-18. Treat these 
 - W3-07: shared Web Egress Broker. Cloud egress or authorized search API only; no user's residential IP or contributor residential proxy for the swarm; central per-host quotas/cache; honor 429 Retry-After; stop on 403/CAPTCHA; no proxy rotation/bypass. Chain RPC gets a separate provider budget.
 - W6-10: qualify 1,000+ logical records via lazy event-driven admission without 1,000 processes, browsers or model streams. Place work only on actual authorized capacity and queue otherwise.
 - See LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md for cost references, architecture and acceptance tests.
+
+
+## Resource self-optimization, adaptive egress, storage formats and Telegram mirror
+
+- W2-20: consume canonical ResourceFrictionEvents for compute/storage/retrieval/scheduler/access/egress/format/quality issues; propose matched one-variable shell optimizations with measured baseline, quality, cost, security review and rollback. Deterministic rules run continuously; LLM review is event-driven/low-frequency. M1-009 observes/proposes, M1-008 independently evaluates, M1-000 integrates. No self-raised budget or permission.
+- W3-07: shared adaptive host+API-route concurrency, authorized published ceilings, gradual increase, latency/429 backoff, Retry-After, human CAPTCHA checkpoint in the same allowed browser session, independent progress on unrelated domains. No proxy rotation/identity switching after refusal.
+- W3-08: optional Telegram Bot API private-channel mirror of encrypted compact receipts/pointers. Postgres and private object storage remain canonical; honor bot file/rate limits; never claim unlimited free storage.
+- W5-04: versioned format registry for relational/WAL, JSONL, Parquet/Arrow, Protobuf/Avro, WARC/MHTML, Office, Git/OCI/SBOM, model checkpoints/tokenizers/LoRA, vector indexes, audio/video/image, OTLP/logs, compressed/encrypted archives and opaque unknown formats. Preserve original bytes and quarantine unsupported types.
+- W6-15/W6-16: any residential-egress pilot is a separately approved customer-authorized QA service with explicit destination proof, contributor consent, reputation/quarantine, no access-denial bypass and independent security/legal/ISP gate.
+- See RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md. Do not start a parallel scheduler or source library.
