@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Dependency-free validation for the single-parent Command Center mission."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[2]
+MISSION_DIR = ROOT / "docs" / "mission"
+MANIFEST_PATH = MISSION_DIR / "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
+START_HERE = MISSION_DIR / "START_HERE_SINGLE_PR_SWARM.md"
+
+REQUIRED_TRACE = [
+    "AIM", "TOPIC", "IDEA", "FUNCTION", "TASK", "RUN",
+    "EVENT", "ARTIFACT", "TEST", "EVALUATION", "DECISION",
+]
+REQUIRED_DOCS = [
+    "START_HERE_SINGLE_PR_SWARM.md",
+    "MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md",
+    "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json",
+    "COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md",
+    "PARALLEL_LAUNCH_PLAN_2026-12-04.md",
+    "FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md",
+    "MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md",
+    "AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md",
+    "CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md",
+]
+
+
+class ValidationError(RuntimeError):
+    pass
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValidationError(message)
+
+
+def unique_ids(items: list[dict], field: str, label: str) -> set[str]:
+    values = [item.get(field) for item in items]
+    require(all(isinstance(value, str) and value for value in values),
+            f"{label}: every record needs a non-empty {field}")
+    require(len(values) == len(set(values)),
+            f"{label}: duplicate {field} values")
+    return set(values)
+
+
+def validate_manifest() -> tuple[int, int, int]:
+    require(MANIFEST_PATH.is_file(), f"missing manifest: {MANIFEST_PATH}")
+    try:
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValidationError(f"invalid mission JSON: {exc}") from exc
+
+    required_top = {
+        "schema_version", "mission_id", "state", "canonical_repository",
+        "canonical_branch", "language", "source_repositories", "entrypoint",
+        "launch_defaults", "trigger_policy", "concurrent_edit_policy",
+        "trace_chain", "roles", "waves", "priority_bands", "acceptance",
+    }
+    missing = required_top - set(manifest)
+    require(not missing, f"manifest missing top-level keys: {sorted(missing)}")
+    require(manifest["mission_id"] == "CC-MASTER-2026-12-04",
+            "unexpected mission_id")
+    require(manifest["canonical_repository"] == "BobIvans/miniature-infrence",
+            "canonical repository must remain Miniature")
+    require(manifest["language"].get("agent_and_repo") == "en",
+            "agent/repository working language must be English")
+    require(manifest["language"].get("user_chat") == "ru",
+            "user-facing chat language must remain Russian")
+    require(manifest["entrypoint"].get("kind") == "single_parent_pull_request",
+            "entrypoint must be a single parent PR")
+    require(manifest["entrypoint"].get("current_runtime_status") == "NOT_IMPLEMENTED",
+            "do not mark the GitHub comment trigger implemented by documentation alone")
+
+    roles = manifest["roles"]
+    waves = manifest["waves"]
+    bands = manifest["priority_bands"]
+    require(isinstance(roles, list) and roles, "roles must be a non-empty list")
+    require(isinstance(waves, list) and waves, "waves must be a non-empty list")
+    require(isinstance(bands, list) and bands, "priority_bands must be a non-empty list")
+
+    role_ids = unique_ids(roles, "id", "roles")
+    wave_ids = unique_ids(waves, "id", "waves")
+    unique_ids(bands, "id", "priority bands")
+
+    task_records: list[dict] = []
+    for wave in waves:
+        require(isinstance(wave.get("tasks"), list) and wave["tasks"],
+                f"wave {wave.get('id')} has no tasks")
+        task_records.extend(wave["tasks"])
+
+    task_ids = unique_ids(task_records, "id", "tasks")
+    for task in task_records:
+        require(task.get("owner") in role_ids,
+                f"task {task.get('id')} has unknown owner {task.get('owner')}")
+        for dependency in task.get("dependencies", []):
+            require(dependency in task_ids,
+                    f"task {task.get('id')} has unknown dependency {dependency}")
+
+    require(manifest["trace_chain"] == REQUIRED_TRACE,
+            "trace_chain must preserve the complete aim-to-decision evidence path")
+
+    concurrency = manifest["concurrent_edit_policy"]
+    require(concurrency.get("one_mission_pr") is True,
+            "single parent PR policy must remain enabled")
+    require(concurrency.get("separate_worker_branch") is True,
+            "each coding task needs a separate branch")
+    require(concurrency.get("separate_cloud_workspace") is True,
+            "each coding task needs an isolated workspace")
+    require(concurrency.get("exclusive_path_lease") is True,
+            "exclusive path/interface leases are required")
+    require(concurrency.get("workers_push_to_parent_branch") is False,
+            "workers must not write directly to the parent PR branch")
+    require(concurrency.get("single_integration_writer") is True,
+            "exactly one integration writer must own the parent branch")
+    require(concurrency.get("patch_bundle_required") is True,
+            "immutable Patch Bundles are required")
+    require(concurrency.get("independent_evaluator_required") is True,
+            "independent evaluation is required")
+
+    defaults = manifest["launch_defaults"]
+    require(defaults["initial_coding_workers_min"] <= defaults["initial_coding_workers_max"],
+            "invalid initial worker range")
+    require(defaults["first_real_overlap_test"] <= defaults["initial_coding_workers_max"],
+            "first overlap test exceeds initial worker capacity")
+    for key in ("auto_spend", "auto_gpu_provision", "auto_merge",
+                "auto_deploy", "wallet_signing", "transaction_sending"):
+        require(defaults.get(key) is False, f"{key} must remain disabled by default")
+
+    for name in REQUIRED_DOCS:
+        require((MISSION_DIR / name).is_file(),
+                f"required mission document is missing: {name}")
+
+    validate_start_here_links()
+    return len(roles), len(waves), len(task_ids)
+
+
+def validate_start_here_links() -> None:
+    require(START_HERE.is_file(), "START_HERE mission entrypoint is missing")
+    text = START_HERE.read_text(encoding="utf-8")
+    links = re.findall(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", text)
+    for raw_target in links:
+        target = unquote(raw_target.strip())
+        if not target or target.startswith(("#", "https://", "http://", "mailto:", "tel:")):
+            continue
+        target = target.split("#", 1)[0].split("?", 1)[0]
+        if not target:
+            continue
+        resolved = (START_HERE.parent / target).resolve()
+        require(resolved.is_relative_to(ROOT.resolve()),
+                f"START_HERE link escapes repository: {raw_target}")
+        require(resolved.exists(),
+                f"START_HERE contains a broken local link: {raw_target}")
+
+
+def main() -> int:
+    try:
+        role_count, wave_count, task_count = validate_manifest()
+    except (ValidationError, OSError, KeyError, TypeError) as exc:
+        print(f"MISSION CONTRACT: FAIL: {exc}", file=sys.stderr)
+        return 1
+
+    print("MISSION CONTRACT: PASS")
+    print(f"Mission: CC-MASTER-2026-12-04")
+    print(f"Roles: {role_count} | Waves: {wave_count} | Tasks: {task_count}")
+    print("Single-parent PR, branch/worktree isolation, single-writer integration,")
+    print("independent evaluation and safe default permissions: verified.")
+    print("Runtime deployment and live agent reservations are not inferred by this lint.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
