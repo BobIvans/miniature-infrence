@@ -23,6 +23,8 @@ PARTICIPATION_CONSENT_SCHEMA_PATH = ROOT / "schemas" / "participation_consent.sc
 EVALUATION_POLICY_SCHEMA_PATH = ROOT / "schemas" / "evaluation_policy.schema.json"
 ACCELERATOR_BACKEND_PROFILE_SCHEMA_PATH = ROOT / "schemas" / "accelerator_backend_profile.schema.json"
 RESOURCE_CONTRIBUTION_OFFER_SCHEMA_PATH = ROOT / "schemas" / "resource_contribution_offer.schema.json"
+RESOURCE_RESERVATION_SCHEMA_PATH = ROOT / "schemas" / "resource_reservation.schema.json"
+NEXT_ACTION_CANDIDATE_SCHEMA_PATH = ROOT / "schemas" / "next_action_candidate.schema.json"
 INTENT_RECONCILIATION_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "intent_reconciliation_receipt.schema.json"
 PROVIDER_ROUTE_POLICY_SCHEMA_PATH = ROOT / "schemas" / "provider_route_policy.schema.json"
 AGENT_LOOP_POLICY_SCHEMA_PATH = ROOT / "schemas" / "agent_loop_policy.schema.json"
@@ -54,6 +56,7 @@ REQUIRED_DOCS = [
     "PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md",
     "DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md",
     "EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+    "AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -751,13 +754,17 @@ def validate_manifest() -> tuple[int, int, int]:
 
 
     reconciliation_task = task_by_id.get("W2-10")
+    delivery_backlog_task = task_by_id.get("W2-12")
+    ram_admission_task = task_by_id.get("W2-13")
+    hierarchical_admission_task = task_by_id.get("W2-14")
     provider_task = task_by_id.get("W4-06")
     consent_task = task_by_id.get("W6-04")
     resources_task = task_by_id.get("W6-05")
     training_task = task_by_id.get("W6-06")
-    for task_id, task in (("W2-10", reconciliation_task), ("W4-06", provider_task),
-                          ("W6-04", consent_task), ("W6-05", resources_task),
-                          ("W6-06", training_task)):
+    for task_id, task in (("W2-10", reconciliation_task), ("W2-12", delivery_backlog_task),
+                          ("W2-13", ram_admission_task), ("W2-14", hierarchical_admission_task),
+                          ("W4-06", provider_task), ("W6-04", consent_task),
+                          ("W6-05", resources_task), ("W6-06", training_task)):
         require(task is not None, f"new mission task missing: {task_id}")
         require(bool(task.get("paths")) and bool(task.get("acceptance")),
                 f"{task_id} must declare paths and acceptance")
@@ -772,8 +779,27 @@ def validate_manifest() -> tuple[int, int, int]:
     require("schemas/participation_consent.schema.json" not in consent_task.get("paths", [])
             and "src/inference_factory/consent" not in consent_task.get("paths", []),
             "W6-04 must not create a duplicate consent schema, registry or service")
-    require(set(resources_task.get("dependencies", [])) >= {"W1-15", "W4-01", "W2-08", "W1-09"},
-            "W6-05 must depend on the canonical consent registry, inference registry, local agent and events")
+    require(set(resources_task.get("dependencies", [])) >= {"W1-15", "W4-01", "W2-08", "W1-09", "W2-13"},
+            "W6-05 must consume the canonical consent, inference, local-agent, event and node-RAM reservation foundations")
+    require(set(delivery_backlog_task.get("dependencies", [])) >= {"W2-10", "W2-04", "W2-07", "W2-11"},
+            "W2-12 must wait for intent reconciliation, RepoIntel, outcome receipts and deterministic evaluation")
+    require(delivery_backlog_task.get("owner") == "M1-002"
+            and any("assistant" in item.lower() and "evidence" in item.lower()
+                    for item in delivery_backlog_task.get("acceptance", [])),
+            "W2-12 must prevent assistant self-certification and require delivery evidence")
+    require(set(ram_admission_task.get("dependencies", [])) >= {"W2-01", "W1-09", "W1-15"}
+            and ram_admission_task.get("owner") == "M1-007",
+            "W2-13 must bind RAM allocation to canonical claims, telemetry and resource consent")
+    require(any("one physical node" in item.lower() for item in ram_admission_task.get("acceptance", []))
+            and any("atomically" in item.lower() for item in ram_admission_task.get("acceptance", [])),
+            "W2-13 must enforce node-local RAM and atomic reservation semantics")
+    require(set(hierarchical_admission_task.get("dependencies", [])) >= {"W2-01", "W2-11", "W2-12"}
+            and hierarchical_admission_task.get("owner") == "M1-000",
+            "W2-14 must build on the canonical scheduler, evaluator and next-action projection")
+    require(any("1000" in item and "backlog" in item.lower() for item in hierarchical_admission_task.get("acceptance", []))
+            and any("event" in item.lower() and "polling" in item.lower()
+                    for item in hierarchical_admission_task.get("acceptance", [])),
+            "W2-14 must keep large backlogs lazy and avoid LLM polling")
     require(set(training_task.get("dependencies", [])) >= {"W1-15", "W2-02", "W5-02"},
             "W6-06 must depend on the canonical consent registry, source import and media ingestion")
     require(any("training consent" in item.lower() and "experimental" in item.lower()
@@ -784,6 +810,8 @@ def validate_manifest() -> tuple[int, int, int]:
             "unknown provider data-use policy must block private payloads")
     require(any("RAM is reserved" in item for item in resources_task.get("acceptance", [])),
             "resource contribution must distinguish per-node RAM from network-pool claims")
+    require("W2-13" in resources_task.get("dependencies", []),
+            "resource contribution must use the node-local RAM reservation foundation")
 
     profiles = model_policy.get("loop_profiles", {})
     require(set(profiles) >= {"QUICK", "SMOKE", "BALANCED", "DEEP", "EXPERIMENTAL"},
@@ -865,6 +893,9 @@ def validate_manifest() -> tuple[int, int, int]:
         "W1-16": {"W1-02", "W1-09", "W1-10", "W1-11", "W1-13"},
         "W2-11": {"W1-05", "W1-14", "W2-01"},
         "W4-07": {"W0-04", "W0-06", "W4-01"},
+        "W2-12": {"W2-10", "W2-04", "W2-07", "W2-11"},
+        "W2-13": {"W2-01", "W1-09", "W1-15"},
+        "W2-14": {"W2-01", "W2-11", "W2-12"},
     }
     for task_id, dependencies in task_checks.items():
         new_task = task_by_id.get(task_id)
@@ -956,6 +987,34 @@ def validate_manifest() -> tuple[int, int, int]:
     require("method" in confidence_schema.get("required", []),
             "DecisionReceipt confidence must include its calibration method")
 
+    for schema_path, schema_label, required_fields in (
+        (RESOURCE_RESERVATION_SCHEMA_PATH, "ResourceReservation", {
+            "schema_version", "reservation_id", "request_id", "node_id", "resource_kind",
+            "resource_bytes", "reserved_by_task_id", "worker_id", "state", "created_at",
+            "expires_at", "idempotency_key", "node_fingerprint", "policy_version",
+        }),
+        (NEXT_ACTION_CANDIDATE_SCHEMA_PATH, "NextActionCandidate", {
+            "schema_version", "candidate_id", "action_type", "title", "source_ids",
+            "authorship", "lineage", "readiness", "priority_band", "score",
+            "score_policy_version", "evidence_snapshot_sha256", "created_at", "updated_at",
+        }),
+    ):
+        require(schema_path.is_file(), f"{schema_label} JSON Schema is missing")
+        try:
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise ValidationError(f"invalid {schema_label} schema JSON: {exc}") from exc
+        require(schema.get("$schema") == "https://json-schema.org/draft/2020-12/schema",
+                f"{schema_label} schema must use JSON Schema 2020-12")
+        require(schema.get("type") == "object" and schema.get("additionalProperties") is False,
+                f"{schema_label} schema must be a strict typed object")
+        require(required_fields.issubset(set(schema.get("required", []))),
+                f"{schema_label} schema is missing required fields")
+
+    reservation_schema = json.loads(RESOURCE_RESERVATION_SCHEMA_PATH.read_text(encoding="utf-8"))
+    resource_kinds = reservation_schema.get("properties", {}).get("resource_kind", {}).get("enum", [])
+    require(set(resource_kinds) >= {"HOST_RAM", "GPU_HBM"},
+            "resource reservation must distinguish host RAM from GPU HBM")
     validate_start_here_links()
     return len(roles), len(waves), len(task_ids)
 
