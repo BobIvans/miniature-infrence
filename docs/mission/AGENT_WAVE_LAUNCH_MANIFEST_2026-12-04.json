@@ -198,43 +198,6 @@
           "owner": "M1-008",
           "scope": "Threat model, permissions, secrets, multi-tenancy, stop/revoke and data loss audit.",
           "dependencies": []
-        },
-        {
-          "id": "W0-07",
-          "owner": "M1-007",
-          "scope": "Perform a no-spend source and artifact audit of the published Seekr Inkling 2 Mini row-FP8 ROCm candidate. Resolve the runtime source repository and full commit for prefix 391877c0f3, exact immutable model revision and file hashes, conversion manifest, loader/kernel patches and runtime/container prerequisites. This is source pinning only: no model weight download, GPU allocation or provider spend.",
-          "paths": [
-            "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md"
-          ],
-          "dependencies": [
-            "W0-04"
-          ],
-          "acceptance": [
-            "Locate the actual Seekr vLLM source repository/branch and full 40-character commit corresponding to short prefix 391877c0f3; verify its remote and commit contents. If not publicly resolvable, record the exact missing source link and leave the lane EXPERIMENTAL.",
-            "Resolve the exact immutable Hugging Face model revision and SHA-256 for all checkpoint shards, config, tokenizer, processor, conversion manifest, license and DSpark draft without downloading the model weight files.",
-            "Read and validate the conversion manifest, shard fingerprints, precision/scaling metadata and prequantized row-FP8 loader path; record which claims are author-reported versus independently verified.",
-            "Pin the intended ROCm, kernel, driver, Python, PyTorch, vLLM, AITER and container versions or record each unresolved item.",
-            "Do not allocate or power on a GPU, download the approximately 29GB checkpoint, or incur storage/egress cost. This task has zero provider-spend authority.",
-            "Return a source audit receipt with immutable URLs/revisions/hashes and a clear verdict: READY_FOR_APPROVED_REPRODUCTION or EXPERIMENTAL_PIN_INCOMPLETE."
-          ],
-          "required_artifacts": [
-            "seekr_runtime_full_commit_and_source_receipt",
-            "row_fp8_conversion_manifest_and_hash_receipt",
-            "inkling_checkpoint_hash_manifest",
-            "mi300x_candidate_no_spend_source_audit_receipt"
-          ],
-          "interfaces": [
-            "inkling-mi300x-candidate-audit.v1"
-          ],
-          "budget_profile": "NO_GPU_NO_MODEL_DOWNLOAD_NO_PROVIDER_SPEND",
-          "risk_tier": "LOW",
-          "non_goals": [
-            "No model weight download",
-            "No GPU allocation, boot, resize or power-on",
-            "No credit/billing action",
-            "No compatibility promotion from documentation alone",
-            "No silent change from one MI300X to another GPU"
-          ]
         }
       ]
     },
@@ -1204,8 +1167,7 @@
           "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility. Keep stock upstream vLLM ROCm and unqualified SGLang-on-MI300X blocked, but audit the newly published Seekr row-FP8 ROCm checkpoint/runtime as an experimental one-MI300X candidate. Promote only after full immutable pins, source audit and independent reproduction.",
           "dependencies": [
             "W4-02",
-            "W4-05",
-            "W0-07"
+            "W4-05"
           ],
           "acceptance": [
             "Pin exact model repository revision, checkpoint files and SHA-256 hashes, tokenizer/renderer revision, model config architecture, quantization layout and license.",
@@ -1478,8 +1440,7 @@
       "seekr_candidate_full_source_commit_pinned",
       "converted_model_every_file_hash_verified",
       "no_spend_model_source_audit_passes_before_download",
-      "third_party_throughput_claims_not_mislabelled_as_project_measurements",
-      "inkling_candidate_source_audit_full_pins_verified_before_gpu_download"
+      "third_party_throughput_claims_not_mislabelled_as_project_measurements"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
