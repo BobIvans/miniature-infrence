@@ -368,3 +368,18 @@ The UI should show:
 - accepted tasks per hour and cost per accepted task.
 
 This is how the Control Center continuously steers function development without spending tokens to repeatedly reread an enormous task archive.
+
+
+## 15. External hosted Inkling 2 Mini benchmark reference (not MI300X evidence)
+
+The Hugging Face Inference Endpoints catalogue currently exposes a preconfigured Inkling 2 Mini **Maximum throughput** recipe using one NVIDIA RTX PRO 6000 Blackwell 96GB GPU and an SGLang engine. The displayed measured result is 1,781.34 output tokens/sec at 64 concurrent requests, measured 2026-11-21 with approximately 512 input and 1,024 output tokens per request. This corresponds to about 6.41M output tokens/hour if sustained at that rate.
+
+The 30M/hour objective is about 4.68× this published reference throughput. This comparison is only a scale reference:
+- hardware is NVIDIA RTX PRO 6000, not AMD MI300X;
+- workload, serving recipe, provider and measurement conditions differ;
+- a one-hour steady-state run is still required;
+- no inference endpoint catalogue result proves the MI300X deployment's performance.
+
+The same endpoint page describes scale-to-zero (zero replicas not billed) and automatic replica scaling. This is a useful product behaviour to study for the Control Center's lifecycle UI, but it does not replace the required AMD-provider-specific destroy/checkpoint rules.
+
+Reference: https://endpoints.huggingface.co/new/thinkingmachines/Inkling-2-Mini
