@@ -74,3 +74,12 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - [REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md](REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md) — live agent counts, per-agent and combined tokens/sec, GitHub evidence relay, multi-chat ContextItem claims/acknowledgements, exact/near-duplicate handling and conservative Free-plan context budgets.
 - [schemas/agent_observability_snapshot.schema.json](../../schemas/agent_observability_snapshot.schema.json), [schemas/assistant_context_item.schema.json](../../schemas/assistant_context_item.schema.json) and [schemas/assistant_context_claim_receipt.schema.json](../../schemas/assistant_context_claim_receipt.schema.json) — typed observability and cross-assistant context identity/claim receipts.
 - W1-17 implements the metrics projection; W2-05 renders the Eye; W2-17 implements assistant ContextItem claims and acknowledgements; W2-18 relays high-signal evidence to GitHub. All remain implementation tasks, not deployed capabilities.
+
+
+## Low-cost continuous runtime, lossless thread and safe egress
+
+- [LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md](LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md) — Supabase/Neon/Postgres + R2/Queues cost split, Monaco→optional code-server, multilingual source memory, transparent internal context rollover, 1,000+ logical-agent scheduling and residential-IP-safe shared egress.
+- [schemas/conversation_segment_manifest.schema.json](../../schemas/conversation_segment_manifest.schema.json) — immutable internal segment/checkpoint manifest for one stable visible conversation thread.
+- [schemas/web_egress_policy.schema.json](../../schemas/web_egress_policy.schema.json) — shared per-host quotas, cloud egress route, 429/403 behavior and explicit residential-IP denial.
+- **W2-19** implements persistent thread continuity and automatic internal segment rollover; **W3-07** implements the shared Web Egress Broker; **W6-10** qualifies 1,000+ logical agent records separately from actual running processes/model streams.
+- Current design rejects literal infinite context/bandwidth claims. Miniature can preserve an effectively unbounded archive over time within explicit storage, retention, cost and retrieval-quality limits. ChatGPT Free's own context window and user interface remain outside Miniature's control.
