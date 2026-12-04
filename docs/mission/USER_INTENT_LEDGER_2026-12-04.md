@@ -214,3 +214,26 @@ The eventual one-tab Control Center must expose agent sessions, task graph, repo
 | IDEA-PORTFOLIO-001 | Keep a full task/function index but retrieve only priority- and task-relevant context | EVOLUTION |
 
 No original source occurrence is deleted or replaced by this projection.
+
+
+## 13. Single-PR master mission and AI-client access follow-up
+
+- Source ID: `SRC-CHAT-2026-12-04-SINGLE-PR-MASTER-MISSION`
+- Record ID: `REQ-2026-12-04-ONE-PR-AGENT-ACCESS-006`
+- Capture status: `NORMALIZED_ONLY_PUBLIC`
+- Authorship: user requirement; normalized English projection only, not a verbatim transcript.
+- Source: this ChatGPT conversation, follow-up request dated 2026-12-04.
+
+**Normalized English intent**
+
+Consolidate the entire Command Center mission in one canonical Miniature Inference Factory PR. Make it possible for an authorized text command to trigger multiple AI coding agents in parallel from that single parent mission, including when several agents are assigned to the same parent PR. Prevent concurrent-edit conflicts through isolated workspaces, task-specific branches, exclusive file ownership, immutable patch bundles, independent evaluation and one serialized integration writer.
+
+Clarify that the PR does not itself make the browser tab operational. Define exactly which runtime components must be built before the tab can display real agents, control remote workspaces/GPU, execute tasks and recover history after a restart. Establish the future agent roster and task waves, priority-ranked topic/function graph, and a complete action-to-evidence chain. Provide one authenticated AI-to-AI interface so ChatGPT, DeepSeek and other agents can search memory, inspect repository/function graphs, retrieve source-grounded context, create/inspect tasks, review runs, tests and patches, and propose follow-up engineering work under scoped permissions. Keep the web Control Center usable independently of any one chat product or subscription tier.
+
+**Canonical mission:** `CC-MASTER-2026-12-04`  
+**Canonical PR:** `BobIvans/miniature-infrence#94`  
+**Manifest:** `docs/mission/AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json`  
+**Trigger contract:** `docs/mission/MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md`  
+**Priority graph:** `docs/mission/FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md`
+
+The normalized record preserves the source message's intent without presenting this public copy as a verbatim message occurrence.
