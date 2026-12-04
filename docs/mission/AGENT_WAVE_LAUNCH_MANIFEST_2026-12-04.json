@@ -4838,7 +4838,8 @@
             "Keep authenticated principal, actor role, source provenance, consent and action receipts explicit in the internal security model. Identity-neutral UX never means anonymous authority.",
             "The Tab can show the same canonical task/evidence model for human-submitted, agent-proposed, automated and imported work.",
             "Promote a function only from source-linked proposal through task, run, artifact, test/evaluation and approved decision; claims without evidence remain candidates.",
-            "Provide concise platform agreement copy and visible settings for data sources, media capture, compute contribution, training eligibility, third-party routing, export and withdrawal."
+            "Provide concise platform agreement copy and visible settings for data sources, media capture, compute contribution, training eligibility, third-party routing, export and withdrawal.",
+            "Support one explicit FULL_LIBRARY_IMPORT grant over the user's selected personal sources/categories (including chosen chat exports, files, Telegram archive, browser/video library and project repositories), rather than a repetitive per-file approval flow. The grant must identify source owners, categories, scope, retention and retrieval purpose; model training, public sharing and third-party disclosure remain separately scoped where applicable."
           ],
           "required_artifacts": [
             "intelligence_iteration_tab_product_contract",
@@ -4956,7 +4957,10 @@
             "Treat $3/day and $99/month as hypothetical target payout scenarios, never guaranteed earnings. A payout is funded only by independently verified customer revenue or an explicitly funded rewards budget.",
             "Calculate device/pool break-even, required utilisation, buyer billings, take rate, contributor share, CAC/payback, payout reserves, downtime and low-demand sensitivity.",
             "Evaluate performance/location/network qualification and compare with GPU clouds, storage/CDN and network providers using current public tariffs, SLA and abuse controls.",
-            "Keep residential egress disabled by default and scoped to verified customer-owned or explicitly authorised QA destinations; it is not an open proxy, anonymity product or general-purpose bypass."
+            "Keep residential egress disabled by default and scoped to verified customer-owned or explicitly authorised QA destinations; it is not an open proxy, anonymity product or general-purpose bypass.",
+            "Qualify network service quality per node using sustained/burst download and upload throughput, RTT by region, jitter, packet loss, route stability, IPv4/IPv6/NAT characteristics where relevant, metered caps, availability and owner activity; publish confidence and time of measurement.",
+            "Compare network nodes by verified effective throughput, tail latency, cost per delivered GB, uptime and authorised destination demand. Do not rank or reward a node by raw bandwidth alone or infer permission to resell its residential IP.",
+            "Include PC, laptop and Android phone/tablet classes; measure battery, thermal, foreground/background execution limits and user-facing impact before allowing any mobile resource offer."
           ],
           "required_artifacts": [
             "contributor_unit_economics_model",
@@ -5016,6 +5020,38 @@
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
           "risk_tier": "HIGH"
+        },
+        {
+          "id": "W7-09",
+          "owner": "M1-005",
+          "scope": "Qualify the same Miniature one-Tab experience as a responsive web/PWA client and, where justified, an Android app-store companion. The mobile client may connect to the same account, mission, Library and agent floor and may optionally offer consented device resources under the canonical node/resource contracts.",
+          "dependencies": [
+            "W1-04",
+            "W2-05",
+            "W6-04",
+            "W6-07",
+            "W6-08"
+          ],
+          "acceptance": [
+            "Compare responsive web/PWA, Trusted Web Activity and native Android application paths for editor/terminal usability, authentication, browser tab sharing, voice, video capture, push/reconnect, offline states, install friction, maintenance and app-store policy.",
+            "Keep one identity, Mission/EventStore, Library, consent registry, resource offer and device-node contract across PC and Android; do not create a second mobile scheduler or storage authority.",
+            "Test Android foreground/background limits, battery/thermal behaviour, data usage, network changes, OS permission prompts and user-activity priority before resource contribution is offered.",
+            "Any CPU/GPU/NPU/RAM/storage/network contribution is opt-in, metered, owner-pausable and revocable; do not promise $3/day or $99/month earnings without verified customer demand and unit economics.",
+            "Prepare a distribution and compliance ADR for Google Play and web install paths, including privacy disclosures, data safety, permission minimisation, account deletion, media capture indicators and background execution.",
+            "The first browser product remains usable without installing an Android app or enabling device contribution."
+          ],
+          "required_artifacts": [
+            "android_pwa_distribution_adr",
+            "mobile_tab_e2e_receipt",
+            "android_resource_offer_qualification"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden background mining or resource use",
+            "No bypass of Android or Google Play restrictions",
+            "No mobile app dependency for the first hosted browser Tab"
+          ]
         }
       ]
     }
@@ -6032,7 +6068,8 @@
         "W3-12",
         "W3-13",
         "W7-01",
-        "W7-02"
+        "W7-02",
+        "W7-09"
       ]
     },
     {

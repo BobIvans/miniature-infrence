@@ -187,3 +187,20 @@ Research and local synthetic tests may run in parallel where dependencies allow.
 ## 11. Implementation status is evidence-based
 
 The manifest additions are PLANNED future tasks. They do not prove that the browser IDE, ChatGPT App, Telegram connector, 100K-tenant retrieval, recording pipeline, contributor marketplace, SaaS revenue or valuation has been implemented. Agents must update each task only from exact commit/test/runtime receipts and preserve the original source request.
+
+
+## 12. Full personal-library import without repetitive file prompts
+
+Offer a clear user action such as **Connect my selected library** or **Import all selected sources**. The user may grant a broad personal-context scope over chosen accounts, repositories, folders and source categories, so the system can index and retrieve the user's own authorised archive without asking once per file. Show the selected sources and categories before activation, retain source identity and coverage receipts, and provide pause, revoke, export and deletion controls from one settings surface.
+
+This is a grant to process the selected material for the declared personal service purpose; it is not a transfer or waiver of the user's underlying rights. Model training, publication to other users, cross-tenant sharing and disclosure to third-party providers are distinct purposes and must not be silently included. A user can choose a broad personal archive scope while still keeping those separate purposes off.
+
+The historical ChatGPT export route remains the reliable way to import prior ChatGPT conversations into Miniature. A connected GitHub repository or ChatGPT account identity alone does not grant access to every past conversation or memory.
+
+## 13. Network quality qualification and Android participation
+
+Treat connection quality as a measurable resource profile, not a single speed-test number. Record sustained and burst download/upload, regional RTT, jitter, packet loss, route stability, uptime, data caps, IPv4/IPv6/NAT characteristics where relevant, cost per delivered GB, and the time/conditions under which the measurement was made. Rank nodes by the requirements of each task: some jobs need high bandwidth, others need low latency, stable sessions or local data locality.
+
+Compare the effective service against GPU clouds, VPS, object storage, CDN and network providers using current public tariffs and controlled measurements. Do not equate bandwidth measurement with permission to route arbitrary third-party traffic through a residential IP.
+
+The mobile roadmap must evaluate responsive web/PWA, Trusted Web Activity and a native Android app. A phone can be a user-facing Tab client and may optionally contribute selected device resources, but Android background limits, battery and thermal constraints, user-activity priority and Google Play requirements must be qualified first. The core browser Tab must work without the mobile app or a resource contribution offer.

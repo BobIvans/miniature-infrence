@@ -193,3 +193,8 @@ Miniature's user-facing product is one persistent Tab for stating Aims, directin
 This identity-neutral product language does not remove accountability. Authentication, actor/principal identity, role, purpose-specific consent, source provenance, action authority, approvals and receipts remain explicit in the security and audit layers. No actor receives authority merely because it is called human or AI; authority comes from the authenticated grant and exact action scope.
 
 The primary user path is the hosted browser Workbench and direct user-authorised GitHub connection. A local coding CLI is not required for the first product journey. Optional local device/runtime adapters are later extensions, not a prerequisite for users to sign up, open the Tab, connect a repository and use the swarm.
+
+
+## 9. Full personal-library import scope
+
+Offer one clear, user-controlled grant for importing the user's selected full personal library (selected accounts, repositories, folders and data categories) for the declared personal service purposes of storage, indexing, retrieval and task context. The grant should avoid repetitive per-file prompts while showing the source/category scope, retention, access, export, pause, revoke and deletion controls. Preserve original sources and coverage receipts. This does not transfer ownership or waive the user's underlying rights. Model training, cross-user publication, sharing with other tenants and disclosure to third-party providers remain separate purpose-specific choices and are not silently included.
