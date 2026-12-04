@@ -1,5 +1,5 @@
 {
-  "schema_version": "agent-wave.v1.2",
+  "schema_version": "agent-wave.v1.3",
   "mission_id": "CLOUD-COMMAND-CENTER-2026-12-04",
   "state": "PLANNED_NOT_DISPATCHED",
   "language": {
@@ -330,5 +330,56 @@
     "english_normalized_derivative": true,
     "import_completeness_receipt_required": true,
     "one_click_context_reassessment_gate": "Only after the next source export is imported and completeness is reconciled."
+  },
+  "control_cadence": {
+    "event_driven_triggers": [
+      "task accepted/rejected/failed/blocked",
+      "worker heartbeat loss or lease expiry",
+      "budget threshold",
+      "provider/GPU health or queue saturation",
+      "source import/completeness receipt",
+      "repository SHA drift or new PR/CI result",
+      "STOP/revoke/permission/security alert"
+    ],
+    "worker_heartbeat_seconds": {
+      "initial_min": 15,
+      "initial_max": 30,
+      "stale_after_missed_intervals": 3
+    },
+    "scheduler_budget_reconciliation_seconds": {
+      "initial_min": 30,
+      "initial_max": 60
+    },
+    "ui_updates": "realtime event stream; polling only as reconnect/fallback",
+    "planner_invocation": "material decision, evaluator verdict, dependency change, budget/model/GPU change, wave completion or configurable execution window; never on every heartbeat",
+    "initial_wave_review_hours": {
+      "min": 2,
+      "max": 4
+    },
+    "portfolio_review": "daily or campaign boundary",
+    "defaults_are_tunable": true
+  },
+  "function_portfolio_policy": {
+    "index_entire_backlog_without_loading_all_into_prompt": true,
+    "task_scoped_context_capsules_required": true,
+    "deduplicate_historical_aliases": true,
+    "canonical_owner_required": true,
+    "prioritize_dependency_unlock_and_reuse": true,
+    "filter_hard_blockers_before_dispatch": true,
+    "fair_share_across_projects": true,
+    "reserve_budget_before_dispatch": true,
+    "preserve_unknown_and_documented_only_states": true,
+    "distinguish_indexed_tasks_from_runnable_tasks": true,
+    "metrics": [
+      "indexed_tasks",
+      "eligible_tasks",
+      "blocked_tasks_by_reason",
+      "ready_queue",
+      "dependency_critical_path",
+      "active_workers",
+      "active_model_requests",
+      "accepted_tasks_per_hour",
+      "cost_per_accepted_task"
+    ]
   }
 }
