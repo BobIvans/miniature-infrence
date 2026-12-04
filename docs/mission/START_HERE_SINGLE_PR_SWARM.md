@@ -86,3 +86,12 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 
 32. [LIVE_SWARM_OBSERVER_AUTHOR_DATA_PROVENANCE_AND_CHATGPT_PARTNER_SURFACE_2026-12-04.md](LIVE_SWARM_OBSERVER_AUTHOR_DATA_PROVENANCE_AND_CHATGPT_PARTNER_SURFACE_2026-12-04.md) — observer-to-author mode, live cursor/event transfer, data-family/training lineage, Inkling Sonnet-5.5-class target, ChatGPT partner app boundary.
 33. [CHATGPT_LIVE_SWARM_SUPERVISOR_HANDOFF_PROMPT_2026-12-04.md](CHATGPT_LIVE_SWARM_SUPERVISOR_HANDOFF_PROMPT_2026-12-04.md) — copy-ready new-chat supervisor prompt to fetch the latest PR/CI, pull live event deltas where connected, audit agent evidence and hand off a compact next-chat packet.
+
+
+## Adaptive resource optimization, Telegram mirror and broader data formats
+
+- [RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md](RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md) — event-driven agent review of shell/resource inefficiency; adaptive rather than fixed per-host egress; human CAPTCHA checkpoint in the same allowed session; controlled customer-authorized egress QA; Telegram secondary mirror; broad typed-format inventory; foundational server services.
+- Schemas: [resource_friction_event.schema.json](../../schemas/resource_friction_event.schema.json), [optimization_proposal.schema.json](../../schemas/optimization_proposal.schema.json), [storage_format_manifest.schema.json](../../schemas/storage_format_manifest.schema.json), [telegram_mirror_receipt.schema.json](../../schemas/telegram_mirror_receipt.schema.json) and updated [web_egress_policy.schema.json](../../schemas/web_egress_policy.schema.json).
+- New tasks: W2-20 platform self-optimization; W3-08 Telegram private-channel mirror; W5-04 format registry/quarantine; W6-16 independent residential-egress marketplace safety gate.
+- W3-07 now uses shared adaptive host+API-route quotas rather than one fixed request per domain. CAPTCHA is a same-session human checkpoint, and a refusal cannot trigger exit rotation.
+- W6-15 is constrained to verified customer-authorized QA destinations, not general proxy resale or bypass access.
