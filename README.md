@@ -4,6 +4,14 @@ A portable, evidence-driven inference factory and universal agent shell. The act
 
 The first objective is not to maximize raw token counts or agent count. It is to maximize independently verified useful work and quality-adjusted committed output per dollar.
 
+## Canonical one-PR Command Center campaign
+
+The current coordinated browser Command Center and agent-swarm build is tracked by the [single parent mission PR #94](https://github.com/BobIvans/miniature-infrence/pull/94). Start at [START_HERE_SINGLE_PR_SWARM.md](docs/mission/START_HERE_SINGLE_PR_SWARM.md). Repository engineering, agent contracts, schemas and logs are in English; user-facing conversation is in Russian.
+
+The mission starts with a read-only W0 audit. A copy-ready coordinator prompt is available in [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](docs/mission/SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md). It can be pasted into Antigravity/Codex only where the host actually supports independent subagents and isolated worktrees. A GitHub comment is not an executable trigger until the authenticated webhook and Cloud Mission API are implemented and deployed. The current ChatGPT conversation tab is not the deployed Command Center.
+
+For this campaign, workers use separate branches/worktrees and path leases, but only one integration writer updates the parent PR. Do not create one child PR per Miniature task. Cross-repository source changes remain in the canonical owner repository and are referenced by exact commit/PR receipts here.
+
 ## Current execution order
 
 1. **[Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane](docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md)** — first coding-agent assignment. Build one durable control plane for bounded long-running parallel work: goal/task graph, task ledger, leases/fencing, isolated worktrees, ChangeIntent, evaluator, budget governor, inference admission, telemetry, recovery and local scale simulation. No GPU/cloud spend.
