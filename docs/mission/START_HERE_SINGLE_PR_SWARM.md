@@ -136,3 +136,13 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W6-22** — no-spend evidence-based non-dilutive financing, company unit-economics and debt-capacity research; USD 1B facility feasibility remains NOT_ESTIMABLE without verified financial/collateral evidence.
 - **W2-17/W2-21** now define live review coverage and emoji status aliases. The remaining six of ten tickets stay visibly READY after four assignments are claimed; emoji reactions are presentation only, never proof of pickup or completion.
 - **W6-08** now explicitly prefers the smallest feasible node for small jobs and reserves large compatible nodes for workloads that need them, using the existing typed resource-vector allocator.
+
+
+## ChatGPT Free app bridge, browser IDE and defensive swarm security
+
+- [CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md](CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md) — preferred ChatGPT integration research path via a published Apps SDK/MCP app; distinguishes app-directory distribution, private custom MCP, read-only ChatGPT GitHub connector and external website plan usage; defines a Miniature GitHub App/workspace flow, browser IDE candidates and an isolated attacker/defender security lab.
+- **W3-12** — official Miniature ChatGPT Apps SDK/MCP supervisor app with Free/Latvia/EEA distribution gate and manual fallback.
+- **W6-23** — isolated defensive swarm security/resilience lab using disposable clones, synthetic tenants, bounded attacker/defender agents and independent evaluation.
+- **W3-02/W3-10** — compare Monaco, code-server, OpenVSCode Server and Theia separately from Cloudroom/BB harnesses. Cloudroom Core is not the VS Code web editor; do not fork it for IDE UI without measured need.
+- **W4-11 is deferred/optional** — local Codex CLI is not a requirement for the first user-facing Miniature site or ChatGPT Free supervisor path.
+- **W2-20** adds function/symbol-level refactoring with characterization, property/fuzz/mutation tests, matched performance/security benchmarks and independent promotion.
