@@ -151,3 +151,9 @@ No run may exceed its approved wall-time, cost/credit or output-token envelope. 
 The first success is not a target headline or a maximum number of agents. It is a reproducible receipt proving that a named Inkling 2 Mini candidate loaded on a named physical GPU/runtime, generated correct output, reported all metric definitions, and was stopped and destroyed without losing the run evidence.
 
 The ongoing success condition is a series of matched, quality-preserving improvements with verified teardown and an independently evaluated coding-goodput curve. If an experiment is slower, wrong, too costly or untraceable, preserve the result as evidence and test the next justified candidate.
+
+
+## 9. Intelligence source and tool boundary
+
+The canonical intelligence baseline is the official open-weight `thinkingmachines/Inkling-2-Mini` checkpoint and its Thinking Machines model card. Pin full immutable revisions, per-file hashes, tokenizer/renderer, quantization and license before execution. The model's reported post-training knowledge cutoff is 2026-09-26; a live Internet Research Tab is therefore a required external knowledge/tool capability, not a cosmetic UI. The model is the reasoner, not the browser, scheduler, task ledger or authority. See `INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md` for the integrated product contract.
+
