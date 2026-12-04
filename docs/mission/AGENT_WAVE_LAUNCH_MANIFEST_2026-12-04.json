@@ -1957,6 +1957,62 @@
             "No unsupported ChatGPT consumer-UI automation",
             "No silent paid provider usage"
           ]
+        },
+        {
+          "id": "W2-20",
+          "owner": "M1-009",
+          "scope": "Implement an event-driven Swarm Observer and Platform Self-Optimization Council. Continuously evaluate observed resource, storage, retrieval, model, scheduler, access and network friction; create evidence-backed optimization proposals, run bounded matched experiments in isolated worktrees, and route accepted changes through independent evaluation and the single integration writer.",
+          "dependencies": [
+            "W1-09",
+            "W1-13",
+            "W1-17",
+            "W2-12",
+            "W2-14",
+            "W2-15"
+          ],
+          "paths": [
+            "schemas/resource_friction_event.schema.json",
+            "schemas/optimization_proposal.schema.json",
+            "src/inference_factory/observation/friction",
+            "src/inference_factory/optimization_council",
+            "tests/optimization_council",
+            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Consume canonical events/telemetry for OOM, CPU/RAM/GPU/HBM/KV pressure, GPU idle, thermal throttling, storage quota/bloat/WAL/backup/restore issues, retrieval misses/context rollover gaps, queue/lease/evaluator/integrator bottlenecks, HTTP 429/403/CAPTCHA, DNS/egress/access failures, unsupported formats, parser crashes, quality regression and cost-per-accepted-task regression.",
+            "Emit idempotent ResourceFrictionEvents with exact event/source IDs, host/task/node/provider route, measured metric, baseline, policy/authorization state and redacted detail; never record secrets, full prompts or hidden reasoning.",
+            "M1-009 creates OptimizationProposals with root-cause hypotheses, alternatives, a matched workload, one-variable candidate change, expected metric gain, quality non-regression, security/privacy review, finite runtime/cost/worker budget and rollback.",
+            "Use complementary observer, subsystem investigator, experiment runner and critic roles. The same agent cannot independently evaluate or approve its own patch.",
+            "Run deterministic/resource-rule detection continuously without per-worker LLM polling; invoke model-based analysis only on material friction events, scheduled low-frequency reviews or explicit user requests.",
+            "Benchmark candidate shell transformations across Postgres/index/storage format, archive compression, FTS/vector retrieval, memory packing, scheduler admission, worker placement, browser reuse/egress, inference routing/KV cache, logging and checkpoint policies.",
+            "Compare candidate with a pinned baseline on the same workload/corpus; record p50/p95 latency, throughput, memory/IOPS/bytes, failure/retry/rework, retrieval recall, accepted goodput and cost per accepted task.",
+            "Reject optimizations that improve raw tokens/sec but regress correctness, source recall, security isolation, data durability, user privacy or accepted goodput.",
+            "Proposals and isolated code patches may be created under task leases, but agents cannot raise their own token/worker/network budgets, alter consent, expand capability grants, disable safety controls or change production policies.",
+            "Policy, network ceiling, provider, resource spend, retention, privacy or security boundary changes require the existing owner approval and independent M1-008 review; M1-000 remains the only parent-branch integration writer.",
+            "Keep failures, rejected hypotheses, before/after metrics and rollback evidence as append-only learning records; promote reusable changes only through normal W2-07/W6-03 provenance and evaluation gates."
+          ],
+          "required_artifacts": [
+            "resource_friction_event_schema",
+            "optimization_proposal_schema",
+            "friction_event_dedupe_tests",
+            "matched_baseline_candidate_benchmark",
+            "independent_optimization_review_receipt",
+            "rollback_and_policy_approval_receipt",
+            "accepted_goodput_cost_comparison"
+          ],
+          "interfaces": [
+            "resource-friction-event.v1",
+            "optimization-proposal.v1",
+            "platform-self-optimization.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No continuous LLM polling per worker",
+            "No self-approval",
+            "No self-raised budgets or permissions",
+            "No automatic production policy changes"
+          ]
         }
       ]
     },
@@ -2273,14 +2329,20 @@
           "acceptance": [
             "Default public-web egress is a dedicated cloud datacenter route or authorized search API; local residential IP egress and contributor residential egress are explicitly false for swarm research.",
             "All browser and worker HTTP requests share per-host token buckets, concurrency semaphores, user/tenant/task request budgets and a centralized host circuit breaker.",
-            "Default to at most one concurrent navigation/fetch per host; honor stricter published/API limits and allow a higher limit only after explicit policy and evidence.",
             "Prefer official search/API/feed endpoints for discovery and a browser for targeted rendering/extraction; cache canonical URLs and content hashes across agents and issue conditional ETag/If-Modified-Since requests where supported.",
             "Honor robots policy, site terms, published API quotas, Retry-After and backoff with jitter; RFC 9309 robots policy is not treated as an access authorization grant.",
             "On HTTP 403, CAPTCHA, explicit denial or repeated rate limiting, stop that host route and require an authorized API/source or mark BLOCKED; proxy rotation is never used to bypass access restrictions, identities are never spoofed, and CAPTCHA is never bypassed.",
             "Enforce per-task/tenant/host/global request, byte, duration and concurrency caps; reject loopback/private/link-local/metadata IPs and revalidate DNS/redirect targets for every navigation.",
             "Keep blockchain RPC/WebSocket traffic in a separately allowlisted provider-specific pool with its own quotas, cursors, caching and circuit breakers; crawling cannot consume the flashloan data reader's RPC budget.",
             "Publish auditable egress receipts with policy ID, route class, host, byte/request counts, status class, cache hit, Retry-After/circuit status and timestamps; do not capture unrelated browsing content.",
-            "Residential egress for general swarm research remains disabled. Any future paid residential egress service requires its separate explicit opt-in/legal/ISP/abuse gates and is not a fallback for blocked websites."
+            "Residential egress for general swarm research remains disabled. Any future paid residential egress service requires its separate explicit opt-in/legal/ISP/abuse gates and is not a fallback for blocked websites.",
+            "Use a shared adaptive concurrency/token-bucket budget per host+API route. A conservative cold-start value is a warm-up only; there is no universal one-request-per-domain global hard cap.",
+            "Use provider-published quota headers, documented API limits, customer authorization and configured route ceilings as hard maximums; raise concurrency gradually only after successful low-latency windows within those ceilings.",
+            "Track host/API route latency, status mix, Retry-After, in-flight work, cache hit rate and per-tenant/task consumption. Back off rapidly on latency regression, HTTP 429/503 and circuit-breaker signals.",
+            "On CAPTCHA or an allowed interactive challenge, pause and request an explicit human action in the same authorized browser session; continue only after the user completes it. Never automate the challenge or change egress identity to evade it.",
+            "A host denial, challenge or quota must not pause unrelated hosts, cached-source analysis, parsing, translation, code tests or other independent task lanes.",
+            "Keep separate policies for official search APIs, public pages, downloads and customer-authorized QA targets; no policy tier permits bypassing access controls or site terms.",
+            "Do not switch residential exits, rotate proxies or spoof identities after 403/429/CAPTCHA. Stop/pause or use an authorized API/source, and preserve the denial receipt."
           ],
           "required_artifacts": [
             "web_egress_policy_schema",
@@ -2289,7 +2351,11 @@
             "residential_ip_isolation_test",
             "429_backoff_and_403_stop_tests",
             "shared_fetch_cache_dedup_receipt",
-            "separate_chain_rpc_budget_tests"
+            "separate_chain_rpc_budget_tests",
+            "adaptive_host_budget_controller",
+            "human_challenge_same_session_receipt",
+            "cross_agent_host_budget_concurrency_test",
+            "unrelated_host_progress_under_block_test"
           ],
           "interfaces": [
             "web-egress-broker.v1",
@@ -2341,6 +2407,51 @@
           ],
           "budget_profile": "STANDARD_BOUNDED",
           "risk_tier": "HIGH"
+        },
+        {
+          "id": "W3-08",
+          "owner": "M1-000",
+          "scope": "Implement an optional Telegram Bot API connector for user-selected private-channel mirroring of compact encrypted continuity receipts, checkpoint summaries and canonical object-store pointers. Telegram is a secondary convenience mirror, never the canonical Library, transactional ledger or sole copy of original memory.",
+          "dependencies": [
+            "W1-02",
+            "W1-15",
+            "W2-19",
+            "W3-03"
+          ],
+          "paths": [
+            "src/inference_factory/integrations/telegram_mirror",
+            "schemas/telegram_mirror_receipt.schema.json",
+            "tests/integrations/telegram_mirror",
+            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Enable only after the user explicitly selects a private channel, creates/authorizes the bot and grants the minimum posting permissions; never scan all chats or channels.",
+            "Mirror ContextItem IDs, conversation segment/checkpoint receipts, compact encrypted capsules and private ObjectStore pointers with content hashes; never post passwords, API keys, cookies, signing keys or unredacted sensitive archives by default.",
+            "Keep PostgreSQL/EventStore and private object storage canonical; Telegram message/file IDs are secondary mirror locators only.",
+            "Respect current Bot API upload/download size and messaging rate limits. Split eligible mirror artifacts into bounded chunks with a manifest/checksum or store the bytes in the canonical object store and send only a pointer.",
+            "A channel outage, message deletion, bot removal or account loss must not affect source retrieval, context rollover or compute recovery; verify canonical restore without Telegram.",
+            "Allow user pause, revoke, retention cleanup and re-export; report mirror completeness separately from canonical archive completeness.",
+            "Do not describe Telegram as unlimited free storage or use it as a substitute for object-store ACL, retention, encryption and backup guarantees."
+          ],
+          "required_artifacts": [
+            "telegram_mirror_connection_contract",
+            "telegram_mirror_receipt_schema",
+            "private_channel_scope_and_revoke_tests",
+            "file_size_chunk_manifest_tests",
+            "canonical_restore_without_telegram_receipt"
+          ],
+          "interfaces": [
+            "telegram-memory-mirror.v1",
+            "telegram-mirror-receipt.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No Telegram as canonical memory store",
+            "No public-channel upload of private content",
+            "No unlimited-free-storage claim",
+            "No bot reading unrelated messages"
+          ]
         }
       ]
     },
@@ -2839,6 +2950,53 @@
             "No duplicate canonical library",
             "No hidden capture",
             "No ungrounded transcripts or summaries"
+          ]
+        },
+        {
+          "id": "W5-04",
+          "owner": "M1-001",
+          "scope": "Implement a versioned Storage Format Adapter Registry and safe quarantine path for known, emerging and unsupported data/container types. Preserve original bytes and source identity first, detect by content signatures/MIME rather than extension alone, and allow future parsers to be registered without changing canonical memory identity.",
+          "dependencies": [
+            "W1-02",
+            "W1-15",
+            "W5-02"
+          ],
+          "paths": [
+            "schemas/storage_format_manifest.schema.json",
+            "src/inference_factory/history_ingest/format_registry",
+            "src/inference_factory/history_ingest/quarantine",
+            "tests/history_ingest/format_registry",
+            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Maintain typed families for conversation/JSONL/NDJSON, relational dumps and WAL metadata, Parquet/Arrow/CSV/ORC, Protobuf/Avro/MessagePack/CBOR, HTML/WARC/MHTML/PDF/EPUB, Office/ODF, Git bundles/patches/OCI/SBOM, safetensors/GGUF/ONNX/TensorRT/tokenizer/LoRA, vector indexes, audio/video/image, OTLP/logs, compressed/encrypted archives and checkpoint/cache formats.",
+            "Detect format using file signature/magic, MIME and content sniffing; filename extension and user declaration alone are not authoritative.",
+            "Write exact original bytes to private content-addressed storage and verify SHA-256, byte length, tenant ACL, source ID, consent/purpose and retention before any parser runs.",
+            "Run each untrusted extractor in a bounded sandbox with CPU/RAM/wall-time/output, nesting, decompression-ratio, archive-entry, pixel/frame/sample and network limits.",
+            "Unknown or unsupported types remain OPAQUE_PRESERVED/QUARANTINED and create a review task; never discard an artifact because no parser currently exists.",
+            "Each derivative records parser/chunker/model version, language, offsets/timecodes, confidence, omissions, source hash, derivative hash and deletion/withdrawal lineage.",
+            "Keep database WAL fragments, backup archives, model KV caches, secrets, browser sessions and vector indexes as distinct types with correct restoration/security semantics; a raw WAL segment or ephemeral cache is never falsely presented as a standalone durable backup.",
+            "Secrets and identity material are routed to the secret broker only; never ingest credentials, browser cookies or private signing keys into conversation memory, Telegram or Git.",
+            "Benchmark archive compression, Parquet/Arrow analytics, FTS/index sizes and optional vector formats independently; derived formats never replace immutable originals."
+          ],
+          "required_artifacts": [
+            "storage_format_manifest_schema",
+            "format_adapter_registry",
+            "opaque_unknown_format_quarantine",
+            "parser_sandbox_and_archive_bomb_tests",
+            "format_roundtrip_and_hash_receipts",
+            "retention_and_withdrawal_lineage_tests"
+          ],
+          "interfaces": [
+            "storage-format-registry.v1",
+            "storage-format-manifest.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No destructive normalization",
+            "No untrusted parser on host filesystem",
+            "No raw secrets in the memory archive"
           ]
         }
       ]
@@ -3396,7 +3554,7 @@
         {
           "id": "W6-15",
           "owner": "M1-007",
-          "scope": "Design and qualify a future paid, on-demand residential-egress access product using consenting contributor nodes; customers pay for a controlled session through a participant's residential network exit, not for ownership/transfer of an IP address.",
+          "scope": "Design and qualify a future paid, on-demand residential-egress QA access product using separately consenting contributor nodes. Customers purchase a policy-bound session for verified customer-owned or explicitly authorized test destinations (for example geographic QA, availability checks or ad/price rendering validation), not a general-purpose proxy or bypass service.",
           "dependencies": [
             "W1-15",
             "W6-05",
@@ -3419,7 +3577,13 @@
             "Implement measurable IP reputation/health checks, anomaly/rate limits, blocklist signals and replacement/quarantine workflow; do not guarantee that any IP will always remain clean or free of external blocklists.",
             "Do not inspect arbitrary payloads or collect unrelated browsing histories as a general reputation check; use minimum necessary network metadata with a documented retention policy.",
             "Assess DSA/ePrivacy/Latvian telecom and ISP contract classification against actual technical functionality; do not assume the mere-conduit category or a telecom-provider exemption without legal review.",
-            "No contributor residential egress is used by existing swarm jobs until the paid product is deliberately enabled through this task's launch gate."
+            "No contributor residential egress is used by existing swarm jobs until the paid product is deliberately enabled through this task's launch gate.",
+            "Require verified customer identity, documented purpose and proof of destination ownership/authorization; enforce an exact destination/method allowlist per session.",
+            "Prohibit use to evade third-party 403/429/CAPTCHA, platform bans, anti-bot controls, access controls, geographic restrictions or published terms. Never rotate to another IP after a denial or challenge.",
+            "Allow a CAPTCHA only as a visible human checkpoint in the same authorized browser session when the test engagement and site permission allow it; do not automate/bypass it.",
+            "Keep the user's ordinary home IP outside the contributor pool unless separately offered through the dedicated consent/offer flow; default remains excluded.",
+            "Do not promise a permanently clean/unblocked IP; display timestamped measured reputation/health signals and quarantine/cool down an exit after complaints or risk events.",
+            "Treat IP replacement as a reliability/fault-management operation only within the pre-approved customer test scope, not as a means to bypass a host's refusal."
           ],
           "required_artifacts": [
             "residential_egress_product_spec",
@@ -3428,7 +3592,12 @@
             "metering_and_settlement_receipt_tests"
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
-          "risk_tier": "HIGH"
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No general-purpose proxy resale",
+            "No third-party access-control or anti-bot evasion",
+            "No IP rotation after access denial"
+          ]
         },
         {
           "id": "W6-16",
@@ -3470,6 +3639,46 @@
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
           "risk_tier": "HIGH"
+        },
+        {
+          "id": "W6-16",
+          "owner": "M1-008",
+          "scope": "Independently qualify the residential-egress QA marketplace abuse, destination authorization, IP reputation, contributor consent and session-revoke gates before any paid pilot. This task is a launch blocker for the product, not for ordinary cloud research or compute.",
+          "dependencies": [
+            "W1-15",
+            "W6-12",
+            "W6-15"
+          ],
+          "paths": [
+            "tests/resources/residential_egress/red_team",
+            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
+            "docs/mission/OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Test missing/forged destination authorization, arbitrary relay attempts, scanning, credential stuffing, scraping bypass, proxy rotation after 403/429/CAPTCHA, customer abuse complaints and contributor revoke.",
+            "Prove every residential session is short-lived, customer-bound, destination/method allowlisted, byte/rate/time-capped and immediately revocable.",
+            "Prove an IP refusal or challenge cannot trigger automatic route switching; only independent node failure within an already approved test session can follow a documented reliability policy.",
+            "Verify IP reputation is timestamped/uncertain, complaints cause quarantine and cooldown, and no UI/API promises universally clean or unblocked addresses.",
+            "Require Latvia/EU legal, ISP-contract, privacy, security and abuse-response review receipts; no paid activation while any gate is missing.",
+            "Run an independent evaluator different from the W6-15 implementer; publish the signed evaluation receipt and all blockers."
+          ],
+          "required_artifacts": [
+            "residential_egress_authorization_red_team",
+            "ip_hygiene_and_quarantine_receipt",
+            "session_revoke_and_scope_tests",
+            "latvia_eu_legal_and_isp_review_receipt",
+            "independent_marketplace_launch_verdict"
+          ],
+          "interfaces": [
+            "residential-egress-launch-gate.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No live residential egress activation during qualification",
+            "No arbitrary proxy marketplace",
+            "No bypass service or clean-IP guarantee"
+          ]
         }
       ]
     }
@@ -4232,7 +4441,46 @@
       "honor_retry_after": true,
       "stop_on_403_or_captcha": true,
       "proxy_rotation_to_bypass_blocks": false,
-      "rpc_traffic_is_separate_pool": true
+      "rpc_traffic_is_separate_pool": true,
+      "adaptive_policy": {
+        "mode": "ADAPTIVE_PER_HOST_AND_ROUTE",
+        "cold_start_concurrency": 1,
+        "minimum_concurrency": 1,
+        "authorized_concurrency_ceiling": "FROM_PUBLISHED_API_QUOTA_OR_OWNER_APPROVED_ROUTE_POLICY",
+        "gradually_increase_after_successful_windows": true,
+        "rapidly_decrease_on_latency_or_429": true,
+        "honor_retry_after": true,
+        "human_captcha_action": "PAUSE_AND_REQUEST_USER_IN_SAME_AUTHORIZED_SESSION",
+        "continue_after_human_resolution_same_session": true,
+        "proxy_rotation_after_access_denial": false,
+        "other_hosts_continue_independently": true
+      },
+      "max_concurrency_per_host_is_not_universal_one": true,
+      "residential_marketplace_scope": "SEPARATE_APPROVED_CUSTOMER_AUTHORIZED_QA_ONLY"
+    },
+    "telegram_mirror_policy": {
+      "enabled_by_default": false,
+      "canonical_store": "POSTGRES_EVENTSTORE_AND_PRIVATE_OBJECT_STORE",
+      "adapter_task": "W3-08",
+      "private_channel_user_selected": true,
+      "encrypted_compact_receipts_and_pointers": true,
+      "telegram_is_secondary_mirror": true,
+      "bot_api_send_file_limit_bytes": 52428800,
+      "bot_api_get_file_limit_bytes": 20971520,
+      "premium_user_upload_limit_bytes": 4294967296,
+      "premium_is_paid": true,
+      "unlimited_free_storage_claim_allowed": false,
+      "restore_without_telegram_required": true
+    },
+    "storage_format_registry": {
+      "schema": "schemas/storage_format_manifest.schema.json",
+      "original_bytes_preserved": true,
+      "detect_by_signature_mime_and_content": true,
+      "unknown_format_action": "OPAQUE_PRESERVED_AND_CREATE_REVIEW_TASK",
+      "untrusted_parser_sandbox_required": true,
+      "derivative_is_not_canonical": true,
+      "deletion_and_withdrawal_lineage_required": true,
+      "secrets_ingest_into_memory_forbidden": true
     }
   },
   "editor_runtime_policy": {
@@ -4411,7 +4659,20 @@
     "large_artifacts_content_addressed": true,
     "live_updates_transport": "AUTHENTICATED_SNAPSHOT_PLUS_EVENT_CURSOR_SSE",
     "observer_can_author_child_task": true,
-    "independent_evaluation_required_after_observer_patch": true
+    "independent_evaluation_required_after_observer_patch": true,
+    "self_optimization": {
+      "trigger_source": "CANONICAL_RESOURCE_FRICTION_EVENTS",
+      "observer_role": "M1-009",
+      "independent_evaluator_role": "M1-008",
+      "integrator_role": "M1-000",
+      "deterministic_rules_run_without_llm_polling": true,
+      "llm_review_mode": "MATERIAL_EVENT_OR_LOW_FREQUENCY_REVIEW",
+      "one_variable_matched_experiments": true,
+      "accepted_goodput_and_quality_non_regression_required": true,
+      "self_approval_allowed": false,
+      "agents_can_raise_own_budgets_or_permissions": false,
+      "production_policy_change_requires_owner_approval": true
+    }
   },
   "assistant_context_relay_policy": {
     "identity": "IMMUTABLE_CONTEXT_ITEM_IDENTITY_AND_SHA256",
