@@ -146,3 +146,14 @@ New validated contracts/gates:
 - The model's fixed internal three-pass loop is kept distinct from the outer agent/tool loop; orchestration does not modify the trained architecture.
 
 **Scope limit:** this is still static mission/schema validation plus existing Agent Floor projector unit tests. It does not install or pair the Windows agent, execute local PC commands, deploy the approval API or UI, implement the loop governor, launch a GPU instance, download Inkling weights or qualify model inference. PR #94 remains Draft and no live agent/GPU session is claimed.
+
+
+## History coverage, in-tab PC access and Inkling MI300X candidate addendum (2026-12-04)
+
+- W2-02 is a resumable, append-only importer for user-authorized official exports. Original archive bytes belong in private content-addressed storage; public Git receives sanitized projections and schemas only. Full history remains PARTIAL/UNKNOWN until expected conversation/message/attachment counts and omissions are reconciled.
+- W2-08 defines the in-tab approval card and optional advisory browser notification. Notifications link to the authenticated approval surface; they never grant or execute access. CLI execution is constrained to argv arrays, `shell=False`, workspace-confined cwd, explicit executable/network policy, time/output limits and revocable request/TaskSpec/device-bound grants.
+- W2-09 enforces finite outer-agent limits and no-progress/repeated-action detection. The trained three-pass Inkling model core is preserved. STALLED checkpoints, cancels and pauses; unchanged-state same-profile relaunch is not automatic.
+- W4-05 is the single no-spend Seekr row-FP8 source audit. It resolves the complete serving-fork commit behind `391877c0f3`, immutable model revision, every file hash, conversion manifest, runtime build and license. It explicitly prohibits weight downloads, runtime execution and GPU provisioning.
+- The upstream stock vLLM ROCm MI300X lane remains BLOCKED. The Seekr converted checkpoint remains EXPERIMENTAL until full source/model pins and independent reproduction. Its published performance figures remain third-party claims, not our measurements.
+- W4-04 requires a single-agent repo-read benchmark, then a single-agent accepted write patch, then two real overlapping isolated workers. Higher concurrency is justified only by higher accepted coding goodput without quality/regression loss.
+- Previous CI run [#47363364091 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47363364091) validated an earlier head `d54fc3da2926495a53add88db6cab9c136d258f1`. Re-run CI against the new head before treating these latest additions as validated. These are mission contracts, not evidence that private archives have been imported, local PC control is connected or a GPU is running.
