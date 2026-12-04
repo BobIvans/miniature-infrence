@@ -8,6 +8,7 @@
   "required": [
     "schema_version",
     "event_id",
+    "sequence",
     "event_type",
     "occurred_at",
     "received_at",
@@ -218,6 +219,11 @@
     },
     "payload": {
       "type": "object"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic per-mission sequence used for bounded cursor replay."
     }
   }
 }
