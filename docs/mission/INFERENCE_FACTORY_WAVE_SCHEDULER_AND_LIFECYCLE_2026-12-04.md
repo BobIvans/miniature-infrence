@@ -39,73 +39,26 @@ Do not call the strongest model every second to ask what the scheduler should do
 
 Use one event stream and read projections in the UI. Do not have every agent poll every other agent or repeatedly request the full repository state.
 
-## 3. Wave steering: one mission, bounded waves
+## 3. Continuous parallel workstreams (replaces the old serial wave order)
 
-The Coordinator should maintain one versioned GoalContract and a dependency graph of work. Each wave is a set of independently admissible tasks, not a burst of unbounded recursive agents.
+The mission is one continuous closed loop, not a requirement to finish the whole Tab, then the swarm, then the GPU. Each task starts when its own dependency, ownership, capability and budget gates pass. There is no global stage barrier.
 
-### Wave 0 — Truth and owner map
+Run these tracks concurrently:
 
-- Read current HEAD and open PR state for all three repositories.
-- Audit canonical component owners, exact commits, tests, capability flags and real-vs-mock evidence.
-- Build a function/capability inventory and dependency graph.
-- Mark every function and package PLANNED, IMPLEMENTED, TESTED, VERIFIED, SIMULATED, BLOCKED, UNKNOWN or NOT_IMPLEMENTED.
-- Find duplicates by semantic identity, but preserve function versions and provenance.
-- No GPU instance is required.
+- **Control plane / durability / STOP:** EventStore, leases/fencing, external storage, worker telemetry, process supervisor, checkpoint/recovery and budget enforcement.
+- **Model and runtime discovery:** MI300X fingerprint, Seekr source/model provenance, AMD/NVIDIA backend adapters, exact compatibility and alternative serving-engine audits.
+- **Early GPU baseline:** the first bounded Inkling 2 Mini measurement begins as soon as the candidate pin, durable artifact path, process-tree STOP/destroy path and explicit spend approval pass. It does not wait for two-worker qualification or full Tab completion.
+- **Continuous inference optimisation:** after the first immutable baseline, profile and run matched one-variable experiments; persist evidence, stop/destroy, compare, then repeat.
+- **Agent coding goodput:** one real worker, deterministic evaluation, then two isolated workers and capacity sweeps when their own leases/sandbox/observer gates pass.
+- **Command Center / workbench / ecosystem:** Agent Floor, Inspector, tab recovery, editor and integrations continue in parallel, each with its local API/security dependencies.
 
-**Exit:** current owner map and dependency DAG; no duplicate scheduler, event store, Library or RepoIntel graph proposed.
+The only intended GPU serialization is resource isolation: one physical GPU has one exclusive benchmark lease during an isolated measurement. CPU-side code, source audit, UI, tests and runtime preparation continue concurrently. Agent requests are included on the GPU only in an explicitly labelled load test.
 
-### Wave 1 — Durable history and context recovery
+The coordinator event loop is `OBSERVE → SELECT READY TASKS → RESERVE → EXECUTE → EVALUATE → PERSIST → RERANK → REPEAT`. The deterministic scheduler handles heartbeats, budgets, stop state, queue backpressure and task admission; model calls happen only at meaningful planning/debugging boundaries.
 
-- Import source archives in bounded, restartable batches.
-- Preserve immutable originals, source IDs, message IDs, order and account provenance.
-- Build English normalized topic/idea records while preserving original-language text.
-- Deduplicate derived ideas using links/aliases, never by deleting source occurrences.
-- Compile context packs by exact source IDs, topic IDs and repository SHAs.
-- Prove re-import idempotency, interruption recovery, hash verification and coverage reporting.
+A raw inference baseline and an agent coding baseline answer different questions. Do not make W4-04 depend on W2-06. Later, run a separate integrated agent-load experiment and report accepted coding goodput alongside raw model metrics.
 
-**Exit:** retrieve a message by ID, retrieve a topic with all source links, stop/restart import and resume from a verified checkpoint.
-
-### Wave 2 — Real command-center vertical slice
-
-- One browser app subscribes to the canonical runtime API/event stream.
-- One actual worker session appears in the UI.
-- Clicking an agent shows its task, tools, event stream, terminal output, permitted workspace frames, diff, tests and budget.
-- Pause, redirect, approve/deny and STOP work against the real worker lease.
-- Select one repository function and create a SHA-bound Task Contract.
-- Worker returns a real isolated patch; independent evaluator checks it.
-
-**Exit:** end-to-end task survives runtime restart and has a replayable event/artifact trail. Do not begin large-scale fan-out before this passes.
-
-### Wave 3 — Inference platform qualification
-
-- Start with one physical MI300X only under the current approved credit/budget envelope.
-- Verify device fingerprint, ROCm, container digest, runtime build, model revision and weight hashes.
-- Smoke-test a compatible control model before the target.
-- Test Inkling 2 Mini as the first small-model candidate on MI300X; do not mark it supported until the exact gfx942 launch and real workload pass.
-- Benchmark prefill/decode, context lengths, batching, caching, active decode streams, queueing and failure recovery.
-- Record committed output, code-output, reasoning-output, input, cache-hit, prefill and rejected speculative tokens separately.
-
-**Exit:** reproducible model-serving profile and a matched benchmark receipt; otherwise preserve BLOCKED/EXPERIMENTAL.
-
-### Wave 4 — Parallel agent scaling
-
-- Start with 3–5 focused implementation workers, one coordinator and one independent evaluator.
-- Expand toward 4–8 workers only after isolated worktrees, unique leases, non-overlapping ownership and stable evaluator/integration throughput are demonstrated.
-- Test concurrent model generation separately from logical agent session count.
-- Run concurrency sweeps at 1, 2, 4, 8, 16, 32 and 64 active decode streams where memory/runtime permits.
-- Compare solo vs swarm using the same tasks, repository SHA, budgets and acceptance criteria.
-- Increase fan-out only when accepted-task goodput improves without unacceptable latency, regressions or budget overrun.
-
-**Exit:** demonstrate at least two genuinely overlapping workers and an independently evaluated improvement over the single-worker baseline.
-
-### Wave 5 — Domain expansion and continuous improvement
-
-- Route selected Studious Pancake functions/tasks through the same command center using exact-SHA RepoIntel capsules.
-- Expand research/flashloan function coverage without granting wallet signing, sending, borrowing, live trading or deployment authority.
-- Improve context compression, retrieval, model routing, caches and kernels by matched ablation.
-- Promote a reusable skill only after repeated task-class evidence and independent evaluation.
-- Archive or make optional components DORMANT only after dependency checks; never delete active functions or evidence because they look semantically similar.
-
+## 4. How the Control Center should steer every function
 ## 4. How the Control Center should steer every function
 
 Maintain a function/capability record with:
