@@ -121,9 +121,10 @@ Append the result as IntentReconciliationReceipt into the existing AIMâ†’TOPICâ†
 
 - W2-10: History-to-Implementation Reconciliation and Forgotten Feature Mining; depends on W2-02, W2-03, W2-04 and W2-07.
 - W4-06: Free-first provider eligibility, experimental routing and per-route data policy; depends on W4-01, W2-09 and W0-06.
-- W6-04: Purpose-specific consent ledger, receipts and revocation; depends on durable storage, source import and independent security review.
-- W6-05: Voluntary compute/RAM/storage/network offers, metering and settlement; depends on consent, inference registry, PC/device adapter and event ledger.
-- W6-06: Contributed training/evaluation-data governance; depends on consent, imported archives and media ingestion.
+- W1-15: The single canonical ParticipationConsent registry, schema, purpose checks, grant/withdrawal events and lineage gates.
+- W6-04: Contributor Settings UI only, consuming W1-15; it must not create another consent schema, ledger or consent service.
+- W6-05: Voluntary compute/RAM/storage/network offers, metering and settlement; consumes W1-15, the inference registry, PC/device adapter and event ledger.
+- W6-06: Contributed training/evaluation-data governance; consumes W1-15, imported archives and media ingestion.
 
 All optional offers remain OFF until the relevant services and independent tests are implemented. GPU spend and paid provider use remain separately approved.
 
