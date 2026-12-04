@@ -221,7 +221,8 @@
             "W0-03",
             "W0-04",
             "W0-05",
-            "W0-06"
+            "W0-06",
+            "W1-12"
           ]
         },
         {
@@ -507,6 +508,54 @@
             "No second ledger",
             "No observer write controls",
             "No unauthenticated localhost exposure to hosted origins"
+          ]
+        },
+        {
+          "id": "W1-12",
+          "owner": "M1-000",
+          "scope": "Compile and validate an immutable TaskSpec from a mission task, exact repository SHA, ACL-filtered Context Capsule, path/interface ownership and explicit budget/security approvals. Block dispatch when any required field is missing or stale.",
+          "paths": [
+            "src/inference_factory/contracts/task_spec",
+            "tests/contracts/task_spec"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-06",
+            "W1-03",
+            "W1-06"
+          ],
+          "acceptance": [
+            "TaskSpec JSON is validated against schemas/task_spec.schema.json before any worker receives it.",
+            "TaskSpec pins exact repository/base SHA and rejects stale mission or context versions.",
+            "Context source references include immutable source IDs, SHA-256 hashes and locators; missing coverage is explicit.",
+            "Owned paths and interface locks are non-empty, normalized, ACL-checked and derived from the approved task contract.",
+            "Budget includes finite input/output/tool/model/runtime/cost ceilings and an explicit budget approval ID; auto_spend remains false.",
+            "Tool allowlist, network policy, sandbox profile, forbidden actions and human-approval requirements are explicit.",
+            "Incomplete or invalid TaskSpec returns BLOCKED_SPEC_INCOMPLETE or a typed validation error; the agent cannot infer missing fields.",
+            "TaskSpec content hash, schema version, exact base SHA and approval references are persisted with the dispatch command."
+          ],
+          "required_artifacts": [
+            "task_spec_compiler",
+            "task_spec_schema_validation_tests",
+            "dispatch_blocking_receipt",
+            "task_spec_hash_receipt"
+          ],
+          "interfaces": [
+            "task-spec.v1",
+            "mission-dispatch-gate.v1"
+          ],
+          "source_contract_refs": [
+            "schemas/task_spec.schema.json",
+            "schemas/decision_receipt.schema.json",
+            "docs/mission/AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No dispatch from raw manifest rows",
+            "No inferred or defaulted spend approval",
+            "No unpinned repository refs",
+            "No execution permissions from an LLM confidence score"
           ]
         }
       ]
@@ -807,7 +856,9 @@
       "agent_floor_projection",
       "iteration_handoff",
       "truthful_agent_liveness",
-      "snapshot_cursor_replay"
+      "snapshot_cursor_replay",
+      "task_spec_dispatch_gate",
+      "event_envelope_contract"
     ],
     "first_parallel_qualification": [
       "two_real_workers_overlap",
@@ -834,7 +885,10 @@
       "host_process_freshness",
       "authenticated_agent_floor_api",
       "sse_reconnect_no_loss",
-      "dispatch_valid_task_spec"
+      "dispatch_valid_task_spec",
+      "task_spec_invalid_blocks_dispatch",
+      "task_spec_hash_pins_context_and_base",
+      "event_idempotency_no_duplicate_activity"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
