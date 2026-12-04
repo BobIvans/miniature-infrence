@@ -738,9 +738,46 @@
         {
           "id": "W2-02",
           "owner": "M1-001",
-          "scope": "Private archive ingest and durable task/run/evidence persistence.",
+          "scope": "Implement resumable, append-only ingestion of user-authorized historical AI/chat/file exports into private content-addressed storage, with exact source/message identity, attachment accounting, provenance and source-coverage reconciliation. Public Git receives only sanitized projections and schemas, never raw private archives.",
           "dependencies": [
             "W1-02"
+          ],
+          "paths": [
+            "src/inference_factory/history_ingest",
+            "tests/history_ingest",
+            "schemas/history_import_receipt.schema.json"
+          ],
+          "acceptance": [
+            "Import only user-supplied or officially exported source packages; never scrape hidden/unloaded account history or request/store provider passwords, session cookies or API keys in the importer.",
+            "Preserve exact original archive bytes in private object storage, keyed by SHA-256; public Git stores only sanitized metadata, schemas, normalized requirements and references.",
+            "Every import is idempotent, resumable and checkpointed. A restart continues from durable source/archive and record cursors without duplicating message occurrences.",
+            "Every source/message/artifact occurrence receives stable identity and exact provenance; original language/text remains immutable and English normalization is a separate derived record.",
+            "Reconcile expected versus imported conversation/message/record counts and expected/available/imported/unsupported attachments whenever the source provider exposes those totals.",
+            "Emit a typed import receipt with archive SHA-256, byte length, provider/account scope, export timestamp, parser version, record counts, attachment coverage, omissions, errors and exact source locators.",
+            "Statuses are COMPLETE only relative to the exact complete archive manifest; use PARTIAL, BLOCKED or UNKNOWN_SCOPE when export completeness or expected counts are unknown.",
+            "Semantic deduplication links repeated ideas/topics but never deletes a distinct original message occurrence, source ID, code function version or decision.",
+            "A full-history claim remains forbidden while any expected archive/count/attachment scope is unresolved. The current known inventory (visible messages and partial Library/archive references) stays explicitly PARTIAL/UNKNOWN.",
+            "Tests cover duplicate imports, interrupted/resumed imports, corrupt archive/hash mismatch, missing attachments, partial exports, unknown provider totals and exact source-message provenance."
+          ],
+          "required_artifacts": [
+            "history_import_receipt_schema",
+            "private_archive_hash_receipts",
+            "resumable_history_import_tests",
+            "source_coverage_reconciliation_report",
+            "attachment_coverage_report"
+          ],
+          "interfaces": [
+            "history-import.v1",
+            "history-import-receipt.v1",
+            "source-coverage.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No raw private chat or media archives in public Git",
+            "No hidden account scraping or session-cookie collection",
+            "No destructive deduplication of original messages or distinct code functions",
+            "No COMPLETE label without exact archive coverage evidence"
           ]
         },
         {
@@ -953,13 +990,18 @@
             "On limit/stagnation, the runner checkpoints bounded state, stops new model/tool admissions, cancels in-flight calls, reaps child processes and records the reason in the canonical EventStore.",
             "STOP and human pause override all retry, recovery, model-loop and child-task policies.",
             "Tests exercise a deterministic repeated-tool loop, repeated unchanged patch, recursive fan-out attempt, model timeout, tool timeout, duplicate idempotency key, cancellation and successful resume under a fresh bounded TaskSpec.",
-            "The looped-transformer architecture of Inkling 2 Mini is explicitly not treated as an unbounded agent loop and is not modified or short-circuited by orchestration policy."
+            "The looped-transformer architecture of Inkling 2 Mini is explicitly not treated as an unbounded agent loop and is not modified or short-circuited by orchestration policy.",
+            "For the initial Inkling 2 Mini pilot, use finite defaults of at most 8 agent steps, 12 model calls, 20 tool calls, 2 retries, 0 recursive child tasks, 4,096 new tokens per call and 900 seconds wall time; stricter task-level limits are allowed.",
+            "The official Inkling model card's repetitive-reasoning warning is treated as an explicit risk input: max_new_tokens and max agent turns are mandatory, not optional tuning.",
+            "After a STALLED verdict, the same model profile is not automatically relaunched against unchanged source/checkpoint/test hashes; require evaluator/human review or an explicitly approved alternate profile with a fresh TaskSpec."
           ],
           "required_artifacts": [
             "agent_loop_policy_schema",
             "runaway_loop_fault_injection_tests",
             "model_and_tool_timeout_receipt",
-            "bounded_resume_checkpoint_receipt"
+            "bounded_resume_checkpoint_receipt",
+            "inkling_outer_loop_pilot_policy_receipt",
+            "stagnation_escalation_and_no_same-state-relaunch_receipt"
           ],
           "interfaces": [
             "agent-loop-policy.v1",
@@ -1068,25 +1110,30 @@
         {
           "id": "W4-03",
           "owner": "M1-007",
-          "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility and serve only on a documented supported hardware lane; explicitly evaluate MI300X ROCm as a blocked candidate unless a new pinned runtime implementation is proven.",
+          "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility. Keep stock upstream vLLM ROCm and unqualified SGLang-on-MI300X blocked, but audit the newly published Seekr row-FP8 ROCm checkpoint/runtime as an experimental one-MI300X candidate. Promote only after full immutable pins, source audit and independent reproduction.",
           "dependencies": [
             "W4-02"
           ],
           "acceptance": [
-            "Pin exact model repository/revision, checkpoint files and SHA-256 hashes, tokenizer/renderer revision, model config architecture, quantization layout and license.",
-            "Record the model as 26.4B total parameters, approximately 20GB mixed NVFP4/MXFP8 checkpoint and a fixed three-pass looped core; distinguish active parameters per pass from effective per-token work.",
+            "Pin exact model repository revision, checkpoint files and SHA-256 hashes, tokenizer/renderer revision, model config architecture, quantization layout and license.",
+            "Record the upstream Mini profile accurately: 26.4B total parameters, 3.4B active on a single pass, 5.4B effective active per token with the trained three-pass core and approximately 20GB upstream mixed NVFP4/MXFP8 weights.",
             "Build a versioned compatibility matrix for exact runtime commit, model architecture, quantization kernels, operating system, ROCm/CUDA version and physical GPU SKU.",
-            "Default Inkling 2 Mini on MI300X/gfx942 through vLLM ROCm is BLOCKED_UNSUPPORTED_UPSTREAM while the current vLLM supported-model note excludes Inkling2LoopForConditionalGeneration from ROCm.",
-            "Default Inkling 2 Mini on MI300X through SGLang is BLOCKED_UNQUALIFIED unless a pinned release/cookbook explicitly qualifies MI300X; a supported MI350X/MI355X recipe is not evidence for MI300X.",
-            "Do not interpret the model's 18–20GB weight size or MI300X 192GB HBM as proof of kernel/runtime support.",
-            "A custom ROCm/Transformers/llama.cpp port is an EXPERIMENTAL lane only; it must pass model-load, numerical parity, tool-call, image-input, correctness, stress, memory and sustained-throughput qualification before promotion.",
-            "The MI300X $100 credit campaign may first use a separately named supported platform-control model, but its results never count as Inkling 2 Mini performance.",
-            "If the exact Mini checkpoint cannot be supported on the approved MI300X image, stop before download/launch and return BLOCKED_PLATFORM_COMPATIBILITY; do not silently substitute model or hardware.",
+            "Stock upstream vLLM ROCm remains BLOCKED because Inkling2LoopForConditionalGeneration is excluded from ROCm support; ordinary SGLang support naming MI350X/MI355X is not evidence for MI300X.",
+            "Audit Seekr candidate seekr-org/Inkling-2-Mini-FP8-ROCm as a separate converted checkpoint: about 29GB; 48 row-scaled E4M3FNUZ expert projection tensors; preserve other checkpoint precision and DSpark draft; review conversion manifest and shard fingerprints.",
+            "Resolve the Seekr vLLM source repository and full 40-character commit for the published short prefix 391877c0f3. A short commit prefix or mutable branch is not a reproducible runtime pin.",
+            "Resolve a full immutable model revision and SHA-256 for every model, conversion, tokenizer, processor and draft file before any download.",
+            "Treat Seekr's reported single-MI300X benchmark (32,768-token prompt; 246.3 decode / 88.8 end-to-end tokens/s at concurrency 1; 1,190.9 shared-window decode / 122.2 end-to-end tokens/s at concurrency 8 for technical documents) as third-party claims to reproduce, not our measured results or per-agent throughput.",
+            "The Seekr candidate stays EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION until a no-spend source audit and independent reproduction pass. Do not infer upstream support or promote from model card alone.",
+            "Any experimental run passes model-load, numerical parity, text/image, chat-template, tool-call, fixed-three-pass, memory, stress and sustained-throughput qualification before promotion.",
+            "The MI300X $100 credit campaign remains exactly one physical MI300X. No silent switch to MI350X, NVIDIA or multi-GPU and no use of a separately named platform-control model as Inkling evidence.",
+            "If full runtime/model pins are unresolved or parity fails, stop before GPU provisioning and return BLOCKED_PLATFORM_COMPATIBILITY; do not silently substitute model or hardware.",
             "Only one exact model/runtime lane is active per benchmark and no multi-GPU normalized result is labelled single-card."
           ],
           "required_artifacts": [
             "inkling_checkpoint_hash_manifest",
             "mi300x_inkling_compatibility_matrix",
+            "seekr_runtime_full_commit_and_source_receipt",
+            "row_fp8_conversion_manifest_and_hash_receipt",
             "model_load_receipt",
             "numerical_parity_and_tool_call_receipt",
             "model_qualification_verdict"
@@ -1095,7 +1142,7 @@
             "https://thinkingmachines.ai/model-card/inkling-2-mini/",
             "https://docs.vllm.ai/en/latest/models/supported_models/",
             "https://www.sglang.io/blog/inkling-2-small-day0-support",
-            "https://www.amd.com/en/products/accelerators/instinct/mi300x.html"
+            "https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm"
           ]
         },
         {
@@ -1115,13 +1162,21 @@
             "Compare concurrency 1, 2, 4, 8, 16 and higher only within memory and stability limits; do not equate logical agent count with active GPU decode concurrency.",
             "No throughput headline or 30M/100M/300M/500M tokens-per-hour claim is qualified without exact model/GPU/runtime/workload/duration evidence and independent quality pass.",
             "For Inkling 2 Mini, report three fixed internal layer passes separately from external model requests/tool iterations; no benchmark may disable or alter the trained looped core to inflate speed.",
-            "A measured result is attached to exact model and runtime hashes and is not transferred between MI300X and MI350X/MI355X."
+            "A measured result is attached to exact model and runtime hashes and is not transferred between MI300X and MI350X/MI355X.",
+            "The first coding workload measures a single agent reading a pinned repository/context capsule and reports retrieval latency, correct file/symbol/test recall, input/prefill tokens, TTFT and total wall time.",
+            "The next workload measures one isolated agent writing a bounded reversible code/test patch, executing tests and returning an immutable Patch Bundle; report accepted patch rate, test pass, rework, wall time and cost.",
+            "Only after the single-agent read and write workloads pass does the evaluator run two real overlapping workers on disjoint worktrees; scale to 4 and 8 only when accepted goodput improves without quality or stability regression.",
+            "The same exact model/runtime/checkpoint hashes are used across sequential and concurrency comparisons; every concurrency level records queue depth, decode streams and end-to-end request throughput separately.",
+            "A model that emits many tokens but produces no accepted patch, repeats an action or fails independent tests is not counted as coding goodput."
           ],
           "required_artifacts": [
             "single_gpu_benchmark_receipt",
             "quality_and_task_goodput_receipt",
             "sustained_soak_receipt",
-            "cost_and_teardown_receipt"
+            "cost_and_teardown_receipt",
+            "single_agent_read_latency_and_recall_receipt",
+            "single_agent_accepted_patch_receipt",
+            "two_worker_overlap_and_goodput_receipt"
           ]
         }
       ]
@@ -1318,7 +1373,14 @@
       "repeated_action_loop_triggers_stalled_state",
       "model_internal_loop_not_confused_with_agent_loop",
       "inkling_mini_mi300x_compatibility_fails_closed",
-      "gpu_launch_requires_explicit_owner_spend_approval"
+      "gpu_launch_requires_explicit_owner_spend_approval",
+      "inkling_mi300x_candidate_full_pin_verified",
+      "inkling_mi300x_candidate_independently_reproduced",
+      "single_agent_repo_read_latency_and_recall_measured",
+      "single_agent_accepted_patch_and_test_receipt",
+      "two_worker_accepted_coding_goodput_measured",
+      "stagnation_pauses_and_reaps_worker",
+      "stalled_same_profile_relaunch_requires_new_approved_task_spec"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
@@ -1420,6 +1482,51 @@
       "https://www.amd.com/en/products/accelerators/instinct/mi300x.html"
     ],
     "loop_policy_schema": "schemas/agent_loop_policy.schema.json",
-    "outer_agent_loop_requires_finite_task_spec_policy": true
+    "outer_agent_loop_requires_finite_task_spec_policy": true,
+    "experimental_mi300x_candidate": {
+      "status": "EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION",
+      "model_id": "seekr-org/Inkling-2-Mini-FP8-ROCm",
+      "base_model_id": "thinkingmachines/Inkling-2-Mini",
+      "approximate_download_gb": 29,
+      "quantization": "row-scaled E4M3FNUZ FP8 expert projections; nonexpert weights and DSpark draft retain upstream precision",
+      "candidate_runtime": "Seekr ROCm vLLM build with prequantized row-FP8 support",
+      "published_runtime_commit_prefix": "391877c0f3",
+      "full_runtime_commit_required": true,
+      "full_model_revision_and_all_file_sha256_required": true,
+      "author_reported_hardware": "one AMD Instinct MI300X gfx942",
+      "author_reported_prompt_tokens": 32768,
+      "author_reported_output_tokens": 384,
+      "author_reported_technical_docs_concurrency_1": {
+        "decode_tokens_per_second": 246.3,
+        "end_to_end_output_tokens_per_second": 88.8
+      },
+      "author_reported_technical_docs_concurrency_8": {
+        "shared_window_aggregate_decode_tokens_per_second": 1190.9,
+        "end_to_end_output_tokens_per_second": 122.2
+      },
+      "independent_reproduction_required": true,
+      "default_compatibility_resolver_must_stay_blocked_until_qualification": true,
+      "spend_approval_required_before_model_download_or_gpu_launch": true,
+      "source": "https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm"
+    },
+    "pilot_loop_defaults": {
+      "max_agent_steps": 8,
+      "max_model_calls": 12,
+      "max_tool_calls": 20,
+      "max_retries": 2,
+      "max_child_tasks": 0,
+      "max_recursion_depth": 0,
+      "max_new_tokens_per_call": 4096,
+      "max_wall_seconds": 900,
+      "model_request_timeout_seconds": 120,
+      "tool_timeout_seconds": 120,
+      "repeated_action_limit": 2,
+      "no_progress_window": 2,
+      "retry_only_idempotent_tools": true,
+      "pause_on_stagnation": true,
+      "propagate_stop": true,
+      "on_limit": "CHECKPOINT_AND_PAUSE",
+      "same_profile_retry_after_stall": false
+    }
   }
 }
