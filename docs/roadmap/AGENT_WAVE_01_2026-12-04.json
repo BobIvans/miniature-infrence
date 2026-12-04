@@ -1,0 +1,385 @@
+{
+  "schema_version": "agent-wave.v1.3",
+  "mission_id": "CLOUD-COMMAND-CENTER-2026-12-04",
+  "state": "PLANNED_NOT_DISPATCHED",
+  "language": {
+    "canonical_working_language": "en",
+    "preserve_original_source_language": true,
+    "require_english_normalized_derivatives": true
+  },
+  "repositories": {
+    "execution_control_plane": {
+      "full_name": "BobIvans/miniature-infrence",
+      "base_branch": "main",
+      "base_sha": "e8154a68b78229403dda95ef01f59974fa67220e"
+    },
+    "repo_intel_and_web3": {
+      "full_name": "BobIvans/studious-pancake",
+      "base_branch": "main",
+      "base_sha": "0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54"
+    }
+  },
+  "coordinator": {
+    "role_id": "M1-000",
+    "responsibility": "Freeze contracts, refresh repository state, assign exclusive ownership, integrate accepted patches and keep the shared mission state canonical.",
+    "may_not": [
+      "claim unlaunched agents are running",
+      "merge without required checks and human authorization",
+      "enable spend, sign, send, borrow or deploy authority"
+    ]
+  },
+  "launch_policy": {
+    "initial_workstream_target": 8,
+    "initial_real_concurrent_worker_qualification": 2,
+    "expand_only_after_evidence": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "require_separate_workspace_per_coding_worker": true,
+    "require_exclusive_file_ownership": true,
+    "require_context_capsule_per_task": true,
+    "require_budget_and_timeout_per_task": true,
+    "require_independent_evaluation": true,
+    "live_execution_authority": "NONE",
+    "wallet_signing": false,
+    "transaction_sending": false,
+    "auto_merge": false,
+    "production_deploy": false
+  },
+  "waves": [
+    {
+      "wave_id": "W0-BASELINE",
+      "mode": "READ_ONLY",
+      "state": "PLANNED",
+      "purpose": "Refresh exact main SHAs, open PR graph, current code owners, tests, cloud providers and security boundaries; freeze interface contracts.",
+      "workstreams": [
+        {
+          "task_id": "W0-01",
+          "role": "Miniature repository cartographer",
+          "scope": "Current main, inference factory, scheduler, task graph, worker and evaluator paths."
+        },
+        {
+          "task_id": "W0-02",
+          "role": "Studious repository cartographer",
+          "scope": "RepoIntel, context capsule, MCP, function index and Web3 read-only tool ownership."
+        },
+        {
+          "task_id": "W0-03",
+          "role": "PR ancestry auditor",
+          "scope": "Open/merged PR graph, changed paths, stacked dependencies and exact CI."
+        },
+        {
+          "task_id": "W0-04",
+          "role": "Cloud architecture researcher",
+          "scope": "Hosted runtime, auth, object store, database, remote sandbox and browser IDE options."
+        },
+        {
+          "task_id": "W0-05",
+          "role": "Media and history auditor",
+          "scope": "Available authorized exports, audio/video capture, transcript pipeline and import completeness gaps."
+        },
+        {
+          "task_id": "W0-06",
+          "role": "Security and permissions reviewer",
+          "scope": "Tenant isolation, tool permissions, capture consent, secrets, shell isolation and approval gates."
+        }
+      ],
+      "acceptance": [
+        "Every proposed task has a canonical owner and exact base SHA.",
+        "Open PRs are not treated as merged implementation.",
+        "Shared schemas and path ownership are frozen before W1 coding.",
+        "Unknown integrations and unqualified resources remain explicitly UNKNOWN or BLOCKED."
+      ]
+    },
+    {
+      "wave_id": "W1-CLOUD-SHELL",
+      "mode": "PARALLEL_IMPLEMENTATION_AFTER_W0",
+      "state": "PLANNED",
+      "workstreams": [
+        {
+          "task_id": "W1-01",
+          "role": "Cloud Foundation Engineer",
+          "scope": "Tenant/auth boundary, cloud metadata contracts, private object-storage adapter, secret references and hosted application deployment contract.",
+          "ownership_area": "cloud_foundation",
+          "dependencies": [
+            "W0-01",
+            "W0-04",
+            "W0-06"
+          ],
+          "acceptance": "Authenticated hosted health check; tenant-isolation tests; upload manifest and object digest receipt."
+        },
+        {
+          "task_id": "W1-02",
+          "role": "Agent Supervisor Engineer",
+          "scope": "Remote worker registration, leases, heartbeats, budgets, stop/cancel and real run-state events.",
+          "ownership_area": "agent_supervisor",
+          "dependencies": [
+            "W0-01",
+            "W0-03",
+            "W0-06"
+          ],
+          "acceptance": "Two isolated workers can claim separate tasks, heartbeat, stop and return durable receipts."
+        },
+        {
+          "task_id": "W1-03",
+          "role": "Workspace and Web IDE Engineer",
+          "scope": "Remote disposable workspace, shell policy, workspace identity and hosted VS Code-compatible editor integration.",
+          "ownership_area": "remote_workspace_ide",
+          "dependencies": [
+            "W0-01",
+            "W0-04",
+            "W0-06"
+          ],
+          "acceptance": "Two remote workspaces are isolated; UI connects to the correct workspace; no local runtime is required."
+        },
+        {
+          "task_id": "W1-04",
+          "role": "Context and Memory Engineer",
+          "scope": "C0-C3 context capsules, provenance references, English normalized derivatives, progressive retrieval, handoff and reconciliation.",
+          "ownership_area": "context_memory",
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-05"
+          ],
+          "acceptance": "Capsule verification rejects wrong source SHA; next agent can retrieve original evidence from a compact capsule."
+        },
+        {
+          "task_id": "W1-05",
+          "role": "Integration and Workflow Engineer",
+          "scope": "Versioned function registry, schemas, auth scopes, MCP-compatible gateway, deterministic workflows and audit.",
+          "ownership_area": "integration_registry",
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-06"
+          ],
+          "acceptance": "A test agent invokes one allowlisted tool; policy denies an unregistered or unauthorized tool."
+        },
+        {
+          "task_id": "W1-06",
+          "role": "Media Intelligence Engineer",
+          "scope": "Explicit selected-tab/window/microphone capture, chunk uploads, transcript extraction, timestamps and provenance receipts.",
+          "ownership_area": "media_intelligence",
+          "dependencies": [
+            "W0-04",
+            "W0-05",
+            "W0-06",
+            "W1-01"
+          ],
+          "acceptance": "A user-authorized media session produces a private source object, transcript and integrity receipt; stop/revoke works."
+        },
+        {
+          "task_id": "W1-07",
+          "role": "Control Center UI Engineer",
+          "scope": "Dark default theme, configurable accent colors, live agent graph, inspectors, remote IDE, inference panel and intelligence library.",
+          "ownership_area": "control_center_ui",
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-03",
+            "W1-04",
+            "W1-05"
+          ],
+          "acceptance": "Every UI state is backed by API/event data; theme persists per user; no simulated worker state."
+        },
+        {
+          "task_id": "W1-08",
+          "role": "Independent QA and Security Engineer",
+          "scope": "Cross-module contracts, threat review, integration tests, evidence receipts, failure injection and acceptance checks.",
+          "ownership_area": "independent_qa_security",
+          "dependencies": [
+            "W0-06"
+          ],
+          "acceptance": "Independent evaluator qualifies the two-worker vertical slice and reports all residual blockers."
+        }
+      ]
+    },
+    {
+      "wave_id": "W2-INFERENCE-FACTORY-QUALIFICATION",
+      "mode": "PARALLEL_SPECIALIST_WORKSTREAMS_AFTER_W1_FOUNDATION",
+      "state": "PLANNED",
+      "purpose": "Make the Control Center an evidence-driven compute controller: preserve memory when GPU instances are stopped, minimize token/data waste, benchmark Inkling 2 Mini and qualified alternatives on exact MI300X hardware, and optimize accepted coding goodput plus output throughput per dollar.",
+      "dependencies": [
+        "W1-01",
+        "W1-02",
+        "W1-04",
+        "W1-05"
+      ],
+      "workstreams": [
+        {
+          "task_id": "W2-01",
+          "role": "GPU Lifecycle and Cost Governor Engineer",
+          "scope": "Provider-specific provision/health/drain/checkpoint/stop/delete lifecycle, cost reservations, idle hysteresis, lease fencing and persistent state outside ephemeral GPU root disk.",
+          "ownership_area": "inference_lifecycle",
+          "acceptance": "A mocked provider lifecycle passes deterministic tests; one authorized real provider operation is qualified before any automatic lifecycle permission is enabled; teardown receipt proves durable state remains readable."
+        },
+        {
+          "task_id": "W2-02",
+          "role": "Inkling 2 Mini Model Compatibility Engineer",
+          "scope": "Pin model artifact hashes, tokenizer/renderer, mixed precision metadata, ROCm/MI300X runtime support and run load/correctness/tool-use qualification.",
+          "ownership_area": "model_compatibility",
+          "acceptance": "Exact model+runtime+GPU fingerprint and reproducible load/correctness receipt; unsupported kernels or numerical changes are reported BLOCKED, never hidden."
+        },
+        {
+          "task_id": "W2-03",
+          "role": "Inference Engine Optimization Engineer",
+          "scope": "Benchmark pinned vLLM ROCm/AITER and other exact compatible engine candidates; tune attention backend, batch, KV cache, graphs and supported quantization.",
+          "ownership_area": "inference_engine_profiles",
+          "acceptance": "Comparable scorecards for pinned profiles, with correctness, concurrency, latency, throughput, memory and resource receipts. No extrapolation across different models or hardware."
+        },
+        {
+          "task_id": "W2-04",
+          "role": "Agent/Inference Scheduler Engineer",
+          "scope": "Separate logical agent concurrency from model request concurrency; shared inference queues, batching, backpressure, fairness, provider quotas and priority classes.",
+          "ownership_area": "inference_scheduler",
+          "acceptance": "Load tests prove bounded queues, fair scheduling, task cancellation, idempotent retry and measured admitted concurrency. Provider limit is never treated as a guaranteed quota."
+        },
+        {
+          "task_id": "W2-05",
+          "role": "Context and Data Efficiency Engineer",
+          "scope": "Progressive C0-C3 context retrieval, stable prefix caching, content deduplication, reusable repository/test artifacts, transcript/frame chunking and token accounting.",
+          "ownership_area": "token_data_efficiency",
+          "acceptance": "Representative replay corpus shows measured input-token, repeated-work, media-transfer and retrieval reductions without source/provenance loss or quality regression."
+        },
+        {
+          "task_id": "W2-06",
+          "role": "Independent Throughput and Quality Evaluator",
+          "scope": "Run realistic concurrency sweeps and one-hour steady-state soak; independently reconcile output tokens, code-attributed output, accepted tasks, quality, cost, latency and errors.",
+          "ownership_area": "inference_benchmark_evaluation",
+          "acceptance": "Signed/hash-bound 60-minute benchmark receipt; 30M output tokens/hour PASS only if >=30,000,000 committed in the measured hour with exact model/runtime/hardware/workload and quality evidence."
+        }
+      ],
+      "benchmark_policy": {
+        "target_output_tokens_per_hour": 30000000,
+        "required_average_output_tokens_per_second": 8333.333333333334,
+        "target_status": "UNQUALIFIED",
+        "measurement_window_seconds": 3600,
+        "require_steady_state_after_warmup": true,
+        "concurrency_sweep": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "output_tokens_separate_from_input_tokens": true,
+        "accepted_coding_goodput_reported_separately": true,
+        "cost_per_million_output_tokens_required": true,
+        "cost_per_accepted_task_required": true,
+        "exact_model_hardware_runtime_workload_fingerprint_required": true,
+        "mock_results_must_be_labelled_simulated": true,
+        "api_token_cost_must_not_be_confused_with_gpu_cost": true,
+        "actual_account_pricing_and_credits_must_be_verified": true
+      },
+      "lifecycle_policy": {
+        "persistent_state_off_compute_node": true,
+        "drain_before_stop": true,
+        "checkpoint_before_delete": true,
+        "verify_artifact_hashes_before_release": true,
+        "lease_fencing_required": true,
+        "idle_scale_down_requires_zero_active_leases": true,
+        "provider_api_capability_must_be_verified": true,
+        "auto_spend_default": "ZERO",
+        "auto_provision_default": false,
+        "auto_delete_default": false,
+        "provider_specific_amd_warning": {
+          "power_off_stops_billing": false,
+          "billing_continues_until_destroy": true,
+          "destroy_can_remove_vm_data": true,
+          "free_credits_cover_attached_storage_or_backups": false,
+          "credit_expiry_must_be_verified": true,
+          "durable_external_backup_required_before_destroy": true,
+          "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html"
+        }
+      },
+      "acceptance": [
+        "GPU instance stop/delete does not delete project history, tasks, event ledger, model receipts, patches, transcripts or source archives.",
+        "An active task is drained or safely checkpointed/requeued before the compute lease is released.",
+        "Actual provider lifecycle API support is proven before automated calls are enabled.",
+        "Agent worker count is not conflated with concurrent GPU inference requests.",
+        "30M output tokens/hour remains UNQUALIFIED until a complete one-hour receipt passes.",
+        "Every route is chosen using correctness, quality, context fit, provider quota, cost and measured throughput.",
+        "No instance is provisioned or spend incurred without an exact approved budget envelope."
+      ]
+    }
+  ],
+  "integration_order": [
+    "Complete W0 read-only audit and freeze cross-module contracts.",
+    "Allow W1 independent workstreams only after exclusive ownership areas are confirmed against actual repository paths.",
+    "Integrate Cloud Foundation and Agent Supervisor contracts first.",
+    "Qualify two real isolated cloud workers and durable event receipts.",
+    "Connect Context Bridge and Integration Registry.",
+    "After W1 Cloud Foundation, Agent Supervisor and Context Bridge are qualified, run W2 lifecycle and inference-specialist workstreams.",
+    "Qualify Inkling 2 Mini on the exact MI300X profile before routing coding tasks to it.",
+    "Measure one-hour throughput and accepted coding goodput independently; optimize only from hash-bound scorecards.",
+    "Connect remote workspace and browser IDE.",
+    "Connect media/session intelligence.",
+    "Expose real service state through the Control Center UI.",
+    "Run independent end-to-end evaluation.",
+    "Expand concurrency only from measured throughput, provider quotas and budget."
+  ],
+  "source_memory_policy": {
+    "source_of_truth": "Private cloud object storage plus canonical metadata and event ledger; Git stores only sanitized engineering requirements and manifests.",
+    "raw_chat_and_media_in_public_git": false,
+    "preserve_original_language": true,
+    "english_normalized_derivative": true,
+    "import_completeness_receipt_required": true,
+    "one_click_context_reassessment_gate": "Only after the next source export is imported and completeness is reconciled."
+  },
+  "control_cadence": {
+    "event_driven_triggers": [
+      "task accepted/rejected/failed/blocked",
+      "worker heartbeat loss or lease expiry",
+      "budget threshold",
+      "provider/GPU health or queue saturation",
+      "source import/completeness receipt",
+      "repository SHA drift or new PR/CI result",
+      "STOP/revoke/permission/security alert"
+    ],
+    "worker_heartbeat_seconds": {
+      "initial_min": 15,
+      "initial_max": 30,
+      "stale_after_missed_intervals": 3
+    },
+    "scheduler_budget_reconciliation_seconds": {
+      "initial_min": 30,
+      "initial_max": 60
+    },
+    "ui_updates": "realtime event stream; polling only as reconnect/fallback",
+    "planner_invocation": "material decision, evaluator verdict, dependency change, budget/model/GPU change, wave completion or configurable execution window; never on every heartbeat",
+    "initial_wave_review_hours": {
+      "min": 2,
+      "max": 4
+    },
+    "portfolio_review": "daily or campaign boundary",
+    "defaults_are_tunable": true
+  },
+  "function_portfolio_policy": {
+    "index_entire_backlog_without_loading_all_into_prompt": true,
+    "task_scoped_context_capsules_required": true,
+    "deduplicate_historical_aliases": true,
+    "canonical_owner_required": true,
+    "prioritize_dependency_unlock_and_reuse": true,
+    "filter_hard_blockers_before_dispatch": true,
+    "fair_share_across_projects": true,
+    "reserve_budget_before_dispatch": true,
+    "preserve_unknown_and_documented_only_states": true,
+    "distinguish_indexed_tasks_from_runnable_tasks": true,
+    "metrics": [
+      "indexed_tasks",
+      "eligible_tasks",
+      "blocked_tasks_by_reason",
+      "ready_queue",
+      "dependency_critical_path",
+      "active_workers",
+      "active_model_requests",
+      "accepted_tasks_per_hour",
+      "cost_per_accepted_task"
+    ]
+  }
+}
