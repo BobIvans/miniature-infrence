@@ -136,3 +136,14 @@ The canonical mission manifest now includes W1-17, W2-17 and W2-18. Treat these 
 - W2-18: implement a least-privilege GitHub App outbox for high-signal ReviewBundles and milestones. Keep heartbeat/token-delta traffic in Miniature, never GitHub.
 - Manual ReviewBundle copy/paste is the first fallback. A connected MCP/App adapter is optional and requires explicit user installation/authorization. Do not scrape another ChatGPT tab, claim access to private ChatGPT conversation IDs, or claim multiple chats share one combined context window.
 - Apply the conservative Free context targets in REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md; keep budgets configurable and dynamically smaller when the current chat is already long.
+
+
+## Low-cost runtime, continuous memory and safe egress tasks
+
+- W1-02: keep canonical metadata/leases in Postgres and large immutable originals in private object storage. Benchmark Supabase vs Neon and R2 vs Supabase Storage; Cloudflare Queues is transient delivery only, not the EventStore. Embeddings are selective/on-demand, not a mandatory corpus-wide ingest cost.
+- W2-02/W2-03: preserve original multilingual bytes/text and BCP-47 language tags per message/chunk; maintain language-aware FTS and model-tokenizer-specific counts; add multilingual vectors only after a same-corpus recall/cost benchmark.
+- W2-19: implement stable visible conversation_thread_id with invisible internal model-session/segment rotation, immutable original messages, coverage watermarks, derived-only summaries and crash-safe checkpoints. The Miniature conversation UI remains one thread; do not claim to control ChatGPT Free's consumer UI or context cap.
+- W3-02: embedded Monaco is the low-cost default; code-server is optional full VS Code-style workspace on a separate CPU node when extension needs justify it.
+- W3-07: shared Web Egress Broker. Cloud egress or authorized search API only; no user's residential IP or contributor residential proxy for the swarm; central per-host quotas/cache; honor 429 Retry-After; stop on 403/CAPTCHA; no proxy rotation/bypass. Chain RPC gets a separate provider budget.
+- W6-10: qualify 1,000+ logical records via lazy event-driven admission without 1,000 processes, browsers or model streams. Place work only on actual authorized capacity and queue otherwise.
+- See LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md for cost references, architecture and acceptance tests.
