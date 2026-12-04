@@ -20,13 +20,15 @@ This is the single canonical parent mission for the browser AI Command Center an
 14. [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) — copy-ready English coordinator prompt.
 15. [schemas/artifact_receipt.schema.json](../../schemas/artifact_receipt.schema.json), [schemas/decision_receipt.schema.json](../../schemas/decision_receipt.schema.json) and [scripts/mission/validate_mission.py](../../scripts/mission/validate_mission.py) — immutable artifact provenance, consequence-aware decision contract and static mission validator.
 16. [schemas/agent_event_envelope.schema.json](../../schemas/agent_event_envelope.schema.json) and [schemas/task_spec.schema.json](../../schemas/task_spec.schema.json) — durable event identity and immutable worker dispatch packet contracts.
+18. [DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md](DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md) — Windows-first direct PC/browser control using CDP + UIA without a Chrome extension.
 17. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
 
 ## Canonical truth and repository ownership
 
 - Miniature owns mission/task/run state, agent orchestration, leases, workspaces, model admission, evaluator and hosted Control Center.
 - Studious Pancake owns RepoIntel and Web3/flashloan domain evidence.
-- Scaling Chrome Extensions owns its existing browser extension, local Windows/Desktop connector and local source Library.
+- Miniature owns the standalone permissioned Local PC Agent and the Mission API/device command contract.
+- Scaling Chrome Extensions owns its optional browser extension, legacy capture/desktop adapters and local source Library; it is not required for direct PC control.
 - Cross-repository work must land in the canonical owner repository and be linked here by exact commit/PR/evaluation receipts.
 - Open or closed historical PRs are source references, not proof of merged/runtime-qualified capabilities.
 - Do not create a second scheduler, task ledger, Library, function registry or RepoIntel graph.
