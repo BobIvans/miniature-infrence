@@ -248,3 +248,10 @@ Mission tasks:
 - **W6-20:** Independent Partner Privacy, Fairness, Security and Economics Gate.
 
 The tasks are future TaskSpecs in the canonical DAG. Their presence does not mean the adapters, dataset service, matching engine, partner marketplace or UI are deployed.
+
+
+## 9. Observer-author and real-time context continuity addendum
+
+The detailed execution contract is now maintained in [OBSERVER_AUTHOR_REALTIME_AIM_EVOLUTION_AND_CONTEXT_HANDOFF_2026-12-04.md](OBSERVER_AUTHOR_REALTIME_AIM_EVOLUTION_AND_CONTEXT_HANDOFF_2026-12-04.md).
+
+It formalizes the observer's ability to save private evidence drafts while watching, request a later scoped share, propose live AimSpec revisions and child TaskSpecs, or become the author of an independently evaluated child task. It also defines the typed event envelope, source-cursor replay, snapshot-plus-delta handoff to a new ChatGPT supervisor session, explicit Agent Card liveness states, and the complete observation/data-family inventory. These are extensions of M1-009, W2-17, W3-11, W6-18, W6-19 and W6-21—not a second ledger or scheduler.
