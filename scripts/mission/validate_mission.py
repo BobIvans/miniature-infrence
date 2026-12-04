@@ -178,16 +178,20 @@ def validate_manifest() -> tuple[int, int, int]:
         require(concurrency.get(key) is True, f"{key} must remain required")
 
     parallel_acceptance = manifest["acceptance"].get(
-        "first_parallel_qualification", {}
+        "first_parallel_qualification", []
     )
+    require(isinstance(parallel_acceptance, list),
+            "first_parallel_qualification must be a list")
     for key in (
         "atomic_claim_race_single_owner",
         "path_interface_overlap_denied",
         "stale_generation_heartbeat_release_submit_rejected",
         "concurrent_budget_no_overcommit",
         "process_tree_stop_qualified",
+        "event_projection_atomicity",
+        "checkpoint_recovery_after_restart",
     ):
-        require(parallel_acceptance.get(key) is True,
+        require(key in parallel_acceptance,
                 f"parallel qualification requires {key}")
 
     defaults = manifest["launch_defaults"]
