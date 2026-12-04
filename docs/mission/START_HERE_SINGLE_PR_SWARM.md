@@ -23,7 +23,8 @@ This is the single canonical parent PR for the browser AI Command Center build c
 - Studious remains the canonical source owner for RepoIntel and Web3/flashloan domain evidence.
 - SCE remains the optional browser/desktop connector owner; no local component is required for cloud mode.
 - Miniature owns mission/task/run state, agent orchestration, remote workspaces, tool registry, inference, evaluator and Control Center UI.
-- Open historical PRs are source references, not automatically merged capabilities.
+- Closed specification PRs #90–#93 are historical source references; their useful requirements are consolidated here. PR #92 and #93 branches remain preserved for inspection.
+- Open code-bearing PRs #87 and #89 remain selective source candidates for W0 audit; their code is not merged into main or automatically accepted.
 - One PR does not span repositories. External repository code changes require a separate repository integration/PR, tracked from this parent mission.
 
 ## Trigger
