@@ -294,3 +294,12 @@ M1-009 Swarm Observer continuously reads canonical metrics/events and emits Reso
 Web concurrency is adaptive per host+API route. A cold-start limit is not a permanent global one-request cap. The controller grows within documented/authorized ceilings, backs off on latency and 429, honors Retry-After, and pauses for human challenge handling in the same authorized session. A denied host does not block unrelated hosts or offline agent work; refusal never triggers a proxy/IP switch.
 
 Telegram can be an optional secondary encrypted mirror for compact receipts and private object-store pointers. It is not the Library, canonical event ledger or unlimited-free storage provider. Unknown file formats are preserved as opaque artifacts until a sandboxed versioned parser is qualified.
+
+
+## 14. Open-source Agent IDE and harness runtime candidates
+
+The user-referenced open-source workbench appears to be BB (get-bb/bb), an agentic IDE with web/desktop/CLI/HTTP API and live steer/follow/handoff threads, alongside Cloudroom Core (davidondrej/cloudroom-core), a self-hostable Rust runtime for coding-agent CLIs and durable session history. BB is MIT-licensed; Cloudroom Core is Apache-2.0. They are candidate adapters, not replacements for the Miniature control plane.
+
+W3-10 qualifies BB as an optional UI/thread client and Cloudroom Core as an optional harness/session adapter against Miniature-native Monaco/ACP/process adapters. Miniature keeps mission DAG, TaskSpec, leases/fencing, user permissions, budgets, EventStore, source Library, STOP, evaluator and single integration writer. The first spike uses a synthetic repo and CPU-only no-spend execution.
+
+Security gates include BB's unauthenticated remote development API being blocked from untrusted networks and Cloudroom Core remaining localhost/token-authenticated behind a private HTTPS/tunnel route (never public Funnel). Cloudroom's agent no-approval behavior means Miniature must pre-admit each exact task/capability before launch. The candidate must prove OS/user isolation, event/session mapping, process STOP, durable checkpoint import and cross-instance recovery before adoption.
