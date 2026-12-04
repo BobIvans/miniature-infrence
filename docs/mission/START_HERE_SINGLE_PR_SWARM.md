@@ -11,7 +11,11 @@ This is the single canonical parent PR for the browser AI Command Center build c
 5. `USER_INTENT_LEDGER_2026-12-04.md` and `AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md` — source/idea/decision identities and retrieval rules.
 6. `MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md` — retrieval quality and token efficiency qualification.
 7. `INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md` and `INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md` — scheduling, models, GPU lifecycle and throughput.
-8. `CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md` and `PARALLEL_LAUNCH_PLAN_2026-12-04.md` — full implementation components and engineering workstreams.
+8. `PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md` — current PR topology, three-repository ownership, hosted web runtime, AMD/NVIDIA and Supabase boundaries.
+9. `COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md` — source-to-result graph, explainable priorities and ReviewBundle for ChatGPT/other authorised reviewers.
+10. `MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md` — Mem0/Zep reference points and the fixed same-corpus project benchmark.
+11. `SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md` — copy/paste coordinator prompt for Antigravity/Codex or another host with real subagent support.
+12. `CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md` and `PARALLEL_LAUNCH_PLAN_2026-12-04.md` — full implementation components and engineering workstreams.
 
 ## Canonical truth
 
@@ -24,8 +28,12 @@ This is the single canonical parent PR for the browser AI Command Center build c
 
 ## Trigger
 
-Once the Cloud Mission API and GitHub App webhook exist, an authorized PR comment can run `/swarm plan` and `/swarm launch` as specified in the launch contract. Until the webhook exists, these commands are specifications only; no agent is launched by commenting.
+**Available now:** copy `SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md` into the coordinator session of Antigravity/Codex or another coding-agent host that already has repository access and can spawn independent subagents. The first instruction is W0 read-only audit. The host must report if true subagents/worktrees are unavailable; never simulate parallel workers.
+
+**Not deployed yet:** `/swarm plan|launch|status|pause|resume|stop` via GitHub comment. These commands become executable only after the authenticated Cloud Mission API, signed GitHub App `issue_comment` webhook, durable scheduler and worker/provider environment are deployed. A plain GitHub comment or this ChatGPT conversation tab does not launch agents.
 
 ## First useful tab
 
-The tab is useful once the hosted UI shows real mission state, at least one real cloud worker, task events, a clickable agent inspector, a selected repository/function task, patch/evaluator evidence, STOP and restart recovery. GPU benchmarks, full archives, voice/video and Web3 live actions are later capability expansions, not prerequisites for the first useful tab.
+The separate hosted web app becomes useful when it shows authenticated mission state, at least one real cloud worker, task events, a clickable agent inspector, a selected repository/function task, patch/evaluator evidence, a real STOP and restart recovery. Two overlapping isolated workers are the first parallelism qualification. GPU benchmarks, full archives, voice/video and Web3 live actions are later capability expansions, not prerequisites for the first useful tab.
+
+This PR is a mission/dispatch specification. It does not turn the current ChatGPT conversation tab into the deployed product and does not by itself deploy the hosted UI, webhook, workers or GPU runtime. The existing local Krypton page on `127.0.0.1:8765` remains a separate read-only prototype until the code branch is integrated and real event/worker APIs are qualified.
