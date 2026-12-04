@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.5",
+  "schema_version": "command-center-master-mission.v1.6",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
