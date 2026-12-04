@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.6",
+  "schema_version": "command-center-master-mission.v1.7",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -2509,6 +2509,57 @@
             "No public unauthenticated BB/Cloudroom API",
             "No adoption solely on demo UX"
           ]
+        },
+        {
+          "id": "W3-11",
+          "owner": "M1-004",
+          "scope": "Implement one typed External Floor adapter contract for Internet research, official app/API connectors, user-mediated applications, coding agents, other AI conversations/models and ChatGPT App/MCP. Normalize authorised observations, source cursors, actions, artifacts and usage receipts into the canonical EventStore and Agent Floor without creating a second scheduler, Library, task ledger or authority.",
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-11",
+            "W2-17",
+            "W3-01",
+            "W3-03",
+            "W3-04"
+          ],
+          "paths": [
+            "src/inference_factory/floors",
+            "schemas/external_floor_session.schema.json",
+            "schemas/floor_observation.schema.json",
+            "tests/floors",
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Support typed PUBLIC_WEB_RESEARCH, OFFICIAL_API, OAUTH_APP, LOCAL_RUNTIME, SUPPORTED_AGENT_PROTOCOL and USER_MEDIATED_UI floor sessions with provider and connector version pins.",
+            "Every floor session binds tenant, actor, connection, exact capability grant, permitted scopes/actions, expiry, revocation state, source cursor and canonical task/run/session IDs.",
+            "Emit idempotent source-linked FloorObservations and ArtifactReceipts with exact hashes, timestamps, capture method, external identifiers where legitimately exposed, and honest liveness status.",
+            "Render Internet pages, app connectors, coding sessions and external AI conversations as distinct Agent Floor cards over the same EventStore/API, not as simulated local workers.",
+            "Provider outputs and imported conversations are untrusted data; prompt injection never grants tools, secrets, repository write, device control, model-training or budget authority.",
+            "ChatGPT consumer sessions are available only via a supported official integration or explicit user-mediated transfer; never scrape private chat tabs, cookies, account credentials or hidden conversation identifiers.",
+            "Demonstrate scope minimisation, tenant isolation, source ACLs, revocation latency, cursor replay, duplicate suppression, restart recovery, provider error/rate-limit handling and no cross-floor authority inheritance.",
+            "A provider/API outage or revoked connector creates a truthful BLOCKED/STALE state and never fabricates live worker activity."
+          ],
+          "interfaces": [
+            "external-floor-session.v1",
+            "floor-observation.v1"
+          ],
+          "required_artifacts": [
+            "external_floor_session_contract",
+            "floor_observation_schema_and_tests",
+            "four_floor_adapter_vertical_slice",
+            "provider_scope_and_revocation_matrix",
+            "cursor_replay_and_tenant_isolation_receipt",
+            "cross_floor_agent_floor_observation_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No second scheduler or Library",
+            "No hidden consumer-app scraping",
+            "No inherited write/device/financial authority",
+            "No blanket external provider data-training rights"
+          ]
         }
       ]
     },
@@ -3736,6 +3787,166 @@
             "No arbitrary proxy marketplace",
             "No bypass service or clean-IP guarantee"
           ]
+        },
+        {
+          "id": "W6-18",
+          "owner": "M1-002",
+          "scope": "Build the Golden Data Selection and Annotation Factory over the existing source Library, provenance graph, EventStore, ArtifactReceipt and training-eligibility service. Select high-value examples, retain immutable lineage, adjudicate labels, maintain held-out challenge sets and produce versioned dataset release receipts.",
+          "dependencies": [
+            "W1-02",
+            "W2-07",
+            "W2-15",
+            "W6-16"
+          ],
+          "paths": [
+            "src/inference_factory/data_golden",
+            "schemas/golden_example.schema.json",
+            "schemas/dataset_release_receipt.schema.json",
+            "tests/data_golden",
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Separate evidence-quality state from purpose/use eligibility; a GOLD_ADJUDICATED label never implies TRAINING_APPROVED.",
+            "Build immutable GoldenExample lineage from source IDs and hashes through TaskSpec, visible tool observations, artifacts, tests, independent EvaluationReceipt, label/adjudication and dataset version.",
+            "Support RAW_IMMUTABLE, NORMALIZED_DERIVED, CANDIDATE_LABELLED, GOLD_ADJUDICATED, SILVER_WEAK_LABEL, CHALLENGE_HELDOUT, QUARANTINED and EXCLUDED_OR_WITHDRAWN states with append-only transitions.",
+            "Exclude hidden chain-of-thought, secrets, unknown-rights data and unapproved third-party content; training requires the existing explicit source-to-dataset rights and purpose gate.",
+            "Maintain source/user/repository/time/provider-held-out splits and contamination checks; benchmark challenge examples must not leak into their own training split.",
+            "Support independent label review, disagreement/adjudication, counterexamples, verified failure cases, human corrections and reproducible expected outcomes.",
+            "Measure incremental held-out task quality per accepted example, retrieval/source recall, evaluator reproducibility, contamination, cost and withdrawal propagation; do not optimise dataset size or token count.",
+            "Withdrawal, deletion or a changed licence propagates to derived chunks, embeddings, caches, dataset releases and future experiments; disclose checkpoint unlearning limitations and require approved exclusion/rebuild where needed.",
+            "Promote a dataset only with complete provenance, rights, sensitivity screening, exact harness/split, independent evaluation and a versioned DecisionReceipt."
+          ],
+          "interfaces": [
+            "golden-example.v1",
+            "dataset-release.v1"
+          ],
+          "required_artifacts": [
+            "golden_example_schema_and_lineage",
+            "annotation_and_adjudication_receipt",
+            "heldout_and_challenge_split_manifest",
+            "contamination_and_source_leakage_report",
+            "incremental_learning_value_benchmark",
+            "withdrawal_and_exclusion_propagation_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden chain-of-thought dataset",
+            "No training by default",
+            "No gold label as a substitute for source rights",
+            "No held-out benchmark contamination"
+          ]
+        },
+        {
+          "id": "W6-19",
+          "owner": "M1-002",
+          "scope": "Implement a disabled-by-default, opt-in partner-discovery workflow that matches complementary projects from owner-approved CollaborationCapsules, creates one sender-approved one-page PartnerOpportunityBrief, and requires explicit recipient and per-source/action approvals before any collaboration workspace or data sharing.",
+          "dependencies": [
+            "W1-02",
+            "W1-11",
+            "W1-13",
+            "W1-15",
+            "W2-07",
+            "W2-17",
+            "W3-03",
+            "W3-08",
+            "W6-16"
+          ],
+          "paths": [
+            "src/inference_factory/partner_discovery",
+            "schemas/collaboration_capsule.schema.json",
+            "schemas/partner_discovery_consent.schema.json",
+            "schemas/partner_opportunity.schema.json",
+            "schemas/partner_pitch.schema.json",
+            "schemas/partner_decision.schema.json",
+            "schemas/partner_credit_offer.schema.json",
+            "tests/partner_discovery",
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Default partner discovery is disabled and requires a separate purpose-specific, revocable opt-in independent from compute contribution, training, media capture, app connection and ordinary retrieval.",
+            "Match exclusively on user-selected and user-previewed CollaborationCapsules; never index or disclose an entire private Library, raw chat, private repository, credential, recording or unselected third-party source.",
+            "A CollaborationCapsule pins owner, project, approved fields/source IDs, hashes, expiry, purpose, ACL, sensitivity and withdrawal state; embeddings and derived features remain protected data.",
+            "Explain match hypotheses through declared aim overlap, complementary capabilities, verified evidence, dependencies, tool compatibility and separately offered resources; no sensitive-trait inference, hidden score-only eligibility or invented capability.",
+            "Prevent candidate enumeration, cross-tenant queries, match-score leakage, timing side channels, scraping and repeated unwanted contact.",
+            "Generate a standard one-page PartnerOpportunityBrief from only the sender's approved capsule and selected evidence; sender previews, edits and approves exact recipient and payload before sending.",
+            "Recipient receives only the approved pitch and attachments; silence is not consent, acceptance grants no access to private sources, and collaboration rooms require independent per-project/per-source/per-action grants from both sides.",
+            "On decline/expiry, do not disclose any additional private data, reveal undisclosed match criteria or follow up automatically; preserve only a minimal pseudonymous suppression/audit receipt under an approved expiry policy.",
+            "Explain that the sent pitch itself has been disclosed and cannot be guaranteed deleted from recipient copies; revoke future link access and keep all other unshared context private.",
+            "Any credit/discount offer is separately funded, capped, metered, expiring and contractually reviewed; 50% is an illustrative target only, never a guaranteed or default discount.",
+            "Compute jobs, storage sharing, repository access, model-training purposes, IP rights and financial settlement each remain governed by their own existing grant/agreement."
+          ],
+          "interfaces": [
+            "collaboration-capsule.v1",
+            "partner-opportunity.v1",
+            "partner-pitch.v1",
+            "partner-decision.v1",
+            "partner-credit-offer.v1"
+          ],
+          "required_artifacts": [
+            "partner_discovery_consent_and_capsule_contracts",
+            "explainable_complementarity_match_receipt",
+            "sender_approved_one_page_pitch_fixture",
+            "two_party_double_opt_in_state_machine_tests",
+            "decline_private_and_non_contact_tests",
+            "per_source_action_share_grant_tests",
+            "funded_discount_and_credit_offer_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No default cross-user discovery",
+            "No raw private Library or chat matching",
+            "No automatic message or workspace creation",
+            "No blanket data or compute sharing",
+            "No guaranteed discount"
+          ]
+        },
+        {
+          "id": "W6-20",
+          "owner": "M1-008",
+          "scope": "Independently qualify partner discovery and collaboration for privacy leakage, consent integrity, fairness, enumeration abuse, revocation, non-contact guarantees, IP/data boundaries and funded credit economics before any real-user or commercial pilot.",
+          "dependencies": [
+            "W3-04",
+            "W6-16",
+            "W6-18",
+            "W6-19"
+          ],
+          "paths": [
+            "tests/partner_discovery/red_team",
+            "src/inference_factory/partner_discovery/qualification",
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Use separate synthetic tenants and adversarial user libraries to prove there is no raw-source, embedding, private-profile, match-score, candidate-list or timing leakage across tenants.",
+            "Test opt-in, exact pitch preview/send, recipient accept/decline/expiry, per-source grants, withdrawal, revoke, delete/export and suppression expiry under race, replay and restart.",
+            "Prove decline leaves every unshared source and profile field private, blocks further automated contact and does not reveal the other party's undisclosed match reasons.",
+            "Test prompt injection, poisoned collaboration capsules, fabricated evidence, hidden sensitive-attribute proxies, match manipulation, enumeration, spam and harassment reports.",
+            "Independently audit explainability, accessibility, cold-start and fairness; do not use sensitive personal traits to score, rank, price or deny access.",
+            "Verify the pitch accurately states that recipient copies may persist and that link revocation cannot erase an external download.",
+            "Reconcile every credit/discount against a funded sponsor, capped liability, measured usage, expiry and published terms; reject unfunded or misleading 50-percent claims.",
+            "Require Latvia/EU privacy, consumer, competition, IP and commercial review as applicable before production launch; no pilot while a critical finding remains unresolved.",
+            "Publish a signed/hash-pinned independent launch DecisionReceipt; W6-19 implementers and pitch authors cannot approve their own release."
+          ],
+          "interfaces": [
+            "partner-discovery-launch-gate.v1"
+          ],
+          "required_artifacts": [
+            "two_tenant_privacy_red_team_receipt",
+            "decline_and_no_followup_independent_receipt",
+            "consent_revoke_delete_and_retention_receipt",
+            "fairness_and_match_explainability_report",
+            "funded_credit_unit_economics_review",
+            "latvia_eu_legal_and_privacy_review",
+            "independent_partner_discovery_launch_verdict"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No real-user cross-library index during qualification",
+            "No partner pilot before independent approval",
+            "No self-certification by implementation agents"
+          ]
         }
       ]
     }
@@ -4807,5 +5018,56 @@
     "active_concurrency": "REAL_RESOURCE_AND_PROVIDER_CAPACITY",
     "finite_per_attempt_budgets": true,
     "independent_evaluator_role": "M1-008"
+  },
+  "external_floor_policy": {
+    "status": "PLANNED_NOT_DEPLOYED",
+    "one_canonical_event_store_and_agent_floor": true,
+    "one_canonical_library_and_mission_dag": true,
+    "adapters_are_capability_scoped": true,
+    "supported_connection_modes": [
+      "OFFICIAL_API",
+      "LOCAL_RUNTIME",
+      "OAUTH_TOOL",
+      "SUPPORTED_AGENT_PROTOCOL",
+      "USER_MEDIATED_UI"
+    ],
+    "external_content_is_untrusted": true,
+    "consumer_chat_scraping_allowed": false,
+    "private_cookie_or_session_extraction_allowed": false,
+    "hidden_cross_chat_access_allowed": false,
+    "connector_scope_inherits_device_or_repository_authority": false,
+    "every_external_action_requires_receipt": true
+  },
+  "golden_data_policy": {
+    "status": "PLANNED_NOT_DEPLOYED",
+    "quality_and_use_eligibility_are_independent": true,
+    "hidden_chain_of_thought_collection_allowed": false,
+    "source_rights_and_purpose_gate_required": true,
+    "explicit_training_eligibility_required": true,
+    "gold_label_grants_training_permission": false,
+    "heldout_and_challenge_splits_required": true,
+    "independent_evaluation_required": true,
+    "source_and_withdrawal_lineage_required": true
+  },
+  "partner_discovery_policy": {
+    "status": "NOT_ENABLED",
+    "enabled_by_default": false,
+    "requires_separate_purpose_specific_opt_in": true,
+    "match_only_owner_approved_collaboration_capsules": true,
+    "raw_private_library_matching_or_export_allowed": false,
+    "unselected_private_source_disclosure_before_mutual_acceptance_allowed": false,
+    "sender_approval_of_exact_pitch_required": true,
+    "recipient_acceptance_required": true,
+    "silence_is_acceptance": false,
+    "collaboration_room_requires_per_source_and_action_grants": true,
+    "decline_keeps_all_unshared_context_private": true,
+    "decline_triggers_automated_follow_up": false,
+    "pitch_download_deletion_guarantee": false,
+    "compute_contribution_and_training_consent_are_separate": true,
+    "sensitive_attribute_inference_or_matching_allowed": false,
+    "partner_credit_requires_funding_metering_caps_and_expiry": true,
+    "fifty_percent_discount_is_guaranteed": false,
+    "fifty_percent_discount_is_illustrative_target_only": true,
+    "independent_launch_gate_required": true
   }
 }
