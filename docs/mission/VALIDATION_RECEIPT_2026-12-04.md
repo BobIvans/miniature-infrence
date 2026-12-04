@@ -303,3 +303,19 @@ New validated contracts include:
 - W6-15/W6-17 customer-authorized egress QA scope and independent legal/security/abuse gate; no proxy-bypass marketplace or clean-IP guarantee.
 
 **Scope limit:** this is mission/schema/static validation plus existing unit-test suites. It does not deploy the optimization runtime, Telegram bot, storage adapters, full format parser fleet, adaptive browser gateway, residential-egress marketplace or live swarm. No paid egress/GPU/provider service has been activated.
+
+
+## BB + Cloudroom open-source agent runtime qualification contract CI
+
+- GitHub Actions run [#47414579448 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47414579448)
+- Exact validated PR head: `ec253280330ad4de78b9294028da927c4975e637`
+- Mission JSON, ownership/dependencies, policy/schema/local links and W3-10 adoption-boundary checks: PASS.
+- Patch whitespace: PASS.
+- Agent Floor and iteration-handoff tests: PASS.
+- DeliveryGuard tests: PASS.
+- Deterministic next-action priority tests: PASS.
+- Node-local RAM allocator tests: PASS.
+
+W3-10 now qualifies BB as an optional agentic UI/thread client and Cloudroom Core as an optional CLI harness/session runtime adapter. Miniature keeps canonical mission/task/lease/fencing/permission/budget/EventStore/source memory/STOP/evaluation/integration authority. The initial benchmark is synthetic-repository, CPU-only and no-spend. BB unauthenticated remote dev mode and public Cloudroom Core exposure are denied by contract.
+
+**Scope limit:** this is mission/schema/static validation and existing unit tests, not a deployed BB service, Cloudroom Core worker, live IDE or harness adapter. No private credentials, user data or GPU spend were used.
