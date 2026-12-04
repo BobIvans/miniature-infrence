@@ -65,10 +65,10 @@ Execute the direct Local PC Agent and bounded-loop tasks:
 - Show the exact requested target, operation, executable + argv, cwd, files, network policy, timeout, output cap and data-mutation effect before approval. Offer DENY, ALLOW_ONCE, ALLOW_FOR_TASK only. Grants are short-lived, action-limited, exact-request/TaskSpec/device/target-bound and revocable.
 - Route CLI/code through `workspace.exec` using argv arrays and `shell=False`, workspace-root-confined cwd, sanitized environment, bounded runtime/output and explicit network policy. No generic unrestricted shell, admin rights, UAC bypass, hidden input capture or implicit screen/mic/camera grant.
 - Keep browser navigation/DOM/clicks, UIA reads/invokes, pointer/keyboard, code execution and capture as separate capabilities. STOP/revoke cancels and reaps the local process tree.
-- Validate `schemas/local_pc_access_request.schema.json` and `schemas/local_pc_capability_grant.schema.json`.
+- Validate v1 and v2 PC request/grant schemas. The standard argv profile is default. Offer USER_AUTHORIZED_GENERAL_COMMAND only after an exact command/interpreter/argv/cwd/network/path/mutation/risk preview and a device/TaskSpec-bound grant. Support one-command, task and bounded workspace-session scopes; run as the signed-in user with shell=False, with separate OS confirmation for elevation. Do not block novelty alone; warn and request the exact permission. Log every action and provide immediate revoke/STOP.
 
 - W2-09: enforce `agent-loop-policy.v1` in every TaskSpec. Bound agent steps, model calls, tool calls, retries, child tasks, recursion depth, tokens per generation, model/tool deadlines and total wall time. Detect repeated action signatures/no-progress/checkpoint hashes, pause or fail with a recorded reason, checkpoint, cancel in-flight calls and enforce idempotent-only retries. Default recursive child spawning is disabled.
-- Do not disable Inkling 2 Mini's fixed internal three-pass model computation. It is not the same as an outer agent/tool loop.
+- Do not disable Inkling 2 Mini's fixed internal three-pass model computation. It is not the same as an outer agent/tool loop. The 8/12/20/4096/900s pilot is the SMOKE profile only. Select QUICK/SMOKE/BALANCED/DEEP/EXPERIMENTAL according to the task. Complex or unfamiliar tasks may use DEEP/EXPERIMENTAL with larger finite approved budgets. A budget increase requires checkpoint, user approval and a new immutable TaskSpec revision; workers cannot self-escalate.
 
 For W4-05/W4-03/W4-04 use the exact model compatibility gate before launch:
 - W4-05 is a no-spend, metadata/source-only audit. It must resolve the public vLLM fork repository and full commit for prefix `391877c0f3`, immutable model revision and each file/LFS SHA-256, conversion manifest/shard fingerprints, runtime/container digest, lockfiles/SBOM and license. Do not fetch/download the 29GB weights, execute candidate code, build containers or provision hardware. If any source pin is missing, record `BLOCKED_UNTRACEABLE_SOURCE` or the precise blocker and stop.
@@ -80,6 +80,13 @@ For W4-05/W4-03/W4-04 use the exact model compatibility gate before launch:
 - Qualify one agent reading a pinned repo first, then one agent writing a bounded patch and passing an independent evaluator; only then run two actual overlapping workers and scale to 4/8 based on accepted goodput.
 - Inkling model card warns about repeated reasoning/no-progress, especially debugging. W2-09 must enforce finite step/model/tool/retry/token/deadline limits. Initial pilot: 8 steps, 12 model calls, 20 tool calls, 2 retries, no child spawning, 4096 new tokens/call, 900s total, 120s model/tool timeout, repeated action limit 2 and no-progress window 2. STALLED checkpoints, cancels and pauses; never auto-relaunch same model profile against unchanged hashes. Keep the trained internal three-pass model computation unchanged.
 - Do not download the approximately 29GB candidate checkpoint or create/power on a cloud GPU before full compatibility/pin checks and explicit owner approval for exact provider SKU, displayed price, maximum spend, time window, storage/network and teardown. No silent model/GPU substitution.
+
+Before provider routing or resource contribution work, read CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md:
+- W2-10 reconciles all imported requests against exact code/CI/runtime evidence and never deletes original message occurrences or claims NOT_FOUND while coverage is partial.
+- W4-06 uses official provider integrations only, shows route-specific data-use/retention/quota, keeps ChatGPT plan use same-user and non-pooled, and separates experimental inference from training consent.
+- W6-04 records one consent receipt per optional purpose with refusal/withdrawal independent across purposes.
+- W6-05 offers voluntary metered CPU/GPU/per-worker RAM/storage and separately consented allowlisted network egress; no hidden compute, open proxy or network-wide RAM pooling claim.
+- W6-06 admits data to training only after purpose consent, rights, privacy and lineage checks.
 
 Inspect these exact revisions, port only the required files/contracts, and run tests against the parent PR head. Do not merge either stacked PR wholesale or claim their unmerged code exists on main.
 
