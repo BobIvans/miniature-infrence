@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "web_source_evidence.schema.json",
+  "title": "WebSourceEvidence",
+  "description": "Provenance record for public-web research captured by the Internet Research Tab and used in a task or agent handoff.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "mission_id",
+    "task_id",
+    "run_id",
+    "url",
+    "canonical_url",
+    "publisher",
+    "title",
+    "retrieved_at",
+    "content_sha256",
+    "byte_length",
+    "artifact_id",
+    "extractor_version",
+    "trust_label",
+    "source_policy_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "web-source-evidence.v1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 4096
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 4096
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "extractor_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "trust_label": {
+      "const": "UNTRUSTED_EXTERNAL_CONTENT"
+    },
+    "source_policy_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "citation_anchor_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "mime_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    }
+  }
+}
