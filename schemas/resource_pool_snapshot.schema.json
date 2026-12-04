@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/resource_pool_snapshot.schema.json",
+  "title": "Distributed Resource Pool Snapshot",
+  "description": "Rebuildable summary of independent node resources. Aggregate totals never imply one shared memory or accelerator address space.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pool_id",
+    "snapshot_id",
+    "generated_at",
+    "expires_at",
+    "healthy_node_count",
+    "node_count",
+    "node_snapshot_refs",
+    "aggregation_semantics",
+    "resource_groups"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "resource-pool-snapshot.v1"
+    },
+    "pool_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "node_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "healthy_node_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "node_snapshot_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      }
+    },
+    "aggregation_semantics": {
+      "const": "AGGREGATE_CAPACITY_IS_NOT_SHARED_ADDRESS_SPACE"
+    },
+    "resource_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource_kind",
+          "unit",
+          "capacity_sum",
+          "available_sum",
+          "node_count",
+          "placement_semantics"
+        ],
+        "properties": {
+          "resource_kind": {
+            "enum": [
+              "CPU_CORES",
+              "CPU_TIME_MS",
+              "HOST_RAM_BYTES",
+              "CPU_MEMORY_BANDWIDTH_BPS",
+              "GPU_VRAM_BYTES",
+              "GPU_COMPUTE_PERCENT",
+              "GPU_TIME_MS",
+              "NPU_COMPUTE_PERCENT",
+              "DISK_BYTES",
+              "STORAGE_READ_BPS",
+              "STORAGE_WRITE_BPS",
+              "STORAGE_IOPS",
+              "NETWORK_INGRESS_BPS",
+              "NETWORK_EGRESS_BPS",
+              "VIDEO_CODEC_SESSIONS",
+              "POWER_WATTS"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "capacity_sum": {
+            "type": "number",
+            "minimum": 0
+          },
+          "available_sum": {
+            "type": "number",
+            "minimum": 0
+          },
+          "node_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "compatibility_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 512
+          },
+          "placement_semantics": {
+            "enum": [
+              "NODE_LOCAL",
+              "INDEPENDENT_REPLICAS",
+              "DISTRIBUTED_OBJECTS",
+              "LOW_LATENCY_MULTI_NODE_ONLY",
+              "INVENTORY_ONLY"
+            ]
+          },
+          "workload_classes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        }
+      }
+    }
+  }
+}
