@@ -249,7 +249,8 @@
         "sandbox_profile",
         "allowed_tools",
         "network_access",
-        "forbidden_actions"
+        "forbidden_actions",
+        "loop_policy"
       ],
       "properties": {
         "mode": {
@@ -291,6 +292,9 @@
             "minLength": 1,
             "maxLength": 128
           }
+        },
+        "loop_policy": {
+          "$ref": "agent_loop_policy.schema.json"
         }
       }
     },
