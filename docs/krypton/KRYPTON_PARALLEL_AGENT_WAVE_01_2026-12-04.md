@@ -1,9 +1,11 @@
 # Krypton Parallel Coding Agent Wave 01
 
-**Status:** READY FOR PARALLEL CHAT DISPATCH — planning artifact only; no agent sessions or live workers have been started.  
+**Status:** READY FOR PARALLEL CHAT DISPATCH — shared GitHub coordination channel and four isolated remote task branches prepared; no agent sessions or live workers have been started.  
 **Integration target:** Miniature Inference PR [#89](https://github.com/BobIvans/miniature-infrence/pull/89), Draft, single integration PR.  
 **Target branch:** `feat/krypton-autonomous-coding-loop-2026-12-03`  
-**Seed head when this dispatch was authored:** `ccc4066e4339670860ca6bee8672bd86b9cc81e0`  
+**Dispatch base SHA:** `02ddb55b453c5616e5bd4cb5905ff0d053e8acdd`  
+**Shared coordination channel:** PR #89 Conversation — agents publish CLAIM / QUESTION / BLOCKED / HANDOFF messages there.  
+**Knowledge source:** the versioned Miniature Inference repository at the dispatch base SHA, plus explicitly pinned source documents/repositories listed below.  
 **Parent stack:** PR #89 is stacked on Krypton Control Center PR #87. Do not retarget to `main` or merge it independently of its parent chain.  
 **Studious producer reference:** PR [#723](https://github.com/BobIvans/studious-pancake/pull/723), exact reported head `f9b6983e1fe844d7bb07a2c5de0aa0d49f88bd68`; still Draft/unmerged.
 
@@ -15,8 +17,9 @@ It does **not** change the current runtime contract:
 
 - `AutonomousCodingLoop` remains bounded and sequential; runtime fan-out stays at 1.
 - Do not run multiple serving engines or benchmark jobs concurrently on one MI300X. GPU qualification is an exclusive, separately approved experiment.
-- One integration owner applies accepted patches to PR #89 serially, resolves conflicts and runs the complete CI suite.
-- Agents must not push, open PRs, merge, deploy, provision compute, activate paid providers, use credentials, sign or send transactions, or publish anything.
+- One integration owner applies accepted commits from the four agent branches to PR #89 serially, resolves conflicts and runs the complete CI suite.
+- Each agent may push commits **only to its own pre-created task branch** listed below. No agent may push to the PR #89 integration branch, create PRs, merge, deploy, provision compute, activate paid providers, expose or use secrets, sign or send transactions, or publish anything.
+- Cross-agent communication is asynchronous through the PR #89 Conversation. Chats do not have a private direct-message channel to one another; the PR discussion is the shared message bus.
 
 This wave targets the evidence gaps between the current SIMULATED loop and a safely qualified local coding run. It does not claim that production or unattended coding is already enabled.
 
@@ -56,7 +59,7 @@ git -C $Repo worktree add -b codex/krypton-wave1-hermes-evidence (Join-Path $Wor
 
 Do not create all worktrees from stale `main`. Do not reuse the same worktree in two chats. Do not change another agent's owned paths. If an existing shared interface must change, stop and send the proposed interface change to the integration owner; that edit is made once, serially.
 
-Agents may commit **locally** on their own task branch so the integration owner can cherry-pick by commit SHA. No agent pushes its branch. If work occurs in a separate clone, provide a binary patch plus its SHA-256 and exact base SHA instead. The integration owner applies one patch at a time to the PR branch and re-runs tests after each integration.
+Agents commit and push only their own task branch. The integration owner fetches each handoff and cherry-picks accepted commits into PR #89 one at a time.
 
 ## 3. Work packages
 
@@ -164,8 +167,8 @@ Review the resulting diff and tests without changing implementation files. Check
 
 ## 5. Integration sequence and gates
 
-1. Coordinator freezes the current PR branch SHA and creates A–D worktrees from that exact SHA.
-2. A–D work in parallel only inside their owned paths; each returns commit SHA, changed-file list, test commands/results, receipt examples and unresolved risks.
+1. Coordinator freezes the exact PR branch SHA and verifies the four worker branches are based on it.
+2. A–D read the source repository and PR comments, work in their own worktrees, push only their own task branch and post a HANDOFF comment with the exact commit SHA.
 3. Integrator reviews ownership and the independent reviewer findings.
 4. Integrator cherry-picks accepted commits **one at a time** into the single PR #89 branch. Resolve shared-interface changes serially.
 5. Run formatting/lint, `compileall`, the complete pytest suite and the Python 3.12/3.13 GitHub Actions workflow at the resulting exact head.
@@ -197,7 +200,7 @@ A coding chat is not complete because it generated code. It is complete when the
 
 Use the relevant Agent A, B, C or D section above as the task charter. Paste this common preamble into each separate coding chat:
 
-> You are one implementation agent in Krypton Parallel Coding Agent Wave 01 for `BobIvans/miniature-infrence`. Read `AGENTS.md` before editing. Work only on your assigned task ID and owned paths in your own Git worktree, based on the latest observed head of PR #89 (`feat/krypton-autonomous-coding-loop-2026-12-03`); do not use `main` as the base. Inspect current code before proposing changes. Do not edit shared interfaces or another agent's paths. Prefer new files; if a shared interface must change, stop and report the proposal to the integration owner. Keep tests offline and deterministic. Do not run Hermes, call model/provider APIs, start Docker containers, rent GPUs, spend money, access secrets, change live/sign/send defaults, push, create PRs, merge or deploy. Do not claim SIMULATED tests are real qualification. Commit locally only, never push. Return the exact base SHA, commit SHA, changed paths, tests and limitations in the required return format. If the task cannot be completed without violating a boundary, mark it BLOCKED and explain precisely.
+> You are one implementation agent in Krypton Parallel Coding Agent Wave 01 for `BobIvans/miniature-infrence`. Read `AGENTS.md` before editing. Read the latest PR #89 Conversation comments before starting and before handoff. Use only your assigned remote task branch and isolated worktree; never use `main` as the base. Read source files from the shared repository and check for recent coordinator decisions. Do not edit shared interfaces or another agent's paths. Keep tests offline and deterministic. Do not run Hermes, call model/provider APIs, start Docker containers, rent GPUs, spend money, access secrets, change live/sign/send defaults, push to any branch except your own pre-created task branch, create PRs, merge or deploy. Do not claim SIMULATED tests are real qualification. Commit and push only your own task branch; post the commit SHA and evidence in PR #89 Conversation. If you lack write permission, stop and return a patch attachment; do not bypass access controls. Return the exact base SHA, commit SHA, changed paths, tests and limitations in the required return format. If the task cannot be completed without violating a boundary, mark it BLOCKED and explain precisely.
 
 ---
 
