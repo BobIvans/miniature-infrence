@@ -4323,8 +4323,6 @@
     "connected_assistant_mcp_adapter_optional": true,
     "cross_chat_shared_context_window": false,
     "chatgpt_free_reference_as_of": "2026-12-04",
-    "chatgpt_free_instant_total_context_reference_tokens": 27000,
-    "chatgpt_free_instant_input_approx_pages": 12,
     "free_chat_context_seed_target_tokens": 8000,
     "free_chat_context_seed_hard_cap_tokens": 10000,
     "free_chat_context_delta_target_tokens": [
@@ -4335,8 +4333,10 @@
       1500,
       3000
     ],
-    "free_chat_headroom_target_tokens": 8000,
     "context_budgets_are_advisory_and_dynamic": true,
-    "source_url": "https://chatgpt.com/pricing/"
+    "source_url": "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full",
+    "free_chat_context_targets_are_app_side_not_provider_limits": true,
+    "free_chat_headroom_policy": "KEEP_30_TO_40_PERCENT_OF_ESTIMATED_AVAILABLE_INPUT_UNALLOCATED_WHEN_KNOWN; SHRINK_PACK_IF_UNKNOWN",
+    "billing_source_url": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform"
   }
 }
