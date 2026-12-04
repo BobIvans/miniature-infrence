@@ -127,8 +127,8 @@ The old read → write → two-worker → GPU sequence is superseded by `CONTINU
 |---|---|---|
 | Seekr row-FP8 vLLM fork | Published MI300X/gfx942 result, but only short runtime commit prefix `391877c0f3` is published | First MI300X candidate to source-audit; remain experimental until full pin and independent reproduction |
 | Stock upstream vLLM ROCm | Current support matrix excludes Inkling 2 Mini on ROCm | Keep blocked for Mini |
-| LightSeek TokenSpeed Mini | Published AMD recipe uses gfx950/MI350-specific path and TP/EP layout | Audit as separate AMD option; do not claim MI300X support |
-| FLARE Mini | Published NVIDIA SM120/Blackwell single-GPU path | Separate NVIDIA path, never merge results with MI300X |
+| LightSeek TokenSpeed (Inkling 2 Small) | Published article documents Inkling 2 Small on B300 and MI350X, not Mini | Adjacent kernel/serving reference only; not Mini support |
+| FLARE Mini | Published NVIDIA RTX PRO 6000 Blackwell SM120 TP1 path; model card reports C1/C8 201.0/865.4 tok/s | Separate CUDA candidate; resolve metric, pin publisher/runtime and reproduce independently; never merge results with MI300X |
 | Variable-loop research checkpoint | Distinct Inkling 2 Mini research checkpoint supports a variable number of loop passes | Optional speed/quality frontier; separate checkpoint/config identity and evaluator receipt, not a silent change to canonical three-pass Mini |
 
 The fixed three-pass canonical checkpoint remains the reference. Reduced-pass experiments may be useful only as separately identified research variants; report quality loss as well as speed and never label them as unchanged canonical Mini.
