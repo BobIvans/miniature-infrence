@@ -209,11 +209,13 @@
         {
           "id": "W1-01",
           "owner": "M1-000",
-          "scope": "Authenticated Cloud Mission API, mission command records and GitHub webhook trigger with signature checks, actor authorization and idempotency.",
+          "scope": "Authenticated Cloud Mission API, mission command records and signed GitHub webhook trigger with signature checks, actor authorization, idempotency, paired-device sessions and exact-hash local PC access request/approval/revocation endpoints.",
           "paths": [
             "cloud_control/api",
             "cloud_control/webhooks",
-            "contracts/mission_command"
+            "contracts/mission_command",
+            "cloud_control/device_access",
+            "contracts/local_pc_access"
           ],
           "dependencies": [
             "W0-01",
@@ -222,6 +224,23 @@
             "W0-05",
             "W0-06",
             "W1-12"
+          ],
+          "acceptance": [
+            "Paired device access requests are stored in the canonical EventStore with request ID/hash, TaskSpec hash, device/session, exact target/capability/action preview, expiry and idempotency key.",
+            "The authenticated approval API supports pending requests, DENY, ALLOW_ONCE, ALLOW_FOR_TASK, expiry and revocation; each decision is bound to the exact canonical request hash and authorized user.",
+            "Only an authenticated tab/API actor may grant a capability; a browser/OS notification click alone never authorizes or executes an action.",
+            "Device grants are short-lived and scoped to a paired device, TaskSpec, target and explicit capability; changed argv/target/capability requires a new request.",
+            "Read-only observer permissions cannot approve grants, launch commands, change budgets or bypass TaskSpec/lease checks.",
+            "Duplicate/replayed device requests and approvals are idempotent and do not duplicate execution."
+          ],
+          "required_artifacts": [
+            "device_access_api_contract",
+            "device_approval_authorization_tests",
+            "device_grant_replay_and_revocation_receipt"
+          ],
+          "interfaces": [
+            "local-pc-access-api.v1",
+            "local-pc-approval.v1"
           ]
         },
         {
@@ -262,7 +281,7 @@
         {
           "id": "W1-04",
           "owner": "M1-005",
-          "scope": "Initial hosted Mission Control + Agent Graph + Inspector shell over real API/event contracts.",
+          "scope": "Initial hosted Mission Control + Agent Graph + Inspector shell over real API/event contracts, including the in-tab device access approval queue and visible capability grant/revoke controls.",
           "paths": [
             "web/command_center",
             "web/agent_inspector"
@@ -273,6 +292,21 @@
             "W0-04",
             "W0-05",
             "W0-06"
+          ],
+          "acceptance": [
+            "A pending LocalPcAccessRequest appears in the authenticated Command Center tab as a visible approval card with exact target, capability, action preview and expiry.",
+            "The card offers DENY, ALLOW_ONCE and ALLOW_FOR_TASK; no broad indefinite allow option is shown by default.",
+            "An optional browser notification links back to the approval card; denying browser notification permission does not disable in-tab approval.",
+            "The exact executable, argv, working directory, target, network scope, timeout, output cap and data mutation warning are displayed before the user approves.",
+            "Grant/revocation state and active local PC session are visible; user can immediately revoke and invoke STOP from the tab.",
+            "The browser never executes a command from a notification payload; approval is an authenticated API transaction bound to the request hash."
+          ],
+          "required_artifacts": [
+            "in_tab_device_approval_ui",
+            "local_pc_grant_revoke_ui_receipt"
+          ],
+          "interfaces": [
+            "local-pc-approval-ui.v1"
           ]
         },
         {
