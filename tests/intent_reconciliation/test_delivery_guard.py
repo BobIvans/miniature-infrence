@@ -15,11 +15,11 @@ class DeliveryGuardTests(unittest.TestCase):
 
     def test_complete_looking_receipt_is_not_trusted_by_its_own_fields(self):
         request = [{"request_id": "REQ-2", "requested_action": "CREATE_TASK", "assistant_claim": "DONE"}]
-        receipt = [{
+        receipt = {
             "request_id": "REQ-2", "receipt_id": "R-2", "task_id": "W2-12",
             "repository": "owner/repo", "commit_sha": "a" * 40,
             "manifest_path": "docs/manifest.json",
-        }]
+        }
         result = reconcile_request_delivery(request, [receipt])[0]
         self.assertEqual(result["status"], "UNVERIFIED_DELIVERY")
         self.assertEqual(result["reason_codes"], ["RECEIPT_NOT_VERIFIED_BY_TRUSTED_ADAPTER"])
