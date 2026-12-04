@@ -115,3 +115,16 @@ Do not claim a benchmark gain from synthetic acceptance data, a cached-input cou
 ## Upstream integration and licences
 
 Every dependency addition must record exact repository, commit/tag, licence, transitive/runtime role, model/GPU compatibility, test evidence and rollback. A repository existing on GitHub is not sufficient justification to include it.
+
+
+## Mission contract validation
+
+Before changing the master mission manifest or mission docs, run:
+
+```bash
+python3 scripts/mission/validate_mission.py
+```
+
+The same dependency-free validator is wired into `.github/workflows/mission-contract.yml`. It validates mission IDs, role/task ownership, wave references, safe launch defaults and the START_HERE local links. A passing lint validates static contracts only; it does not prove that the Cloud Mission API, workers, leases, UI, inference or GPU runtime is deployed.
+
+For data ingestion and retrieval, read `docs/mission/CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md`. For active reservations and resumption, read `docs/mission/AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md`. The current authoritative claim state belongs in the runtime task ledger, not in Git branch names or static markdown.
