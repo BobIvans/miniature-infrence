@@ -177,7 +177,6 @@ def build_floor_snapshot(
             or event_type in _SUBMIT_EVENTS
             or event_type in _CHECKPOINT_EVENTS
             or event_type in _ARTIFACT_EVENTS
-            or event_type in _EVALUATION_EVENTS
         )
         if not recognized or not task_id or not worker_id:
             continue
@@ -196,7 +195,9 @@ def build_floor_snapshot(
         ) or "unknown"
         explicit_session = _as_text(payload.get("session_id"))
         session_id = explicit_session or (
-            f"{run_id or 'unbound'}::{task_id}::{worker_id}::{fencing_generation}"
+            f"{run_id}::{task_id}::{worker_id}"
+            if run_id
+            else f"unbound::{task_id}::{worker_id}::{fencing_generation}"
         )
 
         occurred_at = _as_int(
@@ -298,9 +299,6 @@ def build_floor_snapshot(
             current["phase"] = "AWAITING_EVALUATION"
             current["artifact_ids"].extend(_string_list(payload.get("artifact_ids")))
             current["evidence"].add("PATCH_SUBMISSION")
-        elif event_type in _EVALUATION_EVENTS:
-            current["phase"] = "EVALUATED"
-            current["evidence"].add("EVALUATION_RECEIPT")
         elif event_type in _TERMINAL_EVENTS:
             current["state_hint"] = _TERMINAL_EVENTS[event_type]
             current["phase"] = current["state_hint"]
