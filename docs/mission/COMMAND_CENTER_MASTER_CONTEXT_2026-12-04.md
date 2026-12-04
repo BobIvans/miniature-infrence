@@ -240,3 +240,16 @@ The first end-to-end milestone is complete only when:
 10. The UI distinguishes real, simulated, blocked, unknown and unqualified states.
 
 Do not claim the entire shell or all imports are complete from a documentation-only or mock-only result.
+
+
+## 10. Current deployment boundary — cloud-first, personal PC connector optional
+
+The controlling product mode is a hosted browser application. Persistent memory, agent scheduling, cloud coding workers, inference APIs, GPU supervision, object storage, task/event history and remote VS Code workspaces must work without installing anything on the user's computer.
+
+The user's computer is the browser client by default. "PC control" in the core product means remote cloud workspace, remote browser and remote desktop sessions.
+
+Control of the user's actual personal Windows/Mac desktop is an optional, separately installed and permissioned device connector. It is not a prerequisite for the product, and it must have visible session selection, narrow capabilities, pause/stop/revoke and its own audit. If the connector is absent, all cloud functionality continues to work.
+
+This resolves the older local-runtime-first wording in this document: local PC control remains a supported optional integration, but local services, SQLite, native host, local Docker and local model serving are not required dependencies for the hosted Command Center.
+
+The operator UI can open in one tab and use a dark/black default theme with user-configurable colors. Remote shell, browser IDE, GPU and agent control are accessed through authenticated cloud APIs.
