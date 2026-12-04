@@ -2076,6 +2076,113 @@
             "No self-raised budgets or permissions",
             "No automatic production policy changes"
           ]
+        },
+        {
+          "id": "W2-21",
+          "owner": "M1-003",
+          "scope": "Implement immutable, hash-pinned ReviewAssignments for multiple external assistant sessions, including manual ChatGPT Free conversations. Compile exact GitHub PR/file/artifact snapshots, assign bounded independent review packets, verify returned receipts and invalidate applicability when the reviewed head changes.",
+          "paths": [
+            "schemas/review_assignment.schema.json",
+            "src/inference_factory/context_relay/reviews",
+            "tests/context_relay/reviews",
+            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W1-11",
+            "W1-13",
+            "W2-07",
+            "W2-17",
+            "W2-18"
+          ],
+          "acceptance": [
+            "Reuse W2-17 ContextItems and claim authority; do not add a second review queue or EventStore.",
+            "Pin repository owner/name, PR number, base/head/merge-base SHAs, canonical diff SHA-256, exact file paths/blob SHAs/content hashes/byte lengths and attached ArtifactReceipt hashes.",
+            "Compile four or more distinct reviewer assignments from a candidate set without relying on mutable latest-branch URLs; each assignment carries its own objective, reviewer label, packet hash and bounded source excerpts.",
+            "A manual ChatGPT Free reviewer receives an explicit copy/paste packet and returns a structured receipt; no hidden ChatGPT context access, scraping, private chat IDs or invented Free API route.",
+            "Require the response to echo assignment ID, packet hash, exact source revision and reviewed artifact hashes; reject or quarantine mismatched, incomplete or expired receipts.",
+            "Store a tool/connector receipt when a reviewer independently fetched the pinned GitHub revision; otherwise explicitly record that it reviewed the broker-generated packet.",
+            "Support separate read-only reviewer claims and exclusive implementation claims; use the existing lease generation, task ownership and idempotency rules.",
+            "Preserve reviews against old SHAs and mark STALE_FOR_CURRENT_HEAD when the PR advances; re-review requires a new linked assignment, never silent reassignment.",
+            "Capture verdict, severity, exact path/line/artifact anchors, evidence references, concise rationale, test suggestions, reviewer label and conflict/dissent metadata; never request hidden chain-of-thought.",
+            "Require independent M1-008 adjudication for critical conflicts or policy/security-sensitive findings; reviewers cannot approve their own patches or merge.",
+            "Enforce tenant ACL, source consent, redaction and bounded packet budgets; test replay, duplicate assignment, stale head, wrong bundle hash and cross-tenant denial."
+          ],
+          "required_artifacts": [
+            "review_assignment_schema",
+            "four_reviewer_pinned_packet_fixture",
+            "manual_chatgpt_free_review_roundtrip",
+            "review_receipt_hash_verification_tests",
+            "stale_head_reassignment_tests",
+            "independent_review_conflict_receipt"
+          ],
+          "interfaces": [
+            "review-assignment.v1",
+            "pinned-review-bundle.v1",
+            "reviewer-receipt.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden ChatGPT session scraping or consumer UI automation",
+            "No ChatGPT Free API or transferable plan allowance",
+            "No review of a mutable latest branch without exact SHA pins",
+            "No self-approval, auto-merge or hidden reasoning storage"
+          ],
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
+        },
+        {
+          "id": "W2-22",
+          "owner": "M1-002",
+          "scope": "Implement a typed, append-only ContextRevisionProposal lifecycle over the existing source graph, Context Relay, EventStore and DecisionReceipt. Turn new messages, observations and agent outputs into evidence-linked proposals; require consequence-aware approval before changing canonical context, task contracts or repository documentation.",
+          "paths": [
+            "schemas/context_revision_proposal.schema.json",
+            "src/inference_factory/context_registry/revisions",
+            "tests/context_registry/revisions",
+            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W1-13",
+            "W2-07",
+            "W2-10",
+            "W2-17",
+            "W2-18"
+          ],
+          "acceptance": [
+            "Reuse the canonical source identity graph, EventStore, ContextItem relay and DecisionReceipt; do not create a second context database or decision ledger.",
+            "Represent target revision/hash, expected repository head, change kind, semantic type, proposed value/patch hash, evidence IDs/source hashes/ranges, origin/session, author, confidence method, conflicts, omissions and affected tasks.",
+            "Support AIM, GOAL, FACT, REQUIREMENT, CONSTRAINT, POLICY, DECISION, HYPOTHESIS, PREFERENCE, STATUS and OPEN_QUESTION semantic types.",
+            "Keep original messages and source artifacts immutable; proposals and accept/reject/supersede decisions are append-only and preserve competing evidence.",
+            "Distinguish descriptive metadata from authoritative aims, requirements, policy, budget, retention, security, privacy, provider and access changes.",
+            "Apply owner approval and independent review according to consequence severity, reversibility and sensitivity; confidence alone never grants authority.",
+            "Accepted repository proposals produce a bounded patch/Patch Bundle pinned to its expected base SHA and pass existing CI, independent evaluation and M1-000 serialized integration.",
+            "Publish GitHub checks/comments/artifact links only through the existing W2-18 idempotent outbox after canonical receipt creation; do not post every intermediate event.",
+            "Mark dependent context packs stale when source cursor, manifest, repository head or a referenced decision changes; rebuild only the necessary delta and preserve coverage omissions.",
+            "Test conflicting proposals, duplicate source messages, stale bases, approval bypass attempts, rollback/supersession, GitHub outbox replay and tenant isolation."
+          ],
+          "required_artifacts": [
+            "context_revision_proposal_schema",
+            "typed_context_change_state_machine",
+            "approval_and_conflict_tests",
+            "expected_head_patch_integration_tests",
+            "context_pack_freshness_invalidation_tests",
+            "github_projection_outbox_receipt"
+          ],
+          "interfaces": [
+            "context-revision-proposal.v1",
+            "context-revision-decision.v1",
+            "context-freshness.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No direct LLM overwrite of canonical docs or policy",
+            "No automatic authority elevation from confidence or repetition",
+            "No duplicate EventStore, source graph or DecisionReceipt ledger",
+            "No hidden chain-of-thought persistence"
+          ],
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         }
       ]
     },
@@ -3294,6 +3401,63 @@
             "No untrusted parser on host filesystem",
             "No raw secrets in the memory archive"
           ]
+        },
+        {
+          "id": "W5-05",
+          "owner": "M1-001",
+          "scope": "Implement an opt-in user-owned Telegram cloud BYOS adapter using the official Telegram client API (TDLib or MTProto) for selected private channels/chats. Use it as a personal encrypted archive tier integrated with the existing Source Library and indexed retrieval, distinct from the existing compact Bot API mirror.",
+          "paths": [
+            "src/inference_factory/history_ingest/telegram_user_cloud",
+            "schemas/telegram_user_archive_manifest.schema.json",
+            "tests/history_ingest/telegram_user_cloud",
+            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W1-15",
+            "W2-02",
+            "W2-03",
+            "W2-19",
+            "W3-09",
+            "W5-03",
+            "W5-04"
+          ],
+          "acceptance": [
+            "Use only an explicitly connected user-owned Telegram account and user-selected private channel/chat scope; never crawl unrelated chats or join channels without approval.",
+            "Keep W3-09 Bot API separate for compact mirror receipts/pointers; the user-account adapter must not reuse bot credentials or claim Bot API provides personal cloud search.",
+            "Hold Telegram user-session credentials only in the existing secret broker; never persist auth keys, QR login material, 2FA secrets or session files in Git, browser storage, prompts, logs or ordinary events.",
+            "Encrypt source objects client-side with user/workspace-scoped keys held outside Telegram; split large objects into retryable bounded chunks with byte ranges, sequence numbers and SHA-256 checksums.",
+            "Write a versioned manifest linking tenant/user/workspace/source/artifact IDs, object hash/size, chunk hashes, Telegram peer/message locators, encryption metadata, consent, retention and restore status.",
+            "Verify complete reassembly, byte length and content hash on restore; tolerate retries, duplicate uploads, missing/deleted messages, revoked sessions and expiring file references.",
+            "Use Telegram as BYOS only; preserve an independent backup for irreplaceable originals and never claim a Telegram account/channel is the sole canonical archive or has an application storage SLA.",
+            "Index permitted metadata and extracted text in the existing tenant-scoped Source Library using exact IDs, filters and FTS/BM25; add semantic/vector indexes only where paired retrieval benchmarks justify them.",
+            "Search results must return exact source/artifact locators and enforce tenant ACL before retrieval; no shared 100,000-user channel or cross-tenant search.",
+            "Provide account disconnect, channel scope revoke, object export, retention cleanup, restore test and completeness receipts; no automatic deletion of originals without an approved retention action.",
+            "Respect current Telegram API limits dynamically and keep user API access subject to current Telegram terms, rate limits and authorization scopes."
+          ],
+          "required_artifacts": [
+            "telegram_user_archive_manifest_schema",
+            "user_account_opt_in_and_revoke_tests",
+            "encrypted_chunk_upload_restore_receipt",
+            "telegram_missing_message_recovery_tests",
+            "tenant_scoped_archive_search_benchmark",
+            "independent_backup_and_export_receipt"
+          ],
+          "interfaces": [
+            "telegram-user-cloud-byos.v1",
+            "telegram-user-archive-manifest.v1",
+            "tenant-source-search.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No Telegram as shared multi-tenant SaaS storage",
+            "No Bot API used as user cloud archive reader",
+            "No user-session credential exposure or secret logging",
+            "No unlimited-free storage or durability guarantee",
+            "No cross-tenant search or automatic capture of unrelated chats"
+          ],
+          "wave": "W5-P3-MEDIA_AND_FULL_HISTORY"
         }
       ]
     },
