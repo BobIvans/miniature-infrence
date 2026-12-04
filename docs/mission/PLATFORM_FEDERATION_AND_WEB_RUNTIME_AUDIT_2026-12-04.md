@@ -174,3 +174,15 @@ Do not mark platform federation complete until:
 - originals remain source-linked and intact through Library sync;
 - external-repository changes are linked by exact accepted commit and PR receipts.
 
+
+
+## 10. Consolidation close-out (2026-12-04)
+
+After consolidating the specification into Miniature PR #94:
+- PR #92 was closed as a duplicate platform specification. Its branch and commits are preserved.
+- PR #93 was closed as an alternative oversized parent-mission consolidation. Its branch and commits are preserved for read-only W0 audit and selective code reuse; it is not an integration writer.
+- PR #94 is the canonical single-parent mission PR.
+- PR #87 and PR #89 remain open Draft code-bearing source candidates for W0 audit and selective integration. They are not merged into main and do not yet prove their runtime/device claims.
+- PR #90 and PR #91 had already been closed. Their useful requirements are incorporated into the parent mission.
+
+Closing a PR does not delete its source branch or commits. The coordinator must keep exact SHA references and must not merge a full stacked branch merely to obtain one UI or worker feature.
