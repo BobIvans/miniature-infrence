@@ -1084,11 +1084,65 @@
           ]
         },
         {
+          "id": "W4-05",
+          "owner": "M1-007",
+          "scope": "Run a no-spend provenance, source and reproducibility audit of the Seekr Inkling 2 Mini FP8 ROCm candidate before any model download or GPU launch. Resolve the actual serving-fork repository and full immutable commit behind prefix 391877c0f3; inspect model revision, file metadata, LFS SHA-256, conversion manifest, runtime build, license, dependencies and security. This task must use metadata/source inspection only and must not download checkpoint weights, build/execute the runtime or provision hardware.",
+          "paths": [
+            "src/inference_factory/inference/compatibility",
+            "tests/inference/compatibility",
+            "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W0-04",
+            "W0-06",
+            "W4-01"
+          ],
+          "acceptance": [
+            "Resolve and record the exact public Git repository URL and full 40-character serving-fork commit corresponding to the published short prefix 391877c0f3; if unavailable or ambiguous, return BLOCKED_UNTRACEABLE_SOURCE.",
+            "Prove the full commit is reachable from the identified repository and inspect its diff against pinned upstream vLLM to identify model architecture, prequantized row-FP8 loader, E4M3FNUZ scaling, AITER and gfx942-specific changes.",
+            "Resolve the exact immutable Hugging Face model revision and list every file, size, LFS object SHA-256 and source revision using metadata only; do not download 29GB weights, DSpark draft, tokenizer or processor.",
+            "Verify conversion_manifest.json, all shard fingerprints, tensor names/shapes/dtypes, quantization scale metadata and reported 2.41% relative RMS conversion error against the source checkpoint metadata.",
+            "Record the upstream model revision and converted checkpoint revision separately; prove all converted files map to the expected source checkpoint and identify every transformation.",
+            "Resolve exact container image digest, ROCm/driver/PyTorch/vLLM/AITER versions and build provenance; short commit prefixes, mutable tags and branch names are insufficient pins.",
+            "Review license compatibility, dependency lockfiles/SBOM, build scripts and install hooks; no code from the candidate is executed during this no-spend source audit.",
+            "Record the vendor/author benchmark conditions and label the published 246.3 / 88.8 tokens/s at concurrency 1 and 1190.9 / 122.2 at concurrency 8 as THIRD_PARTY_CLAIM, not project measurement.",
+            "The audit produces a structured receipt with source IDs, commit hashes, model revision, file hashes, conversion report hashes, build/container provenance, unresolved gaps and verdict PASS / BLOCKED_UNTRACEABLE_SOURCE / BLOCKED_HASH_MISMATCH / BLOCKED_LICENSE / BLOCKED_RUNTIME_PIN.",
+            "No model download, local GPU activation, cloud provisioning, runtime execution or spend occurs in this task; any such action requires a later explicit owner approval."
+          ],
+          "required_artifacts": [
+            "seekr_source_repository_and_full_commit_receipt",
+            "inkling_candidate_model_file_hash_manifest",
+            "fp8_conversion_provenance_receipt",
+            "runtime_container_sbom_and_digest_receipt",
+            "third_party_benchmark_claim_receipt",
+            "candidate_no_spend_audit_verdict"
+          ],
+          "interfaces": [
+            "inkling-candidate-audit.v1",
+            "model-compatibility-verdict.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MODERATE",
+          "source_contract_refs": [
+            "https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm",
+            "https://docs.vllm.ai/en/latest/models/supported_models/",
+            "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md"
+          ],
+          "non_goals": [
+            "No model weight download",
+            "No runtime build or code execution",
+            "No local or cloud GPU launch",
+            "No spend or storage allocation",
+            "No inference performance qualification"
+          ]
+        },
+        {
           "id": "W4-02",
           "owner": "M1-007",
           "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller.",
           "dependencies": [
-            "W4-01"
+            "W4-01",
+            "W4-05"
           ],
           "acceptance": [
             "Probe and record actual provider instance SKU, physical GPU count, GPU UUIDs, architecture/gfx target, HBM capacity, host RAM, CPU, NUMA, PCIe topology, OS, driver and ROCm version before model launch.",
@@ -1112,7 +1166,8 @@
           "owner": "M1-007",
           "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility. Keep stock upstream vLLM ROCm and unqualified SGLang-on-MI300X blocked, but audit the newly published Seekr row-FP8 ROCm checkpoint/runtime as an experimental one-MI300X candidate. Promote only after full immutable pins, source audit and independent reproduction.",
           "dependencies": [
-            "W4-02"
+            "W4-02",
+            "W4-05"
           ],
           "acceptance": [
             "Pin exact model repository revision, checkpoint files and SHA-256 hashes, tokenizer/renderer revision, model config architecture, quantization layout and license.",
@@ -1152,7 +1207,8 @@
           "dependencies": [
             "W2-06",
             "W4-03",
-            "W2-09"
+            "W2-09",
+            "W4-05"
           ],
           "acceptance": [
             "Measure single-stream and concurrent throughput, TTFT, TPOT/ITL, p50/p90/p95/p99, queue delay, HBM/host RAM/PCIe, error/timeout rate, active decode streams and admitted logical agents.",
@@ -1380,7 +1436,11 @@
       "single_agent_accepted_patch_and_test_receipt",
       "two_worker_accepted_coding_goodput_measured",
       "stagnation_pauses_and_reaps_worker",
-      "stalled_same_profile_relaunch_requires_new_approved_task_spec"
+      "stalled_same_profile_relaunch_requires_new_approved_task_spec",
+      "seekr_candidate_full_source_commit_pinned",
+      "converted_model_every_file_hash_verified",
+      "no_spend_model_source_audit_passes_before_download",
+      "third_party_throughput_claims_not_mislabelled_as_project_measurements"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
