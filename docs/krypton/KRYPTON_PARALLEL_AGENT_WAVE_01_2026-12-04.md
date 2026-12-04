@@ -23,43 +23,57 @@ It does **not** change the current runtime contract:
 
 This wave targets the evidence gaps between the current SIMULATED loop and a safely qualified local coding run. It does not claim that production or unattended coding is already enabled.
 
-## 2. Repository and worktree start protocol
+## 2. Shared knowledge, communication and artifact transport
 
-Every chat must first read `AGENTS.md`, `README.md`, and the repository's linked "Read this first" documents. Then inspect the current PR head and CI state. The seed SHA above is historical context, not a forever-pinned base: **fetch the current PR branch and use its observed HEAD SHA** when the wave actually starts.
+### Shared source of truth (read path)
 
-Run from the existing Miniature Inference checkout in PowerShell:
+The shared engineering library is the **Git repository**, not hidden chat memory and not a private attachment in one conversation. Every chat must clone/fetch the same repo and read files from the exact integration base SHA. Start with `AGENTS.md`, `README.md`, the linked "Read this first" documents, architecture contracts, existing worker/evaluator code and the task-specific source list. Use GitHub code search or local `rg`/symbol search rather than asking another chat to paste repository content.
+
+For Studious data, read PR #723 and inspect the producer source at the pinned reported SHA `f9b6983e1fe844d7bb07a2c5de0aa0d49f88bd68`. Do not assume it is merged or that a fresh capsule exists. Do not treat ChatGPT Library files as automatically mounted into a coding-agent worktree; a file becomes shared project knowledge only after it is placed in the repository or explicitly uploaded to the handoff branch.
+
+### Shared message bus (agent-to-agent)
+
+Use the **Conversation tab of PR #89** as the shared asynchronous channel: https://github.com/BobIvans/miniature-infrence/pull/89 . Each chat should read the latest comments before starting work and before finalizing a handoff. Post short tagged messages:
+
+- `[WAVE1][A][CLAIM]` — task started, exact base SHA, branch and scope.
+- `[WAVE1][A][QUESTION]` — interface question; include file/symbol and proposed choice.
+- `[WAVE1][A][BLOCKED]` — blocker, reproduction, and what decision is required.
+- `[WAVE1][A][HANDOFF]` — commit SHA, changed files, tests, and limitations.
+- `[WAVE1][E][REVIEW]` — findings ranked BLOCKER/HIGH/MEDIUM/LOW.
+
+Replace `A` with `B`, `C`, `D` or `E`. Do not send secrets, full prompts, whole repository dumps or huge logs in comments. Link to files and commits instead. The coordinator answers interface questions in the same PR conversation so every agent sees the decision. A chat cannot silently assume that another chat has seen a message; cite the comment URL or restate the decision in the task handoff.
+
+### Per-agent upload / read branches
+
+Four remote branches have been created from the same integration base SHA `02ddb55b453c5616e5bd4cb5905ff0d053e8acdd`. Each worker has write access only to its own task branch:
+
+| Worker | Remote branch | Work package |
+|---|---|---|
+| A | `codex/krypton-wave1-a-worker-isolation` | Worker isolation |
+| B | `codex/krypton-wave1-b-docker-qualification` | Docker host qualification |
+| C | `codex/krypton-wave1-c-capsule-bridge` | Capsule handoff |
+| D | `codex/krypton-wave1-d-hermes-evidence` | Hermes runtime evidence |
+
+From the Miniature Inference clone, each chat fetches **only its own branch** and creates its own worktree:
 
 ```powershell
 $Repo = (Get-Location).Path
-$Branch = "feat/krypton-autonomous-coding-loop-2026-12-03"
-git -C $Repo fetch origin $Branch
-if ($LASTEXITCODE -ne 0) { throw "Could not fetch integration branch" }
-$Base = (git -C $Repo rev-parse "origin/$Branch").Trim()
-if ($LASTEXITCODE -ne 0 -or $Base.Length -ne 40) { throw "Could not resolve exact PR base SHA" }
-$WorkRoot = Join-Path (Split-Path $Repo -Parent) "krypton-agent-wave-01"
-New-Item -ItemType Directory -Force $WorkRoot | Out-Null
-"PR integration base: $Base"
+$TaskBranch = "codex/krypton-wave1-a-worker-isolation" # replace with assigned branch
+$Folder = "krypton-wave1-a-worker-isolation"          # unique folder for this chat
+$Worktree = Join-Path (Split-Path $Repo -Parent) $Folder
+git -C $Repo fetch origin $TaskBranch
+if ($LASTEXITCODE -ne 0) { throw "Could not fetch task branch" }
+git -C $Repo worktree add --track -b $TaskBranch $Worktree "origin/$TaskBranch"
+if ($LASTEXITCODE -ne 0) { throw "Could not create isolated task worktree" }
 ```
 
-Each chat runs **only its own** worktree command, using the same observed `$Base`:
+At handoff, the agent commits and pushes **only its own branch**, then posts the commit SHA in PR #89 Conversation. This makes its code and handoff files readable to the other agents and integrator. It does not update PR #89. The integration owner fetches and inspects the commit, runs tests, and cherry-picks accepted commits one at a time into the PR #89 branch.
 
-```powershell
-# Agent A
-git -C $Repo worktree add -b codex/krypton-wave1-worker-isolation (Join-Path $WorkRoot "worker-isolation") $Base
+This upload path requires that the coding session has GitHub write permission to the repository. If it has read-only access or cannot push, it must not work around the restriction: return a `.patch` file and SHA-256 as a chat attachment to the coordinator, who can stage it for review. Do not use shared ChatGPT Library as the only source-control channel.
 
-# Agent B
-git -C $Repo worktree add -b codex/krypton-wave1-docker-qualification (Join-Path $WorkRoot "docker-qualification") $Base
+### Handoff package format
 
-# Agent C
-git -C $Repo worktree add -b codex/krypton-wave1-capsule-bridge (Join-Path $WorkRoot "capsule-bridge") $Base
-
-# Agent D
-git -C $Repo worktree add -b codex/krypton-wave1-hermes-evidence (Join-Path $WorkRoot "hermes-evidence") $Base
-```
-
-Do not create all worktrees from stale `main`. Do not reuse the same worktree in two chats. Do not change another agent's owned paths. If an existing shared interface must change, stop and send the proposed interface change to the integration owner; that edit is made once, serially.
-
-Agents commit and push only their own task branch. The integration owner fetches each handoff and cherry-picks accepted commits into PR #89 one at a time.
+Each agent adds `artifacts/krypton-wave-01/<TASK_ID>/HANDOFF.md` on its own branch containing: exact base SHA, task branch, commit SHA, changed paths, implementation summary, exact offline test commands/results, whether any behavior is simulated, known limitations, open interface questions and explicit statement `EXTERNAL_CALLS_OR_SPEND: NONE`. Keep large logs outside Git; include concise excerpts and SHA-256 hashes, never secrets.
 
 ## 3. Work packages
 
