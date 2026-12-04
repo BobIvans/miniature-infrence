@@ -295,7 +295,8 @@
             "W0-06",
             "W1-01",
             "W1-02",
-            "W1-04"
+            "W1-04",
+            "W1-11"
           ]
         },
         {
@@ -312,8 +313,9 @@
           "owner": "M1-001",
           "scope": "Deliver the read-only Agent Floor projector over canonical EventStore rows and compile bounded previous-iteration handoffs from source, artifact, decision and checkpoint references. Do not create a second ledger or infer live workers from branch/dispatch-only evidence.",
           "paths": [
-            "src/inference_factory/observation",
-            "tests/observation"
+            "src/inference_factory/observation/__init__.py",
+            "src/inference_factory/observation/floor.py",
+            "tests/observation/test_floor.py"
           ],
           "dependencies": [
             "W0-01",
@@ -396,7 +398,8 @@
           "paths": [
             "src/inference_factory/workers/events",
             "src/inference_factory/control_plane/telemetry",
-            "tests/workers/telemetry"
+            "tests/workers/telemetry",
+            "schemas/agent_event_envelope.schema.json"
           ],
           "dependencies": [
             "W1-08",
@@ -481,7 +484,8 @@
             "W1-07",
             "W1-08",
             "W1-09",
-            "W1-10"
+            "W1-10",
+            "W1-13"
           ],
           "acceptance": [
             "Snapshot API is authenticated and returns cursor_after plus the projected AgentCards.",
@@ -557,6 +561,100 @@
             "No unpinned repository refs",
             "No execution permissions from an LLM confidence score"
           ]
+        },
+        {
+          "id": "W1-13",
+          "owner": "M1-001",
+          "scope": "Implement an incremental, rebuildable Agent Floor materialized read model and projection watermark inside the canonical EventStore database. Consume bounded events_after batches; commit projected session rows and the applied-event cursor atomically; rebuild from the immutable event log after restart without scanning full history on every API request.",
+          "paths": [
+            "src/inference_factory/observation/projection",
+            "tests/observation/projection"
+          ],
+          "dependencies": [
+            "W1-07",
+            "W1-08",
+            "W1-09",
+            "W1-10"
+          ],
+          "acceptance": [
+            "Projection state is a disposable read model in the same canonical EventStore database/adapter; it is not a second event ledger or task/lease authority.",
+            "Each projector batch reads a bounded event page and atomically commits both derived AgentCard/session rows and the projection cursor in one transaction.",
+            "A crash before commit changes neither the materialized projection nor its cursor; restart safely replays the same page.",
+            "A snapshot returns both the EventStore high-water event ID and the projection-applied cursor so callers can observe projection lag.",
+            "API snapshot reads never rescan the entire event history; the normal path reads the bounded materialized projection.",
+            "A full rebuild from cursor zero produces the same canonical snapshot hash as incremental processing over the same event log.",
+            "Projection replay is idempotent under duplicate delivery and deterministic under event ordering by durable event ID, not producer timestamps.",
+            "Projection records contain only allow-listed operational metadata and references; no secrets, full prompts or hidden model reasoning."
+          ],
+          "required_artifacts": [
+            "agent_floor_projection_repository",
+            "projection_cursor_schema",
+            "projection_atomicity_tests",
+            "projection_rebuild_receipt",
+            "snapshot_watermark_contract"
+          ],
+          "interfaces": [
+            "agent-floor-projection-store.v1",
+            "projection-watermark.v1"
+          ],
+          "source_contract_refs": [
+            "PR89:src/inference_factory/ledger/store.py",
+            "docs/mission/AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No second EventStore or task ledger",
+            "No source-of-truth task/lease mutations",
+            "No unbounded full-history scan per UI request",
+            "No exactly-once delivery claim"
+          ]
+        },
+        {
+          "id": "W1-14",
+          "owner": "M1-008",
+          "scope": "Independently qualify the EventStore-to-Agent-Floor runtime as one end-to-end observer vertical slice: two independent local OS worker processes, durable event append, supervisor observations, projection, authenticated snapshot, SSE replay, disconnect/reconnect and restart/rebuild. Distinguish local process integration from cloud worker qualification.",
+          "paths": [
+            "tests/observation_integration"
+          ],
+          "dependencies": [
+            "W1-05",
+            "W1-07",
+            "W1-08",
+            "W1-09",
+            "W1-10",
+            "W1-11",
+            "W1-13"
+          ],
+          "acceptance": [
+            "Two independent OS child processes produce distinct mission/run/session/worker identities and isolated task/worktree evidence; the test does not substitute two threads or simulated cards.",
+            "The EventStore records worker start, heartbeat, activity/tool, checkpoint/artifact and terminal events with unique durable event IDs and idempotency behavior.",
+            "Host supervisor independently observes process start/exit and confirms process-tree termination; worker self-report alone never proves process liveness.",
+            "Projection consumes bounded event pages and exposes snapshot event high-water ID plus projection cursor/lag.",
+            "Snapshot plus SSE subscription from the returned cursor has no event gap; duplicate delivery is safely deduplicated by event ID.",
+            "After observer/process restart, replay or full rebuild produces the same canonical Agent Floor snapshot hash and preserves source/artifact/decision/checkpoint references.",
+            "Authorization tests prove an observer cannot claim/release leases, dispatch work, change budgets or invoke STOP.",
+            "False LIVE_CONFIRMED count is zero for absent, stale, terminal or process-exited evidence.",
+            "The receipt labels this as local OS-process integration only; it does not claim remote/cloud sandbox or two-cloud-worker qualification."
+          ],
+          "required_artifacts": [
+            "agent_floor_e2e_receipt",
+            "two_process_observation_log",
+            "sse_reconnect_no_gap_receipt",
+            "observer_restart_rebuild_receipt",
+            "independent_security_evaluation"
+          ],
+          "interfaces": [
+            "agent-floor-runtime-qualification.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No production deployment",
+            "No auto-spend or GPU provisioning",
+            "No claim of cloud parallel-worker qualification",
+            "No mutation endpoint exposed by the observer API"
+          ]
         }
       ]
     },
@@ -616,7 +714,9 @@
             "W2-01",
             "W1-07",
             "W1-11",
-            "W1-10"
+            "W1-10",
+            "W1-13",
+            "W1-14"
           ]
         },
         {
@@ -858,7 +958,11 @@
       "truthful_agent_liveness",
       "snapshot_cursor_replay",
       "task_spec_dispatch_gate",
-      "event_envelope_contract"
+      "event_envelope_contract",
+      "durable_agent_floor_projection",
+      "projection_cursor_atomic_with_read_model",
+      "snapshot_exposes_event_and_projection_watermarks",
+      "agent_floor_observer_restart_rebuild"
     ],
     "first_parallel_qualification": [
       "two_real_workers_overlap",
@@ -888,7 +992,11 @@
       "dispatch_valid_task_spec",
       "task_spec_invalid_blocks_dispatch",
       "task_spec_hash_pins_context_and_base",
-      "event_idempotency_no_duplicate_activity"
+      "event_idempotency_no_duplicate_activity",
+      "projection_crash_replay_atomicity",
+      "snapshot_watermark_consistent_with_event_stream",
+      "two_local_processes_observed_independently",
+      "observer_restart_same_snapshot_hash"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
