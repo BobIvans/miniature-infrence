@@ -16,7 +16,8 @@
     "agent_counts",
     "aggregate",
     "per_agent",
-    "provenance"
+    "provenance",
+    "output_rate_formula"
   ],
   "properties": {
     "schema_version": {
