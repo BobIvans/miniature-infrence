@@ -1630,7 +1630,8 @@
           "dependencies": [
             "W4-01",
             "W4-05",
-            "W4-07"
+            "W4-07",
+            "W1-16"
           ],
           "acceptance": [
             "Probe and record actual provider instance SKU, physical GPU count, GPU UUIDs, architecture/gfx target, HBM capacity, host RAM, CPU, NUMA, PCIe topology, OS, driver and ROCm version before model launch.",
