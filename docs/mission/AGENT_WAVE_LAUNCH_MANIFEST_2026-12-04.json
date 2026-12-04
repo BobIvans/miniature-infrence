@@ -578,17 +578,21 @@
             "Budget includes finite input/output/tool/model/runtime/cost ceilings and an explicit budget approval ID; auto_spend remains false.",
             "Tool allowlist, network policy, sandbox profile, forbidden actions and human-approval requirements are explicit.",
             "Incomplete or invalid TaskSpec returns BLOCKED_SPEC_INCOMPLETE or a typed validation error; the agent cannot infer missing fields.",
-            "TaskSpec content hash, schema version, exact base SHA and approval references are persisted with the dispatch command."
+            "TaskSpec content hash, schema version, exact base SHA and approval references are persisted with the dispatch command.",
+            "Every compiled TaskSpec includes a finite execution.loop_policy validated against schemas/agent_loop_policy.schema.json; missing or unbounded loop limits block dispatch.",
+            "TaskSpec content hash pins loop policy, model/tool call ceilings, token ceilings, deadlines, child-task and recursion limits; the worker cannot change limits after dispatch."
           ],
           "required_artifacts": [
             "task_spec_compiler",
             "task_spec_schema_validation_tests",
             "dispatch_blocking_receipt",
-            "task_spec_hash_receipt"
+            "task_spec_hash_receipt",
+            "task_spec_loop_policy_validation_receipt"
           ],
           "interfaces": [
             "task-spec.v1",
-            "mission-dispatch-gate.v1"
+            "mission-dispatch-gate.v1",
+            "agent-loop-policy.v1"
           ],
           "source_contract_refs": [
             "schemas/task_spec.schema.json",
@@ -763,7 +767,8 @@
             "W1-11",
             "W1-10",
             "W1-13",
-            "W1-14"
+            "W1-14",
+            "W2-08"
           ],
           "source_contract_refs": [
             "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:tools/laya_desk/krypton.html",
@@ -980,10 +985,11 @@
         {
           "id": "W3-01",
           "owner": "M1-004",
-          "scope": "Qualify the hosted cloud browser and any optional Scaling Chrome Extensions adapter that passes exact-SHA and security review. This is separate from the Miniature-native Local PC Agent; it is not a prerequisite for direct Windows PC control or the first usable hosted tab.",
+          "scope": "Build the cloud-hosted browser adapter and optional remote-browser integrations; reuse the Miniature-owned W2-08 Local PC Agent for direct Windows device access. Do not introduce a second local PC daemon, permission broker, device scheduler or source Library.",
           "dependencies": [
             "W2-01",
-            "W2-05"
+            "W2-05",
+            "W2-08"
           ]
         },
         {
@@ -1026,7 +1032,8 @@
           "scope": "Provider registry, inference queue, batching, fairness, backpressure and model routing.",
           "dependencies": [
             "W2-01",
-            "W3-03"
+            "W3-03",
+            "W2-09"
           ]
         },
         {
@@ -1092,7 +1099,8 @@
           "scope": "One-hour throughput, quality, cost and accepted coding goodput evaluation.",
           "dependencies": [
             "W2-06",
-            "W4-03"
+            "W4-03",
+            "W2-09"
           ],
           "acceptance": [
             "Measure single-stream and concurrent throughput, TTFT, TPOT/ITL, p50/p90/p95/p99, queue delay, HBM/host RAM/PCIe, error/timeout rate, active decode streams and admitted logical agents.",
