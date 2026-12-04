@@ -537,9 +537,10 @@ def validate_manifest() -> tuple[int, int, int]:
             "Seekr MI300X candidate must remain experimental until fully pinned and reproduced")
     require(experimental_candidate.get("published_runtime_commit_prefix") == "391877c0f3",
             "Seekr candidate must pin the currently published short commit as an unresolved source identity")
-    require("full source/model pins" in w4_03_text
+    require("full 40-character commit" in w4_03_text
+            and "full immutable model revision" in w4_03_text
             and "independent reproduction" in w4_03_text,
-            "W4-03 must require complete source/model pins and independent reproduction")
+            "W4-03 must require a full serving-source commit, immutable model revision and independent reproduction")
     require(any("third-party-claim" in item.lower() or "third_party_claim" in item.lower()
                 for item in task_by_id["W4-03"].get("acceptance", [])),
             "published Seekr throughput figures must remain third-party claims")
