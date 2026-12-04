@@ -11,11 +11,25 @@ Read docs/mission/START_HERE_SINGLE_PR_SWARM.md first, then the complete launch 
 
 Use this PR as the single parent integration PR. Begin with W0 READ-ONLY AUDIT only. Refresh all three repository main SHAs and all relevant open PR heads/bases. Produce an owner map and exact capability matrix with symbols, tests, runtime evidence, status, source-of-truth owner, security boundary and dependency. Do not claim a capability from a README or UI label alone.
 
-After W0 and an independent interface/security review, freeze contracts and create task claims from the manifest. If the host supports real independent subagents, dispatch 3–5 bounded workers in parallel only for tasks with disjoint paths and ready dependencies. Assign every task a unique ID, owner, immutable base SHA, normalized path claim, capability grants, acceptance commands, budget envelope and lease/fencing token. Each worker gets its own Git worktree, branch and environment.
+After W0-01…W0-07 and the independent interface/security/Type-2 architecture review, freeze contracts and create task claims from the manifest. **Start with exactly one real coding worker**, not a mass swarm: first a pinned-repository read/retrieval task, then one bounded reversible patch. The evaluator is a separately permissioned process using deterministic checks; a second LLM is optional and its absence must never disqualify an otherwise authorised worker. Only after one-worker read/write and Agent Floor recovery pass, launch **two real workers** in separate worktrees on disjoint paths. Scale to 4, 8 and higher only when measured accepted coding goodput improves without correctness, rework, stability, queue-tail or cost regression. Assign every task a unique ID, owner, immutable base SHA, normalized path claim, capability grants, acceptance commands, budget envelope and lease/fencing token. Each worker gets its own Git worktree, branch and environment.
 
 No worker may write to the parent PR branch. Workers return immutable Patch Bundles with base SHA, changed-path list, patch hash, tests, logs, artifacts and unresolved blockers. M1-000 alone serializes accepted patches into this PR using an expected-head SHA compare-and-swap. M1-008 independently evaluates the integrated candidate from a clean checkout and must not author the patch being evaluated. Serialize all overlapping file/schema/UI changes.
 
 If the host cannot spawn independent subagents, say so explicitly and run W0 with the available single agent. Never simulate parallelism or fabricate worker sessions.
+
+The evaluator must not be another model dependency:
+- W2-11 is a deterministic-first evaluator process with read-only access to the immutable Patch Bundle and clean checkout. Use schema validation, formatting/lint, typecheck/build, relevant unit/integration/replay/security tests, diff ownership checks, hashes and reproducible benchmark receipts.
+- A second LLM may optionally challenge assumptions or review code. If unavailable, record `LLM_REVIEW_SKIPPED_UNAVAILABLE`; do not fail the worker or block further authorised work for that reason alone. A subjective/consequential acceptance dimension may remain INCONCLUSIVE until the explicitly required human review; this is not a blanket worker disqualification.
+- High-consequence security/privacy/financial/production/irreversible actions retain explicit human approval even when deterministic checks pass.
+
+Execute the staged mission in order:
+1. W0-01…W0-07 — code/source audit, ownership and Type-2 architecture decision.
+2. W1-01…W1-16 — observable Command Center MVP, durable EventStore/ObjectStore and restart/instance-loss recovery; no GPU is needed to prove the Agent Floor.
+3. W2-01…W2-11 — one real agent read, one patch, deterministic evaluation, then two isolated overlapping workers; preserve and fault-test Agent Floor.
+4. W4-05/W4-07/W4-02/W4-03/W4-04 — no-spend model audit, per-vendor backend compatibility, one physical GPU qualification, read/prefill, decode/output and accepted coding goodput measurements.
+5. W3/W5/W6 and local PC integration — full Workbench, integrations, authorized capture, PC control and contribution UI only after the control/worker/storage spine is reliable.
+
+W1-16 is mandatory before GPU provisioning: Postgres/EventStore and private object storage must be outside the accelerator VM. Flush events, upload checkpoints/artifacts, verify hashes/ACL, persist terminal receipt, destroy the instance and verify provider billing state. Reloading the browser tab must never recreate a GPU instance automatically.
 
 Implement the smallest real vertical slice first: authenticated web tab → durable mission/task API → actual worker session → event stream → clickable agent inspector → selected repo/function → isolated patch → independent evaluator receipt → real STOP → runtime restart recovery.
 
@@ -84,7 +98,7 @@ For W4-05/W4-03/W4-04 use the exact model compatibility gate before launch:
 Before provider routing or resource contribution work, read CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md:
 - W2-10 reconciles all imported requests against exact code/CI/runtime evidence and never deletes original message occurrences or claims NOT_FOUND while coverage is partial.
 - W4-06 uses official provider integrations only, shows route-specific data-use/retention/quota, keeps ChatGPT plan use same-user and non-pooled, and separates experimental inference from training consent.
-- W6-04 records one consent receipt per optional purpose with refusal/withdrawal independent across purposes.
+- W6-04 builds Contributor Settings UI over the canonical W1-15 ParticipationConsent registry; it must not create another consent ledger/schema/service. W6-05 and W6-06 also consume W1-15.
 - W6-05 offers voluntary metered CPU/GPU/per-worker RAM/storage and separately consented allowlisted network egress; no hidden compute, open proxy or network-wide RAM pooling claim.
 - W6-06 admits data to training only after purpose consent, rights, privacy and lineage checks.
 
