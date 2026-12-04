@@ -2452,6 +2452,63 @@
             "No unlimited-free-storage claim",
             "No bot reading unrelated messages"
           ]
+        },
+        {
+          "id": "W3-10",
+          "owner": "M1-005",
+          "scope": "Qualify the open-source BB agentic IDE as an optional web/desktop/CLI workbench and David Ondrej's Cloudroom Core as an optional CLI harness/session runtime adapter. Compare both against Miniature-native Monaco + process/ACP workers and code-server/OpenVSCode Server. Miniature remains the only task DAG, lease, permission, budget, memory, approval, STOP and integration authority.",
+          "dependencies": [
+            "W3-02",
+            "W3-03",
+            "W3-04",
+            "W2-20"
+          ],
+          "paths": [
+            "docs/mission/OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md",
+            "src/inference_factory/integrations/bb",
+            "src/inference_factory/workers/cloudroom",
+            "tests/integrations/bb",
+            "tests/workers/cloudroom"
+          ],
+          "acceptance": [
+            "Pin exact upstream BB and Cloudroom/Cloudroom-Core repository commit SHAs, package/lockfile state, version, license notices, dependency SBOM, runtime requirements and source provenance before any integration code is accepted.",
+            "Audit BB's HTTP API/thread model, provider harness support, live follow/steer/handoff, web UI surface, workspace model, update/plugin trust and anonymous telemetry; verify the telemetry opt-out setting or document why it cannot be disabled.",
+            "Treat BB dev:remote and start:worktree-remote modes as unsafe on untrusted networks because documented remote endpoints expose unauthenticated command execution/file reads; evaluation must prove loopback/private-network binding, firewall/authentication and origin protections before any remote test.",
+            "Audit Cloudroom Core's localhost/token-authenticated API, HTTPS/Tailscale guidance, separate OS user/no-sudo boundary, process/session lifecycle, history storage, upgrades and recovery. Never expose Core via public Funnel/open ports.",
+            "A Cloudroom session starts only after Miniature has admitted a valid TaskSpec and granted an exact scoped capability, workspace, network policy, secret references, budget and expiry. Cloudroom's no-approval-prompt harness behavior cannot replace Miniature pre-admission or approval gates.",
+            "Use synthetic repositories and non-sensitive credentials only in the initial spike; no private customer/project source, user account, service secret, model token or GPU resource is exposed to the candidate runtime.",
+            "Map every external BB thread/Cloudroom session to canonical Miniature mission_id/task_id/logical_run_id/attempt_id/session_id/worker_id and fencing token; duplicate/reordered lifecycle events are idempotently reconciled into the canonical EventStore.",
+            "Miniature retains task claim/lease/fencing, per-path reservations, budget, user permission, STOP/process-tree reaping, artifact/checkpoint hash, evaluator and parent-PR integration authority. BB/Cloudroom may not spawn unregistered child work, self-approve, self-raise limits or mutate canonical mission state directly.",
+            "Verify OS/container isolation, path confinement, network egress, secret isolation, tenant boundary, API token handling, CSRF/origin policy, command execution and process-tree STOP under a real isolated test host; mock-only tests do not qualify security.",
+            "Test session history export/import, exact source/event references, workspace persistence, worker reboot recovery, browser refresh and independent GPU instance destruction; external session teleport is only an interactive convenience and never replaces Miniature's verified checkpoint/fencing protocol.",
+            "Benchmark Options A/B/C/D from the evaluation document on identical synthetic tasks: start latency, active/idle CPU/RAM/disk, process counts, streaming/reconnect, steer/handoff, accepted coding goodput, evaluator pass rate, retries/rework, operator UX, lock-in and cost per accepted task.",
+            "Publish a hash-pinned DecisionReceipt with verdict ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER; record evidence, tradeoffs, rejected alternatives and unresolved blockers.",
+            "The initial spike is CPU-only, isolated and no-spend. Adoption, external network exposure, deployment, provider credential use or GPU integration requires separate security evaluation and owner approval."
+          ],
+          "required_artifacts": [
+            "bb_upstream_pin_license_sbom_receipt",
+            "cloudroom_core_upstream_pin_security_receipt",
+            "bb_remote_api_auth_boundary_tests",
+            "cloudroom_os_user_and_token_boundary_tests",
+            "canonical_session_event_mapping_receipt",
+            "process_stop_and_checkpoint_recovery_receipt",
+            "matched_agent_workbench_runtime_benchmark",
+            "independent_adoption_decision_receipt"
+          ],
+          "interfaces": [
+            "bb-workbench-adapter.v1",
+            "cloudroom-harness-adapter.v1",
+            "external-agent-session-map.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No replacement of Miniature canonical control plane",
+            "No production deployment before independent qualification",
+            "No private source or secrets in the first spike",
+            "No public unauthenticated BB/Cloudroom API",
+            "No adoption solely on demo UX"
+          ]
         }
       ]
     },
@@ -4495,9 +4552,20 @@
       "OPENVSCODE_SERVER"
     ],
     "full_ide_selection_requires_license_security_extension_compatibility_and_resource_spike": true,
-    "cloudroom_core_role": "OPTIONAL_HARNESS_RUNTIME_REFERENCE_OR_ADAPTER_NOT_IDE",
+    "cloudroom_core_role": "OPTIONAL_SCOPED_CLI_HARNESS_AND_SESSION_RUNTIME_ADAPTER",
     "cloudroom_core_direct_permission_model_adoption": false,
-    "editors_and_agents_share_workspace_api_but_not_authority": true
+    "editors_and_agents_share_workspace_api_but_not_authority": true,
+    "candidate_open_source_agent_ide": "https://github.com/get-bb/bb",
+    "candidate_harness_runtime": "https://github.com/davidondrej/cloudroom-core",
+    "candidate_gui_shell": "https://github.com/davidondrej/cloudroom",
+    "bb_license": "MIT",
+    "cloudroom_core_license": "Apache-2.0",
+    "bb_role": "OPTIONAL_AGENTIC_WORKBENCH_UI_AND_THREAD_CLIENT",
+    "miniature_remains_control_plane_authority": true,
+    "no_production_adoption_before_w310_decision_receipt": true,
+    "bb_remote_unauthenticated_dev_mode_allowed": false,
+    "cloudroom_public_funnel_allowed": false,
+    "cloudroom_harness_requires_miniature_task_spec_and_capability_grant": true
   },
   "accelerator_backend_policy": {
     "backends": [
