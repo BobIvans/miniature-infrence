@@ -76,6 +76,7 @@ REQUIRED_DOCS = [
     "LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md",
     "RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
     "OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md",
+    "GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -120,6 +121,7 @@ def validate_manifest() -> tuple[int, int, int]:
         "execution_model", "parallel_workstreams", "trace_chain", "roles", "waves",
         "priority_bands", "acceptance", "model_launch_policy",
         "observer_telemetry_policy", "assistant_context_relay_policy",
+        "external_floor_policy", "golden_data_policy", "partner_discovery_policy",
     }
     missing = required_top - set(manifest)
     require(not missing, f"manifest missing top-level keys: {sorted(missing)}")
@@ -1232,6 +1234,54 @@ def validate_manifest() -> tuple[int, int, int]:
     require(any("never trigger automatic route switching" in item.lower()
                 for item in residential_gate_task.get("acceptance", [])),
             "W6-17 must prevent egress switching to bypass access denial")
+
+    floor_policy = manifest.get("external_floor_policy", {})
+    require(floor_policy.get("one_canonical_event_store_and_agent_floor") is True
+            and floor_policy.get("one_canonical_library_and_mission_dag") is True
+            and floor_policy.get("consumer_chat_scraping_allowed") is False
+            and floor_policy.get("private_cookie_or_session_extraction_allowed") is False
+            and floor_policy.get("external_content_is_untrusted") is True,
+            "external floors must use canonical control-plane ownership and prohibit hidden consumer scraping")
+    golden_policy = manifest.get("golden_data_policy", {})
+    require(golden_policy.get("quality_and_use_eligibility_are_independent") is True
+            and golden_policy.get("gold_label_grants_training_permission") is False
+            and golden_policy.get("hidden_chain_of_thought_collection_allowed") is False
+            and golden_policy.get("explicit_training_eligibility_required") is True,
+            "golden-data quality must not grant training rights or collect hidden reasoning")
+    partner_policy = manifest.get("partner_discovery_policy", {})
+    require(partner_policy.get("status") == "NOT_ENABLED"
+            and partner_policy.get("enabled_by_default") is False
+            and partner_policy.get("match_only_owner_approved_collaboration_capsules") is True
+            and partner_policy.get("raw_private_library_matching_or_export_allowed") is False
+            and partner_policy.get("sender_approval_of_exact_pitch_required") is True
+            and partner_policy.get("recipient_acceptance_required") is True
+            and partner_policy.get("silence_is_acceptance") is False
+            and partner_policy.get("decline_keeps_all_unshared_context_private") is True
+            and partner_policy.get("fifty_percent_discount_is_guaranteed") is False,
+            "partner discovery must remain opt-in, private by default and non-promissory")
+
+    for task_id, expected_owner in (("W3-11", "M1-004"), ("W6-18", "M1-002"),
+                                    ("W6-19", "M1-002"), ("W6-20", "M1-008")):
+        task = task_by_id.get(task_id)
+        require(task is not None and task.get("owner") == expected_owner,
+                f"{task_id} must exist with the canonical floor/data/partner owner")
+        require(bool(task.get("paths")) and bool(task.get("acceptance")),
+                f"{task_id} must declare owned paths and measurable acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(task.get(field)), f"{task_id} must declare {field}")
+    require(set(task_by_id["W3-11"].get("dependencies", [])) >= {"W1-01", "W1-02", "W1-11", "W2-17", "W3-01", "W3-03", "W3-04"},
+            "W3-11 must connect floors to canonical auth, EventStore, relay, browser and integration security")
+    require(set(task_by_id["W6-18"].get("dependencies", [])) >= {"W1-02", "W2-07", "W2-15", "W6-16"}
+            and any("gold label" in item.lower() and "training" in item.lower()
+                    for item in task_by_id["W6-18"].get("acceptance", [])),
+            "W6-18 must keep golden-data quality independent from training eligibility")
+    require(set(task_by_id["W6-19"].get("dependencies", [])) >= {"W1-15", "W2-17", "W3-03", "W3-08", "W6-16"}
+            and any("decline" in item.lower() and "private" in item.lower()
+                    for item in task_by_id["W6-19"].get("acceptance", [])),
+            "W6-19 must require scoped consent, ChatGPT/app integration and private decline semantics")
+    require(set(task_by_id["W6-20"].get("dependencies", [])) >= {"W3-04", "W6-16", "W6-18", "W6-19"}
+            and task_by_id["W6-20"].get("owner") == "M1-008",
+            "W6-20 must independently gate partner privacy, training provenance and security")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
