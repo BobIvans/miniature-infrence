@@ -200,7 +200,7 @@ The first useful launch should fan out across independent workstreams, not start
 
 Every write workstream must receive an exclusive module/path ownership list after the read-only inventory. Freeze API schemas before parallel implementation. One integrator merges accepted patches only after independent tests and conflict checks. The eight roles are an initial engineering wave target, not a claim that eight live cloud workers are currently connected.
 
-**First live qualification:** two real isolated cloud workers execute separate tasks concurrently, return source-SHA-bound patches and logs, and pass an independent evaluator. Only after this vertical slice is proven should concurrency expand by measured capacity (4/8/16/32+). A thousand registered/task-level agents is not the same as a thousand simultaneous model/GPU sessions.
+**First coding-swarm qualification:** two real isolated cloud workers execute separate tasks concurrently, return source-SHA-bound patches and logs, and pass an independent evaluator. Only after this coding vertical slice is proven should coding-worker concurrency expand by measured accepted goodput (4/8/16/32+). This is not a precondition for the independent raw Inkling GPU baseline or inference-optimisation track. A thousand registered/task-level agents is not the same as a thousand simultaneous model/GPU sessions.
 
 ## 13. Required first end-to-end result
 
