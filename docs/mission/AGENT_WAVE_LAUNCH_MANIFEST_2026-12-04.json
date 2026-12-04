@@ -2252,7 +2252,7 @@
             "docs/mission/LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md"
           ],
           "acceptance": [
-            "Default public-web egress is a dedicated cloud datacenter route or authorized search API; local_residential_ip_egress and contributor_residential_egress are false for swarm research.",
+            "Default public-web egress is a dedicated cloud datacenter route or authorized search API; local residential IP egress and contributor residential egress are explicitly false for swarm research.",
             "All browser and worker HTTP requests share per-host token buckets, concurrency semaphores, user/tenant/task request budgets and a centralized host circuit breaker.",
             "Default to at most one concurrent navigation/fetch per host; honor stricter published/API limits and allow a higher limit only after explicit policy and evidence.",
             "Prefer official search/API/feed endpoints for discovery and a browser for targeted rendering/extraction; cache canonical URLs and content hashes across agents and issue conditional ETag/If-Modified-Since requests where supported.",
