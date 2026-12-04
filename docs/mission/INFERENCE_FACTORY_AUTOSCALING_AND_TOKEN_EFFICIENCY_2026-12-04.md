@@ -244,10 +244,18 @@ Select profiles by a constrained objective:
 1. Must pass correctness, security and quality gates.
 2. Must fit the context and task class.
 3. Must fit budget and resource envelope.
-4. Among qualified profiles, optimize accepted coding goodput per dollar, with output throughput as a reported secondary objective.
+4. Optimize the declared workload objective explicitly: raw output throughput/latency/cost for inference serving, and accepted coding goodput/cost for coding agents. Track both in parallel; do not make either a gate for starting the other.
 5. Keep experimental profiles out of production routing until separately approved.
 
-### First real coding qualification order
+### Early raw inference baseline and continuous optimisation (parallel workstream)
+
+Do not wait for the first coding read/write sequence or two-worker overlap to measure the model itself. Once the candidate model/runtime pins, minimum external durable receipt path, process-tree STOP/destroy path and exact owner-approved spend envelope pass, W4-04 starts the first bounded GPU baseline and concurrency sweep. The control-plane, Agent Floor, UI and coding-worker tracks continue in parallel.
+
+The GPU is exclusive to the isolated benchmark lease. CPU-side workers, source audits, tests, compilation and UI work can proceed concurrently; agent GPU traffic is a separately labelled workload.
+
+After the baseline, W4-08 runs the repeatable `profile → hypothesis → one-variable change → matched benchmark → correctness/quality/cost evaluation → persist and verify → STOP/destroy → compare → promote or rollback` loop. See [CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md](CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md).
+
+### First real coding qualification order (coding lane only; runs concurrently with raw inference baseline)
 
 1. **Single-agent read:** pin one repository SHA and context capsule. Measure retrieval latency, correct file/symbol/test recall, coverage/omissions, input/prefill tokens, TTFT and wall time.
 2. **Single-agent write:** give the same model a small reversible task in one isolated worktree. Require a patch, exact changed paths, test logs and immutable artifact hashes. Measure accepted patch rate, regression pass, rework, wall time and cost.
