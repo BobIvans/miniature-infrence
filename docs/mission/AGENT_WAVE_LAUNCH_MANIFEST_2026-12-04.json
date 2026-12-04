@@ -2128,7 +2128,7 @@
         "model_request_timeout_seconds": 120,
         "tool_timeout_seconds": 120,
         "repeated_action_limit": 2,
-        "no_progress_window": 3,
+        "no_progress_window": 2,
         "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
       },
       "BALANCED": {
