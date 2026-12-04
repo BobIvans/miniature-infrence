@@ -222,3 +222,16 @@ This memory/source-coverage index is copied into the single parent mission PR in
 `docs/mission/MASTER_PROJECT_MEMORY_AND_SOURCE_COVERAGE_2026-12-04.md`
 
 The Miniature PR is the only parent build/launch mission. Studious remains the canonical code owner for its RepoIntel graph and Web3/flashloan implementation. This copied document is an English, version-pinned context projection so the launch coordinator can use one entrypoint; it does not claim that every raw original source has been imported into the cloud archive.
+
+
+## 11. New product requirements captured on 2026-12-04
+
+The current Command Center mission also includes:
+- task-aware QUICK / SMOKE / BALANCED / DEEP / EXPERIMENTAL outer-loop profiles; Inkling's fixed three-pass model computation remains unchanged;
+- advanced user-authorized PC general-command grants with exact preview, risk disclosure, bounded scope, event logging and STOP/revoke;
+- separately opt-in experimental-model inference and use of user text/code/media for our own future model training;
+- policy-aware free-first routing through official provider integrations with current quota and route-specific data-use disclosure;
+- optional user resource contribution for CPU/GPU, per-worker RAM reservation, storage and separately allowlisted network egress, with caps, metering and transparent donation/credit/cash/revenue-share terms;
+- append-only reconciliation of conversation/history ideas against actual implementation evidence, including missing functions, stale TODOs, duplicates, contradictions, correlations and new proposals.
+
+These additions are recorded in canonical Miniature mission PR #94. This file remains an engineering index, not a complete source archive or user resource agreement.
