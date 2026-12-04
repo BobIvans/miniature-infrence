@@ -275,3 +275,96 @@ Official reference: https://www.amd.com/en/developer/resources/cloud-access/amd-
 At the DeepSeek API list rates observed 2026-12-04, a purely illustrative 30M output-token hour would cost $18 off-peak on V4.1-Flash or $59.40 off-peak on V4-Pro; peak pricing doubles those output-only figures. One billion output tokens would cost $600 or $1,980 respectively at those off-peak output rates, before input usage and any other service costs.
 
 This is not a price estimate for MI300X hosting or a claim that those throughput levels are available from the API. It is included to prevent an unbounded “billions of tokens” target from being mistaken for prepaid capacity. Every campaign needs an explicit token and monetary cap, with provider pricing/rate limits refreshed against the account before execution.
+
+
+## 13. Master Agent steering cadence and function-development control
+
+The Command Center must be continuously informed, but it must not invoke a premium planner model for every heartbeat or status update.
+
+Use four control loops:
+
+### A. Event-driven operational loop
+
+Trigger immediately on:
+- task accepted/rejected/failed/blocked;
+- agent heartbeat loss, worker crash or lease expiry;
+- budget reservation or spend threshold;
+- provider/GPU health or queue saturation;
+- new source import/completeness receipt;
+- repository SHA drift or new PR/CI result;
+- STOP, revoke, permission change or security alert.
+
+The deterministic controller updates run state and applies already-approved policy. A model is called only when interpretation, replanning or a new engineering decision is actually needed.
+
+### B. Fast scheduler loop
+
+Initial tunable defaults:
+- worker/lease heartbeat: 15–30 seconds (provider/session capability permitting);
+- stale-worker evaluation: after 3 missed heartbeats plus lease/fencing checks;
+- queue/admission and budget reconciliation: every 30–60 seconds or immediately on a material event;
+- UI updates: event stream first; polling only as reconnect/fallback.
+
+These are initial configuration defaults, not measured production guarantees. The scheduler must not create a new model call for every heartbeat.
+
+### C. Wave-level planning loop
+
+Invoke DeepSeek Planner / Master Architect when:
+- Wave 0 ownership and API contracts are frozen;
+- a work package reaches an evaluator verdict;
+- a dependency is unblocked or becomes blocked;
+- a meaningful batch of accepted tasks changes the function map;
+- budget, model quality, provider quota or GPU capacity changes the optimal plan;
+- a wave ends or a major failure causes a plan revision.
+
+Initial review point: after each wave or a configurable 2–4 hour execution window, whichever comes first. The exact window must be tuned from actual task duration and cost.
+
+The planner receives a compact portfolio snapshot and can request deeper context only for affected functions/tasks. It does not reload the complete library or all Studious task history on every cycle.
+
+### D. Portfolio review loop
+
+Once per day (or configured campaign boundary), review:
+- accepted tasks and accepted coding goodput;
+- unresolved blockers and dependency critical path;
+- regressions/rework and evaluator rejection reasons;
+- function/tool usage and reliability;
+- provider/GPU cost, token usage and idle waste;
+- duplicated tasks and stale requirements;
+- which functions should be improved, replaced, extended, retired or researched.
+
+A human-approved mission objective remains authoritative; agent score changes do not silently rewrite the user's goals.
+
+## 14. Scaling the Studious task universe without loading it all into prompts
+
+A large task/strategy/function catalogue is a searchable portfolio, not a set of instructions to execute simultaneously.
+
+Maintain compact indexed records with:
+- canonical task/function ID and owner;
+- repository/source SHA and evidence freshness;
+- dependency graph and critical-path membership;
+- current status and next missing proof;
+- expected impact, reuse potential and estimated effort/cost;
+- risk/approval class;
+- last evaluation and confidence.
+
+Before dispatch:
+1. Deduplicate aliases and overlapping historical candidates.
+2. Resolve one canonical owner per function and shared code path.
+3. Filter hard blockers and tasks with stale/missing source evidence.
+4. Prioritize dependency-unblocking tasks and high-reuse infrastructure.
+5. Apply fair-share limits across Miniature, Studious and other workstreams.
+6. Dispatch only task-scoped context capsules and reserve budget/worker capacity.
+7. Re-evaluate the queue when accepted results or evidence change the dependency graph.
+
+A candidate priority score may consider expected user value, downstream tasks unlocked, reuse, evidence readiness and confidence, divided by estimated effort, risk and compute cost. Hard safety/quality gates override any score.
+
+Do not claim that a catalogue row, candidate ID or historical work package is a runnable task. Preserve states such as `DOCUMENTED_ONLY`, `PLANNED`, `READY`, `RUNNING`, `BLOCKED`, `ACCEPTED`, `RETIRED` and `UNKNOWN`.
+
+The UI should show:
+- total indexed tasks/functions;
+- currently eligible tasks;
+- blocked tasks with reason;
+- ready queue and dependency critical path;
+- active workers and active model requests separately;
+- accepted tasks per hour and cost per accepted task.
+
+This is how the Control Center continuously steers function development without spending tokens to repeatedly reread an enormous task archive.
