@@ -11,7 +11,13 @@ on:
       - "schemas/**"
       - "scripts/mission/**"
       - "src/inference_factory/observation/**"
+      - "src/inference_factory/intent_reconciliation/**"
+      - "src/inference_factory/planning/**"
+      - "src/inference_factory/resources/**"
       - "tests/observation/**"
+      - "tests/intent_reconciliation/**"
+      - "tests/planning/**"
+      - "tests/resources/**"
       - ".github/workflows/mission-contract.yml"
   push:
     branches:
@@ -22,7 +28,13 @@ on:
       - "README.md"
       - "scripts/mission/**"
       - "src/inference_factory/observation/**"
+      - "src/inference_factory/intent_reconciliation/**"
+      - "src/inference_factory/planning/**"
+      - "src/inference_factory/resources/**"
       - "tests/observation/**"
+      - "tests/intent_reconciliation/**"
+      - "tests/planning/**"
+      - "tests/resources/**"
       - ".github/workflows/mission-contract.yml"
   workflow_dispatch:
 
@@ -48,10 +60,18 @@ jobs:
           persist-credentials: false
 
       - name: Check patch whitespace
-        run: git diff --check HEAD^1 HEAD -- .github/workflows/mission-contract.yml scripts/mission schemas src/inference_factory/observation tests/observation
+        run: git diff --check HEAD^1 HEAD -- .github/workflows/mission-contract.yml scripts/mission schemas src/inference_factory/observation src/inference_factory/intent_reconciliation src/inference_factory/planning src/inference_factory/resources tests/observation tests/intent_reconciliation tests/planning tests/resources
 
       - name: Validate mission JSON, ownership and local links
         run: python3 scripts/mission/validate_mission.py
 
       - name: Test agent-floor and iteration-handoff projections
         run: PYTHONPATH=src python3 -m unittest discover -s tests/observation -v
+      - name: Test request-to-delivery evidence guard
+        run: PYTHONPATH=src python3 -m unittest discover -s tests/intent_reconciliation -v
+
+      - name: Test deterministic next-action priority projection
+        run: PYTHONPATH=src python3 -m unittest discover -s tests/planning -v
+
+      - name: Test node-local RAM placement planner
+        run: PYTHONPATH=src python3 -m unittest discover -s tests/resources -v
