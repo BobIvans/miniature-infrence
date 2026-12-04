@@ -1925,7 +1925,10 @@
             "If full runtime/model pins are unresolved or parity fails, stop before GPU provisioning and return BLOCKED_PLATFORM_COMPATIBILITY; do not silently substitute model or hardware.",
             "Only one exact model/runtime lane is active per benchmark and no multi-GPU normalized result is labelled single-card.",
             "Use the current upstream vLLM Supported Models matrix as a versioned source: Inkling 2 Small MXFP8 can be a separately named ROCm platform-control model on supported MI300X conditions, while Inkling 2 Mini / Inkling2LoopForConditionalGeneration remains NOT_SUPPORTED on ROCm until a separately pinned vendor candidate passes audit and reproduction.",
-            "Do not infer that a CUDA-supported architecture or a HIP-portable kernel automatically supports the exact model architecture, quantization, speculative path or MI300X runtime."
+            "Do not infer that a CUDA-supported architecture or a HIP-portable kernel automatically supports the exact model architecture, quantization, speculative path or MI300X runtime.",
+            "After the no-spend source audit and backend/hardware preflight, return an explicit `EXPERIMENTAL_RUN_AUTHORIZED_PENDING_REPRODUCTION` compatibility verdict when exact pins and basic static checks pass; this permits a bounded, owner-approved W4-04 smoke/reproduction run without falsely promoting the candidate.",
+            "Do not require the one-hour sustained run or full production/qualified promotion before the first short W4-04 model-load, correctness and throughput measurement. Sustained stress/quality testing is a later promotion gate after initial measurement.",
+            "Keep these verdicts distinct: BLOCKED_UNTRACEABLE_SOURCE / BLOCKED_PLATFORM_COMPATIBILITY, EXPERIMENTAL_RUN_AUTHORIZED_PENDING_REPRODUCTION, REPRODUCTION_PASS_EXPERIMENTAL, QUALIFIED_FOR_DECLARED_WORKLOAD. A short smoke does not grant production routing."
           ],
           "required_artifacts": [
             "inkling_checkpoint_hash_manifest",
@@ -1958,7 +1961,7 @@
             "W4-07"
           ],
           "acceptance": [
-            "Start raw Inkling 2 Mini throughput qualification as soon as local W4-02/W4-03 candidate gates and W1-02/W1-09/W1-10 durable STOP gates pass; do not wait for W2-06, a two-worker swarm or the full Command Center.",
+            "Start raw Inkling 2 Mini throughput qualification as soon as W4-02 hardware/launch preflight and W4-03 `EXPERIMENTAL_RUN_AUTHORIZED_PENDING_REPRODUCTION` or stronger candidate verdict, plus W1-02/W1-09/W1-10 durable STOP gates, pass; do not wait for W2-06, a two-worker swarm, full Tab or one-hour sustained qualification.",
             "Run only with an exact owner-approved provider SKU, time/cost envelope, model revision, all checkpoint hashes, runtime source commit, container digest, driver/ROCm version and device fingerprint; otherwise remain PREFLIGHT_ONLY or BLOCKED.",
             "Use one serving engine and one exclusive benchmark lease on one physical GPU. CPU-side coding, repository analysis, tests and UI implementation continue in parallel; agent requests enter only in a separately labelled load profile.",
             "Measure cold model load and warm steady-state separately. Use fixed versioned prompt/context/output fixtures, tokenizer, sampling settings, seeds where deterministic and warm-up policy.",
