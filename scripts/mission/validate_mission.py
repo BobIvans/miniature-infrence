@@ -617,9 +617,9 @@ def validate_manifest() -> tuple[int, int, int]:
     }, "W2-02 must own resumable source ingestion and import receipt contracts")
     for field in ("acceptance", "required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
         require(bool(history_task.get(field)), f"W2-02 must declare {field}")
-    require(any("private content-addressed storage" in item.lower()
+    require(any("private object storage" in item.lower() and "sha-256" in item.lower()
                 for item in history_task.get("acceptance", [])),
-            "W2-02 must preserve original archives in private content-addressed storage")
+            "W2-02 must preserve original archive bytes in private storage keyed by SHA-256")
     require(any("COMPLETE" in item and "UNKNOWN_SCOPE" in item
                 for item in history_task.get("acceptance", [])),
             "W2-02 must require exact coverage receipts before a COMPLETE status")
