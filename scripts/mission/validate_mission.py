@@ -1171,11 +1171,11 @@ def validate_manifest() -> tuple[int, int, int]:
 
 
     optimization_task = task_by_id.get("W2-20")
-    telegram_task = task_by_id.get("W3-08")
+    telegram_task = task_by_id.get("W3-09")
     format_task = task_by_id.get("W5-04")
-    residential_gate_task = task_by_id.get("W6-16")
-    for task_id, task in (("W2-20", optimization_task), ("W3-08", telegram_task),
-                          ("W5-04", format_task), ("W6-16", residential_gate_task)):
+    residential_gate_task = task_by_id.get("W6-17")
+    for task_id, task in (("W2-20", optimization_task), ("W3-09", telegram_task),
+                          ("W5-04", format_task), ("W6-17", residential_gate_task)):
         require(task is not None, f"required self-optimization/Telegram/format/egress gate task missing: {task_id}")
         require(bool(task.get("paths")) and bool(task.get("acceptance")),
                 f"{task_id} must declare owned paths and measurable acceptance")
