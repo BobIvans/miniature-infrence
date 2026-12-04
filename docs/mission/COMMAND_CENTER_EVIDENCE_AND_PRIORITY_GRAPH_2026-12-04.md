@@ -157,3 +157,33 @@ Every topic and function card should answer:
 
 Selecting a node opens its evidence, not just another text description. The graph must support search, filter by repository/priority/state, chronological history, source links and task action.
 
+
+## 9. Result, evaluation and decision receipt separation
+
+A completed run can produce saved output without making a decision. Keep these records separate and link them by stable IDs:
+
+| Record | What it proves | Canonical contents |
+|---|---|---|
+| `EventEnvelope` | An operational event occurred | Mission/task/run/session/worker identity, sequence, timestamps, producer, idempotency key and typed event payload |
+| `ArtifactReceipt` | Immutable result bytes were saved and verified | Artifact ID, SHA-256, byte length, media type/kind, private object locator, owner/tenant ACL, source IDs, retention and integrity status |
+| `EvaluationReceipt` | An independent evaluator tested a candidate | Evaluator identity, exact base/candidate, command, exit code, test counts, artifact/log hashes and PASS/FAIL/INCONCLUSIVE |
+| `DecisionReceipt` | An authorized reviewer/policy made an actual decision | Subject/source IDs, alternatives, supporting and contradicting evidence, verdict, reviewer, calibrated confidence, consequence severity, reversibility, human approval, concise rationale and supersession/conflict links |
+
+A run outcome event links these records without copying their bytes:
+
+`run.outcome.recorded → artifact_ids[] + evaluation_receipt_id? + decision_id?`
+
+Rules:
+
+1. Persist result bytes as content-addressed artifacts. The ledger contains ArtifactReceipt metadata and private object pointers, not raw media/log/patch bytes.
+2. Hash and ACL checks happen before an artifact is returned to a caller. A mismatched hash, missing object or unauthorized source fails closed.
+3. An EvaluationReceipt is not a DecisionReceipt. The evaluator reports what tests establish; an authorized reviewer/policy records the actual accept/reject/defer decision.
+4. An artifact-only task result has no fabricated decision ID. A DecisionReceipt is created only when an explicit adjudication or consequential verdict exists.
+5. Every DecisionReceipt evidence item pins a source ID, exact locator and content SHA-256, plus whether it supports, refutes or contextualizes the claim. Alternatives reference the evidence IDs used to compare them.
+6. Confidence carries a calibration method/version and is descriptive evidence, never a permission grant.
+7. High/critical consequence, irreversible, privacy-sensitive, security, financial or externally visible decisions require an authorized human approval state. Pending/rejected approval blocks the external action.
+8. Decision records are append-only. A later outcome creates a new receipt with `supersedes_ids` or `conflict_ids`; it never overwrites an earlier decision.
+9. Store only a short user-readable rationale. Never persist private model chain-of-thought.
+10. Heartbeats, tool calls and ordinary progress events remain EventEnvelope records; they do not create DecisionReceipts.
+
+The current machine contracts are `schemas/artifact_receipt.schema.json`, `schemas/decision_receipt.schema.json` and `schemas/agent_event_envelope.schema.json`. The W2-07 runtime task validates and links them to the independent EvaluationReceipt contract. Function/skill promotion remains blocked until this decision runtime produces evidence-linked, consequence-aware receipts.
