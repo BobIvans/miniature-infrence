@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/compute_contribution_job.schema.json",
+  "title": "Permissioned Compute Contribution Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "contributor_id",
+    "device_id",
+    "consent_id",
+    "task_id",
+    "runtime_image_digest",
+    "workload_sha256",
+    "resource_caps",
+    "network_policy",
+    "data_access",
+    "expiry",
+    "verification_policy",
+    "owner_controls"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compute-contribution-job.v1"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "contributor_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "consent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "runtime_image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "workload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "resource_caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpu_cores",
+        "memory_mb",
+        "gpu_memory_mb",
+        "gpu_percent",
+        "disk_mb",
+        "network_egress_mb",
+        "max_runtime_seconds"
+      ],
+      "properties": {
+        "cpu_cores": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gpu_memory_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gpu_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "disk_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "network_egress_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "network_policy": {
+      "enum": [
+        "NONE",
+        "ALLOWLISTED_DOMAINS",
+        "USER_DIRECTED_BROWSER_ONLY"
+      ]
+    },
+    "data_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_object_ids",
+        "output_object_ids",
+        "host_filesystem_access",
+        "private_lan_access",
+        "secret_access"
+      ],
+      "properties": {
+        "input_object_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "output_object_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "host_filesystem_access": {
+          "const": false
+        },
+        "private_lan_access": {
+          "const": false
+        },
+        "secret_access": {
+          "const": false
+        }
+      }
+    },
+    "expiry": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verification_policy": {
+      "enum": [
+        "HASH_ONLY",
+        "INDEPENDENT_REPLAY",
+        "REDUNDANT_EXECUTION",
+        "CHALLENGE_TASK"
+      ]
+    },
+    "owner_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "idle_only",
+        "visible_status",
+        "one_click_pause",
+        "one_click_revoke",
+        "owner_priority"
+      ],
+      "properties": {
+        "idle_only": {
+          "type": "boolean"
+        },
+        "visible_status": {
+          "const": true
+        },
+        "one_click_pause": {
+          "const": true
+        },
+        "one_click_revoke": {
+          "const": true
+        },
+        "owner_priority": {
+          "const": true
+        }
+      }
+    }
+  }
+}
