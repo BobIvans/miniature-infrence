@@ -276,6 +276,54 @@
             "No hidden chain-of-thought persistence"
           ],
           "source_contract_refs": []
+        },
+        {
+          "id": "W0-08",
+          "owner": "M1-007",
+          "scope": "Perform a read-only Type-2 assessment of the minimum hosting, storage, queue, always-on CPU worker, inference-provider and user-owned capacity foundation required for Miniature's continuous-memory Command Center. Produce one evidence-backed service portfolio and staged decision; do not provision infrastructure.",
+          "paths": [
+            "docs/mission/MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md",
+            "docs/mission/LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md",
+            "docs/mission/AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
+          ],
+          "dependencies": [
+            "W0-04",
+            "W0-06",
+            "W0-07"
+          ],
+          "acceptance": [
+            "Build a role-by-role matrix for web/CDN, edge API, always-on CPU control plane, Postgres/EventStore, object storage, transient queue, durable execution, identity/secrets, observability, GPU inference, external model APIs, Telegram mirror, BYOS and contributor storage.",
+            "Compare Cloudflare Pages/Workers/R2/Queues, one Postgres choice (Supabase OR Neon, not duplicate ledgers), one EU VPS candidate (Hetzner or DigitalOcean), AMD Developer Cloud, Modal/Runpod burst candidates and paired local nodes using current official limits, price, expiry, regions, egress, durability and export/restore terms.",
+            "Distinguish control plane from inference plane, durable database/outbox from transient queue, immutable object archive from Telegram mirror, and canonical originals from rebuildable contributor caches.",
+            "Specify continuous visible-thread semantics with automatic internal model-session/segment rollover, source-linked context packs, immutable original messages, cursor snapshots/deltas and retrieval from the full archive; do not represent this as infinite provider context.",
+            "Define how free tiers/promotions/credits and user-contributed CPU/GPU/storage may be scheduled without account farming, plan pooling, credential sharing, provider quota evasion, hidden spend or cross-user entitlement transfer.",
+            "Include a cost/limit/expiry matrix and break-even variables for database, storage, requests, egress, queue, backup, CPU worker, GPU hours and accepted model/coding output; date every dynamic provider assertion.",
+            "Preserve one canonical EventStore, one source Library/provenance graph, one consent/grant registry, one Task DAG, one lease authority, one inference router and one integration writer; recommend no second scheduler or parallel control plane without a measured ADR.",
+            "Deliver a staged minimum viable stack and deferred alternatives with migration/export path, failure modes, disaster recovery, security/privacy review, rollback and explicit no-spend defaults.",
+            "Keep implementation status truthful: this task is a research/architecture decision only and does not prove a provider account, storage bucket, worker fleet, GPU or queue has been created."
+          ],
+          "required_artifacts": [
+            "service_foundation_role_matrix",
+            "dated_provider_price_quota_and_expiry_matrix",
+            "continuous_memory_and_storage_tier_decision",
+            "provider_portability_and_restore_plan",
+            "architecture_decision_receipt"
+          ],
+          "interfaces": [
+            "memory-fabric-foundation.v1",
+            "storage-provider-review.v1",
+            "compute-provider-review.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No provider provisioning or paid account sign-up",
+            "No unapproved GPU/cloud spend or auto-scaling",
+            "No unlimited-free-storage or unlimited-generation guarantee",
+            "No provider account farming, plan pooling, credential sharing or quota circumvention",
+            "No second EventStore, scheduler, task ledger, Library or consent registry"
+          ],
+          "source_contract_refs": []
         }
       ]
     },
@@ -328,7 +376,8 @@
           "paths": [
             "memory/source",
             "storage/adapters",
-            "contracts/source_receipt"
+            "contracts/source_receipt",
+            "docs/mission/MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md"
           ],
           "dependencies": [
             "W0-01",
@@ -351,7 +400,10 @@
             "Benchmark Cloudflare R2 as the first low-egress object-store candidate against Supabase Storage; the choice must be configurable and measured for operations, restore, ACL, retention and total cost.",
             "Use Cloudflare Queues only for transient wake-up/delivery transport; durable mission/task/event state remains in Postgres/EventStore and can be rebuilt/replayed independently of queue retention.",
             "Keep provider free-tier pause/retention/egress limits explicit. A sleeping/paused database is a degraded state, not an always-on production guarantee; no paid upgrade or provisioning without owner approval.",
-            "Embeddings are on-demand/high-value-only by default; raw text plus exact hashes, metadata and language-aware FTS remain retrievable without embedding every chunk."
+            "Embeddings are on-demand/high-value-only by default; raw text plus exact hashes, metadata and language-aware FTS remain retrievable without embedding every chunk.",
+            "Expose a versioned storage-placement/provider adapter over the canonical ObjectStore: primary archive, independent backup, user-selected BYOS and contributor cache/replica tiers each have owner, tenant, region, quota, retention, price, encryption, durability, restore and revocation receipts.",
+            "Original private sources remain in tenant-controlled canonical storage or an explicitly approved user-owned bucket; contributor devices store encrypted, reconstructible replicas/cache by default and are never the only copy of critical originals or ledger state.",
+            "Do not multiply provider accounts or rotate accounts to evade free-tier quotas. Track actual per-provider limits, usage, retention, egress, terms, expiry and restore health; stop or request an explicit capacity decision before exceeding approved caps."
           ],
           "required_artifacts": [
             "canonical_event_store_supabase_adapter",
@@ -1933,8 +1985,9 @@
             "A memory activity/audit view can show segment rotations, coverage and retrieval sources without rendering the internal handoff as a separate user conversation.",
             "If an exact required source is missing, mark UNKNOWN/PARTIAL and retrieve it before asserting continuity; no hidden assumption that a summary is complete.",
             "Run multi-segment recall/answer comparisons against an unsegmented source corpus, source-hash verification, provider-timeout recovery, browser-refresh recovery and attachment/language continuity tests.",
-            "Promise effectively unbounded archival continuity only within explicit storage, retention, cost and retrieval-quality limits; never claim infinite context, infinite bandwidth or an infinite provider window.",
-            "This capability belongs to Miniature's own app or a supported authorized API runtime. Do not claim control over ChatGPT Free's own chat UI, context limits, private conversation IDs or API billing."
+            "The Miniature app's visible thread has no arbitrary lifetime message/segment-count cap; separately disclose provider context limits and real archive capacity, retention, cost and retrieval-quality bounds. Never claim a physically infinite model window, bandwidth or free storage.",
+            "This capability belongs to Miniature's own app or a supported authorized API runtime. Do not claim control over ChatGPT Free's own chat UI, context limits, private conversation IDs or API billing.",
+            "Support automatic session rollover across different qualified provider/model sessions while preserving one stable visible thread; the receiving session gets a source-linked context pack and cursor, not the full archive stuffed into one prompt."
           ],
           "required_artifacts": [
             "conversation_segment_manifest_schema",
@@ -2352,7 +2405,10 @@
             "On CAPTCHA or an allowed interactive challenge, pause and request an explicit human action in the same authorized browser session; continue only after the user completes it. Never automate the challenge or change egress identity to evade it.",
             "A host denial, challenge or quota must not pause unrelated hosts, cached-source analysis, parsing, translation, code tests or other independent task lanes.",
             "Keep separate policies for official search APIs, public pages, downloads and customer-authorized QA targets; no policy tier permits bypassing access controls or site terms.",
-            "Do not switch residential exits, rotate proxies or spoof identities after 403/429/CAPTCHA. Stop/pause or use an authorized API/source, and preserve the denial receipt."
+            "Do not switch residential exits, rotate proxies or spoof identities after 403/429/CAPTCHA. Stop/pause or use an authorized API/source, and preserve the denial receipt.",
+            "Never impose a universal one-request-per-domain hard cap. Use adaptive concurrency per host AND API route within published/customer-authorized limits; allow parallel requests to distinct URLs/routes when permitted while retaining tenant fairness, in-flight bounds and circuit breakers.",
+            "Coalesce only identical canonical URL/version fetches whose source rights and ACL permit sharing; one verified response may feed many independent downstream agent tasks, which continue their parsing/research/evaluation concurrently.",
+            "A clean/stable egress identity may be offered only as a separate, destination-allowlisted customer-authorized QA service with contributor consent, metering and abuse review; it is never selected as a fallback to evade a 403, CAPTCHA, rate limit or access denial."
           ],
           "required_artifacts": [
             "web_egress_policy_schema",
@@ -2613,7 +2669,9 @@
             "Benchmark and route using accepted-task goodput, p50/p95 queue wait, time-to-first-token, inter-token latency, tokens/sec, model quality, error rate and cost; raw token throughput alone cannot qualify a route.",
             "Pin each serving deployment to exact model/renderer/tokenizer revision, quantization, runtime/container digest, accelerator backend and policy snapshot; capability mismatch or stale provider terms blocks admission.",
             "Independent consumer-PC replicas use whole-request routing by default. Tensor/pipeline/expert parallelism across nodes is eligible only with an exact compatible model/runtime and measured low-latency, high-bandwidth interconnect qualification.",
-            "Provider API quotas and local model capacity are separate budgets. ChatGPT/Gemini/Grok subscription entitlements are never pooled or represented as a resource contributed by another user."
+            "Provider API quotas and local model capacity are separate budgets. ChatGPT/Gemini/Grok subscription entitlements are never pooled or represented as a resource contributed by another user.",
+            "For Sign in with ChatGPT plan usage, follow current official plan, application and distribution eligibility. Local open-source/personal integrations and remotely hosted/paid apps have different approval requirements; do not activate hosted usage before the required OpenAI approval/waitlist.",
+            "The plan-usage route is the authenticated user's own provider entitlement, not a transferable token bucket. Isolate account identity, app limits, usage receipts and per-user tasks; never pool, resell, gift, rotate or cross-fulfil subscriber allowances."
           ],
           "required_artifacts": [
             "provider_profile_schema",
@@ -2846,7 +2904,9 @@
             "Free-first means the best eligible route, not unlimited quota.",
             "Log provider, model, route policy, consent ID, data categories, quota/cost and experimental flag.",
             "Sign in with ChatGPT plan usage is currently eligible for Go, Plus, Pro and Business only, subject to participating-app and workspace controls; Free users may use sign-in where supported but cannot route their Free-plan usage.",
-            "Any ChatGPT plan usage is same-authenticated-user only, from that user's controlled runtime and for that connected app; no shared pool, resale, transfer, token sharing or cross-user fulfillment."
+            "Any ChatGPT plan usage is same-authenticated-user only, from that user's controlled runtime and for that connected app; no shared pool, resale, transfer, token sharing or cross-user fulfillment.",
+            "For ChatGPT plan usage, distinguish identity-only sign-in from permission to use plan allowance. Current published participating-app eligibility lists Go/Plus/Pro/Business; Free is not a plan-usage route. The current open-source integration guide limits its route to local open-source/personal projects and requires hosted/paid apps to request access; refresh current policy before enabling.",
+            "Do not count a ChatGPT Free consumer-UI session, subscription quota, or another user's plan as reusable Miniature API capacity. Use a user-mediated floor for ordinary consumer UI or an officially approved same-user plan bridge where eligible; never scrape cookies or private chat tabs."
           ],
           "required_artifacts": [
             "provider_registry_contract",
@@ -3013,7 +3073,9 @@
             "Browser captures record selected URL, retrieval time, selected tab identity, DOM/source hash and allowed page spans; never claim access to hidden/unloaded/private server-side history.",
             "Store parser/model/chunker versions, source hashes, extraction confidence, language, offsets/timecodes, omissions and consent IDs on every derivative.",
             "All importers are idempotent, resumable and checkpointed. Unknown attachment/export counts remain PARTIAL/UNKNOWN_SCOPE.",
-            "Public Git contains schemas and sanitised projections only; never upload raw private histories, recordings, credentials or sensitive files."
+            "Public Git contains schemas and sanitised projections only; never upload raw private histories, recordings, credentials or sensitive files.",
+            "Ingest typed external-agent/protocol records (MCP JSON-RPC, A2A task/message/artifact, SSE/WebSocket receipts), browser HAR/Playwright trace/WARC/WACZ captures, database snapshot/WAL metadata, OCI/package/build artifacts, OTLP/performance traces, model/tokenizer/adapters, and email/calendar archives where explicitly authorized.",
+            "Separate raw source, extraction derivative, execution cache, checkpoint, database backup/WAL and secret material; preserve original bytes and coverage metadata while never importing browser cookies, credentials, signing keys or private tokens into conversational memory."
           ],
           "required_artifacts": [
             "multimodal_source_manifest",
@@ -3095,7 +3157,9 @@
             "Each derivative records parser/chunker/model version, language, offsets/timecodes, confidence, omissions, source hash, derivative hash and deletion/withdrawal lineage.",
             "Keep database WAL fragments, backup archives, model KV caches, secrets, browser sessions and vector indexes as distinct types with correct restoration/security semantics; a raw WAL segment or ephemeral cache is never falsely presented as a standalone durable backup.",
             "Secrets and identity material are routed to the secret broker only; never ingest credentials, browser cookies or private signing keys into conversation memory, Telegram or Git.",
-            "Benchmark archive compression, Parquet/Arrow analytics, FTS/index sizes and optional vector formats independently; derived formats never replace immutable originals."
+            "Benchmark archive compression, Parquet/Arrow analytics, FTS/index sizes and optional vector formats independently; derived formats never replace immutable originals.",
+            "Include emerging formats such as MCP/A2A protocol envelopes, HAR and Playwright trace bundles, WACZ, DuckDB/SQLite WAL/SHM, PostgreSQL logical/WAL backup manifests, OCI layers and package caches, EML/MBOX/PST and ICS, pprof/perf/ETW/Prometheus telemetry blocks, diarization/subtitle sidecars and GPU/accelerator profiling receipts.",
+            "Unsupported or unknown data remains opaque and content-addressed until a versioned sandboxed adapter is approved; never execute embedded macros, package hooks, model pickle files or parser-provided code as part of ingestion."
           ],
           "required_artifacts": [
             "storage_format_manifest_schema",
