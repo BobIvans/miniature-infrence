@@ -494,10 +494,13 @@ def validate_manifest() -> tuple[int, int, int]:
                 f"parallel qualification requires {key}")
 
     defaults = manifest["launch_defaults"]
-    require(defaults["initial_coding_workers_min"] <= defaults["initial_coding_workers_max"],
-            "invalid initial worker range")
-    require(defaults["first_real_overlap_test"] <= defaults["initial_coding_workers_max"],
-            "first overlap test exceeds initial worker capacity")
+    require(defaults["initial_coding_workers_min"] == 1
+            and defaults["initial_coding_workers_max"] == 1
+            and defaults["first_real_overlap_test"] == 2,
+            "MVP must qualify one real worker before the first two-worker overlap test")
+    require(defaults.get("evaluator_count") == 1
+            and defaults.get("evaluator_is_process_not_model") is True,
+            "one independent evaluator process is required, not one mandatory evaluator LLM")
     for key in ("auto_spend", "auto_gpu_provision", "auto_merge",
                 "auto_deploy", "wallet_signing", "transaction_sending"):
         require(defaults.get(key) is False, f"{key} must remain disabled by default")
@@ -882,6 +885,46 @@ def validate_manifest() -> tuple[int, int, int]:
     require("W1-16" in task_by_id["W4-02"].get("dependencies", [])
             and "W4-07" in task_by_id["W4-02"].get("dependencies", []),
             "GPU lifecycle must depend on durable instance-loss recovery and backend qualification")
+
+
+    type2_task = task_by_id.get("W0-07")
+    durable_task = task_by_id.get("W1-16")
+    evaluator_task = task_by_id.get("W2-11")
+    backend_task = task_by_id.get("W4-07")
+    for task_id, task in (("W0-07", type2_task), ("W1-16", durable_task),
+                          ("W2-11", evaluator_task), ("W4-07", backend_task)):
+        require(task is not None, f"required architecture/MVP task missing: {task_id}")
+        require(bool(task.get("paths")) and bool(task.get("acceptance")),
+                f"{task_id} must declare owned paths and measurable acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(task.get(field)), f"{task_id} must declare {field}")
+    require(type2_task.get("owner") == "M1-000"
+            and set(type2_task.get("dependencies", [])) >= {
+                "W0-01", "W0-02", "W0-03", "W0-04", "W0-05", "W0-06"
+            }, "W0-07 must synthesise all source/interface/security audits")
+    require("W1-02" in durable_task.get("dependencies", [])
+            and any("GPU instance" in item and "does not delete" in item
+                    for item in durable_task.get("acceptance", [])),
+            "W1-16 must prove durable state survives GPU instance destruction")
+    require(set(evaluator_task.get("dependencies", [])) >= {"W1-05", "W1-14", "W2-01"}
+            and any("no second LLM" in item.lower()
+                    for item in evaluator_task.get("acceptance", [])),
+            "W2-11 must supply deterministic-first evaluator without a second LLM")
+    require(set(backend_task.get("dependencies", [])) >= {"W0-04", "W0-06", "W4-01"},
+            "W4-07 must qualify vendor backend portability after hardware/security audit")
+    require("W2-11" in task_by_id["W2-06"].get("dependencies", [])
+            and any("no second LLM" in item.lower()
+                    for item in task_by_id["W2-06"].get("acceptance", [])),
+            "swarm MVP must be qualified without a mandatory second LLM")
+    require("W2-11" in task_by_id["W2-07"].get("dependencies", []),
+            "Outcome Factory must use the deterministic-first evaluation plane")
+    require("W2-08" not in task_by_id["W2-05"].get("dependencies", []),
+            "cloud Agent Inspector must not wait for optional local PC pairing")
+    require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
+            "remote browser/device integration must reuse the canonical Miniature Local PC Agent")
+    require("W1-16" in task_by_id["W4-02"].get("dependencies", [])
+            and "W4-07" in task_by_id["W4-02"].get("dependencies", []),
+            "GPU lifecycle must depend on durable off-instance recovery and backend qualification")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
