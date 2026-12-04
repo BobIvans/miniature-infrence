@@ -263,3 +263,14 @@ Control of the user's actual personal Windows desktop is an optional, separately
 The optional Scaling Chrome Extensions adapter may later add extension-specific capture or legacy browser integration, but it does not block the direct PC Agent. Local services, SQLite, local Docker and local model serving are not required dependencies for the hosted Command Center.
 
 The operator UI can open in one tab and use a dark/black default theme with user-configurable colors. Remote shell, browser IDE, GPU and agent control are accessed through authenticated cloud APIs.
+
+
+## 11. Live Command Center Eye and multi-chat evidence relay
+
+The operator-facing Eye is a live projection of the canonical EventStore, host-process evidence and inference-engine/provider usage counters. It displays truthful agent-state counts separately from model-generation and GPU counts; per-agent/per-model input/output tokens, rates, TTFT/TPOT and queue delay; combined output tokens/sec from unique output tokens over one fixed wall interval; and accepted coding goodput next to raw throughput.
+
+The browser receives authenticated snapshots plus SSE cursor replay. GitHub receives only high-signal milestone snapshots, Patch Bundles, evaluator verdicts, material blockers, checkpoint receipts and acknowledged ContextItems via an idempotent least-privilege outbox. Heartbeats and token deltas stay in Miniature.
+
+Parallel assistant chats share immutable ContextItem IDs and claim/acknowledgement receipts, not one merged context window. A chat must explicitly mark PICKED_UP; APPLIED requires an exact commit/PR/evaluation/decision receipt. Exact duplicates are linked; semantic near-duplicates are only review candidates. The optional connected MCP/App adapter is not assumed to exist; manual ReviewBundle copy/paste is the supported first fallback and ChatGPT DOM scraping is prohibited.
+
+The dedicated design, Free-plan budget targets and acceptance tests are in [REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md](REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md). These are architecture contracts until the corresponding runtime tasks are implemented and independently qualified.
