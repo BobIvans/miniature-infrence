@@ -53,9 +53,14 @@
         "enum": [
           "CPU",
           "GPU",
+          "NPU",
           "RAM_RESERVATION",
+          "RAM_BANDWIDTH",
           "DISK_STORAGE",
-          "NETWORK_EGRESS"
+          "STORAGE_IOPS",
+          "NETWORK_INGRESS",
+          "NETWORK_EGRESS",
+          "VIDEO_CODEC"
         ]
       }
     },
