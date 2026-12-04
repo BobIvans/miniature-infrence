@@ -94,6 +94,12 @@ The main interface is a real web application with a compact navigation rail:
 - Repository Map
 - Function Goals
 - Browser / Research
+- Activity & Sources
+- Integrations & Resources
+- Resource Requests
+- Anomaly Investigations
+- Intelligence Data Lab
+- Intelligence Improvement
 - Compute / Inference
 - Memory / Context
 - Traces / Replay
@@ -286,6 +292,10 @@ The first cost-conscious stack is one canonical Postgres/EventStore for metadata
 
 **W6-10** continues to distinguish 1,000+ logical task/agent records from actual OS processes, browsers, model calls, decode streams and physical nodes. The scheduler lazily admits work to authorized capacity; tasks queue with checkpoints when no capacity exists. No fake parallel sessions or automatic paid provisioning.
 
+
+## Resource intelligence and golden-data workflow
+
+The Resource Intelligence and Data Annotation execution contract defines authorized source/activity capture, resource-request lifecycle, non-punitive anomaly investigation, multidimensional labels and six integrated Command Center surfaces. W2-20 owns evidence-driven friction/anomaly investigations; W6-18 owns GoldenExample labels and adjudication; W6-21 integrates the user-facing views. W1-15/W6-16 remain separate consent and data-rights gates. A resource request is never, by itself, proof of abuse, and a gold label never grants training permission.
 
 ## 13. Event-driven shell self-optimization and adaptive access
 

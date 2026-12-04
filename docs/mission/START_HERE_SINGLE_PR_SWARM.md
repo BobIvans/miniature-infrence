@@ -36,6 +36,7 @@ This is the single canonical parent mission for the browser AI Command Center an
 29. [AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md](AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md) — request-to-delivery guard, automatically refreshed next-action pool, Tree-sitter/SCIP exact-SHA graph indexing, hierarchical admission, per-node RAM placement and large-agent scheduling.
 30. [schemas/next_action_candidate.schema.json](../../schemas/next_action_candidate.schema.json) and [schemas/resource_reservation.schema.json](../../schemas/resource_reservation.schema.json) — durable candidate and node-local resource reservation contracts; see W2-12, W2-13 and W2-14 in the manifest.
 31. [delivery_guard.py](../../src/inference_factory/intent_reconciliation/delivery_guard.py), [priority.py](../../src/inference_factory/planning/priority.py) and [ram_allocator.py](../../src/inference_factory/resources/ram_allocator.py) — first tested deterministic function prototypes; they are not yet wired to live services.
+32. [RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md](RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md) — binding contract for authorized source capture, screenshots, resource requests, anomaly investigation, multidimensional GoldenExample labels and the integrated Command Center Resource/Data Lab; W2-20, W6-18 and W6-21 own implementation.
 
 ## Canonical truth and repository ownership
 

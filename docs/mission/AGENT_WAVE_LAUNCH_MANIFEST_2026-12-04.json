@@ -1976,7 +1976,10 @@
             "src/inference_factory/observation/friction",
             "src/inference_factory/optimization_council",
             "tests/optimization_council",
-            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md"
+            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
+            "schemas/resource_anomaly_case.schema.json",
+            "tests/resource_anomaly",
+            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md"
           ],
           "acceptance": [
             "Consume canonical events/telemetry for OOM, CPU/RAM/GPU/HBM/KV pressure, GPU idle, thermal throttling, storage quota/bloat/WAL/backup/restore issues, retrieval misses/context rollover gaps, queue/lease/evaluator/integrator bottlenecks, HTTP 429/403/CAPTCHA, DNS/egress/access failures, unsupported formats, parser crashes, quality regression and cost-per-accepted-task regression.",
@@ -1989,7 +1992,14 @@
             "Reject optimizations that improve raw tokens/sec but regress correctness, source recall, security isolation, data durability, user privacy or accepted goodput.",
             "Proposals and isolated code patches may be created under task leases, but agents cannot raise their own token/worker/network budgets, alter consent, expand capability grants, disable safety controls or change production policies.",
             "Policy, network ceiling, provider, resource spend, retention, privacy or security boundary changes require the existing owner approval and independent M1-008 review; M1-000 remains the only parent-branch integration writer.",
-            "Keep failures, rejected hypotheses, before/after metrics and rollback evidence as append-only learning records; promote reusable changes only through normal W2-07/W6-03 provenance and evaluation gates."
+            "Keep failures, rejected hypotheses, before/after metrics and rollback evidence as append-only learning records; promote reusable changes only through normal W2-07/W6-03 provenance and evaluation gates.",
+            "Create an idempotent ResourceAnomalyCase for material friction events and repeated or contradictory extension requests, linked to the original budget-extension request, ResourceFrictionEvent, measured usage, resource-pool snapshot, TaskSpec/checkpoint and final task/evaluation receipts.",
+            "Support OPEN, TRIAGED, INVESTIGATING, NEEDS_HUMAN_REVIEW and RESOLVED workflow states plus terminal evidence classifications EXPECTED_COMPLEXITY, CAPACITY_SHORTFALL, PROVIDER_LIMITATION, CONFIGURATION_ERROR, USAGE_MISMATCH, FALSE_POSITIVE, CONFIRMED_POLICY_VIOLATION, UNKNOWN and QUARANTINED.",
+            "Treat resource requests as neutral evidence, not proof of abuse: repeated requests, large consumption, task novelty or user characteristics alone cannot create a confirmed policy-violation finding or punitive action.",
+            "Require evidence of the exact applicable policy and independent M1-008 adjudication before consequential security classification or user-impacting restriction; preserve false positives, uncertainty, dissent and audit history.",
+            "Join requested, measured, allocated, consumed and released resource vectors with task complexity, provider quota, node health, queue state, consent/offer and accepted-task outcome; preserve UNKNOWN when counters or sensors are absent.",
+            "Test duplicate requests/events, stale sensor data, missing counters, legitimate complex workloads, provider quotas, capacity shortfall, false-positive correction, review/withdrawal and tenant isolation.",
+            "Run deterministic anomaly rules continuously and invoke model-assisted investigation only for material cases or explicit review; do not poll every worker with an LLM."
           ],
           "required_artifacts": [
             "resource_friction_event_schema",
@@ -3803,7 +3813,10 @@
             "schemas/golden_example.schema.json",
             "schemas/dataset_release_receipt.schema.json",
             "tests/data_golden",
-            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
+            "schemas/intelligence_label_taxonomy.schema.json",
+            "tests/data_golden/label_taxonomy",
+            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md"
           ],
           "acceptance": [
             "Separate evidence-quality state from purpose/use eligibility; a GOLD_ADJUDICATED label never implies TRAINING_APPROVED.",
@@ -3815,7 +3828,13 @@
             "Measure incremental held-out task quality per accepted example, retrieval/source recall, evaluator reproducibility, contamination, cost and withdrawal propagation; do not optimise dataset size or token count.",
             "Withdrawal, deletion or a changed licence propagates to derived chunks, embeddings, caches, dataset releases and future experiments; disclose checkpoint unlearning limitations and require approved exclusion/rebuild where needed.",
             "Promote a dataset only with complete provenance, rights, sensitivity screening, exact harness/split, independent evaluation and a versioned DecisionReceipt.",
-            "A gold label is an evidence-quality adjudication only; it does not grant training permission or override the separate rights and purpose eligibility gate."
+            "A gold label is an evidence-quality adjudication only; it does not grant training permission or override the separate rights and purpose eligibility gate.",
+            "Implement a versioned machine-readable multi-axis label taxonomy for task/intent, agent/tool quality, resource demand/allocation, failure/recovery, outcome/user feedback and evidence/dataset quality; examples and allowed values are specified in the Resource Intelligence execution contract.",
+            "Every annotation records taxonomy version, dimension/value, evidence/source refs, annotation method, confidence or UNKNOWN, annotator, timestamp, reviewer/adjudication and superseded-label lineage.",
+            "GoldenExample joins task/run/attempt, authorized observations, screenshots/traces where permitted, resource request/anomaly case, measured allocation/consumption, artifacts, tests and independent evaluation receipts without embedding hidden reasoning or secrets.",
+            "Measure label agreement, disagreement, correction rate, adjudication coverage, evidence completeness and incremental held-out task-quality gain; preserve negative examples and corrected hypotheses.",
+            "Keep resource anomaly classifications non-punitive and independent from training eligibility; a false-positive or unadjudicated anomaly cannot become a negative user-training label.",
+            "Maintain source/user/repository/time/provider held-out splits and contamination checks; preserve original language and distinct source occurrences."
           ],
           "interfaces": [
             "golden-example.v1",
@@ -3951,6 +3970,65 @@
             "No real-user cross-library index during qualification",
             "No partner pilot before independent approval",
             "No self-certification by implementation agents"
+          ]
+        },
+        {
+          "id": "W6-21",
+          "owner": "M1-005",
+          "scope": "Integrate the authenticated Resource and Intelligence Command Center surfaces over canonical activity/source, integration, usage, resource-admission, anomaly-investigation, consent/provenance and Golden Data services. Deliver Activity & Sources, Integrations & Resources, Resource Requests, Anomaly Investigations, Intelligence Data Lab and Intelligence Improvement views in the existing browser Command Center.",
+          "paths": [
+            "web/resource_center",
+            "web/activity_sources",
+            "web/anomaly_investigations",
+            "web/intelligence_data_lab",
+            "web/intelligence_improvement",
+            "tests/web/resource_intelligence",
+            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-04",
+            "W1-11",
+            "W1-15",
+            "W1-17",
+            "W2-20",
+            "W6-16",
+            "W6-18"
+          ],
+          "acceptance": [
+            "Render the six required surfaces from canonical Mission API/EventStore and existing owner services; do not create a second source Library, scheduler, resource ledger, consent registry or training-eligibility service.",
+            "Activity & Sources shows authorized connectors, source cursors, new events, coverage gaps, artifact metadata/previews, screenshots/traces and replay with exact provenance and ACL checks.",
+            "Integrations & Resources shows connected providers/apps/repos/MCP endpoints/devices, granted scopes, health, last sync, quotas, node-local capacities, consent/offer state and revoke controls.",
+            "Resource Requests shows requested, consumed and remaining budgets, requested-versus-available resource vectors, evidence, decision history, alternatives, checkpoint and resume state.",
+            "Anomaly Investigations shows case lifecycle, trigger events, baseline/measurements, competing hypotheses, confidence, evidence, false-positive handling, reviewer and final adjudication; no risk score alone authorizes punitive action.",
+            "Intelligence Data Lab supports candidate review, multidimensional labels, evidence browser, disagreement, adjudication, source rights/consent status, holdout assignment and dataset release lineage.",
+            "Intelligence Improvement compares frozen baseline and candidate experiment results using held-out quality, accepted goodput, resource efficiency, cost and promotion/rejection receipts.",
+            "Relevant screenshots/traces are linked to authorized source/session/task events and stored as private artifacts; capture state is visible and pause/stop/revoke are available where capture is active.",
+            "All screens enforce tenant ACL and role capabilities. Read-only observers cannot approve requests, modify budgets, grant access, alter eligibility, launch work or invoke STOP.",
+            "Every surface distinguishes PLANNED, IMPLEMENTED, VERIFIED, STALE, UNKNOWN and BLOCKED; mock/fixture data is never displayed as live runtime evidence.",
+            "Test reconnect/cursor replay, tenant isolation, revoked grants, partial source coverage, no sensor counters, stale measurements, anomaly false positives, training-ineligible GoldenExamples and accessible UI flows."
+          ],
+          "required_artifacts": [
+            "resource_intelligence_navigation_and_screen_map",
+            "activity_source_registry_ui_receipt",
+            "resource_request_investigation_ui_receipt",
+            "anomaly_case_adjudication_ui_receipt",
+            "golden_data_annotation_ui_receipt",
+            "intelligence_improvement_dashboard_receipt",
+            "tenant_acl_and_revocation_e2e_receipt"
+          ],
+          "interfaces": [
+            "resource-intelligence-ui.v1",
+            "resource-anomaly-case.v1",
+            "golden-data-review-ui.v1"
+          ],
+          "budget_profile": "STANDARD_BOUNDED",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden screen/audio/video capture or arbitrary keystroke collection",
+            "No automatic training or dataset promotion",
+            "No anomaly finding based only on a resource request or user characteristics",
+            "No self-approval, self-escalation, automatic spend or production policy changes",
+            "No duplicate EventStore, Library, scheduler, consent or resource authority"
           ]
         }
       ]
