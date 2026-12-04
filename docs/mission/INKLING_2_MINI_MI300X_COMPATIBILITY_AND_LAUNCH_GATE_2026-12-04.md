@@ -166,7 +166,7 @@ Therefore every TaskSpec must require finite `agent-loop-policy.v1` limits:
 - retries only for idempotent tools with stable idempotency keys;
 - independent process supervisor and cancellation propagation.
 
-Initial pilot defaults for simple read/write coding tasks:
+Initial SMOKE qualification defaults for simple read/write coding tasks (not universal ceilings for complex work):
 
 | Limit | Initial value |
 |---|---:|
@@ -181,7 +181,7 @@ Initial pilot defaults for simple read/write coding tasks:
 | Repeated identical action limit | 2 |
 | No-progress window | 2 completed steps |
 
-These are initial pilot ceilings, not universal task limits. Each TaskSpec may set smaller limits; larger limits require a new approved TaskSpec and budget. A model cannot raise its own limits.
+These are initial SMOKE-profile values, not universal task limits. The mission manifest defines QUICK, SMOKE, BALANCED, DEEP and EXPERIMENTAL profiles. Complex or unfamiliar tasks may use DEEP/EXPERIMENTAL with finite, approved budgets. Each TaskSpec selects the task-appropriate profile; the worker cannot raise its own limits.
 
 A progress event must be evidenced by a changed relevant patch/source hash, newly passing test, resolved dependency, accepted artifact or explicit state transition. Repeating the same action and receiving the same result does not count as progress. Reads may be cached/deduplicated; repeated non-idempotent actions are denied.
 
@@ -223,3 +223,12 @@ No 30M/100M/300M/500M tokens/hour or agents/hour target is PASS without a sustai
 - The fixed three-pass model architecture is preserved.
 - W2-09 prevents unbounded outer agent/tool loops and records why it stopped.
 - Every run has reproducible quality, cost, cancellation and teardown evidence.
+
+
+## 5A. Task-aware profiles and user-approved extension
+
+The 8-step pilot is a smoke-test envelope, not a reason to abort an unfamiliar architecture, multi-repository investigation or long-horizon task. Use the profile selected in the immutable TaskSpec: QUICK for short bounded operations; SMOKE for first-run correctness; BALANCED for ordinary multi-step implementation; DEEP for unfamiliar requirements, cross-module reasoning and complex research; EXPERIMENTAL for isolated new-model/tool evaluations.
+
+Every profile remains finite across steps, model/tool calls, retries, total tokens, wall time, cost, children and recursion. No-progress windows scale with the task profile and source/patch/checkpoint/test state. Read-only exploration does not count as stagnation solely because the source tree did not change; repeated identical destructive actions and unchanged patches remain strong stop signals.
+
+When limits are insufficient, checkpoint and request a user-approved extension. Approval creates a new immutable TaskSpec/budget revision and a linked new attempt/run. Workers cannot self-escalate or silently switch model/profile. STOP and revocation remain immediate.
