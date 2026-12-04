@@ -1,49 +1,42 @@
 # START HERE — Single-PR Command Center Mission
 
-This is the single canonical parent PR for the browser AI Command Center build campaign.
+This is the single canonical parent mission for the browser AI Command Center and coordinated coding-agent build.
 
 ## Read order
 
-1. `COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md` — product mission and architecture.
-2. `MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md` — text trigger, concurrency, PR integration and runtime acceptance.
-3. `AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json` — machine-readable task DAG and priorities.
-4. `FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md` — what to build first and how to measure it.
-5. `USER_INTENT_LEDGER_2026-12-04.md` and `AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md` — source/idea/decision identities and retrieval rules.
-6. `MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md` — retrieval quality and token efficiency qualification.
-7. `INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md` and `INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md` — scheduling, models, GPU lifecycle and throughput.
-8. `ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md` — verified code gaps in PR #87/#89, lease/fencing/budget findings and the P0 implementation sequence.
-8. `PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md` — current PR topology, three-repository ownership, hosted web runtime, AMD/NVIDIA and Supabase boundaries.
-9. `COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md` — source-to-result graph, explainable priorities and ReviewBundle for ChatGPT/other authorised reviewers.
-10. `MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md` — Mem0/Zep reference points and the fixed same-corpus project benchmark.
-11. `SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md` — copy/paste coordinator prompt for Antigravity/Codex or another host with real subagent support.
-12. `CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md` and `PARALLEL_LAUNCH_PLAN_2026-12-04.md` — full implementation components and engineering workstreams.
+1. [COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md](COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md) — product mission and component ownership.
+2. [MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md](MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md) — trigger, idempotency, task claims, worktree isolation, Patch Bundles and integration rules.
+3. [AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json](AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json) — machine-readable task DAG, roles, wave ordering and acceptance.
+4. [ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md](ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md) — code-level audit of PR #87/#89 and the P0 implementation sequence.
+5. [AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md](AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md) — authoritative claims, leases, fencing, separate worktrees and restart recovery.
+6. [FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md](FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md) and [COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md](COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md) — priorities, source-to-result graph and ReviewBundle.
+7. [USER_INTENT_LEDGER_2026-12-04.md](USER_INTENT_LEDGER_2026-12-04.md), [AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md](AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md) and [MASTER_PROJECT_MEMORY_AND_SOURCE_COVERAGE_2026-12-04.md](MASTER_PROJECT_MEMORY_AND_SOURCE_COVERAGE_2026-12-04.md) — source identities and memory ownership.
+8. [MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md](MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md) and [MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md](MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md) — hybrid retrieval and same-corpus evaluation.
+9. [CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md](CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md) — format-aware chunk hierarchy, idempotent jobs and incremental indexes.
+10. [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md) and [INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md](INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md) — task/model scheduling and GPU lifecycle.
+11. [PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md](PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md) — repository ownership, hosted web runtime, AMD/NVIDIA, Supabase and local connector boundaries.
+12. [CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md](CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md) and [PARALLEL_LAUNCH_PLAN_2026-12-04.md](PARALLEL_LAUNCH_PLAN_2026-12-04.md) — full implementation components and dependencies.
+13. [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) — copy-ready English coordinator prompt.
+14. [schemas/decision_receipt.schema.json](../../schemas/decision_receipt.schema.json) and [scripts/mission/validate_mission.py](../../scripts/mission/validate_mission.py) — portable decision receipt and static mission-contract validator.
+15. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
 
-## Canonical truth
+## Canonical truth and repository ownership
 
-- This PR is the one mission entrypoint in Miniature.
-- Studious remains the canonical source owner for RepoIntel and Web3/flashloan domain evidence.
-- SCE remains the optional browser/desktop connector owner; no local component is required for cloud mode.
-- Miniature owns mission/task/run state, agent orchestration, remote workspaces, tool registry, inference, evaluator and Control Center UI.
-- Closed specification PRs #90–#93 are historical source references; their useful requirements are consolidated here. PR #92 and #93 branches remain preserved for inspection.
-- Open code-bearing PRs #87 and #89 remain selective source candidates for W0 audit; their code is not merged into main or automatically accepted.
-- One PR does not span repositories. External repository code changes require a separate repository integration/PR, tracked from this parent mission.
+- Miniature owns mission/task/run state, agent orchestration, leases, workspaces, model admission, evaluator and hosted Control Center.
+- Studious Pancake owns RepoIntel and Web3/flashloan domain evidence.
+- Scaling Chrome Extensions owns its existing browser extension, local Windows/Desktop connector and local source Library.
+- Cross-repository work must land in the canonical owner repository and be linked here by exact commit/PR/evaluation receipts.
+- Open or closed historical PRs are source references, not proof of merged/runtime-qualified capabilities.
+- Do not create a second scheduler, task ledger, Library, function registry or RepoIntel graph.
 
 ## Trigger
 
-**Available now:** copy `SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md` into the coordinator session of Antigravity/Codex or another coding-agent host that already has repository access and can spawn independent subagents. The first instruction is W0 read-only audit. The host must report if true subagents/worktrees are unavailable; never simulate parallel workers.
+**Available now:** copy the contents of [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) into a coordinator session in Antigravity/Codex or another host with repository access and genuine subagent/worktree support. Begin with W0 read-only audit. If the host cannot spawn independent subagents, report this and perform the audit sequentially. Never fabricate parallel sessions.
 
-**Not deployed yet:** `/swarm plan|launch|status|pause|resume|stop` via GitHub comment. These commands become executable only after the authenticated Cloud Mission API, signed GitHub App `issue_comment` webhook, durable scheduler and worker/provider environment are deployed. A plain GitHub comment or this ChatGPT conversation tab does not launch agents.
+**Not deployed yet:** /swarm plan, launch, status, pause, resume and stop via GitHub comments. These become executable only after a signed GitHub App webhook, authenticated Cloud Mission API, durable command/task state, scheduler and workers are implemented and deployed. A plain GitHub comment or this ChatGPT tab does not launch agents.
 
 ## First useful tab
 
-The separate hosted web app becomes useful when it shows authenticated mission state, at least one real cloud worker, task events, a clickable agent inspector, a selected repository/function task, patch/evaluator evidence, a real STOP and restart recovery. Two overlapping isolated workers are the first parallelism qualification. GPU benchmarks, full archives, voice/video and Web3 live actions are later capability expansions, not prerequisites for the first useful tab.
+The separate hosted web app becomes useful when it shows authenticated mission state, at least one real cloud worker, task events, a clickable agent inspector, a selected repository/function task, patch/evaluator evidence, a real STOP and restart recovery. Two overlapping isolated workers are the first parallelism qualification. GPU benchmarks, full archives, voice/video and Web3 actions are later capability expansions, not prerequisites for the first useful tab.
 
-This PR is a mission/dispatch specification. It does not turn the current ChatGPT conversation tab into the deployed product and does not by itself deploy the hosted UI, webhook, workers or GPU runtime. The existing local Krypton page on `127.0.0.1:8765` remains a separate read-only prototype until the code branch is integrated and real event/worker APIs are qualified.
-
-9. `AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md` — authoritative task claims, leases, fencing, separate worktrees and restart recovery.
-10. `CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md` — source-aware chunk tree, multiple retrieval indexes, incremental processing and benchmark policy.
-11. `scripts/mission/validate_mission.py` — dependency-free contract lint used by GitHub Actions.
-
-12. `schemas/decision_receipt.schema.json` — portable, evidence-linked decision record; `validate_mission.py` checks the required fields and rejects untyped hidden-reasoning fields.
-
-13. `VALIDATION_RECEIPT_2026-12-04.md` — current successful GitHub Actions mission-contract lint receipt and its explicit runtime limitations.
+This PR is a mission/dispatch specification. It does not itself deploy the hosted UI, webhook, workers or GPU runtime. The current local Krypton page at 127.0.0.1:8765 remains a separate local prototype until its real event/worker APIs and security boundaries are qualified.
