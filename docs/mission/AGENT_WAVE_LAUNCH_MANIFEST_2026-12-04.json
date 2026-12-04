@@ -6051,7 +6051,7 @@
     },
     {
       "id": "CONTRIBUTOR_ECONOMICS_AND_SAAS_GROWTH",
-      "mode": "RESEARCH_FIRST_THEN_DEPENDENCY_GATED",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
       "tasks": [
         "W6-05",
         "W6-07",
