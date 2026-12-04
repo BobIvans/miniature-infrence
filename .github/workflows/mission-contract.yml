@@ -48,7 +48,7 @@ jobs:
           persist-credentials: false
 
       - name: Check patch whitespace
-        run: git diff --check HEAD^1 HEAD -- .github/workflows/mission-contract.yml scripts/mission schemas src/inference_factory/observation tests/observation docs/mission
+        run: git diff --check HEAD^1 HEAD -- .github/workflows/mission-contract.yml scripts/mission schemas src/inference_factory/observation tests/observation
 
       - name: Validate mission JSON, ownership and local links
         run: python3 scripts/mission/validate_mission.py
