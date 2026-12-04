@@ -70,7 +70,9 @@ Execute the direct Local PC Agent and bounded-loop tasks:
 - W2-09: enforce `agent-loop-policy.v1` in every TaskSpec. Bound agent steps, model calls, tool calls, retries, child tasks, recursion depth, tokens per generation, model/tool deadlines and total wall time. Detect repeated action signatures/no-progress/checkpoint hashes, pause or fail with a recorded reason, checkpoint, cancel in-flight calls and enforce idempotent-only retries. Default recursive child spawning is disabled.
 - Do not disable Inkling 2 Mini's fixed internal three-pass model computation. It is not the same as an outer agent/tool loop.
 
-For W0-07/W4-03/W4-04 use the exact model compatibility gate before launch:
+For W4-05/W4-03/W4-04 use the exact model compatibility gate before launch:
+- W4-05 is a no-spend, metadata/source-only audit. It must resolve the public vLLM fork repository and full commit for prefix `391877c0f3`, immutable model revision and each file/LFS SHA-256, conversion manifest/shard fingerprints, runtime/container digest, lockfiles/SBOM and license. Do not fetch/download the 29GB weights, execute candidate code, build containers or provision hardware. If any source pin is missing, record `BLOCKED_UNTRACEABLE_SOURCE` or the precise blocker and stop.
+- W4-05 gates W4-02, W4-03 and W4-04. Do not bypass its audit verdict even if a third-party model card claims it ran on MI300X.
 - Requested upstream checkpoint: `thinkingmachines/Inkling-2-Mini`, approximately 20GB, 26.4B total parameters, 3.4B active parameters on a single pass and a fixed three-pass core (5.4B effective active parameters per generated token).
 - Keep stock upstream vLLM ROCm on MI300X/gfx942 BLOCKED and unqualified SGLang-on-MI300X blocked.
 - W0-07 performs a no-spend source audit of the published Seekr row-FP8 conversion `seekr-org/Inkling-2-Mini-FP8-ROCm`. Resolve the full 40-character vLLM source commit behind published prefix `391877c0f3`, immutable checkpoint revision and all file hashes; inspect conversion manifest and kernel loader. If any pin is unresolved, report it and keep candidate EXPERIMENTAL.
