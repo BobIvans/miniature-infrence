@@ -6,9 +6,9 @@
 
 ## 1. Product decision
 
-The Command Center must remain useful when every optional contribution is OFF. One Contributor Settings screen may present a unified agreement and explain the whole platform, but every purpose below requires its own versioned, affirmative and revocable consent receipt. A single bundled acceptance must not silently authorize every use.
+The Command Center must remain useful when every optional contribution is OFF. Use one readable Platform User Agreement and one primary participation screen. The coherent Shared Compute Participation package may use one primary ACCEPT_AND_ENABLE action for the combined purpose of contributing idle device capacity to approved platform workloads; CPU, GPU, NPU, host RAM, RAM bandwidth and local storage do not need separate pop-up consent dialogs when they are part of the same declared package. The package receipt still records the included resource vector, device, limits, policy version and withdrawal state. Separate legal-purpose records remain necessary where processing has genuinely distinct purposes or legal bases (for example model-training contributions, optional screen/audio/video capture and future paid residential egress). A simple UI does not justify vague bundled consent. A single bundled acceptance must not silently authorize every use.
 
-Separate purposes: experimental model/provider inference; use of user text/code/media to train or fine-tune future models; evaluation/benchmark dataset contribution; product research; CPU compute; GPU compute; local RAM reservation; storage; residential network egress; selected screen/microphone/camera capture; and cross-user sharing/publication.
+Group the physical capacity contribution into one coherent Shared Compute Participation purpose when the same declared workload/service uses CPU, GPU, NPU, RAM, RAM bandwidth, local cache/storage and first-party artifact-transfer bandwidth together. Record the resource vector and owner limits inside one package grant rather than forcing one dialog per component. Keep model-training, optional media capture, external provider policy, cross-user publication and future paid residential-egress purposes explicitly described and mapped to their actual legal basis.
 
 Refusing or withdrawing one optional purpose must not disable the core app or unrelated purposes. Experimental inference consent is not model-training consent. GPU contribution is not permission to use a residential IP. A provider's own data policy is not replaced by our consent UI.
 
@@ -171,3 +171,16 @@ Official sources:
 - OpenAI Sign in with ChatGPT Terms, effective 2026-11-04: https://openai.com/policies/sign-in-with-chatgpt-terms/revisions/2026-11-04/
 
 This provider route is optional. A user who is on ChatGPT Free can still use the app's own qualified local model, other eligible official provider APIs or their own user-mediated ChatGPT tab, subject to each source's policies.
+
+
+## Unified agreement UX clarification (2026-12-04)
+
+The product UX is intentionally simple: one Platform User Agreement, one Shared Compute Participation package and one primary acceptance action. A user should not be forced through repeated dialogs for CPU, GPU, RAM, NPU, SSD and first-party transfer bandwidth when these are components of one shared-compute purpose. The package grant stores its full resource vector, limits, policy revision, device and withdrawal state.
+
+This does not turn one generic click into consent for every unrelated data-processing purpose. The legal basis for core service processing and the basis for using user text/code to train models, recording optional screen/audio/video or publishing content to other users must be mapped accurately. Where consent is relied upon for distinct purposes, it must be specific and informed. A single page and one primary click can still carry transparent purpose records without many intrusive pop-ups.
+
+## Residential egress product clarification
+
+The intended future product is paid, on-demand access through a contributor's residential network exit, not sale or transfer of the IP address as property. It is not enabled for ordinary swarm traffic and is not enabled now. Only an authenticated buyer explicitly requesting a qualifying residential-egress session may trigger matching against a contributor who has accepted the relevant future offer.
+
+Before enabling a paid session, define IP reputation/health checks, rate and destination policy, authenticated customer/use class, abuse complaints, quarantine/cooldown, metering, contributor compensation and dispute handling. IP reputation can change and cannot be guaranteed as permanently clean. Assess Latvian/EU legal classification and each contributor ISP contract against actual technical operation. Dormant design work does not activate residential egress; existing compute and Tab work proceed without it.
