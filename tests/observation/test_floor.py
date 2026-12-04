@@ -42,6 +42,25 @@ class AgentFloorTests(unittest.TestCase):
         self.assertEqual(card.run_id, "run-1")
         self.assertEqual(card.owned_paths, ("src/a.py",))
 
+
+    def test_existing_scheduler_running_transition_is_unconfirmed(self):
+        rows = [
+            event(1, "swarm_task_dispatched", actor="coordinator", payload={
+                "run_id": "run-legacy", "worker_id": "worker-a", "owned_paths": ["src/a.py"]
+            }),
+            event(2, "task_leased", actor="worker-a", payload={
+                "worker_id": "worker-a", "fencing_token": 1
+            }),
+            event(3, "task_status", actor="worker-a", payload={
+                "from_status": "LEASED", "to_status": "RUNNING", "reason": "worker_started"
+            }),
+        ]
+        card = build_floor_snapshot(rows, now_unix=104).agents[0]
+        self.assertEqual(card.run_id, "run-legacy")
+        self.assertEqual(card.state, "STARTED_UNCONFIRMED")
+        self.assertFalse(card.live_confirmed)
+        self.assertIn("TASK_STATUS_RUNNING", card.evidence_status)
+
     def test_live_requires_fresh_heartbeat_and_host_process_evidence(self):
         rows = [
             event(1, "agent.session.started", payload={
