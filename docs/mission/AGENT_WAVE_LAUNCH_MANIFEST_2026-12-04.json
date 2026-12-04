@@ -3814,7 +3814,8 @@
             "Support independent label review, disagreement/adjudication, counterexamples, verified failure cases, human corrections and reproducible expected outcomes.",
             "Measure incremental held-out task quality per accepted example, retrieval/source recall, evaluator reproducibility, contamination, cost and withdrawal propagation; do not optimise dataset size or token count.",
             "Withdrawal, deletion or a changed licence propagates to derived chunks, embeddings, caches, dataset releases and future experiments; disclose checkpoint unlearning limitations and require approved exclusion/rebuild where needed.",
-            "Promote a dataset only with complete provenance, rights, sensitivity screening, exact harness/split, independent evaluation and a versioned DecisionReceipt."
+            "Promote a dataset only with complete provenance, rights, sensitivity screening, exact harness/split, independent evaluation and a versioned DecisionReceipt.",
+            "A gold label is an evidence-quality adjudication only; it does not grant training permission or override the separate rights and purpose eligibility gate."
           ],
           "interfaces": [
             "golden-example.v1",
