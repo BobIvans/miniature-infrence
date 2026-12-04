@@ -24,6 +24,10 @@ ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH = ROOT / "schemas" / "assistant_context_item.
 ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH = ROOT / "schemas" / "assistant_context_claim_receipt.schema.json"
 CONVERSATION_SEGMENT_SCHEMA_PATH = ROOT / "schemas" / "conversation_segment_manifest.schema.json"
 WEB_EGRESS_POLICY_SCHEMA_PATH = ROOT / "schemas" / "web_egress_policy.schema.json"
+RESOURCE_FRICTION_EVENT_SCHEMA_PATH = ROOT / "schemas" / "resource_friction_event.schema.json"
+OPTIMIZATION_PROPOSAL_SCHEMA_PATH = ROOT / "schemas" / "optimization_proposal.schema.json"
+STORAGE_FORMAT_MANIFEST_SCHEMA_PATH = ROOT / "schemas" / "storage_format_manifest.schema.json"
+TELEGRAM_MIRROR_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "telegram_mirror_receipt.schema.json"
 LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request.schema.json"
 LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
 LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request_v2.schema.json"
@@ -70,6 +74,7 @@ REQUIRED_DOCS = [
     "AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md",
     "REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md",
     "LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md",
+    "RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -1164,6 +1169,45 @@ def validate_manifest() -> tuple[int, int, int]:
             and "schemas/web_egress_policy.schema.json" in egress_task.get("paths", []),
             "continuity and egress tasks must own their strict policy schemas")
 
+
+    optimization_task = task_by_id.get("W2-20")
+    telegram_task = task_by_id.get("W3-08")
+    format_task = task_by_id.get("W5-04")
+    residential_gate_task = task_by_id.get("W6-16")
+    for task_id, task in (("W2-20", optimization_task), ("W3-08", telegram_task),
+                          ("W5-04", format_task), ("W6-16", residential_gate_task)):
+        require(task is not None, f"required self-optimization/Telegram/format/egress gate task missing: {task_id}")
+        require(bool(task.get("paths")) and bool(task.get("acceptance")),
+                f"{task_id} must declare owned paths and measurable acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(task.get(field)), f"{task_id} must declare {field}")
+    require(set(optimization_task.get("dependencies", [])) >= {"W1-09", "W1-13", "W1-17", "W2-12", "W2-14", "W2-15"}
+            and "M1-009" in role_ids,
+            "W2-20 self-optimization must reuse canonical telemetry/admission and the Swarm Observer role")
+    require(any("one-variable" in item.lower() for item in optimization_task.get("acceptance", []))
+            and any("cannot raise their own" in item.lower() for item in optimization_task.get("acceptance", []))
+            and any("independent m1-008" in item.lower() for item in optimization_task.get("acceptance", [])),
+            "W2-20 must require matched experiments, independent evaluation and no self-raised authority")
+    require(set(telegram_task.get("dependencies", [])) >= {"W1-02", "W1-15", "W2-19", "W3-03"}
+            and "schemas/telegram_mirror_receipt.schema.json" in telegram_task.get("paths", []),
+            "W3-08 Telegram mirror must use canonical storage, consent, continuous thread and integration registry")
+    require(any("secondary" in item.lower() and "canonical" in item.lower()
+                for item in telegram_task.get("acceptance", []))
+            and any("unlimited free storage" in item.lower() for item in telegram_task.get("acceptance", [])),
+            "W3-08 must keep Telegram secondary and reject unlimited-free-storage claims")
+    require(set(format_task.get("dependencies", [])) >= {"W1-02", "W1-15", "W5-02"}
+            and "schemas/storage_format_manifest.schema.json" in format_task.get("paths", []),
+            "W5-04 format registry must build on canonical ingestion/storage/consent")
+    require(any("opaque_preserved" in item.lower() for item in format_task.get("acceptance", []))
+            and any("signature/magic" in item.lower() for item in format_task.get("acceptance", [])),
+            "W5-04 must preserve unknown formats and detect by content, not extension alone")
+    require(set(residential_gate_task.get("dependencies", [])) >= {"W1-15", "W6-12", "W6-15"}
+            and residential_gate_task.get("owner") == "M1-008",
+            "W6-16 must independently gate residential egress marketplace activation")
+    require(any("never trigger automatic route switching" in item.lower()
+                for item in residential_gate_task.get("acceptance", [])),
+            "W6-16 must prevent egress switching to bypass access denial")
+
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
         decision_schema = json.loads(DECISION_SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -1261,6 +1305,26 @@ def validate_manifest() -> tuple[int, int, int]:
             "on_http_429", "on_http_403_or_captcha", "proxy_rotation_to_bypass_blocks",
             "rpc_is_separate_pool", "created_at",
         }),
+
+        (RESOURCE_FRICTION_EVENT_SCHEMA_PATH, "ResourceFrictionEvent", {
+            "schema_version", "event_id", "mission_id", "occurred_at", "friction_type",
+            "severity", "source_refs", "subject", "observed", "policy_context", "dedupe_key",
+        }),
+        (OPTIMIZATION_PROPOSAL_SCHEMA_PATH, "OptimizationProposal", {
+            "schema_version", "proposal_id", "mission_id", "created_at", "trigger_event_ids",
+            "problem_statement", "hypothesis", "target_subsystem", "baseline", "experiment",
+            "expected_gain", "risk", "budget", "rollback", "ownership", "approval_state",
+        }),
+        (STORAGE_FORMAT_MANIFEST_SCHEMA_PATH, "StorageFormatManifest", {
+            "schema_version", "artifact_id", "tenant_id", "source_sha256", "byte_length",
+            "detected_mime", "format_family", "detection_method", "ingested_at", "storage_ref",
+            "classification", "parser_state", "provenance", "consent", "retention", "derivatives",
+        }),
+        (TELEGRAM_MIRROR_RECEIPT_SCHEMA_PATH, "TelegramMirrorReceipt", {
+            "schema_version", "receipt_id", "tenant_id", "conversation_thread_id", "context_item_ids",
+            "canonical_artifact_refs", "telegram_chat_id_hash", "telegram_message_ids", "mirror_state",
+            "encrypted_before_upload", "occurred_at", "canonical_remains_authoritative",
+        }),
         (AGENT_OBSERVABILITY_SCHEMA_PATH, "AgentObservabilitySnapshot", {
             "schema_version", "snapshot_id", "mission_id", "generated_at", "window_seconds",
             "event_cursor", "freshness", "agent_counts", "aggregate", "per_agent", "provenance",
@@ -1320,6 +1384,44 @@ def validate_manifest() -> tuple[int, int, int]:
             and web_properties.get("contributor_residential_egress", {}).get("const") is False
             and web_properties.get("proxy_rotation_to_bypass_blocks", {}).get("const") is False,
             "web egress policy schema must forbid residential default egress and proxy bypass")
+
+
+    adaptive_egress = web_properties.get("adaptive_control", {})
+    adaptive_props = adaptive_egress.get("properties", {})
+    require(adaptive_props.get("mode", {}).get("const") == "ADAPTIVE_PER_HOST_AND_ROUTE"
+            and adaptive_props.get("authorization_required_to_raise_ceiling", {}).get("const") is True
+            and adaptive_props.get("decrease_on_429", {}).get("const") is True
+            and adaptive_props.get("honor_retry_after", {}).get("const") is True,
+            "web egress schema must implement adaptive per-host budgets within authorized ceilings")
+    human_challenge = web_properties.get("human_challenge", {}).get("properties", {})
+    require(human_challenge.get("captcha_action", {}).get("const") ==
+            "PAUSE_AND_REQUEST_USER_IN_SAME_AUTHORIZED_SESSION"
+            and human_challenge.get("automated_bypass_allowed", {}).get("const") is False
+            and human_challenge.get("switch_egress_after_challenge_denial", {}).get("const") is False,
+            "CAPTCHA must be a same-session human checkpoint, never an automated or IP-switch bypass")
+    require(web_properties.get("residential_egress_use", {}).get("const") ==
+            "DISABLED_EXCEPT_SEPARATE_APPROVED_CUSTOMER_AUTHORIZED_TEST_SESSION",
+            "residential egress must be separate approved customer-authorized testing only")
+
+    manifest_egress = manifest["durability_policy"].get("web_egress", {})
+    adaptive_manifest = manifest_egress.get("adaptive_policy", {})
+    require(adaptive_manifest.get("mode") == "ADAPTIVE_PER_HOST_AND_ROUTE"
+            and adaptive_manifest.get("proxy_rotation_after_access_denial") is False
+            and adaptive_manifest.get("other_hosts_continue_independently") is True
+            and manifest_egress.get("max_concurrency_per_host_is_not_universal_one") is True,
+            "manifest must reject a universal one-request cap and require adaptive, isolated host budgets")
+    telegram_policy = manifest["durability_policy"].get("telegram_mirror_policy", {})
+    require(telegram_policy.get("enabled_by_default") is False
+            and telegram_policy.get("telegram_is_secondary_mirror") is True
+            and telegram_policy.get("unlimited_free_storage_claim_allowed") is False
+            and telegram_policy.get("restore_without_telegram_required") is True,
+            "Telegram must remain an opt-in secondary mirror and never be claimed as unlimited canonical storage")
+    format_policy = manifest["durability_policy"].get("storage_format_registry", {})
+    require(format_policy.get("original_bytes_preserved") is True
+            and format_policy.get("unknown_format_action") == "OPAQUE_PRESERVED_AND_CREATE_REVIEW_TASK"
+            and format_policy.get("untrusted_parser_sandbox_required") is True
+            and format_policy.get("secrets_ingest_into_memory_forbidden") is True,
+            "format registry must preserve originals, quarantine unknown formats and keep secrets out of memory")
 
     reservation_schema = json.loads(RESOURCE_RESERVATION_SCHEMA_PATH.read_text(encoding="utf-8"))
     resource_kinds = reservation_schema.get("properties", {}).get("resource_kind", {}).get("enum", [])
