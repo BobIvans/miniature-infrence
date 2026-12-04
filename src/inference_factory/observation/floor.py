@@ -100,6 +100,9 @@ class AgentCard:
     heartbeat_age_seconds: int | None
     heartbeat_fresh: bool
     host_process_observed: bool
+    host_process_observed_at_unix: int | None
+    host_process_age_seconds: int | None
+    host_process_fresh: bool
     live_confirmed: bool
     evidence_status: tuple[str, ...]
     artifact_ids: tuple[str, ...]
@@ -226,6 +229,7 @@ def build_floor_snapshot(
                 "last_event_at_unix": occurred_at,
                 "last_heartbeat_at_unix": None,
                 "host_process_observed": False,
+                "host_process_observed_at_unix": None,
                 "evidence": set(),
                 "artifact_ids": [],
                 "event_count": 0,
@@ -272,7 +276,9 @@ def build_floor_snapshot(
             current["phase"] = _as_text(payload.get("phase"), current["phase"])
             current["evidence"].add("HEARTBEAT_RECEIVED")
         elif event_type in _PROCESS_EVENTS:
-            current["host_process_observed"] = payload.get("running") is not False
+            # Positive process evidence must be explicit; missing/unknown is not alive.
+            current["host_process_observed"] = payload.get("running") is True
+            current["host_process_observed_at_unix"] = occurred_at
             if current["host_process_observed"]:
                 current["evidence"].add("HOST_PROCESS_OBSERVED")
             else:
@@ -314,6 +320,9 @@ def build_floor_snapshot(
         heartbeat_at = item["last_heartbeat_at_unix"]
         heartbeat_age = max(0, now_unix - heartbeat_at) if heartbeat_at is not None else None
         heartbeat_fresh = heartbeat_age is not None and heartbeat_age <= stale_after_seconds
+        process_at = item["host_process_observed_at_unix"]
+        process_age = max(0, now_unix - process_at) if process_at is not None else None
+        process_fresh = process_age is not None and process_age <= stale_after_seconds
         last_activity_at = heartbeat_at or item["started_at_unix"] or item["last_event_at_unix"]
         activity_age = max(0, now_unix - last_activity_at)
         state = item["state_hint"]
@@ -328,10 +337,15 @@ def build_floor_snapshot(
             state not in {"COMPLETED", "FAILED", "STOPPED", "SUBMITTED"}
             and heartbeat_fresh
             and item["host_process_observed"]
+            and process_fresh
         )
         evidence = set(item["evidence"])
         if heartbeat_fresh:
             evidence.add("HEARTBEAT_FRESH")
+        if process_fresh:
+            evidence.add("HOST_PROCESS_OBSERVATION_FRESH")
+        elif process_at is not None:
+            evidence.add("HOST_PROCESS_OBSERVATION_STALE")
         if live_confirmed:
             evidence.add("LIVE_PROCESS_CONFIRMED")
         cards.append(
@@ -356,6 +370,9 @@ def build_floor_snapshot(
                 heartbeat_age_seconds=heartbeat_age,
                 heartbeat_fresh=heartbeat_fresh,
                 host_process_observed=item["host_process_observed"],
+                host_process_observed_at_unix=process_at,
+                host_process_age_seconds=process_age,
+                host_process_fresh=process_fresh,
                 live_confirmed=live_confirmed,
                 evidence_status=tuple(sorted(evidence)),
                 artifact_ids=tuple(dict.fromkeys(item["artifact_ids"])),
@@ -400,6 +417,11 @@ def compile_iteration_handoff(
     *,
     task_id: str,
     max_prior_runs: int = 3,
+    max_source_ids: int = 100,
+    max_artifact_ids: int = 100,
+    max_decision_ids: int = 50,
+    max_blocker_codes: int = 50,
+    max_evidence_events: int = 200,
 ) -> dict[str, Any]:
     """Compile a compact, provenance-preserving reference pack for a new attempt.
 
@@ -410,8 +432,16 @@ def compile_iteration_handoff(
     """
     if not task_id.strip():
         raise ValueError("task_id is required")
-    if max_prior_runs < 1:
-        raise ValueError("max_prior_runs must be >= 1")
+    limits = {
+        "max_prior_runs": max_prior_runs,
+        "max_source_ids": max_source_ids,
+        "max_artifact_ids": max_artifact_ids,
+        "max_decision_ids": max_decision_ids,
+        "max_blocker_codes": max_blocker_codes,
+        "max_evidence_events": max_evidence_events,
+    }
+    if any(limit < 1 for limit in limits.values()):
+        raise ValueError("all handoff limits must be >= 1")
 
     task_events = [
         event for event in events
@@ -489,18 +519,34 @@ def compile_iteration_handoff(
                 if failure_code and failure_code not in blocker_codes:
                     blocker_codes.append(failure_code)
 
+    bounded = {
+        "prior_run_ids": run_ids[-max_prior_runs:],
+        "source_ids": source_ids[-max_source_ids:],
+        "artifact_ids": artifact_ids[-max_artifact_ids:],
+        "decision_ids": decision_ids[-max_decision_ids:],
+        "blocker_codes": blocker_codes[-max_blocker_codes:],
+        "evidence_event_ids": evidence_event_ids[-max_evidence_events:],
+    }
+    totals = {
+        "prior_run_ids": len(run_ids),
+        "source_ids": len(source_ids),
+        "artifact_ids": len(artifact_ids),
+        "decision_ids": len(decision_ids),
+        "blocker_codes": len(blocker_codes),
+        "evidence_event_ids": len(evidence_event_ids),
+    }
     handoff = {
         "schema_version": "iteration-handoff.v1",
         "task_id": task_id,
         "status": "AVAILABLE" if task_events else "NO_PRIOR_CONTEXT",
-        "prior_run_ids": run_ids[-max_prior_runs:],
-        "source_ids": source_ids,
-        "artifact_ids": artifact_ids,
+        **bounded,
         "latest_checkpoint_artifact_id": latest_checkpoint_artifact_id,
-        "decision_ids": decision_ids,
-        "blocker_codes": blocker_codes,
-        "evidence_event_ids": evidence_event_ids[-200:],
         "task_contract": task_contract,
+        "coverage": {
+            "totals": totals,
+            "included": {key: len(value) for key, value in bounded.items()},
+            "truncated": any(len(bounded[key]) < total for key, total in totals.items()),
+        },
         "omissions": list(_CONTEXT_OMISSIONS),
     }
     canonical = json.dumps(handoff, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
