@@ -16,8 +16,7 @@
     "agent_counts",
     "aggregate",
     "per_agent",
-    "provenance",
-    "output_rate_formula"
+    "provenance"
   ],
   "properties": {
     "schema_version": {
@@ -171,7 +170,8 @@
         "tpot_ms_p50",
         "error_count",
         "accepted_tasks",
-        "accepted_goodput_tasks_per_hour"
+        "accepted_goodput_tasks_per_hour",
+        "output_rate_formula"
       ],
       "properties": {
         "input_tokens": {
