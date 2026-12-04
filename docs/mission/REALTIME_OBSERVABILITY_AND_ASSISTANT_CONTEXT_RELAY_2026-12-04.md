@@ -145,18 +145,18 @@ The fact that Chrome and ChatGPT are open side-by-side does not give the Command
 
 ## 7. Conservative context budgets for ChatGPT Free
 
-OpenAI's current public pricing table lists a **27K total GPT Instant context window for Free**, and an approximate **12-page user-input maximum**. The same table says the user-input share is smaller than the total because system instructions, memory, tools, internal processing and answer generation use context; Free reasoning context is listed as variable. These published values are a moving product reference, not a guaranteed budget for every conversation or model selection.
+OpenAI's current Help Center does not provide a fixed number of messages or a stable per-conversation context number that Miniature can rely on for every Free session. It says messages and assistant replies both consume context, conversations can fill at different rates, and a new-chat summary may omit details. Treat the available ChatGPT Free context as dynamic and not directly observable by Miniature.
 
 Use the following conservative application-side packing targets, not claims about OpenAI internal limits:
 
 | Item | Default target |
 |---|---:|
 | Fresh-chat mission/context seed | 6,000–8,000 tokens |
-| Hard cap for a fresh Free Instant handoff | 10,000 tokens |
+| App-side export cap for a fresh manually pasted handoff | 10,000 tokens (not a ChatGPT limit) |
 | Incremental delta after a prior receipt | 2,000–4,000 tokens |
 | Assistant result/acknowledgement to save | 1,000–2,000 tokens |
 | ChatGPT synthesis/review answer target | 1,500–3,000 tokens |
-| Unallocated headroom for system/tools/history/reasoning/variation | about 8,000 tokens or 30% of the 27K reference |
+| Reserved headroom | Keep roughly 30–40% of any estimated available input unallocated; shrink the packet when the remaining capacity is unknown |
 
 For a long-running chat, send a 2–4K delta and source pointers, not another full seed. Use a fresh chat for a new 6–8K seed when the current thread is saturated. The app must use a real tokenizer for the target model when available; for manual ChatGPT UI transfers, token counts are estimates and the actual remaining window is not exposed as a reliable counter. When the current plan/model window is unknown, shrink the packet and preserve headroom.
 
