@@ -152,3 +152,21 @@ All optional offers remain OFF until the relevant services and independent tests
 - No accepted-implementation claim based only on model-generated code or a document.
 - No automatic GPU spend, provider payment, provisioning, deployment or commercial exploitation of user resources.
 - No change to Inkling's fixed trained three-pass model architecture.
+
+
+## 12. Sign in with ChatGPT — plan eligibility and isolation (verified 2026-12-04)
+
+The provider registry must model Sign in with ChatGPT as a distinct official connection, not as a generic OpenAI API key or shared token pool.
+
+- Anyone may be able to use ChatGPT sign-in for identity in a participating app, but **using a ChatGPT plan for AI requests in a participating commercial app currently requires an eligible Go, Plus, Pro or Business plan**. A Free account is not eligible to contribute Free-plan usage to the model router.
+- A Free account may still sign in where supported, but this provides sign-in only unless OpenAI's current eligibility rules change.
+- The user must separately choose whether the connected app may use their eligible plan. App/workspace permissions, weekly usage limits and credits apply; these are not an additional token pool.
+- Requests using plan usage must serve only the authenticated user's own requests from a local or remote runtime that the same user controls. Do not pool, transfer, resell, gift, share or use one subscriber's plan to fulfil another user's requests.
+- A user may use their own ChatGPT Free app directly in its official UI. It is not a general-purpose programmable API and must not be scraped or converted into a cross-user service.
+- Store the authenticated subject, connection grant, plan-use choice, selected app, current policy/version, per-app limit and usage receipts. Revalidate eligibility and terms before each route or after policy expiry.
+
+Official sources:
+- OpenAI Help Center, updated 2026-12-04: https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites
+- OpenAI Sign in with ChatGPT Terms, effective 2026-11-04: https://openai.com/policies/sign-in-with-chatgpt-terms/revisions/2026-11-04/
+
+This provider route is optional. A user who is on ChatGPT Free can still use the app's own qualified local model, other eligible official provider APIs or their own user-mediated ChatGPT tab, subject to each source's policies.
