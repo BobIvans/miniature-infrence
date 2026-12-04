@@ -750,6 +750,60 @@
             "W2-04",
             "W2-05"
           ]
+        },
+        {
+          "id": "W2-07",
+          "owner": "M1-008",
+          "scope": "Implement the append-only outcome/decision receipt runtime. Keep ArtifactReceipt (persisted result bytes and hashes), EvaluationReceipt (independent test verdict) and DecisionReceipt (an actual reviewed decision) distinct; validate evidence references and consequence-specific approval before recording decisions.",
+          "paths": [
+            "schemas/artifact_receipt.schema.json",
+            "src/inference_factory/outcomes",
+            "tests/outcomes"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W1-12",
+            "W2-03",
+            "W2-06"
+          ],
+          "acceptance": [
+            "ArtifactReceipt identifies immutable bytes by artifact ID, SHA-256, byte length, media type, kind, private storage pointer, owner/access scope and source IDs; it never embeds the original bytes or secrets in the ledger event.",
+            "Artifact retrieval verifies content hash and ACL before bytes are returned; missing, unauthorized or mismatched artifacts fail closed.",
+            "EvaluationReceipt remains the independent evaluator's test/quality result and cannot be authored or approved by the implementation worker.",
+            "DecisionReceipt is emitted only when a real decision/adjudication exists; an artifact-only result does not create a fabricated decision.",
+            "DecisionReceipt is validated against schemas/decision_receipt.schema.json and includes subject/source IDs, considered alternatives, supporting and contradicting evidence, verdict, reviewer identity, confidence calibration version, concise rationale, timestamp and policy version.",
+            "Every DecisionReceipt evidence source and artifact reference resolves to an authorized immutable record with matching hash/locator; unresolved or stale evidence produces UNKNOWN/DEFER or a typed rejection.",
+            "High-consequence, irreversible, privacy-sensitive, security, financial or externally visible decisions require an authorized human approval state; confidence never grants permission.",
+            "Decisions are append-only; corrections create superseding/conflicting receipts and never overwrite a prior decision ID.",
+            "The run outcome event links artifact_ids, optional evaluation_receipt_id and optional decision_id without embedding full output bytes or hidden model reasoning.",
+            "Tests cover schema rejection, missing evidence, ACL denial, hash mismatch, high-consequence approval, reviewer identity, supersession/conflict links and artifact-only outcomes."
+          ],
+          "required_artifacts": [
+            "artifact_receipt_schema_and_validator",
+            "artifact_hash_and_acl_tests",
+            "decision_receipt_runtime",
+            "decision_evidence_integrity_tests",
+            "consequence_approval_gate_receipt",
+            "append_only_decision_replay_receipt"
+          ],
+          "interfaces": [
+            "artifact-receipt.v1",
+            "decision-receipt-runtime.v1",
+            "run-outcome-links.v1"
+          ],
+          "source_contract_refs": [
+            "schemas/decision_receipt.schema.json",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/contracts/evaluation.py",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/evaluation/docker_sandbox.py"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden chain-of-thought storage",
+            "No decision receipt for every heartbeat/tool event",
+            "No confidence-based privilege escalation",
+            "No destructive or spend-bearing action without explicit authorization"
+          ]
         }
       ]
     },
@@ -901,7 +955,8 @@
           "dependencies": [
             "W2-06",
             "W6-01",
-            "W6-02"
+            "W6-02",
+            "W2-07"
           ]
         }
       ]
@@ -1017,11 +1072,24 @@
       "projection_crash_replay_atomicity",
       "snapshot_watermark_consistent_with_event_stream",
       "two_local_processes_observed_independently",
-      "observer_restart_same_snapshot_hash"
+      "observer_restart_same_snapshot_hash",
+      "artifact_receipt_hash_verified",
+      "decision_receipt_evidence_and_acl_verified",
+      "consequence_approval_gate_blocks_unapproved_action"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
-    "full_history_claim_requires_source_receipts": true
+    "full_history_claim_requires_source_receipts": true,
+    "decision_runtime_requires": [
+      "artifact_receipt_hash_and_acl_verified",
+      "evaluation_receipt_separate_from_decision_receipt",
+      "decision_sources_and_evidence_resolve",
+      "alternatives_and_supporting_contradicting_evidence_present",
+      "reviewer_confidence_calibration_and_rationale_present",
+      "high_consequence_requires_human_approval",
+      "decision_receipts_append_only_with_supersession",
+      "artifact_only_outcome_creates_no_fake_decision"
+    ]
   },
   "task_dispatch_policy": {
     "manifest_is_plan_only": true,
