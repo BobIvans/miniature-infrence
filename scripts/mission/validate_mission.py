@@ -15,6 +15,10 @@ MANIFEST_PATH = MISSION_DIR / "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
 START_HERE = MISSION_DIR / "START_HERE_SINGLE_PR_SWARM.md"
 DECISION_SCHEMA_PATH = ROOT / "schemas" / "decision_receipt.schema.json"
 ARTIFACT_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "artifact_receipt.schema.json"
+COMPUTE_CHECKPOINT_SCHEMA_PATH = ROOT / "schemas" / "compute_checkpoint_manifest.schema.json"
+COMPUTE_RESUME_SCHEMA_PATH = ROOT / "schemas" / "compute_resume_receipt.schema.json"
+COMPUTE_FAILOVER_SCHEMA_PATH = ROOT / "schemas" / "compute_failover_policy.schema.json"
+WEB_SOURCE_EVIDENCE_SCHEMA_PATH = ROOT / "schemas" / "web_source_evidence.schema.json"
 LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request.schema.json"
 LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
 LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request_v2.schema.json"
@@ -57,6 +61,7 @@ REQUIRED_DOCS = [
     "DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md",
     "EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
     "CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md",
+    "INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md",
     "AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
@@ -614,8 +619,14 @@ def validate_manifest() -> tuple[int, int, int]:
             "Mission API/device dispatch must wait for immutable TaskSpec compilation")
     require("W2-08" not in task_by_id["W2-05"].get("dependencies", []),
             "core cloud Agent Inspector must not wait for optional Local PC Agent qualification")
-    require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
-            "remote browser integration must reuse the canonical Miniature PC Agent")
+    internet_task = task_by_id["W3-01"]
+    require("W2-08" not in internet_task.get("dependencies", [])
+            and set(internet_task.get("dependencies", [])) >= {"W1-02", "W1-11", "W2-01", "W2-05"}
+            and bool(internet_task.get("paths"))
+            and bool(internet_task.get("acceptance"))
+            and any("internet / research tab" in item.lower() for item in internet_task.get("acceptance", []))
+            and any("untrusted evidence" in item.lower() for item in internet_task.get("acceptance", [])),
+            "cloud Internet Research Tab must be executable without local PC pairing and preserve source trust/provenance")
     require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
             and "W2-09" in task_by_id["W4-04"].get("dependencies", []),
             "inference admission and goodput qualification must depend on bounded agent loops")
@@ -872,10 +883,30 @@ def validate_manifest() -> tuple[int, int, int]:
             and durability.get("tab_restore_uses_authenticated_snapshot_and_cursor_replay") is True
             and durability.get("no_automatic_gpu_reprovision_on_tab_reload") is True,
             "Tab state must survive GPU instance destruction via external durable storage")
+    resume_policy = durability.get("cross_instance_resume_policy", {})
+    require(resume_policy.get("logical_run_id_preserved_across_attempts") is True
+            and resume_policy.get("new_attempt_and_session_id_required") is True
+            and resume_policy.get("fencing_token_increment_required") is True
+            and resume_policy.get("restore_from_last_verified_external_checkpoint") is True
+            and resume_policy.get("kv_cache_transfer_required") is False
+            and resume_policy.get("auto_failover_requires_enabled_owner_approved_policy") is True
+            and resume_policy.get("default_auto_failover") is False
+            and resume_policy.get("tab_reload_can_trigger_failover") is False,
+            "replacement-instance resume must preserve logical run, fence old attempt and require pre-approved failover")
     require(set(durability.get("teardown_sequence", [])) >= {
         "FLUSH_EVENT_OUTBOX", "UPLOAD_CHECKPOINTS_AND_ARTIFACTS",
         "VERIFY_OBJECT_HASHES_AND_ACL", "TERMINATE_INSTANCE", "VERIFY_DESTROY_AND_BILLING_STATE"
     }, "GPU teardown must flush and verify durable state before destroy")
+    intelligence = model_policy.get("official_intelligence_baseline", {})
+    require(intelligence.get("model_id") == "thinkingmachines/Inkling-2-Mini"
+            and intelligence.get("license") == "Apache-2.0"
+            and bool(intelligence.get("knowledge_cutoff"))
+            and intelligence.get("model_revision_policy", "").startswith("RESOLVE_AND_PIN_FULL_IMMUTABLE_REVISION")
+            and intelligence.get("model_is_agent_harness") is False
+            and intelligence.get("project_reproduction_required") is True,
+            "official Inkling intelligence source, knowledge cutoff and immutable revision rule are required")
+    require("INTERNET_RESEARCH_TAB" in intelligence.get("external_intelligence_requirements", []),
+            "live Internet research must complement the model's training knowledge")
 
     editor_policy = manifest["editor_runtime_policy"]
     require(editor_policy.get("first_tab_editor") == "EMBEDDED_MONACO_PLUS_WORKSPACE_API"
@@ -968,8 +999,14 @@ def validate_manifest() -> tuple[int, int, int]:
             }, "W0-07 must synthesise all source/interface/security audits")
     require("W1-02" in durable_task.get("dependencies", [])
             and any("GPU instance" in item and "does not delete" in item
-                    for item in durable_task.get("acceptance", [])),
-            "W1-16 must prove durable state survives GPU instance destruction")
+                    for item in durable_task.get("acceptance", []))
+            and any("same mission_id/task_id/logical_run_id" in item
+                    for item in durable_task.get("acceptance", []))
+            and any("kv cache" in item.lower() and "not" in item.lower()
+                    for item in durable_task.get("acceptance", []))
+            and any("compute_failover_policy.schema.json" in item
+                    for item in durable_task.get("paths", [])),
+            "W1-16 must restore the same logical run on a new instance from portable verified checkpoints")
     require(set(evaluator_task.get("dependencies", [])) >= {"W1-05", "W1-14", "W2-01"}
             and any("no second llm" in item.lower()
                     for item in evaluator_task.get("acceptance", [])),
@@ -984,8 +1021,9 @@ def validate_manifest() -> tuple[int, int, int]:
             "Outcome Factory must use the deterministic-first evaluation plane")
     require("W2-08" not in task_by_id["W2-05"].get("dependencies", []),
             "cloud Agent Inspector must not wait for optional local PC pairing")
-    require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
-            "remote browser/device integration must reuse the canonical Miniature Local PC Agent")
+    require("W2-08" not in task_by_id["W3-01"].get("dependencies", [])
+            and set(task_by_id["W3-01"].get("dependencies", [])) >= {"W1-02", "W1-11", "W2-01", "W2-05"},
+            "cloud Internet Research Tab must not be blocked by optional Windows Local PC Agent")
     require(set(task_by_id["W4-02"].get("dependencies", [])) >= {"W1-02", "W1-09", "W1-10", "W4-05", "W4-07"}
             and "W1-16" not in task_by_id["W4-02"].get("dependencies", []),
             "GPU lifecycle must use minimum durable event/storage/process STOP gates, not full Tab completion")
@@ -1030,6 +1068,33 @@ def validate_manifest() -> tuple[int, int, int]:
             "schema_version", "candidate_id", "action_type", "title", "source_ids",
             "authorship", "lineage", "readiness", "priority_band", "score",
             "score_policy_version", "evidence_snapshot_sha256", "created_at", "updated_at",
+        }),
+        (COMPUTE_CHECKPOINT_SCHEMA_PATH, "ComputeCheckpointManifest", {
+            "schema_version", "checkpoint_id", "mission_id", "task_id", "logical_run_id",
+            "run_attempt_id", "session_id", "created_at", "checkpoint_reason",
+            "task_spec_sha256", "event_cursor", "model_profile", "workspace",
+            "agent_state", "artifact", "integrity",
+        }),
+        (COMPUTE_RESUME_SCHEMA_PATH, "ComputeResumeReceipt", {
+            "schema_version", "resume_id", "checkpoint_id", "checkpoint_sha256",
+            "mission_id", "task_id", "logical_run_id", "previous_attempt_id",
+            "new_attempt_id", "new_session_id", "source_instance_id",
+            "target_instance_id", "target_backend_profile_id", "task_spec_sha256",
+            "resume_from_event_cursor", "fencing_token", "model_compatibility_verdict",
+            "workspace_restore_verdict", "kv_cache_disposition",
+            "completed_action_dedupe_count", "resumed_at", "verdict",
+        }),
+        (COMPUTE_FAILOVER_SCHEMA_PATH, "ComputeFailoverPolicy", {
+            "schema_version", "policy_id", "mission_id", "enabled", "approved_by",
+            "approval_receipt_id", "allowed_backend_profile_ids", "allowed_provider_skus",
+            "max_replacement_attempts", "max_hourly_cost", "max_additional_total_cost",
+            "max_total_runtime_minutes", "expires_at", "require_model_compatibility",
+            "require_checkpoint_integrity", "tab_reload_can_trigger_failover", "created_at",
+        }),
+        (WEB_SOURCE_EVIDENCE_SCHEMA_PATH, "WebSourceEvidence", {
+            "schema_version", "evidence_id", "mission_id", "task_id", "run_id", "url",
+            "canonical_url", "publisher", "title", "retrieved_at", "content_sha256",
+            "byte_length", "artifact_id", "extractor_version", "trust_label", "source_policy_ref",
         }),
     ):
         require(schema_path.is_file(), f"{schema_label} JSON Schema is missing")
