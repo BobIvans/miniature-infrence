@@ -2108,7 +2108,7 @@
           ],
           "acceptance": [
             "Start from the first accepted immutable W4-04 baseline; do not wait for W2-06 or full Tab completion.",
-            "Keep a runtime candidate matrix with separate exact hardware/model/runtime/quantisation identities: Seekr vLLM ROCm on MI300X/gfx942; TokenSpeed AMD Mini path on gfx950/MI350 only unless MI300X is independently proved; NVIDIA FLARE/SM120 as a separate CUDA lane; NInfer-all/custom CUDA engines as separately audited alternatives.",
+            "Keep a runtime candidate matrix with separate exact hardware/model/runtime/quantisation identities: Seekr vLLM ROCm on MI300X/gfx942; LightSeek TokenSpeed Inkling 2 Small path on MI350X/B300 as an adjacent design reference only (not Mini support); NVIDIA FLARE/SM120 as a separate Inkling 2 Mini CUDA lane; NInfer-all/custom CUDA engines as separately audited alternatives.",
             "Use a matched fixture and one material variable per experiment where possible: prefill chunking, max batched tokens, active sequences, continuous batching, KV cache dtype/layout, prefix cache, DSpark acceptance/draft settings, graph capture, AITER/HIP/Triton/CUDA kernel, compiler and host placement.",
             "Profile before tuning and record the hypothesised bottleneck, changed variable, expected effect and rollback. Never tune blindly from aggregate tokens/s alone.",
             "Preserve the canonical three-pass Inkling 2 Mini profile. A variable-loop research checkpoint or alternate pass-count experiment must use a separate immutable model/config identity and pass independent quality evaluation; never relabel it as unchanged three-pass Mini.",
@@ -2116,7 +2116,9 @@
             "Record prefill, decode, end-to-end output throughput, per-request p50/p95 latency, memory, correctness/quality, task success where available, cost and wasted tokens.",
             "After every bounded run persist and verify artifacts, stop and reap the serving process, destroy the cloud instance when applicable, and verify provider billing/credit cessation before the next experiment.",
             "Promote only a Pareto-improving profile that preserves agreed correctness/quality and improves throughput, latency, cost or accepted coding goodput without disqualifying regressions; preserve the prior best profile and rollback receipt.",
-            "If a candidate is unsupported or untraceable on one backend, record a typed blocker and continue other independent runtime/backend research rather than blocking the whole mission."
+            "If a candidate is unsupported or untraceable on one backend, record a typed blocker and continue other independent runtime/backend research rather than blocking the whole mission.",
+            "Do not classify LightSeek TokenSpeed as Inkling 2 Mini support: its published TokenSpeed launch article and AMD MI350X path describe Inkling 2 Small. Reuse shared serving/kernel ideas only after their applicability to Mini is proven.",
+            "Audit NVIDIA FLARE/SM120 as a separately pinned Inkling 2 Mini candidate: resolve immutable model revision, FLARE source PR/full commit, CUDA/driver/container/compiler/kernel provenance, publisher-key trust and SHA-256 manifest. The model card reports C1/C8 tok/s 201.0/865.4 on RTX PRO 6000 Blackwell; resolve exact metric definition and independently reproduce before comparison or promotion."
           ],
           "required_artifacts": [
             "baseline_bottleneck_profile",
