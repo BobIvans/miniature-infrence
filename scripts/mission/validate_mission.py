@@ -243,6 +243,23 @@ def validate_manifest() -> tuple[int, int, int]:
         require("W0-03" not in task_by_id[prerequisite].get("dependencies", []),
                 f"{prerequisite} must not block on optional Scaling adapter audit")
 
+    def transitive_dependencies(root_task_id: str) -> set[str]:
+        found: set[str] = set()
+        pending = list(task_by_id[root_task_id].get("dependencies", []))
+        while pending:
+            dependency = pending.pop()
+            if dependency in found:
+                continue
+            found.add(dependency)
+            pending.extend(task_by_id[dependency].get("dependencies", []))
+        return found
+
+    local_pc_dependency_closure = transitive_dependencies("W2-08")
+    require("W0-03" not in local_pc_dependency_closure,
+            "W2-08 must not transitively depend on the optional Scaling adapter audit")
+    require("W3-01" not in local_pc_dependency_closure,
+            "W2-08 must not transitively depend on the later optional browser integration")
+
     observation_paths: list[tuple[str, str]] = []
     for task_id in required_observation_tasks:
         task = task_by_id[task_id]
