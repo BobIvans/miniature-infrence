@@ -67,3 +67,10 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 29. [RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md](RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md) — dynamic resource/thermal/acoustic governor, complexity-aware collective problem solving, broad distillation/latent reasoning/inference experiment catalogue, evidence aggregation and purpose-specific contribution rules.
 
 30. [OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md](OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md) — open-ended dynamic task graph, Sonnet-class evaluation, independent UI observer, click-to-outcome analytics, one integrated hardware participation package and future paid residential egress.
+
+
+## Live Command Center Eye and cross-chat relay
+
+- [REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md](REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md) — live agent counts, per-agent and combined tokens/sec, GitHub evidence relay, multi-chat ContextItem claims/acknowledgements, exact/near-duplicate handling and conservative Free-plan context budgets.
+- [schemas/agent_observability_snapshot.schema.json](../../schemas/agent_observability_snapshot.schema.json), [schemas/assistant_context_item.schema.json](../../schemas/assistant_context_item.schema.json) and [schemas/assistant_context_claim_receipt.schema.json](../../schemas/assistant_context_claim_receipt.schema.json) — typed observability and cross-assistant context identity/claim receipts.
+- W1-17 implements the metrics projection; W2-05 renders the Eye; W2-17 implements assistant ContextItem claims and acknowledgements; W2-18 relays high-signal evidence to GitHub. All remain implementation tasks, not deployed capabilities.
