@@ -123,3 +123,22 @@ Report:
 - exact next task and command.
 
 The mission-context documents and Studious PR #731 are durable handoff material. Future chats and agents should read them before asking the user to repeat their requirements.
+
+
+## 7. Wave cadence and inference resource policy
+
+Read [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md) before launching implementation or GPU experiments.
+
+- Control Center UI receives pushed events; do not make a model call for every status refresh.
+- Scheduler admission is event-triggered with a 1–2 second fallback wake while work is pending.
+- Safety/permissions/budgets are enforced at every tool boundary and via an out-of-band immediate halt.
+- GPU/node telemetry starts at 2–5 seconds while serving and 15–30 seconds when idle.
+- Strategy model calls are milestone-driven: new goal, wave completed, material blocker, repeated failure, resource/quality shift or explicit user request.
+- Cloud reconciliation runs every 30–60 seconds and on provider events.
+- Use 3–5 implementation workers initially, one coordinator and one independent evaluator. Expand toward 4–8 only after genuine parallelism, isolated worktrees and accepted-task goodput are measured.
+- Separate logical agent sessions from active model decode streams and inference queue depth.
+- Keep the current active budget at one physical MI300X. Inkling 2 Mini is the first small model to qualify; 30M output tokens/hour is an unmeasured target requiring 8,333 committed output tokens/sec.
+- At idle, flush and verify artifacts, then destroy an approved GPU instance; powering it off is not sufficient to stop billing on AMD Developer Cloud. Do not provision or increase spend without an explicit owner-approved cap.
+- Keep 300M aggregate token budget distinct from tokens/hour. No billions of granted coding tokens are assumed.
+
+The full wave exit criteria, model routing, data-store separation, throughput metrics, instance lifecycle states and acceptance tests are in the linked policy document.
