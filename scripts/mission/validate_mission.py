@@ -797,7 +797,7 @@ def validate_manifest() -> tuple[int, int, int]:
             and profile_policy.get("novelty_or_complexity_alone_must_not_block") is True,
             "finite task-aware profiles and user-approved extension must be explicit")
 
- 
+
     evaluation_policy = manifest["evaluation_policy"]
     require(evaluation_policy.get("deterministic_checks_required") is True
             and evaluation_policy.get("evaluator_is_process_not_model") is True
