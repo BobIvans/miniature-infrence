@@ -284,7 +284,7 @@ def validate_manifest() -> tuple[int, int, int]:
             "acceptance", "outputs", "decision_policy",
         }, "TaskSpec"),
         (EVENT_ENVELOPE_SCHEMA_PATH, {
-            "schema_version", "event_id", "event_type", "occurred_at", "received_at",
+            "schema_version", "event_id", "sequence", "event_type", "occurred_at", "received_at",
             "mission_id", "producer", "idempotency_key", "payload",
         }, "EventEnvelope"),
     ):
