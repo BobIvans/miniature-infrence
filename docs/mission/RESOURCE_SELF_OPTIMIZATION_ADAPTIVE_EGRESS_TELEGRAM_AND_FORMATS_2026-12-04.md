@@ -169,7 +169,7 @@ The user-facing command bar may support typed requests, push-to-talk, opt-in wak
 
 - W2-20: continuous event-driven platform self-optimization observer and experiment proposal flow.
 - W3-07: shared adaptive host budgets and interactive human challenge handling.
-- W3-08: optional Telegram private-channel mirror adapter.
+- W3-09: optional Telegram private-channel mirror adapter.
 - W5-04: format adapter registry and safe unknown-format quarantine.
 - W6-15: controlled customer-authorized residential egress product with non-evasion policy.
 - Existing W1-02 remains canonical metadata/object store adapter owner; W1-15 remains purpose/consent registry; W2-14 remains the only task admission owner; W6-08 remains resource pool/admission owner.
