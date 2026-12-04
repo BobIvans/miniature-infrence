@@ -124,3 +124,15 @@ The future /swarm plan|launch|status|pause|resume|stop comment grammar is enable
 - W1-16 must create verified `ComputeCheckpointManifest` objects and restore the same logical run on a replacement instance. Keep mission/task/logical_run_id; issue a new attempt/session and increment fencing. Rehydrate pinned model/runtime/backend and workspace/context state. Deduplicate completed tool actions.
 - Do not require raw VM or KV-cache transfer. KV cache is optional and discarded/recomputed unless the exact target profile proves portability. Discard uncommitted in-flight output and resume from the last committed safe point.
 - Automatic failover is only enabled by an explicit owner-approved `ComputeFailoverPolicy` with allowed provider SKUs/backends, expiration, max attempts and exact hourly/total additional spend. A provider termination event may trigger it; a browser refresh/reload must never trigger provisioning. If no approved compatible instance exists, preserve the logical run queued at the last verified checkpoint.
+
+
+## Additional Eye and multi-chat relay implementation scope
+
+The canonical mission manifest now includes W1-17, W2-17 and W2-18. Treat these as bounded tasks, not as permission to claim runtime functionality before evidence exists:
+
+- W1-17: implement real inference usage counters and an incremental per-agent/per-model + aggregate telemetry snapshot. Use engine/provider usage receipts; clearly label tokenizer estimates; compute aggregate output tokens/sec from unique output tokens over one shared wall interval. No prompt or hidden-reasoning capture.
+- W2-05: extend the Agent Inspector into the mission-level Eye: truthful agent-state counts, model-generation/queue counts, per-agent and combined rates, TTFT/TPOT, latency, current activity, files/diffs/tests/evaluator, plus accepted coding goodput.
+- W2-17: implement stable ContextItem identity, exact-hash duplicate links, near-duplicate review candidates only, atomic exclusive claim leases, PICKED_UP and evidence-backed APPLIED receipts, and compact context bundles for parallel assistant chats.
+- W2-18: implement a least-privilege GitHub App outbox for high-signal ReviewBundles and milestones. Keep heartbeat/token-delta traffic in Miniature, never GitHub.
+- Manual ReviewBundle copy/paste is the first fallback. A connected MCP/App adapter is optional and requires explicit user installation/authorization. Do not scrape another ChatGPT tab, claim access to private ChatGPT conversation IDs, or claim multiple chats share one combined context window.
+- Apply the conservative Free context targets in REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md; keep budgets configurable and dynamically smaller when the current chat is already long.
