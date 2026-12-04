@@ -295,3 +295,19 @@ Idea IDs:
 - IDEA-MEM-005 — use Type-2/independent review for ambiguous or high-impact reconciliation while preserving exact source provenance.
 
 Engineering choices are defined in CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md. They are implementation proposals, not additional user-authored text. W2-10, W4-06 and W6-04…W6-06 are planned work packages, not completed services.
+
+
+## 14. Additional Library handoff source located during implementation audit
+
+- Source ID: `SRC-LIB-2026-12-04-PROJECT-HANDOFF-114921`
+- File: `Pasted text(20261204-114921).txt`
+- Library file ID: `libfile_c4bef4c79c588191ab4cee2d517f44a3` (private reference only)
+- Size: 69,100 bytes
+- SHA-256: `d20fdaefe7e4f50aa355d62ad700aee0a52346de9f0b1c74edc4851efb07d375`
+- Library creation timestamp: `2026-12-04T11:49:18Z`
+- Type: `PARTIAL_PROJECT_HANDOFF`
+- Status: `PRIVATE_LIBRARY_SOURCE_FOUND_HASH_VERIFIED_NOT_FULL_HISTORY`
+
+This consolidated handoff contains product requirements and an agent implementation contract for the AI Library, Mind Cards, repository/function map, provider routing, compute/GPU, browser IDE, agent observation, local PC and evaluation. It is a useful historical project source, but it does not prove that the underlying conversations or attachments have been fully exported/imported.
+
+Keep the exact original file in the user's private Library/object archive. The public mission stores only the metadata and hash above. Do not count this one 69,100-byte handoff as millions of messages, a complete conversation export or a complete account-history import.
