@@ -2,153 +2,203 @@
 
 **Mission:** CC-MASTER-2026-12-04  
 **Owner:** Miniature Inference Factory (M1-007), independent evaluator M1-008  
-**Status:** BLOCKED_PLATFORM_COMPATIBILITY for the documented MI300X ROCm lanes; no hardware launch authorized  
+**Status:** Upstream/default MI300X lane remains BLOCKED; a third-party ROCm FP8 candidate exists and is EXPERIMENTAL pending full pin and independent reproduction. No hardware launch is authorized.  
 **Candidate accelerator:** exactly one AMD Instinct MI300X (gfx942), 192 GB HBM3  
-**Requested model:** \`thinkingmachines/Inkling-2-Mini\`
+**Requested upstream model:** `thinkingmachines/Inkling-2-Mini`  
+**Candidate converted checkpoint:** `seekr-org/Inkling-2-Mini-FP8-ROCm`
 
 ## 1. Verified model identity
 
 The official Thinking Machines Lab model card identifies Inkling 2 Mini as:
 
 - 26.4B total parameters.
-- Approximately 20 GB mixed NVFP4/MXFP8 checkpoint.
-- 3.4B active parameters per first pass and 5.4B effective active parameters per generated token when the three-pass loop is included.
+- Approximately 20 GB mixed NVFP4/MXFP8 upstream checkpoint.
+- 3.4B active parameters per single pass and 5.4B effective active parameters per token with the trained three-pass core.
 - 24 decoder layers; the middle 12 layers run three times with shared weights.
 - Text and image inputs; text output.
 - Apache 2.0 release dated 2026-11-20.
-- Vendor guidance recommends at least 32 GB VRAM for other GPU platforms.
 
-This corrects the earlier conflation with the much larger Inkling/Inkling 2 Small checkpoints. Do not use the 975B/full-Inkling figures or the \`lightseekorg/Inkling-MXFP4\` full-model recipe as the Mini model profile.
+The internal three-pass forward computation is a fixed trained model architecture, not an outer agent recursion. Do not use the 975B/full-Inkling figures or the `lightseekorg/Inkling-MXFP4` full-model recipe as the Mini model profile.
 
 Primary sources:
 - https://thinkingmachines.ai/model-card/inkling-2-mini/
 - https://huggingface.co/thinkingmachines/Inkling-2-Mini
 - https://thinkingmachines.ai/news/inkling-2-mini/
 
-## 2. Hardware fit is not runtime compatibility
+## 2. Hardware fit and upstream runtime are separate facts
 
-MI300X has 192 GB HBM3 and 5.3 TB/s peak theoretical bandwidth. The Mini checkpoint is far below the raw HBM capacity. That makes memory capacity plausible; it does not prove that the model's special looped-core operations and NVFP4/MXFP8 expert kernels execute correctly on gfx942.
+MI300X has 192 GB HBM3. Capacity is plausible, but HBM capacity alone does not establish that the special looped-core operations and expert kernels execute correctly on gfx942.
 
-Current published runtime evidence reviewed for this mission:
+Current upstream/default runtime evidence:
 
 | Runtime / published path | Inkling 2 Mini | MI300X / ROCm | Mission verdict |
 |---|---|---|---|
-| vLLM ROCm | Explicitly listed as \`Inkling2LoopForConditionalGeneration\` (Mini) | Current supported-model note says Mini is not supported on ROCm | **BLOCKED** |
-| SGLang | Mini has a dedicated optimized serving path | Published Mini hardware list includes MI350X/MI355X but not MI300X | **BLOCKED / UNQUALIFIED** |
-| SGLang on MI350X/MI355X | Published supported lane | Different GPU architecture from MI300X | Not evidence for MI300X |
-| Hugging Face / Transformers custom ROCm | Vendor model card lists Hugging Face generally | No exact MI300X ROCm kernel/serving qualification established here | EXPERIMENTAL ONLY |
-| llama.cpp / GGUF | Vendor card lists quantized GGUF availability | Exact Mini architecture, looped-core semantics, multimodal path and gfx942 support are not qualified here | EXPERIMENTAL ONLY |
-| TokenSpeed | Vendor card lists TokenSpeed generally | No exact published MI300X + Mini + pinned ROCm recipe verified here | UNQUALIFIED |
+| Upstream vLLM ROCm | `Inkling2LoopForConditionalGeneration` (Mini) is explicitly excluded from ROCm in the current supported-model note | No upstream-qualified Mini/gfx942 lane | **BLOCKED** |
+| SGLang | Dedicated Mini serving path exists | Published Mini hardware list names MI350X/MI355X but not MI300X | **BLOCKED / UNQUALIFIED** |
+| SGLang on MI350X/MI355X | Published supported lane | Different accelerator SKU/architecture from MI300X | Not MI300X evidence |
+| Official Transformers/Hugging Face | Framework supports model architecture | No official exact MI300X ROCm deployment recipe found in the upstream model card | Not MI300X-qualified |
 
 References:
-- vLLM supported models: https://docs.vllm.ai/en/latest/models/supported_models/
-- SGLang Inkling 2 day-0 support (updated 2026-11-20): https://www.sglang.io/blog/inkling-2-small-day0-support
-- SGLang AMD GPU platform notes: https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/amd_gpu.mdx
-- AMD MI300X specifications: https://www.amd.com/en/products/accelerators/instinct/mi300x.html
+- https://docs.vllm.ai/en/latest/models/supported_models/
+- https://www.sglang.io/blog/inkling-2-small-day0-support
+- https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/inkling2_loop.md
+- https://www.amd.com/en/products/accelerators/instinct/mi300x.html
 
-The vLLM note explicitly excludes Inkling 2 Mini from ROCm. SGLang's published Mini hardware matrix names MI350X/MI355X but not MI300X. Do not infer MI300X support from generic AMD support, from an MI350X image, from the model's small checkpoint size, or from Inkling 2 Small support.
+The default resolver result for the **upstream** `thinkingmachines/Inkling-2-Mini + MI300X/gfx942 + stock ROCm vLLM` profile remains `BLOCKED_PLATFORM_COMPATIBILITY`. It must not download the upstream checkpoint or start that unsupported serving lane.
 
-The default resolver result for \`thinkingmachines/Inkling-2-Mini + MI300X/gfx942 + ROCm\` is therefore:
+## 3. Newly identified MI300X candidate — Seekr row-FP8 ROCm port
 
-\`BLOCKED_PLATFORM_COMPATIBILITY\`
+A third-party model card published by Seekr now describes a separate MI300X-specific conversion:
 
-It must not download weights or start a serving process under that profile.
+- Candidate checkpoint: `seekr-org/Inkling-2-Mini-FP8-ROCm`.
+- Approximate download size: 29 GB, including the model shard, DSpark draft, tokenizer and processor.
+- The 48 expert projection tensors are converted from NVFP4/MXFP8 to row-scaled E4M3FNUZ FP8; other nonexpert weights and the DSpark draft retain their upstream precision.
+- Seekr reports a scan over 24.46B expert values and 2.41% relative RMS reconstruction error against upstream quantized expert weights.
+- Its card states that a ROCm vLLM build with Inkling 2 Mini and prequantized row-FP8 support was validated on one MI300X (gfx942), with a 32,768-token prompt and room for generation.
+- The card identifies the validated Seekr vLLM branch using the short commit prefix `391877c0f3`; it does not, in the card text inspected for this mission, provide a full 40-character source SHA and fully reproducible repository/build tuple.
 
-## 3. Safe ways to proceed
+Published author-reported measurements on one MI300X:
 
-There are two distinct campaigns; never mix their receipts:
+| Workload | Concurrency | Shared-window decode tokens/s | End-to-end output tokens/s |
+|---|---:|---:|---:|
+| Technical documents | 1 | 246.3 | 88.8 |
+| Technical documents | 8 | 1,190.9 | 122.2 |
+| Prose | 8 | 645.5 | 106.9 |
 
-### Campaign A — activate the MI300X platform
+The 1,190.9 figure is shared-window aggregate decode throughput while concurrent requests are decoding; it is **not** per-agent end-to-end throughput. The same row reports 122.2 end-to-end output tokens/s including prefill. Seekr also reports selected arithmetic/image checks and 19/20 on a small five-shot GSM8K sample. These are author-reported selected tests, not independent qualification or a guaranteed result for our workload.
 
-1. Run PREFLIGHT_ONLY: verify AMD credit/account status, region, exact single-MI300X SKU, current hourly rate, storage/network charges, remaining credit and destruction method.
-2. Resolve a separately named MI300X-compatible platform-control model and exact pinned serving image. The active single-card DeepSeek 1017 target remains separately BLOCKED_UNQUALIFIED for TP1 unless its own exact profile proves otherwise.
-3. Request explicit owner approval for the precise SKU, maximum spend, time window and teardown plan.
-4. Only after approval, create one ephemeral MI300X node and record provider instance ID, GPU UUID, gfx architecture, HBM, CPU, RAM, NUMA, PCIe, OS, driver and ROCm fingerprints.
-5. Serve the platform-control model, verify API correctness, run a small bounded coding/retrieval workload, collect profiler and quality receipts, drain and destroy the instance, then verify provider state and actual cost.
+Sources:
+- https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm
+- https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm/blob/main/UPSTREAM_README.md
 
-Campaign A proves the card/runtime/control-plane path. It does **not** prove Inkling 2 Mini runs on MI300X.
+### Candidate lane status
 
-### Campaign B — qualify exact Inkling 2 Mini
+`EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION`
 
-Use a documented supported hardware lane, such as the SGLang-published H200 / B200 / B300 / MI350X / MI355X / RTX PRO 6000 / RTX 5090 / DGX Spark / TPU7x list, or obtain new upstream evidence for a different lane.
+This changes the research decision: MI300X is no longer a "no known route" assumption. However, the candidate is not the stock upstream vLLM lane, and a model card's claim of validation is not enough to launch our credit-funded instance.
 
-This is outside the current MI300X-only credit profile unless an explicitly approved separate provider/hardware budget exists. Do not silently switch the $100 campaign to another GPU.
+Before using it, the qualification worker must:
 
-### Experimental MI300X port
+1. Resolve the Seekr vLLM source repository and full 40-character commit for the documented `391877c0f3` prefix. Verify the commit belongs to the expected source tree and contains the claimed Inkling Mini + row-FP8 implementation.
+2. Resolve a full immutable Hugging Face model revision and SHA-256 for every checkpoint, config, tokenizer, processor, conversion manifest and DSpark draft file. Never use mutable `main` for the measured run.
+3. Inspect the conversion manifest, quantization loader and relevant kernels. Recompute or independently verify shard fingerprints and the conversion error summary.
+4. Pin the ROCm image/container digest, OS/kernel, AMD driver, ROCm, Python, PyTorch, vLLM, AITER and all additional dependencies. Confirm that no hidden CPU fallback or unreported checkpoint mutation is used.
+5. Pass model-load, memory, tokenizer/chat-template, image/text, fixed-three-pass forward, deterministic tool-call and numerical parity checks.
+6. Reproduce the reported smoke workload first on a pre-existing, owner-approved MI300X host; compare definitions for decode versus end-to-end output rates.
+7. Only then change the candidate from experimental to a qualified MI300X lane. A code/docs change or a passed static CI test alone cannot promote it.
 
-A custom Transformers/ROCm, SGLang or llama.cpp adaptation may be researched in a no-spend development branch. Before any GPU launch or model download it must show:
-- exact supported operators/kernels for the loop controllers, attention, MoE routing and NVFP4/MXFP8 paths;
-- a pinned container/runtime/ROCm/driver/commit set;
-- numerical parity and image/text processor correctness against the official reference;
-- structured tool-call correctness;
-- bounded memory, HBM/host RAM/PCIe behavior and no hidden CPU fallback;
-- independent coding/reasoning quality and sustained inference receipts;
-- rollback to the last known-good runtime.
+Until all exact pins are available, the compatibility resolver must retain the upstream/default lane as BLOCKED and the Seekr lane as EXPERIMENTAL. It may run a **no-spend source/build audit**; it must not download 29 GB, create a GPU instance or start a benchmark before explicit owner approval.
 
-An unsupported port remains EXPERIMENTAL and cannot be the default launch route.
+## 4. First benchmark: read, write, then parallel
 
-## 4. The "loop" question — two different loops
+The first campaign must not begin with a throughput headline or 32 logical agents. It must qualify the whole coding path.
 
-### Internal model loop (expected, fixed and finite)
+### Stage A — single-agent read benchmark
 
-Inkling 2 Mini is a looped transformer by design: the same middle 12 layers are applied three times per token. This is a fixed part of the checkpoint architecture, not an outer agent recursively calling itself forever.
+Use one exact repository snapshot and immutable TaskSpec. Measure:
 
-Do not disable, skip, shorten or patch out these passes as a speed hack. That changes the model's computation and may invalidate output correctness and quality. The serving runtime must implement the trained forward pass faithfully.
+- cold and warm source/context retrieval latency;
+- files, symbols and relevant tests identified correctly;
+- source coverage and omitted-context count;
+- input/prefill tokens, TTFT and full response time;
+- whether the agent gives a source-linked, testable implementation plan without editing files.
 
-### Outer agent/tool loop (must be bounded)
+### Stage B — single-agent write benchmark
 
-The orchestration shell is responsible for preventing endless action cycles. Every TaskSpec must carry a finite \`agent-loop-policy.v1\`:
+Use a fresh isolated worktree and one small, bounded, reversible engineering task. The agent must:
 
-- maximum agent steps;
-- maximum model calls and new tokens per call;
-- maximum tool calls and retry count;
-- maximum child tasks and recursion depth (default child spawning is disabled);
-- model request, tool and total wall-clock deadlines;
-- repeated action-signature threshold;
-- no-progress window based on task/checkpoint state hashes;
-- idempotent retry-only policy;
-- cancellation propagation and process-tree cleanup.
+- inspect selected files;
+- create a narrowly scoped code/test patch;
+- run the declared tests in its approved sandbox;
+- return the exact diff, changed paths, logs and artifact hashes.
 
-When the agent repeats the same tool input, repeatedly emits the same patch/checkpoint hash, cycles through the same dependency states or exhausts a budget, the governor records \`STALLED\` or \`BUDGET_EXHAUSTED\`, checkpoints bounded state, stops new admissions and pauses or fails according to the policy. It never lets the worker raise its own limits.
+The independent evaluator measures accepted patch rate, test correctness, rework, wall time, input/output tokens and cost. Generated text is not counted as accepted code just because it looks like code.
 
-Model request timeout, inference server health timeout, tool timeout and whole-agent deadline are different timers. STOP overrides all of them. A hung model request is cancelled; if the worker process does not exit, the supervisor reaps the process tree and records confirmed termination.
+### Stage C — parallel qualification
 
-A three-pass internal transformer is not an agent runaway loop. We monitor model request duration and tokens, but do not mistake the expected three passes for repeated tool actions.
+Only after A and B pass:
 
-## 5. Launch state machine and spend controls
+1. Establish a concurrency-1 baseline.
+2. Run two real workers on disjoint paths/worktrees with independent task IDs and overlapping time windows.
+3. Verify atomic path/interface claims, lease fencing, event attribution, cancellation and one integration writer.
+4. Raise to 4, then 8 only if accepted goodput improves without worse correctness, rework, queue tail latency or cost.
+5. Do not equate logical agent count with active GPU decode concurrency. The single physical MI300X benchmark uses one serving instance; the scheduler controls queued tasks and inference admission.
 
-\`PREFLIGHT_ONLY → APPROVAL_PENDING → LAUNCH_AUTHORIZED → RUNNING → DRAINING → STOPPED → DESTROY_VERIFIED\`
+Report both GPU inference metrics and accepted engineering output. A high token rate with rejected patches is not a successful coding factory.
+
+## 5. Two different loops — and the runaway guard
+
+### Internal model loop — fixed and finite
+
+Inkling 2 Mini runs its middle 12 layers three times per token. This is trained model computation. Do not disable, skip, shorten or patch out these passes as a speed hack; doing so changes the model and invalidates the intended computation.
+
+### Outer agent/tool loop — controlled by Miniature
+
+The official model card explicitly warns that Inkling 2 Mini can repeat reasoning or re-check its own work without progress, particularly during code debugging. It recommends limits on output tokens and agent turns. It also notes weaker tool reliability and possible unconfirmed destructive file actions.
+
+Therefore every TaskSpec must require finite `agent-loop-policy.v1` limits:
+
+- maximum agent steps, model calls, tool calls, retries, input/output token budgets and monetary budget;
+- maximum new tokens per call and distinct model-request, tool and whole-run deadlines;
+- child-task and recursion caps (initial profile disables recursive child spawning);
+- repeated action-signature threshold and no-progress window based on source/patch/checkpoint/test-state hashes;
+- retries only for idempotent tools with stable idempotency keys;
+- independent process supervisor and cancellation propagation.
+
+Initial pilot defaults for simple read/write coding tasks:
+
+| Limit | Initial value |
+|---|---:|
+| Agent steps | 8 |
+| Model calls | 12 |
+| Tool calls | 20 |
+| Retries | 2 |
+| Child tasks / recursion depth | 0 / 0 |
+| New output tokens per model call | 4,096 |
+| Total wall time | 900 seconds |
+| Model request / tool timeout | 120 / 120 seconds |
+| Repeated identical action limit | 2 |
+| No-progress window | 2 completed steps |
+
+These are initial pilot ceilings, not universal task limits. Each TaskSpec may set smaller limits; larger limits require a new approved TaskSpec and budget. A model cannot raise its own limits.
+
+A progress event must be evidenced by a changed relevant patch/source hash, newly passing test, resolved dependency, accepted artifact or explicit state transition. Repeating the same action and receiving the same result does not count as progress. Reads may be cached/deduplicated; repeated non-idempotent actions are denied.
+
+On stagnation or limit exhaustion:
+
+1. Emit `STALLED` or `BUDGET_EXHAUSTED` with the exact reason and action/checkpoint hashes.
+2. Checkpoint bounded state and stop new model/tool admissions.
+3. Cancel in-flight work and reap worker/tool child processes.
+4. Pause for evaluator/human review or route a new, bounded attempt to a different approved model profile.
+5. Never automatically resume the same stalled task with the same model and unchanged state. A resumed run needs fresh approved limits and a new run/attempt identity.
+
+STOP and user pause override every retry, recovery and model call. The governor is deterministic control-plane code; it cannot be overridden by the model's natural-language request.
+
+## 6. Launch state machine and spend controls
+
+`PREFLIGHT_ONLY → APPROVAL_PENDING → LAUNCH_AUTHORIZED → RUNNING → DRAINING → STOPPED → DESTROY_VERIFIED`
 
 - This PR does not authorize cloud spend.
-- \`auto_gpu_provision=false\` remains mandatory.
+- `auto_gpu_provision=false` remains mandatory.
 - Approval must include provider, SKU, physical GPU count, region, displayed hourly price, maximum spend, maximum duration, storage/network charges and teardown.
-- No model download or cloud node creation before the compatibility resolver and spend approval both pass.
+- No instance creation or model weight download before both the compatibility resolver and spend approval pass.
 - A powered-off node is not treated as destroyed or no-longer-billable.
-- If runtime compatibility is blocked, stop before provisioning and return the exact blocker.
+- If an AMD provider action has no supported documented API, the UI must say that provisioning is manual/approval-gated rather than inventing an API call.
 
-## 6. Qualification receipt
+## 7. Qualification receipt
 
-A valid receipt records:
-- model repo/revision, checkpoint and tokenizer/renderer SHA-256;
-- runtime, container digest, driver, ROCm, kernel and adapter commits;
-- exact GPU SKU/count/UUID, gfx architecture, HBM, host RAM, NUMA and PCIe topology;
-- exact launch command and environment allowlist;
-- startup/load time, model-load status, health probes, test prompts and structured tool outputs;
-- prompt/output/cache/draft counters separately;
-- TTFT, TPOT/ITL, p50/p90/p95/p99, committed output TPS and error rate;
-- memory/temperature/power where exposed, quality and accepted-task receipts;
-- cancellation, restart, recovery and teardown verification;
-- provider cost and owner approval receipt.
+A valid receipt records exact source and runtime revision, checkpoint/tokenizer/renderer hashes, runtime/container/driver/ROCm/kernel/AITER/vLLM commits, exact GPU SKU/count/UUID/gfx/HBM, launch command and environment allowlist, load and health status, TTFT/TPOT, decode and end-to-end throughput definitions, concurrency, memory, failures, retries, model/tool quality, accepted read/write patches, cost, cancellation, recovery and verified teardown.
 
-No throughput goal (30M, 100M, 300M or 500M tokens/hour) is declared achieved without sustained exact-model/hardware measurement and an independent quality pass.
+No 30M/100M/300M/500M tokens/hour or agents/hour target is PASS without a sustained exact-model/hardware/runtime measurement, real overlapping workers and independent accepted-task quality receipts.
 
-## 7. Definition of Done
+## 8. Definition of Done
 
-- Exact model identity and checkpoint hashes are pinned.
-- The model/GPU/runtime compatibility resolver returns a truthful result and blocks the unsupported MI300X ROCm path by default.
-- A no-spend preflight can verify hardware and credit metadata without creating an instance.
-- A separately named control model can qualify the MI300X platform only after approval.
-- The Inkling 2 Mini internal three-pass computation is preserved.
-- The outer agent loop governor prevents unbounded model/tool/task recursion and records a reasoned stop.
-- Any Inkling Mini GPU result identifies the exact supported card/runtime and is never relabelled as MI300X.
-- Every run has reproducible benchmark, quality, cost, cancellation and teardown receipts.
+- Upstream/default compatibility is honestly BLOCKED unless its exact runtime supports Mini on gfx942.
+- The Seekr candidate has full source/model/runtime hashes or stays EXPERIMENTAL.
+- No-spend source audit can run without provisioning a GPU or downloading weights.
+- One human-approved MI300X launch can start one exact model/runtime lane and produce a load receipt.
+- Single-agent read and write tasks pass independent evaluation before concurrency grows.
+- Two real isolated workers overlap and serialize integration safely before 4/8-worker tests.
+- The fixed three-pass model architecture is preserved.
+- W2-09 prevents unbounded outer agent/tool loops and records why it stopped.
+- Every run has reproducible quality, cost, cancellation and teardown evidence.
