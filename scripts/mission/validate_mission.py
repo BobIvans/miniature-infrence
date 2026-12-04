@@ -883,7 +883,7 @@ def validate_manifest() -> tuple[int, int, int]:
             and durability.get("tab_restore_uses_authenticated_snapshot_and_cursor_replay") is True
             and durability.get("no_automatic_gpu_reprovision_on_tab_reload") is True,
             "Tab state must survive GPU instance destruction via external durable storage")
-    resume_policy = durability.get("cross_instance_resume_policy", {})
+    resume_policy = durability.get("cross_instance_resume", {})
     require(resume_policy.get("logical_run_id_preserved_across_attempts") is True
             and resume_policy.get("new_attempt_and_session_id_required") is True
             and resume_policy.get("fencing_token_increment_required") is True
