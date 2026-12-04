@@ -1,17 +1,4 @@
-    require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
-            "Mission API/device dispatch must wait for immutable TaskSpec compilation")
-    require("W2-08" in task_by_id["W2-05"].get("dependencies", []),
-            "Agent Inspector must include the canonical Local PC Agent integration")
-    require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
-            "remote browser integration must reuse the canonical Miniature PC Agent")
-    require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
-            and "W2-09" in task_by_id["W4-04"].get("dependencies", []),
-            "inference admission and goodput qualification must depend on bounded agent loops")
-    require(any("BLOCKED_UNSUPPORTED_UPSTREAM" in item
-                for item in task_by_id["W4-03"].get("acceptance", [])),
-            "Inkling 2 Mini MI300X vLLM ROCm compatibility must fail closed by default")
-
-    task_spec_schema = json.loads(TASK_SPEC_SCHEMA_PATH.read_text(encoding="utf-8"))#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Dependency-free validation for the single-parent Command Center mission."""
 
 from __future__ import annotations
@@ -487,6 +474,19 @@ def validate_manifest() -> tuple[int, int, int]:
                 f"{label} must be a closed object schema")
         require(required_fields.issubset(set(schema.get("required", []))),
                 f"{label} schema is missing required fields")
+
+    require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
+            "Mission API/device dispatch must wait for immutable TaskSpec compilation")
+    require("W2-08" in task_by_id["W2-05"].get("dependencies", []),
+            "Agent Inspector must include the canonical Local PC Agent integration")
+    require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
+            "remote browser integration must reuse the canonical Miniature PC Agent")
+    require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
+            and "W2-09" in task_by_id["W4-04"].get("dependencies", []),
+            "inference admission and goodput qualification must depend on bounded agent loops")
+    require(any("BLOCKED_UNSUPPORTED_UPSTREAM" in item
+                for item in task_by_id["W4-03"].get("acceptance", [])),
+            "Inkling 2 Mini MI300X vLLM ROCm compatibility must fail closed by default")
 
     task_spec_schema = json.loads(TASK_SPEC_SCHEMA_PATH.read_text(encoding="utf-8"))
     execution_schema = task_spec_schema.get("properties", {}).get("execution", {})
