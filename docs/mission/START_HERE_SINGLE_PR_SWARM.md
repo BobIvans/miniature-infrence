@@ -20,8 +20,10 @@ This is the single canonical parent mission for the browser AI Command Center an
 14. [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) — copy-ready English coordinator prompt.
 15. [schemas/artifact_receipt.schema.json](../../schemas/artifact_receipt.schema.json), [schemas/decision_receipt.schema.json](../../schemas/decision_receipt.schema.json) and [scripts/mission/validate_mission.py](../../scripts/mission/validate_mission.py) — immutable artifact provenance, consequence-aware decision contract and static mission validator.
 16. [schemas/agent_event_envelope.schema.json](../../schemas/agent_event_envelope.schema.json) and [schemas/task_spec.schema.json](../../schemas/task_spec.schema.json) — durable event identity and immutable worker dispatch packet contracts.
-17. [DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md](DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md) — Windows-first direct PC/browser control using CDP + UIA without a Chrome extension.
-18. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
+17. [DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md](DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md) — Windows-first PC/browser control, in-tab permission requests, exact CLI previews and revocable capability grants.
+18. [INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md](INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md) — exact model profile, MI300X compatibility verdict, launch/spend gates and bounded loop policy.
+19. [schemas/local_pc_access_request.schema.json](../../schemas/local_pc_access_request.schema.json), [schemas/local_pc_capability_grant.schema.json](../../schemas/local_pc_capability_grant.schema.json) and [schemas/agent_loop_policy.schema.json](../../schemas/agent_loop_policy.schema.json) — typed approval and finite execution limits.
+20. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
 
 ## Canonical truth and repository ownership
 
