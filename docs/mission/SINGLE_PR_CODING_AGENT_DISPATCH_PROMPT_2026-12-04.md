@@ -54,6 +54,23 @@ After the Agent Floor observer gates, execute W2-07 only when its dependencies a
 
 W6-03 function/skill promotion remains blocked until W2-07's outcome/decision runtime and independent evidence checks pass.
 
+Execute the direct Local PC Agent and bounded-loop tasks:
+
+- W2-08: implement Miniature-owned Windows local agent without a Chrome-extension/SCE runtime dependency. Pair by one-time user initiation and authenticated outbound TLS. Device access requests must produce an in-tab approval card plus optional browser notification; browser notification permission denial must not disable the tab approval queue.
+- Show the exact requested target, operation, executable + argv, cwd, files, network policy, timeout, output cap and data-mutation effect before approval. Offer DENY, ALLOW_ONCE, ALLOW_FOR_TASK only. Grants are short-lived, action-limited, exact-request/TaskSpec/device/target-bound and revocable.
+- Route CLI/code through `workspace.exec` using argv arrays and `shell=False`, workspace-root-confined cwd, sanitized environment, bounded runtime/output and explicit network policy. No generic unrestricted shell, admin rights, UAC bypass, hidden input capture or implicit screen/mic/camera grant.
+- Keep browser navigation/DOM/clicks, UIA reads/invokes, pointer/keyboard, code execution and capture as separate capabilities. STOP/revoke cancels and reaps the local process tree.
+- Validate `schemas/local_pc_access_request.schema.json` and `schemas/local_pc_capability_grant.schema.json`.
+
+- W2-09: enforce `agent-loop-policy.v1` in every TaskSpec. Bound agent steps, model calls, tool calls, retries, child tasks, recursion depth, tokens per generation, model/tool deadlines and total wall time. Detect repeated action signatures/no-progress/checkpoint hashes, pause or fail with a recorded reason, checkpoint, cancel in-flight calls and enforce idempotent-only retries. Default recursive child spawning is disabled.
+- Do not disable Inkling 2 Mini's fixed internal three-pass model computation. It is not the same as an outer agent/tool loop.
+
+For W4-03/W4-04 use the exact model compatibility gate before launch:
+- Requested checkpoint: `thinkingmachines/Inkling-2-Mini`, approximately 20GB, 26.4B total parameters and fixed three-pass looped core.
+- Current published vLLM ROCm support excludes Mini; current SGLang Mini hardware matrix names MI350X/MI355X but not MI300X. Keep MI300X/gfx942 status BLOCKED_PLATFORM_COMPATIBILITY unless a new exact pinned runtime qualification proves otherwise.
+- Do not download weights or create/power on a cloud GPU before the compatibility gate and explicit owner approval for provider SKU, displayed price, maximum spend, time window and teardown.
+- A separately named MI300X platform-control model may validate the hardware path; it is not Inkling 2 Mini evidence. Do not silently substitute models or GPU SKUs.
+
 Inspect these exact revisions, port only the required files/contracts, and run tests against the parent PR head. Do not merge either stacked PR wholesale or claim their unmerged code exists on main.
 
 ~~~
