@@ -67,11 +67,32 @@ Published author-reported measurements on one MI300X:
 
 The 1,190.9 figure is shared-window aggregate decode throughput while concurrent requests are decoding; it is **not** per-agent end-to-end throughput. The same row reports 122.2 end-to-end output tokens/s including prefill. Seekr also reports selected arithmetic/image checks and 19/20 on a small five-shot GSM8K sample. These are author-reported selected tests, not independent qualification or a guaranteed result for our workload.
 
+### What the published numbers mean for our target
+
+At the reported concurrency-8 end-to-end rate of 122.2 output tokens/s, the arithmetic equivalent is approximately 439,920 output tokens/hour. This is roughly 68 times below the earlier 30M-output-tokens/hour target, which requires approximately 8,333 output tokens/s continuously. This comparison is only a scale check: it does not predict linear scaling or prove the candidate's actual MI300X performance.
+
+The 1,190.9 shared-window decode figure is a different metric measured only while requests are decoding; it must not be multiplied into an end-to-end hourly claim or treated as output per agent. We must reproduce both prefill-inclusive and decode-only metrics separately and record concurrency, output lengths and workload.
+
+The 30M/hour target therefore remains **UNQUALIFIED**. The first useful success criterion is a correct, bounded single-agent read → write → evaluator cycle, then two isolated workers and only later concurrency 4/8. A single MI300X is one inference server with batched/admitted requests, not one physical GPU per logical agent.
+
 Sources:
 - https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm
 - https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm/blob/main/UPSTREAM_README.md
 
 ### Candidate lane status
+### W4-05 — no-spend source and provenance audit
+
+The manifest assigns W4-05 to M1-007 and gates W4-02 hardware launch, W4-03 model qualification and W4-04 benchmarking. It is metadata/source inspection only:
+
+- Resolve the repository URL and full 40-character vLLM fork commit behind `391877c0f3`. The current Seekr model card supplies only the prefix; a full source repository/build tuple has not yet been resolved in this mission's public-source audit.
+- Resolve the converted model's immutable revision and every file size/LFS SHA-256 without downloading the weight files.
+- Inspect conversion-manifest hashes, shard fingerprints, tensor shapes/scales, the reported 2.41% RMS conversion error, loader and kernel implementation.
+- Resolve an immutable ROCm/vLLM/AITER/PyTorch/container build tuple, build provenance, dependency lockfiles/SBOM and licenses.
+- Record the published numbers as third-party claims; the source audit does not reproduce them.
+- Produce a signed/provenance-linked audit receipt or a typed blocker such as `BLOCKED_UNTRACEABLE_SOURCE`, `BLOCKED_HASH_MISMATCH`, `BLOCKED_LICENSE` or `BLOCKED_RUNTIME_PIN`.
+
+No weights, model binaries or 29GB artifacts may be downloaded in W4-05. It does not execute candidate code, build containers, start an inference process or create a GPU instance. The audit can end in BLOCKED if the full source cannot be identified; that is a valid result, not a reason to guess a fork URL.
+
 
 `EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION`
 
