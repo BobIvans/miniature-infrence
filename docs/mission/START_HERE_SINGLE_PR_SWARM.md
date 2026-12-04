@@ -33,6 +33,9 @@ This is the single canonical parent mission for the browser AI Command Center an
 26. [DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md](DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md) — out-of-band telemetry, authorized multimodal capture, Supabase/R2 split and cost-aware indexing.
 27. [EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md](EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md) — Type-2/no-second-LLM evaluation, one-agent→two-worker MVP, durable tab across GPU teardown, Monaco/Theia/code-server decision and AMD/NVIDIA portability.
 28. [schemas/evaluation_policy.schema.json](../../schemas/evaluation_policy.schema.json) and [schemas/accelerator_backend_profile.schema.json](../../schemas/accelerator_backend_profile.schema.json) — deterministic evaluator contract and per-device vendor backend fingerprint.
+29. [AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md](AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md) — request-to-delivery guard, automatically refreshed next-action pool, Tree-sitter/SCIP exact-SHA graph indexing, hierarchical admission, per-node RAM placement and large-agent scheduling.
+30. [schemas/next_action_candidate.schema.json](../../schemas/next_action_candidate.schema.json) and [schemas/resource_reservation.schema.json](../../schemas/resource_reservation.schema.json) — durable candidate and node-local resource reservation contracts; see W2-12, W2-13 and W2-14 in the manifest.
+31. [delivery_guard.py](../../src/inference_factory/intent_reconciliation/delivery_guard.py), [priority.py](../../src/inference_factory/planning/priority.py) and [ram_allocator.py](../../src/inference_factory/resources/ram_allocator.py) — first tested deterministic function prototypes; they are not yet wired to live services.
 
 ## Canonical truth and repository ownership
 
