@@ -75,6 +75,7 @@ REQUIRED_DOCS = [
     "REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md",
     "LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md",
     "RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
+    "OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -1168,6 +1169,30 @@ def validate_manifest() -> tuple[int, int, int]:
     require("schemas/conversation_segment_manifest.schema.json" in continuity_task.get("paths", [])
             and "schemas/web_egress_policy.schema.json" in egress_task.get("paths", []),
             "continuity and egress tasks must own their strict policy schemas")
+
+
+    ide_runtime_task = task_by_id.get("W3-10")
+    require(ide_runtime_task is not None, "W3-10 open-source IDE/harness qualification task is missing")
+    require(set(ide_runtime_task.get("dependencies", [])) >= {"W3-02", "W3-03", "W3-04", "W2-20"},
+            "W3-10 must use workbench, integration, security and self-optimization evidence")
+    require(bool(ide_runtime_task.get("acceptance")) and bool(ide_runtime_task.get("required_artifacts")),
+            "W3-10 must declare benchmark acceptance and adoption decision evidence")
+    require(any("Cloudroom" in item and "TaskSpec" in item for item in ide_runtime_task.get("acceptance", []))
+            and any("BB" in item and "unauthenticated" in item.lower()
+                    for item in ide_runtime_task.get("acceptance", []))
+            and any("independent" in item.lower() and "DecisionReceipt" in item
+                    for item in ide_runtime_task.get("acceptance", [])),
+            "W3-10 must test Miniature authority, BB remote API boundary and independent adoption decision")
+    editor_policy = manifest.get("editor_runtime_policy", {})
+    require(editor_policy.get("candidate_open_source_agent_ide") == "https://github.com/get-bb/bb"
+            and editor_policy.get("candidate_harness_runtime") == "https://github.com/davidondrej/cloudroom-core"
+            and editor_policy.get("miniature_remains_control_plane_authority") is True
+            and editor_policy.get("no_production_adoption_before_w310_decision_receipt") is True,
+            "editor policy must record BB/Cloudroom candidates without delegating Miniature control plane")
+    require(editor_policy.get("bb_remote_unauthenticated_dev_mode_allowed") is False
+            and editor_policy.get("cloudroom_public_funnel_allowed") is False
+            and editor_policy.get("cloudroom_harness_requires_miniature_task_spec_and_capability_grant") is True,
+            "BB/Cloudroom integration must preserve remote API and capability security boundaries")
 
 
     optimization_task = task_by_id.get("W2-20")
