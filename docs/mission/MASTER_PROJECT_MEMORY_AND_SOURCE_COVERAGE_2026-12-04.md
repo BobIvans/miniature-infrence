@@ -248,3 +248,20 @@ These additions are recorded in canonical Miniature mission PR #94. This file re
 - **Content coverage:** consolidated product/engineering requirements including AI Library/Mind Cards, Repo Map and function graph, agent swarm, VS Code-compatible workspace, compute/model routing, local PC, observation/evaluation and voluntary resource contribution.
 - **Import state:** metadata and content were available for this audit, but no full raw multi-chat export manifest, per-conversation IDs or attachment-coverage receipt is available for this file. It is not counted as a complete account history or a verified original-chat archive.
 - **Privacy:** retain original bytes in the user's private Library/object archive. Public Git may store only this sanitized metadata, the hash and a source pointer; do not copy the full private source text into this public repository.
+
+
+## 13. Agent qualification, durable Tab and staged compute architecture
+
+New architecture requirements captured 2026-12-04:
+- A second LLM is NOT a prerequisite for agent qualification or continuation. The evaluator is a separately permissioned process using deterministic tests, schema/type/build checks, integration/replay/security tests, hashes, patch ownership and benchmark receipts. Optional cross-model critique may be skipped and marked `LLM_REVIEW_SKIPPED_UNAVAILABLE`.
+- Type-2 architecture review compares alternatives, assumptions, dependencies, failure modes, rollback, cost and falsifiable tests. Store sources, alternatives, verdict, reviewer and short rationale—not hidden chain-of-thought.
+- Start with one genuine agent read task, then one reversible accepted patch, then two genuine overlapping isolated workers. Scale only when accepted coding goodput improves and the Agent Floor stays truthful.
+- The Agent Floor and Mission Control state must survive GPU instance destruction. Postgres/EventStore and private object storage live outside the GPU VM; browser storage is only a cache; GPU node is disposable compute. Flush events, persist checkpoints/artifacts and verify hashes/ACL before teardown. Stop GPU billing by destroying the instance and verifying provider-side state; do not auto-reprovision on tab reload.
+- First browser editor is embedded Monaco plus Workspace API, LSP/DAP and declared per-language toolchain adapters. Evaluate Theia or code-server/OpenVSCode Server later only if measured requirements justify a complete IDE platform.
+- Cloudroom Core by David Ondrej is a useful optional Rust coding-agent harness/session runtime reference, not a VS Code IDE. Its default no-approval execution model must not replace Miniature's approval/capability broker.
+- AMD ROCm/HIP, NVIDIA CUDA and CPU reference use a common interface with separately pinned/qualified backends. HIP/HIPIFY does not transparently bypass every CUDA-specific API/kernel. Inkling Mini remains separately NOT_SUPPORTED on upstream ROCm until exact checkpoint/runtime/hardware proof.
+
+The ordered execution stages are recorded in the machine manifest and the architecture decision:
+STAGE_0 Type-2 architecture/source audit → STAGE_1 observable one-worker Tab and durable Agent Floor → STAGE_2 one-agent read/write then two-worker swarm → STAGE_3 single-GPU backend/model qualification and throughput/goodput optimization → STAGE_4 full workbench/integrations/device/resource ecosystem.
+
+These are mission contracts. They do not mean the browser Tab, object store, agent runtime or GPU is deployed.
