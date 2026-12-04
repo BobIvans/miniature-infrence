@@ -544,9 +544,9 @@ def validate_manifest() -> tuple[int, int, int]:
     require(any("third-party claims" in item.lower() or "third_party_claim" in item.lower()
                 for item in task_by_id["W4-03"].get("acceptance", [])),
             "published Seekr throughput figures must remain third-party claims")
-    require(any("single agent reading" in item.lower()
+    require(any("measures a single agent reading" in item.lower()
                 for item in task_by_id["W4-04"].get("acceptance", []))
-            and any("single agent writing" in item.lower()
+            and any("measures one isolated agent writing" in item.lower()
                     for item in task_by_id["W4-04"].get("acceptance", []))
             and any("two real overlapping workers" in item.lower()
                     for item in task_by_id["W4-04"].get("acceptance", [])),
