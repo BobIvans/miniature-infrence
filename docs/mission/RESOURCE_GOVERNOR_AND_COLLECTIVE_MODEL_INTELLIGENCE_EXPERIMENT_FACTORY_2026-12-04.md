@@ -457,3 +457,10 @@ These are starting points for the experiment registry. Pin exact versions/commit
 - Combining On-Policy Optimization and Distillation for Long-Context Reasoning (2026): https://arxiv.org/abs/2605.12227
 - OpenAI Sign in with ChatGPT terms: https://openai.com/policies/sign-in-with-chatgpt-terms/revisions/2026-11-04/
 
+
+
+## 11. Platform self-optimization council
+
+W2-20 formalizes the observer's continuous improvement loop: canonical resource-friction events → root-cause hypotheses → matched experiments → independent evaluator → single-writer integration. It covers scheduler, worker placement, storage, WAL/backups, retrieval, model memory, inference routes, egress, formats, workspace and sandbox transformations. It must compare accepted goodput, quality, cost and failure rate, not optimize raw tokens/sec in isolation. Agents may author a proposal and a sandbox patch, but cannot approve their own changes, raise authority/budgets, change data purpose or modify production access policies without owner approval.
+
+Unknown formats remain preserved in the W5-04 registry; new adapters are benchmarked and security-tested before broad ingestion.
