@@ -1257,7 +1257,9 @@ def validate_manifest() -> tuple[int, int, int]:
             and partner_policy.get("recipient_acceptance_required") is True
             and partner_policy.get("silence_is_acceptance") is False
             and partner_policy.get("decline_keeps_all_unshared_context_private") is True
-            and partner_policy.get("fifty_percent_discount_is_guaranteed") is False,
+            and partner_policy.get("fifty_percent_discount_is_guaranteed") is False
+            and partner_policy.get("reciprocal_pitches_require_independent_sender_approval") is True
+            and partner_policy.get("mutual_collaboration_requires_both_pitches_reviewed") is True,
             "partner discovery must remain opt-in, private by default and non-promissory")
 
     for task_id, expected_owner in (("W3-11", "M1-004"), ("W6-18", "M1-002"),
@@ -1277,6 +1279,8 @@ def validate_manifest() -> tuple[int, int, int]:
             "W6-18 must keep golden-data quality independent from training eligibility")
     require(set(task_by_id["W6-19"].get("dependencies", [])) >= {"W1-15", "W2-17", "W3-03", "W3-08", "W6-16"}
             and any("decline" in item.lower() and "private" in item.lower()
+                    for item in task_by_id["W6-19"].get("acceptance", []))
+            and any("reciprocal pitch" in item.lower() and "independently approves" in item.lower()
                     for item in task_by_id["W6-19"].get("acceptance", [])),
             "W6-19 must require scoped consent, ChatGPT/app integration and private decline semantics")
     require(set(task_by_id["W6-20"].get("dependencies", [])) >= {"W3-04", "W6-16", "W6-18", "W6-19"}
