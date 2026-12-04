@@ -4,7 +4,8 @@
 **Parent mission:** docs/mission/COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md  
 **Memory seed:** Studious Pancake PR #731  
 **Existing execution work:** Miniature PR #87 and #89  
-**Existing roadmap owners:** INF-081 and INF-082
+**Existing roadmap owners:** INF-081 and INF-082  
+**Browser/desktop owner to reuse:** `BobIvans/scaling-chrome-extensions` main `2bda32d0b3b51ceb98db09fb1591100a843fabff`
 
 ## 1. Goal of one coordinated launch
 
@@ -48,8 +49,8 @@ Owns threat model, redaction, ACL tests, event provenance, STOP/cancellation tes
 Phase A — parallel audit:
 - M1-001: inspect current source/import owners and INF-081.
 - M1-002: inspect IDs, topic/idea and current dedup primitives.
-- M1-004: audit local/browser surfaces and authorization boundaries.
-- M1-005: audit PR #87 and available event APIs.
+- M1-004: audit and extend `scaling-chrome-extensions` local/browser surfaces; verify exact main SHA, native-host installation, Windows behavior and authorization boundaries. Do not assume historical handoff claims are currently qualified.
+- M1-005: audit Miniature PR #87 and available event APIs; connect them to the Scaling Chrome Extensions local/browser runtime rather than creating duplicate browser/Library owners.
 - M1-006: audit Studious #723 capsule producer and Miniature consumer.
 - M1-007: inspect inference gateway and MI300X active profile.
 - M1-008: inspect trust boundary and tests.
@@ -63,8 +64,8 @@ Phase C — independent implementation:
 - History ingestion/checkpoint changes in the memory owner.
 - Topic/idea identity and dedup projection tests.
 - Context retrieval and source-linked packet compilation.
-- UI/inspector changes over real event/session APIs.
-- Local/browser adapter tests.
+- UI/inspector changes over real Miniature event/session APIs.
+- Local/browser adapter tests in `scaling-chrome-extensions`, including real Windows/Chrome native-host verification when the target device is available.
 - Studious context resolver and exact-SHA verification.
 - Inference provider/node telemetry and budget wiring.
 
