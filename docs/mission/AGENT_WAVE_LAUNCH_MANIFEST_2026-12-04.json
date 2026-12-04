@@ -324,6 +324,53 @@
             "No second EventStore, scheduler, task ledger, Library or consent registry"
           ],
           "source_contract_refs": []
+        },
+        {
+          "id": "W0-09",
+          "owner": "M1-007",
+          "scope": "Perform a no-spend, source-pinned Type-2 review of durable agent execution, context/state graphs, agent interoperability, live UI protocols, GenAI observability, data lineage and heterogeneous compute schedulers. Map useful principles to Miniature's existing ownership contracts and propose only evidence-backed gaps; do not introduce a second control plane.",
+          "paths": [
+            "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md",
+            "docs/mission/ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md",
+            "docs/mission/OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-04",
+            "W0-06",
+            "W0-07"
+          ],
+          "acceptance": [
+            "Compare Temporal, Restate, Hatchet and DBOS for durable execution, event history, replay, retries, timers, human waits, cancellation, compensation and recovery; compare LangGraph, PydanticAI, Mastra and OpenAI Agents SDK for task/agent state and handoffs.",
+            "Compare MCP, A2A, AG-UI and ACP for agent-to-tool, agent-to-agent, agent-to-user and IDE/editor integration; distinguish stable specs, draft/preview features and vendor-specific APIs.",
+            "Compare OpenTelemetry GenAI/agent spans, OpenLineage, Marquez, MLflow, DVC, lakeFS and related lineage/version patterns for task/run/model/dataset/artifact/evaluation identity and traceability.",
+            "Compare Ray resource-aware tasks/actors/placement groups and Kubernetes/Slurm-style schedulers with existing W6-07..W6-12 node-local vector reservations, fairness, preemption, locality and checkpointing.",
+            "Compare Cloudroom Core, Codex CLI/app-server, OpenCode, Pi and the existing W3-10 harness/IDE candidates; include credential-owner boundaries, session export, local/cloud transitions, event capture, stop and workspace isolation.",
+            "Create a capability matrix against existing Miniature tasks and contracts; label each idea COVERED, PARTIAL, MISSING, INCOMPATIBLE or NOT_JUSTIFIED with exact source and current repo path/task evidence.",
+            "Recommend at most three actionable gaps. Each recommendation must include an ADR, expected benefit, competing option, benchmark, security impact, migration path and reason existing owner services cannot cover it.",
+            "Keep the review metadata/source inspection only. No package installation, provider provisioning, network exposure, paid service, database migration or source-code execution.",
+            "Preserve one Mission DAG, EventStore, Source Library, consent/grant registry, lease authority, resource scheduler, model router and integration writer. Do not select a framework for brand recognition alone."
+          ],
+          "required_artifacts": [
+            "sota_architecture_comparison_matrix",
+            "protocol_and_runtime_version_license_manifest",
+            "existing_capability_coverage_map",
+            "targeted_architecture_decision_receipts"
+          ],
+          "interfaces": [
+            "sota-agent-platform-review.v1",
+            "protocol-interop-review.v1",
+            "architecture-coverage-map.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No duplicate scheduler/event ledger/Library/consent registry",
+            "No framework adoption or provider provisioning",
+            "No production deployment or paid usage",
+            "No claim of superiority without a matched benchmark"
+          ]
         }
       ]
     },
@@ -1036,6 +1083,57 @@
             "No fabricated or fixture metrics labelled live",
             "No full prompt or hidden reasoning capture",
             "No GPU auto-provisioning or spend"
+          ]
+        },
+        {
+          "id": "W1-18",
+          "owner": "M1-008",
+          "scope": "Specify and qualify the user-facing data lifecycle agreement and enforceable service controls for access, retrieval/export, correction, restriction, consent withdrawal, deletion, retention, legal holds, security suspension and restore. Align platform terms with actual storage/source/consent architecture and applicable Latvia/EU requirements.",
+          "paths": [
+            "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md",
+            "docs/mission/MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md",
+            "docs/mission/PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md",
+            "schemas/participation_consent.schema.json",
+            "src/inference_factory/consent"
+          ],
+          "dependencies": [
+            "W0-06",
+            "W1-02",
+            "W1-15"
+          ],
+          "acceptance": [
+            "Define distinct controller/processor and ownership roles for user originals, user-created derivatives, Miniature operational telemetry, third-party source data, provider outputs, evaluation records and training candidates; do not assume one blanket licence.",
+            "Publish per-purpose data schedules showing source categories, purposes, recipients/subprocessors, regions, retention clocks, user controls, provider terms and withdrawal route.",
+            "Specify user data access, retrieval/export, rectification, portability, restriction, objection, consent withdrawal and erasure request handling where legally applicable, together with exceptions/legal bases that require counsel review.",
+            "Specify when and how Miniature may temporarily restrict an account, integration, processing route or retrieval access for security containment, legal compliance, abuse response, compromised credentials or a documented contractual reason; every restriction must have scope, reason code, audit event, review path and expiry/reconsideration.",
+            "Keep service suspension separate from user data ownership, lawful retrieval/export and deletion. A security hold must not silently convert into a blanket data confiscation or permanent access denial.",
+            "Define storage lifecycle for canonical objects, object versions, backups, Telegram BYOS pointers, caches, replicas, FTS/vector indexes, transcripts, datasets, model experiment artifacts and audit receipts. Withdrawal/deletion lineage must be testable.",
+            "Disclose backup/restore objectives, retention and residual deletion timing; document material service availability and BYOS-provider dependencies. Do not promise physically unlimited, permanently available or single-copy storage.",
+            "Ensure the agreement does not attempt to waive mandatory data-subject rights or hide material retention/recovery limitations; obtain qualified Latvia/EU legal review before production terms.",
+            "Implement tenant-isolated export package, request status, audit receipt, downstream deletion/restriction work queue, legal hold and restore verification tests over the existing W1-02/W1-15/W6-16 owners.",
+            "Test data-subject requests, revoked purpose, conflicting legal hold, cross-tenant export denial, disconnected provider, lost BYOS authorization, immutable audit retention and deletion propagation across derivatives."
+          ],
+          "required_artifacts": [
+            "data_lifecycle_and_user_rights_matrix",
+            "terms_and_privacy_schedule_draft",
+            "export_and_retrieval_receipt",
+            "restriction_and_security_hold_state_machine",
+            "deletion_and_derivative_lineage_tests",
+            "latvia_eu_legal_review_receipt"
+          ],
+          "interfaces": [
+            "user-data-lifecycle.v1",
+            "data-access-export.v1",
+            "data-restriction.v1",
+            "data-deletion-lineage.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No blanket waiver of mandatory user/data-subject rights",
+            "No secret data access or permanent blanket withholding",
+            "No undisclosed training rights or indefinite retention claim",
+            "No false promise of infinite storage or zero data-loss risk"
           ]
         }
       ]
@@ -1885,7 +1983,10 @@
             "Do not claim parallel chats share one combined context window; each session receives only its assigned context item/delta and writes a receipt to the shared relay.",
             "Provide cursor-based live pull/subscribe for a new assistant session: fetch latest compact mission snapshot and only event/context deltas after its previous receipt; preserve caller-supplied chat label and never assume access to private ChatGPT conversation IDs.",
             "The handoff capsule includes latest PR/manifest SHA, EventStore cursor, active/stale agent evidence, in-flight tasks, last verified artifacts/evaluations, unresolved blockers, resource/consent state and explicit coverage omissions.",
-            "A new ChatGPT chat can supervise through an authorized MCP/App tool if connected; otherwise export one copy-ready Markdown/JSON packet and use current GitHub evidence without pretending it is a live EventStore stream."
+            "A new ChatGPT chat can supervise through an authorized MCP/App tool if connected; otherwise export one copy-ready Markdown/JSON packet and use current GitHub evidence without pretending it is a live EventStore stream.",
+            "Expose a live coverage board for batches of assignments (for example 10 tickets distributed to 4 reviewer chats): atomically show READY, CLAIMED, PICKED_UP, PROCESSING, REVIEW_RETURNED, VERIFIED, BLOCKED, STALE and RELEASED totals, with the remaining unclaimed tickets visible.",
+            "Support multiple read-only reviewers against exact pinned sources while preventing duplicate exclusive claims; claim expiry or session disconnect returns only unprocessed work to READY after lease/fencing reconciliation.",
+            "Provide optional GitHub reaction/emoji aliases as presentation projections: ⬜ READY, 👀 CLAIMED, 🧵 PICKED_UP, 🛠 PROCESSING, 🧪 VERIFY, ✅ VERIFIED/APPLIED, ⚠️ STALE, 🧱 BLOCKED and ↩️ RELEASED. Emoji alone never proves a state transition; the exact typed claim/receipt in EventStore remains authoritative."
           ],
           "required_artifacts": [
             "assistant_context_item_schema",
@@ -1895,7 +1996,10 @@
             "exact_and_near_duplicate_reconciliation_tests",
             "cross_repository_owner_routing_tests",
             "free_plan_context_pack_budget_receipt",
-            "manual_review_bundle_export"
+            "manual_review_bundle_export",
+            "live_review_coverage_projection",
+            "emoji_alias_and_structured_command_reconciliation_tests",
+            "remaining_ready_work_reconciliation_receipt"
           ],
           "interfaces": [
             "assistant-context-item.v1",
@@ -2106,7 +2210,10 @@
             "Preserve reviews against old SHAs and mark STALE_FOR_CURRENT_HEAD when the PR advances; re-review requires a new linked assignment, never silent reassignment.",
             "Capture verdict, severity, exact path/line/artifact anchors, evidence references, concise rationale, test suggestions, reviewer label and conflict/dissent metadata; never request hidden chain-of-thought.",
             "Require independent M1-008 adjudication for critical conflicts or policy/security-sensitive findings; reviewers cannot approve their own patches or merge.",
-            "Enforce tenant ACL, source consent, redaction and bounded packet budgets; test replay, duplicate assignment, stale head, wrong bundle hash and cross-tenant denial."
+            "Enforce tenant ACL, source consent, redaction and bounded packet budgets; test replay, duplicate assignment, stale head, wrong bundle hash and cross-tenant denial.",
+            "Support a ten-ticket/four-reviewer fixture: assign exactly four disjoint or intentionally shared pinned packets, atomically mark only acknowledged claims as CLAIMED/PICKED_UP, and keep the other six READY without hiding or duplicating them.",
+            "Render optional emoji aliases in UI/GitHub as status hints only; an issue reaction cannot mark PICKED_UP, VERIFIED or APPLIED without a matching assignment/session receipt and evidence hash.",
+            "Expose explicit comment commands for claim, picked-up, review-return, block and release; bind every command to authenticated actor, assignment ID, lease generation and exact packet hash."
           ],
           "required_artifacts": [
             "review_assignment_schema",
@@ -2114,7 +2221,10 @@
             "manual_chatgpt_free_review_roundtrip",
             "review_receipt_hash_verification_tests",
             "stale_head_reassignment_tests",
-            "independent_review_conflict_receipt"
+            "independent_review_conflict_receipt",
+            "ten_ticket_four_reviewer_coverage_fixture",
+            "emoji_projection_and_receipt_authority_tests",
+            "remaining_unclaimed_assignment_reconciliation"
           ],
           "interfaces": [
             "review-assignment.v1",
@@ -2656,7 +2766,10 @@
             "Test session history export/import, exact source/event references, workspace persistence, worker reboot recovery, browser refresh and independent GPU instance destruction; external session teleport is only an interactive convenience and never replaces Miniature's verified checkpoint/fencing protocol.",
             "Benchmark Options A/B/C/D from the evaluation document on identical synthetic tasks: start latency, active/idle CPU/RAM/disk, process counts, streaming/reconnect, steer/handoff, accepted coding goodput, evaluator pass rate, retries/rework, operator UX, lock-in and cost per accepted task.",
             "An independent M1-008 evaluator, not the implementer or benchmark runner, publishes the hash-pinned DecisionReceipt with verdict ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER; record evidence, tradeoffs, rejected alternatives and unresolved blockers.",
-            "The initial spike is CPU-only, isolated and no-spend. Adoption, external network exposure, deployment, provider credential use or GPU integration requires separate security evaluation and owner approval."
+            "The initial spike is CPU-only, isolated and no-spend. Adoption, external network exposure, deployment, provider credential use or GPU integration requires separate security evaluation and owner approval.",
+            "Treat Cloudroom Cloud Credits as cloud-sandbox compute credits, not model tokens. Verify local threads, active cloud sandbox charges, idle/waiting behaviour, user's model-account billing and history/storage retention as distinct dimensions.",
+            "Test at least one local Codex CLI harness authenticated by the user on a synthetic repository. Map user-owned provider login, session ID, worktree/base SHA, structured events and output hashes to canonical Miniature receipts.",
+            "Compare OpenCode/Pi/Codex/Claude Code and Cloudroom Core as harness/session adapters while retaining Miniature as the single mission, task, permission, budget, consent, STOP and integration authority."
           ],
           "required_artifacts": [
             "bb_upstream_pin_license_sbom_receipt",
@@ -2711,7 +2824,11 @@
             "Provider outputs and imported conversations are untrusted data; prompt injection never grants tools, secrets, repository write, device control, model-training or budget authority.",
             "ChatGPT consumer sessions are available only via a supported official integration or explicit user-mediated transfer; never scrape private chat tabs, cookies, account credentials or hidden conversation identifiers.",
             "Demonstrate scope minimisation, tenant isolation, source ACLs, revocation latency, cursor replay, duplicate suppression, restart recovery, provider error/rate-limit handling and no cross-floor authority inheritance.",
-            "A provider/API outage or revoked connector creates a truthful BLOCKED/STALE state and never fabricates live worker activity."
+            "A provider/API outage or revoked connector creates a truthful BLOCKED/STALE state and never fabricates live worker activity.",
+            "Expose a narrow, authenticated SupervisorBridge contract for mission snapshot, event deltas after cursor, task detail, pinned ReviewBundle export, task proposal, pause/stop request and receipt import; map every call to the existing Mission API/EventStore and capability grant.",
+            "Use an official ChatGPT Apps SDK/MCP integration only when that user's plan, connection mode, distribution and OpenAI app approval support the requested tool surface. Current ChatGPT Free users must retain a manual SupervisorBundle/ReviewBundle path where custom MCP connection is unavailable.",
+            "Never claim that the current ChatGPT web conversation is live-connected merely because Miniature exposes an API. Require an authenticated connector/session and a verified event cursor before showing live data.",
+            "ChatGPT Free local Codex is handled as a user-owned local coding harness by W4-11, not as a hidden browser/consumer-chat API or a hosted subscription-token route."
           ],
           "interfaces": [
             "external-floor-session.v1",
@@ -2765,7 +2882,7 @@
             "Allow strong reasoning/coding profiles including authorised Claude Sonnet 5.5 where available, or current compatible Anthropic Sonnet replacement, when API access, permissions, source policy and budget allow it; QUICK pilot limits must not exclude this capability.",
             "Gemini Free API routes are eligible only when user-selected data policy permits current Free Tier data-use terms; provider-side improvement is not Miniature's training licence.",
             "xAI/Grok API usage is billed separately from consumer Grok Free; do not promise a free API quota or treat consumer UI as programmable endpoint.",
-            "OpenAI API routes use official credentials and terms; ChatGPT Free stays user-mediated unless a supported official integration becomes available.",
+            "OpenAI API routes use official credentials and API billing; ChatGPT Free consumer chat remains USER_MEDIATED_UI, while Codex Local is a separate user-owned local harness route with limited Free usage and is specified by W4-11.",
             "Local Inkling and remote provider profiles have separate compatibility, privacy and cost gates. Do not silently substitute models, quantization or GPU hardware.",
             "Fallback only to another route permitted by the same source ACL/consent and task budget; every fallback records why.",
             "Return route receipt with provider/model/version, request purpose, policy snapshot, source refs, limits, usage, cost, latency, fallback and evaluator outcome.",
@@ -2778,7 +2895,9 @@
             "Independent consumer-PC replicas use whole-request routing by default. Tensor/pipeline/expert parallelism across nodes is eligible only with an exact compatible model/runtime and measured low-latency, high-bandwidth interconnect qualification.",
             "Provider API quotas and local model capacity are separate budgets. ChatGPT/Gemini/Grok subscription entitlements are never pooled or represented as a resource contributed by another user.",
             "For Sign in with ChatGPT plan usage, follow current official plan, application and distribution eligibility. Local open-source/personal integrations and remotely hosted/paid apps have different approval requirements; do not activate hosted usage before the required OpenAI approval/waitlist.",
-            "The plan-usage route is the authenticated user's own provider entitlement, not a transferable token bucket. Isolate account identity, app limits, usage receipts and per-user tasks; never pool, resell, gift, rotate or cross-fulfil subscriber allowances."
+            "The plan-usage route is the authenticated user's own provider entitlement, not a transferable token bucket. Isolate account identity, app limits, usage receipts and per-user tasks; never pool, resell, gift, rotate or cross-fulfil subscriber allowances.",
+            "Register ChatGPT Codex Local as a distinct USER_OWNED_LOCAL_HARNESS route, not OFFICIAL_API, Codex Cloud or external-app plan usage. Free access is limited and account-specific; do not promise unlimited calls.",
+            "External commercial/hosted app plan-usage remains subject to current OpenAI eligibility and partner approvals; Codex App Server legacy auth is not permitted for commercial/hosted use without explicit approval."
           ],
           "required_artifacts": [
             "provider_profile_schema",
@@ -3247,6 +3366,67 @@
             "No artificial concurrency maximum independent of measured capacity",
             "No reduction of Inkling's fixed trained three-pass architecture"
           ]
+        },
+        {
+          "id": "W4-11",
+          "owner": "M1-007",
+          "scope": "Implement a provider-neutral eligible-free-coding-capacity registry and user-owned local coding-harness adapter, prioritizing official Codex CLI Local under a user's own ChatGPT Free sign-in while keeping model entitlements, official free API quotas, cloud sandbox credits and physical compute separate. Reuse W4-01 and W3-10 rather than building a second router or scheduler.",
+          "paths": [
+            "schemas/user_coding_harness_connection.schema.json",
+            "schemas/free_capacity_offer.schema.json",
+            "schemas/coding_harness_session_receipt.schema.json",
+            "src/inference_factory/providers/free_capacity",
+            "src/inference_factory/workers/coding_harnesses",
+            "tests/inference/free_capacity",
+            "tests/workers/coding_harnesses",
+            "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md"
+          ],
+          "dependencies": [
+            "W1-15",
+            "W3-10",
+            "W3-11",
+            "W4-01",
+            "W4-07"
+          ],
+          "acceptance": [
+            "Register user-owned Codex CLI/IDE local sessions as a USER_OWNED_LOCAL_HARNESS route. Codex is available on ChatGPT Free with limited usage; Codex Cloud is not included with Free. Account quota is dynamic/UNKNOWN until observed from supported usage data.",
+            "Launch Codex only on an explicitly paired user device, under the user's own local sign-in and selected worktree. Initial CLI mode uses the documented JSONL event stream (for example codex exec --json), a scoped workspace-write sandbox and on-request approvals; no dangerous bypass flags.",
+            "Collect only approved operational events, final outputs, patch/artifact hashes, command exits and available usage counters; never collect hidden chain-of-thought, OAuth tokens, browser cookies, 2FA material or unrelated local files.",
+            "Support safe process-tree STOP, checkpoint, resume, stale-attempt fencing, workspace cleanup and per-task capability/expiry. A CLI process that is merely launched is not marked RUNNING until observed heartbeat/process evidence exists.",
+            "Support other harness adapters (Cloudroom Core, OpenCode, Pi, Claude Code, Agent Zero and future ACP-compatible executors) behind the same TaskSpec/AgentEventEnvelope/ArtifactReceipt contract; each harness retains its own user/provider account and terms.",
+            "Track model/provider free quotas, Codex plan usage, Cloudroom Cloud Credits, local CPU/GPU compute and infrastructure credits as distinct typed capacity classes. Do not call Cloudroom compute credits model tokens.",
+            "Refresh and record exact free-model/quota/terms metadata at admission for eligible official routes including Gemini Free Tier, OpenRouter :free variants, OpenCode free catalog, Groq and Hugging Face Inference Providers; availability and rates are dynamic and account-specific.",
+            "Never pool or transfer ChatGPT, Claude, Gemini, Groq or other subscription entitlements across tenants; no credential sharing, account farming, rotation, quota evasion, resale or cross-user fulfilment.",
+            "Use official plan-usage integrations for external hosted applications only after app and distribution eligibility is verified; current ChatGPT plan-usage eligibility for participating external apps excludes Free. Do not use legacy Codex App Server authentication for a hosted commercial service without explicit OpenAI approval.",
+            "Route private user code only to a user-approved local harness or provider whose data-use/retention terms match the task's ACL and purpose. Unknown provider privacy policy blocks private-data dispatch.",
+            "On quota exhaustion, stop/queue the task or choose only another separately eligible route within the same user's consent and budget; never silently switch to paid usage or another user's quota.",
+            "Benchmark identical real coding tasks against the same source commit and evaluator: accepted patch rate, tests, security regressions, rework, p50/p95 latency, user interruption, local resource draw, free quota consumed and cost per accepted task.",
+            "Support at least one local Codex Free task end-to-end before expanding concurrent local harnesses. Progressive concurrency must not be used to circumvent a provider's per-account usage limits."
+          ],
+          "required_artifacts": [
+            "user_coding_harness_connection_schema",
+            "local_codex_jsonl_event_adapter",
+            "codex_free_local_task_receipt",
+            "cloudroom_credit_vs_model_usage_accounting",
+            "free_provider_quota_and_terms_snapshot",
+            "local_stop_resume_and_workspace_isolation_tests",
+            "matched_coding_harness_goodput_benchmark"
+          ],
+          "interfaces": [
+            "user-coding-harness.v1",
+            "free-capacity-offer.v1",
+            "coding-harness-session.v1",
+            "free-provider-capacity.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No ChatGPT Free API or unlimited Codex claim",
+            "No hosted Codex/legacy app-server auth without approval",
+            "No cross-user subscription/allowance pooling",
+            "No credential/cookie/2FA extraction",
+            "No silent paid fallback or provider quota circumvention"
+          ]
         }
       ]
     },
@@ -3714,7 +3894,11 @@
             "Apply per-tenant and per-project fair share, quotas, borrowing/return, backpressure, queue-age protection and reserved capacity for evaluator, integration and recovery work.",
             "Support preemption only for declared preemptible/best-effort workload classes; checkpoint before release and reject stale fencing generations after reclaim.",
             "Reconcile node meter, reservations and actual work outputs; unknown or contradictory telemetry becomes UNVERIFIED, not free capacity or payable usage.",
-            "Test overcommit races, node disappearance, stale snapshots, expired consent, owner revoke, heterogeneous device compatibility, queue fairness, restart rebuild and budget exhaustion."
+            "Test overcommit races, node disappearance, stale snapshots, expired consent, owner revoke, heterogeneous device compatibility, queue fairness, restart rebuild and budget exhaustion.",
+            "Classify workloads by minimum/preferred resource vectors, splittability, memory locality, expected duration, preemption/checkpoint support, data sensitivity, deadline and owner/tenant priority.",
+            "Prefer the smallest feasible node or compatible pool for small tasks, preserving scarce high-RAM/VRAM/HBM devices for workloads that need them; use measured best-fit/least-fragmenting or locality-aware placement and benchmark against alternative placement heuristics.",
+            "Place large indivisible tasks only on a compatible node/device or qualified gang of nodes that meets exact per-node resource and interconnect needs. Splittable map/reduce work may fan out across nodes with explicit artifact/checkpoint transfer.",
+            "Expose per-user request/offer/available/reserved/consumed/released capacity and explain the feasible placement, queue/blocker, estimated cost and alternatives. Provider subscription quotas remain owner/account-scoped and are not pooled across users."
           ],
           "required_artifacts": [
             "resource_pool_snapshot_receipt",
@@ -4371,6 +4555,55 @@
             "No anomaly finding based only on a resource request or user characteristics",
             "No self-approval, self-escalation, automatic spend or production policy changes",
             "No duplicate EventStore, Library, scheduler, consent or resource authority"
+          ]
+        },
+        {
+          "id": "W6-22",
+          "owner": "M1-000",
+          "scope": "Produce an evidence-backed non-dilutive financing and capital-readiness strategy for Miniature's future business model, including realistic company valuation and debt-capacity scenarios only when owner-supplied financial evidence exists. Preserve the objective of avoiding unnecessary equity dilution while explaining that debt, grants, customer prepayments and share-backed borrowing have different costs and risks.",
+          "paths": [
+            "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md",
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W0-08",
+            "W2-07",
+            "W6-16",
+            "W6-18"
+          ],
+          "acceptance": [
+            "Map revenue models: enterprise/subscription, usage-based inference and storage, marketplace/service fees, compute exchange take rate, annual capacity contracts, prepaid customer credits, licensing and managed deployments.",
+            "Compare non-dilutive routes: grants/R&D programs/tax incentives, customer prepayment, contracted receivables financing, equipment finance, asset-backed credit, venture debt, growth debt and loans secured by founder/private-company shares.",
+            "Pin jurisdiction, eligibility, timing, application/monitoring burden, security/collateral, interest/fees, covenants, warrants/equity kickers, recourse, default remedies, restrictions and reporting requirements for every route.",
+            "Build a financial model that remains NOT_ESTIMABLE until owner supplies verified revenue/ARR, growth, gross margin, retention, customer concentration, contracts/backlog, burn/runway, EBITDA/free cash flow, assets/IP ownership, existing debt/liens, cap table, collateral value/marketability and jurisdiction.",
+            "Provide downside/base/upside cases with explicit assumptions, sensitivity ranges, revenue and cash-flow projections, unit economics, debt-service coverage and loan repayment schedule. Separate enterprise valuation from borrowing capacity.",
+            "Model any USD 1B debt scenario only as a stress-test of required scale, collateral, cash flow, covenants and lender concentration; never imply that the current repository or an unlaunched user-growth target supports such a loan.",
+            "Explain private-share-backed borrowing risks: illiquidity, transfer restrictions, valuation discounts/haircuts, margin calls, forced sale, recourse, control rights and default. It is not free cash and does not guarantee founder control.",
+            "Account for venture-debt warrants, fees and equity-linked economics. A no-equity-sale objective does not imply zero dilution or zero financing cost.",
+            "Require source hashes, date, jurisdiction, assumptions, sensitivity, independent reviewer and DecisionReceipt for every financing conclusion; do not scrape or infer confidential cap-table/financial data.",
+            "Research and model only. No loan application, share pledge, securities offer/marketing, personal guarantee, financial transaction, lender contact or representation of guaranteed funding."
+          ],
+          "required_artifacts": [
+            "non_dilutive_financing_comparison",
+            "owner_supplied_financial_input_schema",
+            "three_case_company_unit_economics_model",
+            "debt_service_and_collateral_sensitivity",
+            "one_billion_facility_feasibility_stress_test",
+            "independent_financing_readiness_decision"
+          ],
+          "interfaces": [
+            "non-dilutive-financing.v1",
+            "company-unit-economics.v1",
+            "debt-capacity-scenario.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No invented company valuation/profit or billion-dollar eligibility claim",
+            "No loan or share pledge execution",
+            "No hidden or scraped financial information",
+            "No representation that debt is free money or risk-free"
           ]
         }
       ]
