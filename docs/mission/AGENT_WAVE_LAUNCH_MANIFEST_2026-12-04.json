@@ -881,7 +881,8 @@
             "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview",
             "https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp",
             "schemas/local_pc_access_request.schema.json",
-            "schemas/local_pc_capability_grant.schema.json"
+            "schemas/local_pc_capability_grant.schema.json",
+            "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md"
           ]
         },
         {
@@ -928,6 +929,11 @@
             "No automatic retry for non-idempotent unknown-outcome actions",
             "No loop-governor override by an agent",
             "No automatic cloud or GPU provisioning"
+          ],
+          "source_contract_refs": [
+            "schemas/task_spec.schema.json",
+            "schemas/agent_loop_policy.schema.json",
+            "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md"
           ]
         }
       ]
@@ -1318,5 +1324,36 @@
     "short_lived_scoped_capability_grant_required": true,
     "visible_session_and_stop_required": true,
     "screen_microphone_camera_capture_default": false
+  },
+  "model_launch_policy": {
+    "schema_version": "model-launch-policy.v1",
+    "requested_model_id": "thinkingmachines/Inkling-2-Mini",
+    "accelerator_target": "AMD Instinct MI300X",
+    "architecture_target": "gfx942",
+    "current_compatibility_status": "BLOCKED_PLATFORM_COMPATIBILITY",
+    "blocked_default_runtime_lanes": [
+      "vLLM ROCm: Inkling2LoopForConditionalGeneration is explicitly excluded from ROCm support in the current supported-model note.",
+      "SGLang Mini hardware matrix: published Mini support lists MI350X/MI355X but not MI300X."
+    ],
+    "model_checkpoint_size_approx_gb": 20,
+    "hbm_capacity_bytes_per_mi300x": 206158430208,
+    "internal_model_loop_passes": 3,
+    "internal_model_loop_may_be_modified": false,
+    "require_exact_model_checkpoint_hashes": true,
+    "require_versioned_runtime_gpu_compatibility": true,
+    "allow_weight_download_before_compatibility_and_approval": false,
+    "allow_cloud_launch_before_explicit_owner_spend_approval": false,
+    "auto_gpu_provision": false,
+    "platform_control_model_must_be_explicitly_named": true,
+    "platform_control_results_are_not_inkling_qualification": true,
+    "require_independent_correctness_and_quality_receipt": true,
+    "compatibility_sources": [
+      "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "https://docs.vllm.ai/en/latest/models/supported_models/",
+      "https://www.sglang.io/blog/inkling-2-small-day0-support",
+      "https://www.amd.com/en/products/accelerators/instinct/mi300x.html"
+    ],
+    "loop_policy_schema": "schemas/agent_loop_policy.schema.json",
+    "outer_agent_loop_requires_finite_task_spec_policy": true
   }
 }
