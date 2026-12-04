@@ -61,3 +61,5 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 
 26. [DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md](DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md) — multi-resource PC contributions, RAM/VRAM/cache semantics, node agents, heterogeneous AMD/NVIDIA inference, fair admission and 1,000-agent scale gates.
 27. [schemas/compute_node_capability.schema.json](../../schemas/compute_node_capability.schema.json), [schemas/resource_pool_snapshot.schema.json](../../schemas/resource_pool_snapshot.schema.json) and [schemas/resource_vector_reservation.schema.json](../../schemas/resource_vector_reservation.schema.json) — typed hardware inventory, aggregate capacity projection and unit-correct node-local reservations.
+
+28. [schemas/resource_contribution_offer_v2.schema.json](../../schemas/resource_contribution_offer_v2.schema.json) — strict typed contribution offer, schedule, network cap, owner controls and compensation policy.
