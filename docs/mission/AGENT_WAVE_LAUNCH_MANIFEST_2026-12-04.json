@@ -444,12 +444,16 @@
             "Every event carries schema version, event ID, producer identity, occurrence/receive timestamps and idempotency key.",
             "Duplicate event delivery is idempotently persisted or safely deduplicated.",
             "Heartbeat persistence is rate-bounded and does not invoke an LLM.",
-            "A worker restart creates a new session identity and does not rewrite prior session history."
+            "A worker restart creates a new session identity and does not rewrite prior session history.",
+            "Device pairing, access requested/granted/denied/expired/revoked, action started/completed/denied and local agent stop events use the same schema-versioned EventEnvelope and idempotency contract.",
+            "Device telemetry records operation, target and result references but never records passwords, cookies, hidden key input or full captured page/media bytes."
           ],
           "required_artifacts": [
             "worker_event_instrumentation",
             "event_envelope_fixture_receipt",
-            "idempotency_and_session_tests"
+            "idempotency_and_session_tests",
+            "device_event_envelope_fixture",
+            "device_event_redaction_tests"
           ],
           "interfaces": [
             "agent-event.v1",
@@ -533,7 +537,8 @@
             "At-least-once replay is allowed; client deduplication by event ID is tested.",
             "Observer endpoints are read-only and cannot claim/release tasks, update leases, dispatch work or issue STOP.",
             "Expired heartbeat/process evidence is shown as STALE or UNKNOWN, never RUNNING_CONFIRMED.",
-            "API tests cover authorization, reconnect, event ordering, duplicates, cursor gaps and restart."
+            "API tests cover authorization, reconnect, event ordering, duplicates, cursor gaps and restart.",
+            "The authenticated event stream can deliver redacted device access request/grant/revoke lifecycle events to the tab without granting the observer API write authority."
           ],
           "required_artifacts": [
             "agent_floor_read_api",
@@ -1365,7 +1370,26 @@
     "device_pairing_required": true,
     "short_lived_scoped_capability_grant_required": true,
     "visible_session_and_stop_required": true,
-    "screen_microphone_camera_capture_default": false
+    "screen_microphone_camera_capture_default": false,
+    "in_tab_approval_required": true,
+    "browser_notification_is_advisory_only": true,
+    "notification_click_never_grants_access": true,
+    "approval_choices": [
+      "DENY",
+      "ALLOW_ONCE",
+      "ALLOW_FOR_TASK"
+    ],
+    "grants_bind_exact_request_hash": true,
+    "grants_bind_task_spec_hash_and_device_target": true,
+    "grants_short_lived_and_revocable": true,
+    "cli_execution_argv_only": true,
+    "process_spawn_shell_false": true,
+    "workspace_cwd_root_confined": true,
+    "executable_allowlist_required": true,
+    "action_timeout_and_output_cap_required": true,
+    "unrestricted_shell_default": false,
+    "administrator_privileges_default": false,
+    "separate_capabilities_for_browser_desktop_input_files_and_capture": true
   },
   "model_launch_policy": {
     "schema_version": "model-launch-policy.v1",
