@@ -146,3 +146,8 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W3-02/W3-10** — compare Monaco, code-server, OpenVSCode Server and Theia separately from Cloudroom/BB harnesses. Cloudroom Core is not the VS Code web editor; do not fork it for IDE UI without measured need.
 - **W4-11 is deferred/optional** — local Codex CLI is not a requirement for the first user-facing Miniature site or ChatGPT Free supervisor path.
 - **W2-20** adds function/symbol-level refactoring with characterization, property/fuzz/mutation tests, matched performance/security benchmarks and independent promotion.
+
+
+## Product expansion and commercial qualification
+
+[PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md](PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md) — future product agreement and tasks: ChatGPT/GitHub route matrix, browser-first Tab/IDE, Cloudroom Core alternatives, selected-tab video/voice capture, Telegram 100K-tenant search/indexing, data labelling, compute rewards economics, security lab, SaaS experiments and illustrative investor scenarios. See W3-13 and W7-01..W7-08 in the manifest.

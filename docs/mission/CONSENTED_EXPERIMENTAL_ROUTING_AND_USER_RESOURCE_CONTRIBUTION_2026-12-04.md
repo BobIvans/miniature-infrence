@@ -184,3 +184,12 @@ This does not turn one generic click into consent for every unrelated data-proce
 The intended future product is paid, on-demand access through a contributor's residential network exit, not sale or transfer of the IP address as property. It is not enabled for ordinary swarm traffic and is not enabled now. Only an authenticated buyer explicitly requesting a qualifying residential-egress session may trigger matching against a contributor who has accepted the relevant future offer.
 
 Before enabling a paid session, define IP reputation/health checks, rate and destination policy, authenticated customer/use class, abuse complaints, quarantine/cooldown, metering, contributor compensation and dispute handling. IP reputation can change and cannot be guaranteed as permanently clean. Assess Latvian/EU legal classification and each contributor ISP contract against actual technical operation. Dormant design work does not activate residential egress; existing compute and Tab work proceed without it.
+
+
+## 8. The Tab as an Intelligence Iteration Surface
+
+Miniature's user-facing product is one persistent Tab for stating Aims, directing work, observing agents and tools, recording selected workflows, running experiments, inspecting evidence and improving reusable functions. Describe the product through capabilities, tasks, evidence and outcomes rather than framing it as a contest or identity split between humans and AI. The same task/evidence model may contain human-submitted, agent-proposed, automated or imported work.
+
+This identity-neutral product language does not remove accountability. Authentication, actor/principal identity, role, purpose-specific consent, source provenance, action authority, approvals and receipts remain explicit in the security and audit layers. No actor receives authority merely because it is called human or AI; authority comes from the authenticated grant and exact action scope.
+
+The primary user path is the hosted browser Workbench and direct user-authorised GitHub connection. A local coding CLI is not required for the first product journey. Optional local device/runtime adapters are later extensions, not a prerequisite for users to sign up, open the Tab, connect a repository and use the swarm.

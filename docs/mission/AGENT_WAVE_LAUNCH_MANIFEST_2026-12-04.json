@@ -2934,6 +2934,44 @@
             "No claim of full transcript/other-chat visibility",
             "No repository write, spend or destructive action without separate Miniature authorization"
           ]
+        },
+        {
+          "id": "W3-13",
+          "owner": "M1-004",
+          "scope": "Qualify the official user path from ChatGPT to Miniature without requiring a local coding CLI: direct user-owned GitHub OAuth into Miniature; ChatGPT GitHub read access; ChatGPT App/remote MCP control of canonical Mission APIs; and Sign in with ChatGPT identity/plan-use eligibility. Implement only documented, approved flows. Keep manual ReviewBundle handoff as a first-class Free-plan fallback; no ChatGPT consumer-tab scraping, cookie extraction, shared plan usage or account pooling.",
+          "dependencies": [
+            "W3-03",
+            "W3-08",
+            "W3-12"
+          ],
+          "acceptance": [
+            "Publish a dated capability matrix separating the user's direct GitHub connection to Miniature, ChatGPT GitHub read/search, ChatGPT App/remote MCP calls, Sign in with ChatGPT identity and optional ChatGPT plan usage.",
+            "For ChatGPT Free, demonstrate a real usable path that does not assume plan-token sharing: the user works in ChatGPT Free with a pinned ReviewBundle while Miniature independently connects to the user's GitHub repository and applies only reviewed, authorised patches.",
+            "Check actual ChatGPT Apps/MCP, GitHub connector, SIWC identity and plan-use eligibility by plan, account surface, country/EEA and current OpenAI terms. Unknown/unavailable capabilities remain labelled and have a working manual fallback.",
+            "Use SIWC plan usage only where OpenAI explicitly enables and approves the app, the plan is eligible, the authenticated user grants the required Responses API scope, and every request serves only that same user's activity or explicitly authorised automation.",
+            "Prove OAuth PKCE, callback/state validation, exact tenant/repository binding, read/write scope separation, token encryption, revocation, short-lived credentials, audit receipts and cross-tenant isolation.",
+            "Keep Miniature's Mission DAG, scheduler, task/event ledger, source Library, budget, approvals, STOP, evaluator and integration writer canonical. ChatGPT is a supervisor/reviewer surface, not a second orchestration authority.",
+            "Do not require Codex CLI, local CLI credentials or a local PC agent for the first hosted browser-IDE user journey."
+          ],
+          "required_artifacts": [
+            "chatgpt_github_miniature_integration_matrix",
+            "free_plan_manual_reviewbundle_e2e_receipt",
+            "chatgpt_app_mcp_auth_and_control_e2e_receipt",
+            "siwc_eligibility_and_policy_decision_receipt"
+          ],
+          "interfaces": [
+            "external-assistant-supervisor.v1",
+            "github-user-repository-grant.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No scraping ChatGPT browser tabs, cookies, local storage or private consumer endpoints",
+            "No use of one user's ChatGPT plan to serve another user's requests",
+            "No account rotation, quota pooling, resale or limit circumvention",
+            "No assumption that ChatGPT's GitHub connection can write code or push commits",
+            "No Codex CLI requirement in the first product path"
+          ]
         }
       ]
     },
@@ -4646,7 +4684,7 @@
         {
           "id": "W6-22",
           "owner": "M1-000",
-          "scope": "Produce an evidence-backed non-dilutive financing and capital-readiness strategy for Miniature's future business model, including realistic company valuation and debt-capacity scenarios only when owner-supplied financial evidence exists. Preserve the objective of avoiding unnecessary equity dilution while explaining that debt, grants, customer prepayments and share-backed borrowing have different costs and risks.",
+          "scope": "Produce an evidence-backed non-dilutive financing and capital-readiness strategy for Miniature, including clearly separated illustrative low/base/upside valuation and profitability scenarios under explicit assumptions now, plus actual company valuation and debt-capacity analysis only when owner-supplied financial evidence exists. Preserve the objective of avoiding unnecessary equity dilution while explaining that debt, grants, customer prepayments and share-backed borrowing have different costs and risks.",
           "paths": [
             "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md",
             "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
@@ -4668,7 +4706,9 @@
             "Explain private-share-backed borrowing risks: illiquidity, transfer restrictions, valuation discounts/haircuts, margin calls, forced sale, recourse, control rights and default. It is not free cash and does not guarantee founder control.",
             "Account for venture-debt warrants, fees and equity-linked economics. A no-equity-sale objective does not imply zero dilution or zero financing cost.",
             "Require source hashes, date, jurisdiction, assumptions, sensitivity, independent reviewer and DecisionReceipt for every financing conclusion; do not scrape or infer confidential cap-table/financial data.",
-            "Research and model only. No loan application, share pledge, securities offer/marketing, personal guarantee, financial transaction, lender contact or representation of guaranteed funding."
+            "Research and model only. No loan application, share pledge, securities offer/marketing, personal guarantee, financial transaction, lender contact or representation of guaranteed funding.",
+            "Scenario planning may use hypothetical customer, pricing, resource-utilisation and cost assumptions to show a growth range; mark it ILLUSTRATIVE_NOT_FORECAST and never present it as current revenue, actual valuation or lender-approved debt capacity.",
+            "Actual valuation, debt-service capacity and financing eligibility must be reconciled to real owner-supplied financial statements, ARR, cash flow, margins, retention, contracts, cap table, collateral, jurisdiction and lender terms."
           ],
           "required_artifacts": [
             "non_dilutive_financing_comparison",
@@ -4752,6 +4792,230 @@
             "No self-approval or automatic weakening of security controls",
             "No unbounded load, persistence or network egress"
           ]
+        }
+      ]
+    },
+    {
+      "id": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION",
+      "state": "PLANNED",
+      "mode": "RESEARCH_FIRST_THEN_DEPENDENCY_GATED",
+      "tasks": [
+        {
+          "id": "W7-01",
+          "owner": "M1-005",
+          "scope": "Produce the browser Workbench platform decision for Miniature's single-tab coding environment: compare Miniature-native Monaco, Cloudroom Core adapter/fork, BB, Eclipse Theia, OpenVSCode Server and code-server. Determine whether to adopt, wrap, fork or build only after a same-task proof and measured gap.",
+          "dependencies": [
+            "W3-02",
+            "W3-10"
+          ],
+          "acceptance": [
+            "Compare editor UX, terminal, GitHub connect, workspace persistence, multi-tenant isolation, per-user sandboxing, agent-session integration, preview ports, extension compatibility, mobile/responsive UI, accessibility, API surface, operating cost, licence and upstream maintenance.",
+            "Separate Cloudroom Core's agent-session runtime from the editor/frontend. A Cloudroom fork is not a default and must solve a demonstrated product gap that an adapter or native editor cannot solve.",
+            "Keep Mission DAG, EventStore, Library, permissions, budgets, resource admission, task/lease authority, evaluator and integration writer in Miniature; no editor fork may add a competing orchestration plane.",
+            "Run comparable CPU-only tasks and browser interaction tests; report startup latency, memory, CPU, completion, recovery, isolation and maintenance burden.",
+            "Produce an ADR with adopt/wrap/fork/build verdict, source commit and licence pins, migration path and rollback. No production fork or deployment in this research task."
+          ],
+          "required_artifacts": [
+            "browser_workbench_comparison_matrix",
+            "editor_runtime_adr",
+            "same_task_editor_benchmark_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MEDIUM"
+        },
+        {
+          "id": "W7-02",
+          "owner": "M1-005",
+          "scope": "Define and prototype the Tab as one continuous Intelligence Iteration Surface: a user-facing place to state Aims, observe activity, run experiments, inspect evidence, refine functions and verify outcomes, without presenting the product as a human-versus-AI identity contest.",
+          "dependencies": [
+            "W1-15",
+            "W1-18",
+            "W2-22",
+            "W6-04"
+          ],
+          "acceptance": [
+            "Use product language centered on aims, capabilities, evidence, experiments and outcomes; do not make human/AI identity the primary product distinction.",
+            "Keep authenticated principal, actor role, source provenance, consent and action receipts explicit in the internal security model. Identity-neutral UX never means anonymous authority.",
+            "The Tab can show the same canonical task/evidence model for human-submitted, agent-proposed, automated and imported work.",
+            "Promote a function only from source-linked proposal through task, run, artifact, test/evaluation and approved decision; claims without evidence remain candidates.",
+            "Provide concise platform agreement copy and visible settings for data sources, media capture, compute contribution, training eligibility, third-party routing, export and withdrawal."
+          ],
+          "required_artifacts": [
+            "intelligence_iteration_tab_product_contract",
+            "tab_platform_agreement_copy",
+            "aim_to_verified_function_e2e_journey"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MEDIUM"
+        },
+        {
+          "id": "W7-03",
+          "owner": "M1-004",
+          "scope": "Connect selected-tab recording by voice or click to the canonical Library and function-improvement loop: record a user-selected tab/window, preserve a timestamped video/evidence timeline, then let agents propose reusable functions and measurable outcomes from the recording.",
+          "dependencies": [
+            "W5-01",
+            "W5-02",
+            "W5-03",
+            "W6-18"
+          ],
+          "acceptance": [
+            "Provide a one-tab control to start, pause, resume and stop recording a specifically selected browser tab/window with a persistent visible recording indicator; support voice and click initiation where browser/OS grants it.",
+            "Request distinct permissions for tab video, tab audio, microphone, system audio and camera; record only the selected source and show when capture is active.",
+            "Persist original media and a manifest with source, user, tenant, tab/window identity, timestamps, consent/grant, capture build, hashes, tracks and retention policy.",
+            "Generate versioned transcripts, timestamped frames/keyframes, UI/action timelines and searchable derived text while preserving immutable original bytes.",
+            "Allow the user to attach an Aim and expected result; agents may propose candidate functions, workflows, tests and tutorial artifacts with source timecodes. User-visible outputs link to exact video spans and test receipts.",
+            "Benchmark capture overhead, dropped frames, audio/video sync, indexing time, retrieval latency, storage cost and quality on supported browsers; label unsupported paths."
+          ],
+          "required_artifacts": [
+            "selected_tab_capture_e2e_receipt",
+            "video_transcript_frame_timeline_manifest",
+            "recording_to_function_proposal_receipt"
+          ],
+          "budget_profile": "LOCAL_CPU_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden recording",
+            "No cookie/session-token harvesting",
+            "No capture outside the specifically selected source"
+          ]
+        },
+        {
+          "id": "W7-04",
+          "owner": "M1-001",
+          "scope": "Qualify Telegram as an optional high-throughput personal archive/search adapter for independently authorised user accounts, including the user's existing browser-authorised account and a future 100,000+ tenant ingestion/indexing workload.",
+          "dependencies": [
+            "W5-02",
+            "W5-03",
+            "W5-05",
+            "W6-18"
+          ],
+          "acceptance": [
+            "Inspect current official Telegram Web/export, TDLib and MTProto capabilities for account-authorised dialog enumeration, per-peer message search, global search, media metadata, forum topics, pagination and update cursors.",
+            "Document messages.search and messages.searchGlobal filters, offset/pagination semantics, observable flood/rate-limit behaviour, recoverable import cursors and completeness limitations from first-party docs and controlled tests.",
+            "A browser session may be used only as a user-visible source for that user's own account. Do not extract/replay browser cookies or upload reusable Telegram session credentials to a shared server; prefer explicit TDLib/MTProto authorisation or official user export.",
+            "Treat every tenant as an independent security/data-rights boundary. 100,000 tenants means 100,000 separately authorised scopes, not one account searching every user's private messages.",
+            "Create stable per-source, per-account, peer/channel, topic, message and media identities; retain exact occurrences, edit/delete state, timestamps, reply/forward links, language, entities, content hashes and access policy.",
+            "Benchmark incremental sync and retrieval with synthetic and consented fixtures at 1K/10K/100K tenant scale. Measure import throughput, freshness lag, index throughput, storage/egress, ACL overhead and P50/P95/P99 retrieval latency.",
+            "Apply tenant ACL filtering before retrieval; support exact IDs, filters, FTS/BM25, optional vector/hybrid ranking and result provenance. Cross-tenant search is only for explicitly public/shared content."
+          ],
+          "required_artifacts": [
+            "telegram_account_capability_matrix",
+            "telegram_incremental_ingestion_receipt",
+            "telegram_100k_tenant_scale_benchmark",
+            "telegram_tenant_isolation_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No private-history access without each account owner's authorisation",
+            "No browser-cookie extraction",
+            "No shared cross-tenant private-content index"
+          ]
+        },
+        {
+          "id": "W7-05",
+          "owner": "M1-002",
+          "scope": "Run a historical-intent completeness campaign over all user-authorised ChatGPT exports and prior project/chat sources to discover requirements, functions, ideas and decisions that earlier conversations discussed but no current mission task or implementation covers.",
+          "dependencies": [
+            "W2-02",
+            "W2-10",
+            "W2-12",
+            "W2-22"
+          ],
+          "acceptance": [
+            "Import only user-supplied or officially exported archives through the canonical append-only ingestion pipeline; retain originals, hashes, source-language text and coverage receipts.",
+            "Compare every recoverable request/idea/function against the current function graph, mission manifest, repository symbols, tests, CI and runtime evidence; do not claim access to chats that were not exported or supplied.",
+            "Classify items COVERED, PARTIAL, MISSING, DUPLICATE, CONFLICTED, SUPERSEDED or UNVERIFIABLE and preserve source occurrence links.",
+            "Create typed ContextRevisionProposals and NextActionCandidates for newly discovered work; do not overwrite policy or auto-promote a proposal to an executable task.",
+            "Use the existing ranking/priority projection to choose what to implement; preserve the long-tail candidate pool and expose uncovered-source counts."
+          ],
+          "required_artifacts": [
+            "historical_intent_coverage_report",
+            "missing_function_candidate_batch",
+            "source_export_completeness_receipt"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
+        },
+        {
+          "id": "W7-06",
+          "owner": "M1-007",
+          "scope": "Model sustainable unit economics and competitive positioning for voluntary PC/phone contributions across CPU, GPU, node-local RAM, storage, bandwidth and separately authorised residential-egress QA, including the illustrative $3/day or $99/month contributor-earnings objective.",
+          "dependencies": [
+            "W6-05",
+            "W6-07",
+            "W6-08",
+            "W6-12",
+            "W6-14",
+            "W6-15",
+            "W6-17"
+          ],
+          "acceptance": [
+            "Separate resource classes and unit prices: CPU time, GPU/HBM time, RAM capacity/bandwidth, disk bytes/IOPS, network throughput/egress, codec/browser sessions and power; never treat RAM on separate devices as one shared address space.",
+            "Compare buyer demand and price, utilisation, reliability, contributor payout, electricity, hardware depreciation, support, fraud, payment fees, egress, storage and platform gross margin for each resource class.",
+            "Treat $3/day and $99/month as hypothetical target payout scenarios, never guaranteed earnings. A payout is funded only by independently verified customer revenue or an explicitly funded rewards budget.",
+            "Calculate device/pool break-even, required utilisation, buyer billings, take rate, contributor share, CAC/payback, payout reserves, downtime and low-demand sensitivity.",
+            "Evaluate performance/location/network qualification and compare with GPU clouds, storage/CDN and network providers using current public tariffs, SLA and abuse controls.",
+            "Keep residential egress disabled by default and scoped to verified customer-owned or explicitly authorised QA destinations; it is not an open proxy, anonymity product or general-purpose bypass."
+          ],
+          "required_artifacts": [
+            "contributor_unit_economics_model",
+            "device_reward_sensitivity_matrix",
+            "resource_market_competitive_benchmark"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
+        },
+        {
+          "id": "W7-07",
+          "owner": "M1-009",
+          "scope": "Build a no-spend SaaS product and go-to-market experiment portfolio from the repository's future-function graph: discover which agent, IDE, memory, security, multimodal, data and compute services users will adopt and pay for.",
+          "dependencies": [
+            "W2-12",
+            "W3-06",
+            "W6-19"
+          ],
+          "acceptance": [
+            "Create evidence-linked problem hypotheses, user segments, competing products, value propositions, pricing hypotheses, acquisition channels, landing-page/message tests, interview scripts and pilot success criteria.",
+            "Prioritise a small number of independent product bets; do not market research candidates as existing capabilities.",
+            "Use opt-in privacy-aware analytics connecting cohort to activation, verified completion, retention, support cost and paid conversion; do not collect raw private content as marketing telemetry.",
+            "Run tests only after user approval for public messaging, external contact, paid campaigns or data sharing; draft research can be produced without spend.",
+            "Feed results into existing NextActionCandidate ranking and DecisionReceipt rather than creating a parallel roadmap."
+          ],
+          "required_artifacts": [
+            "saas_product_hypothesis_portfolio",
+            "go_to_market_experiment_plan",
+            "pricing_and_demand_validation_receipts"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MEDIUM"
+        },
+        {
+          "id": "W7-08",
+          "owner": "M1-000",
+          "scope": "Create an investor-facing scenario model for Miniature's potential SaaS, agent-workspace, data/memory and compute-market business. Produce low/base/upside revenue, gross-profit, EBITDA and enterprise-value ranges under visible assumptions even before actual traction exists.",
+          "dependencies": [
+            "W6-22",
+            "W7-06",
+            "W7-07"
+          ],
+          "acceptance": [
+            "Separate scenario planning from actual company valuation: mark every unverified input as an assumption; do not claim projected revenue, devices, customers or contribution hours already exist.",
+            "Model paid seats, ARPU, enterprise contracts, compute marketplace GMV, platform take-rate revenue, contributor payouts, inference/storage/egress COGS, support, CAC, retention/churn, OpEx and working capital without counting GMV as platform revenue.",
+            "Publish low/base/upside 12-, 24- and 36-month scenarios with sensitivity for conversion, paid users, utilisation, take rate, contributor share, gross margin and churn.",
+            "Show gross profit and EBITDA separately, plus cash burn/runway under explicit funding assumptions.",
+            "Use dated private SaaS M&A/revenue-multiple and EBITDA/SDE references as scenario ranges; explain why pre-revenue venture rounds are not valued mechanically from ARR; show EV-to-equity bridge for cash, debt and dilution.",
+            "Include payout liability of $3/day and $99/month at 1K, 10K and 100K earning devices and calculate buyer revenue needed to fund payouts at target gross margins.",
+            "Label output ILLUSTRATIVE_NOT_FORECAST and NOT_AN_OFFER; update with owner-supplied financials before representing it as actual valuation, debt capacity or investor material."
+          ],
+          "required_artifacts": [
+            "investor_scenario_model",
+            "valuation_multiple_source_register",
+            "contributor_payout_liability_sensitivity",
+            "assumption_and_evidence_register"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
         }
       ]
     }
@@ -5755,6 +6019,51 @@
         "W5-05",
         "W6-08",
         "W6-22"
+      ]
+    },
+    {
+      "id": "CHATGPT_USER_CONNECTION_AND_BROWSER_WORKBENCH",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W3-02",
+        "W3-03",
+        "W3-08",
+        "W3-10",
+        "W3-12",
+        "W3-13",
+        "W7-01",
+        "W7-02"
+      ]
+    },
+    {
+      "id": "MULTIMODAL_TAB_AND_TELEGRAM_100K_RETRIEVAL",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W5-01",
+        "W5-02",
+        "W5-03",
+        "W5-05",
+        "W6-18",
+        "W7-03",
+        "W7-04",
+        "W7-05"
+      ]
+    },
+    {
+      "id": "CONTRIBUTOR_ECONOMICS_AND_SAAS_GROWTH",
+      "mode": "RESEARCH_FIRST_THEN_DEPENDENCY_GATED",
+      "tasks": [
+        "W6-05",
+        "W6-07",
+        "W6-08",
+        "W6-12",
+        "W6-14",
+        "W6-15",
+        "W6-17",
+        "W6-22",
+        "W7-06",
+        "W7-07",
+        "W7-08"
       ]
     }
   ],
