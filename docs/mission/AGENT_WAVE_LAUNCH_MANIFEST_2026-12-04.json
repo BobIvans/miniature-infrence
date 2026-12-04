@@ -2409,7 +2409,7 @@
           "risk_tier": "HIGH"
         },
         {
-          "id": "W3-08",
+          "id": "W3-09",
           "owner": "M1-000",
           "scope": "Implement an optional Telegram Bot API connector for user-selected private-channel mirroring of compact encrypted continuity receipts, checkpoint summaries and canonical object-store pointers. Telegram is a secondary convenience mirror, never the canonical Library, transactional ledger or sole copy of original memory.",
           "dependencies": [
@@ -3641,7 +3641,7 @@
           "risk_tier": "HIGH"
         },
         {
-          "id": "W6-16",
+          "id": "W6-17",
           "owner": "M1-008",
           "scope": "Independently qualify the residential-egress QA marketplace abuse, destination authorization, IP reputation, contributor consent and session-revoke gates before any paid pilot. This task is a launch blocker for the product, not for ordinary cloud research or compute.",
           "dependencies": [
@@ -4461,7 +4461,7 @@
     "telegram_mirror_policy": {
       "enabled_by_default": false,
       "canonical_store": "POSTGRES_EVENTSTORE_AND_PRIVATE_OBJECT_STORE",
-      "adapter_task": "W3-08",
+      "adapter_task": "W3-09",
       "private_channel_user_selected": true,
       "encrypted_compact_receipts_and_pointers": true,
       "telegram_is_secondary_mirror": true,
