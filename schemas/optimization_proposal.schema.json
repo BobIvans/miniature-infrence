@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/optimization_proposal.schema.json",
+  "title": "OptimizationProposal",
+  "description": "A bounded, evidence-backed change hypothesis with baseline, experiment and rollback; it is not itself permission to change production policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "mission_id",
+    "created_at",
+    "trigger_event_ids",
+    "problem_statement",
+    "hypothesis",
+    "target_subsystem",
+    "baseline",
+    "experiment",
+    "expected_gain",
+    "risk",
+    "budget",
+    "rollback",
+    "ownership",
+    "approval_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "optimization-proposal.v1"
+    },
+    "proposal_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trigger_event_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 1000,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "problem_statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "target_subsystem": {
+      "enum": [
+        "SCHEDULER",
+        "STORAGE",
+        "RETRIEVAL",
+        "MEMORY_CONTINUITY",
+        "BROWSER_EGRESS",
+        "INFERENCE_ROUTER",
+        "WORKSPACE",
+        "SANDBOX",
+        "OBSERVABILITY",
+        "DATA_FORMATS",
+        "OTHER"
+      ]
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "workload_hash",
+        "metrics"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "workload_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "one_variable_change",
+        "candidate_artifact_id",
+        "matched_workload",
+        "evaluation_plan"
+      ],
+      "properties": {
+        "one_variable_change": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "candidate_artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "matched_workload": {
+          "type": "boolean"
+        },
+        "evaluation_plan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "expected_gain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "minimum_gain",
+        "quality_must_not_regress"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "minimum_gain": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "quality_must_not_regress": {
+          "const": true
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "security_review_required",
+        "privacy_review_required",
+        "data_loss_risk",
+        "external_access_policy_change"
+      ],
+      "properties": {
+        "security_review_required": {
+          "type": "boolean"
+        },
+        "privacy_review_required": {
+          "type": "boolean"
+        },
+        "data_loss_risk": {
+          "enum": [
+            "NONE",
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "external_access_policy_change": {
+          "type": "boolean"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_runtime_seconds",
+        "max_cost_microusd",
+        "max_workers",
+        "approval_ref"
+      ],
+      "properties": {
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost_microusd": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rollback_plan",
+        "baseline_preserved"
+      ],
+      "properties": {
+        "rollback_plan": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "baseline_preserved": {
+          "const": true
+        }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposed_by",
+        "independent_evaluator_role",
+        "integrator_role"
+      ],
+      "properties": {
+        "proposed_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "independent_evaluator_role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "integrator_role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "approval_state": {
+      "enum": [
+        "PROPOSED",
+        "READY_FOR_SANDBOX",
+        "SANDBOX_PASS",
+        "EVALUATION_PASS",
+        "OWNER_APPROVAL_REQUIRED",
+        "APPROVED",
+        "REJECTED",
+        "ROLLED_BACK"
+      ]
+    }
+  }
+}
