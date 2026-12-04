@@ -647,20 +647,6 @@ def validate_manifest() -> tuple[int, int, int]:
             "mission_id", "producer", "idempotency_key", "payload",
         }, "EventEnvelope"),
 
-        (AGENT_OBSERVABILITY_SCHEMA_PATH, "AgentObservabilitySnapshot", {
-            "schema_version", "snapshot_id", "mission_id", "generated_at", "window_seconds",
-            "event_cursor", "freshness", "agent_counts", "aggregate", "per_agent", "provenance",
-        }),
-        (ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH, "AssistantContextItem", {
-            "schema_version", "context_item_id", "identity_key_sha256", "content_sha256",
-            "kind", "created_at", "origin", "sources", "destination", "payload", "state",
-            "duplicate_resolution",
-        }),
-        (ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH, "AssistantContextClaimReceipt", {
-            "schema_version", "receipt_id", "context_item_id", "context_item_sha256",
-            "claim_generation", "actor_id", "actor_type", "assistant_session_id",
-            "transition", "occurred_at", "idempotency_key",
-        }),
     ):
         require(schema_path.is_file(), f"{label} JSON Schema is missing")
         try:
@@ -1183,6 +1169,20 @@ def validate_manifest() -> tuple[int, int, int]:
             "schema_version", "evidence_id", "mission_id", "task_id", "run_id", "url",
             "canonical_url", "publisher", "title", "retrieved_at", "content_sha256",
             "byte_length", "artifact_id", "extractor_version", "trust_label", "source_policy_ref",
+        }),
+        (AGENT_OBSERVABILITY_SCHEMA_PATH, "AgentObservabilitySnapshot", {
+            "schema_version", "snapshot_id", "mission_id", "generated_at", "window_seconds",
+            "event_cursor", "freshness", "agent_counts", "aggregate", "per_agent", "provenance",
+        }),
+        (ASSISTANT_CONTEXT_ITEM_SCHEMA_PATH, "AssistantContextItem", {
+            "schema_version", "context_item_id", "identity_key_sha256", "content_sha256",
+            "kind", "created_at", "origin", "sources", "destination", "payload", "state",
+            "duplicate_resolution",
+        }),
+        (ASSISTANT_CONTEXT_CLAIM_SCHEMA_PATH, "AssistantContextClaimReceipt", {
+            "schema_version", "receipt_id", "context_item_id", "context_item_sha256",
+            "claim_generation", "actor_id", "actor_type", "assistant_session_id",
+            "transition", "occurred_at", "idempotency_key",
         }),
         (AGENT_OBSERVABILITY_SCHEMA_PATH, "AgentObservabilitySnapshot", {
             "schema_version", "snapshot_id", "mission_id", "generated_at", "window_seconds",
