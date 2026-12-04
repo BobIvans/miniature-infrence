@@ -14,6 +14,7 @@ MISSION_DIR = ROOT / "docs" / "mission"
 MANIFEST_PATH = MISSION_DIR / "AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
 START_HERE = MISSION_DIR / "START_HERE_SINGLE_PR_SWARM.md"
 DECISION_SCHEMA_PATH = ROOT / "schemas" / "decision_receipt.schema.json"
+ARTIFACT_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "artifact_receipt.schema.json"
 TASK_SPEC_SCHEMA_PATH = ROOT / "schemas" / "task_spec.schema.json"
 EVENT_ENVELOPE_SCHEMA_PATH = ROOT / "schemas" / "agent_event_envelope.schema.json"
 
@@ -38,6 +39,7 @@ REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
     "subject_ids", "source_ids", "alternatives", "evidence", "verdict",
     "reviewer", "confidence", "rationale", "created_at", "policy_version",
+    "consequence_severity", "human_approval", "reversible",
 }
 
 
@@ -272,6 +274,20 @@ def validate_manifest() -> tuple[int, int, int]:
     require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
             "mission command dispatch must depend on validated TaskSpec compiler")
 
+    decision_runtime = manifest["acceptance"].get("decision_runtime_requires", [])
+    require(isinstance(decision_runtime, list), "decision_runtime_requires must be a list")
+    for key in (
+        "artifact_receipt_hash_and_acl_verified",
+        "evaluation_receipt_separate_from_decision_receipt",
+        "decision_sources_and_evidence_resolve",
+        "alternatives_and_supporting_contradicting_evidence_present",
+        "reviewer_confidence_calibration_and_rationale_present",
+        "high_consequence_requires_human_approval",
+        "decision_receipts_append_only_with_supersession",
+        "artifact_only_outcome_creates_no_fake_decision",
+    ):
+        require(key in decision_runtime, f"decision runtime requires {key}")
+
     parallel_acceptance = manifest["acceptance"].get(
         "first_parallel_qualification", []
     )
@@ -309,6 +325,11 @@ def validate_manifest() -> tuple[int, int, int]:
                 f"required mission document is missing: {name}")
 
     for schema_path, required_fields, label in (
+        (ARTIFACT_RECEIPT_SCHEMA_PATH, {
+            "schema_version", "artifact_id", "mission_id", "task_id", "run_id", "kind",
+            "media_type", "content_sha256", "byte_length", "storage", "created_at",
+            "created_by", "source_ids", "access", "retention_policy", "integrity",
+        }, "ArtifactReceipt"),
         (TASK_SPEC_SCHEMA_PATH, {
             "schema_version", "mission_id", "task_id", "owner_role_id", "objective",
             "base", "dependencies", "context", "ownership", "execution", "budget",
@@ -331,6 +352,19 @@ def validate_manifest() -> tuple[int, int, int]:
         require(required_fields.issubset(set(schema.get("required", []))),
                 f"{label} schema is missing required fields")
 
+    decision_task = task_by_id.get("W2-07")
+    require(decision_task is not None, "W2-07 Artifact/Decision outcome runtime task is required")
+    require(bool(decision_task.get("paths")) and bool(decision_task.get("acceptance")),
+            "W2-07 must declare owned paths and runtime acceptance criteria")
+    for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+        require(field in decision_task and decision_task[field], f"W2-07 must declare {field}")
+    require(set(decision_task.get("dependencies", [])) >= {
+        "W1-02", "W1-12", "W2-03", "W2-06"
+    }, "W2-07 must depend on storage, TaskSpec, context retrieval and independent evaluation")
+    promotion_task = task_by_id.get("W6-03")
+    require(promotion_task is not None and "W2-07" in promotion_task.get("dependencies", []),
+            "function/skill promotion must depend on the validated DecisionReceipt runtime")
+
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
         decision_schema = json.loads(DECISION_SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -351,6 +385,15 @@ def validate_manifest() -> tuple[int, int, int]:
             "DecisionReceipt must store concise rationale and structured evidence")
     require("chain_of_thought" not in decision_properties,
             "private model chain-of-thought must not be a DecisionReceipt field")
+    for field in ("consequence_severity", "human_approval", "reversible"):
+        require(field in decision_properties,
+                f"DecisionReceipt must include consequence/approval field {field}")
+    evidence_schema = decision_properties.get("evidence", {}).get("items", {})
+    require("content_sha256" in evidence_schema.get("required", []),
+            "every DecisionReceipt evidence item must pin a source content hash")
+    confidence_schema = decision_properties.get("confidence", {})
+    require("method" in confidence_schema.get("required", []),
+            "DecisionReceipt confidence must include its calibration method")
 
     validate_start_here_links()
     return len(roles), len(waves), len(task_ids)
