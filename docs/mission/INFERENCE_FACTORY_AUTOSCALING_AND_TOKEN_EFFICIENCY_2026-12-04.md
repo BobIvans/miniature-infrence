@@ -433,3 +433,24 @@ The 30M/hour objective is about 4.68× this published reference throughput. This
 The same endpoint page describes scale-to-zero (zero replicas not billed) and automatic replica scaling. This is a useful product behaviour to study for the Control Center's lifecycle UI, but it does not replace the required AMD-provider-specific destroy/checkpoint rules.
 
 Reference: https://endpoints.huggingface.co/new/thinkingmachines/Inkling-2-Mini
+
+
+## 9. Upstream serving-stack verification addendum (2026-12-04)
+
+Separate platform compatibility from model compatibility. The current upstream vLLM stable installation matrix lists AMD MI300 (gfx942) as supported hardware and ROCm 6.3 or later as the baseline. This updates the generic platform statement: an upstream vLLM + ROCm + MI300 lane is a valid candidate and should not be blocked solely because the accelerator is AMD.
+
+That statement does NOT qualify Inkling 2 Mini. Its architecture, renderer, mixed NVFP4/MXFP8 checkpoint, quantization metadata, kernels, attention path and tool-call correctness must still pass the exact pinned model/runtime qualification in Q0-Q5. A generic GPU row in a support matrix is not evidence that a specific model loads or runs correctly.
+
+The serving plane should benchmark, rather than automatically adopt, these capabilities:
+
+- vLLM continuous/chunked prefill, prefix caching and batch/KV admission, measured against realistic interactive and batch workloads.
+- Ray Serve LLM as an optional control/deployment layer for autoscaling, multi-model/multi-node placement, load balancing and prefix-aware or KV-aware routing, with an OpenAI-compatible API and vLLM/SGLang backends.
+- KV-cache-aware routing is version- and maturity-sensitive; pin the precise Ray version and treat alpha/preview features as experiments until reliability and quality are independently qualified.
+- Prefill/decode disaggregation is a separate experimental lane, not a default optimization or a prerequisite for the first working serving runtime. Measure TTFT, inter-token latency, queue wait, throughput, cache movement and total cost before adoption.
+
+The first production-shaped milestone remains a single model replica with exact hardware/runtime/model fingerprints, correct streaming/tool use, bounded request admission, reproducible load tests and durable usage receipts. Add distributed routing only when a measured bottleneck justifies its extra control-plane and failure modes.
+
+Official references checked 2026-12-04:
+- vLLM GPU installation matrix: https://docs.vllm.ai/en/stable/getting_started/installation/gpu/index.html
+- Ray Serve LLM capabilities and backends: https://docs.ray.io/en/latest/serve/llm/index.html
+- Ray Serve LLM routing policies, including prefix-aware and KV-aware routing: https://github.com/ray-project/ray/blob/master/doc/source/serve/llm/architecture/routing-policies.md
