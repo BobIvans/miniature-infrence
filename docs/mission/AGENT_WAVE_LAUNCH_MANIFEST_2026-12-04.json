@@ -1223,7 +1223,8 @@
             "The next workload measures one isolated agent writing a bounded reversible code/test patch, executing tests and returning an immutable Patch Bundle; report accepted patch rate, test pass, rework, wall time and cost.",
             "Only after the single-agent read and write workloads pass does the evaluator run two real overlapping workers on disjoint worktrees; scale to 4 and 8 only when accepted goodput improves without quality or stability regression.",
             "The same exact model/runtime/checkpoint hashes are used across sequential and concurrency comparisons; every concurrency level records queue depth, decode streams and end-to-end request throughput separately.",
-            "A model that emits many tokens but produces no accepted patch, repeats an action or fails independent tests is not counted as coding goodput."
+            "A model that emits many tokens but produces no accepted patch, repeats an action or fails independent tests is not counted as coding goodput.",
+            "The single agent writing workload must produce a bounded reversible code/test patch in one isolated worktree, pass tests and return an immutable Patch Bundle before any two-worker overlap is attempted."
           ],
           "required_artifacts": [
             "single_gpu_benchmark_receipt",
