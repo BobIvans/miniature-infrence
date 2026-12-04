@@ -34,6 +34,7 @@ REQUIRED_DOCS = [
     "CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md",
     "ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md",
     "AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md",
+    "DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -72,7 +73,7 @@ def validate_manifest() -> tuple[int, int, int]:
         "schema_version", "mission_id", "state", "canonical_repository",
         "canonical_branch", "language", "source_repositories", "entrypoint",
         "launch_defaults", "trigger_policy", "concurrent_edit_policy",
-        "task_dispatch_policy", "trace_chain", "roles", "waves",
+        "task_dispatch_policy", "local_pc_execution_policy", "trace_chain", "roles", "waves",
         "priority_bands", "acceptance",
     }
     missing = required_top - set(manifest)
@@ -108,6 +109,22 @@ def validate_manifest() -> tuple[int, int, int]:
             "agents must not infer missing execution-contract fields")
     require(dispatch.get("auto_dispatch") is False,
             "automatic dispatch must remain disabled until a qualified runtime exists")
+
+    local_pc = manifest["local_pc_execution_policy"]
+    require(local_pc.get("direct_local_agent_in_miniature") is True,
+            "direct Local PC Agent must be owned by Miniature")
+    require(local_pc.get("scaling_chrome_extensions_required") is False,
+            "Scaling Chrome Extensions must not be required for direct PC control")
+    require(local_pc.get("browser_extension_required") is False,
+            "direct PC control must not require a browser extension")
+    require(local_pc.get("device_pairing_required") is True
+            and local_pc.get("short_lived_scoped_capability_grant_required") is True
+            and local_pc.get("visible_session_and_stop_required") is True,
+            "local PC control requires paired, scoped, visible and revocable access")
+    require(local_pc.get("localhost_listener_exposed") is False,
+            "hosted control must not rely on an unauthenticated localhost listener")
+    require(local_pc.get("copied_browser_cookies_allowed") is False,
+            "browser sessions must never be copied into an automation profile")
 
     roles = manifest["roles"]
     waves = manifest["waves"]
@@ -208,6 +225,23 @@ def validate_manifest() -> tuple[int, int, int]:
     require(inspector_task is not None and set(inspector_task.get("dependencies", [])) >= {
         "W1-07", "W1-11", "W1-13", "W1-14"
     }, "W2-05 Agent Inspector must wait for the full Agent Floor runtime qualification")
+
+    local_pc_task = task_by_id.get("W2-08")
+    require(local_pc_task is not None and local_pc_task.get("owner") == "M1-004",
+            "W2-08 direct Windows Local PC Agent task is required and must be owned by M1-004")
+    require(set(local_pc_task.get("dependencies", [])) >= {
+        "W1-01", "W1-04", "W1-09", "W1-10", "W1-11", "W1-12"
+    }, "W2-08 must use the authenticated Mission API, TaskSpec, event and observer foundations")
+    require("W0-03" not in local_pc_task.get("dependencies", [])
+            and "W3-01" not in local_pc_task.get("dependencies", []),
+            "W2-08 must not depend directly on Scaling audit or optional browser integration")
+    for field in ("paths", "acceptance", "required_artifacts", "interfaces",
+                  "budget_profile", "risk_tier", "non_goals"):
+        require(bool(local_pc_task.get(field)),
+                f"W2-08 must declare {field}")
+    for prerequisite in ("W1-01", "W1-03", "W1-04"):
+        require("W0-03" not in task_by_id[prerequisite].get("dependencies", []),
+                f"{prerequisite} must not block on optional Scaling adapter audit")
 
     observation_paths: list[tuple[str, str]] = []
     for task_id in required_observation_tasks:
