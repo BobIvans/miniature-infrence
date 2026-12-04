@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.2",
+  "schema_version": "command-center-master-mission.v1.3",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -949,7 +949,8 @@
             "Statuses are COMPLETE only relative to the exact complete archive manifest; use PARTIAL, BLOCKED or UNKNOWN_SCOPE when export completeness or expected counts are unknown.",
             "Semantic deduplication links repeated ideas/topics but never deletes a distinct original message occurrence, source ID, code function version or decision.",
             "A full-history claim remains forbidden while any expected archive/count/attachment scope is unresolved. The current known inventory (visible messages and partial Library/archive references) stays explicitly PARTIAL/UNKNOWN.",
-            "Tests cover duplicate imports, interrupted/resumed imports, corrupt archive/hash mismatch, missing attachments, partial exports, unknown provider totals and exact source-message provenance."
+            "Tests cover duplicate imports, interrupted/resumed imports, corrupt archive/hash mismatch, missing attachments, partial exports, unknown provider totals and exact source-message provenance.",
+            "The importer must expose per-source export acquisition status, expected versus received archives, message/attachment counts, unsupported export surfaces and resumable cursor state; importing the visible subset of a consumer AI site must never be treated as a complete account history."
           ],
           "required_artifacts": [
             "history_import_receipt_schema",
@@ -1030,7 +1031,9 @@
             "On new commits, update only changed/deleted source files and affected dependency neighborhoods; invalidate stale graph capsules and affected test links.",
             "Connect symbol/function records to callers, callees, dependencies, tests, ownership, tasks, PRs, run artifacts and independent evaluation receipts where evidence exists.",
             "Fallback search uses exact identifiers and paths, then FTS/BM25; optional vector search is added only after same-corpus recall, precision and cost benchmarking.",
-            "Miniature remains the task/event/decision owner and consumes the canonical graph; no duplicate repository graph or full-source mirror is created."
+            "Miniature remains the task/event/decision owner and consumes the canonical graph; no duplicate repository graph or full-source mirror is created.",
+            "Studious Pancake remains the sole canonical RepoIntel graph producer. Its producer-side implementation must qualify incremental Tree-sitter parsing and SCIP/native compiler indexes by language and exact commit; Miniature creates a linked Studious task/PR when producer capability is missing instead of duplicating the parser or graph.",
+            "Every repository capsule declares per-language Tree-sitter grammar/indexer versions, SCIP or native-index coverage, unresolved references, excluded/generated/binary files, parser errors and exact repository commit SHA. A partial semantic index cannot prove that a function or call edge does not exist."
           ],
           "required_artifacts": [
             "repo_intel_consumer_contract",
@@ -1038,7 +1041,9 @@
             "multi_scale_symbol_map_receipt",
             "index_coverage_and_provenance_receipt",
             "incremental_index_delta_and_affected_tests_receipt",
-            "repo_graph_retrieval_benchmark"
+            "repo_graph_retrieval_benchmark",
+            "studious_tree_sitter_scip_producer_qualification_receipt",
+            "cross_repository_repo_intel_task_link"
           ],
           "interfaces": [
             "repo-intel-capsule.v1",
@@ -1488,7 +1493,9 @@
             "Unknown source coverage, stale code SHAs, missing permissions, missing budget or missing acceptance evidence remain explicit BLOCKED/UNKNOWN states.",
             "Update the existing intent/function/task/priority graph; do not introduce a second task database, scheduler, source library or graph.",
             "Candidate refresh may be automatic, but TaskSpec creation, admission and dispatch remain subject to canonical ownership, consent, permission, budget and lease checks.",
-            "A complete-looking delivery receipt is not verified by populated fields or assistant claims; only receipt IDs resolved and provenance/integrity-validated by a trusted canonical-store adapter may produce DELIVERED_VERIFIED."
+            "A complete-looking delivery receipt is not verified by populated fields or assistant claims; only receipt IDs resolved and provenance/integrity-validated by a trusted canonical-store adapter may produce DELIVERED_VERIFIED.",
+            "Refresh the existing priority graph on source-import receipts, RepoIntel symbol/call/test graph deltas, changed commits, CI failures, runtime incidents, evaluator verdicts, unblocked dependencies and verified upstream compatibility changes; event updates must be idempotent and avoid reprocessing the full library.",
+            "Persist the exact candidate input snapshot, ranking policy version, graph/index generation, blocked reasons and ranked output hash so two agents can explain why a function became next."
           ],
           "required_artifacts": [
             "delivery_guard_unit_receipt",
@@ -1583,7 +1590,9 @@
             "Apply bounded queues, provider rate limits, per-node CPU/RAM/GPU admission, backpressure, fairness, cancellation and reserve capacity for evaluation, integration and recovery.",
             "Use leases, monotonic fencing tokens, idempotency and restart checkpoints; stale agents cannot submit results or continue consuming reserved resources.",
             "Scale admission from one to two, then larger concurrency only when independent accepted-task goodput improves without quality, queue-tail, cost or recovery regression.",
-            "Expose a human-readable explanation for each admitted, queued, deferred, blocked or cancelled task; chat is not required to steer every worker event."
+            "Expose a human-readable explanation for each admitted, queued, deferred, blocked or cancelled task; chat is not required to steer every worker event.",
+            "Stress-test at least 1,000 logical agent/task records with lazy admission and bounded event-driven state; measure queue latency, memory per logical session, event throughput, recovery and fair-share behavior separately from active OS workers.",
+            "Expose independent limits for logical tasks, active tool processes, concurrent model requests, active decode streams, evaluator slots, integration writers and per-node resource reservations; never derive one limit from another."
           ],
           "required_artifacts": [
             "hierarchical_ready_queue_contract",
@@ -1795,7 +1804,12 @@
             "Return route receipt with provider/model/version, request purpose, policy snapshot, source refs, limits, usage, cost, latency, fallback and evaluator outcome.",
             "No provider credential is exposed to browser code, logs, prompts or user-visible task artifacts.",
             "Support official Sign in with ChatGPT where the Command Center is an eligible participating app: plan-usage eligibility is Go, Plus, Pro and Business only; Free may support identity sign-in but has no eligible Free-plan allowance for routing.",
-            "Sign in with ChatGPT plan usage must serve only the authenticated user's own requests from a runtime that user controls; never pool, transfer, resell, gift or fulfil another user's requests with one subscriber's plan. Check app and workspace limits dynamically."
+            "Sign in with ChatGPT plan usage must serve only the authenticated user's own requests from a runtime that user controls; never pool, transfer, resell, gift or fulfil another user's requests with one subscriber's plan. Check app and workspace limits dynamically.",
+            "Production qualification includes model/node readiness probes, health-based routing, circuit breakers, bounded queues, backpressure, safe retry/idempotency policy, streaming cancellation, graceful drain, checkpoint and canary rollback.",
+            "Benchmark and route using accepted-task goodput, p50/p95 queue wait, time-to-first-token, inter-token latency, tokens/sec, model quality, error rate and cost; raw token throughput alone cannot qualify a route.",
+            "Pin each serving deployment to exact model/renderer/tokenizer revision, quantization, runtime/container digest, accelerator backend and policy snapshot; capability mismatch or stale provider terms blocks admission.",
+            "Independent consumer-PC replicas use whole-request routing by default. Tensor/pipeline/expert parallelism across nodes is eligible only with an exact compatible model/runtime and measured low-latency, high-bandwidth interconnect qualification.",
+            "Provider API quotas and local model capacity are separate budgets. ChatGPT/Gemini/Grok subscription entitlements are never pooled or represented as a resource contributed by another user."
           ],
           "required_artifacts": [
             "provider_profile_schema",
@@ -2335,14 +2349,17 @@
             "src/inference_factory/resources/metering",
             "schemas/resource_contribution_offer.schema.json",
             "tests/resources/contributors",
-            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md",
+            "schemas/compute_node_capability.schema.json",
+            "schemas/resource_pool_snapshot.schema.json"
           ],
           "dependencies": [
             "W1-15",
             "W4-01",
             "W2-08",
             "W1-09",
-            "W2-13"
+            "W2-13",
+            "W6-07"
           ],
           "acceptance": [
             "No resource is used without separate consent and an accepted offer with caps, schedule, workload and expiry.",
@@ -2351,7 +2368,11 @@
             "Residential egress is separate opt-in, destination-allowlisted and daily capped; never operate an unrestricted open proxy.",
             "Meter events link offer, device, workload, actual CPU/GPU/RAM/storage/network use and result.",
             "Compensation supports disclosed donation, credits, cash or revenue share with reproducible settlement receipts.",
-            "Pause/revoke prevents new jobs and cancels/reaps active work."
+            "Pause/revoke prevents new jobs and cancels/reaps active work.",
+            "Contribution offers may separately expose CPU, GPU, NPU, host RAM, RAM bandwidth, storage capacity/IOPS, network ingress/allowlisted egress and video codec capacity; each type has a quantity/unit cap, owner schedule, thermal/power policy and workload allowlist.",
+            "The offer UI reports the device's reserved owner capacity and the remaining contribution amount; default contribution is zero and user foreground work always has priority.",
+            "Network bandwidth contribution is for declared first-party data/artifact transfer or another specifically approved destination policy; it must not become an unrestricted residential proxy or generic public internet gateway.",
+            "GPU/accelerator offers are filtered by exact vendor, architecture, VRAM, driver, runtime, framework and qualified model profile; a device's marketed model name alone is not compatibility proof."
           ],
           "required_artifacts": [
             "resource_offer_receipt",
@@ -2410,6 +2431,302 @@
             "No guaranteed unlearning",
             "No training on unresolved third-party content"
           ]
+        },
+        {
+          "id": "W6-07",
+          "owner": "M1-007",
+          "scope": "Build the Miniature Node Agent and canonical hardware capability registry for explicitly paired contributor PCs; report short-lived CPU, host RAM/bandwidth, AMD/NVIDIA GPU/VRAM, NPU, codec, storage, network, power, thermal and availability capabilities.",
+          "paths": [
+            "src/inference_factory/resources/node_agent",
+            "src/inference_factory/resources/capabilities",
+            "schemas/compute_node_capability.schema.json",
+            "tests/resources/node_agent",
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-01",
+            "W1-09",
+            "W1-15",
+            "W2-13",
+            "W3-04"
+          ],
+          "acceptance": [
+            "Pair a node through the authenticated device API using owner-initiated pairing, outbound TLS, device identity and revocable node credentials; a browser tab cannot enrol an unowned device.",
+            "Publish short-lived capability snapshots with exact node fingerprint, agent version, OS/CPU architecture, core/NUMA/instruction-set data, physical/allocatable/free/reserved host RAM and measured RAM bandwidth.",
+            "Enumerate each GPU/NPU/iGPU/video codec separately with vendor, device model, architecture, VRAM or shared-memory capacity, driver, runtime, framework profiles and exact qualified model IDs.",
+            "Measure per-device storage capacity, allocatable bytes, NVMe/SSD/HDD class, read/write IOPS and throughput; distinguish ephemeral cache from any durable replica offer.",
+            "Measure network ingress/egress throughput, control-plane RTT, jitter, packet loss and NAT class without collecting unrelated browsing activity or using residential IPs as an open proxy.",
+            "Report thermal state, power cap, plugged-in/battery state, availability window and user-defined owner reserve; automatically shed or pause contribution when limits or critical thermal states are reached.",
+            "Heartbeat expiry moves a node to STALE/UNKNOWN and releases no resources until lease/revocation reconciliation proves safe state; self-reported online status alone never proves a worker process is alive.",
+            "Benchmark and qualify resource capability separately from self-reported specifications; attach benchmark receipt, driver/runtime fingerprints and uncertainty.",
+            "The node agent runs non-admin, signed and versioned, with per-job sandboxing, host filesystem/secret/private-LAN isolation, default-deny egress and visible pause/revoke/STOP.",
+            "A user can disable each contributed resource type independently; core application features remain available when all resource offers are OFF."
+          ],
+          "required_artifacts": [
+            "paired_node_agent_receipt",
+            "hardware_capability_snapshot_schema",
+            "per_device_benchmark_receipt",
+            "node_heartbeat_staleness_tests",
+            "owner_pause_revoke_thermal_receipt"
+          ],
+          "interfaces": [
+            "compute-node-capability.v1",
+            "node-agent-heartbeat.v1",
+            "node-owner-control.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden device compute or monitoring",
+            "No host-wide shared RAM claim",
+            "No arbitrary residential proxy",
+            "No raw public IP or unrelated personal activity collection"
+          ],
+          "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
+        },
+        {
+          "id": "W6-08",
+          "owner": "M1-000",
+          "scope": "Implement multi-resource pool snapshots and capacity-aware resource-vector admission across heterogeneous contributor nodes, using the existing canonical Task DAG, EventStore, lease authority, budget and consent services.",
+          "paths": [
+            "src/inference_factory/resources/pool",
+            "src/inference_factory/resources/admission",
+            "schemas/resource_pool_snapshot.schema.json",
+            "schemas/resource_vector_reservation.schema.json",
+            "tests/resources/pool",
+            "tests/resources/admission"
+          ],
+          "dependencies": [
+            "W2-11",
+            "W2-13",
+            "W2-14",
+            "W6-05",
+            "W6-07"
+          ],
+          "acceptance": [
+            "Build resource-pool snapshots as rebuildable projections of canonical node capability, consent/offer, health, lease and reservation events; do not create a second scheduler or source-of-truth ledger.",
+            "Represent resource capacity with explicit dimensions and units: CPU cores/time, HOST_RAM bytes, RAM bandwidth, GPU VRAM, GPU compute/time, NPU compute, disk bytes, storage IOPS/throughput, network bandwidth, codec sessions and power watts.",
+            "Use resource_vector_reservation.schema.json for multi-dimensional reservations; do not use a byte-valued resource_bytes field to represent CPU cores, percentages, bandwidth, IOPS or watts.",
+            "Every actual placement reserves its vector against one physical node/device under the canonical claim transaction, with request/task/run/worker identity, exact node fingerprint, offer/consent, idempotency key, expiry and fencing token.",
+            "Pool-level RAM/GPU/storage/network totals are explicitly SUMMED_INVENTORY_ONLY. Host RAM and GPU VRAM remain node/device-local; aggregate totals never become a single shared address space.",
+            "Apply hard eligibility before ranking: current consent/offer, owner caps, node heartbeat, hardware/runtime/model compatibility, privacy tier, source ACL, network policy, deadline and budget.",
+            "Rank feasible nodes using explainable locality, latency, throughput, queue age, reliability, resource fragmentation, owner schedule and expected accepted-task goodput; preserve reason codes for rejected nodes.",
+            "Apply per-tenant and per-project fair share, quotas, borrowing/return, backpressure, queue-age protection and reserved capacity for evaluator, integration and recovery work.",
+            "Support preemption only for declared preemptible/best-effort workload classes; checkpoint before release and reject stale fencing generations after reclaim.",
+            "Reconcile node meter, reservations and actual work outputs; unknown or contradictory telemetry becomes UNVERIFIED, not free capacity or payable usage.",
+            "Test overcommit races, node disappearance, stale snapshots, expired consent, owner revoke, heterogeneous device compatibility, queue fairness, restart rebuild and budget exhaustion."
+          ],
+          "required_artifacts": [
+            "resource_pool_snapshot_receipt",
+            "typed_resource_vector_reservation_receipt",
+            "atomic_multi_resource_admission_tests",
+            "node_loss_and_revoke_recovery_receipt",
+            "fair_share_and_fragmentation_benchmark"
+          ],
+          "interfaces": [
+            "resource-pool-snapshot.v1",
+            "resource-vector-reservation.v1",
+            "resource-admission.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No fictional shared-memory address space",
+            "No unmetered capacity or admission",
+            "No second task/lease scheduler",
+            "No dispatch without consent and owner limits"
+          ],
+          "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
+        },
+        {
+          "id": "W6-09",
+          "owner": "M1-007",
+          "scope": "Qualify heterogeneous distributed inference using independent model replicas, capability-aware whole-request routing, local CPU/GPU KV-cache tiers and optional low-latency multi-node model parallelism.",
+          "paths": [
+            "src/inference_factory/routing",
+            "src/inference_factory/providers",
+            "src/inference_factory/resources/admission",
+            "tests/inference/distributed",
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
+            "docs/mission/INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W2-11",
+            "W4-01",
+            "W6-08"
+          ],
+          "acceptance": [
+            "Prefer independent compatible model replicas across qualified nodes and route each complete request to one replica based on health, load, model revision, data policy, queue latency, prefix locality and remaining task budget.",
+            "Measure prefill and decode separately; maintain distinct GPU HBM/VRAM, node-local host RAM KV offload, local disk cache and remote object/cache capacity.",
+            "Use prefix/KV-aware routing only with exact engine/event compatibility and measured benefit; handle eventually consistent or stale cache state with safe fallback.",
+            "Benchmark Ray Serve LLM and vLLM/SGLang as candidate serving components; do not mandate a new distributed serving framework until paired latency, quality, cost and operability tests justify it.",
+            "Do not split one autoregressive decode stream across arbitrary home PCs. Tensor/pipeline/expert parallelism requires a qualified network fabric, compatible runtime/model/hardware and reproducible interconnect benchmark.",
+            "Support CPU-only or no-GPU execution for deterministic repository parsing, tests, task planning and lightweight models; GPU rental/contribution is optional.",
+            "All model-serving jobs use exact model/renderer/tokenizer/quantization/runtime/container/backend fingerprints, source ACL and provider data-use policy; unknown data policies cannot receive private user content.",
+            "A node or model replica becoming unhealthy drains new admissions, checkpoints recoverable tasks, trips a circuit breaker and routes eligible requests to another qualified replica/provider.",
+            "Record per-route input/output/cached tokens, prefill/decode speed, active streams, TTFT, inter-token latency, queue wait, cost, error, retry, model quality and accepted coding-task outcome.",
+            "Test node churn, model replica cold starts, capacity fragmentation, cache miss, cache loss, network partitions, route fallback and no-paid-route budget enforcement."
+          ],
+          "required_artifacts": [
+            "heterogeneous_inference_replica_receipt",
+            "prefill_decode_and_kv_tier_benchmark",
+            "model_compatibility_and_route_receipt",
+            "node_churn_and_fallback_tests",
+            "accepted_goodput_cost_comparison"
+          ],
+          "interfaces": [
+            "distributed-inference-replica.v1",
+            "inference-capability-route.v1",
+            "kv-cache-tier.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No shared API subscription token pool",
+            "No WAN tensor parallelism without qualification",
+            "No claim that offloaded KV is zero-latency RAM",
+            "No hidden GPU use"
+          ],
+          "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
+        },
+        {
+          "id": "W6-10",
+          "owner": "M1-000",
+          "scope": "Qualify lazy hierarchical scheduling for 1,000+ logical agents/tasks and progressively higher actual worker/inference concurrency using real heterogeneous pool capacity and accepted-goodput gates.",
+          "paths": [
+            "src/inference_factory/planning/admission",
+            "tests/planning/admission",
+            "tests/resources/scale",
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W2-11",
+            "W2-14",
+            "W6-03",
+            "W6-08",
+            "W6-09"
+          ],
+          "acceptance": [
+            "Load at least 1,000 logical agent/task/session records without creating 1,000 OS processes, containers or model streams.",
+            "Measure separate capacity/latency counters for logical tasks, active CPU/tool workers, GPU workers, model requests, decode streams, evaluator processes, integration writers, node count and resource reservations.",
+            "Progressively qualify 2, 4, 8, 16, 32, 64, 128 and larger concurrency where physical hardware and budgets permit; every step requires isolation, restart, STOP, queue-tail, quality, failure and cost receipts.",
+            "Prove admission never exceeds node-local CPU/RAM/GPU/storage/network caps, model/provider quotas, tenant limits or evaluator/integrator capacity.",
+            "Demonstrate fair scheduling across tenants/repositories and priority lanes, backpressure under unavailable providers, and reserved capacity for recovery and high-priority control-plane tasks.",
+            "Show measured accepted tasks/hour, useful outputs/hour, p50/p95 queue wait, failure/retry/rework, recovery time and cost per accepted task; token throughput alone is insufficient.",
+            "STOP, owner revoke, budget exhaustion and node shutdown prevent future dispatch and reap/cancel active processes within declared policy bounds.",
+            "Publish a scale qualification receipt with tested concurrency levels, node/model inventory, workload mix, exact runtime SHAs and the maximum actually qualified active concurrency; never extrapolate from simulated sessions."
+          ],
+          "required_artifacts": [
+            "1000_logical_agent_backlog_stress_receipt",
+            "progressive_active_worker_qualification_receipts",
+            "scheduler_fairness_and_backpressure_benchmark",
+            "accepted_goodput_cost_scale_report"
+          ],
+          "interfaces": [
+            "agent-scale-qualification.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No 1000-process launch based on backlog size",
+            "No simulated worker cards counted as live agents",
+            "No capacity claims without node telemetry"
+          ],
+          "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
+        },
+        {
+          "id": "W6-11",
+          "owner": "M1-001",
+          "scope": "Implement optional encrypted contributor storage/cache tiers for model artifacts, build cache, indexes and recoverable task checkpoints while keeping canonical private archives and durable source truth in the approved object store.",
+          "paths": [
+            "src/inference_factory/resources/storage_contributors",
+            "src/inference_factory/storage/replication",
+            "schemas/resource_contribution_offer.schema.json",
+            "tests/resources/storage_contributors",
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W1-15",
+            "W3-04",
+            "W6-05",
+            "W6-07",
+            "W6-08"
+          ],
+          "acceptance": [
+            "Contributor storage is separately opted in, quota-capped, encrypted and revocable; the owner can inspect used bytes, workload class, retention and current replicas.",
+            "Use node disks primarily as reconstructible cache/replica capacity for build layers, model artifacts and ciphertext objects; never make a volunteer PC the sole copy of original chats, source archives, task ledger or critical receipts.",
+            "Use tenant-scoped encryption, integrity hashes, replica/erasure-coding policy, retrieval verification, expiry and repair; a contributing node must not read another tenant's object keys or plaintext by default.",
+            "Measure storage capacity, read/write IOPS, throughput, uptime, data durability and retrieval p95; admission checks replica diversity and failure-domain separation.",
+            "Withdrawal or node loss triggers replica repair or cache invalidation from the canonical object store; no data-loss claim is made before integrity and reconstruction checks pass.",
+            "Deletion/retention requests propagate to cached ciphertext and metadata, subject to disclosed legal retention and immutable audit requirements.",
+            "Test tampered bytes, unavailable replicas, lost keys, cross-tenant access, retention expiry, revoke during upload/download and recovery from canonical storage."
+          ],
+          "required_artifacts": [
+            "contributor_storage_offer_receipt",
+            "encrypted_replica_integrity_receipt",
+            "retrieval_and_repair_benchmark",
+            "withdrawal_and_deletion_propagation_tests"
+          ],
+          "interfaces": [
+            "contributor-storage.v1",
+            "encrypted-object-replica.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No public raw private archives",
+            "No volunteer node as sole durable store",
+            "No cross-tenant plaintext sharing"
+          ],
+          "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
+        },
+        {
+          "id": "W6-12",
+          "owner": "M1-008",
+          "scope": "Qualify integrity, anti-fraud, reliability and auditable settlement for the distributed contributor market; independently verify work and meter claims before credits or payouts are issued.",
+          "paths": [
+            "src/inference_factory/resources/verification",
+            "src/inference_factory/resources/settlement",
+            "tests/resources/verification",
+            "tests/resources/settlement",
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W2-11",
+            "W6-03",
+            "W6-05",
+            "W6-07",
+            "W6-08"
+          ],
+          "acceptance": [
+            "Threat-model result falsification, fabricated CPU/GPU time, duplicate credit claims, malicious workload updates, tampered outputs, Sybil nodes, replayed meter receipts, storage exhaustion and provider account abuse.",
+            "Use benchmark calibration, signed node/job identity, task hashes, bounded challenge tasks, independent replay and selective redundant execution for valuable/non-deterministic results.",
+            "Separate claimed resource usage, observed host meter, verified useful work, evaluator acceptance and payable/creditable units; missing or contradictory evidence remains UNVERIFIED.",
+            "Reward accepted useful work and measured resource service under a transparent, versioned rate card; raw model tokens, self-reported GPU seconds or a model's DONE claim cannot alone create credit.",
+            "Reconcile metering idempotently; prevent replay, double settlement, referral/identity fraud and negative balances using append-only settlement entries.",
+            "Provide contributor statements, corrections/disputes, withdrawal, pause and payout receipts. Any real money, crypto or revenue-share launch requires separate payment/legal approval.",
+            "Tests cover fake receipts, stale node fingerprints, altered runtimes, duplicate task completions, challenge failure, compromised contributor key and settlement reversal."
+          ],
+          "required_artifacts": [
+            "compute_work_verification_policy",
+            "anti_fraud_red_team_receipt",
+            "resource_meter_reconciliation_tests",
+            "contributor_credit_settlement_audit"
+          ],
+          "interfaces": [
+            "compute-integrity.v1",
+            "verified-resource-meter.v1",
+            "contributor-settlement.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No payouts without approved payment/legal controls",
+            "No self-reported-only billing",
+            "No guaranteed income claims"
+          ],
+          "wave": "W6-P4-WEB3_AND_SELF_IMPROVEMENT"
         }
       ]
     }
