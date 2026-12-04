@@ -128,17 +128,17 @@ Qualify 2, 4, 8, 16, 32, 64, 128 and beyond progressively. The 1,000-logical-age
 The user's personal residential IP must not be the default exit for research agents. The cloud browser/crawler uses dedicated cloud egress/NAT or an approved search provider. The optional local PC connector must never silently become a swarm proxy.
 
 Implement one shared Web Egress Broker:
-- one central token bucket and concurrency semaphore per hostname, shared across every agent, worker and browser session;
-- conservative default of one active navigation/fetch per host;
+- one central adaptive token bucket and concurrency controller per host+API route, shared across every agent, worker and browser session;
+- start with a conservative cold-start concurrency, then raise gradually within published API quotas, customer authorization and an approved route ceiling; there is no universal one-request-per-domain ceiling;
 - prefer official search/data APIs and feeds for discovery; use a browser for targeted rendering/extraction;
 - normalize and cache URLs, share fetch results across agents, use hashes, ETag and If-Modified-Since to avoid repeat downloads;
 - respect site Terms/robots policy and published API quotas. RFC 9309 defines crawler rules but says robots.txt is not access authorization;
 - on HTTP 429, honor Retry-After, back off with jitter and open a host circuit breaker;
-- on HTTP 403, CAPTCHA or clear denial, stop that route and use an official API/authorized source or mark BLOCKED;
-- no proxy rotation, identity spoofing, CAPTCHA bypass or residential-IP switching to evade rate limits or access blocks;
+- on HTTP 403, CAPTCHA or clear denial, pause that route; request a visible human checkpoint in the same authorized session where access is allowed, otherwise use an official API/authorized source or mark BLOCKED;
+- never rotate proxies, spoof identities or switch residential exits to bypass a 403/429/CAPTCHA or other access refusal; a separately approved customer-owned-site geo-QA session is a different product, not an evasion route;
 - enforce per-task, per-host, per-tenant and global request/byte/time budgets;
 - keep blockchain RPC/WebSocket traffic in a separate provider-specific pool with its own quotas, cursor and backpressure. General crawling cannot consume the flashloan bot's RPC allowance;
-- default local residential egress and contributor residential egress to disabled. Any future residential egress product remains separate and opt-in until legal, ISP, abuse, metering and participant-consent review is complete.
+- default local residential egress and contributor residential egress to disabled. Any future residential egress product is limited to verified customer-authorized testing destinations and requires separate legal, ISP, abuse, metering and participant-consent review.
 
 A cloud datacenter IP can still be rate-limited or blocked. Do not evade the restriction; use an official API, licensed provider or stop. No service can guarantee that an IP will never be blocked.
 
@@ -185,3 +185,14 @@ Use hard budgets for database, storage, object operations, browser requests/byte
 - No CAPTCHA bypass, proxy rotation to evade denial, identity spoofing or unrestricted crawler.
 - No automatic GPU replacement or paid egress.
 - No live flashloan borrowing/signing/sending or real capital execution.
+
+
+## Adaptive egress, shell self-optimization and optional Telegram mirror
+
+The shared limiter is adaptive, not one fixed request per domain. It learns within a published/approved ceiling, raises concurrency only after successful windows, backs off on latency/429 and isolates a blocked host from all unrelated host and CPU-side work. CAPTCHA can pause for an explicit human action in the same authorized session; it is never automated or bypassed.
+
+Agents also emit ResourceFrictionEvents for OOM, storage pressure, WAL/backups, retrieval misses, queue/lease contention, unsupported formats, access denials, GPU idleness, model quota and poor accepted-goodput. M1-009 proposes source-bound OptimizationProposals; an isolated benchmarker and M1-008 evaluate quality/security/cost and rollback before M1-000 integrates. No agent can self-raise its permissions, budgets or production policy.
+
+The optional Telegram private-channel adapter is a secondary encrypted mirror for compact receipts or pointers only. Telegram Bot API currently documents 50 MB bot uploads and 20 MB getFile downloads; Premium user uploads are 4 GB but paid. These limits are not an unlimited-free-storage guarantee. PostgreSQL and private object storage remain canonical.
+
+See [RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md](RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md).
