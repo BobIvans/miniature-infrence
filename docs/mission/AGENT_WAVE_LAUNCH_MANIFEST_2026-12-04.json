@@ -985,10 +985,47 @@
         {
           "id": "W2-04",
           "owner": "M1-006",
-          "scope": "Repository/function graph API, exact-SHA task contracts and Studious capsule consume.",
+          "scope": "Consume and qualify the canonical exact-SHA RepoIntel graph and function/symbol capsules; build Miniature's bounded consumer/API adapter only, never a competing repository graph.",
           "dependencies": [
             "W1-03",
             "W2-01"
+          ],
+          "paths": [
+            "src/inference_factory/repo_intel",
+            "tests/repo_intel"
+          ],
+          "acceptance": [
+            "Consume a versioned RepoIntel capsule pinned to repository identity, commit SHA, index generation and source hashes; reject stale or mismatched snapshots.",
+            "Map repository, project/package, directory/module, file, symbol/class/function, callsite and test into a multi-scale source map with exact source locators.",
+            "Prefer SCIP or native compiler/language-server semantic definitions and references where supported; record language/indexer version and unresolved-reference coverage.",
+            "Use Tree-sitter for incremental syntax structure where a supported grammar exists; AST structure alone must not be labelled a complete semantic call graph.",
+            "Every graph edge identifies evidence class: COMPILER_EXACT, SCIP_INDEXED, AST_STRUCTURAL, LEXICAL_HEURISTIC or MODEL_SUGGESTED; model-suggested edges remain unverified.",
+            "Track source hash, exact commit SHA, parser/indexer version, indexed languages, unsupported files and failed indexing ranges.",
+            "On new commits, update only changed/deleted source files and affected dependency neighborhoods; invalidate stale graph capsules and affected test links.",
+            "Connect symbol/function records to callers, callees, dependencies, tests, ownership, tasks, PRs, run artifacts and independent evaluation receipts where evidence exists.",
+            "Fallback search uses exact identifiers and paths, then FTS/BM25; optional vector search is added only after same-corpus recall, precision and cost benchmarking.",
+            "Miniature remains the task/event/decision owner and consumes the canonical graph; no duplicate repository graph or full-source mirror is created."
+          ],
+          "required_artifacts": [
+            "repo_intel_consumer_contract",
+            "exact_sha_function_capsule",
+            "multi_scale_symbol_map_receipt",
+            "index_coverage_and_provenance_receipt",
+            "incremental_index_delta_and_affected_tests_receipt",
+            "repo_graph_retrieval_benchmark"
+          ],
+          "interfaces": [
+            "repo-intel-capsule.v1",
+            "repo-symbol-map.v1",
+            "repo-index-delta.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No competing RepoIntel graph",
+            "No LLM-only semantic edges treated as verified",
+            "No claims of complete parsing without coverage evidence",
+            "No full repository copied into every agent context"
           ]
         },
         {
@@ -1395,6 +1432,152 @@
             "No hidden reasoning capture"
           ],
           "source_contract_refs": []
+        },
+        {
+          "id": "W2-12",
+          "owner": "M1-002",
+          "scope": "Implement the deterministic DeliveryGuard and self-updating NextActionCandidate ranking projection; reconcile explicit user requests and assistant action claims against real receipts and continuously refresh the next-task candidate pool from source, repository, CI and runtime evidence.",
+          "paths": [
+            "src/inference_factory/intent_reconciliation/delivery_guard.py",
+            "src/inference_factory/planning/priority.py",
+            "schemas/next_action_candidate.schema.json",
+            "tests/intent_reconciliation/test_delivery_guard.py",
+            "tests/planning/test_priority.py"
+          ],
+          "dependencies": [
+            "W2-10",
+            "W2-04",
+            "W2-07",
+            "W2-11"
+          ],
+          "acceptance": [
+            "An explicit request/action record is matched to action-specific delivery evidence; assistant DONE/SAVED/IMPLEMENTED claims alone never prove completion.",
+            "Missing receipts yield ACTION_REQUIRED; incomplete evidence yields UNVERIFIED_DELIVERY; an explicit blocker yields BLOCKED; only a complete action-specific receipt yields DELIVERED_VERIFIED.",
+            "Implementations require exact repository commit, path/symbol, test receipt and independent evaluation receipt; saved artifacts require artifact ID/hash/locator.",
+            "Preserve the source request, author type, original-language locator, source hash and links to intent/function/task; assistant proposals never become user-originated requirements.",
+            "Create or refresh candidate projections from authorised source imports, RepoIntel/index deltas, CI/test failures, runtime incidents, evaluator outcomes, upstream compatibility changes and newly completed dependencies.",
+            "Deduplication adds canonical/alias/related links but never deletes source occurrences, distinct code function versions or previous decisions.",
+            "Emit deterministic readiness, dependency blockers and an explainable priority score breakdown using a versioned score policy.",
+            "Unknown source coverage, stale code SHAs, missing permissions, missing budget or missing acceptance evidence remain explicit BLOCKED/UNKNOWN states.",
+            "Update the existing intent/function/task/priority graph; do not introduce a second task database, scheduler, source library or graph.",
+            "Candidate refresh may be automatic, but TaskSpec creation, admission and dispatch remain subject to canonical ownership, consent, permission, budget and lease checks."
+          ],
+          "required_artifacts": [
+            "delivery_guard_unit_receipt",
+            "assistant_claim_vs_action_receipt",
+            "next_action_candidate_schema",
+            "priority_ranking_snapshot",
+            "source_to_delivery_gap_projection",
+            "candidate_refresh_event_contract"
+          ],
+          "interfaces": [
+            "delivery-guard.v1",
+            "next-action-candidate.v1",
+            "priority-projection.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No assistant self-certification",
+            "No destructive semantic deduplication",
+            "No autonomous dispatch from a ranking score",
+            "No raw private chat content in public Git"
+          ]
+        },
+        {
+          "id": "W2-13",
+          "owner": "M1-007",
+          "scope": "Implement node-local host RAM capacity planning and a durable reservation/admission service integrated atomically with the canonical task/lease claim; keep host RAM, per-GPU HBM and storage as distinct resources.",
+          "paths": [
+            "src/inference_factory/resources/ram_allocator.py",
+            "schemas/resource_reservation.schema.json",
+            "tests/resources/placement"
+          ],
+          "dependencies": [
+            "W2-01",
+            "W1-09",
+            "W1-15"
+          ],
+          "acceptance": [
+            "Discover node identity/fingerprint, physical host RAM total/free, system reserve, health and fresh heartbeat from a trusted node agent.",
+            "Allocate a request to one physical node only; unrelated nodes' RAM is never summed into a fictitious shared pool.",
+            "Keep HOST_RAM, GPU_HBM and DISK_BYTES as separate resource kinds and separate capacity counters.",
+            "Account for active reservations, local system reserve and live OS-free RAM; reject stale telemetry or a node with insufficient capacity.",
+            "Make reservation creation idempotent and bind it to request, task, worker, node fingerprint, consent/offer, expiry and lease/fencing generation.",
+            "Commit reservation, task claim and resource event atomically in the canonical EventStore; concurrent reservations cannot overcommit the same node.",
+            "Support heartbeat renewal, lease expiry, release, reclaim, pause and immediate revoke; stale worker generations cannot release or extend newer reservations.",
+            "Return a deterministic placement explanation and rejected-node reason codes; a PLANNED result is not described as an ACTIVE reservation.",
+            "Enforce per-offer RAM caps and accepted workload/schedule policy; user resource contribution remains OFF without affirmative purpose-specific consent.",
+            "Report actual allocated/resident/peak RAM per worker and node; do not infer RAM use from model token counts or GPU HBM metrics."
+          ],
+          "required_artifacts": [
+            "ram_placement_plan_tests",
+            "node_local_reservation_receipt",
+            "atomic_task_ram_claim_tests",
+            "overcommit_and_expiry_fault_tests",
+            "resource_revoke_release_receipt",
+            "per_worker_ram_metering_receipt"
+          ],
+          "interfaces": [
+            "node-ram-placement.v1",
+            "resource-reservation.v1",
+            "resource-admission.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No cross-node RAM pooling claims",
+            "No reservation based only on stale telemetry",
+            "No hidden use of contributed hardware",
+            "No treating GPU HBM as host RAM"
+          ]
+        },
+        {
+          "id": "W2-14",
+          "owner": "M1-000",
+          "scope": "Implement hierarchical, event-driven task admission and lazy agent scheduling over the existing canonical DAG, EventStore, leases, budgets and resource allocators for large queues and high logical-agent counts.",
+          "paths": [
+            "src/inference_factory/planning/admission",
+            "tests/planning/admission"
+          ],
+          "dependencies": [
+            "W2-01",
+            "W2-11",
+            "W2-12"
+          ],
+          "acceptance": [
+            "Use one canonical task DAG, task/event ledger, lease authority and scheduler; hierarchical queues are projections/lanes, not competing sources of truth.",
+            "Partition ready work into global mission, repository/domain, dependency-ready and resource-ready queues with explicit tenant and repository fairness.",
+            "Wake or recompute admission on task/dependency/CI/runtime/resource/model events instead of continuously polling an LLM.",
+            "Keep backlog candidates, logical agent sessions, active tool workers, model requests, decode streams, evaluator slots, integration writers and physical nodes as separate capacity counters.",
+            "Dispatch tasks lazily only when dependencies, TaskSpec, base SHA, path/interface reservation, permission, budget, worker capacity and evaluator capacity are ready.",
+            "A backlog of 1000 or more candidates must not create 1000 worker processes or GPU generations; cap active execution using actual per-role, per-node, provider and tenant limits.",
+            "Apply bounded queues, provider rate limits, per-node CPU/RAM/GPU admission, backpressure, fairness, cancellation and reserve capacity for evaluation, integration and recovery.",
+            "Use leases, monotonic fencing tokens, idempotency and restart checkpoints; stale agents cannot submit results or continue consuming reserved resources.",
+            "Scale admission from one to two, then larger concurrency only when independent accepted-task goodput improves without quality, queue-tail, cost or recovery regression.",
+            "Expose a human-readable explanation for each admitted, queued, deferred, blocked or cancelled task; chat is not required to steer every worker event."
+          ],
+          "required_artifacts": [
+            "hierarchical_ready_queue_contract",
+            "event_triggered_admission_tests",
+            "lazy_large_backlog_test",
+            "per_lane_fairness_and_backpressure_receipt",
+            "active_capacity_snapshot",
+            "scale_up_goodput_gate"
+          ],
+          "interfaces": [
+            "hierarchical-task-admission.v1",
+            "agent-capacity-snapshot.v1",
+            "ready-queue-projection.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No second scheduler or task ledger",
+            "No 1000-agent auto-fanout from backlog size",
+            "No LLM polling per worker event",
+            "No capacity claims without node telemetry"
+          ]
         }
       ]
     },
@@ -2016,7 +2199,8 @@
             "W1-15",
             "W4-01",
             "W2-08",
-            "W1-09"
+            "W1-09",
+            "W2-13"
           ],
           "acceptance": [
             "No resource is used without separate consent and an accepted offer with caps, schedule, workload and expiry.",
