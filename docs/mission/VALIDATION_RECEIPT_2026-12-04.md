@@ -122,3 +122,27 @@ Additional mission gates verified on this revision:
 - Browser control uses explicit Chrome remote-debugging consent where supported, or a separately launched non-default profile; it does not copy default-profile cookies. Windows UIA is primary; mouse/keyboard injection is separately granted.
 - CI run [#47361661619 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47361661619) validated head `82600ca1a138bf705d2d5bf7dc54d7bb05c3a54c`: whitespace, manifest/ownership/local links, and Agent Floor/handoff tests passed.
 - **Scope limit:** this is a specification and manifest/validator change. It does not install a Windows agent, control the user's desktop, qualify the actual PC, or make the optional device runtime available today. The existing CI is static mission validation plus observation unit tests, not device integration testing.
+
+
+ 
+## PC approval, loop governor and Inkling MI300X launch-gate validation — 2026-12-04
+
+**Validated PR head:** `d54fc3da2926495a53add88db6cab9c136d258f1`  
+**GitHub Actions run:** [#47363364091](https://github.com/BobIvans/miniature-infrence/actions/runs/47363364091)  
+**Result:** `SUCCESS`
+
+Mission graph at this revision:
+- 9 roles, 7 waves, 43 tasks and 127 dependency edges.
+- Mission manifest, owner/dependency checks, TaskSpec/receipt/PC/loop schema structure, Inkling compatibility policy and local links — PASS.
+- Whitespace validation — PASS.
+- Agent Floor and iteration-handoff tests — 13/13 PASS.
+
+New validated contracts/gates:
+- W2-08 defines a Miniature-owned Windows Local PC Agent with in-tab action approval, optional advisory browser notifications, exact request/TaskSpec/device/target hash binding, short-lived grants, revoke/STOP and explicit separate capabilities.
+- CLI execution is `workspace.exec` using executable + argv, `shell=False`, workspace-confined cwd, explicit network policy, timeout and output caps; unrestricted shell/admin and hidden capture remain denied by default.
+- W2-09 and `schemas/agent_loop_policy.schema.json` require finite model/tool/step/retry/child-task/recursion/token/time limits and repeated-action/no-progress guards. TaskSpec now requires `execution.loop_policy`.
+- W1-01 and W1-04 require authenticated device approval APIs and the in-tab approval card; W1-09/W1-11 carry redacted device lifecycle events to the tab.
+- W4-03 records the current `Inkling-2-Mini + MI300X/gfx942 + ROCm` verdict as `BLOCKED_PLATFORM_COMPATIBILITY` for the published vLLM/SGLang lanes. No model download or cloud GPU launch is permitted before exact compatibility and explicit owner spend approval.
+- The model's fixed internal three-pass loop is kept distinct from the outer agent/tool loop; orchestration does not modify the trained architecture.
+
+**Scope limit:** this is still static mission/schema validation plus existing Agent Floor projector unit tests. It does not install or pair the Windows agent, execute local PC commands, deploy the approval API or UI, implement the loop governor, launch a GPU instance, download Inkling weights or qualify model inference. PR #94 remains Draft and no live agent/GPU session is claimed.
