@@ -92,3 +92,23 @@ This run proves static mission/contract validation and the observation projectio
 - multi-host PostgreSQL concurrency, two real overlapping workers or production process-tree STOP.
 
 Those are explicitly assigned to W1-08 through W1-12 and subsequent W2 qualification. Do not describe the Agent Floor as live until these gates pass.
+
+
+## Durable Agent Floor, projection and task-dispatch roadmap — 2026-12-04
+
+**Validated PR head:** `9f5ec6113c3fff51028fea2d7ae0732cd9aa0c1b`  
+**GitHub Actions run:** [#47359800107](https://github.com/BobIvans/miniature-infrence/actions/runs/47359800107)  
+**Result:** `SUCCESS`
+
+Additional mission gates verified on this revision:
+
+- 40 mission tasks across 7 waves and 9 roles; task dependency graph, wave ordering and local mission links pass.
+- W1-07 through W1-14 are required infrastructure tasks with explicit owner, disjoint owned paths, acceptance criteria, expected artifacts, interfaces, risk and no-auto-spend budget profile.
+- W1-13 requires the durable incremental Agent Floor projection to atomically commit its materialized state and projection watermark, and to rebuild deterministically from the canonical event log.
+- W1-14 requires independent local OS-process integration using two real child processes, supervisor evidence, authenticated snapshot, SSE reconnect and restart/rebuild. It explicitly does not qualify cloud workers.
+- W1-11 Observer API/SSE depends on the durable W1-13 projection; W2-05 Agent Inspector waits for the required observation runtime qualification.
+- W1-01 dispatch depends on W1-12 TaskSpec compilation and validation.
+- TaskSpec, EventEnvelope and DecisionReceipt schemas pass dependency-free structural checks; EventEnvelope requires a monotonic mission-scoped sequence.
+- Agent Floor and handoff tests pass, including independent process-observation freshness, process exit, bounded reference lists, truncation reporting and invalid limits.
+
+**Still not deployed:** cloud Mission API, live worker instrumentation, durable projection runtime, host supervisor, authenticated SSE, browser Inspector and two real concurrent cloud workers. Those remain implementation and qualification tasks, not capabilities implied by this static CI pass.
