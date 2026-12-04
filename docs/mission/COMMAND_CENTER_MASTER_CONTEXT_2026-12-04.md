@@ -77,8 +77,8 @@ The repository README explicitly limits the current One Click Context capture to
 
 Recommended ownership split:
 
-- `scaling-chrome-extensions`: browser extension, local/desktop runtime, existing local Library/capture, selected browser surfaces and Windows/native integration.
-- `miniature-infrence`: one canonical agent scheduler/control plane, leases, worktrees, task/run ledger, inference admission, model routing, evaluator and Agent Command Center execution APIs/UI.
+- `miniature-infrence`: canonical agent control plane plus the standalone, permissioned Windows Local PC Agent (device pairing, CDP/UIA adapters, command grants and STOP).
+- `scaling-chrome-extensions`: optional browser extension, legacy desktop/capture adapters and existing local Library. It is not required for direct PC control.
 - `studious-pancake`: Web3/flashloan domain code, qualification/evidence and its canonical RepoIntel context graph/export.
 
 The three projects must connect through versioned, SHA-bound API/context contracts. Do not copy the Library, scheduler or RepoIntel graph into a second owner. Before moving a function, audit its current exact owner, tests, callers, permissions and device qualification.
@@ -138,11 +138,13 @@ Unknown parser coverage or dynamic dispatch must be shown as partial/unknown, no
 
 ### D. Local PC and browser operations
 
-Use the local runtime and explicit capability grants for the user's own computer. Browser actions are limited to an explicitly selected/authorized browser context or a dedicated sandbox.
+Use a Miniature-owned standalone Local PC Agent; no Chrome extension or Scaling Chrome Extensions runtime is required. The Windows-first MVP uses Playwright/CDP for a user-authorized Chromium target and Microsoft UI Automation for named desktop controls. Browser and desktop capabilities are granted separately. A separately authorised input-injection fallback is allowed only on an unlocked interactive desktop.
 
-Permitted capabilities should be typed and narrow: open selected project, read selected file, run approved test command, inspect selected browser page, click permitted control, capture authorized workspace frame, and stop active task.
+The local agent initiates an authenticated outbound TLS session to the Mission API. Pairing is user-initiated, device-bound, short-lived and revocable. Never expose an unauthenticated localhost listener, copy browser cookies, attach silently to the default Chrome profile or grant arbitrary shell/file/process access.
 
-Use one foreground writer per mutable browser composer, file or UI target. If a human takes control, agent execution must yield safely.
+Permitted operations are typed and target-bound: inspect selected browser/window, invoke a named accessible control, set a selected text field, open an approved URL, and stop the active action. Screen/microphone/camera capture is off unless separately granted.
+
+Use one foreground writer per mutable browser composer, file or UI target. Provide visible pause/yield/STOP. If a human takes control, agent execution must yield safely.
 
 ### E. Compute and inference
 
@@ -248,8 +250,8 @@ The controlling product mode is a hosted browser application. Persistent memory,
 
 The user's computer is the browser client by default. "PC control" in the core product means remote cloud workspace, remote browser and remote desktop sessions.
 
-Control of the user's actual personal Windows/Mac desktop is an optional, separately installed and permissioned device connector. It is not a prerequisite for the product, and it must have visible session selection, narrow capabilities, pause/stop/revoke and its own audit. If the connector is absent, all cloud functionality continues to work.
+Control of the user's actual personal Windows desktop is an optional, separately installed Miniature Local PC Agent. It is implemented in Miniature and does not require Scaling Chrome Extensions or a browser extension. It must have explicit device pairing, selected targets, narrow capability grants, visible pause/STOP/revoke and an auditable event trail. If it is absent, all hosted/cloud functionality continues to work.
 
-This resolves the older local-runtime-first wording in this document: local PC control remains a supported optional integration, but local services, SQLite, native host, local Docker and local model serving are not required dependencies for the hosted Command Center.
+The optional Scaling Chrome Extensions adapter may later add extension-specific capture or legacy browser integration, but it does not block the direct PC Agent. Local services, SQLite, local Docker and local model serving are not required dependencies for the hosted Command Center.
 
 The operator UI can open in one tab and use a dark/black default theme with user-configurable colors. Remote shell, browser IDE, GPU and agent control are accessed through authenticated cloud APIs.
