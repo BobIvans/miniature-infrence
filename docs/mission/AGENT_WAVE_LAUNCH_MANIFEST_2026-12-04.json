@@ -3657,7 +3657,7 @@
           "acceptance": [
             "Test missing/forged destination authorization, arbitrary relay attempts, scanning, credential stuffing, scraping bypass, proxy rotation after 403/429/CAPTCHA, customer abuse complaints and contributor revoke.",
             "Prove every residential session is short-lived, customer-bound, destination/method allowlisted, byte/rate/time-capped and immediately revocable.",
-            "Prove an IP refusal or challenge cannot trigger automatic route switching; only independent node failure within an already approved test session can follow a documented reliability policy.",
+            "An IP refusal or challenge must never trigger automatic route switching; only independent node failure within an already approved test session can follow a documented reliability policy.",
             "Verify IP reputation is timestamped/uncertain, complaints cause quarantine and cooldown, and no UI/API promises universally clean or unblocked addresses.",
             "Require Latvia/EU legal, ISP-contract, privacy, security and abuse-response review receipts; no paid activation while any gate is missing.",
             "Run an independent evaluator different from the W6-15 implementer; publish the signed evaluation receipt and all blockers."
