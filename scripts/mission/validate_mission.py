@@ -876,7 +876,7 @@ def validate_manifest() -> tuple[int, int, int]:
         for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
             require(bool(new_task.get(field)), f"{task_id} must declare {field}")
     require("W2-11" in task_by_id["W2-06"].get("dependencies", [])
-            and any("no second LLM" in item.lower() for item in task_by_id["W2-06"].get("acceptance", [])),
+            and any("no second llm" in item.lower() for item in task_by_id["W2-06"].get("acceptance", [])),
             "two-worker swarm qualification must run without a second LLM")
     require("W2-11" in task_by_id["W2-07"].get("dependencies", []),
             "Outcome runtime must consume the deterministic-first evaluation plane")
@@ -907,13 +907,13 @@ def validate_manifest() -> tuple[int, int, int]:
                     for item in durable_task.get("acceptance", [])),
             "W1-16 must prove durable state survives GPU instance destruction")
     require(set(evaluator_task.get("dependencies", [])) >= {"W1-05", "W1-14", "W2-01"}
-            and any("no second LLM" in item.lower()
+            and any("no second llm" in item.lower()
                     for item in evaluator_task.get("acceptance", [])),
             "W2-11 must supply deterministic-first evaluator without a second LLM")
     require(set(backend_task.get("dependencies", [])) >= {"W0-04", "W0-06", "W4-01"},
             "W4-07 must qualify vendor backend portability after hardware/security audit")
     require("W2-11" in task_by_id["W2-06"].get("dependencies", [])
-            and any("no second LLM" in item.lower()
+            and any("no second llm" in item.lower()
                     for item in task_by_id["W2-06"].get("acceptance", [])),
             "swarm MVP must be qualified without a mandatory second LLM")
     require("W2-11" in task_by_id["W2-07"].get("dependencies", []),
