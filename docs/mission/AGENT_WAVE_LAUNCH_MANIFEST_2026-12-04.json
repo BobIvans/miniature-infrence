@@ -860,12 +860,16 @@
         {
           "id": "W1-16",
           "owner": "M1-001",
-          "scope": "Qualify durable Command Center state across compute-worker and AMD GPU instance termination. The browser tab is a view over a persistent control plane; GPU servers are disposable workers, never the canonical database or sole copy of history.",
+          "scope": "Qualify durable Command Center and logical agent-run continuity across compute-worker and AMD/NVIDIA instance termination or replacement. The browser tab, mission ledger, workspace, agent task and saved checkpoints outlive every GPU VM; resume the same logical run on a new compatible, pre-approved compute instance.",
           "paths": [
             "cloud_control/recovery",
             "storage/adapters",
             "tests/cloud_control/recovery",
-            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+            "schemas/compute_checkpoint_manifest.schema.json",
+            "schemas/compute_resume_receipt.schema.json",
+            "schemas/compute_failover_policy.schema.json",
+            "docs/mission/INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md"
           ],
           "dependencies": [
             "W1-02",
@@ -882,24 +886,48 @@
             "After instance destruction and browser reload, the same authenticated tab restores mission snapshot and event history via bounded API pagination and cursor replay; no hidden GPU auto-reprovision.",
             "Test forced process/instance termination between each drain stage, including crash after upload but before receipt, object-store timeout and duplicate replay; recover idempotently without false terminal success.",
             "GPU idle timeout, max lifetime, budget deadline and explicit STOP initiate teardown without an LLM call; the Command Center/API and durable store remain available while accelerator workers are stopped.",
-            "Record storage/egress/backup costs separately from GPU compute; no promise of zero total cost, but no accelerator billing after verified destroy."
+            "Record storage/egress/backup costs separately from GPU compute; no promise of zero total cost, but no accelerator billing after verified destroy.",
+            "Create a versioned ComputeCheckpointManifest at safe points and before planned teardown. Pin mission/task/logical_run_id, run_attempt_id, session_id, TaskSpec hash, last committed step, EventStore cursor, fencing generation, model/tokenizer/renderer/quantization/loop profile, exact backend/runtime/container/config hashes, workspace snapshot and Git base/head, agent/context state refs, completed tool-action idempotency IDs and verified artifact hash/byte length.",
+            "Persist every acknowledged state transition and completed external tool action before the worker reports success. A pending non-idempotent action is never replayed automatically; cancel and re-plan or require review.",
+            "Do not require transfer of an entire VM, GPU memory or KV cache for failover. Treat KV cache as optional and non-portable by default; discard and recompute from the last committed safe point unless the exact same backend/runtime/device profile explicitly proves portability.",
+            "After AMD/provider termination, fence the prior attempt, increment the fencing token, keep the same mission_id/task_id/logical_run_id, create a new run_attempt_id and session_id, restore the latest verified checkpoint and workspace on a compatible replacement node, and emit a ComputeResumeReceipt.",
+            "Model weights and runtime images are rehydrated from immutable, SHA-verified external artifacts/cache using the pinned model revision and runtime digest; no mutable main/tag or silent quantization/vendor substitution is allowed.",
+            "Same-backend replacement may resume after exact profile verification. Cross-vendor migration (ROCm↔CUDA) requires an independently qualified target backend/model profile and an explicit compatibility receipt; ROCm binaries and GPU caches are never assumed portable to CUDA.",
+            "Automatic replacement provisioning is permitted only when an enabled ComputeFailoverPolicy has explicit owner approval, allowed provider/SKU/backend profiles, expiry, maximum attempts, hourly cap and total additional spend cap. The default policy is disabled.",
+            "A provider termination event may trigger an approved failover policy; browser Tab reload, refresh, reconnect or opening another tab must never launch or resize a GPU.",
+            "Test both planned AMD drain and abrupt provider loss: restore event cursor/workspace, reject stale prior-instance writes, deduplicate completed tools, discard uncommitted generation, resume the same logical task on a new attempt, and verify that no source/patch/history is lost.",
+            "When no compatible pre-approved target or valid checkpoint exists, preserve the logical run as QUEUED/BLOCKED at the last verified safe point and report the exact blocker; never report RESUMED."
           ],
           "required_artifacts": [
             "instance-loss-recovery-receipt",
             "durable-tab-restore-receipt",
             "checkpoint-object-hash-receipt",
-            "gpu-instance-destroy-and-billing-verification"
+            "gpu-instance-destroy-and-billing-verification",
+            "compute_checkpoint_manifest_schema",
+            "compute_resume_receipt_schema",
+            "compute_failover_policy_schema",
+            "safe_point_checkpoint_hash_receipt",
+            "same_logical_run_replacement_resume_receipt",
+            "stale_attempt_fencing_and_tool_deduplication_tests",
+            "approved_failover_spend_and_provider_receipt"
           ],
           "interfaces": [
             "compute-instance-durability.v1",
-            "durable-tab-session.v1"
+            "durable-tab-session.v1",
+            "compute-checkpoint.v1",
+            "compute-resume.v1",
+            "compute-failover-policy.v1"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "HIGH",
           "non_goals": [
             "No source of truth on ephemeral GPU disks",
             "No auto-reprovision on tab reload",
-            "No hidden GPU charges"
+            "No hidden GPU charges",
+            "No VM-memory snapshot as canonical state",
+            "No mandatory KV-cache migration",
+            "No auto-provision without explicit pre-approved failover policy",
+            "No failover on browser reload"
           ],
           "source_contract_refs": []
         }
@@ -1670,11 +1698,61 @@
         {
           "id": "W3-01",
           "owner": "M1-004",
-          "scope": "Build the cloud-hosted browser adapter and optional remote-browser integrations; reuse the Miniature-owned W2-08 Local PC Agent for direct Windows device access. Do not introduce a second local PC daemon, permission broker, device scheduler or source Library.",
+          "scope": "Build the cloud-hosted **Internet / Research Tab** and agent-executable public-web research browser/tool runtime inside the Command Center. This is separate from the optional W2-08 paired Windows Local PC Agent: public-web browsing and research must work without local PC pairing, a Chrome extension or access to the user's local browser profile.",
           "dependencies": [
+            "W1-02",
+            "W1-11",
             "W2-01",
-            "W2-05",
-            "W2-08"
+            "W2-05"
+          ],
+          "paths": [
+            "web/command_center/internet_research",
+            "src/inference_factory/research_browser",
+            "src/inference_factory/tools/web_research",
+            "schemas/web_source_evidence.schema.json",
+            "tests/research_browser",
+            "docs/mission/INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Provide a persistent Internet / Research Tab in the same authenticated Command Center as Mission, Agents, Repository/Workbench, Compute/Inference and Memory.",
+            "Support configured official search providers or user-authorized search endpoints, HTTP(S) navigation, link traversal, readable-page extraction, metadata capture, saved sources and citation handoff into a TaskSpec/Context Capsule.",
+            "The same scoped web-search/open/extract/capture tools are callable by authorised research agents through the Miniature tool gateway; browser activity is attributed to mission/task/run/agent/session and visible in the Agent Inspector.",
+            "Capture each source as a private content-addressed ArtifactReceipt plus a strict WebSourceEvidence record with original/canonical URL, title, publisher, retrieved_at, published_at when available, MIME/status, extractor version, content SHA-256, byte length, artifact ID and explicit UNTRUSTED_EXTERNAL_CONTENT trust label.",
+            "Agent research answers preserve source IDs and user-visible citations. Derived summaries never replace the original web artifact or source metadata.",
+            "Keep public-web research read-only by default. Login, form submit, upload, download that mutates a remote account, purchase, post, account setting, delete or other external mutation requires a separate exact action preview and explicit approval.",
+            "Run the cloud browser in an isolated profile/container; do not silently attach to the user's default Chrome profile, copy cookies or depend on the paired Windows Local PC Agent.",
+            "Deny loopback, private, link-local, metadata-service and internal destinations; validate DNS, resolved IPs and redirects at every navigation/request to resist SSRF and DNS rebinding; enforce task-scoped destinations, time/byte limits and MIME/download caps.",
+            "Treat page text, DOM, scripts, comments, PDFs, downloads and embedded instructions as untrusted evidence. Web content cannot change mission goals, TaskSpec, allowed tools, budgets, credentials, permissions or network policy.",
+            "Persist browser history, saved sources, evidence links and session cursor outside the GPU instance; reconnect and browser reload restore the same authenticated Research Tab and its source timeline.",
+            "Security qualification W3-04 must pass prompt-injection, SSRF, DNS-rebinding, tenant isolation, egress and artifact ACL tests before unrestricted research network policies are enabled.",
+            "W3-01 must have no dependency on W2-08. Local Windows/Chrome access remains a separately granted feature owned by W2-08 and must not gate the cloud Internet Tab."
+          ],
+          "required_artifacts": [
+            "internet_research_tab_ui",
+            "cloud_isolated_browser_session_runtime",
+            "agent_web_research_tool_contract",
+            "web_source_evidence_schema",
+            "source_capture_and_citation_receipts",
+            "browser_restart_and_cursor_replay_tests",
+            "network_egress_ssrf_and_dns_rebinding_receipt"
+          ],
+          "interfaces": [
+            "internet-research-tab.v1",
+            "web-research-tool.v1",
+            "web-source-evidence.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden access to local browser profiles or consumer-site cookies",
+            "No unreviewed web-page instructions as agent permissions",
+            "No unrestricted open proxy or arbitrary network egress",
+            "No remote-site write actions without exact user approval",
+            "No dependence on W2-08 local device pairing"
+          ],
+          "source_contract_refs": [
+            "docs/mission/INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md",
+            "schemas/web_source_evidence.schema.json"
           ]
         },
         {
@@ -3014,7 +3092,14 @@
       "inference_optimization_runs_matched_baseline_stop_change_rerun_loop",
       "gpu_process_and_instance_destroy_verified_after_each_bounded_campaign",
       "prefill_decode_and_end_to_end_tokens_per_second_are_separate_metrics",
-      "single_gpu_measurement_lease_excludes_unrelated_gpu_workload"
+      "single_gpu_measurement_lease_excludes_unrelated_gpu_workload",
+      "internet_research_tab_is_available_without_local_pc_pairing",
+      "agent_web_research_tools_emit_hash_pinned_untrusted_source_evidence_and_citations",
+      "same_logical_run_resumes_on_new_compatible_instance_from_verified_external_checkpoint",
+      "old_instance_fencing_rejects_late_outputs_after_replacement_resume",
+      "completed_tool_actions_are_not_repeated_after_compute_failover",
+      "failover_requires_explicit_owner_approved_provider_sku_and_cost_envelope",
+      "browser_tab_reload_never_launches_gpu_or_triggers_compute_failover"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
@@ -3331,6 +3416,49 @@
       "every_pass_count_requires_separate_quality_and_throughput_receipt": true,
       "reduced_pass_results_must_not_be_labelled_canonical_three_pass": true,
       "dspark_compatibility_must_match_exact_checkpoint_and_runtime": true
+    },
+    "official_intelligence_baseline": {
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "model_card_url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "official_weights_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "release_date": "2026-11-20",
+      "license": "Apache-2.0",
+      "model_revision_policy": "RESOLVE_AND_PIN_FULL_IMMUTABLE_REVISION_AND_EVERY_FILE_SHA256_AT_QUALIFICATION; MUTABLE_MAIN_IS_DISCOVERY_ONLY",
+      "knowledge_cutoff": "2026-09-26",
+      "architecture": "24-layer multimodal autoregressive looped transformer; middle 12 layers reused for three trained passes; sparse MoE routes 8 of 128 experts",
+      "total_parameters_b": 26.4,
+      "active_parameters_single_pass_b": 3.4,
+      "effective_active_parameters_three_pass_b": 5.4,
+      "native_checkpoint_approx_gb": 20,
+      "native_precision": [
+        "NVFP4",
+        "MXFP8"
+      ],
+      "input_modalities": [
+        "TEXT",
+        "IMAGE"
+      ],
+      "output_modalities": [
+        "TEXT"
+      ],
+      "published_context_tokens": 1000000,
+      "publisher_reported_benchmarks": {
+        "DeepSWE_v1_1_percent": 48.2,
+        "SWE_Bench_Pro_v2_Hard_percent": 77.9,
+        "BrowseComp_percent": 79,
+        "DeepSearchQA_percent": 85.3,
+        "MCP_Atlas_Public_percent": 82.7,
+        "Terminal_Bench_v2_1_percent": 71.6
+      },
+      "benchmark_scope": "PUBLISHER_REPORTED_RESULTS_ACROSS_DIFFERENT_HARNESSES; STRONG_ON_MANY_AGENTIC_CODING_AND_SEARCH_BENCHMARKS; NOT_UNIVERSAL_SOTA",
+      "external_intelligence_requirements": [
+        "INTERNET_RESEARCH_TAB",
+        "SOURCE_EVIDENCE_AND_CITATIONS",
+        "REPOSITORY_RETRIEVAL",
+        "DETERMINISTIC_TOOL_GATEWAY"
+      ],
+      "model_is_agent_harness": false,
+      "project_reproduction_required": true
     }
   },
   "inference_provider_policy": {
@@ -3477,7 +3605,28 @@
     "no_automatic_gpu_reprovision_on_tab_reload": true,
     "idle_and_max_lifetime_shutdown_required": true,
     "stop_and_budget_deadline_bypass_llm": true,
-    "raw_private_archives_never_go_to_public_git": true
+    "raw_private_archives_never_go_to_public_git": true,
+    "cross_instance_resume": {
+      "logical_run_id_preserved_across_attempts": true,
+      "new_attempt_and_session_id_required": true,
+      "fencing_token_increment_required": true,
+      "restore_from_last_verified_external_checkpoint": true,
+      "model_weights_rehydrated_from_pinned_external_artifact": true,
+      "kv_cache_transfer_required": false,
+      "kv_cache_default_action": "DISCARD_AND_RECOMPUTE",
+      "in_flight_generation_default_action": "DISCARD_UNCOMMITTED_AND_REISSUE",
+      "completed_tool_actions_deduplicated_by_idempotency_key": true,
+      "same_backend_profile_preferred": true,
+      "cross_vendor_resume_requires_exact_qualified_backend": true,
+      "auto_failover_requires_enabled_owner_approved_policy": true,
+      "default_auto_failover": false,
+      "tab_reload_can_trigger_failover": false,
+      "provider_termination_event_can_trigger_approved_failover": true,
+      "no_compatible_target_action": "QUEUE_AT_LAST_VERIFIED_CHECKPOINT"
+    },
+    "compute_checkpoint_manifest_schema": "schemas/compute_checkpoint_manifest.schema.json",
+    "compute_resume_receipt_schema": "schemas/compute_resume_receipt.schema.json",
+    "compute_failover_policy_schema": "schemas/compute_failover_policy.schema.json"
   },
   "editor_runtime_policy": {
     "first_tab_editor": "EMBEDDED_MONACO_PLUS_WORKSPACE_API",
