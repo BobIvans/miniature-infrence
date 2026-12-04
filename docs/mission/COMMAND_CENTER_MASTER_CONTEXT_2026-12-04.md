@@ -285,3 +285,12 @@ The first cost-conscious stack is one canonical Postgres/EventStore for metadata
 **W3-07** centralizes all agent research traffic through one shared Web Egress Broker. The user's residential IP and contributor residential egress are disabled for normal swarm research; all agents share per-host rate buckets, cache and circuit-breaker state. Respect site terms/robots guidance, use official APIs, honor 429 Retry-After, stop on 403/CAPTCHA, and never rotate proxies to evade restrictions. Chain RPC/WebSocket traffic is a separate quota-controlled pool for Studious flashloan readers.
 
 **W6-10** continues to distinguish 1,000+ logical task/agent records from actual OS processes, browsers, model calls, decode streams and physical nodes. The scheduler lazily admits work to authorized capacity; tasks queue with checkpoints when no capacity exists. No fake parallel sessions or automatic paid provisioning.
+
+
+## 13. Event-driven shell self-optimization and adaptive access
+
+M1-009 Swarm Observer continuously reads canonical metrics/events and emits ResourceFrictionEvents for OOM, memory/storage pressure, WAL/backups, retrieval gaps, context rollover issues, queue/lease contention, browser/network challenges, provider quotas, unsupported formats and poor accepted goodput. The observer creates OptimizationProposals that require a matched one-variable experiment, quality/security/cost evaluation and rollback. M1-008 remains independent evaluator; M1-000 remains sole integration writer. No LLM is polled per worker event and no agent can raise its own permissions or budgets.
+
+Web concurrency is adaptive per host+API route. A cold-start limit is not a permanent global one-request cap. The controller grows within documented/authorized ceilings, backs off on latency and 429, honors Retry-After, and pauses for human challenge handling in the same authorized session. A denied host does not block unrelated hosts or offline agent work; refusal never triggers a proxy/IP switch.
+
+Telegram can be an optional secondary encrypted mirror for compact receipts and private object-store pointers. It is not the Library, canonical event ledger or unlimited-free storage provider. Unknown file formats are preserved as opaque artifacts until a sandboxed versioned parser is qualified.
