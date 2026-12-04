@@ -1,0 +1,255 @@
+# Browser Command Center — Master Mission Context
+
+**Capture date:** 2026-12-04  
+**Product name:** intentionally undecided; do not use the legacy Laya name as current product branding.  
+**Primary repository:** BobIvans/miniature-infrence  
+**Related source-memory PR:** https://github.com/BobIvans/studious-pancake/pull/731  
+**Existing control-plane work:** Miniature PRs #87 and #89  
+**Studious RepoIntel producer:** Studious Pancake PR #723
+
+## 1. Mission
+
+Build one real browser-based command center that lets the user:
+
+- inspect and control approved local PC/browser operations;
+- inspect GPU/inference nodes and manage bounded model jobs;
+- see and communicate with named coding/research agents;
+- click agents to inspect real sessions, tools, screen artifacts, files, diffs and tests;
+- inspect repositories, modules and individual functions as clickable work objectives;
+- assign one or more agents to a selected objective;
+- route tasks to local inference or authorized AI provider APIs by capability, quality, latency and budget;
+- conduct policy-compliant public-web research and convert findings into repo tasks;
+- run bounded Web3/flashloan research and code qualification tasks against Studious Pancake;
+- stop, pause, redirect and review agent work from one tab.
+
+This is a computer/agent/inference command center, not another chatbot and not a new product-brand exercise.
+
+## 2. Source of user intent
+
+Studious Pancake PR #731 captures the three user messages available in the current conversation, adds normalized English idea/topic projections, preserves the original message wording, and registers historical Library artifacts.
+
+PR #731 does not claim complete prior-chat ingestion. Historical sources still need official export acquisition, original-byte preservation and coverage verification.
+
+Use that record as the first source-linked mission seed:
+
+- https://github.com/BobIvans/studious-pancake/pull/731
+- Source path: docs/agent-context/USER_INTENT_LEDGER_2026-12-04.md
+- Consumer contract: docs/agent-context/AGENT_MEMORY_CONSUMER_CONTRACT.md
+
+Do not claim that all previous user messages or all historical AI conversations are available until their exports have been ingested and a coverage receipt has been produced.
+
+## 3. Reuse existing architecture — do not create competing owners
+
+Miniature main already defines the three-plane architecture:
+
+1. Inference plane — provider-neutral model endpoint, serving-engine adapter, inference admission and accelerator.
+2. Agent control plane — coordinator, GoalContract, task DAG, durable task/event state, leases, isolated workers, ChangeIntent, evaluator and integration.
+3. Repository knowledge/evidence plane — exact-SHA snapshots, context packs, function ownership, tests and provenance from Studious.
+
+Existing relevant work:
+
+- README.md — Universal Agent Shell and MI300X Factory scope; current one-physical-MI300X credit campaign and model qualification constraints.
+- docs/architecture/MVP_SHELL_DESIGN.md — three planes, task lifecycle, facade and reuse rules.
+- docs/architecture/AGENT_WORKSPACE_PROTOCOL.md — task packets, leases, worktrees, context/memory separation and bounded delegation.
+- docs/integrations/STUDIOUS_PANCAKE_GAP_MAP.md — existing Studious RepoIntel owners to reuse.
+- docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md — INF-081 memory and evidence-faithfulness; INF-082 operator control surface.
+- docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md — first implementation owner.
+- PR #87 — Chrome-first Control Center UI.
+- PR #89 — bounded autonomous coding loop and task budgets.
+- Studious PR #723 — SHA-bound RepoIntel capsule export.
+
+Do not create a second scheduler, task ledger, event store, function catalogue, inference admission queue or repository graph. Extend the existing canonical owners.
+
+## 3A. Third existing repository owner — Scaling Chrome Extensions
+
+A current-main audit of `BobIvans/scaling-chrome-extensions` found substantial browser/desktop/context infrastructure that should be reused instead of rewritten. Audit basis: main SHA `2bda32d0b3b51ceb98db09fb1591100a843fabff`; verify the live SHA again before implementation.
+
+Relevant current-main paths inspected:
+
+- `content-lab/repo_context.py` — immutable Git blob reading, streaming source processing, SHA hashing and existing SQLite/FTS library ownership.
+- `content-lab/repo_inventory.py` — streaming repository inventory and resource/coverage accounting.
+- `local-agent/site_adapter.py` — profile-bound browser-site adapter with identity binding, selector fingerprints and qualification gates.
+- `one-click-context/site-adapter.js` — browser DOM adapter for qualified site binding and visible controls.
+- `one-click-context/` — Chrome context-capture extension.
+- `desktop/` — local Windows desktop client/setup.
+
+The repository README explicitly limits the current One Click Context capture to BEST_EFFORT/PARTIAL; hidden/unloaded messages and other unsupported content may be missing, and compatibility with authenticated ChatGPT/Codex/DeepSeek pages is not yet confirmed. The README also states the installed Windows Chrome/native-host device receipt is NOT RUN. Treat these as existing partial capabilities, not fully qualified universal import or PC-control features.
+
+Recommended ownership split:
+
+- `scaling-chrome-extensions`: browser extension, local/desktop runtime, existing local Library/capture, selected browser surfaces and Windows/native integration.
+- `miniature-infrence`: one canonical agent scheduler/control plane, leases, worktrees, task/run ledger, inference admission, model routing, evaluator and Agent Command Center execution APIs/UI.
+- `studious-pancake`: Web3/flashloan domain code, qualification/evidence and its canonical RepoIntel context graph/export.
+
+The three projects must connect through versioned, SHA-bound API/context contracts. Do not copy the Library, scheduler or RepoIntel graph into a second owner. Before moving a function, audit its current exact owner, tests, callers, permissions and device qualification.
+
+## 4. Required user-facing experience
+
+### A. One browser tab
+
+The main interface is a real web application with a compact navigation rail:
+
+- Mission Control
+- Agents
+- Repository Map
+- Function Goals
+- Browser / Research
+- Compute / Inference
+- Memory / Context
+- Traces / Replay
+- Settings / Permissions
+
+Default visual theme: dark graphite/black, with user-configurable background, accent and contrast. The UI must remain accessible and usable in a normal browser tab. Theme settings do not alter security policy.
+
+### B. Agent Simulation
+
+First deliver a low-latency 2D/isometric or card-and-canvas simulation. Do not spend the first iteration building a 3D game engine.
+
+Use stable role IDs such as M1-000, M1-001 and M1-002, plus distinct run and session IDs.
+
+A visible agent must correspond to a real runtime session. It must not be a fabricated avatar/status.
+
+Clicking an agent opens an inspector with:
+
+- objective, task ID, status and dependencies;
+- selected model/provider, usage and budget;
+- actual tool events and tool outputs;
+- browser/sandbox preview and timestamped frames when authorized;
+- terminal output;
+- opened/read/changed files;
+- current diff and artifacts;
+- test and independent evaluator results;
+- approvals, blocked permissions and stop state;
+- pause, resume, redirect, deny and STOP controls.
+
+Provide a replayable event timeline. A future video-like export may assemble authorized frames and events; it must not imply that a static screenshot is a live session.
+
+### C. Repository and function map
+
+Make the repository clickable at every useful level:
+
+Repository → branch/commit → folder → module → symbol/function → task → patch → evaluator receipt.
+
+Each function record must bind to repository, exact commit SHA, file path, qualified symbol and signature. Show callers/callees, dependencies, tests, contracts, status, prior task results and linked PRs where known.
+
+A click on a function creates a scoped Task Contract with immutable base SHA, symbol/path ownership, acceptance criteria, budget, permitted tools and context references.
+
+Unknown parser coverage or dynamic dispatch must be shown as partial/unknown, not as complete analysis.
+
+### D. Local PC and browser operations
+
+Use the local runtime and explicit capability grants for the user's own computer. Browser actions are limited to an explicitly selected/authorized browser context or a dedicated sandbox.
+
+Permitted capabilities should be typed and narrow: open selected project, read selected file, run approved test command, inspect selected browser page, click permitted control, capture authorized workspace frame, and stop active task.
+
+Use one foreground writer per mutable browser composer, file or UI target. If a human takes control, agent execution must yield safely.
+
+### E. Compute and inference
+
+Reuse the existing inference factory design. The currently documented active resource scope is one physical AMD MI300X under the credit campaign. Do not silently change this to two cards or authorize rental/spend.
+
+Use separate schedulers for logical agent tasks and physical model inference. Logical agents may queue while only a measured, bounded number of model generations are active.
+
+Route simple retrieval/classification to deterministic/local/low-cost paths. Escalate complex architecture/debugging to a configured Pro provider only when difficulty, uncertainty or evaluator failure justifies it.
+
+Provider names, model versions, free quotas and prices must be checked at runtime against the registry. Do not assume unlimited free tokens or bypass provider limits.
+
+Track accepted coding goodput, not only raw tokens/sec.
+
+### F. Studious / flashloan domain
+
+Studious remains the owner of its Web3/flashloan source graph, strategy/domain evidence, data adapters and qualification. Miniature receives compact SHA-bound context via the existing capsule contract.
+
+Agents may inspect code, propose changes, run sandboxed tests and produce reviewable patches. This does not grant live financial authority.
+
+## 5. Memory and context recovery
+
+Implement the existing INF-081 workstream; do not create an alternate memory database.
+
+Required behavior:
+
+- preserve original user messages and source objects;
+- maintain stable source/conversation/message/topic/idea identifiers;
+- store English normalized titles/summaries/tags alongside original language;
+- link repeated ideas to canonical IDs without deleting individual message occurrences;
+- preserve temporal relations, contradictions, supersession and revival;
+- keep function identities versioned by repository/commit/path/symbol/signature;
+- produce bounded context packs with exact source links and explicit omissions;
+- make task/run checkpoints recoverable after process interruption;
+- expose retrieval to workers only through scoped, permission-checked interfaces.
+
+The detailed data and dedup contract is in Studious PR #731. Miniature owns execution/task events and context consumption; it must not make Studious's domain graph a second task ledger.
+
+Raw multi-terabyte archives belong in a content-addressed object store, not Git history. Store source manifests, hashes, index metadata, derived text and links in the project database. Keep cloud embedding/provider use opt-in.
+
+## 6. Observability without prompt overhead
+
+Host runtime records structured events out-of-band:
+
+task.created, agent.admitted, lease.granted, model.selected, browser.navigation, browser.click, tool.started, tool.finished, file.read, file.changed, patch.created, test.started, test.finished, evaluation.completed, budget.updated, task.paused and task.stopped.
+
+Each event is bound to task/run/agent IDs and artifact hashes.
+
+The UI renders these events, screen artifacts, diffs and evaluator receipts. The model does not need repeated prompt instructions to narrate logging.
+
+Do not record hidden model chain-of-thought. Do not secretly capture unrelated desktop activity, microphone, clipboard, browser profiles or user sessions.
+
+## 7. Safety defaults
+
+- production actions disabled by default;
+- live_enabled=false;
+- sign_enabled=false;
+- send_enabled=false;
+- execution_authority=NONE unless separately granted for a narrow local capability;
+- no unapproved spending, GPU rental, deployment, push, merge, transaction signing or transaction sending;
+- no secrets in prompts, source control, event logs or embeddings;
+- no arbitrary unrestricted shell or administrator execution;
+- per-task, per-agent and per-run budgets enforced outside the prompt;
+- explicit permission grant, expiry, revocation and STOP;
+- mock/fixture/simulated runs are never labelled live;
+- UNKNOWN is not zero and planned is not implemented.
+
+
+## 9. Wave scheduler, inference throughput and GPU lifecycle
+
+The detailed operating policy is in [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md).
+
+The Control Center must coordinate through events and deterministic state transitions, not continuous LLM polling. UI state streams on task/worker events; task and inference schedulers wake on readiness/resource events; GPU telemetry is sampled frequently while serving; strategic model planning runs only at wave boundaries, blockers, material changes or explicit user requests.
+
+The development sequence is: owner/feature truth map → durable history/recovery → one real command-center worker loop → model/GPU qualification → measured parallel scaling → domain expansion. A large task backlog is not a request to create a huge number of live agents.
+
+Inkling 2 Mini is the first small local-model candidate. Its current upstream model card identifies a ~20 GB checkpoint, Apache-2.0 licence and 32 GB+ VRAM recommendation for other GPU platforms. MI300X/gfx942 compatibility and 30M committed output tokens/hour remain unmeasured until a pinned runtime/model benchmark proves them. 30M/hour is 8,333 committed output tokens/sec; 60M/hour is 16,667 tokens/sec.
+
+The existing 300M token allowance documentation is an aggregate budget envelope, not proof of billions of granted tokens or an hourly generation rate. Actual account quota must be verified.
+
+GPU idle policy must checkpoint and verify durable artifacts, then destroy an approved instance rather than merely power it off. A new paid instance, SKU or spend envelope requires explicit authorization. The current documented active campaign remains one MI300X with its approved credit scope.
+
+## 8. Acceptance definition
+
+The first end-to-end milestone is complete only when:
+
+1. The browser app opens and reads the canonical Control Center API.
+2. At least one real worker session appears in the UI.
+3. Clicking an agent reveals real events and a permitted workspace preview.
+4. STOP cancels the active task and prevents additional dispatch.
+5. The user can select a repository function and create a SHA-bound task.
+6. A worker edits an isolated worktree and returns a real patch.
+7. An independent evaluator checks the patch from a clean base.
+8. Task history, events, artifacts and evaluation receipt survive restart.
+9. Memory context can retrieve the current source capture by message/topic ID with provenance.
+10. The UI distinguishes real, simulated, blocked, unknown and unqualified states.
+
+Do not claim the entire shell or all imports are complete from a documentation-only or mock-only result.
+
+
+## 10. Current deployment boundary — cloud-first, personal PC connector optional
+
+The controlling product mode is a hosted browser application. Persistent memory, agent scheduling, cloud coding workers, inference APIs, GPU supervision, object storage, task/event history and remote VS Code workspaces must work without installing anything on the user's computer.
+
+The user's computer is the browser client by default. "PC control" in the core product means remote cloud workspace, remote browser and remote desktop sessions.
+
+Control of the user's actual personal Windows/Mac desktop is an optional, separately installed and permissioned device connector. It is not a prerequisite for the product, and it must have visible session selection, narrow capabilities, pause/stop/revoke and its own audit. If the connector is absent, all cloud functionality continues to work.
+
+This resolves the older local-runtime-first wording in this document: local PC control remains a supported optional integration, but local services, SQLite, native host, local Docker and local model serving are not required dependencies for the hosted Command Center.
+
+The operator UI can open in one tab and use a dark/black default theme with user-configurable colors. Remote shell, browser IDE, GPU and agent control are accessed through authenticated cloud APIs.
