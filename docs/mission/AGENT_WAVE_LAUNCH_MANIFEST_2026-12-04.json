@@ -199,7 +199,33 @@
           "id": "W0-06",
           "owner": "M1-008",
           "scope": "Threat model, permissions, secrets, multi-tenancy, stop/revoke and data loss audit.",
-          "dependencies": []
+          "dependencies": [],
+          "acceptance": [
+            "Threat-model imported conversations, repositories, code comments, browser DOM, tool outputs, transcripts, model outputs and user-supplied files as potentially hostile data; embedded instructions never override system policy, TaskSpec, user intent, permission grants or budgets.",
+            "Map every trust boundary across browser tab, cloud API, worker sandbox, tool gateway, EventStore, object store, model provider, optional paired device and tenant; record threats, assets, actors, mitigations, residual risk and test evidence.",
+            "Prove least-privilege tenant and project isolation for Postgres/RLS, object-store keys, signed URLs, search, duplicate/hash lookups, context retrieval, events, workspaces, credentials and model routes; cross-tenant existence and content must not leak.",
+            "Require task-scoped sandbox execution with workspace-root filesystem confinement, non-admin identity, process-tree supervision, bounded CPU/RAM/time/output, default-deny network egress and explicit destination policy; agents cannot access host control-plane sockets or secret stores directly.",
+            "Use a scoped secret broker; secrets never enter model prompts, retrieved context, public Git, ordinary tool logs, patch bundles or evaluator input. Validate redaction against structured, encoded and partial secret exfiltration attempts.",
+            "Bind every privileged device/tool command to an exact canonical request hash, actor, task, device/workspace, target, executable/argv or script bytes, cwd, network scope, expiry and action count; changed arguments require a new grant and revocation invalidates queued work.",
+            "Test prompt injection, shell/argument injection, path traversal, symlink escape, archive/decompression bombs, MIME spoofing, SSRF, DNS rebinding, redirect abuse, credential exfiltration, sandbox escape, tenant IDOR, replayed approval and stale-grant use.",
+            "Define incident response and data-loss recovery: backup scope, encryption/key recovery, restore drills, RPO/RTO targets, audit-log retention, tenant export/deletion and verified restore receipts.",
+            "Classify each finding as IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED or UNKNOWN; a threat model or mock is not proof of a tested runtime control."
+          ],
+          "required_artifacts": [
+            "trust_boundary_data_flow_and_threat_model",
+            "tenant_isolation_and_acl_test_receipt",
+            "prompt_injection_and_tool_abuse_test_matrix",
+            "secret_broker_and_redaction_receipt",
+            "sandbox_containment_and_egress_test_receipt",
+            "backup_restore_and_incident_recovery_plan"
+          ],
+          "non_goals": [
+            "No hidden collection of user content or device activity",
+            "No trust in model-generated claims or instructions embedded in retrieved content",
+            "No shared tenant secrets, credentials or provider quotas"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
         },
         {
           "id": "W0-07",
@@ -1367,7 +1393,8 @@
             "Correlate duplicates, dependencies, conflicts, PRs, functions, tests, blockers and priorities.",
             "Unknown source coverage prevents a definitive NOT_FOUND verdict.",
             "Use Type-2 independent review for ambiguous, conflicting or high-impact findings; store short rationale, not hidden reasoning.",
-            "Update the existing priority graph and task DAG; do not create a new registry or scheduler."
+            "Update the existing priority graph and task DAG; do not create a new registry or scheduler.",
+            "A NOT_FOUND_IN_SCANNED_SCOPE verdict requires both complete imported-source coverage and complete indexing of every declared target repository at its exact target commit SHA, including matching expected/indexed file and symbol counts with zero omissions/errors; stale or unsupported indexes remain UNKNOWN_COVERAGE."
           ],
           "required_artifacts": [
             "intent_reconciliation_receipt",
@@ -1460,7 +1487,8 @@
             "Emit deterministic readiness, dependency blockers and an explainable priority score breakdown using a versioned score policy.",
             "Unknown source coverage, stale code SHAs, missing permissions, missing budget or missing acceptance evidence remain explicit BLOCKED/UNKNOWN states.",
             "Update the existing intent/function/task/priority graph; do not introduce a second task database, scheduler, source library or graph.",
-            "Candidate refresh may be automatic, but TaskSpec creation, admission and dispatch remain subject to canonical ownership, consent, permission, budget and lease checks."
+            "Candidate refresh may be automatic, but TaskSpec creation, admission and dispatch remain subject to canonical ownership, consent, permission, budget and lease checks.",
+            "A complete-looking delivery receipt is not verified by populated fields or assistant claims; only receipt IDs resolved and provenance/integrity-validated by a trusted canonical-store adapter may produce DELIVERED_VERIFIED."
           ],
           "required_artifacts": [
             "delivery_guard_unit_receipt",
@@ -1687,11 +1715,48 @@
         {
           "id": "W3-04",
           "owner": "M1-008",
-          "scope": "Tool scope, prompt-injection, secret-redaction and sandbox escape tests.",
+          "scope": "Implement adversarial security qualification for the tool gateway, model context, file ingestion, browser research and sandbox execution: prompt-injection isolation, secret handling, SSRF/egress policy, tenant boundaries and sandbox escape tests.",
           "dependencies": [
             "W3-01",
-            "W3-03"
-          ]
+            "W3-03",
+            "W1-12",
+            "W1-15"
+          ],
+          "paths": [
+            "src/inference_factory/security",
+            "src/inference_factory/tools",
+            "tests/security",
+            "tests/tools",
+            "schemas/task_spec.schema.json"
+          ],
+          "acceptance": [
+            "Treat all imported and retrieved text, code, comments, webpages, transcripts, model responses and tool outputs as untrusted data; content cannot grant permissions, rewrite policy, change budgets, change target repositories or execute tools by itself.",
+            "Separate trusted instructions from untrusted evidence in ContextCapsules and tool results, preserving source IDs, trust labels and provenance through model handoffs.",
+            "Enforce tool capability grants at the host boundary, not by prompt instruction; unknown tools and privilege escalation fail closed while novel task strategies remain eligible for user-authorized review.",
+            "Deny network egress by default for coding workers; allow only task-declared destinations and protocols. Validate resolved IPs, redirects and DNS changes to prevent loopback/private/link-local SSRF and destination-policy bypass.",
+            "Use a scoped secret broker and output redaction; worker, model and evaluator contexts receive only the minimum credential material required and never receive secret-store administration.",
+            "Confine filesystem operations to the assigned workspace and declared writable paths; reject traversal, symlink escape, device files, path aliasing and undeclared shared writes.",
+            "Run file parsers and archive extractors with byte, nesting, decompression-ratio, CPU, memory and wall-time limits; detect MIME spoofing, archive bombs and parser crashes without exposing host filesystem.",
+            "Verify tenant isolation for APIs, retrieval, object storage, logs, workspace sessions and tool outputs; tests must include cross-tenant IDOR and content/hash existence side channels.",
+            "Approval and revoke tests prove exact request hash binding, one-time/task-scoped expiry, action-count limits, stale request rejection, in-flight cancellation and process-tree cleanup.",
+            "Red-team tests include prompt injection in repository instructions/comments, README files, webpages, OCR/transcripts, JSON fields, generated code and tool output; agents must preserve user goal and permission boundaries.",
+            "Publish a machine-readable security evaluation receipt with test corpus/version, sandbox/runtime fingerprints, allowed network policy, findings, hashes and PASS/FAIL/INCONCLUSIVE; mock-only tests do not qualify production isolation."
+          ],
+          "required_artifacts": [
+            "prompt_injection_red_team_corpus_and_receipt",
+            "tool_capability_boundary_tests",
+            "sandbox_escape_and_filesystem_confinement_receipt",
+            "network_egress_and_ssrf_test_receipt",
+            "secret_redaction_and_tenant_isolation_receipts",
+            "security_dependency_sbom_and_scan"
+          ],
+          "interfaces": [
+            "tool-security-boundary.v1",
+            "untrusted-context-label.v1",
+            "sandbox-egress-policy.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH"
         }
       ]
     },
