@@ -157,3 +157,13 @@ The canonical mission manifest now includes W1-17, W2-17 and W2-18. Treat these 
 - W5-04: versioned format registry for relational/WAL, JSONL, Parquet/Arrow, Protobuf/Avro, WARC/MHTML, Office, Git/OCI/SBOM, model checkpoints/tokenizers/LoRA, vector indexes, audio/video/image, OTLP/logs, compressed/encrypted archives and opaque unknown formats. Preserve original bytes and quarantine unsupported types.
 - W6-15/W6-17: any residential-egress pilot is a separately approved customer-authorized QA service with explicit destination proof, contributor consent, reputation/quarantine, no access-denial bypass and independent security/legal/ISP gate.
 - See RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md. Do not start a parallel scheduler or source library.
+
+
+## Open-source IDE and harness evaluation
+
+- W3-10: evaluate BB as an optional agentic workbench (thread follow/steer/handoff, web/API/CLI) and Cloudroom Core as an optional CLI harness/session runtime adapter.
+- Compare them against Miniature-native Monaco + process/ACP workers and code-server/OpenVSCode Server using synthetic repositories, CPU-only/no-spend experiments, pinned upstream commits, license/SBOM, telemetry, sandbox, auth, process STOP, recovery, latency, RAM/disk, accepted goodput and cost.
+- Cloudroom sessions are launched only after Miniature TaskSpec admission and scoped capability grants. BB/Cloudroom cannot own the scheduler, leases, budgets, permissions, EventStore, Library or parent-PR integration authority.
+- BB remote dev mode exposing an unauthenticated command/file API is blocked. Cloudroom Core remains localhost/token-authenticated behind a private authenticated route; public Funnel is prohibited.
+- W3-10 adoption choices are evidence-backed: ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER.
+- See OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md.
