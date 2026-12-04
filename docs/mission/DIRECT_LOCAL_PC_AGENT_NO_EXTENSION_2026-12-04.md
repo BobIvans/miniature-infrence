@@ -72,6 +72,46 @@ Each command carries command/action ID, mission/task/run/session/device IDs, Tas
 
 The local process connects outbound over TLS. The hosted service cannot make arbitrary requests to localhost. Local IPC between the supervisor and automation adapters uses OS ACLs and per-session identity; no unauthenticated named pipe or local HTTP listener.
 
+### 5.1 In-tab access request and approval notification
+
+The user-facing control is an approval request inside the authenticated Command Center tab. A browser/OS notification is a secondary attention mechanism, not the authorization mechanism.
+
+Request flow:
+
+1. The local PC Agent creates a schema-valid `LocalPcAccessRequest` and sends it over its paired outbound TLS session.
+2. The Mission API validates the device session, actor, TaskSpec hash, exact target, capability, request expiry, idempotency key and current policy. It appends a `device.access.requested` event.
+3. The hosted tab receives the pending request through the authenticated observer/event channel and displays a visible approval card. If the user granted browser notification permission, show a secondary browser notification linking back to the authenticated tab.
+4. The card displays the exact app/window/profile, action, command executable + argv, working directory, target, files, network policy, timeout, output cap and whether the action changes data. Never show an ambiguous "agent wants PC access" prompt with hidden command details.
+5. The user chooses DENY, ALLOW_ONCE or ALLOW_FOR_TASK. ALLOW_FOR_TASK is short-lived, action-limited and still pinned to the exact request hash, TaskSpec hash, device and target. No indefinite broad grant is offered by default.
+6. The API appends an immutable `LocalPcCapabilityGrant` or denial receipt. The local agent verifies the signed/authorized grant and exact request hash before executing.
+7. A changed executable, argv, working directory, target, capability, network scope, TaskSpec hash or lease generation requires a new request and approval.
+8. The user can revoke from the tab or local agent at any time. Revocation/expiry preempts the action queue, cancels the current process and confirms process-tree termination before the state becomes STOPPED.
+
+Request lifecycle:
+
+`REQUESTED → PENDING_USER_APPROVAL → APPROVED | DENIED | EXPIRED → EXECUTING → COMPLETED | FAILED | STOPPED | REVOKED`
+
+A browser notification click only opens the approval surface. It never directly authorizes or executes a PC command. If notification permission is denied, the in-tab pending-approval queue remains fully functional.
+
+### 5.2 CLI and programmatic code execution
+
+Expose a named `workspace.exec` capability rather than a generic "control everything" permission.
+
+- The request uses an executable identifier/path plus an argument array. The implementation uses process creation with `shell=False`; it never concatenates model text into a shell command string.
+- The selected working directory must resolve under the approved project/workspace root. Reject traversal, symlinks escaping the root and unapproved target paths.
+- The grant pins the executable, argv, cwd, TaskSpec hash, device/session, network policy, timeout and output byte limit. A different command is a different approval request.
+- Run as the signed-in user, never as Administrator. Do not bypass UAC, secure desktop, application sandboxes or OS permission prompts.
+- Environment variables are an explicit allowlist; redact secret-looking output and never return credentials to the model.
+- Network is denied unless the exact TaskSpec declares approved destinations and the user-approved request shows them.
+- No arbitrary process launch, unrestricted file traversal, credential extraction, hidden persistence or background input capture. A code task runs in its approved worktree or named application target.
+- Separate approval is required for browser navigation, reading page/DOM content, clicking controls, UI Automation, keyboard/pointer input, file writes and media capture.
+
+Schemas:
+- `schemas/local_pc_access_request.schema.json`
+- `schemas/local_pc_capability_grant.schema.json`
+
+The tab, API and device agent must validate these contracts independently. A notification is not a permission token; only a verified grant from the authenticated Mission API authorizes the exact action.
+
 ## 6. STOP, observation and audit
 
 - Visible local state: connected / active / paused / stopped / revoked, plus emergency STOP.
