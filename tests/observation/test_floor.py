@@ -126,6 +126,8 @@ class AgentFloorTests(unittest.TestCase):
         ]
         card = build_floor_snapshot(rows, now_unix=101).agents[0]
         self.assertFalse(card.host_process_observed)
+        self.assertEqual(card.host_process_status, "UNKNOWN")
+        self.assertIn("HOST_PROCESS_UNKNOWN", card.evidence_status)
         self.assertFalse(card.live_confirmed)
 
     def test_explicit_process_exit_revokes_live_confirmation(self):
@@ -145,6 +147,8 @@ class AgentFloorTests(unittest.TestCase):
         ]
         card = build_floor_snapshot(rows, now_unix=122).agents[0]
         self.assertFalse(card.host_process_observed)
+        self.assertEqual(card.host_process_status, "EXITED")
+        self.assertEqual(card.state, "PROCESS_EXITED")
         self.assertFalse(card.live_confirmed)
         self.assertIn("HOST_PROCESS_EXITED", card.evidence_status)
 
