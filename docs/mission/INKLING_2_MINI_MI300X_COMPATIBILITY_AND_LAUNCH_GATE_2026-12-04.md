@@ -110,6 +110,18 @@ Before using it, the qualification worker must:
 
 Until all exact pins are available, the compatibility resolver must retain the upstream/default lane as BLOCKED and the Seekr lane as EXPERIMENTAL. It may run a **no-spend source/build audit**; it must not download 29 GB, create a GPU instance or start a benchmark before explicit owner approval.
 
+## Official intelligence baseline and live knowledge boundary
+
+The canonical model source is the upstream `thinkingmachines/Inkling-2-Mini` repository and Thinking Machines Lab model card:
+- https://huggingface.co/thinkingmachines/Inkling-2-Mini
+- https://thinkingmachines.ai/model-card/inkling-2-mini/
+- Apache-2.0; released 2026-11-20; provider-posted knowledge cutoff 2026-09-26.
+- 24-layer multimodal looped transformer; middle 12 layers run for three trained passes; 26.4B total, 3.4B active for one pass, 5.4B effective active parameters per token across three passes; native checkpoint about 20GB NVFP4/MXFP8; text/image input; text output; published 1M context.
+
+The provider's card reports competitive open-weight scores on agentic coding and search (for example DeepSWE v1.1 48.2%, SWE-bench Pro v2 Hard 77.9%, BrowseComp 79.0% and DeepSearchQA 85.3%). These are provider-reported results with different harnesses by benchmark, not our independent scores or a universal SOTA claim. The same card lists other models ahead on some rows. Our own coding-goodput/evidence evaluation remains mandatory.
+
+The model does not itself supply live Internet access or the agent control plane. Miniature must expose the authenticated cloud Internet / Research Tab and agent-callable web search/open/extract tools with untrusted-source labels, source hashes and citations. Its public-web research function must not depend on W2-08 local Windows pairing. Pin the full upstream model revision and all files; do not treat mutable `main` or a converted FP8 derivative as the upstream model identity.
+
 ## 4. First GPU baseline runs in parallel with the coding and Tab tracks
 
 The old read → write → two-worker → GPU sequence is superseded by `CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md`.
