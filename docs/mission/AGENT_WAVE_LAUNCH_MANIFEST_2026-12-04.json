@@ -608,7 +608,14 @@
       "no_lost_updates",
       "path_lease_conflict_denial",
       "stale_fencing_token_rejected",
-      "resume_from_checkpoint"
+      "resume_from_checkpoint",
+      "atomic_claim_race_single_owner",
+      "path_interface_overlap_denied",
+      "stale_generation_heartbeat_release_submit_rejected",
+      "concurrent_budget_no_overcommit",
+      "process_tree_stop_qualified",
+      "event_projection_atomicity",
+      "checkpoint_recovery_after_restart"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
