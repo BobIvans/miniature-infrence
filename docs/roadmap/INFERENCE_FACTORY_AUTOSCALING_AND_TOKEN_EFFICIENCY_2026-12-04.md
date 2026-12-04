@@ -244,3 +244,34 @@ Recommended first campaign policy:
 - DeepSeek official pricing and concurrency: https://api-docs.deepseek.com/quick_start/pricing/
 
 **Truth label:** no MI300X deployment, Inkling 2 Mini ROCm qualification, 30M/hour benchmark, automatic provider lifecycle, multi-agent production swarm or spend authorization is established by this document.
+
+
+## 11. AMD Developer Cloud-specific destructive lifecycle warning
+
+The current AMD Developer Cloud FAQ explicitly states:
+
+- If complimentary credit expires or is exhausted without an active payment method, the GPU VM may be destroyed and access to both GPU and data on that VM is lost.
+- Powering off the GPU VM does **not** stop charges: disk, CPU, RAM and IP remain reserved; charges continue until the instance is destroyed.
+- Complimentary GPU credit does not cover attached volumes, object storage or backups.
+- The advertised $100 credit is eligibility/approval/terms-dependent; the FAQ says the credit expires 30 days after deposit unless the confirmation states otherwise.
+
+Therefore the AMD adapter must treat `power_off` and `destroy` as different operations and must never equate a powered-off VM with a cost-stopped VM.
+
+Before any destroy or credit-expiry risk:
+1. Drain workers and fence leases.
+2. Upload source code changes, Git objects/branches, task state, manifests, model/runtime receipts, benchmark data and logs to independent durable stores.
+3. Reconcile all object hashes and task/event receipts.
+4. Verify that no authoritative data or unique checkpoint remains only on the VM's boot/scratch disk.
+5. Confirm the exact provider action, billing consequence and current credit expiry.
+6. Destroy only under an explicitly approved spend/lifecycle policy.
+7. Query provider state again and retain a termination receipt.
+
+Do not assume the provider offers a stable public destroy API. Discover supported operations from the selected account/provider and use an adapter only when its API is documented and independently qualified.
+
+Official reference: https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html (FAQ: complimentary credit, expiry, lost VM data, powered-off billing and instance destruction).
+
+## 12. One-hour throughput target: API economics are not GPU economics
+
+At the DeepSeek API list rates observed 2026-12-04, a purely illustrative 30M output-token hour would cost $18 off-peak on V4.1-Flash or $59.40 off-peak on V4-Pro; peak pricing doubles those output-only figures. One billion output tokens would cost $600 or $1,980 respectively at those off-peak output rates, before input usage and any other service costs.
+
+This is not a price estimate for MI300X hosting or a claim that those throughput levels are available from the API. It is included to prevent an unbounded “billions of tokens” target from being mistaken for prepaid capacity. Every campaign needs an explicit token and monetary cap, with provider pricing/rate limits refreshed against the account before execution.
