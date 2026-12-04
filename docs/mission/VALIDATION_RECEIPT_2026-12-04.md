@@ -181,3 +181,14 @@ New execution gates:
 - W2-09 pilot loop defaults are pinned at 8 steps, 12 model calls, 20 tool calls, two retries, zero child tasks/recursion, 4096 new tokens/call and 900-second wall time; stagnation checkpoints and pauses, and the same profile is not automatically relaunched against unchanged hashes.
 
 **Scope limit:** this is static contract validation plus existing Agent Floor/handoff unit tests. W4-05 has not yet completed its source audit; no model weights were downloaded, no GPU instance was created, no MI300X inference was started and no measured project throughput was produced. W2-08 PC Agent and W2-09 loop governor remain implementation tasks, not deployed runtime. PR #94 remains Draft and unmerged.
+
+
+## Adaptive ecosystem, history-source and provider-routing validation (2026-12-04)
+
+- CI run [#47374140721 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47374140721) validated exact PR head `c609748bbd97cbbf8ca77f180b2a02f8b9e13cc5`.
+- Passed checks: whitespace; mission JSON/task ownership/dependency validation; all local `START_HERE` links; Agent Floor and iteration-handoff projection tests. Job #145184623367 completed successfully.
+- The mission manifest at that head contains **50 tasks, 9 roles and 7 waves**. W1-15 covers purpose-specific consent, W2-10 intent-to-implementation reconciliation, W4-06 provider policy, and W6-04…W6-06 resource/consent/data-governance work.
+- Added explicit Sign in with ChatGPT routing eligibility: Go/Plus/Pro/Business only for optional plan usage in participating apps; Free may sign in where supported but cannot contribute Free-plan allowance to the router. Plan usage is same-user and same-user-controlled-runtime only; no pooling, transfer, resale or cross-user fulfillment. Policy sources are linked in the manifest and provider contract.
+- Added private Library handoff source metadata: `Pasted text(20261204-114921).txt`, 69,100 bytes, SHA-256 `d20fdaefe7e4f50aa355d62ad700aee0a52346de9f0b1c74edc4851efb07d375`. This is a partial project handoff, not a complete account/chat export.
+- Added entrypoint links and required-doc validation for adaptive autonomy, historical intent gap audit, platform participation and multimodal capture/storage. Added CI structural check for `schemas/agent_loop_extension_request.schema.json`.
+- **Not established by this CI:** full historical chat import, deployed Command Center/API, Local PC Agent, hidden or visible recording runtime, provider integrations, user resource pool, model-training programme, GPU launch, or production consent/legal qualification. These remain implementation and independent qualification tasks. PR #94 remains Draft and unmerged.
