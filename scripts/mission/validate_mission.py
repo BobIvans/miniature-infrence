@@ -145,6 +145,19 @@ def validate_manifest() -> tuple[int, int, int]:
     for task_id in task_ids:
         visit_task(task_id)
 
+    task_by_id = {task["id"]: task for task in task_records}
+    observation_task = task_by_id.get("W1-07")
+    require(observation_task is not None,
+            "W1-07 Agent Floor and iteration-handoff task is required")
+    require(observation_task.get("owner") == "M1-001",
+            "W1-07 must be owned by History Capture and Recovery")
+    require(set(observation_task.get("paths", [])) >= {
+        "src/inference_factory/observation", "tests/observation"
+    }, "W1-07 must own the observation projector and its tests")
+    inspector_task = task_by_id.get("W2-05")
+    require(inspector_task is not None and "W1-07" in inspector_task.get("dependencies", []),
+            "W2-05 Agent Inspector must depend on W1-07")
+
     require(manifest["trace_chain"] == REQUIRED_TRACE,
             "trace_chain must preserve the complete aim-to-decision evidence path")
 
@@ -178,6 +191,16 @@ def validate_manifest() -> tuple[int, int, int]:
     ):
         require(concurrency.get(key) is True, f"{key} must remain required")
 
+    first_tab = manifest["acceptance"].get("first_usable_tab_requires", [])
+    require(isinstance(first_tab, list), "first_usable_tab_requires must be a list")
+    for key in (
+        "agent_floor_projection",
+        "iteration_handoff",
+        "truthful_agent_liveness",
+        "snapshot_cursor_replay",
+    ):
+        require(key in first_tab, f"first usable tab requires {key}")
+
     parallel_acceptance = manifest["acceptance"].get(
         "first_parallel_qualification", []
     )
@@ -191,6 +214,9 @@ def validate_manifest() -> tuple[int, int, int]:
         "process_tree_stop_qualified",
         "event_projection_atomicity",
         "checkpoint_recovery_after_restart",
+        "false_live_state_zero",
+        "handoff_provenance_preserved",
+        "replay_cursor_no_event_loss",
     ):
         require(key in parallel_acceptance,
                 f"parallel qualification requires {key}")
