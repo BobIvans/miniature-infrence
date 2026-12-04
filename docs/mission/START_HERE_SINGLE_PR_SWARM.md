@@ -11,6 +11,7 @@ This is the single canonical parent PR for the browser AI Command Center build c
 5. `USER_INTENT_LEDGER_2026-12-04.md` and `AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md` — source/idea/decision identities and retrieval rules.
 6. `MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md` — retrieval quality and token efficiency qualification.
 7. `INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md` and `INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md` — scheduling, models, GPU lifecycle and throughput.
+8. `ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md` — verified code gaps in PR #87/#89, lease/fencing/budget findings and the P0 implementation sequence.
 8. `PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md` — current PR topology, three-repository ownership, hosted web runtime, AMD/NVIDIA and Supabase boundaries.
 9. `COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md` — source-to-result graph, explainable priorities and ReviewBundle for ChatGPT/other authorised reviewers.
 10. `MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md` — Mem0/Zep reference points and the fixed same-corpus project benchmark.
