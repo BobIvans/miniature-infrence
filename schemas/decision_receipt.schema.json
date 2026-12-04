@@ -19,7 +19,10 @@
     "confidence",
     "rationale",
     "created_at",
-    "policy_version"
+    "policy_version",
+    "consequence_severity",
+    "human_approval",
+    "reversible"
   ],
   "properties": {
     "schema_version": {
@@ -109,7 +112,8 @@
             }
           }
         }
-      }
+      },
+      "minItems": 1
     },
     "evidence": {
       "type": "array",
@@ -121,7 +125,8 @@
           "evidence_id",
           "source_id",
           "relation",
-          "locator"
+          "locator",
+          "content_sha256"
         ],
         "properties": {
           "evidence_id": {
@@ -139,10 +144,7 @@
             ]
           },
           "content_sha256": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "pattern": "^[a-f0-9]{64}$"
           },
           "relation": {
@@ -228,7 +230,8 @@
       "additionalProperties": false,
       "required": [
         "value",
-        "calibration_version"
+        "calibration_version",
+        "method"
       ],
       "properties": {
         "value": {
@@ -239,6 +242,14 @@
         "calibration_version": {
           "type": "string",
           "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "CALIBRATED_MODEL",
+            "DETERMINISTIC_POLICY",
+            "HUMAN_ESTIMATE",
+            "EMPIRICAL"
+          ]
         }
       }
     },
@@ -279,8 +290,15 @@
       ]
     },
     "reversible": {
-      "type": "boolean",
-      "default": true
+      "type": "boolean"
+    },
+    "consequence_severity": {
+      "enum": [
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL"
+      ]
     }
   }
 }
