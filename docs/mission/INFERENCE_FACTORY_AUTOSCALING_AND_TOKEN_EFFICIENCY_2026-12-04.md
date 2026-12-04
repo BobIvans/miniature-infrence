@@ -134,11 +134,11 @@ Do not assume AMD Developer Cloud exposes an API for every provisioning, stop or
 
 Official model card information observed 2026-12-04:
 - Inkling 2 Mini release: 2026-11-20; Apache-2.0.
-- 26.4B total parameters; 5.4B active parameters with looping.
+- 26.4B total parameters; 3.4B active parameters on a single pass and 5.4B effective active parameters per generated token when the trained three-pass core is counted.
 - Up to 1M context.
 - Single checkpoint approximately 20GB, mixed NVFP4 and MXFP8.
 - 32GB or more VRAM recommended for other GPU platforms.
-- Model card lists vLLM and SGLang among inference framework options, but it does not certify the exact ROCm/MI300X model kernels or measured speed.
+- The upstream model card lists multiple inference frameworks but does not certify stock upstream vLLM ROCm support for MI300X/gfx942. Keep the stock upstream lane blocked unless the exact published runtime compatibility matrix changes and is pinned.
 
 MI300X has 192GB HBM3. This is a plausible capacity target, not proof of kernel compatibility, successful load, stable long-context serving or throughput.
 
@@ -188,6 +188,37 @@ AMD's current ROCm guide recommends evaluating AITER, attention backends, batch 
 
 The 30M/hour target is PASS only if at least 30,000,000 output tokens are committed during the measured 60-minute steady-state window, with exact workload, model, hardware, software, concurrency and quality receipts. Report prompt/input tokens separately. No extrapolation from a short peak sample.
 
+### 6.1 Third-party MI300X candidate — experimental, not yet qualified
+
+A new candidate is published by Seekr: `seekr-org/Inkling-2-Mini-FP8-ROCm`. It is a converted row-scaled E4M3FNUZ FP8 checkpoint, not the upstream mixed-precision checkpoint. Its model card reports 48 expert projection tensors converted from NVFP4/MXFP8, a scan of 24.46B expert values and 2.41% relative RMS reconstruction error against upstream quantized expert weights. The package is approximately 29GB and retains upstream precision for nonexpert weights and the DSpark draft.
+
+The model card states that a custom ROCm vLLM build with Inkling Mini + prequantized row-FP8 support was validated on one MI300X (gfx942) with a 32,768-token prompt. It names only the short runtime source commit prefix `391877c0f3`; the public card does not provide a complete reproducible source/runtime tuple in the inspected text. Treat that as a promising candidate recipe, not independently verified compatibility.
+
+Author-reported results for technical documents:
+- concurrency 1: 246.3 shared-window decode tokens/s and 88.8 end-to-end output tokens/s;
+- concurrency 8: 1,190.9 shared-window aggregate decode tokens/s and 122.2 end-to-end output tokens/s.
+
+The card defines the decode figure as completion tokens while concurrent requests are actively decoding; end-to-end output throughput includes prefill. Do not describe 1,190.9 as per-agent or end-to-end throughput. These are third-party reported measurements, not our own benchmark or a guaranteed result.
+
+Before any model download or GPU launch:
+1. Resolve the exact source repository/branch and full 40-character vLLM commit corresponding to `391877c0f3`; verify the commit's code and required patches.
+2. Resolve immutable model revision and SHA-256 for every checkpoint, conversion manifest, config, tokenizer, processor and DSpark draft file.
+3. Inspect the row-FP8 loader, scale representation, conversion manifest and shard fingerprints; independently reproduce the conversion checks.
+4. Pin the full ROCm/driver/kernel/PyTorch/vLLM/AITER/container tuple; prove there is no hidden CPU fallback.
+5. Pass load, text/image, tokenizer/template, fixed-three-pass, numerical, tool-call, memory and cancellation tests.
+6. Reproduce the author-reported throughput definitions on an owner-approved MI300X and run an independent coding-quality workload.
+
+Until then, keep:
+- stock upstream Inkling 2 Mini + MI300X ROCm: `BLOCKED_PLATFORM_COMPATIBILITY`;
+- Seekr row-FP8 conversion: `EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION`.
+
+The model card's source and measurements:
+- https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm
+- https://huggingface.co/seekr-org/Inkling-2-Mini-FP8-ROCm/blob/main/UPSTREAM_README.md
+
+The first action can be a no-spend source/revision audit. Do not download the approximately 29GB checkpoint, create a GPU instance or incur storage/egress costs until the full compatibility and explicit owner-spend gates pass.
+
+
 ## 7. Benchmark acceptance and routing objective
 
 For every profile, store an immutable scorecard:
@@ -215,6 +246,25 @@ Select profiles by a constrained objective:
 3. Must fit budget and resource envelope.
 4. Among qualified profiles, optimize accepted coding goodput per dollar, with output throughput as a reported secondary objective.
 5. Keep experimental profiles out of production routing until separately approved.
+
+### First real coding qualification order
+
+1. **Single-agent read:** pin one repository SHA and context capsule. Measure retrieval latency, correct file/symbol/test recall, coverage/omissions, input/prefill tokens, TTFT and wall time.
+2. **Single-agent write:** give the same model a small reversible task in one isolated worktree. Require a patch, exact changed paths, test logs and immutable artifact hashes. Measure accepted patch rate, regression pass, rework, wall time and cost.
+3. **Two-worker overlap:** only after read and write pass, run two independent processes/worktrees on disjoint paths. Test simultaneous execution, atomic path/interface claims, event attribution, cancellation and serialized integration.
+4. **Scale carefully:** raise to 4 and 8 only when accepted coding goodput improves without worse correctness, rework, queue tail latency, memory pressure or cost. Logical agent count is not the same as active model decode concurrency.
+
+Tokens generated, prompt-read speed and decode throughput are not substitutes for accepted code. A patch rejected by the independent evaluator contributes zero accepted coding tasks.
+
+### Inkling outer-loop governor
+
+The model card warns that Inkling 2 Mini can repeat reasoning or re-check unchanged work without progress, especially in code debugging. It recommends limits on output tokens and agent turns. Use the deterministic Miniature governor, not a prompt-only instruction.
+
+Initial pilot ceilings: 8 agent steps, 12 model calls, 20 tool calls, 2 retries, 0 recursive child tasks, 4,096 new tokens per call, 900 seconds total wall time, 120-second model/tool deadlines, repeated-action threshold 2 and a no-progress window of 2 completed steps. All values are finite and stored in each immutable TaskSpec; the model cannot increase them.
+
+Progress requires a changed relevant patch/source/checkpoint hash, a newly passing test, resolved dependency, accepted artifact or explicit state transition. On stagnation: checkpoint, emit `STALLED`, stop new model/tool admissions, cancel in-flight calls, reap child processes and pause for evaluator/human review. Do not auto-relaunch the same model profile against unchanged hashes; a retry requires a fresh approved TaskSpec or an explicitly approved alternate profile. Retries are only automatic for idempotent tools.
+
+Do not change Inkling's fixed internal three-pass model computation. It is not the same as the external agent/tool loop.
 
 ## 8. Provider and credit truth
 
