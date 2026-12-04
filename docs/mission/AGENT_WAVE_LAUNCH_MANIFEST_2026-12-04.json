@@ -248,7 +248,7 @@
             "Perform a Type-2 challenge pass over each architecture proposal: alternatives, constraints, data ownership, dependency closure, failure modes, rollback, resource/cost effects and falsifiable acceptance.",
             "Use source/code/test/CI/runtime evidence; classify every claim as IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED or UNKNOWN.",
             "Preserve one EventStore, one source Library, one consent registry, one Task DAG, one lease authority and one Agent Floor; reject duplicate engines without measured need.",
-            "Define execution order: observable single-worker MVP; two-worker swarm; single-GPU platform/model qualification; measured inference optimization; full IDE/Command Center integrations.",
+            "Define concurrent workstreams with local micro-gates: control-plane durability/STOP, model-runtime discovery, early GPU baseline, continuous inference optimisation, agent coding goodput, and Command Center/workbench. No global stage barrier; raw GPU throughput measurement must not wait for the two-worker swarm.",
             "Produce implementation-ready TaskSpecs with exact paths, owners, dependencies, interface leases, acceptance tests, budget and rollback.",
             "Do not require a second LLM to perform or pass architecture review; use structured challenge, deterministic checks and human review only where consequence policy requires it.",
             "Missing optional cross-model critique is recorded as unavailable, not as worker disqualification or a failed architecture verdict."
@@ -1771,8 +1771,8 @@
           "scope": "Implement provider-neutral inference registry, capability-aware model router, inference queue, batching, fairness, backpressure, spend control and model-route receipts across local Inkling, Gemini, xAI/Grok, OpenAI and eligible Anthropic model profiles.",
           "dependencies": [
             "W2-01",
-            "W3-03",
-            "W2-09"
+            "W2-09",
+            "W4-07"
           ],
           "paths": [
             "src/inference_factory/providers",
@@ -1829,8 +1829,7 @@
           ],
           "dependencies": [
             "W0-04",
-            "W0-06",
-            "W4-01"
+            "W0-06"
           ],
           "acceptance": [
             "Resolve and record the exact public Git repository URL and full 40-character serving-fork commit corresponding to the published short prefix 391877c0f3; if unavailable or ambiguous, return BLOCKED_UNTRACEABLE_SOURCE.",
@@ -1874,12 +1873,13 @@
         {
           "id": "W4-02",
           "owner": "M1-007",
-          "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller.",
+          "scope": "Implement the early MI300X hardware/runtime/model fingerprint and bounded launch/stop/destroy controller. It runs in parallel with Command Center and coding-worker implementation and must not depend on the complete Tab or two-worker swarm.",
           "dependencies": [
-            "W4-01",
+            "W1-02",
+            "W1-09",
+            "W1-10",
             "W4-05",
-            "W4-07",
-            "W1-16"
+            "W4-07"
           ],
           "acceptance": [
             "Probe and record actual provider instance SKU, physical GPU count, GPU UUIDs, architecture/gfx target, HBM capacity, host RAM, CPU, NUMA, PCIe topology, OS, driver and ROCm version before model launch.",
@@ -1890,7 +1890,7 @@
             "Only one serving engine/replica is active during a benchmark; the device lease is released after verified teardown.",
             "The instance launch receipt and teardown receipt include actual cost and provider state; power-off alone is not treated as destroy/billing termination.",
             "Keep the Command Center/API, canonical Postgres/EventStore and ObjectStore outside the GPU instance; the GPU node is an ephemeral execution worker with an explicit TTL and maximum approved cost.",
-            "Before idle/max-lifetime/budget teardown, run the W1-16 drain-and-durable-checkpoint sequence. If object hashes or final event receipts cannot be verified, report recovery pending rather than DONE.",
+            "Before every idle/max-lifetime/budget teardown, use the minimum durable stop chain: persist run/event/benchmark receipts through W1-02 external storage, emit W1-09 checkpoint/terminal events, reap the serving process tree through W1-10, verify hashes/ACL and provider destroy/billing state. Full W1-16 browser-tab restoration proceeds in parallel but is not a prerequisite for the first isolated benchmark.",
             "Explicit STOP and budget deadline terminate workers and destroy the provider instance; verify provider-side destroy/billing state, not just process exit or power-off."
           ],
           "required_artifacts": [
@@ -1904,7 +1904,7 @@
         {
           "id": "W4-03",
           "owner": "M1-007",
-          "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility. Keep stock upstream vLLM ROCm and unqualified SGLang-on-MI300X blocked, but audit the newly published Seekr row-FP8 ROCm checkpoint/runtime as an experimental one-MI300X candidate. Promote only after full immutable pins, source audit and independent reproduction.",
+          "scope": "Qualify exact Inkling 2 Mini checkpoint/runtime/GPU compatibility as soon as its local provenance and backend gates pass; do not wait for two-worker swarm or the full Command Center.",
           "dependencies": [
             "W4-02",
             "W4-05",
@@ -1946,40 +1946,57 @@
         {
           "id": "W4-04",
           "owner": "M1-008",
-          "scope": "One-hour throughput, quality, cost and accepted coding goodput evaluation.",
+          "scope": "Run the early, reproducible Inkling 2 Mini raw-throughput baseline and controlled concurrency sweep as soon as its local candidate, durability, STOP/destroy and approval gates pass. This benchmark runs in parallel with agent/Tab implementation and does not wait for W2-06.",
           "dependencies": [
-            "W2-06",
-            "W4-03",
+            "W1-02",
+            "W1-09",
+            "W1-10",
             "W2-09",
-            "W4-05"
+            "W4-02",
+            "W4-03",
+            "W4-05",
+            "W4-07"
           ],
           "acceptance": [
-            "Measure single-stream and concurrent throughput, TTFT, TPOT/ITL, p50/p90/p95/p99, queue delay, HBM/host RAM/PCIe, error/timeout rate, active decode streams and admitted logical agents.",
-            "Separate committed output, code output, reasoning output, cached input, prefill and rejected speculative tokens.",
-            "Run warmup, at least three measured repetitions and a sustained soak long enough to expose memory pressure, clock variation, queue instability and recovery.",
-            "Run pinned coding-agent replay traces and independent quality/evaluator tests; report accepted tasks, patch correctness, rework and cost per accepted task.",
-            "Compare concurrency 1, 2, 4, 8, 16 and higher only within memory and stability limits; do not equate logical agent count with active GPU decode concurrency.",
-            "No throughput headline or 30M/100M/300M/500M tokens-per-hour claim is qualified without exact model/GPU/runtime/workload/duration evidence and independent quality pass.",
-            "For Inkling 2 Mini, report three fixed internal layer passes separately from external model requests/tool iterations; no benchmark may disable or alter the trained looped core to inflate speed.",
-            "A measured result is attached to exact model and runtime hashes and is not transferred between MI300X and MI350X/MI355X.",
-            "The first coding workload measures a single agent reading a pinned repository/context capsule and reports retrieval latency, correct file/symbol/test recall, input/prefill tokens, TTFT and total wall time.",
-            "The next workload measures one isolated agent writing a bounded reversible code/test patch, executing tests and returning an immutable Patch Bundle; report accepted patch rate, test pass, rework, wall time and cost.",
-            "Only after the single-agent read and write workloads pass does the evaluator run two real overlapping workers on disjoint worktrees; scale to 4 and 8 only when accepted goodput improves without quality or stability regression.",
-            "The same exact model/runtime/checkpoint hashes are used across sequential and concurrency comparisons; every concurrency level records queue depth, decode streams and end-to-end request throughput separately.",
-            "A model that emits many tokens but produces no accepted patch, repeats an action or fails independent tests is not counted as coding goodput.",
-            "The single agent writing workload must produce a bounded reversible code/test patch in one isolated worktree, pass tests and return an immutable Patch Bundle before any two-worker overlap is attempted.",
-            "Report repository-read and prefill/input tokens per second separately from generated/decode output tokens per second, end-to-end output throughput and accepted coding goodput; do not combine unlike measures.",
-            "Scale logical workers from 1 to 2, then 4/8 and beyond only while measured accepted goodput increases. Scheduler max concurrency is bounded by the actual host/GPU/memory/workspace budgets and queue stability, not a fixed ambition count.",
-            "Record LLM evaluator availability separately; deterministic qualification remains runnable with no second LLM."
+            "Start raw Inkling 2 Mini throughput qualification as soon as local W4-02/W4-03 candidate gates and W1-02/W1-09/W1-10 durable STOP gates pass; do not wait for W2-06, a two-worker swarm or the full Command Center.",
+            "Run only with an exact owner-approved provider SKU, time/cost envelope, model revision, all checkpoint hashes, runtime source commit, container digest, driver/ROCm version and device fingerprint; otherwise remain PREFLIGHT_ONLY or BLOCKED.",
+            "Use one serving engine and one exclusive benchmark lease on one physical GPU. CPU-side coding, repository analysis, tests and UI implementation continue in parallel; agent requests enter only in a separately labelled load profile.",
+            "Measure cold model load and warm steady-state separately. Use fixed versioned prompt/context/output fixtures, tokenizer, sampling settings, seeds where deterministic and warm-up policy.",
+            "Sweep concurrency 1, 2, 4 and 8 only where memory/runtime permits; record logical sessions, queued requests, active generations and decode streams separately.",
+            "Report prefill/input tokens/s, per-stream decode output tokens/s, aggregate shared-window decode output tokens/s, end-to-end committed output tokens/s including queue/prefill, TTFT, TPOT/ITL, p50/p95 latency, queue wait and failure/cancellation rates as separate fields.",
+            "Record prompt and output lengths, cache state, request count, batch settings, HBM/host RAM peaks, GPU utilisation/power/temperature where available, startup time, runtime/model/config hashes, credits/cost and wasted/retried tokens.",
+            "Keep any one-hour sustained run as a follow-on after the bounded smoke and concurrency sweep pass; the first useful measurement is not blocked on a one-hour run.",
+            "Persist raw logs, telemetry, config and metric receipts outside the GPU VM; verify SHA-256, byte length and ACL before teardown. Stop/reap the serving process and destroy the provider instance after each bounded campaign; power-off alone is not accepted as billing STOP.",
+            "Keep third-party performance numbers labelled THIRD_PARTY_CLAIM. Raw model throughput is not accepted coding goodput; the latter is measured separately when W2-06 is available."
           ],
           "required_artifacts": [
-            "single_gpu_benchmark_receipt",
-            "quality_and_task_goodput_receipt",
-            "sustained_soak_receipt",
-            "cost_and_teardown_receipt",
-            "single_agent_read_latency_and_recall_receipt",
-            "single_agent_accepted_patch_receipt",
-            "two_worker_overlap_and_goodput_receipt"
+            "inkling_mini_raw_throughput_baseline_receipt",
+            "concurrency_sweep_receipt",
+            "prefill_decode_end_to_end_metric_bundle",
+            "hardware_runtime_model_config_fingerprint",
+            "durable_run_artifact_hash_receipt",
+            "gpu_process_stop_and_instance_destroy_receipt"
+          ],
+          "paths": [
+            "src/inference_factory/benchmarks",
+            "tests/inference/benchmarks",
+            "docs/mission/CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md"
+          ],
+          "interfaces": [
+            "inference-benchmark.v1",
+            "inference-benchmark-receipt.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No auto-provision or unapproved spend",
+            "No conflating decode-only and end-to-end throughput",
+            "No waiting for two-worker qualification before raw baseline",
+            "No concurrent unrelated GPU load during isolated benchmark",
+            "No claim of project measurement from third-party results"
+          ],
+          "source_contract_refs": [
+            "docs/mission/CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md"
           ]
         },
         {
@@ -2039,8 +2056,7 @@
           ],
           "dependencies": [
             "W0-04",
-            "W0-06",
-            "W4-01"
+            "W0-06"
           ],
           "acceptance": [
             "Probe GPU vendor/model, architecture, memory, driver, runtime, compiler and libraries; select a vendor-specific pinned backend for that exact machine.",
@@ -2071,6 +2087,62 @@
             "No unapproved GPU provisioning"
           ],
           "source_contract_refs": []
+        },
+        {
+          "id": "W4-08",
+          "owner": "M1-007",
+          "scope": "Own the continuous inference optimisation loop after the first baseline: profile the bottleneck, compare runtime/kernel/graph/batching/KV/speculative/quantisation/loop-variant candidates, run matched experiments and promote only quality-preserving improvements. This track runs while the Command Center, worker swarm and editor are still being built.",
+          "dependencies": [
+            "W2-09",
+            "W4-03",
+            "W4-04",
+            "W4-07"
+          ],
+          "paths": [
+            "src/inference_factory/benchmarks/optimization",
+            "tests/inference/optimization",
+            "docs/mission/CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Start from the first accepted immutable W4-04 baseline; do not wait for W2-06 or full Tab completion.",
+            "Keep a runtime candidate matrix with separate exact hardware/model/runtime/quantisation identities: Seekr vLLM ROCm on MI300X/gfx942; TokenSpeed AMD Mini path on gfx950/MI350 only unless MI300X is independently proved; NVIDIA FLARE/SM120 as a separate CUDA lane; NInfer-all/custom CUDA engines as separately audited alternatives.",
+            "Use a matched fixture and one material variable per experiment where possible: prefill chunking, max batched tokens, active sequences, continuous batching, KV cache dtype/layout, prefix cache, DSpark acceptance/draft settings, graph capture, AITER/HIP/Triton/CUDA kernel, compiler and host placement.",
+            "Profile before tuning and record the hypothesised bottleneck, changed variable, expected effect and rollback. Never tune blindly from aggregate tokens/s alone.",
+            "Preserve the canonical three-pass Inkling 2 Mini profile. A variable-loop research checkpoint or alternate pass-count experiment must use a separate immutable model/config identity and pass independent quality evaluation; never relabel it as unchanged three-pass Mini.",
+            "Run the same input/output lengths, prompt corpus, context, concurrency, sampling policy, cache warmness and hardware/software pins when comparing candidates.",
+            "Record prefill, decode, end-to-end output throughput, per-request p50/p95 latency, memory, correctness/quality, task success where available, cost and wasted tokens.",
+            "After every bounded run persist and verify artifacts, stop and reap the serving process, destroy the cloud instance when applicable, and verify provider billing/credit cessation before the next experiment.",
+            "Promote only a Pareto-improving profile that preserves agreed correctness/quality and improves throughput, latency, cost or accepted coding goodput without disqualifying regressions; preserve the prior best profile and rollback receipt.",
+            "If a candidate is unsupported or untraceable on one backend, record a typed blocker and continue other independent runtime/backend research rather than blocking the whole mission."
+          ],
+          "required_artifacts": [
+            "baseline_bottleneck_profile",
+            "inference_runtime_candidate_matrix",
+            "one_variable_experiment_receipts",
+            "matched_ablation_and_quality_receipts",
+            "best_profile_promotion_or_rollback_decision",
+            "per_run_verified_stop_destroy_receipts"
+          ],
+          "interfaces": [
+            "inference-experiment.v1",
+            "inference-optimisation.v1",
+            "inference-profile-promotion.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No weakening the canonical three-pass model while retaining its identity",
+            "No mixing results across different model revisions, GPUs or runtimes",
+            "No auto-spend or auto-provision",
+            "No promotion based on tokens/s without correctness and quality evaluation"
+          ],
+          "source_contract_refs": [
+            "docs/mission/CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md",
+            "https://github.com/lightseekorg/tokenspeed",
+            "https://github.com/iamwavecut/ninfer-all",
+            "https://huggingface.co/jcartu/Inkling-2-Mini-FLARE-gb202"
+          ],
+          "wave": "W4-P3-INFERENCE_FACTORY"
         }
       ]
     },
@@ -2485,7 +2557,12 @@
       "missing_optional_llm_reviewer_does_not_disqualify_worker",
       "agent_floor_survives_worker_and_gpu_instance_loss",
       "one_agent_read_write_precedes_two_agent_overlap",
-      "capacity_scaled_workers_improve_accepted_goodput"
+      "capacity_scaled_workers_improve_accepted_goodput",
+      "inkling_raw_gpu_baseline_does_not_wait_for_two_worker_swarm",
+      "inference_optimization_runs_matched_baseline_stop_change_rerun_loop",
+      "gpu_process_and_instance_destroy_verified_after_each_bounded_campaign",
+      "prefill_decode_and_end_to_end_tokens_per_second_are_separate_metrics",
+      "single_gpu_measurement_lease_excludes_unrelated_gpu_workload"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
@@ -2792,6 +2869,16 @@
       "help_source": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
       "verified_at": "2026-12-04",
       "dynamic_reverification_required": true
+    },
+    "variable_loop_research_policy": {
+      "allowed_as_separate_candidate": true,
+      "canonical_reference_model": "thinkingmachines/Inkling-2-Mini",
+      "canonical_reference_core_passes": 3,
+      "canonical_reference_must_not_be_silently_modified": true,
+      "research_checkpoint_must_have_separate_immutable_revision_and_hashes": true,
+      "every_pass_count_requires_separate_quality_and_throughput_receipt": true,
+      "reduced_pass_results_must_not_be_labelled_canonical_three_pass": true,
+      "dspark_compatibility_must_match_exact_checkpoint_and_runtime": true
     }
   },
   "inference_provider_policy": {
@@ -2980,28 +3067,27 @@
       "https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_guide.html"
     ]
   },
-  "execution_stages": [
+  "execution_model": {
+    "mode": "CONTINUOUS_PARALLEL_CLOSED_LOOP",
+    "global_stage_barriers": false,
+    "task_admission": "START_EACH_TASK_WHEN_ITS_OWN_DEPENDENCIES_OWNERSHIP_RESERVATIONS_CAPABILITY_GRANTS_AND_BUDGET_POLICY_PASS",
+    "gpu_baseline_waits_for_two_worker_swarm": false,
+    "agent_coding_track_waits_for_gpu_baseline": false,
+    "optimization": "BASELINE_THEN_PROFILE_AND_RUN_MATCHED_ONE_VARIABLE_EXPERIMENTS_REPEAT_UNTIL_STOP_BUDGET_DEADLINE_OR_NO_QUALIFIED_GAIN",
+    "shared_gpu_policy": "ONE_EXCLUSIVE_BENCHMARK_LEASE_PER_PHYSICAL_GPU; CPU_SIDE_CODING_RESEARCH_TESTS_UI_AND_SOURCE_AUDITS_CONTINUE_IN_PARALLEL; AGENT_GPU_TRAFFIC_IS_INCLUDED_ONLY_IN_EXPLICITLY_LABELLED_LOAD_TESTS",
+    "benchmark_teardown": "PERSIST_AND_VERIFY_EXTERNAL_RUN_RECEIPTS_THEN_STOP_PROCESS_TREE_DESTROY_CLOUD_INSTANCE_AND_VERIFY_PROVIDER_BILLING_STATE",
+    "no_second_llm_required": true
+  },
+  "parallel_workstreams": [
     {
-      "id": "STAGE_0_TYPE2_ARCHITECTURE_AND_AUDIT",
-      "order": 0,
+      "id": "CONTROL_PLANE_DURABILITY_AND_STOP",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
       "tasks": [
         "W0-01",
-        "W0-02",
-        "W0-03",
         "W0-04",
-        "W0-05",
         "W0-06",
-        "W0-07"
-      ],
-      "exit": "Source/ownership and type-2 decision receipts exist; duplicate systems and blockers are reconciled."
-    },
-    {
-      "id": "STAGE_1_OBSERVABLE_COMMAND_TAB_MVP",
-      "order": 1,
-      "tasks": [
         "W1-01",
         "W1-02",
-        "W1-04",
         "W1-07",
         "W1-08",
         "W1-09",
@@ -3009,54 +3095,79 @@
         "W1-11",
         "W1-13",
         "W1-14",
-        "W1-16"
-      ],
-      "exit": "One worker is visible with truthful state; tab history survives worker/GPU instance destruction; authenticated STOP is proven."
+        "W1-16",
+        "W2-01",
+        "W2-09"
+      ]
     },
     {
-      "id": "STAGE_2_ONE_AGENT_THEN_TWO_WORKER_SWARM",
-      "order": 2,
+      "id": "MODEL_RUNTIME_AND_BACKEND_DISCOVERY",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
       "tasks": [
+        "W0-04",
+        "W0-06",
+        "W4-05",
+        "W4-07",
+        "W4-01",
+        "W4-03",
+        "W4-08"
+      ]
+    },
+    {
+      "id": "EARLY_GPU_BASELINE_AND_OPTIMISATION",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W1-02",
+        "W1-09",
+        "W1-10",
+        "W4-02",
+        "W4-03",
+        "W4-04",
+        "W4-08"
+      ]
+    },
+    {
+      "id": "AGENT_CODING_GOODPUT",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W1-12",
         "W2-01",
         "W2-04",
         "W2-05",
         "W2-06",
         "W2-07",
-        "W2-11"
-      ],
-      "exit": "One-agent read/write passes deterministic evaluation; two real isolated workers overlap with no floor corruption; no second LLM dependency."
+        "W2-11",
+        "W2-12",
+        "W2-14"
+      ]
     },
     {
-      "id": "STAGE_3_SINGLE_GPU_INFERENCE_QUALIFICATION",
-      "order": 3,
+      "id": "COMMAND_CENTER_AND_WORKBENCH",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
       "tasks": [
-        "W4-01",
-        "W4-05",
-        "W4-07",
-        "W4-02",
-        "W4-03",
-        "W4-04"
-      ],
-      "exit": "Exact backend/model/hardware pinned; one GPU measured on read/prefill, output/decode and accepted coding goodput; verified cost teardown."
-    },
-    {
-      "id": "STAGE_4_FULL_WORKBENCH_AND_ECOSYSTEM_TAB",
-      "order": 4,
-      "tasks": [
+        "W1-04",
+        "W1-11",
+        "W1-14",
+        "W2-05",
+        "W2-08",
         "W3-01",
         "W3-02",
         "W3-03",
-        "W3-04",
-        "W5-01",
-        "W5-02",
-        "W5-03",
-        "W2-08",
+        "W3-04"
+      ]
+    },
+    {
+      "id": "MEMORY_CONSENT_AND_ECOSYSTEM",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W1-15",
+        "W2-02",
+        "W2-03",
         "W2-10",
         "W6-04",
         "W6-05",
         "W6-06"
-      ],
-      "exit": "Editor, connectors, PC control and contribution features use the same canonical task/event/consent/workspace authorities."
+      ]
     }
   ]
 }
