@@ -10,6 +10,8 @@ on:
       - "README.md"
       - "schemas/**"
       - "scripts/mission/**"
+      - "src/inference_factory/observation/**"
+      - "tests/observation/**"
       - ".github/workflows/mission-contract.yml"
   push:
     branches:
@@ -19,6 +21,8 @@ on:
       - "AGENTS.md"
       - "README.md"
       - "scripts/mission/**"
+      - "src/inference_factory/observation/**"
+      - "tests/observation/**"
       - ".github/workflows/mission-contract.yml"
   workflow_dispatch:
 
@@ -44,7 +48,10 @@ jobs:
           persist-credentials: false
 
       - name: Check patch whitespace
-        run: git diff --check HEAD^1 HEAD -- .github/workflows/mission-contract.yml scripts/mission schemas
+        run: git diff --check HEAD^1 HEAD -- .github/workflows/mission-contract.yml scripts/mission schemas src/inference_factory/observation tests/observation docs/mission
 
       - name: Validate mission JSON, ownership and local links
         run: python3 scripts/mission/validate_mission.py
+
+      - name: Test agent-floor and iteration-handoff projections
+        run: PYTHONPATH=src python3 -m unittest discover -s tests/observation -v
