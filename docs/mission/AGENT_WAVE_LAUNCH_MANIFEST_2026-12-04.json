@@ -2482,7 +2482,7 @@
             "Verify OS/container isolation, path confinement, network egress, secret isolation, tenant boundary, API token handling, CSRF/origin policy, command execution and process-tree STOP under a real isolated test host; mock-only tests do not qualify security.",
             "Test session history export/import, exact source/event references, workspace persistence, worker reboot recovery, browser refresh and independent GPU instance destruction; external session teleport is only an interactive convenience and never replaces Miniature's verified checkpoint/fencing protocol.",
             "Benchmark Options A/B/C/D from the evaluation document on identical synthetic tasks: start latency, active/idle CPU/RAM/disk, process counts, streaming/reconnect, steer/handoff, accepted coding goodput, evaluator pass rate, retries/rework, operator UX, lock-in and cost per accepted task.",
-            "Publish a hash-pinned DecisionReceipt with verdict ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER; record evidence, tradeoffs, rejected alternatives and unresolved blockers.",
+            "An independent M1-008 evaluator, not the implementer or benchmark runner, publishes the hash-pinned DecisionReceipt with verdict ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER; record evidence, tradeoffs, rejected alternatives and unresolved blockers.",
             "The initial spike is CPU-only, isolated and no-spend. Adoption, external network exposure, deployment, provider credential use or GPU integration requires separate security evaluation and owner approval."
           ],
           "required_artifacts": [
