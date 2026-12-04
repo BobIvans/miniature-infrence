@@ -24,6 +24,7 @@ RESOURCE_CONTRIBUTION_OFFER_SCHEMA_PATH = ROOT / "schemas" / "resource_contribut
 INTENT_RECONCILIATION_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "intent_reconciliation_receipt.schema.json"
 PROVIDER_ROUTE_POLICY_SCHEMA_PATH = ROOT / "schemas" / "provider_route_policy.schema.json"
 AGENT_LOOP_POLICY_SCHEMA_PATH = ROOT / "schemas" / "agent_loop_policy.schema.json"
+AGENT_LOOP_EXTENSION_SCHEMA_PATH = ROOT / "schemas" / "agent_loop_extension_request.schema.json"
 TASK_SPEC_SCHEMA_PATH = ROOT / "schemas" / "task_spec.schema.json"
 EVENT_ENVELOPE_SCHEMA_PATH = ROOT / "schemas" / "agent_event_envelope.schema.json"
 
@@ -46,6 +47,10 @@ REQUIRED_DOCS = [
     "DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
     "INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md",
     "CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md",
+    "ADAPTIVE_AGENT_AUTONOMY_AND_ESCALATION_2026-12-04.md",
+    "HISTORICAL_INTENT_GAP_AUDIT_2026-12-04.md",
+    "PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md",
+    "DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -545,6 +550,12 @@ def validate_manifest() -> tuple[int, int, int]:
             "model_id", "data_use_policy", "quota_state", "experimental", "policy_checked_at",
             "policy_source",
         }, "ProviderRoutePolicy"),
+        (AGENT_LOOP_EXTENSION_SCHEMA_PATH, {
+            "schema_version", "request_id", "mission_id", "task_id", "run_id", "attempt_id",
+            "task_spec_sha256", "requested_delta", "consumed", "remaining",
+            "progress_evidence_refs", "checkpoint_artifact_id", "strategies_attempted",
+            "reason", "risk_tier", "side_effect_summary", "rollback_plan", "approval_mode",
+        }, "AgentLoopBudgetExtensionRequest"),
         (AGENT_LOOP_POLICY_SCHEMA_PATH, {
             "schema_version", "max_agent_steps", "max_model_calls", "max_tool_calls",
             "max_retries", "max_child_tasks", "max_recursion_depth", "max_wall_seconds",
