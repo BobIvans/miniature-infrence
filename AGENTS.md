@@ -10,7 +10,11 @@ This repository is intended to be developed by a coordinated engineering team of
 4. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
 5. Select one task from the task graph. Check ownership and dependencies before editing.
 6. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
-7. Submit one narrow, reviewable PR per independently verifiable task.
+7. Submit one narrow, reviewable PR per independently verifiable task, **except for the explicitly owner-authorized Unified Agent System mission**: that mission uses one public integration PR; task branches/worktrees are internal implementation lanes and must not create child PRs.
+
+## Unified Agent System single-PR override
+
+For the mission in `docs/mission/UNIFIED_AGENT_SYSTEM_BUILD_CHARTER_2026-12-04.md`, the integration PR is the only public PR. Multiple agents work in isolated task branches/worktrees with exclusive path ownership. Only the integration coordinator writes to the integration branch, serially using expected-head SHA compare-and-swap. Duplicate claims are idempotent and protected by a transactional lease plus monotonic fencing token. Never let multiple agents push to the same PR branch or edit the same file concurrently. See Section 7 of the charter and `UNIFIED_AGENT_SYSTEM_WAVE_MANIFEST_2026-12-04.json`.
 
 ## Agent roles
 
