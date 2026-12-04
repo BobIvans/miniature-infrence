@@ -62,3 +62,33 @@ Additional contract checks in this run:
 The immediately preceding run #47354003692 failed because the validator treated first_parallel_qualification as an object, while the actual manifest defines it as a list. The validator was corrected to check list membership; run #47354179697 then passed.
 
 This remains static mission-contract CI. It does not execute AgentScheduler/EventStore concurrency tests, start worker processes, qualify OS/container isolation, launch a hosted UI, or prove two real overlapping workers.
+
+
+## Observation Factory and dispatch-contract validation update — 2026-12-04
+
+**Validated PR head:** `1695ccac6c1e7421f434a73e4a04c91c6b2b5d1d`  
+**GitHub Actions run:** [#47359402678](https://github.com/BobIvans/miniature-infrence/actions/runs/47359402678)  
+**Result:** `SUCCESS`
+
+Additional checks on this exact revision:
+
+- Mission DAG contains 38 tasks across 7 waves and 9 roles; dependency graph and wave ordering pass.
+- W1-07 through W1-12 are required infrastructure tasks with explicit ownership paths, acceptance criteria, expected artifacts, interfaces, risk and budget-approval profile.
+- W1-01 command/webhook launch depends on W1-12 TaskSpec compilation and validation.
+- W2-05 Agent Inspector depends on the Agent Floor, host-process evidence and authenticated observation API/SSE tasks.
+- Mission dispatch policy remains plan-only: a manifest row cannot be dispatched directly; a valid exact-SHA TaskSpec, source/context references, ownership, acceptance and explicit budget approval are required.
+- DecisionReceipt, TaskSpec and EventEnvelope JSON Schemas parse and pass the dependency-free structural checks for JSON Schema 2020-12, closed-object behavior and required fields.
+- Agent Floor and iteration-handoff unit tests pass, including fresh host-process evidence, missing process status, explicit process exit, bounded reference lists, truncation reporting and invalid limits.
+
+## Remaining qualification boundary
+
+This run proves static mission/contract validation and the observation projection unit tests. It does **not** prove:
+
+- a deployed Cloud Mission API or authenticated browser session;
+- a live worker heartbeat or independent host supervisor;
+- EventStore bounded cursor queries or durable SSE replay;
+- a deployed Agent Operations Floor UI;
+- a running TaskSpec dispatch service;
+- multi-host PostgreSQL concurrency, two real overlapping workers or production process-tree STOP.
+
+Those are explicitly assigned to W1-08 through W1-12 and subsequent W2 qualification. Do not describe the Agent Floor as live until these gates pass.
