@@ -94,6 +94,60 @@ class AgentFloorTests(unittest.TestCase):
         self.assertEqual(card.state, "STALE")
         self.assertFalse(card.live_confirmed)
 
+    def test_process_observation_has_its_own_freshness_window(self):
+        rows = [
+            event(1, "agent.session.started", ts=100, payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+            event(2, "agent.process.observed", ts=100, payload={
+                "session_id": "session-1", "worker_id": "worker-a", "running": True
+            }),
+            event(3, "agent.heartbeat", ts=190, payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+        ]
+        card = build_floor_snapshot(rows, now_unix=191, stale_after_seconds=30).agents[0]
+        self.assertTrue(card.heartbeat_fresh)
+        self.assertFalse(card.host_process_fresh)
+        self.assertFalse(card.live_confirmed)
+        self.assertIn("HOST_PROCESS_OBSERVATION_STALE", card.evidence_status)
+
+    def test_missing_process_running_flag_is_not_positive_evidence(self):
+        rows = [
+            event(1, "agent.session.started", payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+            event(2, "agent.heartbeat", payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+            event(3, "agent.process.observed", payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+        ]
+        card = build_floor_snapshot(rows, now_unix=101).agents[0]
+        self.assertFalse(card.host_process_observed)
+        self.assertFalse(card.live_confirmed)
+
+    def test_explicit_process_exit_revokes_live_confirmation(self):
+        rows = [
+            event(1, "agent.session.started", ts=100, payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+            event(2, "agent.heartbeat", ts=120, payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+            event(3, "agent.process.observed", ts=120, payload={
+                "session_id": "session-1", "worker_id": "worker-a", "running": True
+            }),
+            event(4, "agent.process.observed", ts=121, payload={
+                "session_id": "session-1", "worker_id": "worker-a", "running": False
+            }),
+        ]
+        card = build_floor_snapshot(rows, now_unix=122).agents[0]
+        self.assertFalse(card.host_process_observed)
+        self.assertFalse(card.live_confirmed)
+        self.assertIn("HOST_PROCESS_EXITED", card.evidence_status)
+
     def test_terminal_state_is_not_overwritten_by_later_stale_age(self):
         rows = [
             event(1, "agent.session.started", ts=100, payload={
@@ -171,6 +225,32 @@ class IterationHandoffTests(unittest.TestCase):
         self.assertEqual(handoff["status"], "NO_PRIOR_CONTEXT")
         self.assertEqual(handoff["source_ids"], [])
         self.assertTrue(handoff["omissions"])
+
+    def test_handoff_bounds_reference_lists_and_reports_truncation(self):
+        rows = [
+            event(1, "agent.activity", payload={
+                "source_ids": [f"SRC-{index:04d}" for index in range(150)],
+                "artifact_ids": [f"ART-{index:04d}" for index in range(125)],
+                "decision_id": "DEC-001",
+            })
+        ]
+        handoff = compile_iteration_handoff(
+            rows,
+            task_id="task-1",
+            max_source_ids=20,
+            max_artifact_ids=10,
+            max_decision_ids=5,
+            max_evidence_events=1,
+        )
+        self.assertEqual(len(handoff["source_ids"]), 20)
+        self.assertEqual(len(handoff["artifact_ids"]), 10)
+        self.assertTrue(handoff["coverage"]["truncated"])
+        self.assertEqual(handoff["coverage"]["totals"]["source_ids"], 150)
+        self.assertEqual(handoff["coverage"]["included"]["source_ids"], 20)
+
+    def test_handoff_rejects_non_positive_limits(self):
+        with self.assertRaises(ValueError):
+            compile_iteration_handoff([], task_id="task-1", max_source_ids=0)
 
 
 if __name__ == "__main__":
