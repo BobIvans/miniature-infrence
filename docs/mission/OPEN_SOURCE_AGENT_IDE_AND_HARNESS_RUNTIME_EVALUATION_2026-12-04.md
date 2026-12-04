@@ -166,3 +166,14 @@ Sources:
 - https://www.cloudroom.dev/docs/harnesses
 - https://www.cloudroom.dev/docs/cloud-credits
 - https://github.com/davidondrej/cloudroom-core
+
+
+## Addendum — the first user product is the browser IDE, not a local CLI (2026-12-05)
+
+Cloudroom Core is evaluated as an optional harness/session runtime. It is not the VS Code browser editor. The IDE comparison is Monaco versus code-server versus OpenVSCode Server versus Eclipse Theia. Do not fork Cloudroom for editor UI; keep the editor and coding harness separately replaceable but joined by exact Miniature workspace/task/session IDs.
+
+The first user pilot is a Miniature browser workspace with connected GitHub repositories, editor, Git diff, terminal, tests, Agent Floor and task swarm. Local Codex CLI is deferred and optional, not a requirement to access the site or use ChatGPT Free for in-product reasoning through an eligible published Miniature ChatGPT app.
+
+The Miniature ChatGPT app must use official Apps SDK/MCP distribution, explicit OAuth/tenant authorization and scoped tool calls. Private custom MCP connection and published app directory distribution have different availability. Verify Free and Latvia/EEA access; keep manual bundles if it is not available. ChatGPT's built-in GitHub connector is read-only; Miniature's GitHub App controls writes.
+
+See CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md and mission tasks W3-12, W3-02, W3-10, W4-11 and W6-23.
