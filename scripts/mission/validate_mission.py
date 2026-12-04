@@ -17,6 +17,12 @@ DECISION_SCHEMA_PATH = ROOT / "schemas" / "decision_receipt.schema.json"
 ARTIFACT_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "artifact_receipt.schema.json"
 LOCAL_PC_ACCESS_REQUEST_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request.schema.json"
 LOCAL_PC_CAPABILITY_GRANT_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant.schema.json"
+LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_access_request_v2.schema.json"
+LOCAL_PC_CAPABILITY_GRANT_V2_SCHEMA_PATH = ROOT / "schemas" / "local_pc_capability_grant_v2.schema.json"
+USER_CONTRIBUTION_CONSENT_SCHEMA_PATH = ROOT / "schemas" / "user_contribution_consent.schema.json"
+RESOURCE_CONTRIBUTION_OFFER_SCHEMA_PATH = ROOT / "schemas" / "resource_contribution_offer.schema.json"
+INTENT_RECONCILIATION_RECEIPT_SCHEMA_PATH = ROOT / "schemas" / "intent_reconciliation_receipt.schema.json"
+PROVIDER_ROUTE_POLICY_SCHEMA_PATH = ROOT / "schemas" / "provider_route_policy.schema.json"
 AGENT_LOOP_POLICY_SCHEMA_PATH = ROOT / "schemas" / "agent_loop_policy.schema.json"
 TASK_SPEC_SCHEMA_PATH = ROOT / "schemas" / "task_spec.schema.json"
 EVENT_ENVELOPE_SCHEMA_PATH = ROOT / "schemas" / "agent_event_envelope.schema.json"
@@ -39,6 +45,7 @@ REQUIRED_DOCS = [
     "AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md",
     "DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
     "INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md",
+    "CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
     "schema_version", "decision_id", "mission_id", "decision_type",
@@ -77,7 +84,8 @@ def validate_manifest() -> tuple[int, int, int]:
         "schema_version", "mission_id", "state", "canonical_repository",
         "canonical_branch", "language", "source_repositories", "entrypoint",
         "launch_defaults", "trigger_policy", "concurrent_edit_policy",
-        "task_dispatch_policy", "local_pc_execution_policy", "trace_chain", "roles", "waves",
+        "task_dispatch_policy", "local_pc_execution_policy", "inference_provider_policy",
+        "user_contribution_policy", "trace_chain", "roles", "waves",
         "priority_bands", "acceptance", "model_launch_policy",
     }
     missing = required_top - set(manifest)
@@ -355,8 +363,44 @@ def validate_manifest() -> tuple[int, int, int]:
             and pc_policy.get("administrator_privileges_default") is False
             and pc_policy.get("screen_microphone_camera_capture_default") is False,
             "local PC shell, admin and capture must remain disabled by default")
-    require(pc_policy.get("approval_choices") == ["DENY", "ALLOW_ONCE", "ALLOW_FOR_TASK"],
-            "local PC approval choices must remain explicit and bounded")
+    require(pc_policy.get("approval_choices") == ["DENY", "ALLOW_ONCE", "ALLOW_FOR_TASK", "ALLOW_FOR_WORKSPACE"],
+            "local PC approval choices must include bounded workspace-session approval")
+    require(pc_policy.get("advanced_general_shell_opt_in") is True
+            and pc_policy.get("advanced_shell_default_enabled") is False
+            and pc_policy.get("general_shell_requires_exact_request_preview") is True
+            and pc_policy.get("general_shell_grant_is_device_and_scope_bound") is True
+            and pc_policy.get("general_shell_runs_as_signed_in_user") is True
+            and pc_policy.get("admin_or_system_elevation_requires_separate_os_confirmation") is True
+            and pc_policy.get("general_shell_not_blocked_for_novelty_alone") is True,
+            "advanced user-authorized commands must be explicit, visible, scoped and non-admin by default")
+    require(pc_policy.get("v2_request_schema") == "schemas/local_pc_access_request_v2.schema.json"
+            and pc_policy.get("v2_grant_schema") == "schemas/local_pc_capability_grant_v2.schema.json",
+            "Local PC Agent must reference v2 request/grant contracts")
+
+    provider_policy = manifest["inference_provider_policy"]
+    for key in ("official_integration_only", "dynamic_quota_and_terms_refresh_required",
+                "provider_data_use_policy_required", "unknown_data_use_policy_blocks_private_payloads",
+                "experimental_model_requires_separate_opt_in",
+                "training_consent_separate_from_inference_consent",
+                "chatgpt_plan_usage_must_be_same_user_and_non_pooled",
+                "no_consumer_cookie_scraping_or_account_rotation"):
+        require(provider_policy.get(key) is True, f"provider routing policy requires {key}")
+
+    contribution_policy = manifest["user_contribution_policy"]
+    for key in ("purpose_specific_consent_required", "all_optional_contributions_off_by_default",
+                "app_remains_usable_when_optional_contributions_refused",
+                "model_training_requires_separate_opt_in",
+                "experimental_inference_requires_separate_opt_in",
+                "user_can_pause_or_withdraw_resources",
+                "resource_metering_and_settlement_receipt_required",
+                "ram_is_reserved_per_node_not_network_pooled",
+                "residential_egress_requires_destination_allowlist",
+                "cross_user_sharing_requires_separate_opt_in",
+                "training_data_rights_and_lineage_review_required",
+                "production_activation_requires_legal_and_security_review"):
+        require(contribution_policy.get(key) is True, f"user contribution policy requires {key}")
+    require(contribution_policy.get("unrestricted_open_proxy") is False,
+            "residential egress must not be an unrestricted open proxy")
 
     model_policy = manifest["model_launch_policy"]
     require(model_policy.get("requested_model_id") == "thinkingmachines/Inkling-2-Mini",
@@ -469,6 +513,38 @@ def validate_manifest() -> tuple[int, int, int]:
             "approved_at", "scope", "capabilities", "target_ids", "max_actions", "expires_at",
             "policy_version",
         }, "LocalPcCapabilityGrant"),
+        (LOCAL_PC_ACCESS_REQUEST_V2_SCHEMA_PATH, {
+            "schema_version", "request_id", "request_sha256", "task_spec_sha256", "mission_id",
+            "task_id", "run_id", "session_id", "device_id", "requested_at", "expires_at",
+            "capability", "target", "execution_profile", "requested_scope", "action_preview",
+            "risk_disclosure", "idempotency_key", "user_visible_session",
+        }, "LocalPcAccessRequestV2"),
+        (LOCAL_PC_CAPABILITY_GRANT_V2_SCHEMA_PATH, {
+            "schema_version", "grant_id", "request_id", "request_sha256", "task_spec_sha256",
+            "mission_id", "task_id", "run_id", "session_id", "device_id", "approved_by",
+            "approved_at", "scope", "execution_profile", "capabilities", "target_ids",
+            "max_actions", "expires_at", "policy_version", "risk_acknowledged",
+            "administrator_privileges_allowed",
+        }, "LocalPcCapabilityGrantV2"),
+        (USER_CONTRIBUTION_CONSENT_SCHEMA_PATH, {
+            "schema_version", "consent_id", "subject_id", "tenant_id", "purpose", "decision",
+            "scope", "notice_version", "notice_sha256", "affirmative_action", "granted_at",
+            "policy_version", "data_categories", "recipient_classes", "retention", "withdrawal",
+        }, "UserContributionConsent"),
+        (RESOURCE_CONTRIBUTION_OFFER_SCHEMA_PATH, {
+            "schema_version", "offer_id", "subject_id", "device_id", "state", "resource_types",
+            "limits", "allowed_workload_classes", "schedule", "network_policy", "compensation",
+            "consent_ids", "created_at", "expires_at", "policy_version",
+        }, "ResourceContributionOffer"),
+        (INTENT_RECONCILIATION_RECEIPT_SCHEMA_PATH, {
+            "schema_version", "receipt_id", "mission_id", "run_id", "source_records", "items",
+            "correlations", "coverage", "reviewer", "created_at", "policy_version",
+        }, "IntentReconciliationReceipt"),
+        (PROVIDER_ROUTE_POLICY_SCHEMA_PATH, {
+            "schema_version", "provider_id", "integration_kind", "official_integration",
+            "model_id", "data_use_policy", "quota_state", "experimental", "policy_checked_at",
+            "policy_source",
+        }, "ProviderRoutePolicy"),
         (AGENT_LOOP_POLICY_SCHEMA_PATH, {
             "schema_version", "max_agent_steps", "max_model_calls", "max_tool_calls",
             "max_retries", "max_child_tasks", "max_recursion_depth", "max_wall_seconds",
@@ -589,7 +665,9 @@ def validate_manifest() -> tuple[int, int, int]:
         "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
         "schemas/local_pc_access_request.schema.json",
         "schemas/local_pc_capability_grant.schema.json",
-    }, "W2-08 must own the standalone PC agent and explicit request/grant contracts")
+        "schemas/local_pc_access_request_v2.schema.json",
+        "schemas/local_pc_capability_grant_v2.schema.json",
+    }, "W2-08 must own the standalone PC agent and v1/v2 request/grant contracts")
     require(any("in-tab approval card" in item.lower() for item in local_pc_task.get("acceptance", [])),
             "W2-08 must require the in-tab device approval card")
 
@@ -638,6 +716,51 @@ def validate_manifest() -> tuple[int, int, int]:
     promotion_task = task_by_id.get("W6-03")
     require(promotion_task is not None and "W2-07" in promotion_task.get("dependencies", []),
             "function/skill promotion must depend on the validated DecisionReceipt runtime")
+
+
+    reconciliation_task = task_by_id.get("W2-10")
+    provider_task = task_by_id.get("W4-06")
+    consent_task = task_by_id.get("W6-04")
+    resources_task = task_by_id.get("W6-05")
+    training_task = task_by_id.get("W6-06")
+    for task_id, task in (("W2-10", reconciliation_task), ("W4-06", provider_task),
+                          ("W6-04", consent_task), ("W6-05", resources_task),
+                          ("W6-06", training_task)):
+        require(task is not None, f"new mission task missing: {task_id}")
+        require(bool(task.get("paths")) and bool(task.get("acceptance")),
+                f"{task_id} must declare paths and acceptance")
+        for field in ("required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+            require(bool(task.get(field)), f"{task_id} must declare {field}")
+    require(set(reconciliation_task.get("dependencies", [])) >= {"W2-02", "W2-03", "W2-04", "W2-07"},
+            "W2-10 must wait for import, retrieval, repo/function graph and outcome evidence")
+    require(set(provider_task.get("dependencies", [])) >= {"W4-01", "W2-09", "W0-06"},
+            "W4-06 must depend on inference admission, finite outer loops and security audit")
+    require(set(consent_task.get("dependencies", [])) >= {"W1-02", "W2-02", "W0-06"},
+            "W6-04 must depend on durable storage, source import and independent security review")
+    require(set(resources_task.get("dependencies", [])) >= {"W6-04", "W4-01", "W2-08", "W1-09"},
+            "W6-05 must depend on consent, inference registry, local agent and durable events")
+    require(set(training_task.get("dependencies", [])) >= {"W6-04", "W2-02", "W5-02"},
+            "W6-06 must depend on consent, source import and media ingestion")
+    require(any("training consent" in item.lower() and "experimental" in item.lower()
+                for item in provider_task.get("acceptance", [])),
+            "provider routing must separate experimental inference from training consent")
+    require(any("unknown" in item.lower() and "private user content" in item.lower()
+                for item in provider_task.get("acceptance", [])),
+            "unknown provider data-use policy must block private payloads")
+    require(any("RAM is reserved" in item for item in resources_task.get("acceptance", [])),
+            "resource contribution must distinguish per-node RAM from network-pool claims")
+
+    profiles = model_policy.get("loop_profiles", {})
+    require(set(profiles) >= {"QUICK", "SMOKE", "BALANCED", "DEEP", "EXPERIMENTAL"},
+            "task-aware loop profiles QUICK/SMOKE/BALANCED/DEEP/EXPERIMENTAL are required")
+    require(model_policy.get("default_profile_for_general_tasks") == "BALANCED",
+            "general task default must not inherit the conservative smoke-test envelope")
+    profile_policy = model_policy.get("loop_profile_policy", {})
+    require(profile_policy.get("finite_limits_required") is True
+            and profile_policy.get("worker_can_raise_own_limits") is False
+            and profile_policy.get("extension_requires_checkpoint_and_user_approval") is True
+            and profile_policy.get("novelty_or_complexity_alone_must_not_block") is True,
+            "finite task-aware profiles and user-approved extension must be explicit")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
