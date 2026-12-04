@@ -256,3 +256,31 @@ CI success on JSON/Markdown lint is only contract validation. Runtime, restore, 
 - llama.cpp: https://github.com/ggml-org/llama.cpp
 
 **Truth boundary:** this document adds architecture decisions and implementation requirements. It does not establish that the Free account has an API allowance, Telegram has been connected, a storage bucket or inference server exists, or a 1,000-agent runtime is deployed.
+
+
+## Correction and expansion — ChatGPT Free Codex Local (2026-12-05)
+The previous section correctly distinguished Free from external hosted-app plan allowance, but it was incomplete about official local coding.
+
+OpenAI's current documentation states that **Codex is included across ChatGPT plans, including Free**, with usage limits varying by plan. Codex Local covers the CLI, IDE extension and desktop local workflows; Codex Cloud is not included with Free or Go. Codex CLI supports Sign in with ChatGPT for subscription access and a separate API-key mode with API billing.
+
+This creates a supported design candidate for W4-11:
+- Run the official Codex CLI locally on the user's own paired PC and selected worktree.
+- Miniature sends a bounded TaskSpec and collects only approved operational JSONL events, final output, patch/test artifacts and available usage counters.
+- The user's login and account quota remain on the device. Miniature never stores or forwards OAuth tokens, cookies or plan credentials.
+- Free Codex remains limited; it is not an unlimited API, hosted Codex Cloud, an allowance transfer or a multi-tenant token pool.
+- The official external-app ChatGPT plan-usage route remains separately subject to Go/Plus/Pro/Business eligibility and app approval. Do not equate it with local Codex.
+
+OpenAI also documents that legacy Codex App Server authentication has never been permitted for commercial or hosted services; the new Sign in with ChatGPT route has its own partner approval/waitlist requirements. Custom MCP server connections in ChatGPT are currently documented for Business and Enterprise/Edu. A Free user therefore needs the local Codex harness or manual SupervisorBundle bridge unless an officially supported app surface becomes available.
+
+Cloudroom's model calls also remain user-owned: Cloud Credits pay for cloud sandbox compute, not a transferable model-token pool. This is now detailed in FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md.
+
+Official references checked 2026-12-05:
+- https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
+- https://learn.chatgpt.com/docs/cli/reference
+- https://learn.chatgpt.com/docs/auth?surface=cli
+- https://learn.chatgpt.com/docs/app-server
+- https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+- https://www.cloudroom.dev/docs/harnesses
+- https://www.cloudroom.dev/docs/cloud-credits
+
+**Truth boundary:** this correction does not make ChatGPT Free unlimited, does not grant Codex Cloud to Free, does not connect this chat to Miniature's EventStore and does not authorize a hosted app to use a Free plan allowance.
