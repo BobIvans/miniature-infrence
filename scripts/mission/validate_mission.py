@@ -1,4 +1,17 @@
-#!/usr/bin/env python3
+    require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
+            "Mission API/device dispatch must wait for immutable TaskSpec compilation")
+    require("W2-08" in task_by_id["W2-05"].get("dependencies", []),
+            "Agent Inspector must include the canonical Local PC Agent integration")
+    require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
+            "remote browser integration must reuse the canonical Miniature PC Agent")
+    require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
+            and "W2-09" in task_by_id["W4-04"].get("dependencies", []),
+            "inference admission and goodput qualification must depend on bounded agent loops")
+    require(any("BLOCKED_UNSUPPORTED_UPSTREAM" in item
+                for item in task_by_id["W4-03"].get("acceptance", [])),
+            "Inkling 2 Mini MI300X vLLM ROCm compatibility must fail closed by default")
+
+    task_spec_schema = json.loads(TASK_SPEC_SCHEMA_PATH.read_text(encoding="utf-8"))#!/usr/bin/env python3
 """Dependency-free validation for the single-parent Command Center mission."""
 
 from __future__ import annotations
@@ -332,6 +345,31 @@ def validate_manifest() -> tuple[int, int, int]:
 
     require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
             "mission command dispatch must depend on validated TaskSpec compiler")
+
+    pc_policy = manifest["local_pc_execution_policy"]
+    for key in (
+        "direct_local_agent_in_miniature",
+        "in_tab_approval_required",
+        "browser_notification_is_advisory_only",
+        "notification_click_never_grants_access",
+        "grants_bind_exact_request_hash",
+        "grants_bind_task_spec_hash_and_device_target",
+        "grants_short_lived_and_revocable",
+        "cli_execution_argv_only",
+        "process_spawn_shell_false",
+        "workspace_cwd_root_confined",
+        "executable_allowlist_required",
+        "action_timeout_and_output_cap_required",
+        "separate_capabilities_for_browser_desktop_input_files_and_capture",
+    ):
+        require(pc_policy.get(key) is True,
+                f"local PC execution policy requires {key}")
+    require(pc_policy.get("unrestricted_shell_default") is False
+            and pc_policy.get("administrator_privileges_default") is False
+            and pc_policy.get("screen_microphone_camera_capture_default") is False,
+            "local PC shell, admin and capture must remain disabled by default")
+    require(pc_policy.get("approval_choices") == ["DENY", "ALLOW_ONCE", "ALLOW_FOR_TASK"],
+            "local PC approval choices must remain explicit and bounded")
 
     model_policy = manifest["model_launch_policy"]
     require(model_policy.get("requested_model_id") == "thinkingmachines/Inkling-2-Mini",
