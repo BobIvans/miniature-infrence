@@ -148,3 +148,21 @@ Acceptance:
 - keep the spike CPU-only and no-spend; no private data, account credentials, GPU provisioning or production deployment.
 
 Do not globally add a new UI/runtime dependency until the receipt demonstrates a material improvement over the native MVP without weakening Miniature's control plane.
+
+
+## Addendum — Codex Local and Cloudroom economics (2026-12-05)
+Cloudroom and Codex must be evaluated as distinct layers:
+
+- **Codex Local:** OpenAI currently documents Codex availability across ChatGPT plans including Free, with plan-specific limits. Codex CLI and IDE extension can sign in with ChatGPT for local work. Codex Cloud is not included with Free/Go.
+- **Cloudroom Core:** open-source self-hostable session/workspace runtime. Harnesses use the user's own provider logins and call model providers directly.
+- **Cloudroom Cloud Credits:** pay for active cloud sandbox compute. Current Cloudroom documentation describes 1,000 monthly credits for the Free plan; idle/waiting/local threads and model-token charges are separate. Treat the credit amount and rates as dated provider data, not a permanent guarantee.
+- **Model entitlement:** remains owned by the user/provider account. Cloudroom does not aggregate users' ChatGPT/Claude subscriptions into a common token pool.
+
+The Miniature adapter must preserve the owner and route type for every harness. For Codex Free, the first route is a locally paired user's Codex CLI, not an unofficial ChatGPT API, not Codex Cloud and not hosted App Server auth. Use exact worktrees, codex exec --json, a scoped workspace sandbox and on-request approvals. Map operational events to Miniature's existing EventEnvelope and preserve credentials on the user's device.
+
+Sources:
+- https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
+- https://learn.chatgpt.com/docs/cli/reference
+- https://www.cloudroom.dev/docs/harnesses
+- https://www.cloudroom.dev/docs/cloud-credits
+- https://github.com/davidondrej/cloudroom-core
