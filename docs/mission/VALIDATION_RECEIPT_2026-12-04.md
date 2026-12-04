@@ -250,3 +250,19 @@ New contracts in this revision:
 - Automatic replacement provisioning requires an enabled owner-approved provider/SKU/backend profile and exact hourly/total extra-spend caps. It is disabled by default; Tab reload never provisions a GPU.
 
 **Scope limits:** the CI is mission/schema/ownership validation plus existing deterministic projector/backlog/allocator tests. It does not deploy the Internet Tab, run a live agent swarm, start an AMD/NVIDIA GPU, download Inkling weights, test an actual failover, or measure throughput. The same-logical-run migration and web research browser are execution work packages, not capabilities claimed live. PR #94 remains Open Draft and unmerged.
+
+
+## Eye + Assistant Context Relay contract validation
+
+- GitHub Actions run [#47401516789 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47401516789)
+- Exact validated PR head: `6cb697ca55188e1ae99a0f8185e60f9c8b4b422a`
+- Mission manifest/policy/task/schema validation: PASS.
+- Patch whitespace: PASS.
+- Agent Floor and iteration-handoff tests: PASS.
+- DeliveryGuard tests: PASS.
+- Deterministic next-action priority tests: PASS.
+- Node-local RAM allocator tests: PASS.
+
+The updated contract validator now requires the Eye telemetry/context relay documents, three strict JSON Schemas, explicit token-rate and context-claim policies, and W1-17/W2-17/W2-18 ownership/dependency/acceptance rules.
+
+**Scope limit:** this is contract/schema/static and existing unit-test validation. It does not mean the telemetry engine adapter, mission Eye UI, hosted observer API deployment, GitHub App outbox, or connected ChatGPT/MCP context relay is deployed. Those remain planned implementation tasks in W1-17, W2-05, W2-17 and W2-18.
