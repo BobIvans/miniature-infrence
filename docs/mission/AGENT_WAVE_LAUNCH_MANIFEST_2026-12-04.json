@@ -930,6 +930,50 @@
             "No failover on browser reload"
           ],
           "source_contract_refs": []
+        },
+        {
+          "id": "W1-17",
+          "owner": "M1-001",
+          "scope": "Add a bounded, typed inference-observability projection over real inference-engine/provider usage counters and canonical agent/session events. Publish truthful per-agent/per-model and mission-aggregate usage/rate snapshots for the Command Center Eye without recording prompts or hidden reasoning.",
+          "dependencies": [
+            "W1-09",
+            "W1-11",
+            "W1-13",
+            "W1-14"
+          ],
+          "paths": [
+            "schemas/agent_observability_snapshot.schema.json",
+            "src/inference_factory/observation/metrics",
+            "tests/observation/metrics"
+          ],
+          "acceptance": [
+            "Bind every inference usage sample to execution_id, mission/task/run/session/agent identity, provider/model route, measurement interval and the EventStore cursor.",
+            "Capture actual input/output/cached token counters from the serving engine or provider usage receipt where available; label tokenizer estimates and preserve null/UNKNOWN when no counter exists.",
+            "Calculate each per-agent rate and mission aggregate rate over the same wall-clock interval; aggregate output tokens/sec equals unique output tokens in that interval divided by interval seconds, with retry/idempotency de-duplication.",
+            "Expose TTFT, TPOT, queue delay, active generations, queue depth, errors and accepted task/patch goodput as separate metrics with units and provenance.",
+            "Never store complete prompts, secrets, raw model generations or hidden chain-of-thought in telemetry events; do not infer token counts from UI text when an engine counter is available.",
+            "Use bounded time windows, incremental projections, retention controls and authenticated tenant/mission filtering; reconnects must not duplicate or lose samples."
+          ],
+          "required_artifacts": [
+            "agent_observability_snapshot_schema",
+            "inference_usage_counter_adapter",
+            "per_agent_token_rate_receipt",
+            "aggregate_token_rate_reconciliation_receipt",
+            "telemetry_redaction_tests",
+            "bounded_metric_projection_benchmark"
+          ],
+          "interfaces": [
+            "agent-observability-snapshot.v1",
+            "inference-usage-sample.v1",
+            "token-throughput-aggregation.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No fabricated or fixture metrics labelled live",
+            "No full prompt or hidden reasoning capture",
+            "No GPU auto-provisioning or spend"
+          ]
         }
       ]
     },
@@ -1108,7 +1152,9 @@
           "paths": [
             "web/agent_inspector",
             "src/inference_factory/observation/api/client",
-            "tests/agent_inspector"
+            "tests/agent_inspector",
+            "web/command_center/observability",
+            "tests/agent_inspector/observability"
           ],
           "acceptance": [
             "Build the core agent inspector over the authenticated Agent Floor API and event stream without requiring the optional Windows Local PC Agent.",
@@ -1116,17 +1162,27 @@
             "Show terminal/log/diff/test panels only for authorized workspace/task references; all fetches enforce tenant ACL and bounded pagination.",
             "Provide real STOP/pause/status controls only through the authenticated Mission API and separately authorized command endpoints; read-only observer clients cannot mutate tasks.",
             "An optional device/PC panel may attach after W2-08 is qualified, but its absence or delay cannot block the core cloud-worker inspector or swarm MVP.",
-            "Disconnect/reconnect uses cursor replay and deduplicates event IDs; browser refresh restores mission state from the canonical durable API, not component memory."
+            "Disconnect/reconnect uses cursor replay and deduplicates event IDs; browser refresh restores mission state from the canonical durable API, not component memory.",
+            "Provide a mission-level Eye dashboard with truthful counts for planned/dispatched/claimed/started/running/live-confirmed/stale/submitted/completed/failed/stopped/paused agents, active model generations and queued generations; logical-agent count must not be conflated with generation count or GPU count.",
+            "Show per-agent/per-model input tokens, output tokens, input/output tokens per second, TTFT, TPOT, queue delay and error state; distinguish engine/provider counters from tokenizer estimates and show UNKNOWN/null when unavailable.",
+            "Show aggregate output tokens per second from unique output tokens in the same fixed wall-clock interval divided by interval seconds; retries and duplicate stream samples must not be double-counted.",
+            "Show accepted coding goodput and evaluator verdicts beside raw tokens/sec; never label raw token throughput as accepted work.",
+            "Reconnect/reload restores the last snapshot and SSE cursor; target one-second metric windows and p95 under two seconds from committed event to visible UI are measured SLOs, not claims before runtime qualification."
           ],
           "required_artifacts": [
             "agent_inspector_mvp",
             "agent_card_event_binding_tests",
             "patch_diff_test_panels",
-            "cursor_reconnect_ui_receipt"
+            "cursor_reconnect_ui_receipt",
+            "mission_eye_observability_dashboard",
+            "per_agent_and_aggregate_token_rate_reconciliation",
+            "agent_inspector_reconnect_cursor_receipt",
+            "accepted_goodput_vs_raw_throughput_panel"
           ],
           "interfaces": [
             "agent-inspector.v1",
-            "agent-card.v1"
+            "agent-card.v1",
+            "agent-observability-ui.v1"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "HIGH",
@@ -1724,6 +1780,107 @@
           ],
           "budget_profile": "DEEP_BOUNDED",
           "risk_tier": "HIGH"
+        },
+        {
+          "id": "W2-17",
+          "owner": "M1-003",
+          "scope": "Implement the Assistant Context Relay for two or more parallel ChatGPT/assistant conversations and coding agents. Give every context item stable source/content identity, destination ownership, exact/near-duplicate classification, atomic claim leases, PICKED_UP acknowledgements and evidence-backed APPLIED receipts so another chat can resume without repeating work.",
+          "dependencies": [
+            "W1-02",
+            "W1-03",
+            "W1-11",
+            "W1-13",
+            "W2-03",
+            "W2-07"
+          ],
+          "paths": [
+            "schemas/assistant_context_item.schema.json",
+            "schemas/assistant_context_claim_receipt.schema.json",
+            "src/inference_factory/context_relay",
+            "tests/context_relay",
+            "docs/mission/REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Create immutable ContextItems with CTX ID, identity/content SHA-256, originating assistant-session label, exact source refs, destination repo owner/base SHA/path scope, compact summary, actions, decisions, open questions and artifact pointers.",
+            "Implement append-only NEW/READY/CLAIMED/PICKED_UP/PROCESSING/APPLIED/REJECTED/BLOCKED/RELEASED/SUPERSEDED transitions with atomic expiring leases, monotonic claim generations and idempotency keys.",
+            "A chat session explicitly acknowledges PICKED_UP; APPLIED requires an exact commit, PR, DecisionReceipt or EvaluationReceipt. Reading/summarizing alone cannot mark an item APPLIED.",
+            "Exact content/source identities may link duplicates; semantic near-duplicates become review candidates only and must never be auto-merged or delete original message occurrences.",
+            "Compare same-repository work by canonical owner, repo, commit/base SHA, path, qualified symbol/signature, task, diff and tests; route cross-repository work to its canonical owner and retain linked receipts.",
+            "Permit a separate read-only reviewer claim while preserving one exclusive implementation claim; reject stale claim generations and safely reclaim after lease expiry.",
+            "Provide a compact Markdown/JSON ReviewBundle for manual copy/paste; expose authenticated pull/claim/ack/result endpoints for an optional connected MCP/App adapter. Do not scrape another ChatGPT tab or infer private platform conversation IDs.",
+            "Use conservative ChatGPT Free handoff targets (6K-8K seed, 10K hard cap for fresh Instant context, 2K-4K delta, 1.5K-3K synthesis) as adjustable packing policy, not provider guarantees; record tokenizer method, omitted refs and headroom.",
+            "Do not claim parallel chats share one combined context window; each session receives only its assigned context item/delta and writes a receipt to the shared relay."
+          ],
+          "required_artifacts": [
+            "assistant_context_item_schema",
+            "assistant_context_claim_receipt_schema",
+            "atomic_context_claim_race_tests",
+            "picked_up_and_applied_receipt_tests",
+            "exact_and_near_duplicate_reconciliation_tests",
+            "cross_repository_owner_routing_tests",
+            "free_plan_context_pack_budget_receipt",
+            "manual_review_bundle_export"
+          ],
+          "interfaces": [
+            "assistant-context-item.v1",
+            "assistant-context-claim.v1",
+            "assistant-context-review-bundle.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No unsupported ChatGPT DOM scraping",
+            "No hidden access to another conversation",
+            "No automatic semantic merge or deletion",
+            "No false APPLIED state without repository/evaluation evidence"
+          ]
+        },
+        {
+          "id": "W2-18",
+          "owner": "M1-000",
+          "scope": "Implement a high-signal, idempotent GitHub evidence relay from Miniature's canonical EventStore/ReviewBundle to owning repositories. Publish milestone snapshots, patch/evaluation results, blockers, checkpoint receipts and acknowledged context-item links without using GitHub as a per-event telemetry database.",
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-11",
+            "W1-13",
+            "W2-05",
+            "W2-07",
+            "W2-17"
+          ],
+          "paths": [
+            "src/inference_factory/integrations/github_evidence",
+            "tests/integrations/github_evidence",
+            "docs/mission/REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Use an authenticated least-privilege GitHub App/integration bound to the explicit repository owner and installation; verify webhook signatures, event IDs, actor authorization and replay/idempotency.",
+            "Publish one compact PR check/comment or linked artifact for user-requested milestones, submitted Patch Bundles, independent evaluator verdicts, material blockers, checkpoint/resume receipts and context relay acknowledgement.",
+            "Keep per-heartbeat, per-token and tool-start events in Miniature's EventStore/metrics store; never generate a GitHub write for every high-frequency event.",
+            "A ReviewBundle includes exact mission/task/run/agent IDs, truthful agent counts, interval/metric provenance, base/head SHA, artifact hashes, evaluator results, blockers, context item IDs and explicit omissions.",
+            "Use an outbox/cursor/retry receipt to survive GitHub outages and suppress duplicate comments/checks; summarize telemetry at a bounded cadence.",
+            "Cross-repository code is published only to the canonical owning repository and linked back by exact PR/commit/evaluation receipts. The Miniature parent PR cannot merge code into another repository.",
+            "Default integration cannot push code, merge, release or deploy; the single integration writer and existing explicit human approval/merge policy remain authoritative.",
+            "Keep GitHub content compact and sanitized: no secrets, complete prompts, private source archives, raw browser cookies, screen recordings or hidden reasoning."
+          ],
+          "required_artifacts": [
+            "github_app_permission_matrix",
+            "github_webhook_signature_and_replay_tests",
+            "high_signal_review_bundle_publisher",
+            "idempotent_github_outbox_receipt",
+            "cross_repository_owner_routing_receipt"
+          ],
+          "interfaces": [
+            "github-evidence-relay.v1",
+            "github-review-bundle.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No heartbeat/token event spam",
+            "No automatic code push/merge/deploy",
+            "No raw private archive export"
+          ]
         }
       ]
     },
@@ -3946,5 +4103,67 @@
         "W6-15"
       ]
     }
-  ]
+  ],
+  "observer_telemetry_policy": {
+    "source_of_truth": "CANONICAL_EVENTSTORE_AND_INFERENCE_RUNTIME_COUNTERS",
+    "snapshot_target_interval_seconds": 1,
+    "heartbeat_stale_after_seconds": 15,
+    "ui_event_to_render_target_p95_ms": 2000,
+    "aggregate_output_rate_formula": "SUM_UNIQUE_OUTPUT_TOKENS_IN_SHARED_WALL_WINDOW_DIVIDED_BY_WINDOW_SECONDS",
+    "exact_counter_sources": [
+      "INFERENCE_ENGINE_COUNTER",
+      "PROVIDER_USAGE_RECEIPT"
+    ],
+    "estimated_counter_source": "TOKENIZER_ESTIMATE",
+    "estimated_values_must_be_labelled": true,
+    "unavailable_values": "NULL_OR_UNKNOWN_NOT_ZERO",
+    "planned_dispatch_is_running": false,
+    "live_confirmed_requires_host_process_observation": true,
+    "github_per_heartbeat_or_token_event": false,
+    "collect_full_prompts": false,
+    "collect_hidden_chain_of_thought": false
+  },
+  "assistant_context_relay_policy": {
+    "identity": "IMMUTABLE_CONTEXT_ITEM_IDENTITY_AND_SHA256",
+    "duplicate_policy": "EXACT_LINK_ONLY; NEAR_DUPLICATE_REVIEW_CANDIDATE; NEVER_AUTO_MERGE",
+    "lifecycle": [
+      "NEW",
+      "READY",
+      "CLAIMED",
+      "PICKED_UP",
+      "PROCESSING",
+      "APPLIED",
+      "REJECTED",
+      "BLOCKED",
+      "RELEASED",
+      "SUPERSEDED",
+      "DUPLICATE_LINKED"
+    ],
+    "atomic_claim_lease": true,
+    "monotonic_claim_generation": true,
+    "append_only_acknowledgements": true,
+    "applied_requires_exact_evidence_receipt": true,
+    "exclusive_implementation_claim": true,
+    "read_only_parallel_review_claim": true,
+    "assistant_session_id_source": "CALLER_SUPPLIED_LABEL_NOT_PRIVATE_PLATFORM_ID",
+    "manual_copy_paste_export_available": true,
+    "connected_assistant_mcp_adapter_optional": true,
+    "cross_chat_shared_context_window": false,
+    "chatgpt_free_reference_as_of": "2026-12-04",
+    "chatgpt_free_instant_total_context_reference_tokens": 27000,
+    "chatgpt_free_instant_input_approx_pages": 12,
+    "free_chat_context_seed_target_tokens": 8000,
+    "free_chat_context_seed_hard_cap_tokens": 10000,
+    "free_chat_context_delta_target_tokens": [
+      2000,
+      4000
+    ],
+    "free_chat_synthesis_output_target_tokens": [
+      1500,
+      3000
+    ],
+    "free_chat_headroom_target_tokens": 8000,
+    "context_budgets_are_advisory_and_dynamic": true,
+    "source_url": "https://chatgpt.com/pricing/"
+  }
 }
