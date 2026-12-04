@@ -80,7 +80,13 @@
     "single_integration_writer": true,
     "serialize_overlapping_paths": true,
     "patch_bundle_required": true,
-    "independent_evaluator_required": true
+    "independent_evaluator_required": true,
+    "exclusive_interface_lease": true,
+    "monotonic_fencing_tokens": true,
+    "atomic_claim_transaction": true,
+    "lease_generation_required_for_heartbeat_release_submit": true,
+    "transactional_event_and_projection": true,
+    "durable_checkpoint_recovery": true
   },
   "trace_chain": [
     "AIM",
@@ -160,32 +166,38 @@
         {
           "id": "W0-01",
           "owner": "M1-000",
-          "scope": "Audit main code and current PR ancestry in Miniature; mark each component implemented/partial/doc-only/simulated/unknown."
+          "scope": "Audit main code and current PR ancestry in Miniature; mark each component implemented/partial/doc-only/simulated/unknown.",
+          "dependencies": []
         },
         {
           "id": "W0-02",
           "owner": "M1-006",
-          "scope": "Audit Studious RepoIntel and Web3 graph/capsule contracts and exact current SHAs."
+          "scope": "Audit Studious RepoIntel and Web3 graph/capsule contracts and exact current SHAs.",
+          "dependencies": []
         },
         {
           "id": "W0-03",
           "owner": "M1-004",
-          "scope": "Audit SCE optional browser/device adapter boundaries and qualifications."
+          "scope": "Audit SCE optional browser/device adapter boundaries and qualifications.",
+          "dependencies": []
         },
         {
           "id": "W0-04",
           "owner": "M1-007",
-          "scope": "Audit cloud runtime, provider credentials, MI300X scope and benchmark constraints."
+          "scope": "Audit cloud runtime, provider credentials, MI300X scope and benchmark constraints.",
+          "dependencies": []
         },
         {
           "id": "W0-05",
           "owner": "M1-001",
-          "scope": "Audit available chat/history/media sources and exact import completeness gaps."
+          "scope": "Audit available chat/history/media sources and exact import completeness gaps.",
+          "dependencies": []
         },
         {
           "id": "W0-06",
           "owner": "M1-008",
-          "scope": "Threat model, permissions, secrets, multi-tenancy, stop/revoke and data loss audit."
+          "scope": "Threat model, permissions, secrets, multi-tenancy, stop/revoke and data loss audit.",
+          "dependencies": []
         }
       ]
     },
@@ -202,6 +214,14 @@
             "cloud_control/api",
             "cloud_control/webhooks",
             "contracts/mission_command"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-03",
+            "W0-04",
+            "W0-05",
+            "W0-06"
           ]
         },
         {
@@ -212,6 +232,14 @@
             "memory/source",
             "storage/adapters",
             "contracts/source_receipt"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-03",
+            "W0-04",
+            "W0-05",
+            "W0-06"
           ]
         },
         {
@@ -222,6 +250,14 @@
             "context/capsule",
             "context/retrieval",
             "contracts/context"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-03",
+            "W0-04",
+            "W0-05",
+            "W0-06"
           ]
         },
         {
@@ -231,6 +267,14 @@
           "paths": [
             "web/command_center",
             "web/agent_inspector"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-03",
+            "W0-04",
+            "W0-05",
+            "W0-06"
           ]
         },
         {
@@ -240,12 +284,27 @@
           "paths": [
             "tests/security",
             "tests/mission_api"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-03",
+            "W0-04",
+            "W0-05",
+            "W0-06",
+            "W1-01",
+            "W1-02",
+            "W1-04"
           ]
         },
         {
           "id": "W1-06",
           "owner": "M1-008",
-          "scope": "Add dependency-free GitHub Actions validation for the mission manifest, task ownership, safe launch defaults and canonical START_HERE links; keep CI read-only."
+          "scope": "Add dependency-free GitHub Actions validation for the mission manifest, task ownership, safe launch defaults and canonical START_HERE links; keep CI read-only.",
+          "dependencies": [
+            "W0-01",
+            "W0-06"
+          ]
         }
       ]
     },
@@ -264,32 +323,57 @@
             "Expired leases advance the fencing token and stale workers cannot publish patches.",
             "Mission snapshot restores active reservations, worktree/base SHA, checkpoint and event cursor after restart.",
             "STOP prevents new claims and model/tool admission."
+          ],
+          "dependencies": [
+            "W1-01",
+            "W1-02"
           ]
         },
         {
           "id": "W2-02",
           "owner": "M1-001",
-          "scope": "Private archive ingest and durable task/run/evidence persistence."
+          "scope": "Private archive ingest and durable task/run/evidence persistence.",
+          "dependencies": [
+            "W1-02"
+          ]
         },
         {
           "id": "W2-03",
           "owner": "M1-003",
-          "scope": "Implement progressive C0-C3 context retrieval, source-aware hierarchical chunking, exact/FTS/entity/graph/vector projections, evidence-linked handoff and token-budget packing."
+          "scope": "Implement progressive C0-C3 context retrieval, source-aware hierarchical chunking, exact/FTS/entity/graph/vector projections, evidence-linked handoff and token-budget packing.",
+          "dependencies": [
+            "W1-03",
+            "W2-02"
+          ]
         },
         {
           "id": "W2-04",
           "owner": "M1-006",
-          "scope": "Repository/function graph API, exact-SHA task contracts and Studious capsule consume."
+          "scope": "Repository/function graph API, exact-SHA task contracts and Studious capsule consume.",
+          "dependencies": [
+            "W1-03",
+            "W2-01"
+          ]
         },
         {
           "id": "W2-05",
           "owner": "M1-005",
-          "scope": "Agent card live events, clickable inspector, terminal/browser preview, diff and test panel."
+          "scope": "Agent card live events, clickable inspector, terminal/browser preview, diff and test panel.",
+          "dependencies": [
+            "W1-04",
+            "W2-01"
+          ]
         },
         {
           "id": "W2-06",
           "owner": "M1-008",
-          "scope": "Two real overlapping workers test, patch conflict test and clean-base evaluation."
+          "scope": "Two real overlapping workers test, patch conflict test and clean-base evaluation.",
+          "dependencies": [
+            "W1-05",
+            "W2-01",
+            "W2-04",
+            "W2-05"
+          ]
         }
       ]
     },
@@ -301,22 +385,38 @@
         {
           "id": "W3-01",
           "owner": "M1-004",
-          "scope": "Cloud remote browser and permissioned optional personal-PC connector."
+          "scope": "Cloud remote browser and permissioned optional personal-PC connector.",
+          "dependencies": [
+            "W2-01",
+            "W2-05"
+          ]
         },
         {
           "id": "W3-02",
           "owner": "M1-005",
-          "scope": "Remote VS Code-compatible workspace UI and remote terminal."
+          "scope": "Remote VS Code-compatible workspace UI and remote terminal.",
+          "dependencies": [
+            "W2-05",
+            "W3-01"
+          ]
         },
         {
           "id": "W3-03",
           "owner": "M1-000",
-          "scope": "Typed integration registry, tool permissions, workflow and MCP gateway."
+          "scope": "Typed integration registry, tool permissions, workflow and MCP gateway.",
+          "dependencies": [
+            "W1-01",
+            "W2-01"
+          ]
         },
         {
           "id": "W3-04",
           "owner": "M1-008",
-          "scope": "Tool scope, prompt-injection, secret-redaction and sandbox escape tests."
+          "scope": "Tool scope, prompt-injection, secret-redaction and sandbox escape tests.",
+          "dependencies": [
+            "W3-01",
+            "W3-03"
+          ]
         }
       ]
     },
@@ -328,22 +428,36 @@
         {
           "id": "W4-01",
           "owner": "M1-007",
-          "scope": "Provider registry, inference queue, batching, fairness, backpressure and model routing."
+          "scope": "Provider registry, inference queue, batching, fairness, backpressure and model routing.",
+          "dependencies": [
+            "W2-01",
+            "W3-03"
+          ]
         },
         {
           "id": "W4-02",
           "owner": "M1-007",
-          "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller."
+          "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller.",
+          "dependencies": [
+            "W4-01"
+          ]
         },
         {
           "id": "W4-03",
           "owner": "M1-007",
-          "scope": "Inkling 2 Mini compatibility and supported engine sweep."
+          "scope": "Inkling 2 Mini compatibility and supported engine sweep.",
+          "dependencies": [
+            "W4-02"
+          ]
         },
         {
           "id": "W4-04",
           "owner": "M1-008",
-          "scope": "One-hour throughput, quality, cost and accepted coding goodput evaluation."
+          "scope": "One-hour throughput, quality, cost and accepted coding goodput evaluation.",
+          "dependencies": [
+            "W2-06",
+            "W4-03"
+          ]
         }
       ]
     },
@@ -355,17 +469,29 @@
         {
           "id": "W5-01",
           "owner": "M1-004",
-          "scope": "Explicit tab/window/screen/microphone recording and visible controls."
+          "scope": "Explicit tab/window/screen/microphone recording and visible controls.",
+          "dependencies": [
+            "W2-05",
+            "W3-01"
+          ]
         },
         {
           "id": "W5-02",
           "owner": "M1-001",
-          "scope": "Chunked upload, ASR/video transcript indexing, original language and English derivatives."
+          "scope": "Chunked upload, ASR/video transcript indexing, original language and English derivatives.",
+          "dependencies": [
+            "W1-02",
+            "W5-01"
+          ]
         },
         {
           "id": "W5-03",
           "owner": "M1-003",
-          "scope": "Searchable media/timecode retrieval and source-linked vocabulary."
+          "scope": "Searchable media/timecode retrieval and source-linked vocabulary.",
+          "dependencies": [
+            "W2-03",
+            "W5-02"
+          ]
         }
       ]
     },
@@ -377,17 +503,30 @@
         {
           "id": "W6-01",
           "owner": "M1-006",
-          "scope": "Studious read-only Web3/flashloan research, evidence and simulation integration."
+          "scope": "Studious read-only Web3/flashloan research, evidence and simulation integration.",
+          "dependencies": [
+            "W2-04",
+            "W3-03"
+          ]
         },
         {
           "id": "W6-02",
           "owner": "M1-003",
-          "scope": "Function performance graph and priority portfolio retrieval."
+          "scope": "Function performance graph and priority portfolio retrieval.",
+          "dependencies": [
+            "W2-03",
+            "W2-04"
+          ]
         },
         {
           "id": "W6-03",
           "owner": "M1-008",
-          "scope": "Offline improvement evaluation, rollback and promotion qualification."
+          "scope": "Offline improvement evaluation, rollback and promotion qualification.",
+          "dependencies": [
+            "W2-06",
+            "W6-01",
+            "W6-02"
+          ]
         }
       ]
     }
