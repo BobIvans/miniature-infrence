@@ -95,3 +95,11 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - New tasks: W2-20 platform self-optimization; W3-09 Telegram private-channel mirror; W5-04 format registry/quarantine; W6-17 independent residential-egress marketplace safety gate.
 - W3-07 now uses shared adaptive host+API-route quotas rather than one fixed request per domain. CAPTCHA is a same-session human checkpoint, and a refusal cannot trigger exit rotation.
 - W6-15 is constrained to verified customer-authorized QA destinations, not general proxy resale or bypass access.
+
+
+## Open-source agent workbench and harness candidates
+
+- [OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md](OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md) — evaluate BB (web/desktop/CLI/HTTP API agentic IDE, MIT) and David Ondrej's Cloudroom Core (self-hosted Rust CLI harness runtime, Apache-2.0) as optional adapters.
+- **W3-10** compares BB, Cloudroom Core, BB+Cloudroom and Miniature-native Monaco/process/ACP against the same CPU-only synthetic tasks. It tests session mapping, security, STOP, persistence, cost, resource use and accepted coding goodput.
+- Miniature keeps Mission DAG, TaskSpec, leases/fencing, permissions, budgets, source memory, STOP, evaluator and integration writer. No BB/Cloudroom adoption before a hash-pinned independent DecisionReceipt.
+- Never expose BB unauthenticated remote dev API or Cloudroom Core through public Funnel/open ports.
