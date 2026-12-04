@@ -484,6 +484,27 @@ def validate_manifest() -> tuple[int, int, int]:
     require("W2-09" in task_by_id["W4-01"].get("dependencies", [])
             and "W2-09" in task_by_id["W4-04"].get("dependencies", []),
             "inference admission and goodput qualification must depend on bounded agent loops")
+    candidate_audit_task = task_by_id.get("W4-05")
+    require(candidate_audit_task is not None
+            and candidate_audit_task.get("owner") == "M1-007",
+            "W4-05 no-spend Inkling candidate source audit is required and must be owned by M1-007")
+    require(bool(candidate_audit_task.get("paths"))
+            and bool(candidate_audit_task.get("acceptance"))
+            and candidate_audit_task.get("budget_profile") == "NO_SPEND_METADATA_ONLY",
+            "W4-05 must have owned paths, acceptance and a strict no-spend metadata-only budget")
+    require(bool(candidate_audit_task.get("required_artifacts"))
+            and bool(candidate_audit_task.get("interfaces"))
+            and bool(candidate_audit_task.get("non_goals")),
+            "W4-05 must declare audit receipts, interfaces and non-goals")
+    require("W4-05" in task_by_id["W4-02"].get("dependencies", [])
+            and "W4-05" in task_by_id["W4-03"].get("dependencies", [])
+            and "W4-05" in task_by_id["W4-04"].get("dependencies", []),
+            "no-spend candidate source audit must gate hardware launch, model qualification and benchmark")
+    require(any("do not download 29gb" in item.lower()
+                or "must not download checkpoint weights" in item.lower()
+                for item in candidate_audit_task.get("acceptance", [])),
+            "W4-05 must prohibit model weight downloads during no-spend audit")
+
     w4_03_text = "\\n".join(task_by_id["W4-03"].get("acceptance", [])).lower()
     require("stock upstream vllm rocm remains blocked" in w4_03_text,
             "stock Inkling 2 Mini ROCm lane must remain explicitly blocked")
@@ -491,6 +512,14 @@ def validate_manifest() -> tuple[int, int, int]:
     require(experimental_candidate.get("status")
             == "EXPERIMENTAL_CANDIDATE_PENDING_FULL_PIN_AND_REPRODUCTION",
             "Seekr MI300X candidate must remain experimental until fully pinned and reproduced")
+    require(experimental_candidate.get("published_runtime_commit_prefix") == "391877c0f3",
+            "Seekr candidate must pin the currently published short commit as an unresolved source identity")
+    require("full source/model pins" in w4_03_text
+            and "independent reproduction" in w4_03_text,
+            "W4-03 must require complete source/model pins and independent reproduction")
+    require(any("third-party-claim" in item.lower() or "third_party_claim" in item.lower()
+                for item in task_by_id["W4-03"].get("acceptance", [])),
+            "published Seekr throughput figures must remain third-party claims")
     require(experimental_candidate.get("full_runtime_commit_required") is True
             and experimental_candidate.get("full_model_revision_and_all_file_sha256_required") is True
             and experimental_candidate.get("independent_reproduction_required") is True
