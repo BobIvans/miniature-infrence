@@ -1,0 +1,221 @@
+{
+  "schema_version": "agent-wave.v1",
+  "mission_id": "CLOUD-COMMAND-CENTER-2026-12-04",
+  "state": "PLANNED_NOT_DISPATCHED",
+  "language": {
+    "canonical_working_language": "en",
+    "preserve_original_source_language": true,
+    "require_english_normalized_derivatives": true
+  },
+  "repositories": {
+    "execution_control_plane": {
+      "full_name": "BobIvans/miniature-infrence",
+      "base_branch": "main",
+      "base_sha": "e8154a68b78229403dda95ef01f59974fa67220e"
+    },
+    "repo_intel_and_web3": {
+      "full_name": "BobIvans/studious-pancake",
+      "base_branch": "main",
+      "base_sha": "0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54"
+    }
+  },
+  "coordinator": {
+    "role_id": "M1-000",
+    "responsibility": "Freeze contracts, refresh repository state, assign exclusive ownership, integrate accepted patches and keep the shared mission state canonical.",
+    "may_not": [
+      "claim unlaunched agents are running",
+      "merge without required checks and human authorization",
+      "enable spend, sign, send, borrow or deploy authority"
+    ]
+  },
+  "launch_policy": {
+    "initial_workstream_target": 8,
+    "initial_real_concurrent_worker_qualification": 2,
+    "expand_only_after_evidence": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "require_separate_workspace_per_coding_worker": true,
+    "require_exclusive_file_ownership": true,
+    "require_context_capsule_per_task": true,
+    "require_budget_and_timeout_per_task": true,
+    "require_independent_evaluation": true,
+    "live_execution_authority": "NONE",
+    "wallet_signing": false,
+    "transaction_sending": false,
+    "auto_merge": false,
+    "production_deploy": false
+  },
+  "waves": [
+    {
+      "wave_id": "W0-BASELINE",
+      "mode": "READ_ONLY",
+      "state": "PLANNED",
+      "purpose": "Refresh exact main SHAs, open PR graph, current code owners, tests, cloud providers and security boundaries; freeze interface contracts.",
+      "workstreams": [
+        {
+          "task_id": "W0-01",
+          "role": "Miniature repository cartographer",
+          "scope": "Current main, inference factory, scheduler, task graph, worker and evaluator paths."
+        },
+        {
+          "task_id": "W0-02",
+          "role": "Studious repository cartographer",
+          "scope": "RepoIntel, context capsule, MCP, function index and Web3 read-only tool ownership."
+        },
+        {
+          "task_id": "W0-03",
+          "role": "PR ancestry auditor",
+          "scope": "Open/merged PR graph, changed paths, stacked dependencies and exact CI."
+        },
+        {
+          "task_id": "W0-04",
+          "role": "Cloud architecture researcher",
+          "scope": "Hosted runtime, auth, object store, database, remote sandbox and browser IDE options."
+        },
+        {
+          "task_id": "W0-05",
+          "role": "Media and history auditor",
+          "scope": "Available authorized exports, audio/video capture, transcript pipeline and import completeness gaps."
+        },
+        {
+          "task_id": "W0-06",
+          "role": "Security and permissions reviewer",
+          "scope": "Tenant isolation, tool permissions, capture consent, secrets, shell isolation and approval gates."
+        }
+      ],
+      "acceptance": [
+        "Every proposed task has a canonical owner and exact base SHA.",
+        "Open PRs are not treated as merged implementation.",
+        "Shared schemas and path ownership are frozen before W1 coding.",
+        "Unknown integrations and unqualified resources remain explicitly UNKNOWN or BLOCKED."
+      ]
+    },
+    {
+      "wave_id": "W1-CLOUD-SHELL",
+      "mode": "PARALLEL_IMPLEMENTATION_AFTER_W0",
+      "state": "PLANNED",
+      "workstreams": [
+        {
+          "task_id": "W1-01",
+          "role": "Cloud Foundation Engineer",
+          "scope": "Tenant/auth boundary, cloud metadata contracts, private object-storage adapter, secret references and hosted application deployment contract.",
+          "ownership_area": "cloud_foundation",
+          "dependencies": [
+            "W0-01",
+            "W0-04",
+            "W0-06"
+          ],
+          "acceptance": "Authenticated hosted health check; tenant-isolation tests; upload manifest and object digest receipt."
+        },
+        {
+          "task_id": "W1-02",
+          "role": "Agent Supervisor Engineer",
+          "scope": "Remote worker registration, leases, heartbeats, budgets, stop/cancel and real run-state events.",
+          "ownership_area": "agent_supervisor",
+          "dependencies": [
+            "W0-01",
+            "W0-03",
+            "W0-06"
+          ],
+          "acceptance": "Two isolated workers can claim separate tasks, heartbeat, stop and return durable receipts."
+        },
+        {
+          "task_id": "W1-03",
+          "role": "Workspace and Web IDE Engineer",
+          "scope": "Remote disposable workspace, shell policy, workspace identity and hosted VS Code-compatible editor integration.",
+          "ownership_area": "remote_workspace_ide",
+          "dependencies": [
+            "W0-01",
+            "W0-04",
+            "W0-06"
+          ],
+          "acceptance": "Two remote workspaces are isolated; UI connects to the correct workspace; no local runtime is required."
+        },
+        {
+          "task_id": "W1-04",
+          "role": "Context and Memory Engineer",
+          "scope": "C0-C3 context capsules, provenance references, English normalized derivatives, progressive retrieval, handoff and reconciliation.",
+          "ownership_area": "context_memory",
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-05"
+          ],
+          "acceptance": "Capsule verification rejects wrong source SHA; next agent can retrieve original evidence from a compact capsule."
+        },
+        {
+          "task_id": "W1-05",
+          "role": "Integration and Workflow Engineer",
+          "scope": "Versioned function registry, schemas, auth scopes, MCP-compatible gateway, deterministic workflows and audit.",
+          "ownership_area": "integration_registry",
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-06"
+          ],
+          "acceptance": "A test agent invokes one allowlisted tool; policy denies an unregistered or unauthorized tool."
+        },
+        {
+          "task_id": "W1-06",
+          "role": "Media Intelligence Engineer",
+          "scope": "Explicit selected-tab/window/microphone capture, chunk uploads, transcript extraction, timestamps and provenance receipts.",
+          "ownership_area": "media_intelligence",
+          "dependencies": [
+            "W0-04",
+            "W0-05",
+            "W0-06",
+            "W1-01"
+          ],
+          "acceptance": "A user-authorized media session produces a private source object, transcript and integrity receipt; stop/revoke works."
+        },
+        {
+          "task_id": "W1-07",
+          "role": "Control Center UI Engineer",
+          "scope": "Dark default theme, configurable accent colors, live agent graph, inspectors, remote IDE, inference panel and intelligence library.",
+          "ownership_area": "control_center_ui",
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-03",
+            "W1-04",
+            "W1-05"
+          ],
+          "acceptance": "Every UI state is backed by API/event data; theme persists per user; no simulated worker state."
+        },
+        {
+          "task_id": "W1-08",
+          "role": "Independent QA and Security Engineer",
+          "scope": "Cross-module contracts, threat review, integration tests, evidence receipts, failure injection and acceptance checks.",
+          "ownership_area": "independent_qa_security",
+          "dependencies": [
+            "W0-06"
+          ],
+          "acceptance": "Independent evaluator qualifies the two-worker vertical slice and reports all residual blockers."
+        }
+      ]
+    }
+  ],
+  "integration_order": [
+    "Complete W0 read-only audit and freeze cross-module contracts.",
+    "Allow W1 independent workstreams only after exclusive ownership areas are confirmed against actual repository paths.",
+    "Integrate Cloud Foundation and Agent Supervisor contracts first.",
+    "Qualify two real isolated cloud workers and durable event receipts.",
+    "Connect Context Bridge and Integration Registry.",
+    "Connect remote workspace and browser IDE.",
+    "Connect media/session intelligence.",
+    "Expose real service state through the Control Center UI.",
+    "Run independent end-to-end evaluation.",
+    "Expand concurrency only from measured throughput, provider quotas and budget."
+  ],
+  "source_memory_policy": {
+    "source_of_truth": "Private cloud object storage plus canonical metadata and event ledger; Git stores only sanitized engineering requirements and manifests.",
+    "raw_chat_and_media_in_public_git": false,
+    "preserve_original_language": true,
+    "english_normalized_derivative": true,
+    "import_completeness_receipt_required": true,
+    "one_click_context_reassessment_gate": "Only after the next source export is imported and completeness is reconciled."
+  }
+}
