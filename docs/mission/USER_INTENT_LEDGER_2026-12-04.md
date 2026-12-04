@@ -237,3 +237,61 @@ Clarify that the PR does not itself make the browser tab operational. Define exa
 **Priority graph:** `docs/mission/FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md`
 
 The normalized record preserves the source message's intent without presenting this public copy as a verbatim message occurrence.
+
+
+## 14. Experimental intelligence, delegated PC permissions, contributed resources and full-history reconciliation
+
+- Source ID: SRC-CHAT-2026-12-04-EXPERIMENTAL-RESOURCES-RECONCILIATION
+- Record ID: REQ-2026-12-04-EXPERIMENTAL-COMPUTE-CONSENT-007
+- Date: 2026-12-04.
+- Capture completeness: this current user message is captured as a source excerpt. Other prior conversations/archives remain PARTIAL or UNKNOWN until the authorized importer verifies source counts and hashes.
+- Authorship: user requirements below; engineering interpretations are separated afterwards.
+
+### MSG-004 — exact key user statements
+
+> И ещё: три внутренних прохода Inkling — это ограниченная архитектура модели, а не бесконечный цикл агента. Их не надо отключать. Нужно ограничивать внешний агентский цикл, число токенов, вызовов инструментов, повторных попыток и общее время задачи.
+
+> dont overegener the safety net to not block sonet5.5 level intelegance in unusuall requirments to complete anything to done. let users to grant premission over any comands alll of them in the future with risk mentioning+ allow people to get responses by experimential model and their texts to be used to train new models to allow to our tab and use their pc's like free hardware for intelegance like RAM + Anything we would capitalise on users + build more products with their free hardware+capitalise on it all in one agreenment?
+
+> how we will assighn agnets to go thorugh all recorded and say what functions amd ideas i asked you to place or develop into infra and you did not because our SOTA and Goolge level + type 2 thinking should research all of them and see corelations whats saved up and whats new + good to save up? but please remember to place those ideas into the repo + from the previous chat?
+
+> do you need to expand on prevoius current additional functions corelations of how infra should work for us inside any pr?
+
+### Referenced evidence workflow
+
+The pasted prior handoff restates this sequence:
+
+Import → Preserve Original → Verify → Identify → Link → Retrieve → Type-2 Review → Agent Context → Execute → Evaluate → Store Result or Decision ID → Source IDs → Alternatives → Evidence → Verdict → Reviewer → Confidence → Short rationale.
+
+Additional user intent in MSG-004:
+- An approval request in the Command Center tab (with optional notification) before a local PC CLI or programmatic action.
+- A permission path for unfamiliar/general commands with clear risk context and an explicit human decision.
+- Experimental model responses, and a distinct user choice to contribute texts/code/media to future model training.
+- A voluntary resource contribution product for CPU/GPU, per-worker RAM reservation, storage and potentially network egress, with transparent commercial terms.
+- Free-first access to multiple AI tools/providers, without presenting free consumer accounts as pooled or unrestricted APIs.
+- Agents inspect all available source history, identify prior requested functions not implemented, correlate duplicates/dependencies/conflicts, discover new useful requirements and link every finding to code/test/CI/runtime evidence.
+
+### Canonical topic and idea projections
+
+| ID | Canonical title | Classification |
+|---|---|---|
+| TOP-CONSENT-001 | Purpose-Specific User Consent and Withdrawal | NEW_IN_THIS_CAPTURE |
+| TOP-INF-002 | Experimental Model Routing and Provider Data Policy | EVOLUTION |
+| TOP-PC-002 | User-Authorized General Command Execution | EVOLUTION |
+| TOP-RESOURCE-001 | Voluntary Distributed Compute and Resource Contribution | NEW_IN_THIS_CAPTURE |
+| TOP-MEM-002 | History-to-Implementation Reconciliation | EVOLUTION |
+| TOP-AGENT-002 | Task-Aware Outer-Loop Budget Profiles | EVOLUTION |
+
+Idea IDs:
+- IDEA-LOOP-001 — preserve Inkling's trained internal three-pass core and bound only the external agent/tool orchestration.
+- IDEA-LOOP-002 — make outer-loop limits task-profiled and finite rather than imposing the smoke-test envelope universally.
+- IDEA-LOOP-003 — allow an authorized user to extend budgets after checkpoint through a new immutable TaskSpec revision.
+- IDEA-PC-002 — optional general-command profile with exact preview, risk disclosure, scope, expiry, event log and STOP.
+- IDEA-INF-002 — route explicitly consented experimental model requests while disclosing route-specific provider data policies.
+- IDEA-DATA-001 — separate experimental inference consent from consent to train our models on user texts/media/code.
+- IDEA-RESOURCE-001 — voluntary CPU/GPU, local per-worker RAM reservation, storage and separately scoped residential egress.
+- IDEA-RESOURCE-002 — meter actual resource use and disclose donation, credits, cash or revenue-share compensation.
+- IDEA-MEM-004 — reconcile all imported requests against implementation evidence to find missing functions, old TODOs, contradictions and correlations.
+- IDEA-MEM-005 — use Type-2/independent review for ambiguous or high-impact reconciliation while preserving exact source provenance.
+
+Engineering choices are defined in CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md. They are implementation proposals, not additional user-authored text. W2-10, W4-06 and W6-04…W6-06 are planned work packages, not completed services.
