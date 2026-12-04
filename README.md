@@ -48,9 +48,11 @@ Therefore:
 
 ### Inkling 2 Mini compatibility note
 
-Inkling 2 Mini is now tracked as an explicit model candidate in mission W4-03. The official model card describes a roughly 20GB, 26.4B-parameter mixed NVFP4/MXFP8 checkpoint with a fixed three-pass looped core. The published vLLM ROCm support note currently excludes the Mini architecture, and SGLang's published Mini hardware matrix lists MI350X/MI355X but not MI300X. Therefore the exact `Inkling-2-Mini + MI300X/gfx942 + ROCm` profile is **BLOCKED_PLATFORM_COMPATIBILITY** unless a new pinned runtime qualification proves it.
+The upstream Inkling 2 Mini checkpoint is about 20GB, 26.4B parameters and has a fixed three-pass looped core. Stock upstream ROCm serving remains **BLOCKED_PLATFORM_COMPATIBILITY** for the exact Mini/MI300X lane in the current vLLM support note.
 
-The $100 MI300X credit campaign remains one physical MI300X. A separately named compatible platform-control model may qualify the card/runtime path after explicit owner approval, but it does not count as an Inkling 2 Mini result. No cloud instance or model download starts before exact compatibility and spend approval. See [the launch gate](docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md).
+A separate third-party candidate, `seekr-org/Inkling-2-Mini-FP8-ROCm`, reports a 29GB row-scaled E4M3FNUZ conversion and a custom ROCm vLLM build on one MI300X. Its published model card reports 122.2 end-to-end output tokens/s at concurrency 8; these are author-reported results, not our measurements. The fork's source repository/full commit and all immutable model file hashes are not yet pinned. Mission task W4-05 performs a no-spend provenance audit before model download or GPU launch; until it passes independent reproduction, the candidate remains **EXPERIMENTAL** and the default compatibility resolver remains blocked.
+
+At 122.2 end-to-end output tokens/s, the reported rate is about 439,920 tokens/hour; the 30M/hour target requires about 8,333 output tokens/s, roughly 68 times higher. It is not currently qualified. See [the launch gate and benchmark sequence](docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md).
 
 ## Agent-scale architecture
 
