@@ -305,6 +305,20 @@
             "W0-01",
             "W0-06"
           ]
+        },
+        {
+          "id": "W1-07",
+          "owner": "M1-001",
+          "scope": "Deliver the read-only Agent Floor projector over canonical EventStore rows and compile bounded previous-iteration handoffs from source, artifact, decision and checkpoint references. Do not create a second ledger or infer live workers from branch/dispatch-only evidence.",
+          "paths": [
+            "src/inference_factory/observation",
+            "tests/observation"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-05",
+            "W0-06"
+          ]
         }
       ]
     },
@@ -361,7 +375,8 @@
           "scope": "Agent card live events, clickable inspector, terminal/browser preview, diff and test panel.",
           "dependencies": [
             "W1-04",
-            "W2-01"
+            "W2-01",
+            "W1-07"
           ]
         },
         {
@@ -597,7 +612,11 @@
       "stop_and_recovery",
       "live_task_reservations",
       "mission_event_history",
-      "snapshot_recovery"
+      "snapshot_recovery",
+      "agent_floor_projection",
+      "iteration_handoff",
+      "truthful_agent_liveness",
+      "snapshot_cursor_replay"
     ],
     "first_parallel_qualification": [
       "two_real_workers_overlap",
@@ -615,7 +634,10 @@
       "concurrent_budget_no_overcommit",
       "process_tree_stop_qualified",
       "event_projection_atomicity",
-      "checkpoint_recovery_after_restart"
+      "checkpoint_recovery_after_restart",
+      "false_live_state_zero",
+      "handoff_provenance_preserved",
+      "replay_cursor_no_event_loss"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
