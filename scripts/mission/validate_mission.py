@@ -893,8 +893,9 @@ def validate_manifest() -> tuple[int, int, int]:
             and execution_model.get("global_stage_barriers") is False
             and execution_model.get("gpu_baseline_waits_for_two_worker_swarm") is False
             and execution_model.get("agent_coding_track_waits_for_gpu_baseline") is False
-            and execution_model.get("no_second_llm_required") is True,
-            "execution model must use parallel local gates and keep GPU baseline/swarm independent")
+            and execution_model.get("no_second_llm_required") is True
+            and "NOT_GLOBAL_SERIAL_PHASES" in execution_model.get("wave_semantics", ""),
+            "execution model must use parallel local gates; W0-W6 are not global serial phases")
     workstreams = manifest["parallel_workstreams"]
     workstream_ids = unique_ids(workstreams, "id", "parallel workstreams")
     required_workstreams = {
