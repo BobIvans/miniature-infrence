@@ -58,7 +58,7 @@ The first benchmark needs only the following local gates, not the finished Tab o
 
 - Exact source repository and full runtime commit; immutable model revision; all file/LFS hashes; license; conversion and build provenance.
 - Exact physical SKU/GPU UUID/architecture, driver, runtime, compiler, framework, kernel set and container digest.
-- A compatible model/backend verdict and a deterministic correctness/smoke test plan.
+- A pinned backend verdict. For the first short measurement, an explicitly labelled `EXPERIMENTAL_RUN_AUTHORIZED_PENDING_REPRODUCTION` verdict is sufficient after source/model hashes and basic compatibility checks pass; do not require production promotion or a one-hour sustained run before obtaining the first load/correctness/throughput receipt.
 - Canonical event/run identity plus an external durable artifact destination independent of the GPU VM.
 - A working serving-process supervisor and verified process-tree STOP.
 - A preflight showing provider SKU, price/credit rate, maximum approved spend, time limit, storage/network charges and the provider-side **destroy** operation.
@@ -72,13 +72,13 @@ Run the following as a single immutable experiment series:
 
 1. Preflight without allocating the GPU; validate hashes, container and compatibility.
 2. Launch one pinned candidate with one serving engine/replica. Verify that the runtime loaded the expected checkpoint and did not fall back to CPU or another model.
-3. Run a short cold-start/model-load smoke. Persist logs, hardware telemetry, memory and correctness evidence.
+3. Run a short cold-start/model-load smoke. Persist logs, hardware telemetry, memory and correctness evidence. This first experiment is an independent reproduction attempt, not a promotion to production; a failed/partial result remains an experimental or blocked receipt.
 4. Warm up and establish concurrency-1 baseline on fixed prompt/context/output fixtures.
 5. Run controlled concurrency points 2, 4 and 8 where supported. Report aggregate decode and end-to-end throughput **and** per-request latency; do not report a shared decode window as end-to-end output speed.
 6. Run a separately labelled sustained test only after the smoke and short sweep pass. Record warm/cold start separately.
 7. Flush events, logs, config, metrics, stdout/stderr and artifacts to external durable storage; verify SHA-256, byte length and ACL; persist a terminal run receipt.
 8. Stop and reap the serving process, then destroy the cloud instance and verify provider-side destruction and billing/credit state. Power-off alone does not satisfy teardown.
-9. Only after teardown and evidence verification, compare the result and decide the next experiment.
+9. Only after teardown and evidence verification, compare the result and decide the next experiment. Full sustained stress, expanded correctness and workload-quality checks are later promotion gates, not prerequisites for the first bounded throughput result.
 
 Use a short bounded run first. A longer one-hour test is a follow-on measurement, not a prerequisite to discovering whether the model loads and produces correct tokens.
 
