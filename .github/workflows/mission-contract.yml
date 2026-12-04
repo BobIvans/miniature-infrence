@@ -1,0 +1,44 @@
+name: mission-contract
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/mission/**"
+      - "scripts/mission/**"
+      - ".github/workflows/mission-contract.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/mission/**"
+      - "scripts/mission/**"
+      - ".github/workflows/mission-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mission-contract-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate mission manifest and entrypoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check patch whitespace
+        run: git diff --check
+
+      - name: Validate mission JSON, ownership and local links
+        run: python3 scripts/mission/validate_mission.py
