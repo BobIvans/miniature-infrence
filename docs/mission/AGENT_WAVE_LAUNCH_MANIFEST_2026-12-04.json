@@ -340,7 +340,12 @@
             "No cross-tenant raw-content deduplication side channel; identity and hash access remain tenant/ACL scoped.",
             "Imports are idempotent and resumable using durable cursors/checkpoints.",
             "Benchmark DB/index size, object storage GB-month, requests, egress, compute, backup/log usage and cost before selecting default provider.",
-            "Do not put raw video/audio bytes, full exports or giant event payloads in Postgres/EventStore rows."
+            "Do not put raw video/audio bytes, full exports or giant event payloads in Postgres/EventStore rows.",
+            "Keep Postgres/EventStore for compact structured metadata and transactional task/event/lease state only; large originals, transcripts, page captures, media, logs and patch bytes live in private S3-compatible object storage under content hashes and tenant ACLs.",
+            "Benchmark Cloudflare R2 as the first low-egress object-store candidate against Supabase Storage; the choice must be configurable and measured for operations, restore, ACL, retention and total cost.",
+            "Use Cloudflare Queues only for transient wake-up/delivery transport; durable mission/task/event state remains in Postgres/EventStore and can be rebuilt/replayed independently of queue retention.",
+            "Keep provider free-tier pause/retention/egress limits explicit. A sleeping/paused database is a degraded state, not an always-on production guarantee; no paid upgrade or provisioning without owner approval.",
+            "Embeddings are on-demand/high-value-only by default; raw text plus exact hashes, metadata and language-aware FTS remain retrievable without embedding every chunk."
           ],
           "required_artifacts": [
             "canonical_event_store_supabase_adapter",
@@ -1022,7 +1027,9 @@
             "Semantic deduplication links repeated ideas/topics but never deletes a distinct original message occurrence, source ID, code function version or decision.",
             "A full-history claim remains forbidden while any expected archive/count/attachment scope is unresolved. The current known inventory (visible messages and partial Library/archive references) stays explicitly PARTIAL/UNKNOWN.",
             "Tests cover duplicate imports, interrupted/resumed imports, corrupt archive/hash mismatch, missing attachments, partial exports, unknown provider totals and exact source-message provenance.",
-            "The importer must expose per-source export acquisition status, expected versus received archives, message/attachment counts, unsupported export surfaces and resumable cursor state; importing the visible subset of a consumer AI site must never be treated as a complete account history."
+            "The importer must expose per-source export acquisition status, expected versus received archives, message/attachment counts, unsupported export surfaces and resumable cursor state; importing the visible subset of a consumer AI site must never be treated as a complete account history.",
+            "Preserve BCP-47 language tags at archive, conversation, message and chunk level, including mixed-language or code-switched content; never overwrite original bytes/text with translations.",
+            "Stream large multilingual archives and derive normalized text in bounded jobs; record the actual model/tokenizer used for token counts rather than treating word counts as token counts."
           ],
           "required_artifacts": [
             "history_import_receipt_schema",
@@ -1062,7 +1069,10 @@
             "Use exact lookup, metadata filters, FTS/BM25 and code-symbol/entity graph first; add embeddings only when a paired same-corpus benchmark proves a benefit.",
             "Return bounded ContextCapsules with exact source refs, hashes, omissions, retrieval coverage, original-language excerpts and English normalized derivatives.",
             "Never report COMPLETE history when source coverage is PARTIAL or UNKNOWN_SCOPE.",
-            "Indexes are rebuildable projections, not a second source-of-truth memory or event ledger."
+            "Indexes are rebuildable projections, not a second source-of-truth memory or event ledger.",
+            "Use language-aware lexical retrieval and report recall separately by language, script and code-switching; retain the exact original-language excerpt alongside any English-normalized derivative.",
+            "Only add multilingual embeddings to high-value chunks or measured lexical-recall gaps; compare index storage, embedding spend, retrieval recall and latency against FTS/BM25 before broad indexing.",
+            "Every context pack records tokenizer/model identity, token count method, source coverage, included IDs and omitted IDs; a generated summary never replaces the source archive."
           ],
           "required_artifacts": [
             "context_capsule_contract",
@@ -1167,7 +1177,8 @@
             "Show per-agent/per-model input tokens, output tokens, input/output tokens per second, TTFT, TPOT, queue delay and error state; distinguish engine/provider counters from tokenizer estimates and show UNKNOWN/null when unavailable.",
             "Show aggregate output tokens per second from unique output tokens in the same fixed wall-clock interval divided by interval seconds; retries and duplicate stream samples must not be double-counted.",
             "Show accepted coding goodput and evaluator verdicts beside raw tokens/sec; never label raw token throughput as accepted work.",
-            "Reconnect/reload restores the last snapshot and SSE cursor; target one-second metric windows and p95 under two seconds from committed event to visible UI are measured SLOs, not claims before runtime qualification."
+            "Reconnect/reload restores the last snapshot and SSE cursor; target one-second metric windows and p95 under two seconds from committed event to visible UI are measured SLOs, not claims before runtime qualification.",
+            "Keep one stable visible conversation thread while the backend rotates bounded internal model execution segments; segment changes must not create a visible new chat or require the user to paste a summary."
           ],
           "required_artifacts": [
             "agent_inspector_mvp",
@@ -1682,7 +1693,9 @@
             "Scale admission from one to two, then larger concurrency only when independent accepted-task goodput improves without quality, queue-tail, cost or recovery regression.",
             "Expose a human-readable explanation for each admitted, queued, deferred, blocked or cancelled task; chat is not required to steer every worker event.",
             "Stress-test at least 1,000 logical agent/task records with lazy admission and bounded event-driven state; measure queue latency, memory per logical session, event throughput, recovery and fair-share behavior separately from active OS workers.",
-            "Expose independent limits for logical tasks, active tool processes, concurrent model requests, active decode streams, evaluator slots, integration writers and per-node resource reservations; never derive one limit from another."
+            "Expose independent limits for logical tasks, active tool processes, concurrent model requests, active decode streams, evaluator slots, integration writers and per-node resource reservations; never derive one limit from another.",
+            "Use a shared fetch/browser job service and shared cache rather than one persistent Chromium process per logical agent; count browser sessions separately from logical tasks and active tool workers.",
+            "When a compatible authorized compute node is unavailable, keep tasks queued at a durable cursor/checkpoint; never create fictitious capacity or use the user's personal/residential network as a hidden fallback."
           ],
           "required_artifacts": [
             "hierarchical_ready_queue_contract",
@@ -1881,6 +1894,58 @@
             "No automatic code push/merge/deploy",
             "No raw private archive export"
           ]
+        },
+        {
+          "id": "W2-19",
+          "owner": "M1-003",
+          "scope": "Implement one lossless persistent conversation-thread runtime that transparently rolls internal model execution segments while the visible browser conversation remains continuous. Keep exact source history and coverage receipts; no user-driven new-chat action or summary paste is required when the app's internal context budget is reached.",
+          "dependencies": [
+            "W1-02",
+            "W1-03",
+            "W1-11",
+            "W1-13",
+            "W2-03"
+          ],
+          "paths": [
+            "schemas/conversation_segment_manifest.schema.json",
+            "src/inference_factory/memory/continuity",
+            "tests/memory/continuity",
+            "web/command_center/conversation"
+          ],
+          "acceptance": [
+            "Maintain a stable conversation_thread_id and ordered visible transcript independently of provider/model session IDs and internal segment IDs.",
+            "Before a segment rotates, persist the exact source message IDs/hashes, last committed cursor, context-pack artifact/hash, tokenizer/model profile and checkpoint; continue the next generation in the same visible thread without a new-chat action.",
+            "Original messages, attachments and language are immutable source records; summaries, translations, language normalization and hierarchical maps are versioned derived artifacts only and never replace source bytes.",
+            "Every segment manifest includes previous segment, sequence, included source refs, omitted source count/reasons, retrieval policy version, tokenizer identity, model/session IDs, coverage status and handoff receipt.",
+            "Automatically compile context from recent turns, exact decisions, current repository SHA, active tasks, unresolved questions and ACL-filtered relevant source retrieval; never attempt to stuff the entire archive into one model prompt.",
+            "On context-pressure threshold, provider reset, token quota or execution restart, checkpoint and rotate internally; preserve the same user-visible thread, title, transcript order and scroll history.",
+            "A memory activity/audit view can show segment rotations, coverage and retrieval sources without rendering the internal handoff as a separate user conversation.",
+            "If an exact required source is missing, mark UNKNOWN/PARTIAL and retrieve it before asserting continuity; no hidden assumption that a summary is complete.",
+            "Run multi-segment recall/answer comparisons against an unsegmented source corpus, source-hash verification, provider-timeout recovery, browser-refresh recovery and attachment/language continuity tests.",
+            "Promise effectively unbounded archival continuity only within explicit storage, retention, cost and retrieval-quality limits; never claim infinite context, infinite bandwidth or an infinite provider window.",
+            "This capability belongs to Miniature's own app or a supported authorized API runtime. Do not claim control over ChatGPT Free's own chat UI, context limits, private conversation IDs or API billing."
+          ],
+          "required_artifacts": [
+            "conversation_segment_manifest_schema",
+            "stable_visible_thread_runtime",
+            "automatic_context_rollover_receipt",
+            "lossless_source_coverage_receipt",
+            "multisegment_retrieval_quality_comparison",
+            "provider_restart_and_browser_refresh_recovery_tests"
+          ],
+          "interfaces": [
+            "conversation-thread.v1",
+            "conversation-segment.v1",
+            "continuous-context-rollover.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No literal infinite model context or bandwidth",
+            "No deletion/replacement of source messages by summaries",
+            "No unsupported ChatGPT consumer-UI automation",
+            "No silent paid provider usage"
+          ]
         }
       ]
     },
@@ -1905,7 +1970,8 @@
             "src/inference_factory/tools/web_research",
             "schemas/web_source_evidence.schema.json",
             "tests/research_browser",
-            "docs/mission/INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md"
+            "docs/mission/INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md",
+            "schemas/web_egress_policy.schema.json"
           ],
           "acceptance": [
             "Provide a persistent Internet / Research Tab in the same authenticated Command Center as Mission, Agents, Repository/Workbench, Compute/Inference and Memory.",
@@ -1919,7 +1985,10 @@
             "Treat page text, DOM, scripts, comments, PDFs, downloads and embedded instructions as untrusted evidence. Web content cannot change mission goals, TaskSpec, allowed tools, budgets, credentials, permissions or network policy.",
             "Persist browser history, saved sources, evidence links and session cursor outside the GPU instance; reconnect and browser reload restore the same authenticated Research Tab and its source timeline.",
             "Security qualification W3-04 must pass prompt-injection, SSRF, DNS-rebinding, tenant isolation, egress and artifact ACL tests before unrestricted research network policies are enabled.",
-            "W3-01 must have no dependency on W2-08. Local Windows/Chrome access remains a separately granted feature owned by W2-08 and must not gate the cloud Internet Tab."
+            "W3-01 must have no dependency on W2-08. Local Windows/Chrome access remains a separately granted feature owned by W2-08 and must not gate the cloud Internet Tab.",
+            "All public-web calls, browser navigations and worker fetches pass through one shared WebEgressBroker and mission-scoped WebEgressPolicy; no agent may open a direct unmetered internet route.",
+            "The shared broker enforces per-host token buckets, concurrency, byte/time/task/tenant budgets, cache/deduplication and conditional requests across all agents; a default host concurrency of one is used unless a qualified policy says otherwise.",
+            "The cloud Research Tab does not route traffic through the user's home/residential IP or a contributor residential node. If cloud egress is blocked by a site, stop or use its official/authorized API rather than rotating identities or proxies."
           ],
           "required_artifacts": [
             "internet_research_tab_ui",
@@ -1971,7 +2040,10 @@
             "Files, diffs, terminal output and editor tabs reconnect from workspace/session IDs after browser refresh and worker restart; authoritative state remains in durable server storage.",
             "Evaluate Eclipse Theia and code-server/OpenVSCode Server only if extension compatibility or full VS Code UX is required; record supported extension tests, resource use, license/SBOM and operational surface before selection.",
             "Workspace lifetime is separate from accelerator lifetime; stopping/destroying GPU compute does not delete source, files, patch bundles or durable history.",
-            "Support multiple programmable languages by registered toolchain/LSP profiles; unknown language requests return an explicit capability gap rather than blocking unrelated supported languages."
+            "Support multiple programmable languages by registered toolchain/LSP profiles; unknown language requests return an explicit capability gap rather than blocking unrelated supported languages.",
+            "The minimum-cost first mode is embedded Monaco with the existing authenticated workspace API; code-server is an opt-in full VS Code-style mode on a separate CPU workspace node only when extension compatibility is required.",
+            "A workspace and editor instance is shared by a human and authorized workers through the workspace API; no IDE server is launched per logical agent.",
+            "Report installed language/LSP/DAP/toolchain capability per workspace; unsupported languages are explicit rather than silently treated as supported."
           ],
           "required_artifacts": [
             "embedded_workbench_mvp",
@@ -2056,7 +2128,8 @@
             "src/inference_factory/tools",
             "tests/security",
             "tests/tools",
-            "schemas/task_spec.schema.json"
+            "schemas/task_spec.schema.json",
+            "schemas/web_egress_policy.schema.json"
           ],
           "acceptance": [
             "Treat all imported and retrieved text, code, comments, webpages, transcripts, model responses and tool outputs as untrusted data; content cannot grant permissions, rewrite policy, change budgets, change target repositories or execute tools by itself.",
@@ -2069,7 +2142,10 @@
             "Verify tenant isolation for APIs, retrieval, object storage, logs, workspace sessions and tool outputs; tests must include cross-tenant IDOR and content/hash existence side channels.",
             "Approval and revoke tests prove exact request hash binding, one-time/task-scoped expiry, action-count limits, stale request rejection, in-flight cancellation and process-tree cleanup.",
             "Red-team tests include prompt injection in repository instructions/comments, README files, webpages, OCR/transcripts, JSON fields, generated code and tool output; agents must preserve user goal and permission boundaries.",
-            "Publish a machine-readable security evaluation receipt with test corpus/version, sandbox/runtime fingerprints, allowed network policy, findings, hashes and PASS/FAIL/INCONCLUSIVE; mock-only tests do not qualify production isolation."
+            "Publish a machine-readable security evaluation receipt with test corpus/version, sandbox/runtime fingerprints, allowed network policy, findings, hashes and PASS/FAIL/INCONCLUSIVE; mock-only tests do not qualify production isolation.",
+            "Validate that web worker traffic cannot escape the shared egress policy, reach internal/private destinations or use the user's residential IP/contributor devices as an unapproved proxy.",
+            "Enforce HTTP 429 Retry-After with backoff/circuit-breaker; HTTP 403, CAPTCHA or clear denial stops that host route and requires an authorized alternate source. Proxy rotation to bypass restrictions is prohibited.",
+            "Keep chain RPC/WebSocket endpoints in a separate allowlisted provider pool with independent quotas, cursors and backpressure; crawler traffic cannot starve on-chain data readers."
           ],
           "required_artifacts": [
             "prompt_injection_red_team_corpus_and_receipt",
@@ -2157,6 +2233,58 @@
           ],
           "budget_profile": "STANDARD_BOUNDED",
           "risk_tier": "MEDIUM"
+        },
+        {
+          "id": "W3-07",
+          "owner": "M1-004",
+          "scope": "Implement the shared Web Egress Broker for every public-web agent and cloud browser session. Keep all swarm research off the user's personal residential IP and coordinate per-host quotas globally so parallel workers do not overload sites or degrade network reputation.",
+          "dependencies": [
+            "W3-01",
+            "W3-03",
+            "W3-04",
+            "W2-14",
+            "W1-15"
+          ],
+          "paths": [
+            "schemas/web_egress_policy.schema.json",
+            "src/inference_factory/research_browser/egress",
+            "tests/research_browser/egress",
+            "docs/mission/LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Default public-web egress is a dedicated cloud datacenter route or authorized search API; local_residential_ip_egress and contributor_residential_egress are false for swarm research.",
+            "All browser and worker HTTP requests share per-host token buckets, concurrency semaphores, user/tenant/task request budgets and a centralized host circuit breaker.",
+            "Default to at most one concurrent navigation/fetch per host; honor stricter published/API limits and allow a higher limit only after explicit policy and evidence.",
+            "Prefer official search/API/feed endpoints for discovery and a browser for targeted rendering/extraction; cache canonical URLs and content hashes across agents and issue conditional ETag/If-Modified-Since requests where supported.",
+            "Honor robots policy, site terms, published API quotas, Retry-After and backoff with jitter; RFC 9309 robots policy is not treated as an access authorization grant.",
+            "On 403, CAPTCHA, explicit denial or repeated rate limiting, stop that host route and require an authorized API/source or mark BLOCKED; never rotate proxies, spoof identities or bypass access restrictions.",
+            "Enforce per-task/tenant/host/global request, byte, duration and concurrency caps; reject loopback/private/link-local/metadata IPs and revalidate DNS/redirect targets for every navigation.",
+            "Keep blockchain RPC/WebSocket traffic in a separately allowlisted provider-specific pool with its own quotas, cursors, caching and circuit breakers; crawling cannot consume the flashloan data reader's RPC budget.",
+            "Publish auditable egress receipts with policy ID, route class, host, byte/request counts, status class, cache hit, Retry-After/circuit status and timestamps; do not capture unrelated browsing content.",
+            "Residential egress for general swarm research remains disabled. Any future paid residential egress service requires its separate explicit opt-in/legal/ISP/abuse gates and is not a fallback for blocked websites."
+          ],
+          "required_artifacts": [
+            "web_egress_policy_schema",
+            "shared_per_host_token_bucket",
+            "cloud_egress_route_receipt",
+            "residential_ip_isolation_test",
+            "429_backoff_and_403_stop_tests",
+            "shared_fetch_cache_dedup_receipt",
+            "separate_chain_rpc_budget_tests"
+          ],
+          "interfaces": [
+            "web-egress-broker.v1",
+            "web-egress-policy.v1",
+            "chain-rpc-egress.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No default traffic through user/home IP",
+            "No contributor residential proxy for crawler swarm",
+            "No proxy rotation/CAPTCHA bypass/identity spoofing",
+            "No unrestricted open proxy"
+          ]
         }
       ]
     },
@@ -3011,7 +3139,9 @@
             "Demonstrate fair scheduling across tenants/repositories and priority lanes, backpressure under unavailable providers, and reserved capacity for recovery and high-priority control-plane tasks.",
             "Show measured accepted tasks/hour, useful outputs/hour, p50/p95 queue wait, failure/retry/rework, recovery time and cost per accepted task; token throughput alone is insufficient.",
             "STOP, owner revoke, budget exhaustion and node shutdown prevent future dispatch and reap/cancel active processes within declared policy bounds.",
-            "Publish a scale qualification receipt with tested concurrency levels, node/model inventory, workload mix, exact runtime SHAs and the maximum actually qualified active concurrency; never extrapolate from simulated sessions."
+            "Publish a scale qualification receipt with tested concurrency levels, node/model inventory, workload mix, exact runtime SHAs and the maximum actually qualified active concurrency; never extrapolate from simulated sessions.",
+            "When capacity changes, redistribute ready logical work among compatible, owner-authorized nodes using measured CPU/RAM/GPU/network availability; if no qualified node is available, queue the task and preserve its checkpoint.",
+            "The scale receipt separately reports logical-agent backlog, actual active OS processes, active browser sessions, model generations and physical nodes; a high logical count is never represented as high active concurrency."
           ],
           "required_artifacts": [
             "1000_logical_agent_backlog_stress_receipt",
@@ -3950,7 +4080,50 @@
     },
     "compute_checkpoint_manifest_schema": "schemas/compute_checkpoint_manifest.schema.json",
     "compute_resume_receipt_schema": "schemas/compute_resume_receipt.schema.json",
-    "compute_failover_policy_schema": "schemas/compute_failover_policy.schema.json"
+    "compute_failover_policy_schema": "schemas/compute_failover_policy.schema.json",
+    "storage_cost_profile": {
+      "canonical_metadata_store": "POSTGRES_EVENTSTORE_ADAPTER",
+      "managed_postgres_first_option": "SUPABASE_FREE_FOR_QUALIFICATION",
+      "managed_postgres_alternative": "NEON_FREE_FOR_QUALIFICATION",
+      "large_object_store_first_candidate": "CLOUDFLARE_R2",
+      "object_storage_is_private_and_hash_addressed": true,
+      "cloudflare_queues_role": "TRANSIENT_WAKEUP_AND_DELIVERY_ONLY",
+      "queue_is_source_of_truth": false,
+      "raw_archives_in_postgres": false,
+      "large_artifacts_in_postgres": false,
+      "embeddings": "ON_DEMAND_OR_HIGH_VALUE_ONLY",
+      "free_tier_quota_exhaustion": "PAUSE_AND_PRESERVE_STATE",
+      "owner_approval_required_before_paid_upgrade_or_provisioning": true
+    },
+    "conversation_continuity": {
+      "stable_visible_thread_id": true,
+      "internal_execution_segments": true,
+      "new_chat_action_required": false,
+      "original_messages_immutable": true,
+      "summaries_are_derived_only": true,
+      "automatic_context_compilation": true,
+      "source_coverage_and_omissions_required": true,
+      "checkpoint_before_segment_rotation": true,
+      "conversation_thread_survives_gpu_shutdown": true,
+      "unlimited_archive_claim": "EFFECTIVELY_UNBOUNDED_WITHIN_STORAGE_RETENTION_COST_AND_RETRIEVAL_LIMITS",
+      "infinite_context_claim_allowed": false,
+      "infinite_bandwidth_claim_allowed": false,
+      "chatgpt_consumer_ui_control_claim_allowed": false
+    },
+    "web_egress": {
+      "policy_schema": "schemas/web_egress_policy.schema.json",
+      "default_route": "CLOUD_DATACENTER_EGRESS_OR_AUTHORIZED_SEARCH_API",
+      "local_residential_ip_egress": false,
+      "contributor_residential_egress_for_swarm": false,
+      "shared_per_host_rate_limiter": true,
+      "default_max_concurrency_per_host": 1,
+      "shared_url_cache": true,
+      "conditional_http_requests": true,
+      "honor_retry_after": true,
+      "stop_on_403_or_captcha": true,
+      "proxy_rotation_to_bypass_blocks": false,
+      "rpc_traffic_is_separate_pool": true
+    }
   },
   "editor_runtime_policy": {
     "first_tab_editor": "EMBEDDED_MONACO_PLUS_WORKSPACE_API",
