@@ -157,6 +157,12 @@
       "role": "Independent Evaluator / Security",
       "type": "independent_evaluator",
       "scope": "Clean-room tests, access controls, evidence, security and acceptance"
+    },
+    {
+      "id": "M1-009",
+      "role": "Swarm Observer / Evidence Author",
+      "type": "observer_author",
+      "scope": "Observe live agent, browser, model, resource and user-outcome evidence; publish durable observations and new task proposals; acquire an independent authoring lease to implement a child task in a separate worktree. Cannot independently evaluate or approve its own patches."
     }
   ],
   "waves": [
@@ -1783,7 +1789,9 @@
             "Count new evidence, eliminated hypotheses, reproduced/narrowed failures and dependency resolution as progress even when no code diff exists.",
             "Automatically persist candidates when policy permits, but actual dispatch must pass canonical ownership, ACL, consent, budget, resource, path/interface lease and approval admission.",
             "Test dynamic task creation, nested expansion, unknown task type fallback, duplicate candidate idempotency, cycles, stale parents, restart, pause/STOP, budget extension, partial failure and long-horizon continuation.",
-            "Do not alter Inkling's trained three internal passes; W2-09 governs only the outer agent/task loop."
+            "Do not alter Inkling's trained three internal passes; W2-09 governs only the outer agent/task loop.",
+            "There is no arbitrary global ceiling on agent/task identities, descendant count, DAG depth or lifetime mission graph growth. W2-09 governs finite per-attempt resource/time/token/tool envelopes; the coordinator can admit further TaskSpecs as capacity and approved budget allow.",
+            "Do not equate finite max_child_tasks/recursion defaults in a QUICK/SMOKE execution profile with a system-wide limit: all new agents are durable TaskSpecs scheduled by the canonical coordinator, not untracked recursive processes."
           ],
           "required_artifacts": [
             "dynamic_dag_expansion_receipt",
@@ -1822,7 +1830,10 @@
             "Permit a separate read-only reviewer claim while preserving one exclusive implementation claim; reject stale claim generations and safely reclaim after lease expiry.",
             "Provide a compact Markdown/JSON ReviewBundle for manual copy/paste; expose authenticated pull/claim/ack/result endpoints for an optional connected MCP/App adapter. Do not scrape another ChatGPT tab or infer private platform conversation IDs.",
             "Use conservative ChatGPT Free handoff targets (6K-8K seed, 10K hard cap for fresh Instant context, 2K-4K delta, 1.5K-3K synthesis) as adjustable packing policy, not provider guarantees; record tokenizer method, omitted refs and headroom.",
-            "Do not claim parallel chats share one combined context window; each session receives only its assigned context item/delta and writes a receipt to the shared relay."
+            "Do not claim parallel chats share one combined context window; each session receives only its assigned context item/delta and writes a receipt to the shared relay.",
+            "Provide cursor-based live pull/subscribe for a new assistant session: fetch latest compact mission snapshot and only event/context deltas after its previous receipt; preserve caller-supplied chat label and never assume access to private ChatGPT conversation IDs.",
+            "The handoff capsule includes latest PR/manifest SHA, EventStore cursor, active/stale agent evidence, in-flight tasks, last verified artifacts/evaluations, unresolved blockers, resource/consent state and explicit coverage omissions.",
+            "A new ChatGPT chat can supervise through an authorized MCP/App tool if connected; otherwise export one copy-ready Markdown/JSON packet and use current GitHub evidence without pretending it is a live EventStore stream."
           ],
           "required_artifacts": [
             "assistant_context_item_schema",
@@ -2091,7 +2102,8 @@
             "Expose the same canonical Mission/Function APIs through a thin, optional MCP server and ChatGPT Apps SDK UI adapter; do not create a second scheduler, function registry, EventStore or permission authority.",
             "Provide read/query tools for mission status, agent inspection, repository/function search, artifact/evaluation lookup and UI/product analytics; write tools require canonical TaskSpec, auth, budget and approval.",
             "Support the user's explicitly authorized selected ChatGPT browser tab through the Local PC Agent as a separate user-mediated UI capability when permitted; do not extract cookies, scrape hidden state or turn an individual ChatGPT subscription allowance into a transferable quota pool.",
-            "Keep provider/model capabilities and availability as live metadata; ChatGPT app/connector availability depends on supported plan/workspace configuration and user authorization."
+            "Keep provider/model capabilities and availability as live metadata; ChatGPT app/connector availability depends on supported plan/workspace configuration and user authorization.",
+            "Expose an optional ChatGPT Apps SDK/MCP client over the same authenticated Mission/Function API; preserve a separate explicitly granted selected-browser-tab path for the user's own ChatGPT session, and do not call the consumer Free UI a general-purpose API."
           ],
           "required_artifacts": [
             "integration_registry_contract",
@@ -2165,8 +2177,8 @@
         },
         {
           "id": "W3-05",
-          "owner": "M1-008",
-          "scope": "Build an independent browser UI observer/acceptance agent that verifies actual features delivered by UI/build agents against immutable FeatureSpecs, rendered screens, real backend state, interaction paths, accessibility and restart behaviour.",
+          "owner": "M1-009",
+          "scope": "Build an independent browser UI observer and active evidence author: inspect actual features delivered by other agents, emit durable observations and expand the mission DAG in real time; when a finding needs implementation, acquire a separate child TaskSpec/worktree and create a patch, then hand it to a different evaluator.",
           "dependencies": [
             "W2-05",
             "W2-11",
@@ -2186,7 +2198,14 @@
             "Capture bounded screenshots, accessibility snapshots, test traces, console/network error classes and backend receipts as immutable test artifacts pinned to the UI SHA.",
             "Check keyboard/focus/accessible names, responsive viewports, major loading/error states and stale-session behaviour.",
             "Observer/evaluator is read-only against the candidate build and cannot modify or approve the builder's patch; report failures as source-linked tasks through the canonical DAG.",
-            "No real-user account, private user data or live device is used without the required test identity, scope and permission."
+            "No real-user account, private user data or live device is used without the required test identity, scope and permission.",
+            "The observer is permitted to author durable ObservationRecords, HypothesisBundles, FeatureSpec expansions and source-linked TaskProposal candidates while the mission is running; it need not wait for the full campaign to finish.",
+            "Support two explicit modes OBSERVE_AND_PROPOSE and AUTHOR_CHILD_TASK. Transition to author mode requires a new canonical TaskSpec, capability grant, path/interface lease, worktree and finite per-attempt budget.",
+            "After authoring a patch, the observer cannot independently approve, merge or mark its own output ACCEPTED; a different evaluator/observer must verify the clean PatchBundle.",
+            "A new valid architectural dependency or foundational requirement can expand the parent aim/DAG during implementation; novelty or absence from the original feature/manifest is not a rejection reason.",
+            "Observer findings and patch progress are streamed/persisted incrementally through canonical EventStore cursors and hash-addressed artifact references, so another agent/chat can pick up the latest delta without copying a full transcript.",
+            "Do not impose a fixed lifetime count of observations, tasks, children, DAG depth, agent identities or sequential resumptions. Active worker/model concurrency follows actual resource/provider/evaluator capacity; per-attempt limits remain finite and extensible.",
+            "The UI builder is not its own sole verifier; the independent acceptance/evaluation role remains separate from M1-009."
           ],
           "required_artifacts": [
             "feature_spec_to_ui_test_matrix",
@@ -2285,6 +2304,43 @@
             "No proxy rotation/CAPTCHA bypass/identity spoofing",
             "No unrestricted open proxy"
           ]
+        },
+        {
+          "id": "W3-08",
+          "owner": "M1-005",
+          "scope": "Package the Command Center's canonical Mission/Function APIs as an optional ChatGPT App/MCP experience and partner integration surface, including interactive in-chat UI, permissioned read/write actions, submission readiness and commercial capability boundaries.",
+          "dependencies": [
+            "W3-03",
+            "W3-05",
+            "W3-06",
+            "W2-17",
+            "W2-18"
+          ],
+          "paths": [
+            "apps/chatgpt",
+            "src/inference_factory/integrations/chatgpt_app",
+            "tests/integrations/chatgpt_app",
+            "docs/mission/LIVE_SWARM_OBSERVER_AUTHOR_DATA_PROVENANCE_AND_CHATGPT_PARTNER_SURFACE_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Use the official OpenAI Apps SDK/MCP integration path where supported; expose the same canonical Mission/Function APIs rather than creating a second scheduler, function registry, EventStore or permission authority.",
+            "Provide a useful in-chat panel for mission status, live observation snapshots, agent inspection, task/function search, artifact/evaluation lookup and compact ReviewBundle handoff.",
+            "Separate read tools from write tools; write operations require the connected user's identity, tenant ACL, TaskSpec admission, budget and action-level approval.",
+            "Support a user-selected ChatGPT browser tab only through the user's explicit Local PC Agent/browser capability grant when appropriate; do not scrape hidden app state, extract cookies or treat consumer UI as an unrestricted API.",
+            "Package privacy policy, data-flow disclosure, authentication scopes, workspace admin controls, abuse reporting, support and app review materials before submission.",
+            "App submission/review/placement is not guaranteed. Monetization inside ChatGPT is a separate platform capability and must not be promised before official terms/checkout support are confirmed.",
+            "Provide an independently monetizable Tab/API plan for partners under our own billing/contract model, subject to commercial and legal review; do not sell third-party subscription quotas or claim provider usage rights we do not have.",
+            "Test tenant isolation, read/write action gating, connector disconnect/revoke, stale auth, duplicate requests, context relay receipts and user-visible artifact/source citations."
+          ],
+          "required_artifacts": [
+            "chatgpt_app_mcp_tool_catalog",
+            "interactive_in_chat_observer_panel",
+            "partner_auth_scope_matrix",
+            "app_submission_and_privacy_pack",
+            "commercial_capability_readiness_receipt"
+          ],
+          "budget_profile": "STANDARD_BOUNDED",
+          "risk_tier": "HIGH"
         }
       ]
     },
@@ -2935,7 +2991,8 @@
             "Check ownership/license, third-party rights, secrets, sensitive data, provider contracts, retention and withdrawal lineage.",
             "Dataset manifests pin source IDs, hashes, transforms, consent IDs, exclusions, holdout IDs and training run.",
             "Unknown rights or consent means EXCLUDED.",
-            "Withdrawal impact report distinguishes source deletion, future dataset exclusion, checkpoint rebuild and unverified unlearning."
+            "Withdrawal impact report distinguishes source deletion, future dataset exclusion, checkpoint rebuild and unverified unlearning.",
+            "Keep retrieval, evaluation and model-training eligibility separate for every source and derived data family, including agent tools/observations, UI outcome telemetry, benchmark/SoTA sources and resource telemetry."
           ],
           "required_artifacts": [
             "training_eligibility_receipt",
@@ -3368,6 +3425,48 @@
             "legal_and_isp_activation_review",
             "ip_reputation_and_abuse_response_plan",
             "metering_and_settlement_receipt_tests"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
+        },
+        {
+          "id": "W6-16",
+          "owner": "M1-008",
+          "scope": "Implement source-to-dataset provenance and eligibility for agent/model improvement across user content, tool trajectories, browser observations, UI outcomes, code/tests, research/SoTA and benchmark artifacts; prevent unauthorized or ungrounded data from entering training.",
+          "dependencies": [
+            "W1-15",
+            "W2-02",
+            "W2-07",
+            "W5-02",
+            "W6-06",
+            "W6-13"
+          ],
+          "paths": [
+            "src/inference_factory/data_governance",
+            "src/inference_factory/training_eligibility",
+            "schemas/training_data_eligibility.schema.json",
+            "schemas/experiment_source_lineage.schema.json",
+            "tests/data_governance",
+            "docs/mission/LIVE_SWARM_OBSERVER_AUTHOR_DATA_PROVENANCE_AND_CHATGPT_PARTNER_SURFACE_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Classify each source/derivative family: user/source content, audio/video, repository/development, agent operations, model execution, browser/UI, evaluation, device/resources, research/SoTA, human feedback and finance/marketplace.",
+            "Attach immutable source ID/hash, parent/derivation IDs, actor/tenant, original language/format, capture/parser version, event/time locator, purpose/legal basis, ACL/audience, retention/deletion and rights to every derived training/evaluation candidate.",
+            "Use explicit eligibility states BLOCKED_UNKNOWN_RIGHTS, RETRIEVAL_ONLY, EVALUATION_ONLY, TRAINING_APPROVED, PUBLIC_LICENSE_VERIFIED, EXCLUDED_SECRET_OR_SENSITIVE and WITHDRAWN_OR_SUPERSEDED.",
+            "Compute contribution alone never grants training rights to private user chat, code, images, audio or files. External provider output is not assumed to be available for downstream training.",
+            "Prioritize verified tool-use trajectories, accepted patches with passing tests, reproducible bug-fix pairs, independently verified UI journeys, cited research, benchmark examples with exact harness/revision/licence, authorized failure/counterexample cases and explicit human corrections.",
+            "Do not store or train on hidden chain-of-thought. Preserve concise task plans, public observations, hypothesis summaries, tool invocation/exit receipts, source-grounded summaries, patches, evaluator outcomes and concise decision rationales.",
+            "Each SoTA benchmark record must pin publication and test dates, source URL, exact model revision, tokenizer, benchmark/harness version, split, metric, hardware/runtime, sample size, score/variance, licence and publisher-reported vs independently reproduced status.",
+            "Training manifest records dataset split/hash, holdout/decontamination state, consent/policy IDs, exclusions, transforms, teacher model revision/licence, experiment run and checkpoint lineage.",
+            "Withdrawal creates downstream lineage work for derived chunks, embeddings, caches and future datasets; report when checkpoint unlearning cannot be guaranteed and a rebuild/exclusion is required.",
+            "Test cross-tenant access, unknown rights, secret/sensitive exclusion, expired/withdrawn purpose, third-party provider output, benchmark contamination, dataset replay and verified deletion/exclusion lineage."
+          ],
+          "required_artifacts": [
+            "data_family_registry",
+            "training_eligibility_schema",
+            "source_to_dataset_lineage_graph",
+            "dated_sota_benchmark_record",
+            "withdrawal_and_exclusion_propagation_receipt"
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
           "risk_tier": "HIGH"
@@ -3895,6 +3994,16 @@
       ],
       "model_is_agent_harness": false,
       "project_reproduction_required": true
+    },
+    "intelligence_target": {
+      "primary_reasoner": "thinkingmachines/Inkling-2-Mini",
+      "requested_capability_class": "SONNET_5_5_CLASS_ON_PROJECT_RELEVANT_AGENTIC_CODING_REPOSITORY_BROWSER_AND_LONG_HORIZON_WORKLOADS",
+      "runtime_dependency_on_sonnet": false,
+      "external_sonnet_comparison_optional": true,
+      "universal_parity_claim": false,
+      "exact_project_harness_reproduction_required": true,
+      "official_model_card": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "benchmark_policy": "COMPARE_MATCHED_TASKS_HARNESSES_AND_RESOURCE_BUDGETS; LABEL_PUBLISHER_REPORTED_VS_INDEPENDENTLY_REPRODUCED"
     }
   },
   "inference_provider_policy": {
@@ -3967,7 +4076,8 @@
     "residential_egress_requires_customer_request_and_purchase": true,
     "residential_egress_ip_ownership_transferred": false,
     "residential_egress_product_launch_legal_isp_security_gate": true,
-    "optional_data_training_and_media_purposes_remain_distinct": true
+    "optional_data_training_and_media_purposes_remain_distinct": true,
+    "user_data_training_eligibility": "SEPARATE_SOURCE_TO_DATASET_RIGHTS_AND_PURPOSE_GATE"
   },
   "evaluation_policy": {
     "schema": "schemas/evaluation_policy.schema.json",
@@ -4257,7 +4367,8 @@
         "W3-03",
         "W3-04",
         "W3-05",
-        "W3-06"
+        "W3-06",
+        "W3-08"
       ]
     },
     {
@@ -4273,7 +4384,8 @@
         "W6-06",
         "W6-13",
         "W6-14",
-        "W6-15"
+        "W6-15",
+        "W6-16"
       ]
     }
   ],
@@ -4294,7 +4406,12 @@
     "live_confirmed_requires_host_process_observation": true,
     "github_per_heartbeat_or_token_event": false,
     "collect_full_prompts": false,
-    "collect_hidden_chain_of_thought": false
+    "collect_hidden_chain_of_thought": false,
+    "observation_records_append_only": true,
+    "large_artifacts_content_addressed": true,
+    "live_updates_transport": "AUTHENTICATED_SNAPSHOT_PLUS_EVENT_CURSOR_SSE",
+    "observer_can_author_child_task": true,
+    "independent_evaluation_required_after_observer_patch": true
   },
   "assistant_context_relay_policy": {
     "identity": "IMMUTABLE_CONTEXT_ITEM_IDENTITY_AND_SHA256",
@@ -4337,6 +4454,29 @@
     "source_url": "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full",
     "free_chat_context_targets_are_app_side_not_provider_limits": true,
     "free_chat_headroom_policy": "KEEP_30_TO_40_PERCENT_OF_ESTIMATED_AVAILABLE_INPUT_UNALLOCATED_WHEN_KNOWN; SHRINK_PACK_IF_UNKNOWN",
-    "billing_source_url": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform"
+    "billing_source_url": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+    "live_cursor_handoff_required": true,
+    "new_chat_compact_seed_and_delta": true,
+    "no_cross_chat_shared_context_window": true,
+    "new_chat_handoff_contract": "docs/mission/CHATGPT_LIVE_SWARM_SUPERVISOR_HANDOFF_PROMPT_2026-12-04.md"
+  },
+  "observer_author_policy": {
+    "mode_states": [
+      "OBSERVE_AND_PROPOSE",
+      "AUTHOR_CHILD_TASK",
+      "AWAITING_INDEPENDENT_EVALUATION"
+    ],
+    "separate_child_tasks_required_for_writes": true,
+    "new_task_requires_canonical_task_spec_and_lease": true,
+    "observer_may_expand_scope_from_new_evidence": true,
+    "observer_cannot_approve_own_patch": true,
+    "observer_may_continue_authoring_while_mission_running": true,
+    "event_store_is_live_source_of_truth": true,
+    "artifact_transfer_by_content_hash_refs": true,
+    "no_global_lifetime_task_or_agent_count_cap": true,
+    "no_global_dag_depth_cap": true,
+    "active_concurrency": "REAL_RESOURCE_AND_PROVIDER_CAPACITY",
+    "finite_per_attempt_budgets": true,
+    "independent_evaluator_role": "M1-008"
   }
 }
