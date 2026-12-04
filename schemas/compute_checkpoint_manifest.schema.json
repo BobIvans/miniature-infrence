@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compute_checkpoint_manifest.schema.json",
+  "title": "ComputeCheckpointManifest",
+  "description": "Portable safe-point state for resuming one logical agent run on a replacement compute instance. GPU memory is not the canonical state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint_id",
+    "mission_id",
+    "task_id",
+    "logical_run_id",
+    "run_attempt_id",
+    "session_id",
+    "created_at",
+    "checkpoint_reason",
+    "task_spec_sha256",
+    "event_cursor",
+    "model_profile",
+    "workspace",
+    "agent_state",
+    "artifact",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compute-checkpoint-manifest.v1"
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "logical_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "run_attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "parent_session_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checkpoint_reason": {
+      "enum": [
+        "SAFE_POINT",
+        "USER_STOP",
+        "INSTANCE_DRAIN",
+        "INSTANCE_TERMINATION",
+        "PROVIDER_PREEMPTION",
+        "IDLE_SHUTDOWN",
+        "BUDGET_DEADLINE",
+        "WORKER_RESTART"
+      ]
+    },
+    "task_spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "event_cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_committed_step_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "model_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "model_revision",
+        "tokenizer_revision",
+        "renderer_version",
+        "quantization",
+        "internal_loop_passes",
+        "backend_profile_id",
+        "runtime_image_digest",
+        "runtime_source_sha256",
+        "configuration_sha256"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "model_revision": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 128
+        },
+        "tokenizer_revision": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 128
+        },
+        "renderer_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "quantization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "internal_loop_passes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "backend_profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "runtime_image_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "runtime_source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "configuration_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_id",
+        "workspace_snapshot_artifact_id",
+        "snapshot_sha256",
+        "base_commit_sha",
+        "head_commit_sha"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "workspace_snapshot_artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "base_commit_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "head_commit_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "patch_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "agent_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state_artifact_id",
+        "state_sha256",
+        "completed_tool_action_ids",
+        "pending_action_policy",
+        "context_reference_ids"
+      ],
+      "properties": {
+        "state_artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "state_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "completed_tool_action_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "pending_action_policy": {
+          "enum": [
+            "CANCEL_AND_REPLAN",
+            "REPLAY_IDEMPOTENT_ONLY",
+            "REQUIRE_HUMAN_REVIEW"
+          ]
+        },
+        "context_reference_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "last_committed_response_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        }
+      }
+    },
+    "inference_runtime_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kv_cache_policy",
+        "in_flight_generation_policy"
+      ],
+      "properties": {
+        "kv_cache_policy": {
+          "enum": [
+            "DISCARD_AND_RECOMPUTE",
+            "RESTORE_ONLY_IF_EXACT_PROFILE_PORTABLE"
+          ]
+        },
+        "optional_kv_cache_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        },
+        "optional_kv_cache_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "in_flight_generation_policy": {
+          "enum": [
+            "DISCARD_UNCOMMITTED_AND_REISSUE",
+            "RESTORE_IF_EXACT_RUNTIME_SUPPORTS_IT"
+          ]
+        },
+        "last_committed_generation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "storage_ref",
+        "sha256",
+        "byte_length"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "storage_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified",
+        "verified_at",
+        "verification_method"
+      ],
+      "properties": {
+        "verified": {
+          "const": true
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verification_method": {
+          "enum": [
+            "SHA256_AND_BYTE_LENGTH",
+            "SHA256_BYTE_LENGTH_AND_ACL"
+          ]
+        }
+      }
+    }
+  }
+}
