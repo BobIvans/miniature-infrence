@@ -367,7 +367,9 @@
             "Filters support mission, task, run and session without changing event identity.",
             "Concurrent appends do not cause cursor replay to skip an already committed event; at-least-once delivery is permitted and clients deduplicate by event ID.",
             "Indexes and query plan are documented and benchmarked against bounded fixtures.",
-            "Existing ledger callers remain compatible or receive an explicit versioned adapter."
+            "Existing ledger callers remain compatible or receive an explicit versioned adapter.",
+            "run_id and session_id filters use first-class indexed event columns or an equivalent indexed projection; they must not require scanning/parsing every JSON payload page.",
+            "Schema migration keeps legacy event rows readable with null run/session identity and does not change existing idempotency keys."
           ],
           "required_artifacts": [
             "event_query_contract",
@@ -380,8 +382,8 @@
             "event-cursor.v1"
           ],
           "source_contract_refs": [
-            "PR89:src/inference_factory/ledger/store.py",
-            "PR89:src/inference_factory/ledger/models.py"
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/ledger/store.py",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/control_plane/scheduler.py"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "MODERATE",
@@ -423,8 +425,9 @@
             "worker-session.v1"
           ],
           "source_contract_refs": [
-            "PR89:src/inference_factory/workers/hermes_worker.py",
-            "PR89:src/inference_factory/control_plane/scheduler.py"
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/workers/hermes_worker.py",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/control_plane/scheduler.py",
+            "schemas/agent_event_envelope.schema.json"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "MODERATE",
@@ -469,6 +472,11 @@
             "No unrestricted host shell",
             "No privilege escalation",
             "No production host qualification from mocks"
+          ],
+          "source_contract_refs": [
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/control_plane/halt.py",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/evaluation/docker_sandbox.py",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/workers/hermes_worker.py"
           ]
         },
         {
@@ -512,6 +520,9 @@
             "No second ledger",
             "No observer write controls",
             "No unauthenticated localhost exposure to hosted origins"
+          ],
+          "source_contract_refs": [
+            "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:src/inference_factory/laya/desk.py (legacy local GET API only; not a hosted/authenticated observer API)"
           ]
         },
         {
@@ -598,7 +609,7 @@
             "projection-watermark.v1"
           ],
           "source_contract_refs": [
-            "PR89:src/inference_factory/ledger/store.py",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/ledger/store.py",
             "docs/mission/AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
@@ -654,6 +665,11 @@
             "No auto-spend or GPU provisioning",
             "No claim of cloud parallel-worker qualification",
             "No mutation endpoint exposed by the observer API"
+          ],
+          "source_contract_refs": [
+            "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:tools/laya_desk/krypton.js (local UI prototype; no live Agent Floor stream)",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:tests/test_krypton_e2e_sandbox_loop.py (fake Docker/Hermes adapters; candidate-only evidence)",
+            "PR89@4db8362807d31c930b06f9d66db4a898cb8dc2f1:src/inference_factory/workers/hermes_worker.py"
           ]
         }
       ]
@@ -717,6 +733,11 @@
             "W1-10",
             "W1-13",
             "W1-14"
+          ],
+          "source_contract_refs": [
+            "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:tools/laya_desk/krypton.html",
+            "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:tools/laya_desk/krypton.js",
+            "PR87@01a468d8045ad4e14782a4e5732d44b5455d01be:src/inference_factory/laya/desk.py"
           ]
         },
         {
