@@ -318,6 +318,195 @@
             "W0-01",
             "W0-05",
             "W0-06"
+          ],
+          "acceptance": [
+            "Legacy dispatch/lease events never imply RUNNING or LIVE_CONFIRMED.",
+            "LIVE_CONFIRMED requires a fresh heartbeat and a fresh explicit positive host-process observation.",
+            "Missing process running evidence is not treated as positive evidence; an explicit process-exit event revokes live confirmation.",
+            "Iteration handoff bounds source, artifact, decision, blocker, run and event references and reports total/included counts plus truncation.",
+            "Handoff keeps exact source/artifact/decision/checkpoint/event references and never embeds full prompts or private model reasoning.",
+            "All observation unit tests pass in CI."
+          ],
+          "required_artifacts": [
+            "agent_floor_projection_receipt",
+            "iteration_handoff_fixture_receipt",
+            "unit_test_receipt"
+          ],
+          "interfaces": [
+            "agent-floor-projection.v1",
+            "iteration-handoff.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "LOW",
+          "non_goals": [
+            "No database ownership",
+            "No lease mutation",
+            "No worker dispatch",
+            "No hosted API",
+            "No claim of live sessions without host evidence"
+          ]
+        },
+        {
+          "id": "W1-08",
+          "owner": "M1-001",
+          "scope": "Add bounded, indexed events_after(cursor, limit, filters) and deterministic replay to the existing canonical EventStore; support mission/task/session filters without unbounded history scans.",
+          "paths": [
+            "src/inference_factory/ledger",
+            "tests/ledger"
+          ],
+          "dependencies": [
+            "W0-01",
+            "W0-06"
+          ],
+          "acceptance": [
+            "events_after uses a stable monotonic event cursor and deterministic ascending event order.",
+            "Every query enforces a positive bounded limit with a documented maximum.",
+            "Filters support mission, task, run and session without changing event identity.",
+            "Concurrent appends do not cause cursor replay to skip an already committed event; at-least-once delivery is permitted and clients deduplicate by event ID.",
+            "Indexes and query plan are documented and benchmarked against bounded fixtures.",
+            "Existing ledger callers remain compatible or receive an explicit versioned adapter."
+          ],
+          "required_artifacts": [
+            "event_query_contract",
+            "cursor_replay_tests",
+            "query_plan_receipt",
+            "bounded_replay_benchmark"
+          ],
+          "interfaces": [
+            "event-store.events-after.v1",
+            "event-cursor.v1"
+          ],
+          "source_contract_refs": [
+            "PR89:src/inference_factory/ledger/store.py",
+            "PR89:src/inference_factory/ledger/models.py"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No second event database",
+            "No change to event ownership",
+            "No exactly-once delivery claim"
+          ]
+        },
+        {
+          "id": "W1-09",
+          "owner": "M1-000",
+          "scope": "Instrument the existing worker/orchestrator lifecycle with stable session/run/lease identity and durable start, heartbeat, activity, tool, checkpoint, artifact and terminal EventEnvelope records.",
+          "paths": [
+            "src/inference_factory/workers/events",
+            "src/inference_factory/control_plane/telemetry",
+            "tests/workers/telemetry"
+          ],
+          "dependencies": [
+            "W1-08",
+            "W0-06"
+          ],
+          "acceptance": [
+            "Every worker process attempt receives a unique session_id and run_id.",
+            "Heartbeat, checkpoint, release and submit events carry task_id, session_id, lease_id and fencing_token where a lease exists.",
+            "Every event carries schema version, event ID, producer identity, occurrence/receive timestamps and idempotency key.",
+            "Duplicate event delivery is idempotently persisted or safely deduplicated.",
+            "Heartbeat persistence is rate-bounded and does not invoke an LLM.",
+            "A worker restart creates a new session identity and does not rewrite prior session history."
+          ],
+          "required_artifacts": [
+            "worker_event_instrumentation",
+            "event_envelope_fixture_receipt",
+            "idempotency_and_session_tests"
+          ],
+          "interfaces": [
+            "agent-event.v1",
+            "worker-session.v1"
+          ],
+          "source_contract_refs": [
+            "PR89:src/inference_factory/workers/hermes_worker.py",
+            "PR89:src/inference_factory/control_plane/scheduler.py"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No new scheduler",
+            "No model call on heartbeat",
+            "No worker state inferred from Git branches"
+          ]
+        },
+        {
+          "id": "W1-10",
+          "owner": "M1-000",
+          "scope": "Add a host supervisor adapter that emits independent process-observed/exit and confirmed process-tree stop events; keep host/container qualification explicit and separate from worker self-report.",
+          "paths": [
+            "src/inference_factory/workers/supervisor",
+            "tests/workers/supervisor"
+          ],
+          "dependencies": [
+            "W1-09",
+            "W0-06"
+          ],
+          "acceptance": [
+            "Process observation is independent of worker self-reported heartbeat.",
+            "Positive process evidence includes observed_at time and expires under the configured liveness TTL.",
+            "Missing, stale or unknown process evidence cannot produce LIVE_CONFIRMED.",
+            "STOP records process-tree/container termination only after children are confirmed reaped.",
+            "Host-specific behavior is behind an adapter and is not marked qualified by fake-process unit tests.",
+            "Tests cover process exit, PID reuse protection, timeout and stale worker fencing."
+          ],
+          "required_artifacts": [
+            "host_supervisor_adapter",
+            "process_observation_tests",
+            "stop_qualification_receipt"
+          ],
+          "interfaces": [
+            "host-process-observation.v1",
+            "worker-stop.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No unrestricted host shell",
+            "No privilege escalation",
+            "No production host qualification from mocks"
+          ]
+        },
+        {
+          "id": "W1-11",
+          "owner": "M1-000",
+          "scope": "Expose authenticated, read-only Agent Floor snapshot/history APIs and an SSE event stream with cursor replay, reconnect and explicit stale/unknown states; never mutate task state through observer endpoints.",
+          "paths": [
+            "src/inference_factory/observation/api",
+            "tests/observation/api"
+          ],
+          "dependencies": [
+            "W1-01",
+            "W1-07",
+            "W1-08",
+            "W1-09",
+            "W1-10"
+          ],
+          "acceptance": [
+            "Snapshot API is authenticated and returns cursor_after plus the projected AgentCards.",
+            "History API enforces bounded pagination and source/tenant ACL before returning payloads.",
+            "SSE begins from a supplied cursor, replays committed events and emits event IDs for reconnect.",
+            "At-least-once replay is allowed; client deduplication by event ID is tested.",
+            "Observer endpoints are read-only and cannot claim/release tasks, update leases, dispatch work or issue STOP.",
+            "Expired heartbeat/process evidence is shown as STALE or UNKNOWN, never RUNNING_CONFIRMED.",
+            "API tests cover authorization, reconnect, event ordering, duplicates, cursor gaps and restart."
+          ],
+          "required_artifacts": [
+            "agent_floor_read_api",
+            "sse_replay_contract",
+            "api_authorization_tests",
+            "observer_restart_receipt"
+          ],
+          "interfaces": [
+            "agent-floor-api.v1",
+            "agent-floor-sse.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No second ledger",
+            "No observer write controls",
+            "No unauthenticated localhost exposure to hosted origins"
           ]
         }
       ]
@@ -376,7 +565,9 @@
           "dependencies": [
             "W1-04",
             "W2-01",
-            "W1-07"
+            "W1-07",
+            "W1-11",
+            "W1-10"
           ]
         },
         {
@@ -637,10 +828,29 @@
       "checkpoint_recovery_after_restart",
       "false_live_state_zero",
       "handoff_provenance_preserved",
-      "replay_cursor_no_event_loss"
+      "replay_cursor_no_event_loss",
+      "agent_event_cursor_replay",
+      "worker_event_instrumentation",
+      "host_process_freshness",
+      "authenticated_agent_floor_api",
+      "sse_reconnect_no_loss",
+      "dispatch_valid_task_spec"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
     "full_history_claim_requires_source_receipts": true
+  },
+  "task_dispatch_policy": {
+    "manifest_is_plan_only": true,
+    "task_spec_schema": "../../schemas/task_spec.schema.json",
+    "dispatch_requires_valid_task_spec": true,
+    "dispatch_requires_exact_base_sha": true,
+    "dispatch_requires_source_context_refs": true,
+    "dispatch_requires_path_interface_ownership": true,
+    "dispatch_requires_acceptance_criteria": true,
+    "dispatch_requires_approved_budget": true,
+    "incomplete_spec_action": "BLOCKED_SPEC_INCOMPLETE",
+    "agents_may_infer_missing_fields": false,
+    "auto_dispatch": false
   }
 }
