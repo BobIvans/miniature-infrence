@@ -1203,10 +1203,10 @@ def validate_manifest() -> tuple[int, int, int]:
             "W5-04 must preserve unknown formats and detect by content, not extension alone")
     require(set(residential_gate_task.get("dependencies", [])) >= {"W1-15", "W6-12", "W6-15"}
             and residential_gate_task.get("owner") == "M1-008",
-            "W6-16 must independently gate residential egress marketplace activation")
+            "W6-17 must independently gate residential egress marketplace activation")
     require(any("never trigger automatic route switching" in item.lower()
                 for item in residential_gate_task.get("acceptance", [])),
-            "W6-16 must prevent egress switching to bypass access denial")
+            "W6-17 must prevent egress switching to bypass access denial")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
