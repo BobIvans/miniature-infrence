@@ -2,7 +2,7 @@
 
 **Mission:** CC-MASTER-2026-12-04  
 **Owner:** Miniature control plane  
-**Status:** Reference projector implemented and unit-tested; event instrumentation, API, durable stream and browser wiring remain NOT IMPLEMENTED.
+**Status:** Read-only projector and handoff compiler implemented with unit tests; host-process freshness and bounded handoff guards added. EventStore cursor adapter, worker instrumentation, host supervisor, authenticated API/SSE and browser wiring remain NOT IMPLEMENTED.
 
 ## 1. Decision
 
@@ -206,6 +206,22 @@ The first Observer Factory evaluation should report:
 Do not report agents/hour, parallel goodput or model efficiency from synthetic fixtures. The unit tests qualify projection semantics only. A host-integrated observer requires real process events, durable heartbeat/checkpoint events, authenticated API/SSE, browser inspector and restart/replay tests.
 
 ## 10. Next integration sequence
+
+The canonical mission manifest now tracks these implementation tasks:
+- **W1-07:** harden and qualify the read-only Agent Floor projector and bounded handoff references.
+- **W1-08:** add bounded indexed EventStore cursor queries and at-least-once replay.
+- **W1-09:** instrument worker lifecycle events with session/run/lease identity.
+- **W1-10:** add independent host-process observation and confirmed process-tree stop.
+- **W1-11:** expose authenticated snapshot/history APIs and SSE replay.
+- **W1-12:** compile and validate an immutable TaskSpec before any dispatch; invalid or incomplete packets are BLOCKED_SPEC_INCOMPLETE.
+
+The machine-readable contracts are:
+- `schemas/agent_event_envelope.schema.json` — durable, idempotent event envelope.
+- `schemas/task_spec.schema.json` — exact-base, source-grounded, ownership-scoped, budget-bounded worker packet.
+- `schemas/decision_receipt.schema.json` — evidence-linked decision outcome.
+
+A manifest row is a plan, not an executable worker packet. Every dispatch must produce a valid TaskSpec with an exact base SHA, context source hashes/locators, path/interface ownership, tool/sandbox policy, acceptance criteria, bounded resource ceilings and explicit budget approval. Missing fields are blockers; workers must not guess or silently default them.
+
 
 1. Add atomic events_after(cursor, limit) to the canonical EventStore.
 2. Instrument worker start, heartbeat, tool start/finish, checkpoint, artifact and terminal events with session/lease/fencing identity.
