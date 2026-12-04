@@ -1,8 +1,9 @@
 """Prevent assistant reflection from being mistaken for delivered work.
 
 This module is a pure projection. It does not write to Git, the EventStore,
-or a task database. Callers must persist the resulting gap records through
-Miniature's canonical task/event ledger and attach real delivery receipts.
+or a task database. A complete-looking receipt counts as delivered only when
+its receipt ID is also supplied by a trusted adapter after canonical-store
+and provenance validation.
 """
 from __future__ import annotations
 
@@ -35,17 +36,22 @@ def _nonempty(value: Any) -> bool:
 def reconcile_request_delivery(
     requests: Sequence[Mapping[str, Any]],
     delivery_receipts: Sequence[Mapping[str, Any]],
+    *,
+    verified_receipt_ids: Sequence[str] = (),
 ) -> list[dict[str, Any]]:
     """Return one evidence-backed delivery state for each explicit request.
 
     Each request has request_id and requested_action. Receipts bind to the same
-    request_id and carry action-specific evidence. An assistant completion
-    claim is never accepted as evidence by itself.
+    request_id and carry action-specific evidence. verified_receipt_ids must
+    come from a trusted adapter that has resolved each receipt in the canonical
+    ledger and validated its provenance/integrity. A receipt's own status or
+    populated fields cannot self-certify it.
 
     States: DELIVERED_VERIFIED, ACTION_REQUIRED, UNVERIFIED_DELIVERY,
     BLOCKED, UNSUPPORTED_ACTION.
     """
     request_ids: set[str] = set()
+    trusted_ids = {value for value in verified_receipt_ids if _nonempty(value)}
     by_request: dict[str, list[Mapping[str, Any]]] = {}
     for receipt in delivery_receipts:
         request_id = receipt.get("request_id")
@@ -85,7 +91,7 @@ def reconcile_request_delivery(
                 "requested_action": action,
                 "status": "ACTION_REQUIRED",
                 "receipt_count": 0,
-                "missing_evidence": list(required),
+                "missing_evidence": list(required) + ["receipt_id"],
                 "reason_codes": ["NO_DELIVERY_RECEIPT"],
                 "assistant_completion_claim_verified": False,
                 "assistant_claim_conflict": claimed in _COMPLETION_WORDS,
@@ -94,25 +100,36 @@ def reconcile_request_delivery(
 
         valid_receipt: Mapping[str, Any] | None = None
         blocked: Mapping[str, Any] | None = None
+        untrusted_complete: list[Mapping[str, Any]] = []
         missing_union: set[str] = set()
         for receipt in matching:
             state = str(receipt.get("status", "")).strip().upper()
             if state == "BLOCKED" and _nonempty(receipt.get("blocker_reason")):
                 blocked = receipt
             missing = [field for field in required if not _nonempty(receipt.get(field))]
+            receipt_id = receipt.get("receipt_id")
+            if not _nonempty(receipt_id):
+                missing.append("receipt_id")
             if not missing:
-                valid_receipt = receipt
-                break
-            missing_union.update(missing)
+                if state != "BLOCKED" and receipt_id in trusted_ids:
+                    valid_receipt = receipt
+                    break
+                untrusted_complete.append(receipt)
+            else:
+                missing_union.update(missing)
 
         if valid_receipt is not None:
             status = "DELIVERED_VERIFIED"
             missing_evidence: list[str] = []
-            reason_codes = ["ACTION_SPECIFIC_EVIDENCE_PRESENT"]
+            reason_codes = ["ACTION_SPECIFIC_RECEIPT_AUTHENTICATED_BY_TRUSTED_ADAPTER"]
         elif blocked is not None:
             status = "BLOCKED"
             missing_evidence = sorted(missing_union)
             reason_codes = ["EXPLICIT_BLOCKER_RECORDED"]
+        elif untrusted_complete:
+            status = "UNVERIFIED_DELIVERY"
+            missing_evidence = sorted(missing_union)
+            reason_codes = ["RECEIPT_NOT_VERIFIED_BY_TRUSTED_ADAPTER"]
         else:
             status = "UNVERIFIED_DELIVERY"
             missing_evidence = sorted(missing_union)
