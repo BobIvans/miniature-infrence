@@ -23,7 +23,9 @@
     "power",
     "owner_limits",
     "consent_ids",
-    "telemetry_receipt_id"
+    "telemetry_receipt_id",
+    "trust_level",
+    "attestation_receipt_ids"
   ],
   "properties": {
     "schema_version": {
@@ -565,6 +567,22 @@
       "maxLength": 160
     },
     "benchmark_receipt_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "trust_level": {
+      "enum": [
+        "SELF_REPORTED",
+        "BENCHMARKED",
+        "DEVICE_ATTESTED",
+        "QUARANTINED"
+      ]
+    },
+    "attestation_receipt_ids": {
       "type": "array",
       "uniqueItems": true,
       "items": {
