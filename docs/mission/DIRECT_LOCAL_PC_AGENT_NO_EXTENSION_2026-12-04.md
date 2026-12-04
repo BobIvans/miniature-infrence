@@ -142,3 +142,16 @@ A Windows device receipt records exact OS build, Chrome version, agent commit, a
 - No financial signing, payment confirmation, wallet signing, transaction sending or other high-consequence action.
 - No new scheduler, EventStore, memory database, Library or task registry.
 - This contract does not itself install or control the user's PC; a real Windows runtime and device qualification are still required.
+
+
+## 5.3 Advanced user-authorized general commands
+
+The standard allowlisted argv profile remains the default. Add an explicitly selected USER_AUTHORIZED_GENERAL_COMMAND profile for a user who chooses broader local control. It is not enabled at installation and is not inferred from a browser/desktop grant.
+
+Every request appears in the authenticated Command Center tab and shows the exact executable/interpreter, argv and command/script bytes, target, working directory, files/paths, network destinations, timeout, output cap, data mutation and concrete risks. Bind approval to exact request and TaskSpec hashes, device, target, scope, expiry and action count.
+
+Support DENY, ALLOW_ONCE, ALLOW_FOR_TASK and a bounded WORKSPACE_SESSION grant. A session grant is confined to named workspace roots, target device, time window, resource/network ceilings and maximum actions. Keep an always-visible session indicator, log every action/result and provide immediate revoke/STOP. High-impact/irreversible actions may still need a separate per-action acknowledgement.
+
+Run as the signed-in user by default. Use process execution with shell=False; if the user explicitly chooses PowerShell/Bash or another interpreter, show that interpreter and the exact command bytes in argv. Administrator/system elevation requires separate OS-level confirmation for that individual action.
+
+Do not reject an unfamiliar/complex command merely because it is unusual. Show accurate risk context and request the exact permission. General command permission is opt-in, scoped, visible and revocable; it is not hidden shell access. App-level permission cannot bypass Windows UAC, OS protections, provider terms or third-party access controls.
