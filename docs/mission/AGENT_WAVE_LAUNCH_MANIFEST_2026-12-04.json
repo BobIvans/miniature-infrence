@@ -2351,7 +2351,8 @@
             "tests/resources/contributors",
             "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md",
             "schemas/compute_node_capability.schema.json",
-            "schemas/resource_pool_snapshot.schema.json"
+            "schemas/resource_pool_snapshot.schema.json",
+            "schemas/resource_contribution_offer_v2.schema.json"
           ],
           "dependencies": [
             "W1-15",
@@ -2372,7 +2373,9 @@
             "Contribution offers may separately expose CPU, GPU, NPU, host RAM, RAM bandwidth, storage capacity/IOPS, network ingress/allowlisted egress and video codec capacity; each type has a quantity/unit cap, owner schedule, thermal/power policy and workload allowlist.",
             "The offer UI reports the device's reserved owner capacity and the remaining contribution amount; default contribution is zero and user foreground work always has priority.",
             "Network bandwidth contribution is for declared first-party data/artifact transfer or another specifically approved destination policy; it must not become an unrestricted residential proxy or generic public internet gateway.",
-            "GPU/accelerator offers are filtered by exact vendor, architecture, VRAM, driver, runtime, framework and qualified model profile; a device's marketed model name alone is not compatibility proof."
+            "GPU/accelerator offers are filtered by exact vendor, architecture, VRAM, driver, runtime, framework and qualified model profile; a device's marketed model name alone is not compatibility proof.",
+            "Use a strict v2 contribution-offer schema with typed resource quantity/unit, schedule, network destinations, daily ingress/egress caps, owner controls and compensation mode; legacy v1 open-ended nested objects are not accepted for new offers.",
+            "Resource-offer trust level is explicit: SELF_REPORTED, BENCHMARKED or DEVICE_ATTESTED. Attestation is optional where unavailable and never silently inferred from a benchmark."
           ],
           "required_artifacts": [
             "resource_offer_receipt",
@@ -2441,7 +2444,8 @@
             "src/inference_factory/resources/capabilities",
             "schemas/compute_node_capability.schema.json",
             "tests/resources/node_agent",
-            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
+            "schemas/resource_contribution_offer_v2.schema.json"
           ],
           "dependencies": [
             "W1-01",
@@ -2460,7 +2464,8 @@
             "Heartbeat expiry moves a node to STALE/UNKNOWN and releases no resources until lease/revocation reconciliation proves safe state; self-reported online status alone never proves a worker process is alive.",
             "Benchmark and qualify resource capability separately from self-reported specifications; attach benchmark receipt, driver/runtime fingerprints and uncertainty.",
             "The node agent runs non-admin, signed and versioned, with per-job sandboxing, host filesystem/secret/private-LAN isolation, default-deny egress and visible pause/revoke/STOP.",
-            "A user can disable each contributed resource type independently; core application features remain available when all resource offers are OFF."
+            "A user can disable each contributed resource type independently; core application features remain available when all resource offers are OFF.",
+            "Publish trust_level as SELF_REPORTED, BENCHMARKED, DEVICE_ATTESTED or QUARANTINED with evidence refs; no private-data or sensitive workload eligibility follows from self-reported specs alone."
           ],
           "required_artifacts": [
             "paired_node_agent_receipt",
@@ -2494,7 +2499,8 @@
             "schemas/resource_pool_snapshot.schema.json",
             "schemas/resource_vector_reservation.schema.json",
             "tests/resources/pool",
-            "tests/resources/admission"
+            "tests/resources/admission",
+            "schemas/resource_contribution_offer_v2.schema.json"
           ],
           "dependencies": [
             "W2-11",
