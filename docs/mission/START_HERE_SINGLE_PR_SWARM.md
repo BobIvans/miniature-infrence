@@ -65,3 +65,5 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 28. [schemas/resource_contribution_offer_v2.schema.json](../../schemas/resource_contribution_offer_v2.schema.json) — strict typed contribution offer, schedule, network cap, owner controls and compensation policy.
 
 29. [RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md](RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md) — dynamic resource/thermal/acoustic governor, complexity-aware collective problem solving, broad distillation/latent reasoning/inference experiment catalogue, evidence aggregation and purpose-specific contribution rules.
+
+30. [OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md](OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md) — open-ended dynamic task graph, Sonnet-class evaluation, independent UI observer, click-to-outcome analytics, one integrated hardware participation package and future paid residential egress.
