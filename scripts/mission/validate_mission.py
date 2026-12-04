@@ -168,7 +168,7 @@ def validate_manifest() -> tuple[int, int, int]:
         visit_task(task_id)
 
     task_by_id = {task["id"]: task for task in task_records}
-    required_observation_tasks = ("W1-07", "W1-08", "W1-09", "W1-10", "W1-11", "W1-12")
+    required_observation_tasks = ("W1-07", "W1-08", "W1-09", "W1-10", "W1-11", "W1-12", "W1-13", "W1-14")
     for task_id in required_observation_tasks:
         task = task_by_id.get(task_id)
         require(task is not None, f"required observation infrastructure task missing: {task_id}")
@@ -187,11 +187,42 @@ def validate_manifest() -> tuple[int, int, int]:
     require(observation_task.get("owner") == "M1-001",
             "W1-07 must be owned by History Capture and Recovery")
     require(set(observation_task.get("paths", [])) >= {
-        "src/inference_factory/observation", "tests/observation"
-    }, "W1-07 must own the observation projector and its tests")
+        "src/inference_factory/observation/__init__.py",
+        "src/inference_factory/observation/floor.py",
+        "tests/observation/test_floor.py",
+    }, "W1-07 must own only the projector entrypoints and unit tests")
+    projection_task = task_by_id["W1-13"]
+    require(set(projection_task.get("dependencies", [])) >= {
+        "W1-07", "W1-08", "W1-09", "W1-10"
+    }, "W1-13 must wait for the projector, event cursor, telemetry and host supervisor")
+    observer_task = task_by_id["W1-11"]
+    require("W1-13" in observer_task.get("dependencies", []),
+            "W1-11 Observer API/SSE must depend on the durable Agent Floor projection")
+    e2e_task = task_by_id["W1-14"]
+    require(set(e2e_task.get("dependencies", [])) >= {
+        "W1-05", "W1-11", "W1-13"
+    }, "W1-14 must independently qualify the secured projection and observer path")
     inspector_task = task_by_id.get("W2-05")
-    require(inspector_task is not None and "W1-07" in inspector_task.get("dependencies", []),
-            "W2-05 Agent Inspector must depend on W1-07")
+    require(inspector_task is not None and set(inspector_task.get("dependencies", [])) >= {
+        "W1-07", "W1-11", "W1-13", "W1-14"
+    }, "W2-05 Agent Inspector must wait for the full Agent Floor runtime qualification")
+
+    observation_paths: list[tuple[str, str]] = []
+    for task_id in required_observation_tasks:
+        task = task_by_id[task_id]
+        for raw_path in task.get("paths", []):
+            path = raw_path.replace("\\\\", "/").strip("/")
+            require(path and not path.startswith("../") and "/../" not in path,
+                    f"{task_id} has an unsafe owned path: {raw_path}")
+            for prior_path, prior_task_id in observation_paths:
+                overlaps = (
+                    path == prior_path
+                    or path.startswith(prior_path + "/")
+                    or prior_path.startswith(path + "/")
+                )
+                require(not overlaps,
+                        f"observation path collision: {task_id}:{path} overlaps {prior_task_id}:{prior_path}")
+            observation_paths.append((path, task_id))
 
     require(manifest["trace_chain"] == REQUIRED_TRACE,
             "trace_chain must preserve the complete aim-to-decision evidence path")
