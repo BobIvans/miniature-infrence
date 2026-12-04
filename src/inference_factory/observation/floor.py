@@ -30,6 +30,7 @@ _CHECKPOINT_EVENTS = {"agent.checkpoint.saved", "checkpoint_saved"}
 _ARTIFACT_EVENTS = {"agent.artifact.saved", "artifact_saved"}
 _DISPATCH_EVENTS = {"swarm_task_dispatched"}
 _LEASE_EVENTS = {"task_leased"}
+_TASK_STATUS_EVENTS = {"task_status"}
 _SUBMIT_EVENTS = {"attempt_submitted"}
 
 _CONTEXT_OMISSIONS = (
@@ -173,6 +174,7 @@ def build_floor_snapshot(
             or event_type in _TERMINAL_EVENTS
             or event_type in _DISPATCH_EVENTS
             or event_type in _LEASE_EVENTS
+            or event_type in _TASK_STATUS_EVENTS
             or event_type in _SUBMIT_EVENTS
             or event_type in _CHECKPOINT_EVENTS
             or event_type in _ARTIFACT_EVENTS
@@ -254,6 +256,11 @@ def build_floor_snapshot(
             current["state_hint"] = "CLAIMED"
             current["phase"] = "LEASED"
             current["evidence"].add("LEASE_RECEIPT")
+        elif event_type in _TASK_STATUS_EVENTS and payload.get("to_status") == "RUNNING":
+            current["state_hint"] = "STARTED_UNCONFIRMED"
+            current["phase"] = "RUNNING_WITHOUT_HEARTBEAT"
+            current["started_at_unix"] = current["started_at_unix"] or occurred_at
+            current["evidence"].add("TASK_STATUS_RUNNING")
         elif event_type in _START_EVENTS:
             current["state_hint"] = "STARTED_UNCONFIRMED"
             current["phase"] = _as_text(payload.get("phase"), "STARTED")
