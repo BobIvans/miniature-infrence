@@ -31,7 +31,6 @@ _ARTIFACT_EVENTS = {"agent.artifact.saved", "artifact_saved"}
 _DISPATCH_EVENTS = {"swarm_task_dispatched"}
 _LEASE_EVENTS = {"task_leased"}
 _SUBMIT_EVENTS = {"attempt_submitted"}
-_EVALUATION_EVENTS = {"evaluation_recorded"}
 
 _CONTEXT_OMISSIONS = (
     "Source and artifact bytes are not embedded; resolve their references through "
@@ -318,7 +317,11 @@ def build_floor_snapshot(
                 state = "STARTED_UNCONFIRMED" if activity_age <= stale_after_seconds else "STALE"
             elif state == "CLAIMED" and activity_age > stale_after_seconds:
                 state = "STALE"
-        live_confirmed = heartbeat_fresh and item["host_process_observed"]
+        live_confirmed = (
+            state not in {"COMPLETED", "FAILED", "STOPPED", "SUBMITTED"}
+            and heartbeat_fresh
+            and item["host_process_observed"]
+        )
         evidence = set(item["evidence"])
         if heartbeat_fresh:
             evidence.add("HEARTBEAT_FRESH")
