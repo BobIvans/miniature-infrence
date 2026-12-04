@@ -1,0 +1,204 @@
+# Krypton Parallel Coding Agent Wave 01
+
+**Status:** READY FOR PARALLEL CHAT DISPATCH — planning artifact only; no agent sessions or live workers have been started.  
+**Integration target:** Miniature Inference PR [#89](https://github.com/BobIvans/miniature-infrence/pull/89), Draft, single integration PR.  
+**Target branch:** `feat/krypton-autonomous-coding-loop-2026-12-03`  
+**Seed head when this dispatch was authored:** `ccc4066e4339670860ca6bee8672bd86b9cc81e0`  
+**Parent stack:** PR #89 is stacked on Krypton Control Center PR #87. Do not retarget to `main` or merge it independently of its parent chain.  
+**Studious producer reference:** PR [#723](https://github.com/BobIvans/studious-pancake/pull/723), exact reported head `f9b6983e1fe844d7bb07a2c5de0aa0d49f88bd68`; still Draft/unmerged.
+
+## 1. What “parallel” means in this wave
+
+Parallelism is for **independent engineering chats and isolated Git worktrees**. Four implementation agents may inspect, implement and run offline tests at the same time because each owns a disjoint file surface. A fifth agent performs an independent, read-only security review after the patches are ready.
+
+It does **not** change the current runtime contract:
+
+- `AutonomousCodingLoop` remains bounded and sequential; runtime fan-out stays at 1.
+- Do not run multiple serving engines or benchmark jobs concurrently on one MI300X. GPU qualification is an exclusive, separately approved experiment.
+- One integration owner applies accepted patches to PR #89 serially, resolves conflicts and runs the complete CI suite.
+- Agents must not push, open PRs, merge, deploy, provision compute, activate paid providers, use credentials, sign or send transactions, or publish anything.
+
+This wave targets the evidence gaps between the current SIMULATED loop and a safely qualified local coding run. It does not claim that production or unattended coding is already enabled.
+
+## 2. Repository and worktree start protocol
+
+Every chat must first read `AGENTS.md`, `README.md`, and the repository's linked "Read this first" documents. Then inspect the current PR head and CI state. The seed SHA above is historical context, not a forever-pinned base: **fetch the current PR branch and use its observed HEAD SHA** when the wave actually starts.
+
+Run from the existing Miniature Inference checkout in PowerShell:
+
+```powershell
+$Repo = (Get-Location).Path
+$Branch = "feat/krypton-autonomous-coding-loop-2026-12-03"
+git -C $Repo fetch origin $Branch
+if ($LASTEXITCODE -ne 0) { throw "Could not fetch integration branch" }
+$Base = (git -C $Repo rev-parse "origin/$Branch").Trim()
+if ($LASTEXITCODE -ne 0 -or $Base.Length -ne 40) { throw "Could not resolve exact PR base SHA" }
+$WorkRoot = Join-Path (Split-Path $Repo -Parent) "krypton-agent-wave-01"
+New-Item -ItemType Directory -Force $WorkRoot | Out-Null
+"PR integration base: $Base"
+```
+
+Each chat runs **only its own** worktree command, using the same observed `$Base`:
+
+```powershell
+# Agent A
+git -C $Repo worktree add -b codex/krypton-wave1-worker-isolation (Join-Path $WorkRoot "worker-isolation") $Base
+
+# Agent B
+git -C $Repo worktree add -b codex/krypton-wave1-docker-qualification (Join-Path $WorkRoot "docker-qualification") $Base
+
+# Agent C
+git -C $Repo worktree add -b codex/krypton-wave1-capsule-bridge (Join-Path $WorkRoot "capsule-bridge") $Base
+
+# Agent D
+git -C $Repo worktree add -b codex/krypton-wave1-hermes-evidence (Join-Path $WorkRoot "hermes-evidence") $Base
+```
+
+Do not create all worktrees from stale `main`. Do not reuse the same worktree in two chats. Do not change another agent's owned paths. If an existing shared interface must change, stop and send the proposed interface change to the integration owner; that edit is made once, serially.
+
+Agents may commit **locally** on their own task branch so the integration owner can cherry-pick by commit SHA. No agent pushes its branch. If work occurs in a separate clone, provide a binary patch plus its SHA-256 and exact base SHA instead. The integration owner applies one patch at a time to the PR branch and re-runs tests after each integration.
+
+## 3. Work packages
+
+### Agent A — Worker isolation boundary
+
+**Task ID:** `KRY-W1-A-WORKER-ISOLATION`  
+**Goal:** Design and implement a fail-closed isolation adapter for the Hermes worker process so that a linked Git worktree is no longer misrepresented as an OS sandbox.
+
+**Owned paths (new files only):**
+- `src/inference_factory/workers/sandbox/`
+- `tests/test_worker_sandbox_policy.py`
+- `docs/krypton/WORKER_SANDBOX_QUALIFICATION.md`
+
+**Inspect first:** `workers/base.py`, `workers/hermes_worker.py`, `workers/hermes_runner.py`, the current lease/halt callbacks and existing Docker evaluator policy.
+
+**Required behavior:**
+- Define a narrow typed sandbox launch contract: exact task/base SHA, owned paths, workspace, artifact directory, process limits, network policy, timeout and termination policy.
+- Fail closed when the requested isolation backend is absent, unverified or configured to permit an unbounded host process.
+- Prevent the worker from receiving shell/browser/MCP/signing/payment/transaction capabilities; preserve file-only Hermes tool policy.
+- Define process-tree cancellation and cleanup behavior, including halt, lease loss, timeout and worker crash.
+- Keep provider access separate from workspace access. Any allowed model endpoint exception must be explicit, narrowly scoped and documented; do not silently enable general outbound network.
+- Add offline policy tests for missing backend, invalid scope, symlink/path escape, limit violations, cancellation and cleanup.
+
+**Do not:** modify `hermes_runner.py`, `hermes_worker.py`, `control_plane/swarm.py`, shared contracts or the Chrome UI in this task. Do not claim real OS/container isolation from unit tests. Do not launch Hermes or connect to a model.
+
+**Acceptance:** offline tests pass; the module reports an explicit qualification state such as `UNQUALIFIED` until a host-side isolation receipt exists; docs distinguish policy tests from actual host sandbox evidence.
+
+### Agent B — Real Docker evaluator host-qualification harness
+
+**Task ID:** `KRY-W1-B-DOCKER-QUALIFICATION`  
+**Goal:** Add a separate, opt-in host qualification path for the existing `DockerSandboxEvaluator`. The current FakeDocker tests remain useful but are not evidence that a real Docker daemon or image was exercised.
+
+**Owned paths (new files only):**
+- `tools/qualification/docker_evaluator_preflight.py`
+- `tests/test_docker_evaluator_host_qualification.py`
+- `docs/krypton/DOCKER_EVALUATOR_HOST_QUALIFICATION.md`
+
+**Inspect first:** `evaluation/docker_sandbox.py`, its configuration and tests, Docker CLI invocation policy, and the repository test conventions.
+
+**Required behavior:**
+- Default invocation is preflight/dry-run only; real container execution requires a second explicit opt-in and a unique operator approval reference.
+- Require a locally present image by exact `name@sha256:<digest>`; never pull, build or resolve a floating tag.
+- Verify that the Docker endpoint is local (allowed Unix socket or Docker Desktop named pipe); reject remote TCP/SSH contexts.
+- Use only a disposable fixture repository and harmless acceptance test. Preserve `network=none`, non-root identity, read-only root/candidate mounts, dropped capabilities, no-new-privileges and CPU/RAM/PID/time/output bounds.
+- Emit a machine-readable receipt with daemon/client version, image digest, test target/base SHA, candidate SHA, exit code, duration and bounded log digest. Missing Docker/image must result in `BLOCKED` or `UNQUALIFIED`, never a fake PASS.
+- Keep live-host tests opt-in and excluded from normal GitHub CI. Unit tests use a fake runner and prove the default path does not start a container.
+
+**Do not:** modify `evaluation/docker_sandbox.py` or existing evaluator tests in this task. Never pull images, access remote Docker, mount the Docker socket inside a container or run against a user project checkout. Do not execute this qualification from the chat.
+
+**Acceptance:** ordinary CI remains offline; no-Docker path is safe; explicit host path is narrowly gated; docs give a reproducible operator procedure and accurately state what the receipt proves and does not prove.
+
+### Agent C — Studious capsule producer/consumer receipt bridge
+
+**Task ID:** `KRY-W1-C-CAPSULE-BRIDGE`  
+**Goal:** Make the existing read-only Studious export and Miniature's explicit local pin interoperable through a verifiable handoff receipt, without creating a second graph or enabling automatic cross-repository writes.
+
+**Owned paths (new files only):**
+- `src/inference_factory/repo_intel/capsule_handoff/`
+- `tests/test_capsule_handoff_receipt.py`
+- `docs/krypton/CAPSULE_PRODUCER_CONSUMER_RUNBOOK.md`
+
+**Inspect first:** `repo_intel/pinned_capsule_resolver.py`, `repo_intel/studious_capsule.py`, the producer PR #723 and its exact exporter implementation/receipt schema at `f9b6983e1fe844d7bb07a2c5de0aa0d49f88bd68`.
+
+**Required behavior:**
+- Reuse the current capsule format and `load_capsule` verifier; do not invent a parallel RepoIntel graph, index or context-pack format.
+- Define a handoff manifest binding the producer repository identity, exact producer commit SHA, export task/budget, capsule file path, byte length and recomputed `pack_sha256`.
+- Treat producer receipt and capsule contents as untrusted input. Verify the digest from the local bytes and verify all source-SHA claims against the operator-supplied pin.
+- Import only from an explicit local path. No GitHub polling, implicit download, auto-refresh, branch-following, heuristic capsule selection or producer-repository mutation.
+- Include negative tests for digest mismatch, producer SHA mismatch, missing receipt fields, path traversal/symlink and oversized content.
+- Keep PR #723 untouched. Do not assume it is merged; the producer remains Draft/unmerged.
+
+**Do not:** modify the existing resolver or shared capsule schema in this task. Do not fetch a capsule over the network, build/refresh the Studious graph, or claim a live producer/consumer run.
+
+**Acceptance:** offline tests prove deterministic local handoff and all negative cases; runbook shows how an operator exports at the exact producer SHA and pins the resulting local artifact; status remains `UNQUALIFIED` until an actual exact-SHA export/import receipt is produced.
+
+### Agent D — Hermes context and provider-limit evidence
+
+**Task ID:** `KRY-W1-D-HERMES-EVIDENCE`  
+**Goal:** Strengthen evidence semantics around Hermes context capacity, server-enforced output caps and measured usage without weakening the existing preflight.
+
+**Owned paths (new files only):**
+- `src/inference_factory/workers/qualification/`
+- `tests/test_hermes_runtime_evidence.py`
+- `docs/krypton/HERMES_RUNTIME_QUALIFICATION.md`
+
+**Inspect first:** `workers/hermes_runner.py`, `workers/hermes_worker.py`, `HermesRunConfig`, current run receipts and the configured local inference profile.
+
+**Required behavior:**
+- Preserve the existing gates: verified context >= 64,000 tokens, qualified hardware evidence, and a server-enforced output token cap with a separate evidence reference.
+- Separate a configured value from a verified value. A config file, model card or user assertion alone must not become a runtime qualification receipt.
+- Define an evidence record binding model/revision, tokenizer identity, endpoint identity (redacted; never store secrets), context window, output cap, evidence source and observation time.
+- Validate missing, stale, mismatched and contradictory evidence. Treat unknown as unknown, not zero or verified.
+- Keep input, cached-input and output tokens separate; code-output tokens remain unavailable unless a tested classifier is implemented.
+- Add fixtures and negative unit tests only. No provider API calls or model sessions.
+
+**Do not:** modify `hermes_runner.py`, `hermes_worker.py`, serving profiles or credentials in this task. Do not claim Inkling/MI300X throughput, 30M tokens/hour, Sonnet equivalence or context qualification from synthetic evidence.
+
+**Acceptance:** all offline evidence-policy tests pass; docs identify the exact external evidence still needed; execution remains blocked when any required proof is absent.
+
+## 4. Independent reviewer — read-only security/evidence pass
+
+**Task ID:** `KRY-W1-E-INDEPENDENT-REVIEW`  
+**Mode:** read-only; starts after A–D provide commit SHAs or patch artifacts.  
+Review the resulting diff and tests without changing implementation files. Check: task/file scope overlap, prompt-injection boundaries, shell and network reachability, credential exposure, path/symlink escape, process-tree cleanup, Docker socket isolation, digest/source pinning, budget semantics, stale receipts and whether tests accidentally label simulated behavior as qualified. Return findings ranked `BLOCKER / HIGH / MEDIUM / LOW`, with file/line references and one minimal reproduction for each blocker. The reviewer must not author the feature it is evaluating.
+
+## 5. Integration sequence and gates
+
+1. Coordinator freezes the current PR branch SHA and creates A–D worktrees from that exact SHA.
+2. A–D work in parallel only inside their owned paths; each returns commit SHA, changed-file list, test commands/results, receipt examples and unresolved risks.
+3. Integrator reviews ownership and the independent reviewer findings.
+4. Integrator cherry-picks accepted commits **one at a time** into the single PR #89 branch. Resolve shared-interface changes serially.
+5. Run formatting/lint, `compileall`, the complete pytest suite and the Python 3.12/3.13 GitHub Actions workflow at the resulting exact head.
+6. Re-check PR #89 head, parent #87, Draft state, mergeability and CI. Do not merge.
+
+**Do not start a real worker run until** worker isolation, Docker host qualification, local capsule provenance and Hermes/provider evidence each have their own real receipts and explicit operator approval. GPU runtime benchmarking remains a separate exclusive experiment with its own spend cap and teardown plan.
+
+## 6. Required return format from every implementation chat
+
+```text
+TASK_ID:
+BASE_SHA:
+TASK_BRANCH:
+COMMIT_SHA:
+CHANGED_FILES:
+IMPLEMENTED:
+TESTS_RUN:
+TEST_RESULTS:
+SIMULATED_OR_REAL:
+EXTERNAL_CALLS_OR_SPEND: NONE (otherwise explain and stop)
+SAFETY_DEFAULTS_CHANGED: NO
+KNOWN_LIMITATIONS:
+BLOCKERS:
+```
+
+A coding chat is not complete because it generated code. It is complete when the exact diff, tests, base SHA, known limitations and independent review are available to the integration owner.
+
+## 7. Copy/paste starter prompt for each parallel chat
+
+Use the relevant Agent A, B, C or D section above as the task charter. Paste this common preamble into each separate coding chat:
+
+> You are one implementation agent in Krypton Parallel Coding Agent Wave 01 for `BobIvans/miniature-infrence`. Read `AGENTS.md` before editing. Work only on your assigned task ID and owned paths in your own Git worktree, based on the latest observed head of PR #89 (`feat/krypton-autonomous-coding-loop-2026-12-03`); do not use `main` as the base. Inspect current code before proposing changes. Do not edit shared interfaces or another agent's paths. Prefer new files; if a shared interface must change, stop and report the proposal to the integration owner. Keep tests offline and deterministic. Do not run Hermes, call model/provider APIs, start Docker containers, rent GPUs, spend money, access secrets, change live/sign/send defaults, push, create PRs, merge or deploy. Do not claim SIMULATED tests are real qualification. Commit locally only, never push. Return the exact base SHA, commit SHA, changed paths, tests and limitations in the required return format. If the task cannot be completed without violating a boundary, mark it BLOCKED and explain precisely.
+
+---
+
+**Current truth:** PR #89 establishes a CI-tested, simulated bounded coding loop. This dispatch document prepares independent engineering chats to close qualification gaps; it does not start them, does not increase runtime fan-out, and does not make the system production-ready.
