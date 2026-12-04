@@ -209,6 +209,21 @@ Do not record hidden model chain-of-thought. Do not secretly capture unrelated d
 - mock/fixture/simulated runs are never labelled live;
 - UNKNOWN is not zero and planned is not implemented.
 
+
+## 9. Wave scheduler, inference throughput and GPU lifecycle
+
+The detailed operating policy is in [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md).
+
+The Control Center must coordinate through events and deterministic state transitions, not continuous LLM polling. UI state streams on task/worker events; task and inference schedulers wake on readiness/resource events; GPU telemetry is sampled frequently while serving; strategic model planning runs only at wave boundaries, blockers, material changes or explicit user requests.
+
+The development sequence is: owner/feature truth map → durable history/recovery → one real command-center worker loop → model/GPU qualification → measured parallel scaling → domain expansion. A large task backlog is not a request to create a huge number of live agents.
+
+Inkling 2 Mini is the first small local-model candidate. Its current upstream model card identifies a ~20 GB checkpoint, Apache-2.0 licence and 32 GB+ VRAM recommendation for other GPU platforms. MI300X/gfx942 compatibility and 30M committed output tokens/hour remain unmeasured until a pinned runtime/model benchmark proves them. 30M/hour is 8,333 committed output tokens/sec; 60M/hour is 16,667 tokens/sec.
+
+The existing 300M token allowance documentation is an aggregate budget envelope, not proof of billions of granted tokens or an hourly generation rate. Actual account quota must be verified.
+
+GPU idle policy must checkpoint and verify durable artifacts, then destroy an approved instance rather than merely power it off. A new paid instance, SKU or spend envelope requires explicit authorization. The current documented active campaign remains one MI300X with its approved credit scope.
+
 ## 8. Acceptance definition
 
 The first end-to-end milestone is complete only when:
