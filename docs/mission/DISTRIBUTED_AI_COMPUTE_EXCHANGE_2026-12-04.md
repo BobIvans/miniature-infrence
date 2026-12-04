@@ -180,3 +180,16 @@ The machine-readable assignments live in `AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.
 - Existing W2-13/W2-14, W4-01 and W6-05 remain the canonical RAM reservation, hierarchical scheduler, inference router and contributor offer owners.
 
 These tasks are planned, not implemented. They depend on the earlier security, consent, durable ledger and worker qualification gates.
+
+
+## 13. Capability trust levels and typed offer contract
+
+Hardware inventory and owner offers are separate records. A contributor offer is validated against `schemas/resource_contribution_offer_v2.schema.json`, with explicit resource quantity/unit, schedule, per-day network ingress/egress caps, allowed destinations, owner controls and compensation mode. The permissive v1 schema is retained for compatibility only; new offers use strict v2.
+
+Node capability trust levels are distinct:
+- `SELF_REPORTED`: agent reports device specifications; suitable only for low-risk discovery and preflight.
+- `BENCHMARKED`: benchmark receipt confirms observed performance for a pinned workload/runtime.
+- `DEVICE_ATTESTED`: a supported TPM/TEE/secure-boot attestation flow confirms a specified device/runtime measurement. This is optional and is never assumed to exist on every PC.
+- `QUARANTINED`: the node or evidence is stale, inconsistent, compromised or under investigation.
+
+None of these labels alone grants access to private source data. Source ACL, purpose consent, job sandbox, destination allowlist and task sensitivity determine what may run on a node. A benchmark can establish performance, not confidentiality or trustworthiness of a machine owner.
