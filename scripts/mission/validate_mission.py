@@ -56,6 +56,7 @@ REQUIRED_DOCS = [
     "PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md",
     "DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md",
     "EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+    "CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md",
     "AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md",
 ]
 REQUIRED_DECISION_FIELDS = {
@@ -98,7 +99,7 @@ def validate_manifest() -> tuple[int, int, int]:
         "task_dispatch_policy", "local_pc_execution_policy", "inference_provider_policy",
         "user_contribution_policy", "evaluation_policy", "architecture_review_policy",
         "durability_policy", "editor_runtime_policy", "accelerator_backend_policy",
-        "execution_stages", "trace_chain", "roles", "waves",
+        "execution_model", "parallel_workstreams", "trace_chain", "roles", "waves",
         "priority_bands", "acceptance", "model_launch_policy",
     }
     missing = required_top - set(manifest)
@@ -655,13 +656,23 @@ def validate_manifest() -> tuple[int, int, int]:
     require(any("third-party claims" in item.lower() or "third_party_claim" in item.lower()
                 for item in task_by_id["W4-03"].get("acceptance", [])),
             "published Seekr throughput figures must remain third-party claims")
-    require(any("measures a single agent reading" in item.lower()
-                for item in task_by_id["W4-04"].get("acceptance", []))
-            and any("measures one isolated agent writing" in item.lower()
-                    for item in task_by_id["W4-04"].get("acceptance", []))
-            and any("two real overlapping workers" in item.lower()
-                    for item in task_by_id["W4-04"].get("acceptance", [])),
-            "W4-04 must measure single-agent read, accepted write, then two real parallel workers")
+    w4_04 = task_by_id["W4-04"]
+    require("W2-06" not in w4_04.get("dependencies", [])
+            and any("do not wait for w2-06" in item.lower()
+                    for item in w4_04.get("acceptance", []))
+            and any("end-to-end committed output tokens/s" in item.lower()
+                    for item in w4_04.get("acceptance", []))
+            and any("power-off alone is not accepted" in item.lower()
+                    for item in w4_04.get("acceptance", [])),
+            "W4-04 must start raw GPU baseline before swarm, separate token metrics and verify destroy")
+    w4_08 = task_by_id.get("W4-08")
+    require(w4_08 is not None
+            and set(w4_08.get("dependencies", [])) >= {"W2-09", "W4-03", "W4-04", "W4-07"}
+            and any("do not wait for w2-06" in item.lower()
+                    for item in w4_08.get("acceptance", []))
+            and any("one material variable per experiment" in item.lower()
+                    for item in w4_08.get("acceptance", [])),
+            "W4-08 must implement the continuous matched inference optimisation loop")
     require(experimental_candidate.get("full_runtime_commit_required") is True
             and experimental_candidate.get("full_model_revision_and_all_file_sha256_required") is True
             and experimental_candidate.get("independent_reproduction_required") is True
@@ -877,22 +888,37 @@ def validate_manifest() -> tuple[int, int, int]:
         require(accelerator_policy.get(key) is expected,
                 f"accelerator portability policy requires {key}")
 
-    stages = manifest["execution_stages"]
-    require([stage.get("order") for stage in stages] == list(range(len(stages))),
-            "execution stages must be contiguous and ordered")
-    required_stages = {"STAGE_0_TYPE2_ARCHITECTURE_AND_AUDIT",
-                       "STAGE_1_OBSERVABLE_COMMAND_TAB_MVP",
-                       "STAGE_2_ONE_AGENT_THEN_TWO_WORKER_SWARM",
-                       "STAGE_3_SINGLE_GPU_INFERENCE_QUALIFICATION",
-                       "STAGE_4_FULL_WORKBENCH_AND_ECOSYSTEM_TAB"}
-    require(required_stages.issubset({stage.get("id") for stage in stages}),
-            "mission must define architecture → observable MVP → swarm → GPU → full Tab stages")
+    execution_model = manifest["execution_model"]
+    require(execution_model.get("mode") == "CONTINUOUS_PARALLEL_CLOSED_LOOP"
+            and execution_model.get("global_stage_barriers") is False
+            and execution_model.get("gpu_baseline_waits_for_two_worker_swarm") is False
+            and execution_model.get("agent_coding_track_waits_for_gpu_baseline") is False
+            and execution_model.get("no_second_llm_required") is True,
+            "execution model must use parallel local gates and keep GPU baseline/swarm independent")
+    workstreams = manifest["parallel_workstreams"]
+    workstream_ids = unique_ids(workstreams, "id", "parallel workstreams")
+    required_workstreams = {
+        "CONTROL_PLANE_DURABILITY_AND_STOP",
+        "MODEL_RUNTIME_AND_BACKEND_DISCOVERY",
+        "EARLY_GPU_BASELINE_AND_OPTIMISATION",
+        "AGENT_CODING_GOODPUT",
+        "COMMAND_CENTER_AND_WORKBENCH",
+        "MEMORY_CONSENT_AND_ECOSYSTEM",
+    }
+    require(required_workstreams.issubset(workstream_ids),
+            "mission must define the six concurrent workstreams")
+    for workstream in workstreams:
+        require(workstream.get("mode") == "PARALLEL_WITH_LOCAL_GATES",
+                f"{workstream.get('id')} must use local task gates, not global stage barriers")
+        require(set(workstream.get("tasks", [])).issubset(set(task_by_id)),
+                f"{workstream.get('id')} references an unknown task")
 
     task_checks = {
         "W0-07": {"W0-01", "W0-02", "W0-03", "W0-04", "W0-05", "W0-06"},
         "W1-16": {"W1-02", "W1-09", "W1-10", "W1-11", "W1-13"},
         "W2-11": {"W1-05", "W1-14", "W2-01"},
-        "W4-07": {"W0-04", "W0-06", "W4-01"},
+        "W4-07": {"W0-04", "W0-06"},
+        "W4-08": {"W2-09", "W4-03", "W4-04", "W4-07"},
         "W2-12": {"W2-10", "W2-04", "W2-07", "W2-11"},
         "W2-13": {"W2-01", "W1-09", "W1-15"},
         "W2-14": {"W2-01", "W2-11", "W2-12"},
@@ -913,9 +939,9 @@ def validate_manifest() -> tuple[int, int, int]:
             "Outcome runtime must consume the deterministic-first evaluation plane")
     require("W2-08" not in task_by_id["W2-05"].get("dependencies", []),
             "Agent Floor/Inspector MVP must not depend on optional local PC pairing")
-    require("W1-16" in task_by_id["W4-02"].get("dependencies", [])
-            and "W4-07" in task_by_id["W4-02"].get("dependencies", []),
-            "GPU lifecycle must depend on durable instance-loss recovery and backend qualification")
+    require(set(task_by_id["W4-02"].get("dependencies", [])) >= {"W1-02", "W1-09", "W1-10", "W4-05", "W4-07"}
+            and "W1-16" not in task_by_id["W4-02"].get("dependencies", []),
+            "first GPU lifecycle requires minimum durable storage/process STOP, not full Tab recovery")
 
 
     type2_task = task_by_id.get("W0-07")
@@ -941,8 +967,8 @@ def validate_manifest() -> tuple[int, int, int]:
             and any("no second llm" in item.lower()
                     for item in evaluator_task.get("acceptance", [])),
             "W2-11 must supply deterministic-first evaluator without a second LLM")
-    require(set(backend_task.get("dependencies", [])) >= {"W0-04", "W0-06", "W4-01"},
-            "W4-07 must qualify vendor backend portability after hardware/security audit")
+    require(set(backend_task.get("dependencies", [])) >= {"W0-04", "W0-06"},
+            "W4-07 must qualify vendor backend portability from hardware/security evidence without waiting for router/UI")
     require("W2-11" in task_by_id["W2-06"].get("dependencies", [])
             and any("no second llm" in item.lower()
                     for item in task_by_id["W2-06"].get("acceptance", [])),
@@ -953,9 +979,9 @@ def validate_manifest() -> tuple[int, int, int]:
             "cloud Agent Inspector must not wait for optional local PC pairing")
     require("W2-08" in task_by_id["W3-01"].get("dependencies", []),
             "remote browser/device integration must reuse the canonical Miniature Local PC Agent")
-    require("W1-16" in task_by_id["W4-02"].get("dependencies", [])
-            and "W4-07" in task_by_id["W4-02"].get("dependencies", []),
-            "GPU lifecycle must depend on durable off-instance recovery and backend qualification")
+    require(set(task_by_id["W4-02"].get("dependencies", [])) >= {"W1-02", "W1-09", "W1-10", "W4-05", "W4-07"}
+            and "W1-16" not in task_by_id["W4-02"].get("dependencies", []),
+            "GPU lifecycle must use minimum durable event/storage/process STOP gates, not full Tab completion")
 
     require(DECISION_SCHEMA_PATH.is_file(), "DecisionReceipt JSON Schema is missing")
     try:
