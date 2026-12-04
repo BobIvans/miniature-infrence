@@ -375,6 +375,29 @@ def validate_manifest() -> tuple[int, int, int]:
             "Inkling internal three-pass architecture must not be modified by the agent loop governor")
     require(model_policy.get("loop_policy_schema") == "schemas/agent_loop_policy.schema.json",
             "Inkling runtime must reference the bounded outer agent loop policy")
+    pilot = model_policy.get("pilot_loop_defaults", {})
+    pilot_expected = {
+        "max_agent_steps": 8,
+        "max_model_calls": 12,
+        "max_tool_calls": 20,
+        "max_retries": 2,
+        "max_child_tasks": 0,
+        "max_recursion_depth": 0,
+        "max_new_tokens_per_call": 4096,
+        "max_wall_seconds": 900,
+        "model_request_timeout_seconds": 120,
+        "tool_timeout_seconds": 120,
+        "repeated_action_limit": 2,
+        "no_progress_window": 2,
+    }
+    require(all(pilot.get(key) == value for key, value in pilot_expected.items()),
+            "pilot AgentLoopPolicy ceilings changed without updating the mission qualification")
+    require(pilot.get("retry_only_idempotent_tools") is True
+            and pilot.get("pause_on_stagnation") is True
+            and pilot.get("propagate_stop") is True
+            and pilot.get("on_limit") == "CHECKPOINT_AND_PAUSE"
+            and pilot.get("same_profile_retry_after_stall") is False,
+            "pilot loop policy must checkpoint, pause on stagnation and prohibit same-profile automatic relaunch")
     require("model_internal_loop_not_confused_with_agent_loop" in
             manifest["acceptance"].get("first_parallel_qualification", []),
             "qualification must distinguish model architecture passes from outer agent loops")
