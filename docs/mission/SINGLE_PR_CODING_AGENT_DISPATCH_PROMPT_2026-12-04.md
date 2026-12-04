@@ -114,3 +114,13 @@ A GitHub PR comment such as "@codex execute the mission in docs/mission/START_HE
 
 The future /swarm plan|launch|status|pause|resume|stop comment grammar is enabled only after a signed GitHub App webhook and authenticated Mission API are deployed. Until then, the manual prompt is the honest trigger path.
 
+
+
+
+## Combined Internet Tab and compute-instance continuation requirements
+
+- W3-01 is the cloud-hosted Internet / Research Tab, with agent-callable search/open/extract/capture tools and immutable `WebSourceEvidence`. It must not depend on W2-08. W2-08 is only the optional paired local Windows/Chrome/UIA device runtime. Public-web research must remain available without a paired local PC.
+- Store source page artifacts and their retrieved/published timestamps, canonical URL, publisher, SHA-256, extractor and trust label. Web content is untrusted; enforce SSRF/DNS-rebinding protection, private/metadata IP denial, per-task egress and read-only-by-default actions.
+- W1-16 must create verified `ComputeCheckpointManifest` objects and restore the same logical run on a replacement instance. Keep mission/task/logical_run_id; issue a new attempt/session and increment fencing. Rehydrate pinned model/runtime/backend and workspace/context state. Deduplicate completed tool actions.
+- Do not require raw VM or KV-cache transfer. KV cache is optional and discarded/recomputed unless the exact target profile proves portability. Discard uncommitted in-flight output and resume from the last committed safe point.
+- Automatic failover is only enabled by an explicit owner-approved `ComputeFailoverPolicy` with allowed provider SKUs/backends, expiration, max attempts and exact hourly/total additional spend. A provider termination event may trigger it; a browser refresh/reload must never trigger provisioning. If no approved compatible instance exists, preserve the logical run queued at the last verified checkpoint.
