@@ -268,7 +268,7 @@ def apply_russian_translations(
             or len(text_ru) > 20_000
         ):
             raise ValueError(
-                "each translation needs segment_id and 1..20000 characters of text_ru"
+                "translation requires a segment_id and non-empty text_ru of 1..20000 characters"
             )
         if segment_id in supplied:
             raise ValueError(f"duplicate translated segment: {segment_id}")

@@ -22,6 +22,13 @@ class EvaluationReceipt(VersionedModel):
     evidence_artifact_ids: tuple[str, ...] = Field(default=())
     notes: str = ""
     created_at_unix: int = Field(ge=0)
+    # Optional immutable provenance emitted by real sandbox evaluators.
+    base_commit: str | None = None
+    candidate_patch_sha256: str | None = None
+    evaluator_image_digest: str | None = None
+    exit_code: int | None = None
+    duration_seconds: float | None = Field(default=None, ge=0)
+    log_sha256: str | None = None
 
     def model_post_init(self, __context) -> None:  # noqa: ANN001
         if self.verdict not in VERDICTS:

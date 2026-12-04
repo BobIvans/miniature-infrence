@@ -321,7 +321,7 @@ def compile_laya_script(
 def _require_loopback_url(value: str, label: str) -> str:
     parsed = urllib.parse.urlparse(value)
     if parsed.scheme != "http" or parsed.hostname not in LOCAL_HOSTS or parsed.port is None:
-        raise LayaError(f"{label} must be an explicit http://127.0.0.1:<port> URL")
+        raise LayaError(f"{label} must be an explicit loopback http://127.0.0.1:<port> URL")
     if parsed.username or parsed.password or parsed.query or parsed.fragment:
         raise LayaError(f"{label} must not contain credentials, query or fragment")
     return value.rstrip("/")

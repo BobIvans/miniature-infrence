@@ -378,7 +378,7 @@ def _cmd_mi300x_benchmark(args: argparse.Namespace) -> int:
     if args.out:
         target = Path(args.out).expanduser()
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(encoded + "\\n", encoding="utf-8")
+        target.write_text(encoded + "\n", encoding="utf-8")
     print(encoded)
     return 0
 
