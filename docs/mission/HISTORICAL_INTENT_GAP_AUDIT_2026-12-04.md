@@ -40,3 +40,22 @@ Construct \`Aim → Intent → Topic/Idea → Function/Symbol → Task/PR → Ru
 Type-2 review is a deliberate second pass on ambiguous/high-impact merges, conflicting requests, architecture/privacy/permission/commercial decisions. It reads linked evidence, alternatives, supporting/contradicting material, reviewer/confidence and concise rationale. Do not store hidden chain-of-thought.
 
 The output includes complete source coverage, requested-but-unimplemented functions/ideas, doc-only features, partial/blocked/unknown items, correlation graph, conflicts, current research with dated sources/licences, priority ranking and next-task proposals. New work still requires TaskSpec admission and user/budget authority.
+
+
+## Executable coverage compiler addendum (2026-12-04)
+
+A deterministic first-pass helper now complements W2-10:
+
+- src/inference_factory/intent_reconciliation/coverage.py
+- reconcile_intent_coverage(user_intents, source_scopes, implementation_evidence)
+- tests/intent_reconciliation/test_coverage.py
+
+It preserves each original intent occurrence and correlates it with code, documentation, task and blocker evidence. It distinguishes IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED, NOT_FOUND_IN_SCANNED_SCOPE, UNKNOWN_COVERAGE and NON_USER_AUTHORED.
+
+Crucial negative-evidence rule: the function returns NOT_FOUND_IN_SCANNED_SCOPE only when the importer supplies explicit COMPLETE coverage, exact expected/imported counts, and zero omissions/errors. Otherwise absence is UNKNOWN_COVERAGE; it is never evidence that the user did not ask for something.
+
+Code is structurally classified IMPLEMENTED_VERIFIED only when a pinned repository/commit/path/symbol, test receipt, independent evaluation receipt and trusted-verifier reference are all present. The function does not authenticate those external objects itself: W2-10 adapters must resolve and verify them against canonical Git/CI/runtime/evaluation stores before passing the evidence. It does not store raw source text, create tasks, grant permissions or dispatch agents.
+
+The existing reconcile_request_delivery() was tightened in the same change: complete-looking fields alone no longer self-certify a save or implementation. The caller must pass the receipt ID in verified_receipt_ids after trusted canonical-store/provenance validation. Missing or untrusted receipts remain ACTION_REQUIRED / UNVERIFIED_DELIVERY, never verified completion.
+
+The new functions are deterministic projections, not the full W2-10 historical scanner or W2-12 event-driven candidate service. Full import coverage, RepoIntel integration, durable receipt authentication, EventStore persistence and independent source-to-code audits remain implementation work.
