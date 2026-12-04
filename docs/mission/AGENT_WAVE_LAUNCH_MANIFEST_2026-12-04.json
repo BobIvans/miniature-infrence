@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.4",
+  "schema_version": "command-center-master-mission.v1.5",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -1687,6 +1687,43 @@
           ],
           "budget_profile": "DEEP_BOUNDED",
           "risk_tier": "MEDIUM"
+        },
+        {
+          "id": "W2-16",
+          "owner": "M1-000",
+          "scope": "Implement Open-World Dynamic DAG expansion over the canonical Mission Task DAG: discover and admit new tasks from user intents, repository/CI/runtime/observer/experiment evidence; support arbitrary long-horizon graph growth and resumable milestones without a global task-count/depth ceiling.",
+          "dependencies": [
+            "W2-10",
+            "W2-11",
+            "W2-12",
+            "W2-14",
+            "W2-15"
+          ],
+          "paths": [
+            "src/inference_factory/planning/dynamic_dag",
+            "tests/planning/dynamic_dag",
+            "docs/mission/OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Treat the static manifest as a seed/versioned plan, never as the maximum number or depth of future tasks; persist newly admitted TaskSpecs in the existing canonical Task DAG/EventStore.",
+            "Generate source-linked TaskProposal candidates from newly imported user requests, repo graph/commit deltas, CI/tests/security/runtime failures, UI observer findings, provider/model changes, resource events and experiment receipts.",
+            "Allow a candidate to propose further children, research, implementation, alternative, benchmark and independent verification tasks; preserve parent/child graph ancestry and unique stable task IDs.",
+            "Support unknown/unusual task classes through an extensible generic TaskSpec/capability contract; novelty or absence from the seed manifest alone must never deny a task.",
+            "Do not impose a global lifetime maximum task count or fixed maximum sequence of resumed milestones. Bound actual active concurrency and each attempt's tokens, model/tool calls, time, cost, resources and permissions separately.",
+            "Checkpoint long-horizon work and continue it as a new immutable attempt/budget revision after an authorized extension; retain prior attempts and failures.",
+            "Count new evidence, eliminated hypotheses, reproduced/narrowed failures and dependency resolution as progress even when no code diff exists.",
+            "Automatically persist candidates when policy permits, but actual dispatch must pass canonical ownership, ACL, consent, budget, resource, path/interface lease and approval admission.",
+            "Test dynamic task creation, nested expansion, unknown task type fallback, duplicate candidate idempotency, cycles, stale parents, restart, pause/STOP, budget extension, partial failure and long-horizon continuation.",
+            "Do not alter Inkling's trained three internal passes; W2-09 governs only the outer agent/task loop."
+          ],
+          "required_artifacts": [
+            "dynamic_dag_expansion_receipt",
+            "task_candidate_provenance_graph",
+            "long_horizon_checkpoint_resume_tests",
+            "open_world_admission_and_stop_test_receipt"
+          ],
+          "budget_profile": "DEEP_BOUNDED",
+          "risk_tier": "HIGH"
         }
       ]
     },
@@ -1821,7 +1858,11 @@
             "Classify ChatGPT Free consumer UI as USER_MEDIATED_UI only; never scrape private UI sessions, copy cookies, share account credentials or bypass usage limits.",
             "A provider's own use of Free Tier prompts never grants Miniature a downstream training licence; bind each content source to provider and user consent policies.",
             "Expose one versioned integration registry for tools/workflows/MCP adapters with health, scopes, supported actions, terms/policy snapshot and last verification time.",
-            "Denied, revoked, expired or changed OAuth scope fails closed; selected sources remain isolated by tenant and ACL."
+            "Denied, revoked, expired or changed OAuth scope fails closed; selected sources remain isolated by tenant and ACL.",
+            "Expose the same canonical Mission/Function APIs through a thin, optional MCP server and ChatGPT Apps SDK UI adapter; do not create a second scheduler, function registry, EventStore or permission authority.",
+            "Provide read/query tools for mission status, agent inspection, repository/function search, artifact/evaluation lookup and UI/product analytics; write tools require canonical TaskSpec, auth, budget and approval.",
+            "Support the user's explicitly authorized selected ChatGPT browser tab through the Local PC Agent as a separate user-mediated UI capability when permitted; do not extract cookies, scrape hidden state or turn an individual ChatGPT subscription allowance into a transferable quota pool.",
+            "Keep provider/model capabilities and availability as live metadata; ChatGPT app/connector availability depends on supported plan/workspace configuration and user authorization."
           ],
           "required_artifacts": [
             "integration_registry_contract",
@@ -1888,6 +1929,77 @@
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "HIGH"
+        },
+        {
+          "id": "W3-05",
+          "owner": "M1-008",
+          "scope": "Build an independent browser UI observer/acceptance agent that verifies actual features delivered by UI/build agents against immutable FeatureSpecs, rendered screens, real backend state, interaction paths, accessibility and restart behaviour.",
+          "dependencies": [
+            "W2-05",
+            "W2-11",
+            "W3-02",
+            "W3-04"
+          ],
+          "paths": [
+            "src/inference_factory/ui_observer",
+            "tests/ui_observer",
+            "docs/mission/OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "The observer receives a pinned UI release/build SHA and source-linked FeatureSpec, and runs from a separate clean test identity/workspace from the builder.",
+            "Observe actual rendered UI through a browser automation adapter such as Playwright, accessibility tree and DOM; do not accept builder self-report, mock-only state or screenshot-only evidence as backend proof.",
+            "Independently execute normal, empty, invalid, delayed, offline, disconnected, permission denied, retry, STOP, pause/revoke and restart/reconnect journeys from FeatureSpec acceptance criteria.",
+            "For every action, assert the real canonical API/EventStore/task/artifact outcome; a click or optimistic frontend response is not proof of success.",
+            "Capture bounded screenshots, accessibility snapshots, test traces, console/network error classes and backend receipts as immutable test artifacts pinned to the UI SHA.",
+            "Check keyboard/focus/accessible names, responsive viewports, major loading/error states and stale-session behaviour.",
+            "Observer/evaluator is read-only against the candidate build and cannot modify or approve the builder's patch; report failures as source-linked tasks through the canonical DAG.",
+            "No real-user account, private user data or live device is used without the required test identity, scope and permission."
+          ],
+          "required_artifacts": [
+            "feature_spec_to_ui_test_matrix",
+            "independent_browser_observation_receipt",
+            "backend_outcome_assertions",
+            "accessibility_and_responsive_report",
+            "reproducible_failure_artifacts"
+          ],
+          "budget_profile": "STANDARD_BOUNDED",
+          "risk_tier": "MEDIUM"
+        },
+        {
+          "id": "W3-06",
+          "owner": "M1-002",
+          "scope": "Implement privacy-aware semantic interaction telemetry and product evidence analytics that connect feature exposure and user actions to verified function completion, errors, friction and user value.",
+          "dependencies": [
+            "W1-09",
+            "W1-13",
+            "W2-07",
+            "W3-02",
+            "W3-05"
+          ],
+          "paths": [
+            "src/inference_factory/product_analytics",
+            "schemas/ui_interaction_event.schema.json",
+            "tests/product_analytics",
+            "docs/mission/OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Define stable semantic events FEATURE_EXPOSED, CONTROL_ACTIVATED, ACTION_SUBMITTED, ACTION_SUCCEEDED, ACTION_FAILED, OUTCOME_VERIFIED, HELP_OPENED, FLOW_ABANDONED, PERMISSION_REQUESTED/GRANTED/DENIED and RETRY_OCCURRED.",
+            "Record feature/control ID, UI build SHA, cohort, pseudonymous session/tenant, time, latency, result/error class and linked task/run/outcome references where available.",
+            "Do not collect raw input-field values, passwords, secrets, clipboard contents, arbitrary keystrokes, full DOM/user content or screen/microphone recordings as ordinary click analytics.",
+            "Separate operational events necessary to run the service from optional product-research telemetry; define legal basis, notice, purpose, access and retention before production analytics is enabled.",
+            "Join events to canonical API/EventStore/artifact/evaluation outcomes; a click alone never increments verified-completion metrics.",
+            "Report exposure-to-completion funnels, completion and outcome verification, time-to-value, retries, abandonment, errors, permission denials, correction/rework, repeat use, accessibility and cost per verified function.",
+            "Compare releases/cohorts with statistical caution; do not optimize raw clicks, screen time or button presses as primary success measures.",
+            "Allow the Product Evidence Analyst to propose dynamic DAG follow-up tasks when repeated friction or failures are supported by sufficient evidence, subject to normal TaskSpec admission."
+          ],
+          "required_artifacts": [
+            "ui_interaction_event_schema",
+            "privacy_and_retention_policy",
+            "feature_completion_funnel_report",
+            "verified_outcome_analytics_receipt"
+          ],
+          "budget_profile": "STANDARD_BOUNDED",
+          "risk_tier": "MEDIUM"
         }
       ]
     },
@@ -2935,6 +3047,43 @@
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
           "risk_tier": "HIGH"
+        },
+        {
+          "id": "W6-15",
+          "owner": "M1-007",
+          "scope": "Design and qualify a future paid, on-demand residential-egress access product using consenting contributor nodes; customers pay for a controlled session through a participant's residential network exit, not for ownership/transfer of an IP address.",
+          "dependencies": [
+            "W1-15",
+            "W6-05",
+            "W6-07",
+            "W6-08",
+            "W6-12"
+          ],
+          "paths": [
+            "src/inference_factory/resources/residential_egress",
+            "schemas/residential_egress_session.schema.json",
+            "tests/resources/residential_egress",
+            "docs/mission/OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Keep residential egress globally NOT_ENABLED until the product-specific legal, ISP-contract, privacy, security and abuse-response gates are approved; it is not a default route for the swarm or ordinary inference.",
+            "Provision a session only after an authenticated customer explicitly requests and pays for a qualifying residential-egress use case and a consenting contributor's offer/node passes eligibility.",
+            "The customer buys time/traffic/session access through a node; the participant's ISP-assigned IP address is not sold or transferred as property.",
+            "Bind sessions to customer identity, use class, task/purpose, destinations, byte/rate/time caps, contributor offer, node fingerprint, metering and settlement receipts.",
+            "Support participant/customer pause, expiry, dispute, abuse report, immediate quarantine, cooldown and revoke; do not permit unauthenticated arbitrary public relay.",
+            "Implement measurable IP reputation/health checks, anomaly/rate limits, blocklist signals and replacement/quarantine workflow; do not guarantee that any IP will always remain clean or free of external blocklists.",
+            "Do not inspect arbitrary payloads or collect unrelated browsing histories as a general reputation check; use minimum necessary network metadata with a documented retention policy.",
+            "Assess DSA/ePrivacy/Latvian telecom and ISP contract classification against actual technical functionality; do not assume the mere-conduit category or a telecom-provider exemption without legal review.",
+            "No contributor residential egress is used by existing swarm jobs until the paid product is deliberately enabled through this task's launch gate."
+          ],
+          "required_artifacts": [
+            "residential_egress_product_spec",
+            "legal_and_isp_activation_review",
+            "ip_reputation_and_abuse_response_plan",
+            "metering_and_settlement_receipt_tests"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH"
         }
       ]
     }
@@ -3513,7 +3662,25 @@
     "unrestricted_open_proxy": false,
     "cross_user_sharing_requires_separate_opt_in": true,
     "training_data_rights_and_lineage_review_required": true,
-    "production_activation_requires_legal_and_security_review": true
+    "production_activation_requires_legal_and_security_review": true,
+    "shared_compute_package": "ONE_COHERENT_SHARED_COMPUTE_PARTICIPATION_PACKAGE",
+    "hardware_package_may_bundle": [
+      "CPU_COMPUTE",
+      "GPU_COMPUTE",
+      "NPU_COMPUTE",
+      "RAM_RESERVATION",
+      "RAM_BANDWIDTH",
+      "STORAGE"
+    ],
+    "one_primary_accept_action": true,
+    "separate_user_dialog_per_hardware_type_required": false,
+    "residential_egress_mode": "FUTURE_PAID_ON_DEMAND_PRODUCT",
+    "residential_egress_enabled": false,
+    "residential_egress_default_route": false,
+    "residential_egress_requires_customer_request_and_purchase": true,
+    "residential_egress_ip_ownership_transferred": false,
+    "residential_egress_product_launch_legal_isp_security_gate": true,
+    "optional_data_training_and_media_purposes_remain_distinct": true
   },
   "evaluation_policy": {
     "schema": "schemas/evaluation_policy.schema.json",
@@ -3742,7 +3909,8 @@
         "W2-11",
         "W2-12",
         "W2-14",
-        "W2-15"
+        "W2-15",
+        "W2-16"
       ]
     },
     {
@@ -3757,7 +3925,9 @@
         "W3-01",
         "W3-02",
         "W3-03",
-        "W3-04"
+        "W3-04",
+        "W3-05",
+        "W3-06"
       ]
     },
     {
@@ -3772,7 +3942,8 @@
         "W6-05",
         "W6-06",
         "W6-13",
-        "W6-14"
+        "W6-14",
+        "W6-15"
       ]
     }
   ]
