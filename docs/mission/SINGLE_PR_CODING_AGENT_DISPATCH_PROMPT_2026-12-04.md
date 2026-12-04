@@ -26,6 +26,25 @@ Keep AMD and NVIDIA separate node adapters. Supabase is optional; use local/mock
 Respect every safety default: no unapproved spend, GPU provisioning, provider activation, model download, deployment, wallet signing, transaction sending, live financial execution, auto-merge or hidden capture. Keep live_enabled=false, sign_enabled=false, send_enabled=false and execution_authority=NONE.
 
 Update the machine manifest and task ledger as each verified task changes state. Keep every unknown explicit. Do not mark the command center complete until the global Definition of Done and clean-room evaluator pass.
+
+
+Execute the Agent Floor runtime tasks from the current manifest in dependency order; do not treat these as already-running workers:
+
+- W1-08: extend the existing EventStore with bounded `events_after(cursor, limit, filters)`, durable monotonic row-ID cursors, and indexes for mission/task/run/session. Do not query run/session by parsing unindexed JSON payloads on every page. Preserve compatibility with legacy rows and idempotency.
+- W1-09: add schema-versioned EventEnvelope instrumentation with unique session identity, heartbeat, activity/tool, checkpoint, artifact and terminal events.
+- W1-10: add an independent host supervisor; missing process evidence is UNKNOWN, explicit exit revokes liveness, PID reuse is guarded by process-start identity, and STOP is complete only after the process tree is reaped.
+- W1-13: incrementally materialize Agent Floor session projections in the same canonical EventStore database. Commit projected rows and projection cursor atomically; rebuild from the immutable event log; never scan all history for each snapshot.
+- W1-11: expose authenticated read-only snapshot/history API and SSE replay. The API snapshot returns the projection watermark and event high-water ID; SSE resumes after that cursor so snapshot-to-stream handoff has no gap.
+- W1-14: independently qualify the complete observer path with two local OS child processes, projection replay, API authorization, SSE reconnect and observer restart. This is local process integration, not cloud-worker qualification.
+- W1-12: compile/validate the immutable TaskSpec before mission dispatch. W1-01 cannot dispatch if this gate is missing or stale.
+- W2-05: port the selected local UI pieces from PR #87 only after the observer integration receipt passes. Replace legacy GET-only polling with the authenticated snapshot/SSE contract.
+
+Source references are pinned and unmerged:
+- PR #89 head `4db8362807d31c930b06f9d66db4a898cb8dc2f1` is a source candidate for EventStore, scheduler, Hermes worker, halt and evaluator code; it is stacked on PR #87 and its Docker/Hermes E2E uses fake adapters.
+- PR #87 head `01a468d8045ad4e14782a4e5732d44b5455d01be` is a local UI/source candidate; its current local GET endpoints are not the hosted authenticated observer API or SSE.
+
+Inspect these exact revisions, port only the required files/contracts, and run tests against the parent PR head. Do not merge either stacked PR wholesale or claim their unmerged code exists on main.
+
 ~~~
 
 ## Current manual use
