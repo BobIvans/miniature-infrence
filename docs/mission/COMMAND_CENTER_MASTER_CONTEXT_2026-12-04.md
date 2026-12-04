@@ -324,3 +324,12 @@ The user-referenced open-source workbench appears to be BB (get-bb/bb), an agent
 W3-10 qualifies BB as an optional UI/thread client and Cloudroom Core as an optional harness/session adapter against Miniature-native Monaco/ACP/process adapters. Miniature keeps mission DAG, TaskSpec, leases/fencing, user permissions, budgets, EventStore, source Library, STOP, evaluator and single integration writer. The first spike uses a synthetic repo and CPU-only no-spend execution.
 
 Security gates include BB's unauthenticated remote development API being blocked from untrusted networks and Cloudroom Core remaining localhost/token-authenticated behind a private HTTPS/tunnel route (never public Funnel). Cloudroom's agent no-approval behavior means Miniature must pre-admit each exact task/capability before launch. The candidate must prove OS/user isolation, event/session mapping, process STOP, durable checkpoint import and cross-instance recovery before adoption.
+
+
+## Federated free coding capacity, user data and storage fabric
+
+See [FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md](FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md) for the dated provider-entitlement, local Codex Free, Cloudroom, BYOS/Telegram, review coverage, resource-placement, data-rights and financing research.
+
+The implementation is assigned to existing task owners: W0-09 (SOTA/control-plane comparison), W1-18 (data lifecycle and enforceable user controls), W2-17/W2-18/W2-21 (multi-chat claims, pinned review packets and GitHub projections), W2-22 (typed context-revision proposals and approval), W3-11 (external floor bridge), W4-11 (user-owned local Codex/free-capacity and entitlement registry), W5-05 (per-user Telegram BYOS), W6-08 (typed heterogeneous resource placement) and W6-22 (capital-readiness evidence).
+
+Important boundaries: ChatGPT Free/Codex Local is a user-owned local harness with its own limited quota, not an API or transferable token pool. Provider entitlements stay account-bound. Telegram user history is searchable only within each user's own authorized account/sources. BYOS is optional and user-controlled; Miniature retains canonical event/source metadata and documents retention, export, deletion and recovery limits. Emoji labels mirror typed claim receipts and never prove work by themselves.
