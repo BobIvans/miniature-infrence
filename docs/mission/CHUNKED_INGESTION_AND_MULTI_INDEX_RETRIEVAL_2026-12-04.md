@@ -165,3 +165,35 @@ The canonical graph may be physically distributed across domain owners. Studious
 - LlamaIndex hierarchical node parser: https://developers.llamaindex.ai/python/framework-api-reference/node_parsers/hierarchical/
 - RAPTOR (ICLR 2024): https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html
 - Late Chunking: https://arxiv.org/abs/2409.04701
+
+
+## 10. End-to-end processing lifecycle and DecisionReceipt
+
+The two sequences are complementary, not competing architectures.
+
+### Processing lifecycle
+
+`ACQUIRE → PRESERVE ORIGINAL → VERIFY → PARSE → IDENTIFY → LINK → RETRIEVE → TYPE-2 REVIEW (WHEN TRIGGERED) → BUILD AGENT CONTEXT → EXECUTE → PERSIST OUTPUTS → EVALUATE → WRITE DECISION RECEIPT → UPDATE CURRENT-STATE PROJECTIONS`
+
+Important ordering rules:
+
+1. Persist the original source object and its acquisition metadata before parsing or transformation.
+2. Verify hashes, source identity, counts and attachment coverage before marking ingestion complete.
+3. Identify topics/ideas/entities/functions as candidate links; preserve each original source occurrence.
+4. Type-2 review is selective: invoke it for ambiguous merges, contradictions, low-confidence retrieval and high-impact architecture/security/cost/financial decisions. Do not invoke a reasoning model for every chunk, heartbeat, status update or deterministic lookup.
+5. Build a task-scoped context capsule with source IDs, evidence locations, hashes, uncertainty and omissions.
+6. During execution, persist tool events, output artifacts, patches, logs and checkpoints before asking the evaluator to accept or reject the work. If evaluation fails or the worker crashes, the produced artifacts remain recoverable.
+7. The evaluator writes a verdict against immutable artifact hashes. Only then update accepted/current-state projections; never overwrite the historical run or its rejected evidence.
+
+### DecisionReceipt schema
+
+Use `schemas/decision_receipt.schema.json` for the portable JSON contract:
+
+`Decision ID → Subject IDs → Source IDs → Alternatives → Evidence → Verdict → Reviewer → Confidence → Short rationale → Timestamp/Policy version`
+
+The receipt also links the task/run where applicable, plus superseded/conflicting decision IDs and human-approval state.
+
+Evidence must resolve to an exact source/message/artifact/hash and locator (line range, symbol, page, or timecode). The rationale is a short inspectable explanation, not a transcript of private deliberation. Hidden model chain-of-thought is not collected or stored.
+
+The decision record is append-only. A later correction creates a new decision linked by `SUPERSEDES` or `CONFLICTS_WITH`; it does not edit away the earlier receipt.
+
