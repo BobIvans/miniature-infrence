@@ -1,0 +1,398 @@
+{
+  "schema_version": "unified-agent-system-wave.v1.0",
+  "mission_id": "UNIFIED-AGENT-SYSTEM-2026-12-04",
+  "state": "PLANNED_NOT_DISPATCHED",
+  "target": {
+    "repository": "BobIvans/miniature-infrence",
+    "base_branch": "main",
+    "base_sha": "e8154a68b78229403dda95ef01f59974fa67220e",
+    "integration_branch": "codex/unified-agent-system-single-pr-2026-12-04",
+    "integration_policy": "ONE_PUBLIC_PR_ONE_INTEGRATION_WRITER"
+  },
+  "language": {
+    "repository_and_agent_work_language": "en",
+    "user_conversation_language": "ru",
+    "preserve_original_source_language": true,
+    "english_normalized_derivatives": true
+  },
+  "source_prs": [
+    {
+      "number": 87,
+      "state": "OPEN_DRAFT",
+      "role": "Control Center UI source"
+    },
+    {
+      "number": 89,
+      "state": "OPEN_DRAFT",
+      "role": "Autonomous coding loop and code foundation; its head is the integration branch ancestor"
+    },
+    {
+      "number": 90,
+      "state": "OPEN_DRAFT",
+      "role": "Cloud command center and inference lifecycle specification"
+    },
+    {
+      "number": 91,
+      "state": "OPEN_DRAFT",
+      "role": "Memory retrieval, context, and parallel launch specification"
+    },
+    {
+      "number": 92,
+      "state": "OPEN_DRAFT",
+      "role": "Provider/browser/storage federation specification"
+    }
+  ],
+  "coordinator": {
+    "role_id": "W0",
+    "responsibility": "Refresh SHAs, audit PR ancestry and code owners, freeze shared interfaces, assign exclusive task leases, dispatch workstreams, serialize integration, report durable evidence.",
+    "may_not": [
+      "claim agents are running without worker/session IDs and leases",
+      "allow multiple agents to write the integration branch",
+      "resolve review threads without verifying fixes",
+      "merge without independent review and human approval",
+      "enable spend, sign, send, borrow, deploy or production authority"
+    ]
+  },
+  "dispatch": {
+    "initial_mode": "READ_ONLY_AUDIT",
+    "implementation_after": "W0_OWNER_MAP_AND_CONTRACT_FREEZE",
+    "initial_parallel_workstreams": 5,
+    "initial_real_worker_qualification": 2,
+    "expand_only_after_evidence": [
+      3,
+      5,
+      8,
+      16,
+      32
+    ],
+    "require_separate_worktree_per_implementation_task": true,
+    "require_exclusive_path_ownership": true,
+    "require_transactional_task_claims": true,
+    "require_monotonic_fencing_tokens": true,
+    "require_idempotent_dispatch": true,
+    "require_one_serial_integration_writer": true,
+    "require_independent_evaluator": true,
+    "child_public_pull_requests": false,
+    "integration_branch_writers": 1,
+    "live_execution_authority": "NONE",
+    "wallet_signing": false,
+    "transaction_sending": false,
+    "auto_merge": false,
+    "production_deploy": false,
+    "external_spend_default": 0
+  },
+  "git_coordination": {
+    "idempotency_key": "sha256(repository_full_name|pr_number|integration_head_sha|wave_id|task_id|task_generation)",
+    "task_claim": "transactional compare-and-swap; one active owner per task generation",
+    "lease_fields": [
+      "task_id",
+      "generation",
+      "owner_agent_id",
+      "base_sha",
+      "branch",
+      "worktree_id",
+      "owned_paths",
+      "lease_expires_at",
+      "fencing_token",
+      "budget_ref",
+      "permission_ref"
+    ],
+    "duplicate_claim": "return ALREADY_CLAIMED; claimant may only review/help until ownership is explicitly transferred",
+    "lease_expiry": "inspect branch and artifacts before reassignment; increment fencing token",
+    "stale_worker": "reject result publication and integration when fencing token is not current",
+    "branch_policy": "one isolated task branch per implementation owner; no concurrent push to integration branch",
+    "integration": "single writer applies accepted commits using expected-head compare-and-swap; no force push; rebase and retest after head movement",
+    "overlap_policy": "path and shared-contract conflicts serialize; disjoint paths may proceed in parallel; same-file symbol concurrency disabled until proven safe"
+  },
+  "waves": [
+    {
+      "wave_id": "W0-BASELINE",
+      "mode": "READ_ONLY",
+      "state": "PLANNED",
+      "purpose": "Refresh exact refs, inspect runtime code and open PR ancestry, map canonical owners, run baseline tests, freeze API/file ownership.",
+      "tasks": [
+        {
+          "task_id": "W0-01",
+          "role": "Miniature code and runtime cartographer",
+          "scope": "Scheduler, task ledger, worker, evaluator, inference, memory, UI and API entrypoints."
+        },
+        {
+          "task_id": "W0-02",
+          "role": "Cross-repository owner auditor",
+          "scope": "Studious RepoIntel/memory and Scaling Chrome Extensions browser/Library/local runtime owners."
+        },
+        {
+          "task_id": "W0-03",
+          "role": "PR ancestry and CI auditor",
+          "scope": "Open/merged PR graph, changed paths, base/head SHAs, check status, overlap and regressions."
+        },
+        {
+          "task_id": "W0-04",
+          "role": "Security and permission auditor",
+          "scope": "Tenant boundaries, shell/sandbox, credentials, capture consent, tool grants, STOP and evaluator protection."
+        },
+        {
+          "task_id": "W0-05",
+          "role": "Interface and acceptance architect",
+          "scope": "Freeze task/event/lease/ChangeIntent/context/API schemas and integration path."
+        }
+      ],
+      "acceptance": [
+        "Every capability is classified VERIFIED, IMPLEMENTED_UNQUALIFIED, IMPLEMENTED_UNBOUND, PARTIAL, FIXTURE_ONLY, STUB, PLANNED, BLOCKED or UNKNOWN.",
+        "Every canonical data/control owner and current code symbol is referenced with an exact SHA.",
+        "No open PR is treated as merged.",
+        "Shared schemas and exclusive file ownership are frozen before W1 implementation.",
+        "Baseline test commands/results and known failures are recorded."
+      ]
+    },
+    {
+      "wave_id": "W1-CORE-EXECUTION",
+      "mode": "PARALLEL_IMPLEMENTATION_AFTER_W0",
+      "state": "PLANNED",
+      "workstreams": [
+        {
+          "task_id": "W1-01",
+          "role": "Durable Control Plane Engineer",
+          "ownership_area": "task_ledger_leases",
+          "scope": "Harden task/run ledger, transactional claim, fencing, event outbox, budgets, halt and recovery.",
+          "depends_on": [
+            "W0-01",
+            "W0-05"
+          ],
+          "acceptance": "Concurrent duplicate claim test admits one owner; stale fence rejected; crash/restart recovers durable state."
+        },
+        {
+          "task_id": "W1-02",
+          "role": "Agent Supervisor Engineer",
+          "ownership_area": "dispatcher_worker_lifecycle",
+          "scope": "Capability routing, idempotent dispatch, heartbeat, bounded retry, cancellation, pause/resume and backpressure.",
+          "depends_on": [
+            "W0-01",
+            "W0-05"
+          ],
+          "acceptance": "Two real isolated workers receive distinct tasks, stream events, heartbeat and stop."
+        },
+        {
+          "task_id": "W1-03",
+          "role": "Workspace and Git Integration Engineer",
+          "ownership_area": "workspace_change_intent_integration",
+          "scope": "Isolated worktrees, sandbox qualification, path ownership, ChangeIntent, actual-diff admission and single-writer queue.",
+          "depends_on": [
+            "W0-03",
+            "W0-04",
+            "W0-05"
+          ],
+          "acceptance": "Disjoint patches progress concurrently; overlapping paths serialize; stale base must rebase and retest."
+        },
+        {
+          "task_id": "W1-04",
+          "role": "Browser Control Center Engineer",
+          "ownership_area": "control_center_ui",
+          "scope": "One-tab UI, real agent roster, inspector, event timeline, workspace preview, patch/evaluation inspector and STOP.",
+          "depends_on": [
+            "W1-01",
+            "W1-02"
+          ],
+          "acceptance": "Every displayed status maps to real task/session/event API; stop changes actual worker state."
+        },
+        {
+          "task_id": "W1-05",
+          "role": "Independent Security and Evaluation Engineer",
+          "ownership_area": "independent_evaluation",
+          "scope": "Protected tests, clean-checkout evaluator, worker isolation and concurrency failure injection.",
+          "depends_on": [
+            "W0-04"
+          ],
+          "acceptance": "Independent evaluator qualifies the two-worker vertical slice; mock-only results remain SIMULATED."
+        }
+      ]
+    },
+    {
+      "wave_id": "W2-MEMORY-REPOINTEL",
+      "mode": "PARALLEL_SPECIALIST_WORKSTREAMS_AFTER_W1_CONTRACTS",
+      "state": "PLANNED",
+      "workstreams": [
+        {
+          "task_id": "W2-01",
+          "role": "Hybrid Memory Retrieval Engineer",
+          "ownership_area": "hybrid_memory_context",
+          "scope": "Keep typed ledger canonical; exact-ID, metadata, BM25/FTS, entity, RepoIntel graph, optional vectors, temporal rerank and context packing.",
+          "depends_on": [
+            "W0-02",
+            "W0-05"
+          ],
+          "acceptance": "Same frozen query set compares raw-context, typed, hybrid, hybrid+Type-2 and adaptive evidence expansion."
+        },
+        {
+          "task_id": "W2-02",
+          "role": "Type-2 Decision Verification Engineer",
+          "ownership_area": "decision_receipts",
+          "scope": "Evidence-linked DecisionReceipts for ambiguity, conflict, revival, evolution and high-impact classification.",
+          "depends_on": [
+            "W2-01"
+          ],
+          "acceptance": "False merge/split and source attribution tests; no hidden chain-of-thought persisted."
+        },
+        {
+          "task_id": "W2-03",
+          "role": "RepoIntel Capsule and Function Map Engineer",
+          "ownership_area": "repo_intel_consumer",
+          "scope": "Consume exact-SHA Studious capsules, function IDs, callers/tests, context and scoped task creation.",
+          "depends_on": [
+            "W0-02",
+            "W1-01"
+          ],
+          "acceptance": "Wrong SHA/hash rejected; exact function selection produces a task bound to repository/base SHA/symbol."
+        }
+      ]
+    },
+    {
+      "wave_id": "W3-COMPUTE-AND-FEDERATION",
+      "mode": "PARALLEL_ADAPTER_WORK_AFTER_CORE",
+      "state": "PLANNED",
+      "workstreams": [
+        {
+          "task_id": "W3-01",
+          "role": "Inference Scheduler Engineer",
+          "ownership_area": "inference_admission",
+          "scope": "Separate logical agents and model generations; bounded queues, batching, backpressure, fairness, quotas and cancellation.",
+          "depends_on": [
+            "W1-01",
+            "W1-02"
+          ],
+          "acceptance": "Load tests prove bounded queues and report actual admitted inference concurrency."
+        },
+        {
+          "task_id": "W3-02",
+          "role": "AMD and NVIDIA Provider Engineer",
+          "ownership_area": "compute_provider_adapters",
+          "scope": "Separate node adapters, capability fingerprints, model compatibility, telemetry and explicit lifecycle states.",
+          "depends_on": [
+            "W0-04",
+            "W3-01"
+          ],
+          "acceptance": "Mock adapter receipts pass; hardware stays UNKNOWN/UNQUALIFIED without exact live evidence."
+        },
+        {
+          "task_id": "W3-03",
+          "role": "Cloud and Local Runtime Federation Engineer",
+          "ownership_area": "cloud_local_integration",
+          "scope": "Cloud-first authenticated runtime, optional paired PC/browser bridge and optional storage/auth adapters.",
+          "depends_on": [
+            "W0-02",
+            "W0-04",
+            "W1-04"
+          ],
+          "acceptance": "Hosted mode works without local connector; connector grants are scoped, visible and revocable; no cloud project created without approval."
+        }
+      ]
+    },
+    {
+      "wave_id": "W4-INTEGRATION-RELEASE",
+      "mode": "SERIAL",
+      "state": "PLANNED",
+      "tasks": [
+        {
+          "task_id": "W4-01",
+          "role": "Integration Director",
+          "scope": "Apply accepted commits serially to one integration branch; resolve conflicts; preserve all ownership and evidence."
+        },
+        {
+          "task_id": "W4-02",
+          "role": "Independent End-to-End Evaluator",
+          "scope": "Run full clean-checkout, concurrency, UI, memory, recovery, security and benchmark acceptance."
+        },
+        {
+          "task_id": "W4-03",
+          "role": "Release and Operator Documentation Engineer",
+          "scope": "Reproducible launch, configuration, permissions, backup/restore, stop/recovery and truthful capability matrix."
+        }
+      ],
+      "acceptance": [
+        "One browser-submitted task is admitted, executed, observed, independently evaluated and recovered after restart.",
+        "Two real isolated workers overlap on disjoint tasks before parallel-swarm capability is claimed.",
+        "One serialized integration writer is the only integration-branch writer.",
+        "All mock/fixture/unknown/blocked states remain explicit.",
+        "Independent security/evaluation receipt is attached to the PR."
+      ]
+    }
+  ],
+  "memory_benchmark": {
+    "canonical_truth": "typed source/topic/idea/decision/function ledger",
+    "derived_indexes": [
+      "exact_id",
+      "metadata_acl_temporal",
+      "bm25_fts",
+      "entity_alias",
+      "repo_intel_graph",
+      "optional_vector",
+      "temporal_contradiction_rerank"
+    ],
+    "variants": [
+      "raw_full_context",
+      "typed_deterministic",
+      "hybrid_context_compiler",
+      "hybrid_plus_type2",
+      "adaptive_evidence_expansion"
+    ],
+    "vendor_reference_numbers_are_not_project_results": true,
+    "sources": [
+      "https://mem0.ai/research",
+      "https://github.com/mem0ai/memory-benchmarks",
+      "https://www.getzep.com/research/memory-benchmarks/"
+    ],
+    "metrics": [
+      "source_grounded_accuracy",
+      "recall_at_k",
+      "precision_at_k",
+      "mrr_ndcg",
+      "exact_id_accuracy",
+      "false_merge_split_rate",
+      "stale_conflict_rate",
+      "abstention_precision",
+      "p50_p95_latency",
+      "input_context_output_tokens",
+      "index_query_cost",
+      "recovery_correctness",
+      "accepted_task_rate"
+    ]
+  },
+  "safety": {
+    "production_ready_default_off": true,
+    "live_enabled": false,
+    "sign_enabled": false,
+    "send_enabled": false,
+    "execution_authority": "NONE",
+    "paid_spend_default": 0,
+    "gpu_provisioning": false,
+    "wallet_signing": false,
+    "transaction_sending": false,
+    "deployment": false,
+    "auto_merge": false,
+    "hidden_capture": false,
+    "original_source_language_preserved": true,
+    "private_raw_history_in_public_git": false
+  },
+  "status_vocabulary": [
+    "PLANNED_NOT_DISPATCHED",
+    "CLAIMED",
+    "IMPLEMENTING",
+    "BLOCKED",
+    "REVIEW",
+    "EVALUATING",
+    "ACCEPTED",
+    "REJECTED",
+    "SIMULATED",
+    "UNKNOWN"
+  ],
+  "global_acceptance": [
+    "One browser tab submits and controls a real goal/task.",
+    "Task claims are transactional, idempotent and fenced.",
+    "Two isolated workers overlap on disjoint tasks.",
+    "Only the serialized integrator updates the single PR branch.",
+    "Memory hybrid search improves token/latency efficiency without unacceptable source-grounded accuracy loss on an identical frozen test set.",
+    "The independent evaluator controls protected tests and verifies patches from a clean base.",
+    "STOP/revoke prevents new dispatch and stops active workers within the qualified bound.",
+    "Real, simulated, blocked, unqualified and unknown states are never conflated."
+  ]
+}
