@@ -207,3 +207,20 @@ New execution gates:
 - Backend contract separates AMD ROCm/HIP, NVIDIA CUDA and CPU reference. Current upstream vLLM marks Inkling 2 Mini / `Inkling2LoopForConditionalGeneration` unsupported on ROCm; Inkling 2 Small MXFP8 may be a separate platform-control model on documented MI300X conditions. Control-model results cannot be labelled Mini qualification. Seekr Mini remains experimental pending full source/model pins and independent reproduction.
 - The canonical consent registry remains W1-15 (`ParticipationConsent`). W6-04 is only the settings UI consumer; the duplicate `user_contribution_consent.schema.json` was removed.
 - **Scope limit:** this CI is static mission-contract validation plus the existing Agent Floor/handoff projection tests. It does not establish a deployed browser Tab, object store, worker scheduler, local PC agent, provider connections, GPU instance, model download, successful Inkling Mini inference or benchmark. Those remain runtime implementation and independent qualification tasks. PR #94 remains Draft and unmerged.
+
+
+## Delivery guard, automatic backlog, repository intelligence and node RAM placement (2026-12-04)
+
+- GitHub Actions run [#47380256794 — SUCCESS](https://github.com/BobIvans/miniature-infrence/actions/runs/47380256794) validated PR head `9568035ccec16512e11a271cc02f5559a9f2b14a`.
+- Mission-contract validation: PASS. The manifest contains **57 tasks, 9 roles, 7 waves and 191 dependency edges**. Dependency references, wave ordering and cycle checks passed.
+- Patch whitespace check: PASS.
+- Existing Agent Floor and iteration-handoff tests: **13/13 PASS**.
+- Request-to-delivery evidence guard: **5/5 PASS**.
+- Deterministic next-action priority projection: **5/5 PASS**.
+- Node-local RAM placement planner: **7/7 PASS**.
+- Total tests executed in the workflow: **30 PASS** across the four suites.
+- Added W2-12 (DeliveryGuard + NextActionCandidate backlog projection), W2-13 (node-local host-RAM reservation/admission), and W2-14 (hierarchical event-driven lazy task admission). W6-05 now depends on W2-13.
+- Expanded W2-04 to consume the canonical exact-SHA RepoIntel graph, use Tree-sitter for syntax structure and SCIP/compiler indexes for semantic relations where supported, label edge provenance, track index coverage and incrementally refresh only changed files/affected neighborhoods. Studious remains owner of the source graph; Miniature must not create a competing graph.
+- Added the source-linked backlog/repository intelligence architecture, NextActionCandidate schema, ResourceReservation schema, three pure Python function prototypes and their unit tests. The CI workflow now runs all new suites.
+- **Scope limits:** DeliveryGuard, priority ranking and RAM placement are currently pure tested functions. They are not yet wired to every conversation event, the durable EventStore, Git/RepoIntel delta feed, CI/runtime incident stream, atomic RAM/task lease transaction, or live scheduler. W2-12/W2-13/W2-14 remain implementation work packages. A PLANNED RAM result is not an active reservation. The passing CI is not evidence that agents are running, a thousand-worker scheduler is deployed, or user devices currently contribute compute.
+- PR #94 remains Open Draft and unmerged.
