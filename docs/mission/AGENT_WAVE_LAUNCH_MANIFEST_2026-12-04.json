@@ -3321,7 +3321,8 @@
             "W4-08",
             "W5-02",
             "W6-03",
-            "W6-06"
+            "W6-06",
+            "W6-16"
           ],
           "paths": [
             "src/inference_factory/experiments",
@@ -3438,8 +3439,7 @@
             "W2-02",
             "W2-07",
             "W5-02",
-            "W6-06",
-            "W6-13"
+            "W6-06"
           ],
           "paths": [
             "src/inference_factory/data_governance",
