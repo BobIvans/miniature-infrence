@@ -126,3 +126,13 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W2-22** turns source-linked observations into typed, append-only context change proposals; approved patches pass existing CI/evaluator and the single integration writer before GitHub changes.
 - **W5-05** evaluates a separate user-authorized Telegram TDLib/MTProto archive adapter. W3-09 remains the compact Bot API mirror; neither replaces the canonical Source Library/EventStore or independent backup.
 - ChatGPT Free stays USER_MEDIATED_UI, not a backend API/pooled token allowance. Four review chats receive four immutable bounded packets and return explicit assignment/hash receipts.
+
+
+## Free Codex Local, coding-capacity aggregation and further SOTA research
+- [FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md](FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md) — corrected ChatGPT Free/Codex Local path, hosted Codex/app approval boundaries, Cloudroom compute-credit vs model-token separation, local VS Code/PC access, typed free-capacity routing, live reviewer coverage/emoji aliases, user data lifecycle, multi-resource placement, SOTA interop research and non-dilutive financing readiness.
+- **W0-09** — no-spend Type-2 review of Temporal/Restate/Hatchet/DBOS, LangGraph/PydanticAI/Mastra, MCP/A2A/AG-UI/ACP, OpenTelemetry/OpenLineage/MLflow/DVC/lakeFS and Ray resource placement; no duplicate control plane.
+- **W1-18** — user data access/retrieval/export, correction, restriction, consent withdrawal, deletion, retention, legal holds, security suspension and restore agreement/control qualification.
+- **W4-11** — user-owned local Codex Free harness and dynamic eligible-free-coding-capacity registry; no transferable subscriptions, no hidden credentials, no unlimited-token claim.
+- **W6-22** — no-spend evidence-based non-dilutive financing, company unit-economics and debt-capacity research; USD 1B facility feasibility remains NOT_ESTIMABLE without verified financial/collateral evidence.
+- **W2-17/W2-21** now define live review coverage and emoji status aliases. The remaining six of ten tickets stay visibly READY after four assignments are claimed; emoji reactions are presentation only, never proof of pickup or completion.
+- **W6-08** now explicitly prefers the smallest feasible node for small jobs and reserves large compatible nodes for workloads that need them, using the existing typed resource-vector allocator.
