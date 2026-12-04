@@ -1,0 +1,460 @@
+{
+  "schema_version": "command-center-master-mission.v1",
+  "mission_id": "CC-MASTER-2026-12-04",
+  "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
+  "canonical_repository": "BobIvans/miniature-infrence",
+  "canonical_branch": "feat/one-pr-command-center-agent-swarm-2026-12-04",
+  "language": {
+    "agent_and_repo": "en",
+    "user_chat": "ru",
+    "preserve_original_source_language": true,
+    "english_normalized_derivatives": true
+  },
+  "source_repositories": {
+    "miniature": {
+      "repo": "BobIvans/miniature-infrence",
+      "base": "main",
+      "sha": "e8154a68b78229403dda95ef01f59974fa67220e",
+      "role": "mission/task/worker/inference/tool/control-plane"
+    },
+    "studious": {
+      "repo": "BobIvans/studious-pancake",
+      "base": "main",
+      "sha": "0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54",
+      "role": "RepoIntel graph and Web3/flashloan evidence"
+    },
+    "sce": {
+      "repo": "BobIvans/scaling-chrome-extensions",
+      "base": "main",
+      "sha": "2bda32d0b3b51ceb98db09fb1591100a843fabff",
+      "role": "optional browser/desktop connector only"
+    }
+  },
+  "entrypoint": {
+    "kind": "single_parent_pull_request",
+    "command_prefix": "/swarm",
+    "supported_actions": [
+      "plan",
+      "launch",
+      "status",
+      "pause",
+      "resume",
+      "stop"
+    ],
+    "runtime_trigger": "authenticated GitHub App issue_comment webhook plus Cloud Mission API",
+    "current_runtime_status": "NOT_IMPLEMENTED"
+  },
+  "launch_defaults": {
+    "initial_coding_workers_min": 3,
+    "initial_coding_workers_max": 5,
+    "coordinator_count": 1,
+    "evaluator_count": 1,
+    "first_real_overlap_test": 2,
+    "expand_after_evidence": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "auto_spend": false,
+    "auto_gpu_provision": false,
+    "auto_merge": false,
+    "auto_deploy": false,
+    "wallet_signing": false,
+    "transaction_sending": false
+  },
+  "trigger_policy": {
+    "plan_is_read_only": true,
+    "launch_requires_authorized_actor": true,
+    "launch_requires_budget_approval": true,
+    "launch_requires_preflight": true,
+    "duplicate_webhooks_idempotent": true,
+    "commands_without_webhook_are_plain_text": true
+  },
+  "concurrent_edit_policy": {
+    "one_mission_pr": true,
+    "separate_worker_branch": true,
+    "separate_cloud_workspace": true,
+    "exclusive_path_lease": true,
+    "workers_push_to_parent_branch": false,
+    "single_integration_writer": true,
+    "serialize_overlapping_paths": true,
+    "patch_bundle_required": true,
+    "independent_evaluator_required": true
+  },
+  "trace_chain": [
+    "AIM",
+    "TOPIC",
+    "IDEA",
+    "FUNCTION",
+    "TASK",
+    "RUN",
+    "EVENT",
+    "ARTIFACT",
+    "TEST",
+    "EVALUATION",
+    "DECISION"
+  ],
+  "roles": [
+    {
+      "id": "M1-000",
+      "role": "Mission Coordinator / Integrator",
+      "type": "control",
+      "scope": "Freeze contracts, task graph, branch/ownership allocation, serialize integrations, maintain parent PR"
+    },
+    {
+      "id": "M1-001",
+      "role": "History Capture and Recovery",
+      "type": "implementation",
+      "scope": "Source archives, import receipts, checkpoints, message/artifact identity"
+    },
+    {
+      "id": "M1-002",
+      "role": "Topic and Idea Registry",
+      "type": "implementation",
+      "scope": "Topic/idea/data/decision IDs, semantic relations and non-destructive dedup"
+    },
+    {
+      "id": "M1-003",
+      "role": "Context Retrieval Compiler",
+      "type": "implementation",
+      "scope": "Exact, lexical, entity, graph/vector, temporal retrieval and token budget packing"
+    },
+    {
+      "id": "M1-004",
+      "role": "Browser / Device Connector",
+      "type": "implementation",
+      "scope": "Cloud browser; optional permissioned personal-PC connector"
+    },
+    {
+      "id": "M1-005",
+      "role": "Command Center UI",
+      "type": "implementation",
+      "scope": "Dark web UI, Agent Graph, inspector, mission, IDE, settings, event timeline"
+    },
+    {
+      "id": "M1-006",
+      "role": "Repo / Function Intelligence",
+      "type": "implementation",
+      "scope": "Studious capsule bridge, exact-SHA function graph and task creation"
+    },
+    {
+      "id": "M1-007",
+      "role": "Inference / GPU Router",
+      "type": "implementation",
+      "scope": "Model routes, admission, MI300X lifecycle and benchmark scorecards"
+    },
+    {
+      "id": "M1-008",
+      "role": "Independent Evaluator / Security",
+      "type": "independent_evaluator",
+      "scope": "Clean-room tests, access controls, evidence, security and acceptance"
+    }
+  ],
+  "waves": [
+    {
+      "id": "W0-TRUTH-AND-INTERFACE-AUDIT",
+      "state": "PLANNED",
+      "mode": "READ_ONLY",
+      "tasks": [
+        {
+          "id": "W0-01",
+          "owner": "M1-000",
+          "scope": "Audit main code and current PR ancestry in Miniature; mark each component implemented/partial/doc-only/simulated/unknown."
+        },
+        {
+          "id": "W0-02",
+          "owner": "M1-006",
+          "scope": "Audit Studious RepoIntel and Web3 graph/capsule contracts and exact current SHAs."
+        },
+        {
+          "id": "W0-03",
+          "owner": "M1-004",
+          "scope": "Audit SCE optional browser/device adapter boundaries and qualifications."
+        },
+        {
+          "id": "W0-04",
+          "owner": "M1-007",
+          "scope": "Audit cloud runtime, provider credentials, MI300X scope and benchmark constraints."
+        },
+        {
+          "id": "W0-05",
+          "owner": "M1-001",
+          "scope": "Audit available chat/history/media sources and exact import completeness gaps."
+        },
+        {
+          "id": "W0-06",
+          "owner": "M1-008",
+          "scope": "Threat model, permissions, secrets, multi-tenancy, stop/revoke and data loss audit."
+        }
+      ]
+    },
+    {
+      "id": "W1-P0-CLOUD-MISSION-CONTROL",
+      "state": "PLANNED",
+      "mode": "PARALLEL_AFTER_INTERFACE_FREEZE",
+      "tasks": [
+        {
+          "id": "W1-01",
+          "owner": "M1-000",
+          "scope": "Authenticated Cloud Mission API, mission command records and GitHub webhook trigger with signature checks, actor authorization and idempotency.",
+          "paths": [
+            "cloud_control/api",
+            "cloud_control/webhooks",
+            "contracts/mission_command"
+          ]
+        },
+        {
+          "id": "W1-02",
+          "owner": "M1-001",
+          "scope": "Durable metadata/object storage adapter, source/artefact receipts, import cursor and restart checkpoints.",
+          "paths": [
+            "memory/source",
+            "storage/adapters",
+            "contracts/source_receipt"
+          ]
+        },
+        {
+          "id": "W1-03",
+          "owner": "M1-003",
+          "scope": "Context capsule schema and exact-source retrieval API; enforce source/tenant ACL.",
+          "paths": [
+            "context/capsule",
+            "context/retrieval",
+            "contracts/context"
+          ]
+        },
+        {
+          "id": "W1-04",
+          "owner": "M1-005",
+          "scope": "Initial hosted Mission Control + Agent Graph + Inspector shell over real API/event contracts.",
+          "paths": [
+            "web/command_center",
+            "web/agent_inspector"
+          ]
+        },
+        {
+          "id": "W1-05",
+          "owner": "M1-008",
+          "scope": "Independent API/security tests, webhook replay tests, authorization, duplicate launch and STOP tests.",
+          "paths": [
+            "tests/security",
+            "tests/mission_api"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W2-P1-REAL_PARALLEL_CODING_LOOP",
+      "state": "PLANNED",
+      "mode": "PARALLEL_WITH_ISOLATED_WORKSPACES",
+      "tasks": [
+        {
+          "id": "W2-01",
+          "owner": "M1-000",
+          "scope": "Worker registration, leases, heartbeat, task DAG admission, budget and stop/recovery."
+        },
+        {
+          "id": "W2-02",
+          "owner": "M1-001",
+          "scope": "Private archive ingest and durable task/run/evidence persistence."
+        },
+        {
+          "id": "W2-03",
+          "owner": "M1-003",
+          "scope": "Progressive C0-C3 context retrieval and evidence-linked handoff."
+        },
+        {
+          "id": "W2-04",
+          "owner": "M1-006",
+          "scope": "Repository/function graph API, exact-SHA task contracts and Studious capsule consume."
+        },
+        {
+          "id": "W2-05",
+          "owner": "M1-005",
+          "scope": "Agent card live events, clickable inspector, terminal/browser preview, diff and test panel."
+        },
+        {
+          "id": "W2-06",
+          "owner": "M1-008",
+          "scope": "Two real overlapping workers test, patch conflict test and clean-base evaluation."
+        }
+      ]
+    },
+    {
+      "id": "W3-P2-REMOTE_IDE_AND_INTEGRATIONS",
+      "state": "PLANNED",
+      "mode": "DEPENDENCY_GATED",
+      "tasks": [
+        {
+          "id": "W3-01",
+          "owner": "M1-004",
+          "scope": "Cloud remote browser and permissioned optional personal-PC connector."
+        },
+        {
+          "id": "W3-02",
+          "owner": "M1-005",
+          "scope": "Remote VS Code-compatible workspace UI and remote terminal."
+        },
+        {
+          "id": "W3-03",
+          "owner": "M1-000",
+          "scope": "Typed integration registry, tool permissions, workflow and MCP gateway."
+        },
+        {
+          "id": "W3-04",
+          "owner": "M1-008",
+          "scope": "Tool scope, prompt-injection, secret-redaction and sandbox escape tests."
+        }
+      ]
+    },
+    {
+      "id": "W4-P3-INFERENCE_FACTORY",
+      "state": "PLANNED",
+      "mode": "AFTER_CLOUD_WORKERS_QUALIFIED",
+      "tasks": [
+        {
+          "id": "W4-01",
+          "owner": "M1-007",
+          "scope": "Provider registry, inference queue, batching, fairness, backpressure and model routing."
+        },
+        {
+          "id": "W4-02",
+          "owner": "M1-007",
+          "scope": "MI300X hardware/runtime/model fingerprint and explicit lifecycle controller."
+        },
+        {
+          "id": "W4-03",
+          "owner": "M1-007",
+          "scope": "Inkling 2 Mini compatibility and supported engine sweep."
+        },
+        {
+          "id": "W4-04",
+          "owner": "M1-008",
+          "scope": "One-hour throughput, quality, cost and accepted coding goodput evaluation."
+        }
+      ]
+    },
+    {
+      "id": "W5-P3-MEDIA_AND_FULL_HISTORY",
+      "state": "PLANNED",
+      "mode": "AFTER_PRIVATE_STORAGE_AND_PERMISSION_FOUNDATION",
+      "tasks": [
+        {
+          "id": "W5-01",
+          "owner": "M1-004",
+          "scope": "Explicit tab/window/screen/microphone recording and visible controls."
+        },
+        {
+          "id": "W5-02",
+          "owner": "M1-001",
+          "scope": "Chunked upload, ASR/video transcript indexing, original language and English derivatives."
+        },
+        {
+          "id": "W5-03",
+          "owner": "M1-003",
+          "scope": "Searchable media/timecode retrieval and source-linked vocabulary."
+        }
+      ]
+    },
+    {
+      "id": "W6-P4-WEB3_AND_SELF_IMPROVEMENT",
+      "state": "PLANNED",
+      "mode": "DOMAIN_GATED",
+      "tasks": [
+        {
+          "id": "W6-01",
+          "owner": "M1-006",
+          "scope": "Studious read-only Web3/flashloan research, evidence and simulation integration."
+        },
+        {
+          "id": "W6-02",
+          "owner": "M1-003",
+          "scope": "Function performance graph and priority portfolio retrieval."
+        },
+        {
+          "id": "W6-03",
+          "owner": "M1-008",
+          "scope": "Offline improvement evaluation, rollback and promotion qualification."
+        }
+      ]
+    }
+  ],
+  "priority_bands": [
+    {
+      "id": "P0",
+      "topics": [
+        "TOP-SEC-001",
+        "TOP-STATE-001",
+        "TOP-SWARM-001"
+      ],
+      "goal": "Safe durable cloud mission control and authenticated trigger"
+    },
+    {
+      "id": "P1",
+      "topics": [
+        "TOP-AGENT-001",
+        "TOP-MEM-001",
+        "TOP-CHAT-001",
+        "TOP-REPO-001",
+        "TOP-UI-001"
+      ],
+      "goal": "Real parallel coding loop, memory, context, graph and usable web tab"
+    },
+    {
+      "id": "P2",
+      "topics": [
+        "TOP-IDE-001",
+        "TOP-INF-001",
+        "TOP-GPU-001"
+      ],
+      "goal": "Remote IDE, model routing and compute lifecycle"
+    },
+    {
+      "id": "P3",
+      "topics": [
+        "TOP-MEDIA-001",
+        "TOP-HISTORY-001"
+      ],
+      "goal": "Voice/video/tab ingestion and full-history retrieval"
+    },
+    {
+      "id": "P4",
+      "topics": [
+        "TOP-WEB3-001"
+      ],
+      "goal": "Web3/flashloan research, replay and simulation"
+    },
+    {
+      "id": "P5",
+      "topics": [
+        "TOP-SELF-001"
+      ],
+      "goal": "Self-improving functions and reusable skills"
+    }
+  ],
+  "acceptance": {
+    "pr_is_mission_not_runtime": true,
+    "first_usable_tab_requires": [
+      "hosted_ui",
+      "mission_api",
+      "authenticated_events",
+      "one_real_worker",
+      "agent_inspector",
+      "repository_function_task",
+      "patch_evaluator",
+      "stop_and_recovery"
+    ],
+    "first_parallel_qualification": [
+      "two_real_workers_overlap",
+      "separate_workspaces",
+      "different_task_ownership",
+      "single_integration_writer",
+      "independent_evaluator",
+      "no_lost_updates"
+    ],
+    "all_agent_states_truthful": true,
+    "task_and_function_graph_source_linked": true,
+    "full_history_claim_requires_source_receipts": true
+  }
+}
