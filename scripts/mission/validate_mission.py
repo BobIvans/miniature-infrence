@@ -543,12 +543,36 @@ def validate_manifest() -> tuple[int, int, int]:
     require(any("third-party-claim" in item.lower() or "third_party_claim" in item.lower()
                 for item in task_by_id["W4-03"].get("acceptance", [])),
             "published Seekr throughput figures must remain third-party claims")
+    require(any("single agent reading" in item.lower()
+                for item in task_by_id["W4-04"].get("acceptance", []))
+            and any("single agent writing" in item.lower()
+                    for item in task_by_id["W4-04"].get("acceptance", []))
+            and any("two real overlapping workers" in item.lower()
+                    for item in task_by_id["W4-04"].get("acceptance", [])),
+            "W4-04 must measure single-agent read, accepted write, then two real parallel workers")
     require(experimental_candidate.get("full_runtime_commit_required") is True
             and experimental_candidate.get("full_model_revision_and_all_file_sha256_required") is True
             and experimental_candidate.get("independent_reproduction_required") is True
             and experimental_candidate.get("default_compatibility_resolver_must_stay_blocked_until_qualification") is True
             and experimental_candidate.get("spend_approval_required_before_model_download_or_gpu_launch") is True,
             "Seekr candidate must require full source/model pins, independent reproduction and explicit spend approval")
+    pilot = model_policy.get("pilot_loop_defaults")
+    require(isinstance(pilot, dict), "finite Inkling outer-loop pilot defaults are required")
+    finite_defaults = {
+        "max_agent_steps": 8, "max_model_calls": 12, "max_tool_calls": 20,
+        "max_retries": 2, "max_child_tasks": 0, "max_recursion_depth": 0,
+        "max_new_tokens_per_call": 4096, "max_wall_seconds": 900,
+        "model_request_timeout_seconds": 120, "tool_timeout_seconds": 120,
+        "repeated_action_limit": 2, "no_progress_window": 2,
+    }
+    for key, expected in finite_defaults.items():
+        require(pilot.get(key) == expected,
+                f"Inkling pilot loop default {key} must remain finite and bounded")
+    require(pilot.get("same_profile_retry_after_stall") is False
+            and pilot.get("pause_on_stagnation") is True
+            and pilot.get("retry_only_idempotent_tools") is True
+            and pilot.get("propagate_stop") is True,
+            "stagnation must checkpoint/pause; same-profile unchanged-state retry is forbidden")
 
     task_spec_schema = json.loads(TASK_SPEC_SCHEMA_PATH.read_text(encoding="utf-8"))
     execution_schema = task_spec_schema.get("properties", {}).get("execution", {})
@@ -580,6 +604,27 @@ def validate_manifest() -> tuple[int, int, int]:
                 for item in loop_task.get("acceptance", [])),
             "W2-09 must distinguish model internal loops from outer agent loops")
 
+    history_task = task_by_id.get("W2-02")
+    require(history_task is not None and history_task.get("owner") == "M1-001",
+            "W2-02 private history importer is required and must be owned by M1-001")
+    require(set(history_task.get("dependencies", [])) >= {"W1-02"},
+            "W2-02 history importer must wait for durable source storage")
+    require(set(history_task.get("paths", [])) >= {
+        "src/inference_factory/history_ingest",
+        "tests/history_ingest",
+        "schemas/history_import_receipt.schema.json",
+    }, "W2-02 must own resumable source ingestion and import receipt contracts")
+    for field in ("acceptance", "required_artifacts", "interfaces", "budget_profile", "risk_tier", "non_goals"):
+        require(bool(history_task.get(field)), f"W2-02 must declare {field}")
+    require(any("private content-addressed storage" in item.lower()
+                for item in history_task.get("acceptance", [])),
+            "W2-02 must preserve original archives in private content-addressed storage")
+    require(any("COMPLETE" in item and "UNKNOWN_SCOPE" in item
+                for item in history_task.get("acceptance", [])),
+            "W2-02 must require exact coverage receipts before a COMPLETE status")
+    require(any("never deletes a distinct original message occurrence" in item
+                for item in history_task.get("acceptance", [])),
+            "W2-02 must preserve original message occurrences during semantic deduplication")
     decision_task = task_by_id.get("W2-07")
     require(decision_task is not None, "W2-07 Artifact/Decision outcome runtime task is required")
     require(bool(decision_task.get("paths")) and bool(decision_task.get("acceptance")),
