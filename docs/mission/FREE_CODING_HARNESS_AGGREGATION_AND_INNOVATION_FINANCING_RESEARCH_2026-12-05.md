@@ -294,3 +294,14 @@ W6-22 is a no-spend research/modeling task: compare non-dilutive routes, build d
 - Venture debt term structure and warrants — https://www.cov.com/-/media/files/corporate/publications/2025/05/an-overview-of-debt-and-royalty-financing-structures-for-life-sciences-businesses.pdf
 
 **Truth boundary:** this document adds future tasks and route contracts. It does not activate Codex Local, access the current ChatGPT conversation from Miniature, grant hosted ChatGPT plan usage, pool user subscriptions, connect Telegram, provision provider resources, deploy new services, or establish any company valuation/financing entitlement.
+
+ 
+## Priority correction — site-first ChatGPT Free workflow (2026-12-05)
+
+The user has clarified that the initial goal is **not** to install or operate Codex CLI locally. The first user pilot must focus on the Miniature browser site: own GitHub connection, in-tab code workspace, Agent Floor, swarm dispatch, results, review and durable context.
+
+The primary ChatGPT integration to investigate is a published **Miniature Apps SDK/MCP app inside ChatGPT** (new task W3-12). In that mode, ChatGPT itself reasons in its normal product surface and invokes authenticated Miniature tools; Miniature performs durable execution. This is different from Miniature trying to consume a ChatGPT Free allowance as a hosted API. Published app availability for Free users and Latvia/EEA remains an explicit distribution/rollout gate, not a guarantee.
+
+The ChatGPT GitHub connector is a separate read-only route. Miniature's own GitHub App separately authorizes repository/workspace reads and controlled writes. Neither connection implies the other.
+
+Local Codex CLI and other local harnesses remain optional later adapters under W4-11. Do not make them the first-pilot dependency. See CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md for the exact route boundaries.
