@@ -6,25 +6,28 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "schema_version",
-    "policy_id",
-    "mission_id",
-    "default_route",
-    "local_residential_ip_egress",
+    "adaptive_control",
+    "conditional_requests",
     "contributor_residential_egress",
-    "max_concurrent_requests_per_host",
-    "minimum_interval_ms_per_host",
-    "max_requests_per_host_per_hour",
+    "created_at",
+    "default_route",
+    "human_challenge",
+    "local_residential_ip_egress",
     "max_bytes_per_task",
+    "max_concurrent_requests_per_host",
+    "max_requests_per_host_per_hour",
+    "minimum_interval_ms_per_host",
+    "mission_id",
+    "on_http_403_or_captcha",
+    "on_http_429",
+    "policy_id",
+    "proxy_rotation_to_bypass_blocks",
+    "residential_egress_use",
     "respect_robots_policy",
     "respect_site_terms_and_api_quotas",
-    "shared_cache",
-    "conditional_requests",
-    "on_http_429",
-    "on_http_403_or_captcha",
-    "proxy_rotation_to_bypass_blocks",
     "rpc_is_separate_pool",
-    "created_at"
+    "schema_version",
+    "shared_cache"
   ],
   "properties": {
     "schema_version": {
@@ -74,7 +77,8 @@
     "max_concurrent_requests_per_host": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 20
+      "maximum": 20,
+      "description": "Per-host authorized ceiling; runtime concurrency is adaptive and starts at adaptive_control.cold_start_concurrency. This value is not a universal concurrency default."
     },
     "minimum_interval_ms_per_host": {
       "type": "integer",
@@ -139,6 +143,90 @@
         "null"
       ],
       "format": "date-time"
+    },
+    "adaptive_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "cold_start_concurrency",
+        "minimum_concurrency",
+        "authorized_concurrency_ceiling",
+        "increase_after_successful_windows",
+        "max_increase_step",
+        "decrease_on_429",
+        "honor_retry_after",
+        "decrease_on_latency_regression",
+        "authorization_required_to_raise_ceiling"
+      ],
+      "properties": {
+        "mode": {
+          "const": "ADAPTIVE_PER_HOST_AND_ROUTE"
+        },
+        "cold_start_concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authorized_concurrency_ceiling": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "increase_after_successful_windows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_increase_step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decrease_on_429": {
+          "const": true
+        },
+        "honor_retry_after": {
+          "const": true
+        },
+        "decrease_on_latency_regression": {
+          "const": true
+        },
+        "authorization_required_to_raise_ceiling": {
+          "const": true
+        }
+      }
+    },
+    "human_challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captcha_action",
+        "continue_after_user_solves",
+        "continue_same_authorized_session",
+        "automated_bypass_allowed",
+        "switch_egress_after_challenge_denial"
+      ],
+      "properties": {
+        "captcha_action": {
+          "const": "PAUSE_AND_REQUEST_USER_IN_SAME_AUTHORIZED_SESSION"
+        },
+        "continue_after_user_solves": {
+          "type": "boolean"
+        },
+        "continue_same_authorized_session": {
+          "const": true
+        },
+        "automated_bypass_allowed": {
+          "const": false
+        },
+        "switch_egress_after_challenge_denial": {
+          "const": false
+        }
+      }
+    },
+    "residential_egress_use": {
+      "const": "DISABLED_EXCEPT_SEPARATE_APPROVED_CUSTOMER_AUTHORIZED_TEST_SESSION"
     }
   }
 }
