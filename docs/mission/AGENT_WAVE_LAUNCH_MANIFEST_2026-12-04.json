@@ -2156,7 +2156,11 @@
             "Require evidence of the exact applicable policy and independent M1-008 adjudication before consequential security classification or user-impacting restriction; preserve false positives, uncertainty, dissent and audit history.",
             "Join requested, measured, allocated, consumed and released resource vectors with task complexity, provider quota, node health, queue state, consent/offer and accepted-task outcome; preserve UNKNOWN when counters or sensors are absent.",
             "Test duplicate requests/events, stale sensor data, missing counters, legitimate complex workloads, provider quotas, capacity shortfall, false-positive correction, review/withdrawal and tenant isolation.",
-            "Run deterministic anomaly rules continuously and invoke model-assisted investigation only for material cases or explicit review; do not poll every worker with an LLM."
+            "Run deterministic anomaly rules continuously and invoke model-assisted investigation only for material cases or explicit review; do not poll every worker with an LLM.",
+            "Support function/symbol-level optimization from the canonical RepoIntel graph: pin function identity, repository commit, callers, public signature, input/output contract, tests and measured friction evidence before proposing a change.",
+            "Create characterization, property-based, fuzz, mutation and concurrency tests appropriate to the target function before refactoring; generate candidate implementations in isolated worktrees and preserve the original behavior/API unless a versioned contract change is approved.",
+            "Compare accepted correctness/security, p50/p95 latency, allocations/memory, CPU/GPU/network/storage demand, maintainability, test coverage and downstream accepted-task goodput on identical fixtures.",
+            "Update the existing function graph and Golden Data lineage only after independent evaluation and M1-000 integration; never promote code solely for fewer lines, benchmark overfit or higher raw token throughput."
           ],
           "required_artifacts": [
             "resource_friction_event_schema",
@@ -2165,7 +2169,10 @@
             "matched_baseline_candidate_benchmark",
             "independent_optimization_review_receipt",
             "rollback_and_policy_approval_receipt",
-            "accepted_goodput_cost_comparison"
+            "accepted_goodput_cost_comparison",
+            "function_level_baseline_and_contract_receipt",
+            "property_mutation_fuzz_regression_receipts",
+            "function_optimization_goodput_comparison"
           ],
           "interfaces": [
             "resource-friction-event.v1",
@@ -2390,14 +2397,19 @@
             "Support multiple programmable languages by registered toolchain/LSP profiles; unknown language requests return an explicit capability gap rather than blocking unrelated supported languages.",
             "The minimum-cost first mode is embedded Monaco with the existing authenticated workspace API; code-server is an opt-in full VS Code-style mode on a separate CPU workspace node only when extension compatibility is required.",
             "A workspace and editor instance is shared by a human and authorized workers through the workspace API; no IDE server is launched per logical agent.",
-            "Report installed language/LSP/DAP/toolchain capability per workspace; unsupported languages are explicit rather than silently treated as supported."
+            "Report installed language/LSP/DAP/toolchain capability per workspace; unsupported languages are explicit rather than silently treated as supported.",
+            "Compare Monaco, code-server, OpenVSCode Server and Eclipse Theia on the same workspace fixtures for editor completeness, extensions/LSP/DAP, terminal, startup, memory/CPU, routing, auth, tenant isolation and upgrade burden; keep Monaco as default unless full VS Code compatibility is a demonstrated requirement.",
+            "Do not fork Cloudroom to create the browser IDE: Cloudroom Core is an optional harness/session runtime, not a full VS Code web editor. Combine separate services only through canonical workspace/task/session IDs.",
+            "If code-server/OpenVSCode/Theia is selected, place it behind the authenticated Miniature reverse proxy with TLS, per-tenant isolated workspace identity, scoped short-lived credentials, origin/CSRF controls, network egress policy and process/resource caps; never expose raw terminal/IDE endpoints unauthenticated."
           ],
           "required_artifacts": [
             "embedded_workbench_mvp",
             "workspace_api_and_lsp_contract",
             "remote_terminal_capability_tests",
             "language_toolchain_matrix",
-            "editor_platform_spike_and_license_receipt"
+            "editor_platform_spike_and_license_receipt",
+            "browser_ide_monetization_and_security_comparison",
+            "web_ide_tenant_isolation_and_auth_receipt"
           ],
           "interfaces": [
             "remote-workspace.v1",
@@ -2739,7 +2751,7 @@
         {
           "id": "W3-10",
           "owner": "M1-005",
-          "scope": "Qualify the open-source BB agentic IDE as an optional web/desktop/CLI workbench and David Ondrej's Cloudroom Core as an optional CLI harness/session runtime adapter. Compare both against Miniature-native Monaco + process/ACP workers and code-server/OpenVSCode Server. Miniature remains the only task DAG, lease, permission, budget, memory, approval, STOP and integration authority.",
+          "scope": "Qualify optional agentic workbench/session runtimes and browser IDE platforms: BB, David Ondrej's Cloudroom Core, code-server, OpenVSCode Server, Eclipse Theia and Miniature-native Monaco/process/ACP. Keep editor, harness, workspace and task orchestration as separable adapters; Miniature remains the only task DAG, lease, permission, budget, memory, approval, STOP and integration authority.",
           "dependencies": [
             "W3-02",
             "W3-03",
@@ -2768,8 +2780,11 @@
             "An independent M1-008 evaluator, not the implementer or benchmark runner, publishes the hash-pinned DecisionReceipt with verdict ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER; record evidence, tradeoffs, rejected alternatives and unresolved blockers.",
             "The initial spike is CPU-only, isolated and no-spend. Adoption, external network exposure, deployment, provider credential use or GPU integration requires separate security evaluation and owner approval.",
             "Treat Cloudroom Cloud Credits as cloud-sandbox compute credits, not model tokens. Verify local threads, active cloud sandbox charges, idle/waiting behaviour, user's model-account billing and history/storage retention as distinct dimensions.",
-            "Test at least one local Codex CLI harness authenticated by the user on a synthetic repository. Map user-owned provider login, session ID, worktree/base SHA, structured events and output hashes to canonical Miniature receipts.",
-            "Compare OpenCode/Pi/Codex/Claude Code and Cloudroom Core as harness/session adapters while retaining Miniature as the single mission, task, permission, budget, consent, STOP and integration authority."
+            "Compare OpenCode/Pi/Codex/Claude Code and Cloudroom Core as harness/session adapters while retaining Miniature as the single mission, task, permission, budget, consent, STOP and integration authority.",
+            "Treat Cloudroom Core as an optional coding-harness/session runtime, not the browser VS Code editor; do not fork it for IDE UI unless a measured missing capability justifies a maintained fork.",
+            "Benchmark code-server, OpenVSCode Server, Eclipse Theia and Monaco as the editor/workspace surface separately from Cloudroom/BB/OpenCode/Pi/Codex/Claude harness sessions.",
+            "Initial no-spend spike uses synthetic repos and fake or local non-entitled harness fixtures; the first Miniature user pilot is not blocked on Codex CLI, local CLI install or OpenAI Codex Cloud.",
+            "Publish one composition decision: Miniature-native Monaco, selected full web IDE adapter, optional external harness/session adapter and shared workspace/event identity. Avoid multiplying one IDE or one harness per logical agent."
           ],
           "required_artifacts": [
             "bb_upstream_pin_license_sbom_receipt",
@@ -2779,7 +2794,9 @@
             "canonical_session_event_mapping_receipt",
             "process_stop_and_checkpoint_recovery_receipt",
             "matched_agent_workbench_runtime_benchmark",
-            "independent_adoption_decision_receipt"
+            "independent_adoption_decision_receipt",
+            "web_ide_platform_matrix",
+            "editor_vs_harness_separation_decision"
           ],
           "interfaces": [
             "bb-workbench-adapter.v1",
@@ -2828,7 +2845,9 @@
             "Expose a narrow, authenticated SupervisorBridge contract for mission snapshot, event deltas after cursor, task detail, pinned ReviewBundle export, task proposal, pause/stop request and receipt import; map every call to the existing Mission API/EventStore and capability grant.",
             "Use an official ChatGPT Apps SDK/MCP integration only when that user's plan, connection mode, distribution and OpenAI app approval support the requested tool surface. Current ChatGPT Free users must retain a manual SupervisorBundle/ReviewBundle path where custom MCP connection is unavailable.",
             "Never claim that the current ChatGPT web conversation is live-connected merely because Miniature exposes an API. Require an authenticated connector/session and a verified event cursor before showing live data.",
-            "ChatGPT Free local Codex is handled as a user-owned local coding harness by W4-11, not as a hidden browser/consumer-chat API or a hosted subscription-token route."
+            "ChatGPT Free local Codex is handled as a user-owned local coding harness by W4-11, not as a hidden browser/consumer-chat API or a hosted subscription-token route.",
+            "Distinguish a published Apps SDK app directory connection from a private custom MCP connection. Test and record the actual Free-plan and Latvia/EEA availability before promising direct ChatGPT supervision.",
+            "Do not require Codex CLI for ChatGPT-to-Miniature supervision; W3-12 is the preferred integration task for the published ChatGPT app route."
           ],
           "interfaces": [
             "external-floor-session.v1",
@@ -2849,6 +2868,71 @@
             "No hidden consumer-app scraping",
             "No inherited write/device/financial authority",
             "No blanket external provider data-training rights"
+          ]
+        },
+        {
+          "id": "W3-12",
+          "owner": "M1-004",
+          "scope": "Build and qualify the official Miniature ChatGPT App using Apps SDK and a remote MCP supervisor bridge, allowing eligible ChatGPT users to inspect and direct their own Miniature agent swarms from ChatGPT while preserving Miniature as the execution/source-of-truth control plane. Verify Free and Latvia/EEA availability before promising access; provide a manual bridge where unavailable.",
+          "paths": [
+            "src/inference_factory/integrations/chatgpt_app",
+            "src/inference_factory/integrations/supervisor_bridge",
+            "schemas/chatgpt_app_connection.schema.json",
+            "schemas/supervisor_tool_invocation.schema.json",
+            "tests/integrations/chatgpt_app",
+            "docs/mission/CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md"
+          ],
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-11",
+            "W1-15",
+            "W2-07",
+            "W2-17",
+            "W2-18",
+            "W2-21",
+            "W3-11"
+          ],
+          "acceptance": [
+            "Build the app with the official OpenAI Apps SDK and MCP protocol; pin SDK/spec versions, app manifest, tool schema hashes, UI bundle, privacy policy and submission requirements.",
+            "Separate three routes in documentation and runtime: published Apps SDK app inside ChatGPT; ChatGPT GitHub read-only connector; and external Miniature website plan-usage integration. Never conflate their auth, capabilities or allowance.",
+            "Verify published-app availability and required capabilities for Free users, with an explicit Latvia/EEA test and current regional/plan rollout receipt. If unavailable, keep the Free manual ReviewBundle/SupervisorBundle flow and do not claim a working direct connection.",
+            "Treat private custom MCP server connection availability separately: current docs restrict full custom MCP to Business/Enterprise/Edu, with other plan/surface limitations. Do not instruct Free users to configure unsupported custom MCP connections.",
+            "Use OAuth authorization code/PKCE or the officially prescribed Apps SDK auth mechanism; bind ChatGPT identity to an existing Miniature tenant or a newly consented account. Store only provider-issued Miniature tokens server-side in the existing secret broker.",
+            "Do not store or forward ChatGPT consumer cookies, OpenAI session tokens, hidden conversation IDs or API keys. Miniature receives only explicit app tool arguments and context that ChatGPT/user elects to pass; it never assumes full transcript access.",
+            "Expose read-only tools for mission snapshot, Agent Floor, event cursor delta, task detail, pinned ReviewBundle, approved source refs, artifacts and resource snapshots; tool responses are bounded, source-linked and ACL-filtered.",
+            "Expose proposal/action tools for AimSpec/task proposals, review claim/receipt, pause/stop and other approved actions with distinct capability scopes, idempotency keys, actor identity, expiry and audit events.",
+            "High-impact, repository-write, spend, external communication and security-policy actions require exact diff/target preview plus the existing human approval and/or independent review. MCP tool invocation does not bypass the existing approval/lease/integration rules.",
+            "Miniature GitHub App installation is a separate authorization from ChatGPT's built-in GitHub connector. It binds selected repositories, least-privilege scopes and the user/tenant allowlist. The ChatGPT GitHub connector is read-only and cannot push commits or PRs.",
+            "Support an interactive in-chat UI for bounded Agent Floor cards, review coverage, task summaries and selected artifact previews; link to the authenticated Miniature web workspace for full IDE, diff and terminal experience.",
+            "Long-running work executes in Miniature. The app can reconnect using event cursors and idempotent invocation receipts; it cannot pretend that the current chat has a live feed before a real authorized connection exists.",
+            "Respect normal ChatGPT plan/app limits; do not promise unlimited Free messages, app calls or coding. Do not treat this published-app path as external use of the user's Free plan allowance or as an API.",
+            "Provide clear disconnect/revoke, tenant isolation, capability audit, consent and data lifecycle. Test malicious prompt/tool output, replay, stale cursor, unauthorized tenant, scope escalation, duplicate writes, STOP and disconnect/reconnect."
+          ],
+          "required_artifacts": [
+            "chatgpt_app_manifest_and_tool_schema",
+            "published_app_submission_and_review_receipt",
+            "free_plan_and_latvia_eea_availability_receipt",
+            "miniature_oauth_and_tenant_binding_tests",
+            "read_only_supervisor_tool_receipts",
+            "approved_action_preview_and_scope_tests",
+            "github_authorization_separation_receipt",
+            "chatgpt_app_event_cursor_reconnect_tests",
+            "manual_free_supervisor_bundle_fallback"
+          ],
+          "interfaces": [
+            "chatgpt-app-supervisor.v1",
+            "supervisor-tool-invocation.v1",
+            "chatgpt-app-connection.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No ChatGPT consumer UI scraping or cookie/token extraction",
+            "No assumption that Free can connect arbitrary private custom MCP",
+            "No Free-plan usage pooling or external website plan-use claim",
+            "No claim of full transcript/other-chat visibility",
+            "No repository write, spend or destructive action without separate Miniature authorization"
           ]
         }
       ]
@@ -3370,7 +3454,7 @@
         {
           "id": "W4-11",
           "owner": "M1-007",
-          "scope": "Implement a provider-neutral eligible-free-coding-capacity registry and user-owned local coding-harness adapter, prioritizing official Codex CLI Local under a user's own ChatGPT Free sign-in while keeping model entitlements, official free API quotas, cloud sandbox credits and physical compute separate. Reuse W4-01 and W3-10 rather than building a second router or scheduler.",
+          "scope": "Maintain an optional, future registry and adapter contract for user-owned local coding harnesses and eligible free coding capacity, including Codex CLI only as a later opt-in candidate. This is not the initial Miniature user path and must not block the browser IDE or published ChatGPT App supervisor integration.",
           "paths": [
             "schemas/user_coding_harness_connection.schema.json",
             "schemas/free_capacity_offer.schema.json",
@@ -3389,7 +3473,7 @@
             "W4-07"
           ],
           "acceptance": [
-            "Register user-owned Codex CLI/IDE local sessions as a USER_OWNED_LOCAL_HARNESS route. Codex is available on ChatGPT Free with limited usage; Codex Cloud is not included with Free. Account quota is dynamic/UNKNOWN until observed from supported usage data.",
+            "Catalog user-owned local Codex CLI/IDE as an OPTIONAL_LATER USER_OWNED_LOCAL_HARNESS route. Codex is available on ChatGPT Free with limited usage; Codex Cloud is not included with Free. Account quota is dynamic/UNKNOWN until observed from supported usage data. Do not make this adapter part of the initial Miniature user pilot.",
             "Launch Codex only on an explicitly paired user device, under the user's own local sign-in and selected worktree. Initial CLI mode uses the documented JSONL event stream (for example codex exec --json), a scoped workspace-write sandbox and on-request approvals; no dangerous bypass flags.",
             "Collect only approved operational events, final outputs, patch/artifact hashes, command exits and available usage counters; never collect hidden chain-of-thought, OAuth tokens, browser cookies, 2FA material or unrelated local files.",
             "Support safe process-tree STOP, checkpoint, resume, stale-attempt fencing, workspace cleanup and per-task capability/expiry. A CLI process that is merely launched is not marked RUNNING until observed heartbeat/process evidence exists.",
@@ -3401,7 +3485,7 @@
             "Route private user code only to a user-approved local harness or provider whose data-use/retention terms match the task's ACL and purpose. Unknown provider privacy policy blocks private-data dispatch.",
             "On quota exhaustion, stop/queue the task or choose only another separately eligible route within the same user's consent and budget; never silently switch to paid usage or another user's quota.",
             "Benchmark identical real coding tasks against the same source commit and evaluator: accepted patch rate, tests, security regressions, rework, p50/p95 latency, user interruption, local resource draw, free quota consumed and cost per accepted task.",
-            "Support at least one local Codex Free task end-to-end before expanding concurrent local harnesses. Progressive concurrency must not be used to circumvent a provider's per-account usage limits."
+            "Keep the implementation deferred until the Miniature browser IDE and ChatGPT Apps SDK route are qualified or the owner explicitly prioritizes local execution. Progressive concurrency must not be used to circumvent a provider's per-account usage limits."
           ],
           "required_artifacts": [
             "user_coding_harness_connection_schema",
@@ -3410,7 +3494,8 @@
             "cloudroom_credit_vs_model_usage_accounting",
             "free_provider_quota_and_terms_snapshot",
             "local_stop_resume_and_workspace_isolation_tests",
-            "matched_coding_harness_goodput_benchmark"
+            "matched_coding_harness_goodput_benchmark",
+            "local_harness_deferred_until_owner_priority_receipt"
           ],
           "interfaces": [
             "user-coding-harness.v1",
@@ -3425,7 +3510,8 @@
             "No hosted Codex/legacy app-server auth without approval",
             "No cross-user subscription/allowance pooling",
             "No credential/cookie/2FA extraction",
-            "No silent paid fallback or provider quota circumvention"
+            "No silent paid fallback or provider quota circumvention",
+            "No local Codex CLI as a prerequisite for the first user-facing Miniature site"
           ]
         }
       ]
@@ -4604,6 +4690,67 @@
             "No loan or share pledge execution",
             "No hidden or scraped financial information",
             "No representation that debt is free money or risk-free"
+          ]
+        },
+        {
+          "id": "W6-23",
+          "owner": "M1-008",
+          "scope": "Build an isolated Security and Resilience Lab where coordinated adversarial agents attempt to compromise disposable Miniature clones and synthetic tenants, while defender agents propose fixes and an independent evaluator verifies regression-free remediation. Use findings to strengthen the platform continuously; never run destructive attacker swarms against production or third-party targets.",
+          "paths": [
+            "src/inference_factory/security_lab",
+            "schemas/security_exercise.schema.json",
+            "schemas/security_finding.schema.json",
+            "schemas/security_remediation_receipt.schema.json",
+            "tests/security_lab",
+            "docs/mission/CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md"
+          ],
+          "dependencies": [
+            "W1-09",
+            "W1-10",
+            "W1-15",
+            "W2-07",
+            "W2-20",
+            "W3-04"
+          ],
+          "acceptance": [
+            "Create versioned disposable environments from exact code/container/config SHAs with synthetic tenants, synthetic data and non-production credentials; snapshot, reset and destroy after each exercise.",
+            "Default test egress is deny-all; permit only explicitly owned local fixtures/staging hosts and bounded test routes. Never target public third-party systems or production user data.",
+            "Model hostile agent workers, poisoned/untrusted documents and tool outputs, malicious MCP/A2A payloads, compromised nodes, replayed webhooks, tenant boundary attacks, lease/fencing races and resource-exhaustion attempts.",
+            "Cover identity and tenant isolation, broken object-level authorization, confused deputy, stale OAuth scopes, path traversal/symlink escapes, command and argument injection, SSRF, prompt injection, supply-chain artifacts, secrets leakage and process-tree STOP bypass.",
+            "Exercise control-plane races: concurrent task claims, duplicate delivery, stale fencing writes, reviewer receipt substitution, GitHub webhook replay, approval bypass, stale-head patch application, checkpoint corruption and STOP/restart recovery.",
+            "Run bounded chaos/load/resilience tests for queue flooding, worker churn, storage exhaustion, provider 429/5xx, network partition, database restart and recovery. No unbounded DoS or uncontrolled resource exhaustion.",
+            "Use multiple attacker strategies (planner, injector, path/permission tester, race tester, resource stressor), defender investigators/patch authors and a third independent evaluator; no author may approve their own remediation.",
+            "Require each SecurityExercise to include scope/authorization, test target SHA, exact attack fixture, resource/time cap, network policy, synthetic secret set, kill switch, expected impact, restore procedure and reviewer.",
+            "Record redacted exploit reproduction, affected artifact/config hashes, severity, impact, confidence, false-positive/dissent, remediation PatchBundle, test receipts and independent evaluation. Keep security reports private and access-controlled.",
+            "Promote only remediations that pass targeted regression, SAST/SCA/secret scanning, fuzz/property/mutation tests as applicable and independent review. Preserve failed attempts and rollback evidence as append-only learning records.",
+            "Feed only sanitized, rights-approved security examples into Golden Data through existing W6-16/W6-18 eligibility; never ingest real credentials, customer data or unapproved third-party exploit material.",
+            "Benchmark attack success rate, clean-task success, defense overhead, false positives, accepted coding goodput, recovery time and cost. A defense that blocks legitimate authorized tasks without evidence is not automatically a successful improvement.",
+            "Use OWASP ASVS/LLM Top 10 and AgentDojo or equivalent pinned suites as candidate sources; distinguish simulated benchmark success from actual Miniature deployment qualification."
+          ],
+          "required_artifacts": [
+            "security_exercise_schema_and_scope_gate",
+            "disposable_clone_and_synthetic_tenant_harness",
+            "attacker_defender_evaluator_role_receipts",
+            "tenant_and_tool_authorization_red_team_suite",
+            "lease_fencing_stop_and_replay_stress_receipts",
+            "supply_chain_and_secrets_scan_receipts",
+            "bounded_chaos_recovery_benchmarks",
+            "independent_security_remediation_decisions",
+            "sanitized_security_golden_data_lineage"
+          ],
+          "interfaces": [
+            "security-exercise.v1",
+            "security-finding.v1",
+            "security-remediation.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No production destructive testing or real customer data in attacker sandboxes",
+            "No public third-party attacks or unapproved penetration testing",
+            "No access to live secrets, signing keys or user sessions",
+            "No self-approval or automatic weakening of security controls",
+            "No unbounded load, persistence or network egress"
           ]
         }
       ]
