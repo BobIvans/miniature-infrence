@@ -60,6 +60,29 @@ Existing relevant work:
 
 Do not create a second scheduler, task ledger, event store, function catalogue, inference admission queue or repository graph. Extend the existing canonical owners.
 
+## 3A. Third existing repository owner — Scaling Chrome Extensions
+
+A current-main audit of `BobIvans/scaling-chrome-extensions` found substantial browser/desktop/context infrastructure that should be reused instead of rewritten. Audit basis: main SHA `2bda32d0b3b51ceb98db09fb1591100a843fabff`; verify the live SHA again before implementation.
+
+Relevant current-main paths inspected:
+
+- `content-lab/repo_context.py` — immutable Git blob reading, streaming source processing, SHA hashing and existing SQLite/FTS library ownership.
+- `content-lab/repo_inventory.py` — streaming repository inventory and resource/coverage accounting.
+- `local-agent/site_adapter.py` — profile-bound browser-site adapter with identity binding, selector fingerprints and qualification gates.
+- `one-click-context/site-adapter.js` — browser DOM adapter for qualified site binding and visible controls.
+- `one-click-context/` — Chrome context-capture extension.
+- `desktop/` — local Windows desktop client/setup.
+
+The repository README explicitly limits the current One Click Context capture to BEST_EFFORT/PARTIAL; hidden/unloaded messages and other unsupported content may be missing, and compatibility with authenticated ChatGPT/Codex/DeepSeek pages is not yet confirmed. The README also states the installed Windows Chrome/native-host device receipt is NOT RUN. Treat these as existing partial capabilities, not fully qualified universal import or PC-control features.
+
+Recommended ownership split:
+
+- `scaling-chrome-extensions`: browser extension, local/desktop runtime, existing local Library/capture, selected browser surfaces and Windows/native integration.
+- `miniature-infrence`: one canonical agent scheduler/control plane, leases, worktrees, task/run ledger, inference admission, model routing, evaluator and Agent Command Center execution APIs/UI.
+- `studious-pancake`: Web3/flashloan domain code, qualification/evidence and its canonical RepoIntel context graph/export.
+
+The three projects must connect through versioned, SHA-bound API/context contracts. Do not copy the Library, scheduler or RepoIntel graph into a second owner. Before moving a function, audit its current exact owner, tests, callers, permissions and device qualification.
+
 ## 4. Required user-facing experience
 
 ### A. One browser tab
