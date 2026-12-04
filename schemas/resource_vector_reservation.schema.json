@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/resource_vector_reservation.schema.json",
+  "title": "Node-Scoped Multi-Resource Vector Reservation",
+  "description": "A task reserves typed resource quantities with explicit units on one node. Cross-node capacity is a scheduler placement choice, never one combined address space.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reservation_id",
+    "request_id",
+    "task_id",
+    "run_id",
+    "worker_id",
+    "node_id",
+    "node_fingerprint_sha256",
+    "resource_vector",
+    "state",
+    "lease_id",
+    "fencing_token",
+    "idempotency_key",
+    "created_at",
+    "expires_at",
+    "consent_id",
+    "offer_id",
+    "policy_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "resource-vector-reservation.v1"
+    },
+    "reservation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "worker_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "node_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "resource_vector": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource_kind",
+          "quantity",
+          "unit"
+        ],
+        "properties": {
+          "resource_kind": {
+            "enum": [
+              "CPU_CORES",
+              "CPU_TIME_MS",
+              "HOST_RAM_BYTES",
+              "CPU_MEMORY_BANDWIDTH_BPS",
+              "GPU_VRAM_BYTES",
+              "GPU_COMPUTE_PERCENT",
+              "GPU_TIME_MS",
+              "NPU_COMPUTE_PERCENT",
+              "DISK_BYTES",
+              "STORAGE_READ_BPS",
+              "STORAGE_WRITE_BPS",
+              "STORAGE_IOPS",
+              "NETWORK_INGRESS_BPS",
+              "NETWORK_EGRESS_BPS",
+              "VIDEO_CODEC_SESSIONS",
+              "POWER_WATTS"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "state": {
+      "enum": [
+        "PLANNED",
+        "ACTIVE",
+        "RELEASED",
+        "EXPIRED",
+        "REVOKED",
+        "REJECTED"
+      ]
+    },
+    "lease_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "fencing_token": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "offer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "released_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    }
+  }
+}
