@@ -1,4 +1,7 @@
-# Krypton Parallel Coding Agent Wave 01
+# Historical Parallel Coding Agent Wave 01 — Superseded by Unified Agent System
+
+> **Status correction:** this file is preserved as historical implementation context. Use `docs/mission/UNIFIED_AGENT_SYSTEM_BUILD_CHARTER_2026-12-04.md`, its machine-readable wave manifest and single-trigger prompt as the authoritative dispatch contract for the consolidated one-PR mission. The old branch list and PR #89 integration target below are not evidence that agents are running or that those branches are current. Revalidate every SHA and task branch before reuse.
+
 
 **Status:** READY FOR PARALLEL CHAT DISPATCH — shared GitHub coordination channel and four isolated remote task branches prepared; no agent sessions or live workers have been started.  
 **Integration target:** Miniature Inference PR [#89](https://github.com/BobIvans/miniature-infrence/pull/89), Draft, single integration PR.  
