@@ -110,43 +110,28 @@ Before using it, the qualification worker must:
 
 Until all exact pins are available, the compatibility resolver must retain the upstream/default lane as BLOCKED and the Seekr lane as EXPERIMENTAL. It may run a **no-spend source/build audit**; it must not download 29 GB, create a GPU instance or start a benchmark before explicit owner approval.
 
-## 4. First benchmark: read, write, then parallel
+## 4. First GPU baseline runs in parallel with the coding and Tab tracks
 
-The first campaign must not begin with a throughput headline or 32 logical agents. It must qualify the whole coding path.
+The old read → write → two-worker → GPU sequence is superseded by `CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md`.
 
-### Stage A — single-agent read benchmark
+- Start the no-spend model/runtime source audit and backend work as soon as hardware/security facts are known.
+- Start the raw GPU baseline as soon as exact model/runtime pins, independent durable artifact storage, supervised STOP/destroy and explicit owner approval pass. Do not wait for W2-06, two cloud workers or the full Command Center.
+- In parallel, the control-plane team builds the Tab/Agent Floor/STOP path, and the coding team starts one real worker as soon as its own TaskSpec, leases, worktree and evaluator are ready.
+- Keep the GPU exclusive to each isolated raw benchmark. CPU-side code/research/tests/UI work continues; agent requests use a separately labelled concurrency profile.
+- After every bounded benchmark: persist and hash-verify metrics/logs/config, stop and reap the process tree, destroy the cloud VM and verify billing/credit state. Only then change one variable and run the next matched experiment.
+- Later, measure the integrated one-agent/two-worker accepted coding goodput separately. This does not gate the initial token-generation baseline.
 
-Use one exact repository snapshot and immutable TaskSpec. Measure:
+### Current fast-path candidates (each is a distinct profile)
 
-- cold and warm source/context retrieval latency;
-- files, symbols and relevant tests identified correctly;
-- source coverage and omitted-context count;
-- input/prefill tokens, TTFT and full response time;
-- whether the agent gives a source-linked, testable implementation plan without editing files.
+| Candidate | Hardware/runtime evidence | Decision |
+|---|---|---|
+| Seekr row-FP8 vLLM fork | Published MI300X/gfx942 result, but only short runtime commit prefix `391877c0f3` is published | First MI300X candidate to source-audit; remain experimental until full pin and independent reproduction |
+| Stock upstream vLLM ROCm | Current support matrix excludes Inkling 2 Mini on ROCm | Keep blocked for Mini |
+| LightSeek TokenSpeed Mini | Published AMD recipe uses gfx950/MI350-specific path and TP/EP layout | Audit as separate AMD option; do not claim MI300X support |
+| FLARE Mini | Published NVIDIA SM120/Blackwell single-GPU path | Separate NVIDIA path, never merge results with MI300X |
+| Variable-loop research checkpoint | Distinct Inkling 2 Mini research checkpoint supports a variable number of loop passes | Optional speed/quality frontier; separate checkpoint/config identity and evaluator receipt, not a silent change to canonical three-pass Mini |
 
-### Stage B — single-agent write benchmark
-
-Use a fresh isolated worktree and one small, bounded, reversible engineering task. The agent must:
-
-- inspect selected files;
-- create a narrowly scoped code/test patch;
-- run the declared tests in its approved sandbox;
-- return the exact diff, changed paths, logs and artifact hashes.
-
-The independent evaluator measures accepted patch rate, test correctness, rework, wall time, input/output tokens and cost. Generated text is not counted as accepted code just because it looks like code.
-
-### Stage C — parallel qualification
-
-Only after A and B pass:
-
-1. Establish a concurrency-1 baseline.
-2. Run two real workers on disjoint paths/worktrees with independent task IDs and overlapping time windows.
-3. Verify atomic path/interface claims, lease fencing, event attribution, cancellation and one integration writer.
-4. Raise to 4, then 8 only if accepted goodput improves without worse correctness, rework, queue tail latency or cost.
-5. Do not equate logical agent count with active GPU decode concurrency. The single physical MI300X benchmark uses one serving instance; the scheduler controls queued tasks and inference admission.
-
-Report both GPU inference metrics and accepted engineering output. A high token rate with rejected patches is not a successful coding factory.
-
+The fixed three-pass canonical checkpoint remains the reference. Reduced-pass experiments may be useful only as separately identified research variants; report quality loss as well as speed and never label them as unchanged canonical Mini.
 ## 5. Two different loops — and the runaway guard
 
 ### Internal model loop — fixed and finite
