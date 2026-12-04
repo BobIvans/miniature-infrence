@@ -168,7 +168,7 @@ def validate_manifest() -> tuple[int, int, int]:
         visit_task(task_id)
 
     task_by_id = {task["id"]: task for task in task_records}
-    required_observation_tasks = ("W1-07", "W1-08", "W1-09", "W1-10", "W1-11")
+    required_observation_tasks = ("W1-07", "W1-08", "W1-09", "W1-10", "W1-11", "W1-12")
     for task_id in required_observation_tasks:
         task = task_by_id.get(task_id)
         require(task is not None, f"required observation infrastructure task missing: {task_id}")
@@ -233,8 +233,13 @@ def validate_manifest() -> tuple[int, int, int]:
         "iteration_handoff",
         "truthful_agent_liveness",
         "snapshot_cursor_replay",
+        "task_spec_dispatch_gate",
+        "event_envelope_contract",
     ):
         require(key in first_tab, f"first usable tab requires {key}")
+
+    require("W1-12" in task_by_id["W1-01"].get("dependencies", []),
+            "mission command dispatch must depend on validated TaskSpec compiler")
 
     parallel_acceptance = manifest["acceptance"].get(
         "first_parallel_qualification", []
@@ -252,6 +257,9 @@ def validate_manifest() -> tuple[int, int, int]:
         "false_live_state_zero",
         "handoff_provenance_preserved",
         "replay_cursor_no_event_loss",
+        "task_spec_invalid_blocks_dispatch",
+        "task_spec_hash_pins_context_and_base",
+        "event_idempotency_no_duplicate_activity",
     ):
         require(key in parallel_acceptance,
                 f"parallel qualification requires {key}")
