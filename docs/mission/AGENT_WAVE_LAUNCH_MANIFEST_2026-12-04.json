@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.1",
+  "schema_version": "command-center-master-mission.v1.2",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -1021,6 +1021,50 @@
             "schemas/agent_loop_policy.schema.json",
             "docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md"
           ]
+        },
+        {
+          "id": "W2-10",
+          "owner": "M1-002",
+          "scope": "Reconcile imported user requests and ideas against exact-SHA code, function, test and runtime evidence; identify missing work, duplicates, contradictions, correlations and new requirements.",
+          "paths": [
+            "src/inference_factory/intent_reconciliation",
+            "schemas/intent_reconciliation_receipt.schema.json",
+            "tests/intent_reconciliation",
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W2-02",
+            "W2-03",
+            "W2-04",
+            "W2-07"
+          ],
+          "acceptance": [
+            "Preserve exact source IDs/spans/hashes; never delete original occurrences.",
+            "Classify concepts NEW/EXISTING/REVIVED/CHANGED/CONTRADICTED/DUPLICATE_ALIAS/SUPERSEDED/AMBIGUOUS.",
+            "Classify status IMPLEMENTED_VERIFIED/PARTIAL/DOC_ONLY/PLANNED/BLOCKED/NOT_FOUND/UNKNOWN_COVERAGE.",
+            "IMPLEMENTED_VERIFIED requires exact commit/path/symbol and test/CI; runtime-dependent claims require a runtime receipt.",
+            "Correlate duplicates, dependencies, conflicts, PRs, functions, tests, blockers and priorities.",
+            "Unknown source coverage prevents a definitive NOT_FOUND verdict.",
+            "Use Type-2 independent review for ambiguous, conflicting or high-impact findings; store short rationale, not hidden reasoning.",
+            "Update the existing priority graph and task DAG; do not create a new registry or scheduler."
+          ],
+          "required_artifacts": [
+            "intent_reconciliation_receipt",
+            "source_to_implementation_matrix",
+            "forgotten_feature_backlog",
+            "correlation_conflict_graph",
+            "independent_review_receipt"
+          ],
+          "interfaces": [
+            "intent-reconciliation.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No raw private archive in public Git",
+            "No destructive deduplication",
+            "No self-certification"
+          ]
         }
       ]
     },
@@ -1235,6 +1279,48 @@
             "single_agent_accepted_patch_receipt",
             "two_worker_overlap_and_goodput_receipt"
           ]
+        },
+        {
+          "id": "W4-06",
+          "owner": "M1-007",
+          "scope": "Implement free-first, policy-aware provider routing and explicitly consented experimental-model access through official API/OAuth/MCP or supported plan flows.",
+          "paths": [
+            "src/inference_factory/providers",
+            "src/inference_factory/routing/policy",
+            "schemas/provider_route_policy.schema.json",
+            "tests/providers/policy",
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W4-01",
+            "W2-09",
+            "W0-06"
+          ],
+          "acceptance": [
+            "Expose official connection, user identity, model/version, capability, current quota, price and policy snapshot date.",
+            "Provider data-use policy is REQUIRED; UNKNOWN cannot receive private user content.",
+            "Experimental inference consent is distinct from our separate model-training consent.",
+            "Use official API/OAuth/MCP/supported plan connection only; no cookie scraping, account rotation, plan pooling, quota transfer or cross-user fulfillment.",
+            "ChatGPT plan route, if eligible, is same-user/user-controlled; Gemini Free/Paid data-use differences are displayed from current provider metadata.",
+            "Free-first means the best eligible route, not unlimited quota.",
+            "Log provider, model, route policy, consent ID, data categories, quota/cost and experimental flag."
+          ],
+          "required_artifacts": [
+            "provider_registry_contract",
+            "provider_policy_snapshot",
+            "experimental_route_consent_receipt",
+            "provider_data_policy_tests"
+          ],
+          "interfaces": [
+            "provider-route-policy.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No quota pooling or token resale",
+            "No provider terms bypass",
+            "No free unlimited claim"
+          ]
         }
       ]
     },
@@ -1304,6 +1390,130 @@
             "W6-01",
             "W6-02",
             "W2-07"
+          ]
+        },
+        {
+          "id": "W6-04",
+          "owner": "M1-008",
+          "scope": "Implement purpose-specific user consent receipts, notice versions, affirmative action, expiry, withdrawal and immutable audit events.",
+          "paths": [
+            "src/inference_factory/consent",
+            "schemas/user_contribution_consent.schema.json",
+            "tests/consent",
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W1-02",
+            "W2-02",
+            "W0-06"
+          ],
+          "acceptance": [
+            "Each purpose is consented independently; experimental inference, model training, datasets, provider use, resource and capture are not bundled.",
+            "All optional purposes default OFF; refusal does not block the core app or unrelated purposes.",
+            "Receipt binds subject, tenant, exact purpose/scope, policy/notice version/hash, recipients, categories, retention and affirmative action.",
+            "Withdrawal is available in settings and as easy as granting; stop future eligible processing and append a withdrawal event.",
+            "Consent changes are idempotent and append-only; material policy changes require renewed consent.",
+            "Test refusal, expiry, withdrawal, tenant boundaries and purpose separation."
+          ],
+          "required_artifacts": [
+            "purpose_consent_receipt",
+            "withdrawal_event_receipt",
+            "consent_ui_api_contract",
+            "consent_separation_test_report"
+          ],
+          "interfaces": [
+            "user-contribution-consent.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No implied consent",
+            "No mandatory bundled optional processing",
+            "No unverified unlearning promises"
+          ]
+        },
+        {
+          "id": "W6-05",
+          "owner": "M1-007",
+          "scope": "Implement voluntary user offers for CPU/GPU, per-worker RAM reservation, storage and separately scoped network egress with metering, pause/revoke and settlement.",
+          "paths": [
+            "src/inference_factory/resources/contributors",
+            "src/inference_factory/resources/metering",
+            "schemas/resource_contribution_offer.schema.json",
+            "tests/resources/contributors",
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W6-04",
+            "W4-01",
+            "W2-08",
+            "W1-09"
+          ],
+          "acceptance": [
+            "No resource is used without separate consent and an accepted offer with caps, schedule, workload and expiry.",
+            "RAM is reserved per node/worker; no claim that unrelated hosts' physical RAM is pooled.",
+            "GPU adapters report actual SKU/device/memory and compatibility; local activity can pause/shed load.",
+            "Residential egress is separate opt-in, destination-allowlisted and daily capped; never operate an unrestricted open proxy.",
+            "Meter events link offer, device, workload, actual CPU/GPU/RAM/storage/network use and result.",
+            "Compensation supports disclosed donation, credits, cash or revenue share with reproducible settlement receipts.",
+            "Pause/revoke prevents new jobs and cancels/reaps active work."
+          ],
+          "required_artifacts": [
+            "resource_offer_receipt",
+            "resource_usage_meter_receipt",
+            "contribution_settlement_receipt",
+            "pause_revoke_receipt"
+          ],
+          "interfaces": [
+            "resource-contribution-offer.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No hidden compute/network use",
+            "No network-wide RAM pooling claim",
+            "No unmetered residential proxy",
+            "No automatic payout without payment approval"
+          ]
+        },
+        {
+          "id": "W6-06",
+          "owner": "M1-008",
+          "scope": "Govern contributed training/evaluation data: verify source rights, purpose-specific consent, sensitivity and secret screening, dataset lineage and training eligibility.",
+          "paths": [
+            "src/inference_factory/data_governance",
+            "src/inference_factory/training_eligibility",
+            "tests/data_governance",
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+          ],
+          "dependencies": [
+            "W6-04",
+            "W2-02",
+            "W5-02"
+          ],
+          "acceptance": [
+            "Training, fine-tuning, evaluation and product research are distinct purposes with separate source eligibility.",
+            "Experimental provider inference does not authorize our own model training.",
+            "Check ownership/license, third-party rights, secrets, sensitive data, provider contracts, retention and withdrawal lineage.",
+            "Dataset manifests pin source IDs, hashes, transforms, consent IDs, exclusions, holdout IDs and training run.",
+            "Unknown rights or consent means EXCLUDED.",
+            "Withdrawal impact report distinguishes source deletion, future dataset exclusion, checkpoint rebuild and unverified unlearning."
+          ],
+          "required_artifacts": [
+            "training_eligibility_receipt",
+            "dataset_lineage_manifest",
+            "withdrawal_impact_receipt",
+            "independent_dataset_review"
+          ],
+          "interfaces": [
+            "training-data-eligibility.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No implied training consent",
+            "No guaranteed unlearning",
+            "No training on unresolved third-party content"
           ]
         }
       ]
@@ -1500,7 +1710,8 @@
     "approval_choices": [
       "DENY",
       "ALLOW_ONCE",
-      "ALLOW_FOR_TASK"
+      "ALLOW_FOR_TASK",
+      "ALLOW_FOR_WORKSPACE"
     ],
     "grants_bind_exact_request_hash": true,
     "grants_bind_task_spec_hash_and_device_target": true,
@@ -1512,7 +1723,24 @@
     "action_timeout_and_output_cap_required": true,
     "unrestricted_shell_default": false,
     "administrator_privileges_default": false,
-    "separate_capabilities_for_browser_desktop_input_files_and_capture": true
+    "separate_capabilities_for_browser_desktop_input_files_and_capture": true,
+    "supported_execution_profiles": [
+      "STANDARD_ALLOWLISTED_ARGV",
+      "USER_AUTHORIZED_GENERAL_COMMAND"
+    ],
+    "advanced_general_shell_opt_in": true,
+    "general_shell_requires_exact_request_preview": true,
+    "general_shell_grant_is_device_and_scope_bound": true,
+    "general_shell_can_be_task_or_workspace_session_scoped": true,
+    "general_shell_not_blocked_for_novelty_alone": true,
+    "general_shell_runs_as_signed_in_user": true,
+    "admin_or_system_elevation_requires_separate_os_confirmation": true,
+    "per_action_risk_disclosure_required": true,
+    "command_event_recording_required": true,
+    "general_shell_argv_execution_shell_false": true,
+    "advanced_shell_default_enabled": false,
+    "v2_request_schema": "schemas/local_pc_access_request_v2.schema.json",
+    "v2_grant_schema": "schemas/local_pc_capability_grant_v2.schema.json"
   },
   "model_launch_policy": {
     "schema_version": "model-launch-policy.v1",
@@ -1587,7 +1815,157 @@
       "pause_on_stagnation": true,
       "propagate_stop": true,
       "on_limit": "CHECKPOINT_AND_PAUSE",
-      "same_profile_retry_after_stall": false
+      "same_profile_retry_after_stall": false,
+      "profile_id": "SMOKE",
+      "max_total_new_tokens": 32768,
+      "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+    },
+    "loop_profiles": {
+      "QUICK": {
+        "max_agent_steps": 4,
+        "max_model_calls": 6,
+        "max_tool_calls": 12,
+        "max_retries": 1,
+        "max_child_tasks": 0,
+        "max_recursion_depth": 0,
+        "max_new_tokens_per_call": 2048,
+        "max_total_new_tokens": 8192,
+        "max_wall_seconds": 300,
+        "model_request_timeout_seconds": 90,
+        "tool_timeout_seconds": 90,
+        "repeated_action_limit": 2,
+        "no_progress_window": 3,
+        "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+      },
+      "SMOKE": {
+        "max_agent_steps": 8,
+        "max_model_calls": 12,
+        "max_tool_calls": 20,
+        "max_retries": 2,
+        "max_child_tasks": 0,
+        "max_recursion_depth": 0,
+        "max_new_tokens_per_call": 4096,
+        "max_total_new_tokens": 32768,
+        "max_wall_seconds": 900,
+        "model_request_timeout_seconds": 120,
+        "tool_timeout_seconds": 120,
+        "repeated_action_limit": 2,
+        "no_progress_window": 3,
+        "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+      },
+      "BALANCED": {
+        "max_agent_steps": 32,
+        "max_model_calls": 48,
+        "max_tool_calls": 96,
+        "max_retries": 4,
+        "max_child_tasks": 2,
+        "max_recursion_depth": 1,
+        "max_new_tokens_per_call": 8192,
+        "max_total_new_tokens": 131072,
+        "max_wall_seconds": 3600,
+        "model_request_timeout_seconds": 180,
+        "tool_timeout_seconds": 300,
+        "repeated_action_limit": 3,
+        "no_progress_window": 6,
+        "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+      },
+      "DEEP": {
+        "max_agent_steps": 96,
+        "max_model_calls": 128,
+        "max_tool_calls": 256,
+        "max_retries": 6,
+        "max_child_tasks": 4,
+        "max_recursion_depth": 2,
+        "max_new_tokens_per_call": 16384,
+        "max_total_new_tokens": 524288,
+        "max_wall_seconds": 14400,
+        "model_request_timeout_seconds": 300,
+        "tool_timeout_seconds": 600,
+        "repeated_action_limit": 3,
+        "no_progress_window": 10,
+        "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+      },
+      "EXPERIMENTAL": {
+        "max_agent_steps": 128,
+        "max_model_calls": 192,
+        "max_tool_calls": 384,
+        "max_retries": 6,
+        "max_child_tasks": 8,
+        "max_recursion_depth": 2,
+        "max_new_tokens_per_call": 32768,
+        "max_total_new_tokens": 1048576,
+        "max_wall_seconds": 21600,
+        "model_request_timeout_seconds": 600,
+        "tool_timeout_seconds": 900,
+        "repeated_action_limit": 4,
+        "no_progress_window": 12,
+        "budget_extension_policy": "CHECKPOINT_REQUEST_USER_APPROVAL"
+      }
+    },
+    "default_profile_for_general_tasks": "BALANCED",
+    "loop_profile_policy": {
+      "finite_limits_required": true,
+      "task_profile_selection_required": true,
+      "novelty_or_complexity_alone_must_not_block": true,
+      "worker_can_raise_own_limits": false,
+      "extension_requires_checkpoint_and_user_approval": true,
+      "extension_creates_immutable_task_spec_revision": true,
+      "deep_tasks_use_task_aware_progress_window": true,
+      "same_state_same_profile_auto_retry": false
     }
+  },
+  "inference_provider_policy": {
+    "provider_registry_required": true,
+    "supported_provider_examples": [
+      "ChatGPT",
+      "Gemini",
+      "Grok",
+      "Notion",
+      "Local Inference",
+      "Inkling"
+    ],
+    "official_integration_only": true,
+    "dynamic_quota_and_terms_refresh_required": true,
+    "free_tier_quota_may_not_be_assumed_unlimited": true,
+    "provider_data_use_policy_required": true,
+    "unknown_data_use_policy_blocks_private_payloads": true,
+    "experimental_model_requires_separate_opt_in": true,
+    "training_consent_separate_from_inference_consent": true,
+    "chatgpt_plan_usage_must_be_same_user_and_non_pooled": true,
+    "no_consumer_cookie_scraping_or_account_rotation": true,
+    "free_first_routing_is_best_effort_not_entitlement": true
+  },
+  "user_contribution_policy": {
+    "consent_schema": "schemas/user_contribution_consent.schema.json",
+    "resource_offer_schema": "schemas/resource_contribution_offer.schema.json",
+    "purpose_specific_consent_required": true,
+    "all_optional_contributions_off_by_default": true,
+    "app_remains_usable_when_optional_contributions_refused": true,
+    "model_training_requires_separate_opt_in": true,
+    "experimental_inference_requires_separate_opt_in": true,
+    "resource_categories": [
+      "CPU_COMPUTE",
+      "GPU_COMPUTE",
+      "RAM_RESERVATION",
+      "STORAGE",
+      "RESIDENTIAL_EGRESS",
+      "SCREEN_CAPTURE",
+      "AUDIO_CAPTURE",
+      "VIDEO_CAPTURE"
+    ],
+    "compensation_modes": [
+      "DONATE",
+      "CREDITS",
+      "CASH",
+      "REVENUE_SHARE"
+    ],
+    "user_can_pause_or_withdraw_resources": true,
+    "resource_metering_and_settlement_receipt_required": true,
+    "ram_is_reserved_per_node_not_network_pooled": true,
+    "residential_egress_requires_destination_allowlist": true,
+    "unrestricted_open_proxy": false,
+    "cross_user_sharing_requires_separate_opt_in": true,
+    "training_data_rights_and_lineage_review_required": true,
+    "production_activation_requires_legal_and_security_review": true
   }
 }
