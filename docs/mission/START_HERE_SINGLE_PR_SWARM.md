@@ -19,7 +19,8 @@ This is the single canonical parent mission for the browser AI Command Center an
 13. [CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md](CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md) and [PARALLEL_LAUNCH_PLAN_2026-12-04.md](PARALLEL_LAUNCH_PLAN_2026-12-04.md) — full implementation components and dependencies.
 14. [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) — copy-ready English coordinator prompt.
 15. [schemas/decision_receipt.schema.json](../../schemas/decision_receipt.schema.json) and [scripts/mission/validate_mission.py](../../scripts/mission/validate_mission.py) — portable decision receipt and static mission-contract validator.
-16. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
+16. [schemas/agent_event_envelope.schema.json](../../schemas/agent_event_envelope.schema.json) and [schemas/task_spec.schema.json](../../schemas/task_spec.schema.json) — durable event identity and immutable worker dispatch packet contracts.
+17. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
 
 ## Canonical truth and repository ownership
 
