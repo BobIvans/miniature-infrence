@@ -80,12 +80,19 @@ class AgentFloorTests(unittest.TestCase):
             event(1, "agent.session.started", ts=100, payload={
                 "session_id": "session-1", "worker_id": "worker-a"
             }),
-            event(2, "agent.session.finished", ts=105, payload={
+            event(2, "agent.heartbeat", ts=104, payload={
+                "session_id": "session-1", "worker_id": "worker-a"
+            }),
+            event(3, "agent.process.observed", ts=104, payload={
+                "session_id": "session-1", "worker_id": "worker-a", "running": True
+            }),
+            event(4, "agent.session.finished", ts=105, payload={
                 "session_id": "session-1", "worker_id": "worker-a"
             }),
         ]
         card = build_floor_snapshot(rows, now_unix=1000).agents[0]
         self.assertEqual(card.state, "COMPLETED")
+        self.assertFalse(card.live_confirmed)
 
     def test_sessions_are_separate_for_distinct_workers(self):
         rows = [
