@@ -116,6 +116,9 @@ Residential egress remains separately authorised, destination-bound and disabled
 
 W6-23 already defines an isolated Security and Resilience Lab. Treat it as a continuous learning loop:
 1. Create disposable Miniature clones, synthetic users, synthetic repositories and synthetic secrets.
+
+**Free-tier security hypothesis:** include a useful baseline security posture view, safe configuration/permission checks and bounded synthetic smoke tests for the user's own selected workspace as a core free feature. Higher-cost managed red-team capacity, continuous cloud simulation and formal compliance reporting may be separate paid products only after demand and unit economics are validated. Never expose another tenant's findings or use private user data as a security-training set without a separate grant.
+
 2. Run coordinated attacker agents against those test targets to discover prompt injection, confused-deputy paths, IDOR, permission errors, SSRF, unsafe egress, rate/resource exhaustion, dependency compromise, sandbox escape attempts and destructive file/process operations.
 3. Run defender agents to produce source-linked remediation patches and regression tests.
 4. Use a separate evaluator to replay the exploit and prove the remediation.

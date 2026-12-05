@@ -4984,7 +4984,8 @@
             "Prioritise a small number of independent product bets; do not market research candidates as existing capabilities.",
             "Use opt-in privacy-aware analytics connecting cohort to activation, verified completion, retention, support cost and paid conversion; do not collect raw private content as marketing telemetry.",
             "Run tests only after user approval for public messaging, external contact, paid campaigns or data sharing; draft research can be produced without spend.",
-            "Feed results into existing NextActionCandidate ranking and DecisionReceipt rather than creating a parallel roadmap."
+            "Feed results into existing NextActionCandidate ranking and DecisionReceipt rather than creating a parallel roadmap.",
+            "Evaluate a no-charge baseline security feature for individual users (security posture summary, safe repository/configuration checks, permission checks and isolated synthetic smoke tests); distinguish it from higher-cost managed red-team runs, continuous cloud tests and compliance reporting, and validate the free-tier resource budget."
           ],
           "required_artifacts": [
             "saas_product_hypothesis_portfolio",
