@@ -368,3 +368,38 @@ Keep the exact original file in the user's private Library/object archive. The p
 This entry is a derived public projection, not the exact user message. The full raw message, private conversation links, credentials, personal archives and attachments must not be copied into public Git. They require a separate user-authorised private archive/import receipt. Do not label this source CAPTURED or its history COMPLETE until that receipt and exact coverage scope exist.
 
 The proposed names `MiniAIOS` and `MiniAI in your pocket` are working concepts, not an approved rebrand. Proposed student earnings, unlimited/free storage, free government compute and comparison claims against named commercial models remain unverified research hypotheses and are not approved advertising claims.
+
+
+## 17. User-facing decision explanations and context-sensitive protective notes — 2026-12-05
+
+- Source ID: `SRC-CHAT-2026-12-05-EXPLAINABLE-PROTECTIVE-UX-002`
+- Record ID: `REQ-2026-12-05-EXPLANATION-TRANSPARENCY-009`
+- Capture status: `DISTILLED_ONLY_PUBLIC`
+- Source: current ChatGPT conversation; no user-supplied share/export receipt is attached.
+- Canonical specification: `docs/mission/MINIAIOS_EXECUTIVE_SUMMARY_AND_EXPLAINABLE_DECISION_UX_2026-12-05.md`
+- Research context: completed MiniAIOS Deep Research Executive Summary, recorded in the canonical specification.
+
+### User-authored intent projection
+
+The user likes short, protective explanations when sensitive information, a permission boundary, uncertainty or a material risk affects an answer. They want Miniature's website/app to offer a transparent explanation experience, optionally expanded by a user pressing a button, while keeping the interaction warm, supportive and low-stress.
+
+### Product requirement
+
+- Provide a concise user-facing rationale and a `Why this result? / Show explanation` control.
+- On expansion, show the interpreted Aim, decisive evidence and source references, observed actions, assumptions, uncertainty, high-level alternatives and next step.
+- Add a context-sensitive protective note automatically when a material privacy/security/permission/irreversibility/cost/data-loss/evidence boundary changes what the system can do; otherwise make it available on demand.
+- Protective notes must explain what is being protected and what safe option remains, without repeating the sensitive value or sounding accusatory.
+- A user-controlled detail button may reveal additional structured explanation, but it must never reveal hidden chain-of-thought, private scratchpads, hidden prompts, secrets or another user's data.
+- Store only a safe, evidence-linked `RationaleReceipt`; do not persist hidden chain-of-thought in logs, traces, scorecards, exports or public Git.
+- Miniature may identify ChatGPT/OpenAI as a supported provider only where the actual official integration is implemented and tested. Do not imply ChatGPT/OpenAI endorsement, sponsorship, approval or partnership without a documented agreement.
+- Keep the Miniature product/provider-neutral and avoid making a consumer ChatGPT subscription or unsupported consumer-chat scraping a dependency.
+
+### Linked existing task ownership
+
+W0-06 (security/privacy threat model), W2-03 (ACL-filtered evidence retrieval), W2-20 (authorised observability), W2-24 (provenance and RationaleReceipt), W2-25 (independent explanation evaluation), W3-13 (official ChatGPT/provider boundaries) and W7-02 (Tab UI).
+
+### Research and status
+
+The completed Executive Summary retains exactly two top-level priorities: (1) Intent-to-Verified-Capability and (2) Universal Aim Benchmark and Adaptive Intelligence Lab. This follow-up adds a user-facing explainability surface to W7-02 and evidence/privacy contracts to existing owners; it does not create a third strategic priority.
+
+This ledger entry is a sanitised projection, not a verbatim transcript. The original conversation must be stored only through an authorised private archive/import receipt. The public repository must not claim raw-source capture or complete conversation archival.
