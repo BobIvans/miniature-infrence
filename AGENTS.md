@@ -10,7 +10,21 @@ This repository is intended to be developed by a coordinated engineering team of
 4. Inspect active hardware/model recipes and current upstream releases. Do not rely on old handoffs or cached benchmark claims.
 5. Select one task from the task graph. Check ownership and dependencies before editing.
 6. Use one isolated branch/worktree per worker and one canonical owner per shared interface. Never let multiple agents concurrently edit the same file or contract.
-7. Submit one narrow, reviewable PR per independently verifiable task.
+7. Submit one narrow, reviewable PR per independently verifiable task unless the active mission explicitly declares a single-parent-PR integration campaign. For mission `CC-MASTER-2026-12-04`, follow the single-parent override below.
+
+## Single-parent mission override — CC-MASTER-2026-12-04
+
+When working on the canonical mission in `docs/mission/START_HERE_SINGLE_PR_SWARM.md`, the mission contract overrides the default one-PR-per-task workflow:
+
+- Keep exactly one parent integration PR in Miniature for this campaign.
+- Each worker still receives a unique task ID, immutable base SHA, isolated worktree/branch, explicit path ownership lease, dependency set, budget and acceptance commands.
+- Workers do not create child PRs and never push to the parent PR branch. They return immutable Patch Bundles (base SHA, changed paths, patch/commit hashes, tests, logs, artifacts and blockers).
+- Only M1-000 / the designated integration writer may apply accepted Patch Bundles to the parent PR branch, serially, with expected-head SHA compare-and-swap.
+- One active writer per mutable path/interface. Shared schemas, migrations and overlapping UI surfaces are serialized.
+- Duplicate claims are idempotent. A unique task-generation claim and monotonic fencing token prevent two agents from becoming authoritative writers for the same task. Expired workers are fenced before reassignment.
+- M1-008 evaluates the integrated result from a clean checkout and must not author the patch being evaluated.
+- Cross-repository source changes remain owned by the target repository and require that repository's own integration/PR; this Miniature parent PR records the exact external commit/PR receipt.
+- If the host cannot spawn independent subagents and isolated worktrees, report that limitation and run only the available read-only audit. Never report simulated workers as real parallelism.
 
 ## Agent roles
 
@@ -101,3 +115,16 @@ Do not claim a benchmark gain from synthetic acceptance data, a cached-input cou
 ## Upstream integration and licences
 
 Every dependency addition must record exact repository, commit/tag, licence, transitive/runtime role, model/GPU compatibility, test evidence and rollback. A repository existing on GitHub is not sufficient justification to include it.
+
+
+## Mission contract validation
+
+Before changing the master mission manifest or mission docs, run:
+
+```bash
+python3 scripts/mission/validate_mission.py
+```
+
+The same dependency-free validator is wired into `.github/workflows/mission-contract.yml`. It validates mission IDs, role/task ownership, wave references, safe launch defaults and the START_HERE local links. A passing lint validates static contracts only; it does not prove that the Cloud Mission API, workers, leases, UI, inference or GPU runtime is deployed.
+
+For data ingestion and retrieval, read `docs/mission/CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md`. For active reservations and resumption, read `docs/mission/AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md`. The current authoritative claim state belongs in the runtime task ledger, not in Git branch names or static markdown.

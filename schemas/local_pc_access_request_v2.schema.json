@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/local_pc_access_request_v2.schema.json",
+  "title": "Local PC Access Request v2",
+  "description": "Exact-action preview and risk disclosure; general command execution requires an explicit user grant and is disabled by default.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "request_sha256",
+    "task_spec_sha256",
+    "mission_id",
+    "task_id",
+    "run_id",
+    "session_id",
+    "device_id",
+    "requested_at",
+    "expires_at",
+    "capability",
+    "target",
+    "execution_profile",
+    "requested_scope",
+    "action_preview",
+    "risk_disclosure",
+    "idempotency_key",
+    "user_visible_session"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "local-pc-access-request.v2"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "task_spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mission_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capability": {
+      "type": "string"
+    },
+    "target": {
+      "type": "object"
+    },
+    "execution_profile": {
+      "enum": [
+        "STANDARD_ALLOWLISTED_ARGV",
+        "USER_AUTHORIZED_GENERAL_COMMAND"
+      ]
+    },
+    "requested_scope": {
+      "enum": [
+        "ONE_COMMAND",
+        "TASK",
+        "WORKSPACE_SESSION"
+      ]
+    },
+    "action_preview": {
+      "type": "object"
+    },
+    "risk_disclosure": {
+      "type": "object"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "user_visible_session": {
+      "const": true
+    }
+  }
+}

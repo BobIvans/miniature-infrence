@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/evaluation_policy.schema.json",
+  "title": "Deterministic-First Agent Evaluation Policy",
+  "description": "Independent evaluator process with deterministic checks; an alternate LLM reviewer is optional, not a prerequisite for agent continuation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "deterministic_checks_required",
+    "evaluator_is_process_not_model",
+    "second_llm_required",
+    "independent_llm_review",
+    "llm_unavailable_state",
+    "llm_unavailable_blocks_worker_continuation",
+    "evaluator_cannot_write_worker_worktree",
+    "evaluator_must_use_clean_snapshot_and_immutable_patch_bundle",
+    "required_verdicts",
+    "high_consequence_human_approval_required"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "evaluation-policy.v1"
+    },
+    "deterministic_checks_required": {
+      "const": true
+    },
+    "evaluator_is_process_not_model": {
+      "const": true
+    },
+    "second_llm_required": {
+      "const": false
+    },
+    "independent_llm_review": {
+      "enum": [
+        "DISABLED",
+        "OPTIONAL",
+        "REQUIRED_BY_EXPLICIT_TASK_POLICY"
+      ]
+    },
+    "llm_unavailable_state": {
+      "const": "LLM_REVIEW_SKIPPED_UNAVAILABLE"
+    },
+    "llm_unavailable_blocks_worker_continuation": {
+      "const": false
+    },
+    "deterministic_failure_blocks_merge_or_promotion": {
+      "type": "boolean"
+    },
+    "evaluator_cannot_write_worker_worktree": {
+      "const": true
+    },
+    "evaluator_must_use_clean_snapshot_and_immutable_patch_bundle": {
+      "const": true
+    },
+    "required_verdicts": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "INCONCLUSIVE",
+          "NOT_RUN"
+        ]
+      }
+    },
+    "deterministic_methods": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "SCHEMA_VALIDATION",
+          "TYPECHECK",
+          "LINT",
+          "FORMAT",
+          "BUILD",
+          "UNIT_TEST",
+          "INTEGRATION_TEST",
+          "REPLAY_TEST",
+          "SECURITY_SCAN",
+          "DIFF_SCOPE_CHECK",
+          "HASH_VERIFICATION",
+          "BENCHMARK_REPRODUCTION"
+        ]
+      }
+    },
+    "llm_assisted_methods": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "OPTIONAL_ADVERSARIAL_REVIEW",
+          "OPTIONAL_REQUIREMENT_TRACE_REVIEW",
+          "OPTIONAL_CODE_REVIEW"
+        ]
+      }
+    },
+    "inconclusive_semantic_review_requires_human_only_when_task_policy_marks_it_consequential": {
+      "type": "boolean"
+    },
+    "high_consequence_human_approval_required": {
+      "const": true
+    },
+    "agent_is_not_disqualified_only_because_another_llm_is_unavailable": {
+      "const": true
+    }
+  }
+}

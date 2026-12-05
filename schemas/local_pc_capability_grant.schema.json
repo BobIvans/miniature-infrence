@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/local_pc_capability_grant.schema.json",
+  "title": "Local PC Capability Grant",
+  "description": "An immutable, short-lived, revocable authorization bound to one exact request, device, TaskSpec and target.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_id",
+    "request_id",
+    "request_sha256",
+    "task_spec_sha256",
+    "mission_id",
+    "task_id",
+    "run_id",
+    "session_id",
+    "device_id",
+    "approved_by",
+    "approved_at",
+    "scope",
+    "capabilities",
+    "target_ids",
+    "max_actions",
+    "expires_at",
+    "policy_version"
+  ],
+  "properties": {
+    "schema_version": {"const": "local-pc-capability-grant.v1"},
+    "grant_id": {"type": "string", "pattern": "^PCG-[A-Z0-9][A-Z0-9._:-]{1,250}$"},
+    "request_id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "request_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "task_spec_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "mission_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "session_id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "device_id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "approved_by": {"type": "string", "minLength": 1, "maxLength": 256},
+    "approved_at": {"type": "string", "format": "date-time"},
+    "scope": {"enum": ["ONE_COMMAND", "TASK"]},
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "browser.navigate",
+          "browser.dom.read",
+          "browser.ui.invoke",
+          "desktop.window.enumerate",
+          "desktop.uia.read",
+          "desktop.uia.invoke",
+          "desktop.input.keyboard",
+          "desktop.input.pointer",
+          "workspace.exec",
+          "capture.screen.selected",
+          "capture.microphone",
+          "capture.camera"
+        ]
+      }
+    },
+    "target_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 512}
+    },
+    "allowed_executables": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 1024}
+    },
+    "max_actions": {"type": "integer", "minimum": 1, "maximum": 100},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "policy_version": {"type": "string", "minLength": 1, "maxLength": 128}
+  }
+}

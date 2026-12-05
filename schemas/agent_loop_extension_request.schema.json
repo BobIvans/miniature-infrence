@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/agent_loop_extension_request.schema.json",
+  "title": "Agent Loop Budget Extension Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "mission_id",
+    "task_id",
+    "run_id",
+    "attempt_id",
+    "task_spec_sha256",
+    "requested_delta",
+    "consumed",
+    "remaining",
+    "progress_evidence_refs",
+    "checkpoint_artifact_id",
+    "strategies_attempted",
+    "reason",
+    "risk_tier",
+    "side_effect_summary",
+    "rollback_plan",
+    "approval_mode"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "execution-budget-extension.v1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_spec_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "requested_delta": {
+      "$ref": "#/$defs/budgetDelta"
+    },
+    "consumed": {
+      "$ref": "#/$defs/budgetCounters"
+    },
+    "remaining": {
+      "$ref": "#/$defs/budgetCounters"
+    },
+    "progress_evidence_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "checkpoint_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "strategies_attempted": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "risk_tier": {
+      "enum": [
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "side_effect_summary": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "rollback_plan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "approval_mode": {
+      "enum": [
+        "USER_APPROVAL_REQUIRED",
+        "PREAUTHORIZED_POLICY_REVIEW"
+      ]
+    },
+    "status": {
+      "enum": [
+        "REQUESTED",
+        "APPROVED",
+        "DENIED",
+        "NEEDS_REVIEW",
+        "BUDGET_UNAVAILABLE"
+      ]
+    }
+  },
+  "$defs": {
+    "budgetDelta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_steps",
+        "model_calls",
+        "tool_calls",
+        "new_output_tokens",
+        "wall_seconds",
+        "compute_units",
+        "cost_microusd"
+      ],
+      "properties": {
+        "agent_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "new_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compute_units": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_microusd": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "budgetCounters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_steps",
+        "model_calls",
+        "tool_calls",
+        "input_tokens",
+        "output_tokens",
+        "wall_seconds",
+        "compute_units",
+        "cost_microusd"
+      ],
+      "properties": {
+        "agent_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compute_units": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_microusd": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
