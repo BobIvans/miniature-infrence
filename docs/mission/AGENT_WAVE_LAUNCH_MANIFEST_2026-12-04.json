@@ -5263,7 +5263,9 @@
             "Support user-supplied official exports from ChatGPT and, where providers expose them, Gemini, DeepSeek, Grok, Claude, Notion and other selected workspaces; support GitHub history, local notes and user-selected recordings as separately typed sources.",
             "Do not scrape signed-in AI chat tabs or assume access from a provider login. Every source enters through an official export, supported connector, user-selected share or explicit upload with source hash and owner grant.",
             "Report expected versus received conversations/files, source date coverage, parse failures, duplicate and conflict rates, and unexported/unavailable gaps. Never label an unprovided chat as reviewed.",
-            "Apply source-platform extraction rules before any automated acquisition: current OpenAI Terms of Use prohibit automatically or programmatically extracting data or Output from ChatGPT Services. For ChatGPT, use an official user-requested export, explicit user-supplied selected content, or official Apps SDK/App context transfer; never scrape the ChatGPT DOM, automate account history extraction or reuse browser cookies. A user's ChatGPT login or acceptance of Miniature Terms does not override this rule."
+            "Apply source-platform extraction rules before any automated acquisition: current OpenAI Terms of Use prohibit automatically or programmatically extracting data or Output from ChatGPT Services. For ChatGPT, use an official user-requested export, explicit user-supplied selected content, or official Apps SDK/App context transfer; never scrape the ChatGPT DOM, automate account history extraction or reuse browser cookies. A user's ChatGPT login or acceptance of Miniature Terms does not override this rule.",
+            "Run completeness across the user's existing project repositories and product domains, not only ChatGPT exports: Miniature, Studious Pancake/RepoIntel, Scaling Chrome Extensions and any later connected repositories; compare Solana/Web3, healthcare/pharmacy and beverage ideas as separate domain clusters and preserve cross-project links.",
+            "Produce a recovered-idea map that distinguishes the shared platform engine from domain-specific application products, and identify which prior proposals remain unvalidated, blocked by rights/regulation, duplicated or superseded."
           ],
           "required_artifacts": [
             "historical_intent_coverage_report",
@@ -5425,7 +5427,9 @@
             "Prioritise PR Inbox and ChatGPT Review Federation only after the actual GitHub-to-Monaco-to-verified-patch path works; expose free external ChatGPT supervision only through qualified official route or manual ReviewBundle.",
             "Define no-spend experiments, user interview evidence, pilot cohort, pricing hypotheses and kill/continue thresholds; external campaigns and paid spend require separate owner approval.",
             "Treat $3/day, $99/month and investor valuation as explicit scenario sensitivities, never guaranteed earnings or present traction.",
-            "Keep one ranked NextActionCandidate portfolio; no competing product roadmap or duplicate function backlog."
+            "Keep one ranked NextActionCandidate portfolio; no competing product roadmap or duplicate function backlog.",
+            "Assess prior project verticals—including Solana/Web3 research and trading tools, healthcare/pharmacy service concepts, and functional-beverage product concepts—as separate later product bets. Keep their source data, permissions, regulatory review and customer evidence isolated; do not bundle them into the first Miniature coding-workbench launch.",
+            "Keep Miniature's infrastructure as the reusable platform layer. Domain products should be separate applications/workspaces with their own user journeys, source licences, evaluator suites and risk policies, not one mixed MVP."
           ],
           "required_artifacts": [
             "startup_thesis_and_positioning",
