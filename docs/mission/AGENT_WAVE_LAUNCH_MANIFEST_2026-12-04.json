@@ -3314,17 +3314,32 @@
             "Document and test ten distinct routes: published ChatGPT Apps SDK/MCP app; Miniature GitHub App; ChatGPT GitHub read-only connector; pinned ReviewBundle/SupervisorBundle; signed GitHub issue/PR webhook round-trip; official ChatGPT export import; user-triggered selected-tab companion; Sign in with ChatGPT identity-only; eligible Sign in with ChatGPT plan usage; and Miniature's BYO-provider/open-weight inference router.",
             "State explicitly that published Apps SDK/MCP is ChatGPT calling Miniature tools from inside ChatGPT, not embedding ChatGPT Free inference in the Miniature website. Free and Latvia/EEA published-app availability must be proven with a live account receipt.",
             "Current OpenAI plan-use documentation lists Go, Plus, Pro and Business for commercial external app plan usage; do not mark Free as eligible unless current official policy and an actual Free account test establish this. Sign-in-only does not grant model inference, chat history or memory access.",
-            "Keep the initial browser-first user journey independent of local Codex CLI and local PC agents: Miniature GitHub authorization → remote Monaco workspace → Miniature agent swarm → review/evaluation → approved GitHub patch."
+            "Keep the initial browser-first user journey independent of local Codex CLI and local PC agents: Miniature GitHub authorization → remote Monaco workspace → Miniature agent swarm → review/evaluation → approved GitHub patch.",
+            "The user-triggered selected-tab companion provides a toolbar action, context-menu action and configurable keyboard shortcut. It first uses browser active-tab permission after an explicit user gesture; persistent access is optional and limited to an exact user-enabled origin. Do not request all-sites access by default.",
+            "An optional compact selection chip may appear only on a user-enabled origin after the user selects text or explicitly invokes capture. It must not follow the cursor, inspect typing, cover editable controls, intercept input or capture unsent drafts. Capture only the selected text and minimum approved page metadata unless the user separately chooses a full-page capture.",
+            "The first-party Miniature Prompt Manager records a user-authored prompt on explicit submit. Draft autosave is a separate opt-in. A third-party prompt is not captured by observing keystrokes; require an approved integration, a user-triggered selection/share action or an official export.",
+            "Clipboard capture is one-shot and user-triggered through Save Clipboard Now or an explicit paste into Miniature. Do not run a global clipboard watcher or retain clipboard history.",
+            "For ChatGPT consumer sessions, use only an official export, user-selected content the user explicitly shares/supplies, or an official supported Apps SDK/context-transfer route. As checked 2026-12-05, OpenAI's Terms of Use effective 2026-01-01 prohibit automatic or programmatic extraction from OpenAI Services; do not scrape ChatGPT DOM, observe its input field, automate account-history extraction, read cookies or access private consumer endpoints. Re-check dated policy and actual account/region capability before implementation.",
+            "Provide a mobile share path using a responsive PWA and, where a native companion is justified, the Android Sharesheet/ACTION_SEND and iOS share sheet/UIActivityViewController or Share Extension. Do not depend on a desktop Chrome extension running in standard Chrome mobile or monitor mobile keystrokes/clipboard globally.",
+            "Persist an immutable, private source occurrence and source-capture receipt before novelty classification. Bind exact source locator, content hash, capture trigger, origin, timestamp, adapter version, grant and purpose. Then route the occurrence through W2-26; never delete repeated occurrences or create a second source Library, idea graph or task backlog.",
+            "Test permission-off zero-capture, exact-origin grants, activeTab one-shot behaviour, immediate revocation, selection-only capture, no typing/clipboard surveillance, ChatGPT DOM extraction denial, official export/share import, mobile share ingestion, idempotent retry and source-to-novelty-delta traceability."
           ],
           "required_artifacts": [
             "chatgpt_github_miniature_integration_matrix",
             "free_plan_manual_reviewbundle_e2e_receipt",
             "chatgpt_app_mcp_auth_and_control_e2e_receipt",
-            "siwc_eligibility_and_policy_decision_receipt"
+            "siwc_eligibility_and_policy_decision_receipt",
+            "selected_tab_capture_policy_and_e2e_receipt",
+            "prompt_manager_submit_and_optional_draft_capture_receipt",
+            "mobile_share_intent_ingest_receipt",
+            "chatgpt_official_transfer_boundary_test",
+            "capture_revocation_and_source_to_novelty_lineage_receipt"
           ],
           "interfaces": [
             "external-assistant-supervisor.v1",
-            "github-user-repository-grant.v1"
+            "github-user-repository-grant.v1",
+            "source-capture-request.v1",
+            "source-capture-receipt.v1"
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
           "risk_tier": "HIGH",
