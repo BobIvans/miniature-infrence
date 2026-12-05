@@ -403,3 +403,41 @@ W0-06 (security/privacy threat model), W2-03 (ACL-filtered evidence retrieval), 
 The completed Executive Summary retains exactly two top-level priorities: (1) Intent-to-Verified-Capability and (2) Universal Aim Benchmark and Adaptive Intelligence Lab. This follow-up adds a user-facing explainability surface to W7-02 and evidence/privacy contracts to existing owners; it does not create a third strategic priority.
 
 This ledger entry is a sanitised projection, not a verbatim transcript. The original conversation must be stored only through an authorised private archive/import receipt. The public repository must not claim raw-source capture or complete conversation archival.
+
+
+## 18. Marketing growth, ChatGPT Ads, first-party sponsorship and purpose-bound AI data collaboration — 2026-12-05
+
+- Source ID: `SRC-CHAT-2026-12-05-ADS-DATA-COLLAB-003`
+- Record ID: `REQ-2026-12-05-MARKETING-PRIVACY-COLLAB-010`
+- Capture status: `DISTILLED_ONLY_PUBLIC`
+- Source: current ChatGPT conversation; no user-supplied share/export receipt was attached.
+- Canonical specification: `docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md`
+- Parent: Miniature PR #94 (single canonical mission PR).
+
+### User intent projection
+
+The user wants Miniature to create and run marketing for itself, understand which customers need the product, make ChatGPT/X/video advertisements, automate multi-format creative from one genuine recording, and eventually offer its own sponsored-discovery/ad placement on Miniature's website. The user also asks for a future agreement through which users may separately elect to share eligible data for improving models or collaborating with named AI providers, and wants long-term memory beyond any one ChatGPT context window protected against insider/corruption risk.
+
+### Requirements and boundaries
+
+- Separate ChatGPT Ads buying, official ChatGPT App/Apps SDK/MCP integration, OpenAI API inference and commercial partnership; one does not confer the others.
+- Research market fit through opt-in interviews, voluntary user forms, public context/keyword advertising and aggregate first-party product events. Never identify people by mining private conversations, repository source, broad browsing history or sensitive personal data.
+- Support one real user-approved source recording → transcript and scene map → evidence-checked claims → editable video/copy/caption variants → channel-specific human approval. Never fake browser, local PC, Google Docs, live agent, metrics, user testimonials or provider endorsements.
+- Research a first-party sponsor directory only on Miniature-owned surfaces. Sponsored placements must be labelled, dismissible, explainable, independent from model answers and technical rankings, and absent from sensitive/vulnerable contexts.
+- Do not use the Chrome extension as a cross-site ad tracker, browser-history monetizer or third-party ad-overlay surface. Do not use app-store presence as a route to access store users' identities.
+- Create separate consent schedules for external provider inference, Miniature analytics, research/evaluation, Miniature model training, named partner/provider training, publication/licensing, device capture and compute contribution.
+- A user's ChatGPT/OpenAI model-improvement setting controls the provider's own use under provider terms; it is not a Miniature training licence or automatic onward sharing grant.
+- Preserve selected source archives outside the model context window in private tenant-scoped storage with hashes, ACLs, retention, signed receipts, tamper-evident access logs, key separation, backups and deletion/export controls. This is durable external memory with finite budgets, not infinite context or infinite retention.
+- No OpenAI partnership, sponsorship, approval or endorsement is claimed; any such statement requires a real documented agreement.
+
+### New existing-DAG tasks
+
+W7-16 (customer/market qualification), W7-17 (one-recording creative factory), W7-18 (external ad-channel orchestration), W7-19 (Miniature first-party sponsored discovery) and W7-20 (purpose-bound data collaboration and training). Existing owners W1-02, W1-15, W1-18, W2-10, W2-24, W2-25, W3-13, W7-02, W7-13 and W7-14 were extended rather than duplicated.
+
+### PR review boundary
+
+The current PR audit found #94 as the canonical Draft parent; #57 (ChatGPT Repo-to-Agent-Swarm), #65 (Riga/X launch), #67 (video/creator pipeline), #71 (X copy/integration hub), #87 (Chrome-first control-center source) and #88 (large runtime aggregation) remain open Draft/source candidates. Their docs/code are not proof of deployed advertising, a published ChatGPT App, actual agent work or campaign spend. Do not open a second marketing master PR; route future implementation through the new W7 task contracts and exact parent/child dependency review.
+
+### Privacy and provenance
+
+This is a sanitised public projection, not a verbatim transcript. No raw private chats, advertiser credentials, cookies, browsing history, private share URLs, recording bytes, customer data or training content are committed to public Git. Exact source capture remains unverified until the user authorises a private archive/import and receives a hash-backed receipt.
