@@ -151,3 +151,16 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 ## Product expansion and commercial qualification
 
 [PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md](PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md) — future product agreement and tasks: ChatGPT/GitHub route matrix, browser-first Tab/IDE, Cloudroom Core alternatives, selected-tab video/voice capture, Telegram 100K-tenant search/indexing, data labelling, compute rewards economics, security lab, SaaS experiments and illustrative investor scenarios. See W3-13 and W7-01..W7-08 in the manifest.
+
+
+## GitHub PR Inbox, agent cognition and product legal draft
+
+- [GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md](GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md) — webhook-first PR ingestion, manual Sync GitHub, bounded reaction reconciliation, PR snapshots, emoji/comment command mapping, pinned review packets and per-chat USED/PICKED_UP tracking.
+- [ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md](ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md) — intelligence acquisition motto; T1/T2/T3 adaptive thinking; numeric context lineage; compression; agent scorecards and independent peer evaluation.
+- [../legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md](../legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md) — draft only for legal review; selected-library grant, GitHub/ChatGPT rights, local-model and transcript-only retention defaults, Telegram source gate and missing privacy/legal decisions.
+- **W0-10** — tool discovery and learn-before-build: inspect upstream source, license, SBOM, security, pin and test candidates in disposable sandboxes before choosing reuse/adapter/fork/build.
+- **W2-23/W2-24/W2-25** — adaptive cognitive depth, context lineage/compression and independent agent scorecards.
+- **W3-14/W3-15** — GitHub PR Inbox/webhook/manual sync and parallel ChatGPT review-assignment federation with per-assignment used tracking.
+- **W7-10/W7-11** — startup thesis/milestones and Terms/Privacy legal-review work.
+- North-star direction: one browser Tab, one connected repository, one verified patch loop. External models, raw video storage, Telegram AI ingestion, local CLI, compute rewards and broad marketplace expansion are not MVP prerequisites.
+
