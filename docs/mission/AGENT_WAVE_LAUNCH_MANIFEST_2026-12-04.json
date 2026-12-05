@@ -1854,7 +1854,10 @@
             "If a task's acceptance includes inherently subjective quality, unavailable semantic review yields INCONCLUSIVE for that dimension only; authorised implementation/research may continue while consequential promotion waits for policy-required reviewer.",
             "High-consequence security, privacy, financial, production or irreversible decisions retain explicit human approval even when deterministic checks pass.",
             "Evaluation receipts pin evaluator version, clean base SHA, patch hash, test commands, exit codes, logs/artifact hashes and reviewer identity; no hidden chain-of-thought field is allowed.",
-            "Fault tests prove worker/evaluator workspace separation, immutable candidate input, no evaluator write capability, deterministic repeatability and graceful operation with zero configured LLM reviewers."
+            "Fault tests prove worker/evaluator workspace separation, immutable candidate input, no evaluator write capability, deterministic repeatability and graceful operation with zero configured LLM reviewers.",
+            "Support evaluation profiles referenced by AimEvaluationPlan, with workload-specific deterministic or independently adjudicated oracles; never force subjective research/product aims into code-test-only verdicts.",
+            "Pin baseline and candidate versions, source/dataset/code hashes, evaluator version, test/benchmark configuration, seeds and holdout. Preserve PASS, FAIL, INCONCLUSIVE and NOT_RUN per dimension.",
+            "Report quality and reliability alongside latency, context/tokens, retries, rework, resource use and cost per independently accepted outcome; detect benchmark contamination and version drift."
           ],
           "required_artifacts": [
             "evaluation_policy_schema",
@@ -2055,7 +2058,15 @@
             "The Agent Floor/Command Center view is one live projection over the canonical EventStore/API; it displays truthful liveness, model route, task, resource reservations, artifacts and evaluation without exposing hidden chain-of-thought or treating a chat thread as a live process.",
             "A verifier or integrator must be independent from the worker whose patch is being evaluated; deterministic testing remains available when a second LLM/provider is unavailable.",
             "Promote reusable functions, prompts, adapters, skills and failure lessons only after provenance, license/consent, independent tests and versioned evaluation receipts pass.",
-            "Keep Inkling's trained three internal passes unchanged. The external agent loop, child-task fan-out, model calls, tools, retries, tokens, cost and wall time remain separately and finitely governed by W2-09."
+            "Keep Inkling's trained three internal passes unchanged. The external agent loop, child-task fan-out, model calls, tools, retries, tokens, cost and wall time remain separately and finitely governed by W2-09.",
+            "Compile a versioned AimSpec and AimEvaluationPlan for each admitted user Aim: desired outcome, scope, user/beneficiary, constraints, assumptions, dependencies, source coverage, permissions, acceptance criteria, evaluation method, resource/time/cost envelope and approval gates.",
+            "Decompose Aims into a typed dependency DAG covering research, design, implementation, integration, migration, permission, test, evaluation, deployment, documentation and human decisions; preserve links across owning repositories without creating a second task ledger or cross-repository mega-PR.",
+            "Estimate minimum/likely/maximum actionable work units, critical-path depth and elapsed-time range, uncertainty, external waits, expected retries/rework and required resources; keep estimates distinct from observed state transitions and independently verified completed units.",
+            "Calibrate step and duration forecasts against historical tasks of comparable type/scope; record confidence intervals, estimate error and unknowns. A model message, heartbeat or raw token is not automatically a completed work step.",
+            "Use progressive requirements elicitation: accept partial answers, retrieve already-authorized context before asking, ask only material unresolved questions, label assumptions, avoid repeated questions and block only the affected high-consequence action when required information or authority is missing.",
+            "For a two-worker strategy, use a coordinator plus complementary specialists over a durable, ACL-filtered evidence workspace and shared ContextBundle references. Do not claim that two separate model windows merge into one pooled attention window or shared 2M-token context.",
+            "Benchmark single worker, two workers with independent task-scoped context and shared evidence board, and larger bounded teams on identical tasks. Promote fan-out only when correctness, accepted goodput, evidence diversity or latency improves after coordination, context duplication, retries and cost are included.",
+            "Use one universal AimEvaluationPlan contract with workload-specific evaluator adapters for code, research, memory/retrieval, UI/workflows, models/runtimes, business outcomes and data/compute qualification; record baseline, candidate, holdout, versions, evaluator, repetitions, pass/fail/inconclusive thresholds and promotion policy."
           ],
           "required_artifacts": [
             "complexity_and_fanout_decision_receipt",
@@ -2314,7 +2325,10 @@
             "Support function/symbol-level optimization from the canonical RepoIntel graph: pin function identity, repository commit, callers, public signature, input/output contract, tests and measured friction evidence before proposing a change.",
             "Create characterization, property-based, fuzz, mutation and concurrency tests appropriate to the target function before refactoring; generate candidate implementations in isolated worktrees and preserve the original behavior/API unless a versioned contract change is approved.",
             "Compare accepted correctness/security, p50/p95 latency, allocations/memory, CPU/GPU/network/storage demand, maintainability, test coverage and downstream accepted-task goodput on identical fixtures.",
-            "Update the existing function graph and Golden Data lineage only after independent evaluation and M1-000 integration; never promote code solely for fewer lines, benchmark overfit or higher raw token throughput."
+            "Update the existing function graph and Golden Data lineage only after independent evaluation and M1-000 integration; never promote code solely for fewer lines, benchmark overfit or higher raw token throughput.",
+            "Detect platform/runtime anomalies from authorised canonical events: repeated action or task loops, duplicate side effects, unusual token/cost/latency/queue/resource changes, permission/source-scope changes, unexpected tool/filesystem/network actions, ACL denials, stale/replayed leases, import/restore failures and contradictory evaluation evidence.",
+            "Do not treat high usage, task novelty, repeated clarification or a budget request as proof of abuse. Classify expected complexity, capacity shortfall, provider limitation, configuration error, measurement gap, false positive, confirmed policy violation or unknown with source evidence and independent review.",
+            "Do not monitor global user keystrokes, clipboard history, unrelated tabs, ambient screen/audio/video or general personal computer activity. Device capture requires its own visible, scoped and revocable grant; operational agent telemetry is recorded by the host out of band."
           ],
           "required_artifacts": [
             "resource_friction_event_schema",
@@ -2482,7 +2496,10 @@
             "Escalate from T1 to T2/T3 when evidence conflicts, confidence is poorly calibrated, tests fail, the task's blast radius expands or repeated attempts do not improve.",
             "Measure accepted-task quality, independent evaluator pass rate, missed risks, false positives, rework, regression, cost per accepted task, latency and unnecessary T3 escalation; token reduction alone is not an optimization.",
             "Maintain a human-readable mode and budget explanation in TaskSpec and Agent Floor; agents cannot raise their own token/worker/network budget or change the depth policy.",
-            "Store concise plan, source references, actions, alternatives and DecisionReceipt, not hidden chain-of-thought."
+            "Store concise plan, source references, actions, alternatives and DecisionReceipt, not hidden chain-of-thought.",
+            "Extend the versioned complexity profile with estimated actionable work-unit range, dependency/critical-path depth, external wait/approval time, evaluator availability, resource vector and historical estimate calibration. Keep planned steps, observed transitions, verified completed units, failed/repeated units and rework distinct.",
+            "Evaluate task-aware value-of-information stopping: estimate whether another retrieval/research/model/agent step is likely to change the decision or improve expected accepted outcome enough to justify its latency and cost; log the evidence and stop reason.",
+            "Compare selected cognitive mode/model/context/fan-out policy against a pinned baseline using held-out tasks; report forecast error, accepted-task quality, missed risks, rework, latency and cost per accepted task rather than a universal raw step count."
           ],
           "required_artifacts": [
             "cognitive_execution_profile_schema",
@@ -2533,7 +2550,9 @@
             "Support transcript-only media ingestion by default: transient raw recording buffers are not persisted to durable Library/logs/backups; transcript derivatives retain appropriate ACL and retention.",
             "Never store hidden chain-of-thought, secrets or unnecessary raw prompts. Record concise public plans, evidence anchors, actions, decisions and result receipts.",
             "Provide rehydration only when the exact original source remains available and the requester still has a valid grant; otherwise show a missing/expired source state.",
-            "Benchmark bytes/token saved against recall, source coverage, answer quality and rework; do not promote compression that causes material evidence loss."
+            "Benchmark bytes/token saved against recall, source coverage, answer quality and rework; do not promote compression that causes material evidence loss.",
+            "Represent a shared agent collaboration workspace as versioned, ACL-filtered evidence references, claims, questions, artifacts, checkpoints and task events. Each worker records which ContextBundle items it actually received and used.",
+            "Do not equate shared durable memory with pooled model context, shared hidden activations or merged token windows; enforce per-worker context ceilings and record the actual provider/model limits and truncation."
           ],
           "required_artifacts": [
             "context_manifest_schema_and_tests",
@@ -3322,7 +3341,10 @@
             "For ChatGPT consumer sessions, use only an official export, user-selected content the user explicitly shares/supplies, or an official supported Apps SDK/context-transfer route. As checked 2026-12-05, OpenAI's Terms of Use effective 2026-01-01 prohibit automatic or programmatic extraction from OpenAI Services; do not scrape ChatGPT DOM, observe its input field, automate account-history extraction, read cookies or access private consumer endpoints. Re-check dated policy and actual account/region capability before implementation.",
             "Provide a mobile share path using a responsive PWA and, where a native companion is justified, the Android Sharesheet/ACTION_SEND and iOS share sheet/UIActivityViewController or Share Extension. Do not depend on a desktop Chrome extension running in standard Chrome mobile or monitor mobile keystrokes/clipboard globally.",
             "Persist an immutable, private source occurrence and source-capture receipt before novelty classification. Bind exact source locator, content hash, capture trigger, origin, timestamp, adapter version, grant and purpose. Then route the occurrence through W2-26; never delete repeated occurrences or create a second source Library, idea graph or task backlog.",
-            "Test permission-off zero-capture, exact-origin grants, activeTab one-shot behaviour, immediate revocation, selection-only capture, no typing/clipboard surveillance, ChatGPT DOM extraction denial, official export/share import, mobile share ingestion, idempotent retry and source-to-novelty-delta traceability."
+            "Test permission-off zero-capture, exact-origin grants, activeTab one-shot behaviour, immediate revocation, selection-only capture, no typing/clipboard surveillance, ChatGPT DOM extraction denial, official export/share import, mobile share ingestion, idempotent retry and source-to-novelty-delta traceability.",
+            "Support a user-triggered Save Conversation Link / Save Current Tab receipt: exact user-provided/shared URL, platform, source owner, timestamp, audience, intended Aim/task and private ACL/permission reference; URL presence alone is not evidence that the conversation contents are accessible or complete.",
+            "A connector or isolated authorised browser may report OPENABLE, LOGIN_REQUIRED, EXPIRED, UNSUPPORTED or UNKNOWN for a user-selected link. Retrieve content only via an approved connector, official export or explicit user-mediated selection/share flow; never scrape ChatGPT private DOM, hidden identifiers, cookies or account history.",
+            "Keep private conversation/share URLs and raw content in the private source store. Public repository and PR records contain only sanitised source IDs, hashes and receipt references."
           ],
           "required_artifacts": [
             "chatgpt_github_miniature_integration_matrix",
@@ -4936,7 +4958,10 @@
             "Evaluate with correctness, pass@k/solve rate where meaningful, unsupported-claim rate, tests/security, accepted-task goodput, rework, TTFT/ITL, p50/p95 latency, tokens, peak RAM/VRAM, energy/thermal events and cost per accepted task.",
             "Promotion requires an independent EvaluationReceipt, documented Pareto improvement or approved trade-off, canary/rollback plan and authorized decision; an LLM-generated recommendation cannot promote its own model or change production routing.",
             "The user-mentioned Astra/DeepSeek iterative/latent numerical-program idea remains an explicit research lead until an exact source and benchmark configuration are pinned and reproduced.",
-            "Do not alter Inkling's trained three-pass internal architecture as part of external agent loop tuning."
+            "Do not alter Inkling's trained three-pass internal architecture as part of external agent loop tuning.",
+            "Include test-time training/adaptation, recurrent latent refinement, learned latent state/action, activation/feature steering, model editing and symbolic-neural hybrids as research candidates only; pin exact paper/source, implementation, license, checkpoint, dataset, runtime and hardware before testing.",
+            "Compare each candidate against frozen-weight inference and ordinary retrieval/context adaptation on identical held-out tasks, budgets, seeds and independent evaluators; distinguish temporary adaptation from persistent parameter changes.",
+            "No experimental latent or self-modifying method may change production weights, safety policy, permissions or routing without a separate independent EvaluationReceipt, rollback path and authorised promotion."
           ],
           "required_artifacts": [
             "versioned_model_intelligence_experiment_catalogue",
@@ -5512,7 +5537,12 @@
             "Provide concise platform agreement copy and visible settings for data sources, media capture, compute contribution, training eligibility, third-party routing, export and withdrawal.",
             "Support one explicit FULL_LIBRARY_IMPORT grant over the user's selected personal sources/categories (including chosen chat exports, files, Telegram archive, browser/video library and project repositories), rather than a repetitive per-file approval flow. The grant must identify source owners, categories, scope, retention and retrieval purpose; model training, public sharing and third-party disclosure remain separately scoped where applicable.",
             "Include a copy-ready agreement for one identity-neutral Intelligence Iteration Tab: Aim → Observation → Experiment → Evidence → Outcome → Verified Function. Keep authenticated principal, tenant, actor role, source rights/provenance, capability grant, consent and immutable receipts in the security model.",
-            "Support one explicit full-library import grant over user-selected accounts, source categories and folders without repetitive per-file approval. State the declared purposes and retention; separate personal retrieval, team sharing, provider disclosure, publication, AI/ML training/evaluation, media capture and device-resource contribution. A broad source grant is not a rights waiver or override of source-platform terms."
+            "Support one explicit full-library import grant over user-selected accounts, source categories and folders without repetitive per-file approval. State the declared purposes and retention; separate personal retrieval, team sharing, provider disclosure, publication, AI/ML training/evaluation, media capture and device-resource contribution. A broad source grant is not a rights waiver or override of source-platform terms.",
+            "Provide one Aim/Capability Request flow: user submits text, file, selected link or source-backed idea; the system retrieves authorised organisation/project context, existing functions, tasks and dated SOTA evidence; it returns an AimSpec, alternatives, estimated dependency DAG and evaluation plan.",
+            "Accept incomplete user answers and continue building a draft; ask only material unresolved questions, show why each answer is needed, reuse known authorised answers and prevent endless clarification loops.",
+            "Treat requested access as a proposed capability grant, not automatic authority. Show source/target, purpose, actions, recipient, duration and consequences; only the authorised user/policy owner can approve it.",
+            "Allow accepted capability proposals to create candidates in the existing NextAction/TaskSpec admission path, route work to the owning repository and return a source-linked Verified Delivery receipt. The AI may propose or implement in an isolated workspace but cannot self-approve production promotion.",
+            "Use MiniAIOS and MiniAI in your pocket only as proposed working names; preserve Miniature as the current product/repository identity until a separate branding decision."
           ],
           "required_artifacts": [
             "intelligence_iteration_tab_product_contract",
@@ -5734,7 +5764,10 @@
             "Test Android foreground/background limits, battery/thermal behaviour, data usage, network changes, OS permission prompts and user-activity priority before resource contribution is offered.",
             "Any CPU/GPU/NPU/RAM/storage/network contribution is opt-in, metered, owner-pausable and revocable; do not promise $3/day or $99/month earnings without verified customer demand and unit economics.",
             "Prepare a distribution and compliance ADR for Google Play and web install paths, including privacy disclosures, data safety, permission minimisation, account deletion, media capture indicators and background execution.",
-            "The first browser product remains usable without installing an Android app or enabling device contribution."
+            "The first browser product remains usable without installing an Android app or enabling device contribution.",
+            "Prototype MiniAI in your pocket as a responsive/PWA mobile companion to the same Miniature identity, Aim graph, conversation continuity, Library, task DAG and Agent Floor; do not create a second scheduler, source ledger or permission authority.",
+            "Support user-selected Android Sharesheet/ACTION_SEND and iOS Share Sheet ingestion for text, links and files. Any background device compute/storage contribution requires a separate visible, metered, owner-pausable and revocable grant.",
+            "Do not market a mobile residential-IP proxy, guaranteed daily earnings or background resource use. Student reward programmes require verified paid workload demand, real device/network costs, legal/ISP/app-store review and measured net payout data."
           ],
           "required_artifacts": [
             "android_pwa_distribution_adr",
@@ -5929,7 +5962,10 @@
             "Test ad disclosure, consent, data minimisation, ad targeting limits, EU platform/consumer obligations, user experience, sponsor safety and separation of advertisements from model output.",
             "Measure view-to-signup, activated GitHub connections, first accepted patch, repeat verified workspaces, free-tier gross cost, paid conversion, retention and CAC/payback.",
             "External campaigns, public posts, paid media, sponsor commitments and partner outreach require explicit approval; no spending is automatic.",
-            "Feed demand and pricing evidence into W7-08 investor model and existing NextActionCandidate ranking."
+            "Feed demand and pricing evidence into W7-08 investor model and existing NextActionCandidate ranking.",
+            "Maintain a versioned MarketingClaimEvidence register for every measurable public claim: exact copy, audience/jurisdiction, source, model/product version, benchmark methodology, limitations, approver, expiry and permitted channel.",
+            "Do not publish claims of $3-$4/day or $120/month student earnings, unlimited inference/storage, government-funded free tokens, superiority to a named model, guaranteed savings or third-party sponsorship until independently verified, legally reviewed and approved.",
+            "Do not sell or expose volunteer residential IP as a general-purpose proxy or allow unrelated third parties to route arbitrary browsing through student devices. Research consented, sandboxed, metered compute contribution separately from network egress."
           ],
           "required_artifacts": [
             "ad_sponsored_free_tier_comparison",
@@ -5978,7 +6014,9 @@
             "Define what Miniature actually stores: transcript, metadata, hash, topic/entity index and source pointer by default; raw media only with separate opt-in and explicit retention.",
             "Do not market Miniature as offering unlimited free storage unless provider rights, capacity, restore, limits, financing and support obligations are contractually and technically qualified.",
             "If Telegram is viable only as a user-owned external destination, describe it as BYOS and disclose that source retention, quotas and availability are controlled by Telegram and the user's account.",
-            "Produce a measured recommendation: adopt personal BYOS, use Telegram only for transport, use another provider, or mark the proposed unlimited-storage promise NOT_SUPPORTED."
+            "Produce a measured recommendation: adopt personal BYOS, use Telegram only for transport, use another provider, or mark the proposed unlimited-storage promise NOT_SUPPORTED.",
+            "Reject an 'unlimited memory' or 'free storage for one year' public claim unless capacity, provider terms, funding, restore, retention, deletion, support and per-user cost are contractually and technically qualified.",
+            "Model free-tier archive limits, indexes, media, backups, retrieval, egress and restore separately; support private BYOS/customer-owned storage without treating an external provider or Telegram channel as the canonical source ledger."
           ],
           "required_artifacts": [
             "telegram_byo_rights_and_terms_receipt",
