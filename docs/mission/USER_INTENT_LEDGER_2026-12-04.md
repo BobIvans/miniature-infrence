@@ -331,3 +331,40 @@ Keep the exact original file in the user's private Library/object archive. The p
   - Cloudroom Core is an optional agent-harness reference, not the IDE or permission authority.
   - AMD ROCm/HIP, NVIDIA CUDA and CPU are separate pinned backends behind a common interface; do not call HIP a universal CUDA bypass.
   - Execution order is encoded as five manifest stages from Type-2 audit to full ecosystem Tab.
+
+
+## 16. MiniAIOS, universal Aim evaluation and intelligence optimisation — 2026-12-05
+
+- Source ID: `SRC-CHAT-2026-12-05-MINIAIOS-AIM-001`
+- Message occurrence: `MSG-005`
+- Source locator: current ChatGPT conversation; no user-supplied share URL or official export receipt is attached to this public record.
+- Public record status: `DISTILLED_ONLY`
+- Raw source status: `NOT_CAPTURED_IN_PUBLIC_GIT`
+- Canonical derived specification: `docs/mission/MINIAIOS_INTENT_TO_VERIFIED_INTELLIGENCE_AND_UNIVERSAL_AIM_EVALUATION_2026-12-05.md`
+- Related manifest tasks: W1-15, W2-02, W2-03, W2-10, W2-11, W2-12, W2-15, W2-19, W2-20, W2-23, W2-24, W2-26, W3-13, W5-02, W6-13, W7-02, W7-09, W7-13 and W7-14.
+
+### User-authored intent projection
+
+1. Develop a source-preserving Novelty-Preserving Intelligence Pipeline and make the Intent Delta Compiler explain what changed between successive versions of knowledge.
+2. Keep the existing Miniature architecture and connect ideas across authorised repositories, project domains, code functions, strategy branches, tasks and agents through exact source/repository/commit references.
+3. Build one user-facing Miniature Tab / proposed MiniAIOS shell where a user can ask for a new intelligence feature, action, integration or function. Retrieve known context first, progressively resolve only material unknowns, compile an AimSpec and evaluation plan, request least-privilege permissions, route work to the owning repository and verify delivery.
+4. Create a universal Aim evaluation approach that decomposes an Aim into a dependency DAG, estimates a range of actionable work units and critical path, compares estimated versus observed/verified steps, and measures quality, evidence, uncertainty, time, resources, rework and cost.
+5. Compare single-agent execution with a coordinator and two complementary workers sharing a durable source-linked evidence workspace. Do not assume separate model context windows combine into one pooled 2M-token attention window.
+6. Research experimental test-time adaptation and latent-state/recurrent reasoning methods without promoting unverified latent updates into production.
+7. Detect unusual platform activity from authorised task, tool, permission, resource and event telemetry without hidden keylogging, clipboard surveillance or unrelated personal-device monitoring.
+8. Provide a user-triggered conversation-link/current-tab capture path. A link is a source locator, not proof of content access or completeness. Agents may retrieve content only through authorised connectors, official export or explicit user-mediated sharing.
+9. Provide a mobile companion concept, MiniAI in your pocket, over the same Miniature identity, Library, Aim graph, tasks and Agent Floor rather than a second platform.
+10. Explore private encrypted storage and organisation workspaces with scoped decryption/processing grants. Do not claim true E2EE when a cloud agent or external model receives plaintext.
+11. Research free-tier storage, subsidised compute, student rewards, advertising and compute contribution, but do not publish unlimited-storage, guaranteed-income, free-government-compute, model-superiority or sponsorship claims without current evidence and legal/terms review.
+12. Treat named-executive recruitment/compensation questions as public-source talent research only; do not infer personal interest or invent an individual's buyout price.
+
+### Two top-level priorities
+
+- **Priority 1 — Intent-to-Verified-Capability:** capture authorised evidence, preserve originals, compile Aim/Intent frames, compute novelty deltas, reconcile with existing functions/tasks, build the Aim DAG, execute under grants and produce Verified Delivery.
+- **Priority 2 — Universal Aim Benchmark and Adaptive Intelligence Lab:** compare methods, models, runtimes and agent topologies against pinned baselines and held-out tasks; calibrate task/step estimates; measure quality and economics; preserve negative results and require independent promotion.
+
+### Source and claim limitations
+
+This entry is a derived public projection, not the exact user message. The full raw message, private conversation links, credentials, personal archives and attachments must not be copied into public Git. They require a separate user-authorised private archive/import receipt. Do not label this source CAPTURED or its history COMPLETE until that receipt and exact coverage scope exist.
+
+The proposed names `MiniAIOS` and `MiniAI in your pocket` are working concepts, not an approved rebrand. Proposed student earnings, unlimited/free storage, free government compute and comparison claims against named commercial models remain unverified research hypotheses and are not approved advertising claims.
