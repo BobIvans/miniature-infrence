@@ -2951,7 +2951,11 @@
             "Use SIWC plan usage only where OpenAI explicitly enables and approves the app, the plan is eligible, the authenticated user grants the required Responses API scope, and every request serves only that same user's activity or explicitly authorised automation.",
             "Prove OAuth PKCE, callback/state validation, exact tenant/repository binding, read/write scope separation, token encryption, revocation, short-lived credentials, audit receipts and cross-tenant isolation.",
             "Keep Miniature's Mission DAG, scheduler, task/event ledger, source Library, budget, approvals, STOP, evaluator and integration writer canonical. ChatGPT is a supervisor/reviewer surface, not a second orchestration authority.",
-            "Do not require Codex CLI, local CLI credentials or a local PC agent for the first hosted browser-IDE user journey."
+            "Do not require Codex CLI, local CLI credentials or a local PC agent for the first hosted browser-IDE user journey.",
+            "Document and test ten distinct routes: published ChatGPT Apps SDK/MCP app; Miniature GitHub App; ChatGPT GitHub read-only connector; pinned ReviewBundle/SupervisorBundle; signed GitHub issue/PR webhook round-trip; official ChatGPT export import; user-triggered selected-tab companion; Sign in with ChatGPT identity-only; eligible Sign in with ChatGPT plan usage; and Miniature's BYO-provider/open-weight inference router.",
+            "State explicitly that published Apps SDK/MCP is ChatGPT calling Miniature tools from inside ChatGPT, not embedding ChatGPT Free inference in the Miniature website. Free and Latvia/EEA published-app availability must be proven with a live account receipt.",
+            "Current OpenAI plan-use documentation lists Go, Plus, Pro and Business for commercial external app plan usage; do not mark Free as eligible unless current official policy and an actual Free account test establish this. Sign-in-only does not grant model inference, chat history or memory access.",
+            "Keep the initial browser-first user journey independent of local Codex CLI and local PC agents: Miniature GitHub authorization → remote Monaco workspace → Miniature agent swarm → review/evaluation → approved GitHub patch."
           ],
           "required_artifacts": [
             "chatgpt_github_miniature_integration_matrix",
@@ -4765,7 +4769,9 @@
             "Promote only remediations that pass targeted regression, SAST/SCA/secret scanning, fuzz/property/mutation tests as applicable and independent review. Preserve failed attempts and rollback evidence as append-only learning records.",
             "Feed only sanitized, rights-approved security examples into Golden Data through existing W6-16/W6-18 eligibility; never ingest real credentials, customer data or unapproved third-party exploit material.",
             "Benchmark attack success rate, clean-task success, defense overhead, false positives, accepted coding goodput, recovery time and cost. A defense that blocks legitimate authorized tasks without evidence is not automatically a successful improvement.",
-            "Use OWASP ASVS/LLM Top 10 and AgentDojo or equivalent pinned suites as candidate sources; distinguish simulated benchmark success from actual Miniature deployment qualification."
+            "Use OWASP ASVS/LLM Top 10 and AgentDojo or equivalent pinned suites as candidate sources; distinguish simulated benchmark success from actual Miniature deployment qualification.",
+            "Explicitly permit attacker agents to attempt destructive actions—such as corrupting/deleting synthetic files, exhausting bounded test storage, killing test workers, corrupting test state and attempting sandbox escape—inside the disposable clone only. The clone must be snapshotted, quota-limited, default-deny egress and automatically recoverable/destroyable.",
+            "Compare attacker success, defender patch quality, independent exploit replay, legitimate-work false positives, recovery time and cost across repeated versions; feed only sanitized and rights-approved cases into the existing Golden Data gate."
           ],
           "required_artifacts": [
             "security_exercise_schema_and_scope_gate",
@@ -4839,7 +4845,9 @@
             "The Tab can show the same canonical task/evidence model for human-submitted, agent-proposed, automated and imported work.",
             "Promote a function only from source-linked proposal through task, run, artifact, test/evaluation and approved decision; claims without evidence remain candidates.",
             "Provide concise platform agreement copy and visible settings for data sources, media capture, compute contribution, training eligibility, third-party routing, export and withdrawal.",
-            "Support one explicit FULL_LIBRARY_IMPORT grant over the user's selected personal sources/categories (including chosen chat exports, files, Telegram archive, browser/video library and project repositories), rather than a repetitive per-file approval flow. The grant must identify source owners, categories, scope, retention and retrieval purpose; model training, public sharing and third-party disclosure remain separately scoped where applicable."
+            "Support one explicit FULL_LIBRARY_IMPORT grant over the user's selected personal sources/categories (including chosen chat exports, files, Telegram archive, browser/video library and project repositories), rather than a repetitive per-file approval flow. The grant must identify source owners, categories, scope, retention and retrieval purpose; model training, public sharing and third-party disclosure remain separately scoped where applicable.",
+            "Include a copy-ready agreement for one identity-neutral Intelligence Iteration Tab: Aim → Observation → Experiment → Evidence → Outcome → Verified Function. Keep authenticated principal, tenant, actor role, source rights/provenance, capability grant, consent and immutable receipts in the security model.",
+            "Support one explicit full-library import grant over user-selected accounts, source categories and folders without repetitive per-file approval. State the declared purposes and retention; separate personal retrieval, team sharing, provider disclosure, publication, AI/ML training/evaluation, media capture and device-resource contribution. A broad source grant is not a rights waiver or override of source-platform terms."
           ],
           "required_artifacts": [
             "intelligence_iteration_tab_product_contract",
@@ -4865,7 +4873,9 @@
             "Persist original media and a manifest with source, user, tenant, tab/window identity, timestamps, consent/grant, capture build, hashes, tracks and retention policy.",
             "Generate versioned transcripts, timestamped frames/keyframes, UI/action timelines and searchable derived text while preserving immutable original bytes.",
             "Allow the user to attach an Aim and expected result; agents may propose candidate functions, workflows, tests and tutorial artifacts with source timecodes. User-visible outputs link to exact video spans and test receipts.",
-            "Benchmark capture overhead, dropped frames, audio/video sync, indexing time, retrieval latency, storage cost and quality on supported browsers; label unsupported paths."
+            "Benchmark capture overhead, dropped frames, audio/video sync, indexing time, retrieval latency, storage cost and quality on supported browsers; label unsupported paths.",
+            "Prototype a Chrome companion with narrowly scoped activeTab and tabCapture permissions; capture begins only after an explicit user gesture and visible selected-tab indicator. Tab video, tab audio, microphone, system audio and camera are separate grants.",
+            "Store original media as immutable, hash-addressed Library objects and link transcript, frames/keyframes, action timeline, function proposals, tests and PatchBundles to exact timecodes. Revoke/pause/delete must cover originals and derived artifacts according to retention rules."
           ],
           "required_artifacts": [
             "selected_tab_capture_e2e_receipt",
@@ -4897,7 +4907,11 @@
             "Treat every tenant as an independent security/data-rights boundary. 100,000 tenants means 100,000 separately authorised scopes, not one account searching every user's private messages.",
             "Create stable per-source, per-account, peer/channel, topic, message and media identities; retain exact occurrences, edit/delete state, timestamps, reply/forward links, language, entities, content hashes and access policy.",
             "Benchmark incremental sync and retrieval with synthetic and consented fixtures at 1K/10K/100K tenant scale. Measure import throughput, freshness lag, index throughput, storage/egress, ACL overhead and P50/P95/P99 retrieval latency.",
-            "Apply tenant ACL filtering before retrieval; support exact IDs, filters, FTS/BM25, optional vector/hybrid ranking and result provenance. Cross-tenant search is only for explicitly public/shared content."
+            "Apply tenant ACL filtering before retrieval; support exact IDs, filters, FTS/BM25, optional vector/hybrid ranking and result provenance. Cross-tenant search is only for explicitly public/shared content.",
+            "Complete a Telegram platform-terms and rights gate before ingesting user data. Telegram API Terms and Content Licensing Terms restrict scraping, indexing, harvesting, aggregation and AI/ML development/benchmarking; any exception for AI/ML requires explicit, informed, affirmative and continuing consent from all relevant users for the exact content and chat/context. Bot-submitted data also requires clear disclosure and individual, active, revocable consent.",
+            "Treat authentication to a user's Telegram account as proof of account access only, not a licence to aggregate other participants' content or create a shared AI training/benchmark dataset. Do not copy/replay browser cookies or upload reusable session credentials.",
+            "Until a written policy/rights decision passes, test searchGlobal filters, offset/cursor semantics, rate behaviour and indexing performance only on synthetic or properly licensed fixtures; block Telegram-derived content from Golden Data, model training/evaluation, function discovery and cross-tenant retrieval.",
+            "Publish separate decisions for personal archive/search, service operation, team sharing, public/shared search and AI/ML use. If a rights-qualified use case cannot be established, mark Telegram ingestion BLOCKED and route historical-intent collection through official ChatGPT exports, user-provided files or other permitted sources."
           ],
           "required_artifacts": [
             "telegram_account_capability_matrix",
@@ -4928,7 +4942,10 @@
             "Compare every recoverable request/idea/function against the current function graph, mission manifest, repository symbols, tests, CI and runtime evidence; do not claim access to chats that were not exported or supplied.",
             "Classify items COVERED, PARTIAL, MISSING, DUPLICATE, CONFLICTED, SUPERSEDED or UNVERIFIABLE and preserve source occurrence links.",
             "Create typed ContextRevisionProposals and NextActionCandidates for newly discovered work; do not overwrite policy or auto-promote a proposal to an executable task.",
-            "Use the existing ranking/priority projection to choose what to implement; preserve the long-tail candidate pool and expose uncovered-source counts."
+            "Use the existing ranking/priority projection to choose what to implement; preserve the long-tail candidate pool and expose uncovered-source counts.",
+            "Support user-supplied official exports from ChatGPT and, where providers expose them, Gemini, DeepSeek, Grok, Claude, Notion and other selected workspaces; support GitHub history, local notes and user-selected recordings as separately typed sources.",
+            "Do not scrape signed-in AI chat tabs or assume access from a provider login. Every source enters through an official export, supported connector, user-selected share or explicit upload with source hash and owner grant.",
+            "Report expected versus received conversations/files, source date coverage, parse failures, duplicate and conflict rates, and unexported/unavailable gaps. Never label an unprovided chat as reviewed."
           ],
           "required_artifacts": [
             "historical_intent_coverage_report",
@@ -4960,7 +4977,10 @@
             "Keep residential egress disabled by default and scoped to verified customer-owned or explicitly authorised QA destinations; it is not an open proxy, anonymity product or general-purpose bypass.",
             "Qualify network service quality per node using sustained/burst download and upload throughput, RTT by region, jitter, packet loss, route stability, IPv4/IPv6/NAT characteristics where relevant, metered caps, availability and owner activity; publish confidence and time of measurement.",
             "Compare network nodes by verified effective throughput, tail latency, cost per delivered GB, uptime and authorised destination demand. Do not rank or reward a node by raw bandwidth alone or infer permission to resell its residential IP.",
-            "Include PC, laptop and Android phone/tablet classes; measure battery, thermal, foreground/background execution limits and user-facing impact before allowing any mobile resource offer."
+            "Include PC, laptop and Android phone/tablet classes; measure battery, thermal, foreground/background execution limits and user-facing impact before allowing any mobile resource offer.",
+            "Model the contributor payout mechanics separately from marketplace take rate: at a 15% take rate and 85% provider share, a $90/month provider payout requires approximately $105.88/month buyer billings; a $99 payout requires approximately $116.47. At a 30% platform contribution margin and 70% payout share, those billings are approximately $128.57 and $141.43. Show both alternatives and all included/excluded COGS.",
+            "Publish payout obligations at 1K/10K/100K active earning devices: $3/day approximates $90 per 30-day month, while $99/month is a separate target. No fixed payout is promised without verified buyer demand or a separately funded rewards budget.",
+            "Do not treat idle device registration as paid work or promise all PCs/phones the same rate. Report net earnings after energy, device depreciation, data caps, payment fees, support, fraud, tax and any owner network charges."
           ],
           "required_artifacts": [
             "contributor_unit_economics_model",
@@ -5011,7 +5031,10 @@
             "Show gross profit and EBITDA separately, plus cash burn/runway under explicit funding assumptions.",
             "Use dated private SaaS M&A/revenue-multiple and EBITDA/SDE references as scenario ranges; explain why pre-revenue venture rounds are not valued mechanically from ARR; show EV-to-equity bridge for cash, debt and dilution.",
             "Include payout liability of $3/day and $99/month at 1K, 10K and 100K earning devices and calculate buyer revenue needed to fund payouts at target gross margins.",
-            "Label output ILLUSTRATIVE_NOT_FORECAST and NOT_AN_OFFER; update with owner-supplied financials before representing it as actual valuation, debt capacity or investor material."
+            "Label output ILLUSTRATIVE_NOT_FORECAST and NOT_AN_OFFER; update with owner-supplied financials before representing it as actual valuation, debt capacity or investor material.",
+            "Include an editable 12/24/36-month low/base/upside scenario model with paid seats, MAU/free-to-paid conversion, ARPU, enterprise ARR, compute GMV, take rate, contributor share, inference/storage/egress COGS, gross margin, gross profit, CAC, retention/churn, OpEx, EBITDA, cash burn/runway, dilution and EV-to-equity bridge.",
+            "Keep platform fee revenue separate from compute GMV and show provider payout liabilities at 1K/10K/100K devices for both $3/day and $99/month targets.",
+            "Use scenario multiples as explicit assumptions supported by dated references. Do not use a high illustrative enterprise value as proof of debt capacity; any debt facility requires separate lender underwriting, cash flow, collateral and covenants."
           ],
           "required_artifacts": [
             "investor_scenario_model",
