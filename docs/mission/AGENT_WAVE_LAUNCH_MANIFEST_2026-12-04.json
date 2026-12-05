@@ -421,7 +421,7 @@
             "No duplicate control plane",
             "No unpinned executable or dependency"
           ],
-          "wave": "W0-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W0-TRUTH-AND-INTERFACE-AUDIT"
         }
       ]
     },
@@ -2400,7 +2400,7 @@
             "No self-raised budget or permission",
             "No token-only success metric"
           ],
-          "wave": "W2-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         },
         {
           "id": "W2-24",
@@ -2451,7 +2451,7 @@
             "No content de-duplication across tenant ACLs without proof",
             "No lossy replacement of canonical originals"
           ],
-          "wave": "W2-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         },
         {
           "id": "W2-25",
@@ -2502,7 +2502,7 @@
             "No unadjudicated punitive reputation",
             "No self-approval or authority from score"
           ],
-          "wave": "W2-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         }
       ]
     },
@@ -3237,7 +3237,7 @@
             "No reaction webhook assumption",
             "No PR write/merge solely from an emoji"
           ],
-          "wave": "W3-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W3-P2-REMOTE_IDE_AND_INTEGRATIONS"
         },
         {
           "id": "W3-15",
@@ -3291,7 +3291,7 @@
             "No auto-merge or unauthorised follow-up PR",
             "No review of a moving head without hash pins"
           ],
-          "wave": "W3-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W3-P2-REMOTE_IDE_AND_INTEGRATIONS"
         }
       ]
     },
@@ -5443,7 +5443,7 @@
             "No simultaneous launch of every product family",
             "No unconditional free usage or payouts"
           ],
-          "wave": "W7-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
         },
         {
           "id": "W7-11",
@@ -5494,7 +5494,7 @@
             "No default raw video archive",
             "No platform-terms override"
           ],
-          "wave": "W7-P1-FOUNDATION_AND_RESEARCH"
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
         }
       ]
     }
