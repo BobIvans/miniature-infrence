@@ -235,3 +235,7 @@ For urgent STOP, use the future Miniature ChatGPT App request_stop tool, the Min
 
 The demonstration is:
 ChatGPT reads pinned PR → ChatGPT posts 👀 → Miniature reads reaction → Mission assignment created → swarm returns patch/evaluation → ChatGPT posts 🚀 or 👎 → next bounded iteration → authenticated STOP comment/tool when needed.
+
+
+## 12. Optional ChatGPT Work PR event trigger
+OpenAI's current GitHub app documentation describes event-triggered ChatGPT Work tasks for eligible users on selected GitHub PR activity (opened, ready, closed, and depending on trigger, reviews/comments/commits/merges). Qualify whether this can launch a ChatGPT review automatically for the actual Free-plan and Latvia account before promising it. The GitHub app remains read-only: this trigger does not grant GitHub writes, does not create reactions, and does not authorize Miniature task execution. A Miniature Apps SDK action is a separate connection and must carry its own Miniature OAuth identity and GitHub App scope. Keep manual and webhook-based PR review as fallbacks.
