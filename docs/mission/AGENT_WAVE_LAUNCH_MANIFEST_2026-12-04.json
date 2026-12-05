@@ -3486,7 +3486,8 @@
             "Research OpenAI ChatGPT Work event-triggered GitHub tasks as an optional PR-opened/ready/review/comment/commit trigger for an eligible account; verify the exact user's Free-plan/Latvia availability and actual trigger set before depending on it.",
             "Keep the ChatGPT GitHub app's read-only boundary explicit: Work may read/review an authorised PR on an event trigger, but Miniature reaction posting or action calls require a separate official Miniature App/write integration and user-granted GitHub App scope.",
             "Support three signal origins distinctly: CHATGPT_WORK_TRIGGERED_REVIEW, CHATGPT_APP_TOOL_CALL and EXTERNAL_ASSISTANT_GITHUB_WRITE; never conflate their actor or permission evidence.",
-            "Where available, evaluate ChatGPT Work's GitHub event-triggered tasks for PR opened/ready/review/comment/commit events as an automatic ChatGPT-review trigger; verify actual Free/Latvia/account availability and preserve the read-only GitHub connector boundary."
+            "Where available, evaluate ChatGPT Work's GitHub event-triggered tasks for PR opened/ready/review/comment/commit events as an automatic ChatGPT-review trigger; verify actual Free/Latvia/account availability and preserve the read-only GitHub connector boundary.",
+            "When the published Miniature ChatGPT App is available, make the main demo an in-chat tool loop: ChatGPT requests a bounded PR snapshot/context from Miniature at an exact head SHA, reasons over that evidence, then calls a scoped signal/reaction/plan/stop tool. A pasted ReviewBundle is a fallback when this App path or required repo access is unavailable, not the mandatory path for every PR."
           ],
           "required_artifacts": [
             "chatgpt_authored_reaction_demo",
