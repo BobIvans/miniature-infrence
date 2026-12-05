@@ -164,3 +164,17 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W7-10/W7-11** — startup thesis/milestones and Terms/Privacy legal-review work.
 - North-star direction: one browser Tab, one connected repository, one verified patch loop. External models, raw video storage, Telegram AI ingestion, local CLI, compute rewards and broad marketplace expansion are not MVP prerequisites.
 
+
+
+## ChatGPT-authored PR signals, Telegram personal voice archive and startup funding
+
+- [MULTI_AGENT_FRAMEWORK_FAILURE_MODES_AND_OPEN_SOTA_2026-12-05.md](MULTI_AGENT_FRAMEWORK_FAILURE_MODES_AND_OPEN_SOTA_2026-12-05.md) — current CrewAI/LangGraph/AutoGen-Microsoft Agent Framework/Hugging Face comparison, production failure hypotheses, long-horizon/coordination/observability/security open SOTA and matched benchmark plan.
+- [STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md](STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md) — founder's personal Telegram voice archive use case, visible Chromium/TDLib navigation, resumable message cursor, Russian/English transcript-only Library, BYOS/unlimited-storage qualification, ChatGPT-authored emoji demo, urgent STOP, safe production deployment, EU grants/AI Factory compute, Latvia/EU tax and talent comparison, ads and 1K-user model.
+- **W0-11/W0-12** — version-pinned multi-agent framework failure benchmarks and event-driven SOTA/network-interconnectivity research.
+- **W2-26** — multilingual normalized intent identity and temporal idea evolution: exact/normalized/semantic duplicates, extensions, conflicts, supersession, novelty delta and preserved original occurrences.
+- **W3-16** — ChatGPT-authored GitHub reactions as an assistant-to-Miniature signal protocol; reaction polling is asynchronous, while App/comment/Tab commands provide the urgent STOP path.
+- **W3-18** — GitHub-connected preview/staging/production deployment with exact SHA, protected secrets, approval, canary and rollback.
+- **W5-06** — personal Telegram voice archive/transcription candidate with visible session, message-ID cursor, resumable downloads, Russian/English transcript and raw-audio discard by default.
+- **W7-12..W7-15** — EU non-dilutive funding/AI compute and jurisdiction research; video/ad monetisation; Telegram BYOS/storage economics; 1,000-registered-user financial sensitivity.
+
+The Telegram personal archive is a specific future research case, not a blanket permission to use every private channel or to create a shared AI/ML corpus. The “unlimited free storage” statement is not approved as a Miniature guarantee; W7-14 must qualify actual platform limits, rights, restore and cost first.
