@@ -437,3 +437,103 @@ A one-time Import My Selected Library grant can cover chosen accounts, repositor
 The future-agent motto includes high-coverage scraping/indexing/aggregation **only where the source platform permits the acquisition method and intended use**. ChatGPT has a specific restriction: its current Terms of Use prohibit automatic/programmatic extraction of data or Output from ChatGPT Services. Therefore the user may contribute their own ChatGPT material to Miniature through an official export, a user-selected manual transfer, or an official Apps SDK context handoff. Do not scrape signed-in ChatGPT tabs, traverse account history automatically, call hidden endpoints or reuse browser cookies, even when the account belongs to the user. OpenAI's terms state the user owns Output as between the user and OpenAI and to the extent permitted by law, but the user must hold rights to Input and any embedded third-party material.
 
 This source-specific rule is part of W0-10 and W7-05; it does not prevent Miniature from indexing permitted GitHub repository metadata/code, public technical documentation, licensed corpora, user-provided exports or other sources whose terms allow the intended processing.
+
+
+## 28. Correction: PR reactions are authored by ChatGPT/assistant, then consumed by Miniature
+
+The intended showcase is not a user clicking reactions to navigate their own PRs. ChatGPT (or another authorised external assistant acting as reviewer/architect) reviews the current PR and leaves a GitHub reaction as a compact machine-readable signal. Miniature later reads that signal from the GitHub PR and maps it to the canonical Mission/EventStore. This is a lightweight bridge while no live ChatGPT-to-Miniature app session exists.
+
+The assistant must act through an explicitly authorised GitHub connection or, in the future, through the published Miniature ChatGPT App which invokes Miniature's supervisor API. The ChatGPT GitHub read-only connector by itself cannot create reactions. If Miniature's GitHub App posts a reaction on behalf of a ChatGPT App tool call, GitHub will display the Miniature App/bot identity; the immutable internal receipt must preserve that the initiating actor was CHATGPT_APP, with tenant, connection, assignment, tool-call and request IDs. Never impersonate the user's GitHub identity or claim that a reaction came directly from ChatGPT when the underlying GitHub actor was the Miniature App.
+
+Use reactions as advisory navigation signals:
+- 👀: ChatGPT reviewed the pinned PR and asks Miniature to prepare/queue a ReviewAssignment.
+- 🚀: ChatGPT requests a bounded swarm plan for the exact PR head; plan first, not automatic production dispatch.
+- 👍: positive review signal for a pinned finding/head; not merge permission.
+- 👎: request revision/rejection; not STOP and not a destructive action.
+- 😕: missing context or clarification request.
+- ❤️: bookmark a PR/function.
+- 🎉: celebration only after a verified receipt.
+Only GitHub's standard reactions are accepted: +1, -1, laugh, confused, heart, hooray, rocket and eyes.
+
+### Immediate stop
+
+There is no native GitHub reaction meaning STOP and no dedicated reaction webhook. Do not promise an immediate STOP from a reaction-only signal. The urgent control path is an authenticated Miniature App tool call, Miniature Tab Stop button or a signed issue/PR comment such as “🛑 MINIATURE STOP mission=<id> task=<id>”. GitHub's issue_comment webhook can trigger the command path. The system must check actor allowlist, tenant, mission/task, idempotency, exact target and current lease before stopping; the process supervisor confirms child-process exit and blocks future admissions.
+
+The emoji route remains an asynchronous demo/backup. Its measured reaction-to-Miniature latency must be published separately from the near-real-time webhook/App STOP latency.
+
+## 29. Personal Telegram voice archive and adaptive Russian/English Library UI
+
+A future user-specific workflow should support an explicit Telegram Web tab/channel selected by its owner. The user's stated personal archive includes thousands of hours of voice messages in private channels intended for that user. The system should study a visible Chromium agent that navigates the selected channel, identifies the oldest/newest available message, downloads or streams one permitted voice recording at a time, and resumes from a durable cursor rather than relying on scroll position.
+
+Progress is tracked by account grant, peer/channel identity, message ID, date, duration, available size, media checksum, transcript status, ASR version, language, transcript artifact and failure/omission state. A user can pause, resume, inspect and correct the cursor. The system must detect incomplete virtualized lists, duplicates, edits/deletions, missing media, flood waits and changed UI layout. Raw audio is transient by default and only the transcript plus required provenance enters durable Miniature storage. Russian and English transcription are first-class; mixed-language segments, timestamps, optional speaker separation and confidence are recorded where supported.
+
+An adaptive Library UI should organise transcripts into navigable topics, timeline, source channel, dates, people/speakers when appropriate, named entities, key moments, linked messages, search and summaries. Every derivative links back to the exact Telegram message ID and source timestamp. The user can correct topic labels and transcript text without overwriting the immutable source occurrence.
+
+This is a candidate for W3-17, not yet a deployed or legally qualified capability. The rights review must distinguish the account owner's own recordings and user-only transcription from messages authored by other participants and from any shared AI/ML training, benchmarking or Golden Data purpose. A private channel being accessible to the owner is not by itself proof that every speaker's content may be used for every purpose. The narrow, account-owner-selected first experiment must be assessed against Telegram's current terms and applicable rights before enabling it.
+
+## 30. Telegram as external archive versus “unlimited free storage”
+
+Evaluate a user-owned Telegram destination as BYOS/transport only if the supported client method and intended use are allowed. The Bot API's standard download limit, self-hosted Local Bot API file capability, TDLib/MTProto account scope, channel history access and actual storage/retention guarantees are different things. A self-hosted Local Bot API server's documented unlimited bot-file downloads do not create unlimited Telegram cloud storage, do not provide general access to old private user-channel history and do not give Miniature an SLA or ownership of the user's Telegram account.
+
+Do not advertise “unlimited free storage” as a Miniature guarantee. Candidate positioning: “connect your own Telegram archive; Miniature indexes and stores searchable transcripts while original media remains in your selected source.” Disclose that the source platform owns availability, limits and account terms. Also evaluate ordinary object storage, user-owned buckets and local encrypted archives. Miniature must still have quotas for transcript/index storage, requests, egress and restore operations.
+
+## 31. Agent frameworks and production multi-agent differentiation
+
+The first-party benchmark map now covers CrewAI, LangGraph, AutoGen/Microsoft Agent Framework, Hugging Face smolagents, OpenAI Agents SDK and Miniature-native worker contracts. Test each candidate for:
+- explicit control flow and causality;
+- durable checkpoints and restart recovery;
+- schema migration and old-state compatibility;
+- retry idempotency and external side-effect handling;
+- hard loop/token/time/tool/resource caps;
+- child-process STOP and cancellation;
+- state/memory bloat and context compaction;
+- fan-out and manager bottlenecks;
+- model/provider portability;
+- tool auth, prompt injection and sandbox boundaries;
+- tracing, event lineage, evaluator quality and human approval latency;
+- cost/accepted-task and single-agent versus multi-agent performance.
+
+Published claims such as “2–3× token overhead” or “framework archived” are benchmark hypotheses, not facts about every version. Record exact version, date, source commit, licence, test environment, baseline and confidence. The differentiator to validate is durable, bounded, secure and evidence-evaluated agent work, not a feature checklist.
+
+## 32. Research and funding strategy updates
+
+The full current research map is [STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md](STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md). It adds personal Telegram voice archive, external-storage feasibility, EU AI compute access, LIAA/EIC funding, Latvia/EU tax and talent comparisons, ads, production deployment and a 1,000-registered-user financial sensitivity.
+
+Current opportunity leads to verify at application time:
+- LIAA Innovation Vouchers: up to €25,000, 45–100% support, while funding lasts, deadline 29 February 2028.
+- EuroHPC AI Factories: free customised SME/startup support; Latvia is listed as an AI Factory Antenna location; access tiers range from small Playground to Fast Lane up to 50,000 GPU-hours for 1–3 months and Large Scale above 50,000 GPU-hours subject to review.
+- EIC Work Programme 2027: more than €1.8 billion across schemes; EIC Accelerator has a grant component below €2.5 million and an investment component from €0.5–10 million. Grant funding is non-dilutive if awarded and spent under its rules; the investment component is equity/quasi-equity, not “free equity”.
+
+Do not move incorporation country based on the 33% headline. Latvia's 2026 33% is the top personal income-tax rate above a threshold, not the general corporate tax. Standard total employee social insurance is 34.09% (23.59% employer and 10.50% employee). Corporate tax is generally deferred on retained profit and charged on distributed/deemed distributed profit, with the 20/80 base calculation. Compare actual founder, payroll, dividend, reinvestment, grant eligibility, substance, talent and compliance scenarios before any relocation recommendation.
+
+## 33. Agent research schedule and high-speed interconnectivity
+
+The research motto is invoked at new Aim definition, before writing/forking a non-trivial function, before material PR review, after failures/security incidents/cost spikes, before changing memory/inference/storage/network/scheduler architecture, on upstream security/version changes, and through bounded weekly SOTA and monthly architecture reviews. It is not a request to browse or run an LLM on every task.
+
+For connectivity, benchmark end-to-end goodput rather than one speed-test number: throughput, RTT, jitter, loss, tail latency, network path stability, protocol overhead, serialization, queue time, storage IOPS, data locality, concurrency, context transfer size and cost per accepted task. Test cross-node and cross-provider routes with fixed datasets and repeatable fixtures. Agents should propose protocol/runtime changes only when the measured bottleneck is network or serialization, not merely because a new protocol is fashionable.
+
+## 34. Idea identity, normalisation and evolution tracking
+
+The future intent graph must detect whether a statement is old, repeated, paraphrased, extended, contradicted or genuinely new without deleting its original source occurrence.
+
+Normalisation stages:
+1. preserve the exact source text, language, source ID, timestamp and hash;
+2. create a locale-aware normalised sentence projection (Unicode normalization, whitespace, casing, punctuation and safe typographic normalisation);
+3. produce a structured intent representation: subject, action, object, constraints, desired outcome, evidence, scope and time horizon;
+4. compare exact hashes, normalised hashes, BM25/lexical overlap, entity/function identifiers, semantic vectors and code/repository graph links;
+5. classify the relation as EXACT_DUPLICATE, NORMALISED_DUPLICATE, NEAR_DUPLICATE, RELATED_EXTENSION, CONFLICT, SUPERSEDES, REOPENED or UNRELATED;
+6. preserve every occurrence, even when it points to the same canonical intent;
+7. record what is newly added compared with the earlier proposal (novelty delta), what was already covered, and whether a previous decision has changed;
+8. send uncertain or conflicting merges to human/independent review rather than merging automatically.
+
+The canonical intent is a linked cluster with temporal versions, not one flattened sentence. This is how agents can tell “we discussed this six months ago” from “the current message adds a new requirement” without losing provenance.
+
+## 35. Ads and demonstration format
+
+A real demo can show ChatGPT/assistant review signals, GitHub PR Inbox, Monaco, an isolated swarm, a verified patch and a clear STOP action. Ads may describe this as “AI-supervised coding swarms with durable state and verified patches” only when the capabilities are actually live. Mention ChatGPT by name only where the actual Apps SDK integration is approved and functioning; do not imply OpenAI sponsorship.
+
+Potential monetisation includes clearly labelled sponsor-supported free workspace features, paid team workspaces, security testing, managed deployment, enterprise integrations and compute-marketplace fees after demand proof. Ads must never be shown as ChatGPT's own response or presented as independent model endorsement. A token-saving claim requires a matched baseline and measured cost-per-accepted-task reduction.
+
+## 36. Future deployment and funding tasks
+
+W3-18 owns safe preview/staging/production deployment with branch pins, secret broker, environment protection, human approval, canary, health checks, rollback and independent receipts. W7-12 owns non-dilutive grants, free compute, equity/quasi-equity, tax, country, talent and startup collaboration research. W7-13 owns ads and product marketing evidence. W7-14 owns Telegram and BYOS/storage economics. W7-15 owns the 1,000-registered-user cohort and valuation sensitivity.
