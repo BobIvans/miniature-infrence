@@ -350,7 +350,9 @@
             "Create a capability matrix against existing Miniature tasks and contracts; label each idea COVERED, PARTIAL, MISSING, INCOMPATIBLE or NOT_JUSTIFIED with exact source and current repo path/task evidence.",
             "Recommend at most three actionable gaps. Each recommendation must include an ADR, expected benefit, competing option, benchmark, security impact, migration path and reason existing owner services cannot cover it.",
             "Keep the review metadata/source inspection only. No package installation, provider provisioning, network exposure, paid service, database migration or source-code execution.",
-            "Preserve one Mission DAG, EventStore, Source Library, consent/grant registry, lease authority, resource scheduler, model router and integration writer. Do not select a framework for brand recognition alone."
+            "Preserve one Mission DAG, EventStore, Source Library, consent/grant registry, lease authority, resource scheduler, model router and integration writer. Do not select a framework for brand recognition alone.",
+            "Include the current CrewAI, LangGraph, AutoGen/Microsoft Agent Framework and Hugging Face smolagents ecosystem in the version-pinned comparison; test failure modes rather than repeat unverified reputation claims.",
+            "Add network/interconnectivity goodput and data-locality considerations to the SOTA review, with fixed test workloads and cost per accepted task."
           ],
           "required_artifacts": [
             "sota_architecture_comparison_matrix",
@@ -421,6 +423,106 @@
             "No tool adoption from branding or README alone",
             "No duplicate control plane",
             "No unpinned executable or dependency"
+          ],
+          "wave": "W0-TRUTH-AND-INTERFACE-AUDIT"
+        },
+        {
+          "id": "W0-11",
+          "owner": "M1-007",
+          "scope": "Run a version-pinned, evidence-based comparison of production multi-agent frameworks and their failure modes, including CrewAI, LangGraph, AutoGen/Microsoft Agent Framework, Hugging Face smolagents and Miniature-native execution. Distinguish documented capabilities from reproducible weaknesses and open research questions.",
+          "dependencies": [
+            "W0-01",
+            "W0-04",
+            "W0-06",
+            "W0-07",
+            "W0-09"
+          ],
+          "paths": [
+            "docs/mission/MULTI_AGENT_FRAMEWORK_FAILURE_MODES_AND_OPEN_SOTA_2026-12-05.md",
+            "docs/mission/OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md"
+          ],
+          "acceptance": [
+            "Pin exact framework versions, source commits, package hashes, licences, release dates, dependencies and current maintenance/migration status.",
+            "Benchmark explicit versus implicit control flow, central-manager bottlenecks, retries/idempotency, durable checkpoints, restart recovery, schema migration, cancellation and child-process STOP.",
+            "Test unbounded recursion/tool loops, hard token/time/tool-call/resource caps, context drift, state/memory bloat, stale memory, cross-agent shared-state races and long-horizon objective retention.",
+            "Measure role/backstory/prompt overhead, tool-call fan-out, model/provider rate-limit pressure, throughput, queue delay, token usage, compute cost and cost per independently accepted task.",
+            "Evaluate trace completeness and causal attribution across agent, model, tool, source, task, attempt, patch and evaluator; measure false positives/negatives and evaluator disagreement.",
+            "Test prompt injection, confused-deputy, credential scope, tool sandboxing, unsafe code interpreter/plugin loading, supply-chain exposure, self-modification boundaries and rollback.",
+            "Compare cross-model/provider consistency, structured output compatibility, MCP/A2A/ACP interoperability, state portability, memory continuity and vendor lock-in.",
+            "Use identical synthetic/licensed workloads and a pinned single-agent baseline; repeated trials and held-out tasks are required. No unverified benchmark folklore or fixed 2–3× token-overhead claim.",
+            "Produce open research questions for long-horizon coordination, collective reasoning, multi-agent evaluation, failure compounding, human-in-loop latency, safe self-improvement and formal workflow verification.",
+            "Recommend at most three adoption gaps; every recommendation needs a benchmark, exact source pin, license/security receipt, expected gain, rollback and reason existing Miniature ownership cannot cover it.",
+            "Keep Miniature's Task DAG, EventStore, Library, scheduler, lease authority, budget, approvals, STOP and integration writer canonical; frameworks are replaceable execution adapters."
+          ],
+          "required_artifacts": [
+            "framework_version_license_matrix",
+            "production_failure_mode_benchmark",
+            "single_vs_multi_agent_baseline",
+            "durability_restart_schema_migration_receipts",
+            "token_cost_and_accepted_goodput_report",
+            "security_tool_scope_and_stop_receipts",
+            "open_sota_question_register",
+            "independent_framework_adoption_decision"
+          ],
+          "interfaces": [
+            "multi-agent-framework-benchmark.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No framework adoption by popularity",
+            "No unpinned package installation",
+            "No unverified claims about archived projects",
+            "No duplicate scheduler or memory authority"
+          ],
+          "wave": "W0-TRUTH-AND-INTERFACE-AUDIT"
+        },
+        {
+          "id": "W0-12",
+          "owner": "M1-007",
+          "scope": "Create an event-driven SOTA acquisition and network/interconnectivity research programme. Determine when agents should research best available solutions for each Aim and measure end-to-end data movement, bandwidth, latency, locality, protocol overhead and cost rather than perform wasteful continuous browsing.",
+          "dependencies": [
+            "W0-04",
+            "W0-07",
+            "W0-08",
+            "W0-09",
+            "W0-10",
+            "W0-11"
+          ],
+          "paths": [
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Define research triggers at new Aim/product wedge, before non-trivial custom code/fork, material PR review, incident/security/cost event, provider/version change and architecture decision.",
+            "Define bounded weekly source/benchmark digest and monthly architecture frontier review; routine deterministic state transitions must not trigger LLM research.",
+            "Compare current protocols, databases, object stores, compression, retrieval, model runtimes, orchestration, compute schedulers and browser/IDE tooling against Miniature's end goals and existing functions.",
+            "Build fixed network fixtures for sustained/burst throughput, RTT/jitter/loss, P50/P95/P99 latency, queue wait, serialization, locality, protocol overhead, concurrency, storage IOPS and cost per accepted task.",
+            "Benchmark cross-node and cross-provider data transfer, event streaming, large context/artifact movement and retrieval under realistic contention; headline speed-test bandwidth alone is insufficient.",
+            "For every finding, preserve source URL, retrieved_at, exact version/commit, license/security status, tested configuration, matched baseline, benchmark result and confidence.",
+            "Use existing function/repository/source graph to detect whether the desired capability already exists; emit COVERED/PARTIAL/MISSING/NOT_JUSTIFIED with exact evidence.",
+            "Run no-spend metadata discovery first; any download, install, cloud access or paid benchmark is separately approved and isolated.",
+            "Feed accepted opportunities into W2-12 NextActionCandidate ranking; do not make a parallel research backlog or automatically dispatch work."
+          ],
+          "required_artifacts": [
+            "research_trigger_policy",
+            "weekly_sota_digest_contract",
+            "monthly_frontier_review_receipt",
+            "network_interconnectivity_benchmark",
+            "provider_route_goodput_matrix",
+            "source_pin_and_function_coverage_report"
+          ],
+          "interfaces": [
+            "sota-research-trigger.v1",
+            "network-goodput-benchmark.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MEDIUM",
+          "non_goals": [
+            "No continuous LLM polling",
+            "No browsing every task",
+            "No benchmark claim without matched workload",
+            "No network route escalation without authorisation"
           ],
           "wave": "W0-TRUTH-AND-INTERFACE-AUDIT"
         }
@@ -2504,6 +2606,59 @@
             "No self-approval or authority from score"
           ],
           "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
+        },
+        {
+          "id": "W2-26",
+          "owner": "M1-002",
+          "scope": "Implement multilingual normalized intent identity and temporal idea-evolution reconciliation. Detect exact repeats, normalized paraphrases, semantic near-duplicates, new extensions, contradictions, supersession and reopened ideas while preserving every original sentence and source occurrence.",
+          "dependencies": [
+            "W2-02",
+            "W2-10",
+            "W2-12",
+            "W2-17",
+            "W2-22"
+          ],
+          "paths": [
+            "schemas/intent_identity.schema.json",
+            "schemas/intent_relation.schema.json",
+            "src/inference_factory/intent_reconciliation/identity",
+            "tests/intent_reconciliation/identity",
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Preserve exact original text, language, source ID, source locator, author kind, timestamp and content hash; normalized text is a separate immutable derived projection.",
+            "Create locale-aware normalization using Unicode normalization, whitespace, casing, punctuation and safe typographic transformations; preserve meaningful numbers, negation, entities and code identifiers.",
+            "Derive a structured IntentFrame containing subject, action, object, constraints, desired outcome, scope, time horizon and evidence requirements.",
+            "Compare exact source/content hashes, normalized hashes, FTS/BM25 lexical retrieval, entity/symbol links, repository/function graph and optional multilingual semantic retrieval.",
+            "Classify relation as EXACT_DUPLICATE, NORMALISED_DUPLICATE, NEAR_DUPLICATE, RELATED_EXTENSION, CONFLICT, SUPERSEDES, REOPENED or UNRELATED.",
+            "Calculate novelty delta: new requirements, constraints, target scope, evidence, success criteria or changed assumptions not present in the earlier idea.",
+            "Represent canonical ideas as versioned occurrence clusters with temporal edges; never overwrite or delete earlier messages, distinct source occurrences, task versions or decisions.",
+            "Exact duplicates may link automatically while preserving occurrences; uncertain semantic matches and conflicts require review and cannot silently auto-merge.",
+            "Compare old and new ideas in Russian and English and handle paraphrases, transliteration, typos and sentence fragments; benchmark false-merge and missed-duplicate rates on adjudicated pairs.",
+            "Expose why a candidate was classified as old/new/extension/conflict and provide exact earlier/newer source references.",
+            "Feed the relation and novelty projection into W2-12 priority ranking and W7-05 historical-intent coverage; do not add a second backlog or replace DeliveryGuard."
+          ],
+          "required_artifacts": [
+            "intent_identity_schema",
+            "intent_relation_schema",
+            "multilingual_normalization_tests",
+            "semantic_duplicate_pair_benchmark",
+            "old_vs_new_novelty_delta_receipts",
+            "false_merge_and_missed_duplicate_report"
+          ],
+          "interfaces": [
+            "intent-identity.v1",
+            "intent-relation.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No destructive semantic deduplication",
+            "No LLM-only duplicate verdict",
+            "No deletion of original source occurrences",
+            "No automatic merge of conflicts"
+          ],
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         }
       ]
     },
@@ -3291,6 +3446,119 @@
             "No global used flag for a PR",
             "No auto-merge or unauthorised follow-up PR",
             "No review of a moving head without hash pins"
+          ],
+          "wave": "W3-P2-REMOTE_IDE_AND_INTEGRATIONS"
+        },
+        {
+          "id": "W3-16",
+          "owner": "M1-004",
+          "scope": "Build the ChatGPT-authored GitHub reaction bridge demo. An authorised ChatGPT assistant posts a standard GitHub reaction to a pinned PR as a compact signal; Miniature ingests the reaction, maps it to a typed Mission event and routes a bounded review/plan request. Provide a separate urgent STOP path.",
+          "dependencies": [
+            "W1-11",
+            "W2-17",
+            "W2-21",
+            "W2-18",
+            "W3-11",
+            "W3-12",
+            "W3-14",
+            "W3-15"
+          ],
+          "paths": [
+            "src/inference_factory/integrations/github/reaction_bridge",
+            "schemas/github_assistant_signal.schema.json",
+            "schemas/github_assistant_signal_receipt.schema.json",
+            "tests/integrations/github/reaction_bridge",
+            "docs/mission/GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "The signal author is ChatGPT or another authorised external assistant, not a required human emoji click; the actor identity and authorised connection are explicit in the receipt.",
+            "Support GitHub standard reaction values only: eyes, rocket, +1, -1, confused, heart, hooray and laugh; unknown reaction values are ignored and logged.",
+            "Map eyes to prepare/pick up a pinned review, rocket to propose a bounded swarm plan, +1 to positive review signal, -1 to request revision, confused to clarification, heart to bookmark and hooray to celebrate only after verified completion.",
+            "Reaction signals must bind repository ID, PR number, exact head SHA, source reaction ID, author/actor ID, tenant, GitHub App installation, timestamp, assignment/task and idempotency key.",
+            "Do not interpret -1 as STOP, merge permission, production deployment, spend approval or permission elevation.",
+            "Because GitHub has no dedicated reaction webhook, use targeted low-frequency reconciliation only for watched PRs; publish observed latency and API budget. Do not promise immediate signal delivery.",
+            "For an official Miniature ChatGPT App call, Miniature's backend posts the reaction using its own scoped GitHub App token and records actor_kind=CHATGPT_APP; GitHub displays the Miniature App/bot identity, not a spoofed user identity.",
+            "The ChatGPT built-in GitHub connector is read-only and cannot create reactions; document the separate authorised App/write route.",
+            "Provide immediate STOP/PAUSE through authenticated Miniature App tools, Miniature Tab controls or a signed issue_comment command such as 🛑 MINIATURE STOP mission=<id> task=<id>; webhook handling verifies actor allowlist, tenant, exact target and idempotency.",
+            "STOP reaches the process supervisor, blocks new admissions, cancels/reaps child processes and requires an independent exit receipt; reaction polling is never presented as the emergency stop path.",
+            "Demo: ChatGPT reads exact PR head → posts eyes → Miniature creates review assignment → agents return evidence/patch/evaluation → ChatGPT posts rocket or -1 → bounded next iteration → stop through authenticated tool/comment.",
+            "Test spoofed reactions, untrusted authors, stale head, duplicate polling, reaction removal, actor revocation, per-tenant isolation, rate limits and stop latency."
+          ],
+          "required_artifacts": [
+            "chatgpt_authored_reaction_demo",
+            "assistant_signal_schema_and_receipts",
+            "reaction_to_mission_state_mapping_tests",
+            "watched_pr_polling_cost_latency_report",
+            "actor_identity_and_github_app_scope_tests",
+            "urgent_stop_webhook_or_app_e2e_receipt"
+          ],
+          "interfaces": [
+            "github-assistant-signal.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No human-click requirement for assistant signals",
+            "No spoofing user identity",
+            "No reaction-only emergency STOP",
+            "No ChatGPT GitHub read-only connector write assumption",
+            "No reaction-based merge or deployment"
+          ],
+          "wave": "W3-P2-REMOTE_IDE_AND_INTEGRATIONS"
+        },
+        {
+          "id": "W3-18",
+          "owner": "M1-005",
+          "scope": "Build the browser Workbench deployment path from connected GitHub repository to preview/staging and then explicitly approved production deployment. Preserve exact commit provenance, protected secrets, health checks, rollback and canonical Mission approval.",
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-11",
+            "W1-15",
+            "W2-07",
+            "W2-20",
+            "W3-02",
+            "W3-03"
+          ],
+          "paths": [
+            "src/inference_factory/deployments",
+            "schemas/deployment_request.schema.json",
+            "schemas/deployment_receipt.schema.json",
+            "web/command_center/deployments",
+            "tests/deployments",
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Support isolated preview deployments pinned to exact branch and commit, with bounded environment and no production secrets.",
+            "Production deploy requires exact commit, passing CI/security/evaluation receipts, explicit protected GitHub environment approval and an authorised actor.",
+            "Use separate deploy capability scopes for preview, staging and production; agent or ChatGPT proposal cannot grant its own production authority.",
+            "Inject secrets only through the protected deployment environment after approval; do not expose production credentials in browser code, model context, workspace files or ordinary logs.",
+            "Implement staged/canary rollout, health/smoke checks, migration compatibility, backup/restore gates, release manifest and rollback to a pinned last-known-good deployment.",
+            "Record deployment ID, repo/commit, build artifact hashes, environment, approval receipts, actor, timestamps, logs, health results and rollback status.",
+            "Use GitHub environment protections where available and verify plan/repository visibility restrictions before promising required-reviewer gates.",
+            "STOP prevents future deploy stages and cancels in-flight steps where safe; already completed external changes are recorded and compensated only through an approved rollback.",
+            "Test secret leakage, stale commit, deployment replay, untrusted PR head, failed health checks, rollback, migration failure, environment-revocation and tenant isolation.",
+            "No automatic production deployment is enabled by default."
+          ],
+          "required_artifacts": [
+            "preview_deploy_e2e_receipt",
+            "production_approval_and_scope_tests",
+            "deployment_manifest_and_provenance_schema",
+            "canary_health_rollback_receipts",
+            "secret_injection_isolation_tests",
+            "stop_during_deploy_receipt"
+          ],
+          "interfaces": [
+            "deployment-request.v1",
+            "deployment-receipt.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No direct production deploy by ChatGPT or agent",
+            "No secrets in prompts/workspaces",
+            "No unreviewed deployment",
+            "No missing rollback path"
           ],
           "wave": "W3-P2-REMOTE_IDE_AND_INTEGRATIONS"
         }
@@ -4081,6 +4349,66 @@
             "No user-session credential exposure or secret logging",
             "No unlimited-free storage or durability guarantee",
             "No cross-tenant search or automatic capture of unrelated chats"
+          ],
+          "wave": "W5-P3-MEDIA_AND_FULL_HISTORY"
+        },
+        {
+          "id": "W5-06",
+          "owner": "M1-001",
+          "scope": "Qualify and prototype a user-selected personal Telegram voice-message archive import/transcription workflow using a visible Chromium session or an approved TDLib/MTProto user-client. Resume reliably across thousands of messages while persisting transcripts and progress metadata, not raw audio by default.",
+          "dependencies": [
+            "W1-02",
+            "W1-15",
+            "W2-02",
+            "W2-07",
+            "W3-03",
+            "W5-02",
+            "W5-03",
+            "W5-05"
+          ],
+          "paths": [
+            "src/inference_factory/history_ingest/telegram_voice",
+            "schemas/telegram_voice_import_cursor.schema.json",
+            "schemas/telegram_voice_transcript.schema.json",
+            "web/command_center/library/telegram_voice",
+            "tests/history_ingest/telegram_voice",
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Support only a user-selected account/channel/source and visibly authorised browser or official client session; no reusable cookie/session export is uploaded to Miniature.",
+            "Before processing, classify source authors and purpose: user-only personal transcription, other-speaker content, team sharing, public sharing and AI/ML training/benchmarking remain distinct use cases.",
+            "Obtain a Telegram/platform-terms and rights review for the personal-archive path; a channel containing only the user's own recordings is a candidate pilot, not an automatically approved exception.",
+            "Use stable account grant, peer/channel identity, message ID, timestamp and overlapping cursor for resume; scroll position is presentation state only.",
+            "Persist per-message media type/duration/size, checksum, download/transcription status, ASR version, language, transcript artifact hash, omissions, errors and retry state.",
+            "Detect virtualized-list pagination gaps, duplicate messages, edited/deleted messages, missing media, flood waits, session expiry and changed UI layout; stop and request a visible user checkpoint when necessary.",
+            "Transcribe Russian, English and mixed-language speech where supported; record timestamps, confidence, optional diarization, parser/model version and exact Telegram message source references.",
+            "Raw voice media is processed transiently and deleted after successful transcription unless a separate media-retention feature is explicitly disclosed and enabled; raw media is excluded from logs/backups by default.",
+            "Build adaptive Library navigation by topic, date, channel, entities, transcript segments, optional speaker labels and exact message/time anchors; allow correction without overwriting original source occurrences.",
+            "Use synthetic and owner-authorised sample messages for tests; do not add private Telegram content to shared Golden Data, training or benchmarks without the separate rights/consent gate.",
+            "Measure messages/hour, audio hours/hour, transcription quality, gap/duplicate rate, resume accuracy, storage per transcript, retrieval latency and cost per processed audio hour.",
+            "Provide a full audit/export/delete/pause path and mark unsupported or legally unresolved source usage BLOCKED rather than claiming completion."
+          ],
+          "required_artifacts": [
+            "telegram_voice_personal_use_rights_receipt",
+            "telegram_voice_import_cursor_schema",
+            "visible_browser_or_tdlib_capture_e2e",
+            "resume_and_gap_reconciliation_tests",
+            "russian_english_transcript_quality_report",
+            "transcript_only_retention_receipt",
+            "adaptive_topic_library_ui_receipt"
+          ],
+          "interfaces": [
+            "telegram-voice-import-cursor.v1",
+            "telegram-voice-transcript.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No silent all-channel capture",
+            "No browser cookie extraction",
+            "No default raw-audio archive",
+            "No cross-user training or shared Golden Data by default",
+            "No claim of unlimited Telegram storage"
           ],
           "wave": "W5-P3-MEDIA_AND_FULL_HISTORY"
         }
@@ -5228,7 +5556,9 @@
             "Complete a Telegram platform-terms and rights gate before ingesting user data. Telegram API Terms and Content Licensing Terms restrict scraping, indexing, harvesting, aggregation and AI/ML development/benchmarking; any exception for AI/ML requires explicit, informed, affirmative and continuing consent from all relevant users for the exact content and chat/context. Bot-submitted data also requires clear disclosure and individual, active, revocable consent.",
             "Treat authentication to a user's Telegram account as proof of account access only, not a licence to aggregate other participants' content or create a shared AI training/benchmark dataset. Do not copy/replay browser cookies or upload reusable session credentials.",
             "Until a written policy/rights decision passes, test searchGlobal filters, offset/cursor semantics, rate behaviour and indexing performance only on synthetic or properly licensed fixtures; block Telegram-derived content from Golden Data, model training/evaluation, function discovery and cross-tenant retrieval.",
-            "Publish separate decisions for personal archive/search, service operation, team sharing, public/shared search and AI/ML use. If a rights-qualified use case cannot be established, mark Telegram ingestion BLOCKED and route historical-intent collection through official ChatGPT exports, user-provided files or other permitted sources."
+            "Publish separate decisions for personal archive/search, service operation, team sharing, public/shared search and AI/ML use. If a rights-qualified use case cannot be established, mark Telegram ingestion BLOCKED and route historical-intent collection through official ChatGPT exports, user-provided files or other permitted sources.",
+            "Separate a personal user-requested transcription/archive experiment for the account holder's own voice messages from shared AI/ML training, benchmarking or Golden Data use. The private-channel-own-voice use case is a rights-review candidate, not automatically approved or categorically rejected.",
+            "Require stable message IDs and resumable cursor for selected-channel import; scroll position alone is not a valid progress checkpoint. W5-06 owns the voice-message workflow and W7-14 owns storage/terms feasibility."
           ],
           "required_artifacts": [
             "telegram_account_capability_matrix",
@@ -5265,7 +5595,8 @@
             "Report expected versus received conversations/files, source date coverage, parse failures, duplicate and conflict rates, and unexported/unavailable gaps. Never label an unprovided chat as reviewed.",
             "Apply source-platform extraction rules before any automated acquisition: current OpenAI Terms of Use prohibit automatically or programmatically extracting data or Output from ChatGPT Services. For ChatGPT, use an official user-requested export, explicit user-supplied selected content, or official Apps SDK/App context transfer; never scrape the ChatGPT DOM, automate account history extraction or reuse browser cookies. A user's ChatGPT login or acceptance of Miniature Terms does not override this rule.",
             "Run completeness across the user's existing project repositories and product domains, not only ChatGPT exports: Miniature, Studious Pancake/RepoIntel, Scaling Chrome Extensions and any later connected repositories; compare Solana/Web3, healthcare/pharmacy and beverage ideas as separate domain clusters and preserve cross-project links.",
-            "Produce a recovered-idea map that distinguishes the shared platform engine from domain-specific application products, and identify which prior proposals remain unvalidated, blocked by rights/regulation, duplicated or superseded."
+            "Produce a recovered-idea map that distinguishes the shared platform engine from domain-specific application products, and identify which prior proposals remain unvalidated, blocked by rights/regulation, duplicated or superseded.",
+            "Run multilingual normalised sentence and temporal idea reconciliation through W2-26: distinguish old repeats, paraphrases, related extensions, contradictions, superseded ideas and genuinely new requirements while preserving every original occurrence."
           ],
           "required_artifacts": [
             "historical_intent_coverage_report",
@@ -5354,7 +5685,8 @@
             "Label output ILLUSTRATIVE_NOT_FORECAST and NOT_AN_OFFER; update with owner-supplied financials before representing it as actual valuation, debt capacity or investor material.",
             "Include an editable 12/24/36-month low/base/upside scenario model with paid seats, MAU/free-to-paid conversion, ARPU, enterprise ARR, compute GMV, take rate, contributor share, inference/storage/egress COGS, gross margin, gross profit, CAC, retention/churn, OpEx, EBITDA, cash burn/runway, dilution and EV-to-equity bridge.",
             "Keep platform fee revenue separate from compute GMV and show provider payout liabilities at 1K/10K/100K devices for both $3/day and $99/month targets.",
-            "Use scenario multiples as explicit assumptions supported by dated references. Do not use a high illustrative enterprise value as proof of debt capacity; any debt facility requires separate lender underwriting, cash flow, collateral and covenants."
+            "Use scenario multiples as explicit assumptions supported by dated references. Do not use a high illustrative enterprise value as proof of debt capacity; any debt facility requires separate lender underwriting, cash flow, collateral and covenants.",
+            "Include a separately editable 1,000-registered-user funnel sensitivity and distinguish registrations, WAU/MAU, GitHub-connected workspaces, accepted patches and paying customers; W7-15 owns the detailed scenario."
           ],
           "required_artifacts": [
             "investor_scenario_model",
@@ -5429,7 +5761,9 @@
             "Treat $3/day, $99/month and investor valuation as explicit scenario sensitivities, never guaranteed earnings or present traction.",
             "Keep one ranked NextActionCandidate portfolio; no competing product roadmap or duplicate function backlog.",
             "Assess prior project verticals—including Solana/Web3 research and trading tools, healthcare/pharmacy service concepts, and functional-beverage product concepts—as separate later product bets. Keep their source data, permissions, regulatory review and customer evidence isolated; do not bundle them into the first Miniature coding-workbench launch.",
-            "Keep Miniature's infrastructure as the reusable platform layer. Domain products should be separate applications/workspaces with their own user journeys, source licences, evaluator suites and risk policies, not one mixed MVP."
+            "Keep Miniature's infrastructure as the reusable platform layer. Domain products should be separate applications/workspaces with their own user journeys, source licences, evaluator suites and risk policies, not one mixed MVP.",
+            "Make the startup's first differentiator durable, secure, cost-controlled and evidence-evaluated agent work, not raw agent count; use the W0-11 matched framework benchmark before making superiority claims.",
+            "Include ChatGPT-authored GitHub reaction signals, a real assistant-to-PR demo, Telegram personal archive/transcription as a conditional future capability, production deployment, EU free-compute/grant sourcing and ad-supported free-tier tests as separate future workstreams."
           ],
           "required_artifacts": [
             "startup_thesis_and_positioning",
@@ -5499,6 +5833,191 @@
             "No blanket rights waiver",
             "No default raw video archive",
             "No platform-terms override"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-12",
+          "owner": "M1-007",
+          "scope": "Research non-dilutive funding, free/allocated AI compute, grants, vouchers, startup partnerships, incorporation country and talent ecosystem. Compare Latvia with selected EU alternatives on actual founder/company tax, payroll, grants, research/AI compute access and hiring rather than headline rates.",
+          "dependencies": [
+            "W0-08",
+            "W0-12",
+            "W7-10"
+          ],
+          "paths": [
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Maintain a dated funding register separating non-dilutive grants/vouchers, AI Factory compute allocations, tax/payroll support, equity/quasi-equity, loans, guarantees and private investment.",
+            "Assess EIC Accelerator 2027, EIC Pathfinder/Transition where eligible, EuroHPC AI Factories/Antennas, LIAA innovation vouchers/startup/highly-qualified employee support, Eurostars/Eureka, Horizon Europe, Digital Europe and relevant regional programmes.",
+            "Verify application window, legal applicant, country eligibility, TRL, consortium requirement, grant intensity, eligible costs, match funding, IP/data rules, commercial-use conditions and application deadline from official sources.",
+            "Compare Latvia, Estonia, Lithuania, Poland, Finland, Sweden, Ireland and the Netherlands using founder residency, corporate retained/distributed profit tax, payroll/social contributions, share options, VAT, substance, double-tax/PE risks, grant eligibility and compliance cost.",
+            "Correctly distinguish Latvia's 2026 33% top personal income-tax rate from corporate income tax; record standard employee social contributions 34.09% total (23.59% employer and 10.50% employee) and distributed-profit tax model with retained-profit treatment.",
+            "Map AI research partners, universities, AI Factories, accelerator programmes, investors, open-source communities and talent availability by city/country; evaluate cross-border hiring and company substance requirements.",
+            "Rank non-dilutive opportunities by probability-adjusted value, eligible cost, application effort, timing, co-funding and strategic benefit; never count a grant or GPU allocation before award.",
+            "Identify strategic AI startup collaborations and joint research/compute proposals; distinguish paid vendor partnerships, grant consortia, customer pilots and equity deals.",
+            "Prepare an evidence-backed recommendation and tax questions for qualified cross-border counsel/accountants; do not recommend relocation from a headline rate."
+          ],
+          "required_artifacts": [
+            "eu_non_dilutive_funding_register",
+            "free_compute_and_ai_factory_eligibility_matrix",
+            "latvia_eu_incorporation_tax_payroll_comparison",
+            "ai_talent_and_partner_ecosystem_map",
+            "funding_probability_adjusted_pipeline",
+            "cross_border_counsel_question_list"
+          ],
+          "interfaces": [
+            "startup-funding-opportunity.v1",
+            "jurisdiction-comparison.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No grant success guarantee",
+            "No tax evasion or shell-company recommendation",
+            "No counting equity as grant",
+            "No unawarded compute as available capacity"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-13",
+          "owner": "M1-009",
+          "scope": "Validate free-tier, sponsorship, ad-supported and paid SaaS monetisation, including a real short-form video demo of ChatGPT/assistant-supervised Miniature coding swarms and evidence-backed token/cost savings.",
+          "dependencies": [
+            "W2-12",
+            "W3-12",
+            "W3-14",
+            "W3-16",
+            "W7-07",
+            "W7-10"
+          ],
+          "paths": [
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Compare a free tier with hard resource quotas, clearly labelled sponsor-supported features, paid team workspace, managed security testing, enterprise/private deployment, archive/transcription and compute-marketplace monetisation.",
+            "Create a 30–60 second product demo script: connect GitHub, open Monaco, create Aim, show agent execution, ChatGPT-authored PR reaction, reviewer results, evaluator receipt and approved patch.",
+            "Use ChatGPT/OpenAI names and logos only within applicable brand/trademark permissions and only claim an official integration when the published Apps SDK app is actually approved and working.",
+            "Do not claim OpenAI sponsorship or guaranteed savings; measure token/cost reduction against a pinned manual/single-agent baseline and publish methodology and quality non-regression.",
+            "Test ad disclosure, consent, data minimisation, ad targeting limits, EU platform/consumer obligations, user experience, sponsor safety and separation of advertisements from model output.",
+            "Measure view-to-signup, activated GitHub connections, first accepted patch, repeat verified workspaces, free-tier gross cost, paid conversion, retention and CAC/payback.",
+            "External campaigns, public posts, paid media, sponsor commitments and partner outreach require explicit approval; no spending is automatic.",
+            "Feed demand and pricing evidence into W7-08 investor model and existing NextActionCandidate ranking."
+          ],
+          "required_artifacts": [
+            "ad_sponsored_free_tier_comparison",
+            "verified_chatgpt_swarm_demo_script",
+            "video_ad_storyboard_and_claims_register",
+            "token_savings_matched_baseline",
+            "privacy_and_ad_disclosure_review",
+            "activation_retention_and_paid_conversion_plan"
+          ],
+          "interfaces": [
+            "growth-experiment.v1",
+            "marketing-claim-evidence.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MEDIUM",
+          "non_goals": [
+            "No misleading ChatGPT/OpenAI endorsement",
+            "No fabricated live-agent demo",
+            "No unmeasured token-saving claim",
+            "No unsolicited paid ad spend"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-14",
+          "owner": "M1-007",
+          "scope": "Determine whether Telegram can be a lawful user-owned archive/transport adapter and whether any credible free-storage offer can be made without relying on unsupported unlimited-storage claims. Compare Telegram Bot API, Local Bot API, TDLib/MTProto, user export, object storage and BYOS alternatives.",
+          "dependencies": [
+            "W0-08",
+            "W1-18",
+            "W5-05",
+            "W5-06",
+            "W7-04",
+            "W7-06"
+          ],
+          "paths": [
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
+            "docs/legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Separate Telegram ordinary personal use, personal archive, Miniature-operated Telegram client/bot, Bot API file transport, AI/ML development/benchmarking and shared-corpus purposes; obtain a rights/terms opinion for each intended route.",
+            "Verify standard Bot API download/upload limits and self-hosted Local Bot API server capabilities from current official documentation; explicitly distinguish file-transfer limits from cloud-storage capacity and user-account history access.",
+            "Compare account-owned Telegram storage, TDLib/MTProto, official user exports, private R2/S3-compatible storage, customer-owned buckets, local NAS and encrypted client-side archive.",
+            "Model storage, transcript/index bytes, request costs, egress, backups, restore, deletion, service availability, API changes, account suspension risk, support and per-user cost at 1K/10K/100K tenants.",
+            "Define what Miniature actually stores: transcript, metadata, hash, topic/entity index and source pointer by default; raw media only with separate opt-in and explicit retention.",
+            "Do not market Miniature as offering unlimited free storage unless provider rights, capacity, restore, limits, financing and support obligations are contractually and technically qualified.",
+            "If Telegram is viable only as a user-owned external destination, describe it as BYOS and disclose that source retention, quotas and availability are controlled by Telegram and the user's account.",
+            "Produce a measured recommendation: adopt personal BYOS, use Telegram only for transport, use another provider, or mark the proposed unlimited-storage promise NOT_SUPPORTED."
+          ],
+          "required_artifacts": [
+            "telegram_byo_rights_and_terms_receipt",
+            "telegram_bot_vs_user_client_capability_matrix",
+            "storage_provider_tco_comparison",
+            "100k_tenant_storage_and_restore_model",
+            "unlimited_storage_marketing_claim_verdict",
+            "transcript_only_storage_architecture_decision"
+          ],
+          "interfaces": [
+            "user-owned-archive.v1",
+            "storage-provider-capability.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No unsupported unlimited capacity promise",
+            "No Telegram account quota bypass",
+            "No cross-tenant private archive sharing",
+            "No default raw media retention"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-15",
+          "owner": "M1-000",
+          "scope": "Extend the investor and unit-economics model with a 1,000-registered-user startup scenario, separating activation, weekly/monthly active use, GitHub-connected workspaces, accepted patches, free-to-paid conversion, revenue, per-user cost and illustrative enterprise value.",
+          "dependencies": [
+            "W7-06",
+            "W7-07",
+            "W7-08",
+            "W7-10",
+            "W7-12"
+          ],
+          "paths": [
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Do not equate 1,000 registrations with 1,000 paying customers; model funnel conversion into activated, weekly active, monthly active, GitHub-connected, accepted-patch and paid cohorts.",
+            "Model conservative/base/upside cases for 1,000 registered accounts with editable activation, retention, free-to-paid conversion, ARPU, enterprise attach, churn and support assumptions.",
+            "Calculate inference, worker, storage, egress, transcription, security, payment and customer-support cost by active cohort and by accepted workflow.",
+            "Separate SaaS revenue, enterprise revenue, marketplace GMV and platform fee revenue; deduct contributor payouts and direct costs before gross profit.",
+            "Show gross profit, EBITDA, burn/runway, CAC/payback and illustrative EV ranges with source-linked multiple assumptions; label all projections ILLUSTRATIVE_NOT_FORECAST.",
+            "Add sensitivity for high free usage with low conversion, low activity, unusually high agent fan-out, storage retention, ASR hours, ad revenue and compute-market utilisation.",
+            "Produce explicit kill/continue thresholds for the first 1,000-user pilot based on verified workspaces, repeat use, accepted patches, gross margin and support burden."
+          ],
+          "required_artifacts": [
+            "1000_registered_user_funnel_model",
+            "1000_user_unit_economics_sensitivity",
+            "free_tier_cost_and_conversion_report",
+            "1k_user_valuation_scenario_and_assumptions"
+          ],
+          "interfaces": [
+            "startup-1000-user-scenario.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No valuation based on registrations alone",
+            "No fabricated traction or revenue",
+            "No counting GMV as platform ARR"
           ],
           "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
         }
