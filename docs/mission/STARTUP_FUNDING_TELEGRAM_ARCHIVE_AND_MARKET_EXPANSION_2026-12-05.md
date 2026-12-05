@@ -216,3 +216,11 @@ Sources checked 2026-12-05:
 - LIAA programmes: https://liaa.business.gov.lv/en/support-opportunities/development-and-innovation
 - Latvia Ministry of Finance corporate tax: https://www.fm.gov.lv/en/corporate-income-tax
 - Latvia Ministry of Finance tax changes 2026: https://www.fm.gov.lv/en/changes-taxation-and-finances-2026
+
+
+### ChatGPT Work GitHub event triggers
+OpenAI's current connected GitHub documentation describes event-triggered ChatGPT Work tasks for eligible accounts, including PR opened/ready/closed activity and, depending on the selected trigger, reviews, comments, commits or merges. Treat this as an additional possible event source: it may prompt ChatGPT to review a PR without the user manually asking each time. The exact plan, region, account surface and available trigger types must be tested. The ChatGPT GitHub app itself remains read-only; it cannot post reactions or write code. A separate official Miniature ChatGPT App/MCP tool with a Miniature GitHub App write grant is still required for ChatGPT-originated reactions or commands.
+
+Official references:
+- ChatGPT GitHub integration and event-triggered tasks: https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt
+- Connected apps and event-triggered tasks: https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt
