@@ -3482,7 +3482,10 @@
             "Provide immediate STOP/PAUSE through authenticated Miniature App tools, Miniature Tab controls or a signed issue_comment command such as 🛑 MINIATURE STOP mission=<id> task=<id>; webhook handling verifies actor allowlist, tenant, exact target and idempotency.",
             "STOP reaches the process supervisor, blocks new admissions, cancels/reaps child processes and requires an independent exit receipt; reaction polling is never presented as the emergency stop path.",
             "Demo: ChatGPT reads exact PR head → posts eyes → Miniature creates review assignment → agents return evidence/patch/evaluation → ChatGPT posts rocket or -1 → bounded next iteration → stop through authenticated tool/comment.",
-            "Test spoofed reactions, untrusted authors, stale head, duplicate polling, reaction removal, actor revocation, per-tenant isolation, rate limits and stop latency."
+            "Test spoofed reactions, untrusted authors, stale head, duplicate polling, reaction removal, actor revocation, per-tenant isolation, rate limits and stop latency.",
+            "Research OpenAI ChatGPT Work event-triggered GitHub tasks as an optional PR-opened/ready/review/comment/commit trigger for an eligible account; verify the exact user's Free-plan/Latvia availability and actual trigger set before depending on it.",
+            "Keep the ChatGPT GitHub app's read-only boundary explicit: Work may read/review an authorised PR on an event trigger, but Miniature reaction posting or action calls require a separate official Miniature App/write integration and user-granted GitHub App scope.",
+            "Support three signal origins distinctly: CHATGPT_WORK_TRIGGERED_REVIEW, CHATGPT_APP_TOOL_CALL and EXTERNAL_ASSISTANT_GITHUB_WRITE; never conflate their actor or permission evidence."
           ],
           "required_artifacts": [
             "chatgpt_authored_reaction_demo",
