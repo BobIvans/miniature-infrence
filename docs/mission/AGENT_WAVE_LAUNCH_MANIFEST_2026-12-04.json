@@ -371,6 +371,57 @@
             "No production deployment or paid usage",
             "No claim of superiority without a matched benchmark"
           ]
+        },
+        {
+          "id": "W0-10",
+          "owner": "M1-007",
+          "scope": "Establish the learn-before-build tool discovery and qualification loop. Before agents write a new utility, fork a workbench, or recreate an existing feature, search authoritative GitHub repositories, package registries, official docs and security advisories; inspect, pin and test the best candidates in disposable environments; compare reuse, adapter, fork and in-house implementation.",
+          "dependencies": [
+            "W0-01",
+            "W0-02",
+            "W0-09"
+          ],
+          "paths": [
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md",
+            "docs/mission/OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md",
+            "src/inference_factory/tool_discovery",
+            "schemas/tool_candidate_receipt.schema.json",
+            "tests/tool_discovery"
+          ],
+          "acceptance": [
+            "For every non-trivial new function or platform choice, search existing repository symbols, internal function registry, official upstream repositories, package registries and standards before proposing custom implementation.",
+            "Inspect upstream source code, actual API surface, documentation, release cadence, maintenance, open issues, license, security advisories, dependency tree, telemetry and compatibility; a README or demo video alone is not sufficient evidence.",
+            "Pin exact repository commit, release, package hash and lockfile; generate an SBOM and record vulnerability/license findings before installing a candidate.",
+            "Download or install the minimal candidate only in a disposable, unprivileged, network-restricted test workspace with synthetic inputs; run a bounded smoke test and a same-task functional/security/performance comparison.",
+            "Compare REUSE, WRAP/ADAPTER, UPSTREAM_CONTRIBUTE, FORK and BUILD_NEW. Build new only when the measured gap, license, security, long-term maintenance or architecture conflict justifies it.",
+            "For Cloudroom Core, explicitly test the pinned upstream binary/source and session API alongside Monaco-native workspace; do not conclude it is unusable as a runtime without a test, and do not misclassify it as an editor.",
+            "For security-sensitive tools, inspect the executable/package, provenance, dependencies and sandbox behavior; never install unverified agents or packages directly into production/control-plane nodes.",
+            "If access to the repository, package, docs or executable is unavailable, mark the candidate UNVERIFIED/BLOCKED and do not invent its behavior or claim it was tested.",
+            "Produce ToolCandidateReceipts with source URL, exact version/hash, license, SBOM, security review, tested features, matched benchmark, costs, unresolved gaps and a reversible adoption recommendation.",
+            "Do not turn every discovered tool into a dependency. Keep Miniature's Mission DAG, EventStore, Library, permissions, budget, scheduler and integration writer canonical.",
+            "Run no-spend metadata discovery first. Actual installation, deployment, external access, paid provider use or license-triggering activity requires an approved sandbox and resource policy."
+          ],
+          "required_artifacts": [
+            "tool_discovery_protocol",
+            "candidate_repository_and_package_inventory",
+            "tool_candidate_schema_and_tests",
+            "pinned_sbom_license_security_receipts",
+            "same_task_reuse_vs_build_benchmarks",
+            "adoption_fork_build_decision_receipt"
+          ],
+          "interfaces": [
+            "tool-candidate.v1",
+            "tool-adoption-receipt.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No automatic production installation",
+            "No tool adoption from branding or README alone",
+            "No duplicate control plane",
+            "No unpinned executable or dependency"
+          ],
+          "wave": "W0-P1-FOUNDATION_AND_RESEARCH"
         }
       ]
     },
@@ -2300,6 +2351,158 @@
             "No hidden chain-of-thought persistence"
           ],
           "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
+        },
+        {
+          "id": "W2-23",
+          "owner": "M1-009",
+          "scope": "Implement an adaptive cognitive-depth and inference-budget controller that selects fast T1, deliberate T2 or bounded deep/adversarial T3 execution for each TaskSpec using measured impact, uncertainty, novelty, irreversibility, dependency blast radius and prior outcomes.",
+          "dependencies": [
+            "W1-09",
+            "W1-13",
+            "W2-07",
+            "W2-12",
+            "W2-20"
+          ],
+          "paths": [
+            "schemas/cognitive_execution_profile.schema.json",
+            "src/inference_factory/planning/cognition",
+            "tests/planning/cognition",
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Define T1 as deterministic/fast low-depth routing; T2 as evidence-grounded plan/retrieve/execute/verify; T3 as multiple independent hypotheses plus adversarial critic and independent evaluator. These are Miniature execution profiles, not assumed universal provider reasoning standards.",
+            "Compute a versioned ComplexityAndUncertainty score from impact, uncertainty, novelty, irreversibility, dependency blast radius and repeated failure/disagreement; persist the score breakdown and selected mode.",
+            "Use initial candidate ranges 0–34 T1, 35–64 T2 and 65–100 T3 only as benchmark starting points. Tune offline against labelled historic tasks and held-out evaluations.",
+            "Force T3 review plans for critical security, privacy, data rights, cross-tenant access, externally visible mutations, production spend or irreversible control-plane changes; T3 still cannot grant permission or self-approve.",
+            "Select the least expensive compatible model, context budget, worker count and verification strategy that meets quality criteria; record actual versus estimated tokens, compute, latency and cost where exposed.",
+            "Run deterministic parsing, retrieval, hashing, state updates and cheap tests before LLM calls; avoid per-agent LLM polling and terminate early when a decisive test resolves the question.",
+            "Escalate from T1 to T2/T3 when evidence conflicts, confidence is poorly calibrated, tests fail, the task's blast radius expands or repeated attempts do not improve.",
+            "Measure accepted-task quality, independent evaluator pass rate, missed risks, false positives, rework, regression, cost per accepted task, latency and unnecessary T3 escalation; token reduction alone is not an optimization.",
+            "Maintain a human-readable mode and budget explanation in TaskSpec and Agent Floor; agents cannot raise their own token/worker/network budget or change the depth policy.",
+            "Store concise plan, source references, actions, alternatives and DecisionReceipt, not hidden chain-of-thought."
+          ],
+          "required_artifacts": [
+            "cognitive_execution_profile_schema",
+            "depth_score_policy_and_version",
+            "T1_T2_T3_matched_benchmark",
+            "offline_routing_calibration_receipt",
+            "cost_per_accepted_task_report",
+            "escalation_and_early_exit_tests"
+          ],
+          "interfaces": [
+            "cognitive-execution-profile.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden chain-of-thought capture",
+            "No unlimited T3 fan-out",
+            "No self-raised budget or permission",
+            "No token-only success metric"
+          ],
+          "wave": "W2-P1-FOUNDATION_AND_RESEARCH"
+        },
+        {
+          "id": "W2-24",
+          "owner": "M1-002",
+          "scope": "Create compact context provenance and information-density records so every agent's work can be traced to exact source, artifact, chunk and version identities without duplicating entire source payloads in every prompt or run.",
+          "dependencies": [
+            "W1-02",
+            "W1-13",
+            "W2-07",
+            "W2-17",
+            "W2-20"
+          ],
+          "paths": [
+            "schemas/context_manifest.schema.json",
+            "schemas/context_lineage_edge.schema.json",
+            "src/inference_factory/context_registry/lineage",
+            "tests/context_registry/lineage",
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Each run records mission/task/logical-run/attempt/session/worker IDs, model/provider version, prompt-template hash, tool-schema version, ContextBundle ID/hash and output artifact hashes.",
+            "Each selected context item records source/artifact/content hash, source version, chunk/symbol ID, source ACL/rights receipt, byte/token range, retrieval method/rank/score and whether it was truncated or omitted.",
+            "Record numeric telemetry when available: input/output/cached tokens, context bytes, unique sources/chunks, duplicate ratio, compression ratio, retrieval hit counts, coverage, tool calls, retries, latency, resource use and cost confidence.",
+            "Use content-addressed immutable artifacts and a Merkle-style bundle graph where useful; preserve separate logical source occurrences and version identities even when payload bytes are deduplicated.",
+            "Use lossless compression for canonical originals and versioned lossy summaries only as retrieval helpers with source hashes and omission reports; benchmark zstd or alternatives on CPU, size and retrieval quality.",
+            "Maintain tenant/source ACL before dereferencing or retrieving shared content; a matching hash is not permission to read an object.",
+            "Support transcript-only media ingestion by default: transient raw recording buffers are not persisted to durable Library/logs/backups; transcript derivatives retain appropriate ACL and retention.",
+            "Never store hidden chain-of-thought, secrets or unnecessary raw prompts. Record concise public plans, evidence anchors, actions, decisions and result receipts.",
+            "Provide rehydration only when the exact original source remains available and the requester still has a valid grant; otherwise show a missing/expired source state.",
+            "Benchmark bytes/token saved against recall, source coverage, answer quality and rework; do not promote compression that causes material evidence loss."
+          ],
+          "required_artifacts": [
+            "context_manifest_schema_and_tests",
+            "content_addressed_lineage_graph",
+            "token_byte_and_retrieval_telemetry",
+            "compression_recall_quality_benchmark",
+            "tenant_acl_rehydration_tests",
+            "transcript_only_capture_retention_receipt"
+          ],
+          "interfaces": [
+            "context-manifest.v1",
+            "context-lineage-edge.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden reasoning storage",
+            "No content de-duplication across tenant ACLs without proof",
+            "No lossy replacement of canonical originals"
+          ],
+          "wave": "W2-P1-FOUNDATION_AND_RESEARCH"
+        },
+        {
+          "id": "W2-25",
+          "owner": "M1-008",
+          "scope": "Implement independent AgentScorecards and evidence-backed peer evaluation so agents can review one another's task results and the platform can learn which model/harness configurations reliably follow task contracts, deliver correct patches and use resources efficiently.",
+          "dependencies": [
+            "W1-09",
+            "W2-07",
+            "W2-12",
+            "W2-17",
+            "W2-20"
+          ],
+          "paths": [
+            "schemas/agent_scorecard.schema.json",
+            "schemas/peer_evaluation.schema.json",
+            "src/inference_factory/evaluation/agents",
+            "tests/evaluation/agents",
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Score per attempt and model/harness/prompt/toolchain version using independent tests, accepted patch rate, regression/escaped-defect rate, evidence coverage, task-scope adherence, security/policy compliance, retries, rework, latency, resource cost and context efficiency.",
+            "Allow agents to submit structured evidence-backed peer-review observations, but do not allow self-scoring to grant authority or allow a peer review alone to impose penalties or access restrictions.",
+            "Use independent M1-008 evaluation as the primary correctness label; include blind pairwise reviews, human adjudication for critical disagreements, task difficulty normalisation and minimum sample size for aggregates.",
+            "Treat serious security/permission breaches as non-compensatory gates; speed, token savings or high scores on other dimensions cannot offset a confirmed serious breach.",
+            "Keep reported/suspected findings separate from independently confirmed findings; preserve source IDs, tool-event IDs, artifact hashes, false-positive corrections, dissent and confidence.",
+            "Do not infer bad intent from model identity, token count, one failed task, repeated budget requests or user characteristics; classify environment/capacity/provider failures separately.",
+            "Maintain versioned aggregate scorecards with confidence intervals and time-aware weighting while preserving immutable per-task historical receipts.",
+            "Publish explainable score factors and calibration; score quality rather than verbosity, PR comment volume, number of generated tasks or raw token throughput.",
+            "Test collusion, reciprocal rating, rating manipulation, task-difficulty imbalance, reviewer bias, missing telemetry, false allegations, appeals and cross-tenant score visibility.",
+            "Agent scores are advisory routing/evaluation signals, never direct grants of repository access, secrets, spend, dispatch authority or merge permission."
+          ],
+          "required_artifacts": [
+            "agent_scorecard_schema_and_tests",
+            "blind_peer_review_protocol",
+            "independent_agent_quality_dataset",
+            "score_calibration_and_confidence_report",
+            "collusion_and_rating_abuse_tests",
+            "appeal_and_false_positive_workflow"
+          ],
+          "interfaces": [
+            "agent-scorecard.v1",
+            "peer-evaluation.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No agent popularity leaderboard",
+            "No unadjudicated punitive reputation",
+            "No self-approval or authority from score"
+          ],
+          "wave": "W2-P1-FOUNDATION_AND_RESEARCH"
         }
       ]
     },
@@ -2976,6 +3179,119 @@
             "No assumption that ChatGPT's GitHub connection can write code or push commits",
             "No Codex CLI requirement in the first product path"
           ]
+        },
+        {
+          "id": "W3-14",
+          "owner": "M1-004",
+          "scope": "Build the GitHub PR Inbox and incremental repository synchronisation surface. Ingest PR changes, reviews, comments, labels and CI events through signed webhooks; provide a manual Sync GitHub action and a low-cost conditional reconciliation path for watched reactions and webhook recovery.",
+          "dependencies": [
+            "W1-01",
+            "W1-02",
+            "W1-11",
+            "W2-07",
+            "W2-17",
+            "W2-18",
+            "W3-03",
+            "W3-11"
+          ],
+          "paths": [
+            "src/inference_factory/integrations/github/pr_inbox",
+            "schemas/github_pr_snapshot.schema.json",
+            "schemas/github_pr_event.schema.json",
+            "web/command_center/pr_inbox",
+            "tests/integrations/github/pr_inbox",
+            "docs/mission/GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Connect only user-selected repositories through Miniature's own GitHub App/OAuth grant; keep the ChatGPT GitHub read-only connector separate.",
+            "Subscribe to required pull_request, issues/label, issue_comment, pull_request_review, pull_request_review_comment, check_run/check_suite and workflow_run events only; verify X-Hub-Signature-256, installation/repository allowlist, delivery ID and event schema.",
+            "Use webhook deliveries as change signals and fetch canonical PR state by exact repository/PR identity; deduplicate delivery and event replay idempotently.",
+            "Add a user-visible Sync GitHub button for selected repositories or PRs; it performs bounded delta sync and reports new/changed/unchanged/stale/blocked/rate-limited totals.",
+            "Use webhooks as primary. Use scheduled polling only as reconciliation fallback and for watched PR reactions, with ETag/If-None-Match, 304 handling, updated_at cursor overlap, serial per-repo queues and Retry-After/rate-reset exponential backoff.",
+            "Do not poll every PR/repository continuously or invoke LLMs merely to ask whether GitHub changed; quiet/revoked/unchanged sources back off automatically.",
+            "Reaction state is not assumed to be webhook-driven: current documented GitHub webhook catalogue has no dedicated reaction-added/removed event. List reactions only for watched PRs after manual sync or low-frequency targeted reconciliation.",
+            "Support bounded PR snapshots with metadata, head/base SHAs, commits, files/patches, comments, review threads, labels, checks, workflow summaries, reaction state, source cursors and completeness/omission receipts.",
+            "Redact secrets and avoid fetching entire repositories when a bounded PR snapshot and selected file context are sufficient; large PR file lists are paginated and completeness is explicit.",
+            "Revoke and disconnect promptly; no event or background poll may continue after the relevant user/installation grant is revoked.",
+            "Expose PR Inbox status through canonical EventStore/Agent Floor and preserve exact source hashes; head changes invalidate previous head-specific review readiness.",
+            "Run synthetic E2E tests for webhook spoofing/replay, duplicate delivery, ETag/304, rate limits, large diff truncation, permission revocation, manual sync and reaction reconciliation."
+          ],
+          "required_artifacts": [
+            "github_pr_inbox_ui_receipt",
+            "github_webhook_signature_and_dedup_tests",
+            "manual_sync_e2e_receipt",
+            "conditional_polling_and_rate_limit_benchmark",
+            "pr_snapshot_schema_and_completeness_receipt",
+            "reaction_reconciliation_tests",
+            "installation_revocation_tests"
+          ],
+          "interfaces": [
+            "github-pr-snapshot.v1",
+            "github-pr-event.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden GitHub credentials in browser",
+            "No unbounded repo ingestion",
+            "No reaction webhook assumption",
+            "No PR write/merge solely from an emoji"
+          ],
+          "wave": "W3-P1-FOUNDATION_AND_RESEARCH"
+        },
+        {
+          "id": "W3-15",
+          "owner": "M1-003",
+          "scope": "Connect PR Inbox snapshots to the existing Assistant Context Relay and ReviewAssignment service so GitHub PR work can be distributed across parallel ChatGPT conversations and other authorised reviewer agents without duplicate reviews or lost source context.",
+          "dependencies": [
+            "W2-17",
+            "W2-21",
+            "W2-22",
+            "W3-12",
+            "W3-13",
+            "W3-14"
+          ],
+          "paths": [
+            "src/inference_factory/context_relay/github_reviews",
+            "schemas/github_review_assignment.schema.json",
+            "schemas/github_reviewer_receipt.schema.json",
+            "web/command_center/pr_inbox",
+            "tests/context_relay/github_reviews",
+            "docs/mission/GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Provide Prepare ChatGPT Reviews that compiles immutable ReviewAssignments from the latest complete PRSnapshot, exact base/head SHA, canonical diff hash, selected file/blob hashes, review/check state and omission report.",
+            "Support architecture, security, test/correctness, performance/resource and product-scope reviewer roles; each receives an independent objective, packet hash, budget and response schema.",
+            "Track PICKED_UP/USED per assignment and reviewer-session label, not globally per PR. A PR can be read by independent review roles, while identical role+packet claims are deduplicated.",
+            "Require explicit pickup acknowledgement and a returned ReviewerReceipt that echoes assignment ID, packet hash, exact head SHA and evidence anchors; mere export/read does not mark the assignment used.",
+            "Support ChatGPT Free copy/paste ReviewBundle, official published Miniature App when eligible, and other authorized assistant sessions. Never assume private chat IDs or scrape ChatGPT tabs.",
+            "Use existing atomic leases, claim generations and expiry to release abandoned assignments; preserve previous assignment history.",
+            "Mark assignments STALE when PR head/base/diff or required evidence changes; generate a new linked assignment instead of silently reusing the old review.",
+            "Import findings into the canonical graph; deduplicate exact finding hashes but preserve semantic disagreements, minority findings and source provenance.",
+            "Allow Miniature to return a reviewed summary to the source PR or prepare an owning-repository follow-up PR only after scope, permission, evaluator and owner approval; canonical parent mission still uses one M1-000 integration writer.",
+            "Test a ten-PR/four-reviewer workflow, pickup/return/release, stale head, duplicate assignment, mismatched packet, absent reviewer acknowledgement and cross-tenant isolation."
+          ],
+          "required_artifacts": [
+            "github_pinned_review_assignment_schema",
+            "four_chat_reviewer_demo_receipts",
+            "per_assignment_used_state_projection",
+            "head_change_stale_reassignment_tests",
+            "review_result_ingestion_and_dedup_receipt",
+            "github_return_comment_or_followup_pr_e2e"
+          ],
+          "interfaces": [
+            "github-review-assignment.v1",
+            "github-reviewer-receipt.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No hidden ChatGPT history access",
+            "No global used flag for a PR",
+            "No auto-merge or unauthorised follow-up PR",
+            "No review of a moving head without hash pins"
+          ],
+          "wave": "W3-P1-FOUNDATION_AND_RESEARCH"
         }
       ]
     },
@@ -5076,6 +5392,109 @@
             "No bypass of Android or Google Play restrictions",
             "No mobile app dependency for the first hosted browser Tab"
           ]
+        },
+        {
+          "id": "W7-10",
+          "owner": "M1-000",
+          "scope": "Create the founder-level startup strategy and staged operating roadmap for Miniature as a browser-first Intelligence Iteration Workbench: validate the core user journey, identify the narrowest paying wedge, quantify the cost of free usage and set evidence-based 12/24/36-month milestones.",
+          "dependencies": [
+            "W2-12",
+            "W2-20",
+            "W3-02",
+            "W3-12",
+            "W3-14",
+            "W7-01",
+            "W7-02",
+            "W7-06",
+            "W7-07",
+            "W7-08"
+          ],
+          "paths": [
+            "docs/mission/STARTUP_THESIS_AND_MILESTONE_ROADMAP_2026-12-05.md",
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "State one primary startup thesis and differentiate the first product from generic chat, cloud IDE, coding-agent orchestrator, personal knowledge archive and compute marketplace.",
+            "Rank product wedges by urgency, proof cost, willingness to pay, retention, support/security burden, gross margin and founder execution risk; select at most two primary bets for the first 12 months.",
+            "Make the initial activation metric connect GitHub repository → Monaco workspace → one agent task → verified patch/PR → repeat use; track time-to-first-accepted-patch and weekly active workspaces with verified outcomes.",
+            "Model free-tier economics explicitly: local/self-hosted inference, storage, egress, workers, support and security; set per-tenant usage budgets and admission/queue policies without claiming unlimited capacity.",
+            "Create 12/24/36-month milestones with measurable engineering, user, revenue, margin, retention, security and distribution gates; separate validated receipts from hypotheses.",
+            "Keep the first product browser-first; no Codex CLI, local PC agent, Android app, Telegram ingestion, video archive or compute marketplace is a prerequisite.",
+            "Prioritise PR Inbox and ChatGPT Review Federation only after the actual GitHub-to-Monaco-to-verified-patch path works; expose free external ChatGPT supervision only through qualified official route or manual ReviewBundle.",
+            "Define no-spend experiments, user interview evidence, pilot cohort, pricing hypotheses and kill/continue thresholds; external campaigns and paid spend require separate owner approval.",
+            "Treat $3/day, $99/month and investor valuation as explicit scenario sensitivities, never guaranteed earnings or present traction.",
+            "Keep one ranked NextActionCandidate portfolio; no competing product roadmap or duplicate function backlog."
+          ],
+          "required_artifacts": [
+            "startup_thesis_and_positioning",
+            "12_24_36_month_execution_milestones",
+            "first_wedge_prioritisation_matrix",
+            "free_tier_unit_economics_and_capacity_policy",
+            "pilot_activation_and_retention_measurement_plan",
+            "kill_continue_decision_receipt"
+          ],
+          "interfaces": [
+            "startup-milestone-plan.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No unsupported market-size/traction claims",
+            "No simultaneous launch of every product family",
+            "No unconditional free usage or payouts"
+          ],
+          "wave": "W7-P1-FOUNDATION_AND_RESEARCH"
+        },
+        {
+          "id": "W7-11",
+          "owner": "M1-002",
+          "scope": "Turn the identity-neutral Intelligence Iteration Tab agreement into a source-aware Terms of Service and Data Use/Privacy implementation draft. Define the actual user's service grant, ChatGPT/GitHub integration boundaries, local inference, transcript-only media default, retention and third-party platform restrictions for legal review.",
+          "dependencies": [
+            "W1-18",
+            "W2-07",
+            "W2-22",
+            "W3-13",
+            "W7-02",
+            "W7-04",
+            "W7-05"
+          ],
+          "paths": [
+            "docs/legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md",
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Prepare a plain-language product Terms draft and a separate Privacy Notice/data-processing checklist; do not label either legally final or published without counsel and operator details.",
+            "Explain user-selected GitHub/ChatGPT/source connections, service-only processing, source provenance, model routing, local/self-hosted inference, free-tier limits, user-supplied content and revocation.",
+            "Permit a broad one-time Import My Selected Library grant without repetitive per-file approval while keeping purpose, source categories, owner rights, retention and ACL clear; distinguish service processing from optional cross-user training/evaluation/publication.",
+            "Default media handling to transient raw video/audio processing and persisted transcript/needed metadata only. Raw media retention requires a separate disclosed, opt-in feature; ensure temporary buffers are not copied to logs/backups.",
+            "State that transcripts and PR/user metadata can still be personal or confidential data; local inference and free access do not erase applicable data-protection obligations.",
+            "State that Miniature Terms cannot override GitHub/OpenAI/Telegram terms, grant copyright/database rights or obtain consent on behalf of other participants.",
+            "Include Telegram-specific AI/ML rights gate; block prohibited or unqualified Telegram-derived training, indexing and benchmarking uses until all applicable platform and participant permissions are established.",
+            "Describe user-requested exports, correction/deletion, connection revocation, retention/backup expiry, security events, recipient/provider routing and data-subject rights in the Privacy Notice.",
+            "List missing operator/legal facts: entity, jurisdiction, controller/processor role per purpose, legal basis, subprocessors, transfer mechanism, retention periods, DPO/representative need and complaint route.",
+            "Run counsel review before launch; product acceptance requires that the UI and backend match the published text rather than relying on contractual wording alone."
+          ],
+          "required_artifacts": [
+            "terms_of_service_draft",
+            "privacy_notice_and_data_flow_register",
+            "source_purpose_and_rights_matrix",
+            "transcript_only_media_retention_test",
+            "legal_counsel_open_questions",
+            "terms_ui_to_backend_consistency_review"
+          ],
+          "interfaces": [
+            "user-source-grant.v1",
+            "media-retention-policy.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "CRITICAL",
+          "non_goals": [
+            "No claim of legal compliance from a draft",
+            "No blanket rights waiver",
+            "No default raw video archive",
+            "No platform-terms override"
+          ],
+          "wave": "W7-P1-FOUNDATION_AND_RESEARCH"
         }
       ]
     }
