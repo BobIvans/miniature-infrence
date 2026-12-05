@@ -233,3 +233,24 @@ Official references for implementation research:
 - ACP: https://agentcommunicationprotocol.dev/
 
 Do not install or adopt every framework. W0-10 governs evidence-backed tool discovery, isolated evaluation, license/security review and reuse-versus-build decisions.
+
+
+## Source-platform acquisition clarification — reviewed 2026-12-05
+
+The motto is **scrape, index, aggregate, connect and distil the highest-value sources that are legally and contractually available to us, then maximise verified intelligence gained per unit of authorised information, token, second, joule and dollar**. “Scraping” is not a universal permission and must never be treated as the default acquisition path.
+
+For ChatGPT specifically, the current OpenAI Terms of Use effective January 1, 2026 state that users may not automatically or programmatically extract data or Output from the Services. An authorised account holder cannot waive that platform restriction through Miniature's Terms. The approved acquisition designs for ChatGPT material are:
+- an official ChatGPT data export requested and downloaded by the account holder, then explicitly uploaded/imported by that user;
+- a user-selected manual transfer of a bounded ReviewBundle, response or conversation excerpt;
+- an official ChatGPT Apps SDK/MCP app flow where ChatGPT passes the relevant user-selected context to Miniature as part of the app interaction.
+
+Do not automate ChatGPT DOM extraction, account-history traversal, hidden endpoint calls, cookie reuse or extraction of output from logged-in tabs. The fact that the source is the user's own ChatGPT account does not make automated extraction permitted.
+
+OpenAI states that, as between OpenAI and the user and to the extent permitted by law, the user retains rights in Input and owns Output. The user must still have rights to all Input and third-party material they submit. User-owned output can be a valuable source for Miniature when supplied through a permitted route; it is not a right to automatically scrape the ChatGPT service or use all embedded third-party material.
+
+Telegram remains a separate, stricter source gate: its Content Licensing and API Terms prohibit AI/ML scraping, indexing, aggregation and development uses, subject only to the narrow case-specific consent exception described in W7-04. Miniature's own Terms cannot override either platform's contract.
+
+Sources:
+- OpenAI Terms of Use (effective January 1, 2026): https://platform.openai.com/policies/terms-of-use/
+- OpenAI export instructions: https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data
+- Telegram Content Licensing Terms: https://telegram.org/tos/content-licensing
