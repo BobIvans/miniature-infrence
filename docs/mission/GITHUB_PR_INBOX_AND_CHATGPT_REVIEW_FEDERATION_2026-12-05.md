@@ -212,3 +212,26 @@ Acceptance requires: webhook signature/dedup/replay tests; manual button E2E; ET
 - GitHub REST API best practices (webhooks, ETag/304, sequential requests and backoff): https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
 
 The current webhook catalogue includes pull_request, issue_comment, pull_request_review and pull_request_review_comment events, but no reaction event. Reactions are obtained through REST list-reactions endpoints and therefore need user-triggered or scheduled delta reconciliation.
+
+
+## 11. Assistant-authored reaction bridge (the intended demo)
+
+Correction to the earlier framing: the primary intended author of PR emoji signals is **ChatGPT or another authorised external assistant**, not the user manually clicking the reaction. The assistant reads a pinned PR, decides a bounded next action, then posts a GitHub reaction through its authorised write integration. Miniature reads the reaction from the connected GitHub App and translates it into a typed Mission event. This is a lightweight mailbox while a direct ChatGPT-to-Miniature app connection is not yet available.
+
+The Miniature ChatGPT App can later expose the same workflow as official tools. When the ChatGPT App calls Miniature, the Miniature backend should post through its own least-privilege GitHub App installation. GitHub displays the Miniature App/bot account; internal provenance records the ChatGPT App actor and exact request/assignment. The built-in ChatGPT GitHub connector is read-only and cannot create reactions. Do not spoof an end-user identity.
+
+Use:
+- 👀 = assistant reviewed this exact PR head; queue/prepare a pinned review;
+- 🚀 = request a bounded plan for this exact head;
+- 👍 = positive signal on a pinned review/finding;
+- 👎 = request revision, never STOP;
+- 😕 = missing context;
+- ❤️ = bookmark;
+- 🎉 = verified-completion celebration only.
+
+GitHub only accepts its standard reaction values (+1, -1, laugh, confused, heart, hooray, rocket, eyes). There is no native stop reaction and the documented webhook catalogue has no separate reaction event.
+
+For urgent STOP, use the future Miniature ChatGPT App request_stop tool, the Miniature Tab Stop button or a signed issue_comment command such as “🛑 MINIATURE STOP mission=<id> task=<id>”. Issue-comment webhooks can initiate the urgent path. Reaction-only updates are read by explicit or low-frequency watched-PR reconciliation and must not be described as immediate. STOP success requires a supervisor observation of the child-process tree exiting and a receipt that prevents future work admission.
+
+The demonstration is:
+ChatGPT reads pinned PR → ChatGPT posts 👀 → Miniature reads reaction → Mission assignment created → swarm returns patch/evaluation → ChatGPT posts 🚀 or 👎 → next bounded iteration → authenticated STOP comment/tool when needed.
