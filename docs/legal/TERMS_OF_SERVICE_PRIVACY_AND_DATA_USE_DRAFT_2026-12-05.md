@@ -164,3 +164,12 @@ The final Terms must describe how users disconnect integrations, stop active tas
 - GDPR consolidated text: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
 
 This document is a product and legal-review draft. It is not a conclusion that the product is compliant or that every proposed source use is permitted.
+
+
+## 19. ChatGPT source acquisition clarification
+
+Users may bring their own ChatGPT material to Miniature through official export, explicit user-selected transfer or a supported official App flow. The current OpenAI Terms of Use effective January 1, 2026 prohibit automatically or programmatically extracting data or Output from ChatGPT Services. Miniature and its users must not automate ChatGPT tab scraping, account-history traversal, hidden endpoint calls or reuse of browser cookies. Being the account holder does not remove this platform restriction.
+
+As between OpenAI and the user and to the extent permitted by law, OpenAI's Terms state that the user retains rights in Input and owns Output. The user remains responsible for ensuring that any Input and third-party material they provide can lawfully be supplied to Miniature. A user grant to Miniature authorises only the processing Miniature itself may perform; it does not override OpenAI's terms or grant rights in third-party content.
+
+Source: https://platform.openai.com/policies/terms-of-use/ (effective January 1, 2026).
