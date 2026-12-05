@@ -173,3 +173,22 @@ Users may bring their own ChatGPT material to Miniature through official export,
 As between OpenAI and the user and to the extent permitted by law, OpenAI's Terms state that the user retains rights in Input and owns Output. The user remains responsible for ensuring that any Input and third-party material they provide can lawfully be supplied to Miniature. A user grant to Miniature authorises only the processing Miniature itself may perform; it does not override OpenAI's terms or grant rights in third-party content.
 
 Source: https://platform.openai.com/policies/terms-of-use/ (effective January 1, 2026).
+
+
+## 20. User-owned Telegram voice archive and transcript-only service
+
+A user may request a personal import/transcription workflow for selected Telegram messages they own or are authorised to process. The product should support an explicitly selected account/channel, a visible foreground browser/official-client session, per-message progress, pause/resume, source identity, content hash, timestamps and transcription receipts. Raw audio is transient by default; Miniature stores the transcript and required metadata unless the user separately enables a disclosed media-retention feature.
+
+Acceptance of Miniature's Terms is not a blanket grant from Telegram or other channel participants. For a channel containing only the user's own recordings, the exact source/platform terms and legal basis must be reviewed as a personal-use/service-processing case. If the messages contain other speakers/authors, verify rights and any required consent before processing for a third-party service. Shared AI/ML training, benchmarking, public Golden Data and cross-user use remain separate purposes. The platform-specific AI/ML restrictions in the Telegram API and Content Licensing Terms continue to apply.
+
+Do not scrape or export browser cookies. Use an officially supported TDLib/MTProto client, official user export or visible user-selected browser workflow only after the method is qualified. A personal archive integration is not a promise of unlimited Telegram storage.
+
+## 21. BYOS and “unlimited free storage” claims
+
+Miniature may explore Telegram or another user-owned archive as an external BYOS destination/transport, but the service must describe the actual owner, provider, quotas, file-size/API limits, availability, account dependency, deletion/export and restore behaviour. The Bot API's self-hosted Local Bot API server download capability is not unlimited Telegram cloud storage and does not provide generic access to a user's private account history.
+
+Do not promise “unlimited free storage” until legal rights, provider terms, durable capacity, abuse controls, restore, support and economic funding have been verified. A safer initial product statement is that Miniature can index selected user-owned sources and keep searchable transcript derivatives while leaving original media in the user's chosen storage account. Any such source is still subject to its own terms.
+
+## 22. AI research and agent improvement purposes
+
+The platform's intelligence-research objective is to improve Miniature using permitted public, licensed, synthetic, user-provided and otherwise authorised material. A broad Import My Selected Library grant supports the selected service purpose and does not silently permit cross-user model training or use of source material that the user cannot license. For every source, record whether personal retrieval, team sharing, benchmarking, model training, provider disclosure or public sharing is permitted. Miniature Terms cannot override source-platform contracts.
