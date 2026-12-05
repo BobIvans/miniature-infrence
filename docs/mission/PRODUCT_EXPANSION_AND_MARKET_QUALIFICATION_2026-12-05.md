@@ -355,3 +355,78 @@ The following existing tasks now collectively cover the user's requested idea fa
 The permanent completeness loop is: official/user-supplied exports and connected source receipts → preserve immutable original and provenance → extract ideas/functions/decisions → match against mission tasks, repo symbols, tests and runtime evidence → classify COVERED / PARTIAL / MISSING / DUPLICATE / CONFLICTED / SUPERSEDED / UNVERIFIABLE → create typed NextActionCandidates and ContextRevisionProposals → rank by expected impact, evidence, dependency, cost, risk and reversibility → let the existing scheduler select the next executable slice. W7-05 must not pretend to inspect chats, accounts or exports it has not received.
 
 Suggested first-product priority remains: (1) real GitHub-to-Monaco-to-agent patch journey, (2) Free ChatGPT App availability test plus manual ReviewBundle fallback, (3) function-level evidence/evaluation and one working worker, (4) selected-tab capture, (5) isolated security lab, (6) historical export completeness, (7) rights-qualified data ingestion, (8) measured contributor-market economics, then (9) broader SaaS marketing and investor scenarios. W0-09 is a comparative research gate, not permission to install every SOTA framework. Monaco remains the default editor; Cloudroom Core remains an optional harness/session adapter, not the IDE.
+
+
+## 21. Future-agent motto and authorised intelligence acquisition
+
+**Motto: maximise verified intelligence gained per unit of authorised information, token, second, joule and dollar.**
+
+The future agent platform should systematically discover, qualify, acquire, index, connect, retrieve, reason, experiment, evaluate and distil information from the richest sources it is authorised to use. It should not equate data volume with intelligence. Exact provenance, source rights, retrieval quality, evidence coverage, freshness, reproducibility and downstream verified outcomes matter more than raw corpus size.
+
+The research programme should compare:
+- first-party documentation, source repositories, official exports and user-selected material;
+- authorised public and licensed technical corpora;
+- source-specific user contributions with clear purpose and rights;
+- synthetic and generated challenge sets;
+- structured data, code, PR history, test outcomes, video-derived transcripts and multimodal annotations where enabled;
+- retrieval and compression methods that preserve exact source lineage.
+
+For each source class, agents record permitted purposes: service retrieval; user-only workspace search; shared/team search; public search; research/benchmarking; model training/fine-tuning; and external provider routing. A permission for one purpose does not imply the others. Platform terms and other participants' rights are independent gates. For Telegram, the existing W7-04 restriction remains binding: Miniature Terms cannot override Telegram's AI/ML scraping restrictions or substitute for the specific consent Telegram requires from every relevant participant in the relevant context.
+
+## 22. GitHub PR Inbox and ChatGPT architecture-review loop
+
+The intended workflow is now formalised in [GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md](GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md).
+
+The Miniature website receives selected GitHub repositories through its own GitHub App. The PR Inbox has a manual **Sync GitHub** control, signed webhook ingestion, and a low-cost conditional reconciliation fallback. It stores PR metadata, exact base/head hashes, bounded diffs, reviews, comments, labels, CI status and reaction observations in the canonical event/source graph.
+
+Webhook events are the primary refresh mechanism. GitHub's published webhook event catalogue includes PR, issue/comment, review, review-comment, label and workflow/check events; it does not list a separate reaction-added/removed webhook. Therefore eyes/rocket reactions are collected only by a user-requested sync or low-frequency reconciliation of watched PRs. Near-real-time control should use signed comment or label webhooks. ETag/304 and rate-limit-aware serialized requests prevent needless API traffic.
+
+The user can choose **Prepare ChatGPT Reviews**. Miniature creates immutable assignments pinned to each PR's exact head SHA and sends bounded packets to parallel chats for architecture, security, testing and performance review. An assignment is marked USED/PICKED_UP only after the receiving chat acknowledges the exact assignment and packet hash. A PR is never globally marked used: usage belongs to a reviewer assignment and exact commit. If the PR head changes, old assignments become stale and new packets are issued.
+
+The new task chain is **W3-14 → W3-15**. Returned assistant findings become source-linked review receipts, then ranked NextActionCandidates or remediation TaskSpecs. Accepted patches return through the existing evaluator and M1-000 integration authority. For the canonical Miniature parent mission, keep one parent PR and one integration writer; other repositories use their own owning-repository PR path.
+
+## 23. Adaptive thinking, agent-to-agent evaluation and efficient context
+
+The engine will allocate three internal cognitive-depth modes:
+- T1 fast/reactive: deterministic functions and small model calls for routine classification, routing and state changes.
+- T2 deliberate: retrieve exact evidence, compare alternatives, plan, execute and verify for ordinary code and PR review.
+- T3 deep/adversarial: independent hypotheses, critic and external evaluator for critical security, rights, privacy, architecture, repeated failures or expensive irreversible decisions.
+
+A versioned complexity/uncertainty score initially considers impact, uncertainty, novelty, irreversibility, blast radius and prior failure. Initial thresholds are hypotheses, not universal facts; agents must calibrate them on historical tasks and held-out outcomes. Token savings are not success when they increase rework, missed evidence or regression.
+
+Every agent run should report compact lineage IDs and numeric counters: source/artifact/chunk/context hashes, model/tool versions, input/output/cached tokens where available, context bytes, unique source/chunk counts, duplicate ratio, compression, tool calls, retries, latency, resources, cost confidence, tests, evaluator outcome and accepted/rejected status. Do not retain hidden chain-of-thought or duplicate full source payloads into every run. Use content-addressed bundles and lossless original storage with source-linked derived summaries.
+
+Agents may submit peer evaluations with exact evidence anchors. Independent M1-008 evaluation remains the main correctness label. Peer scores are advisory; suspected misconduct must be distinguished from confirmed findings, environment failures and missing telemetry. A score cannot grant authority, change budget, restrict a user or approve an agent's own patch. W2-23, W2-24 and W2-25 implement these loops.
+
+## 24. Tool reuse before custom implementation
+
+Before inventing a function, forking Cloudroom, or creating a new IDE/harness integration, agents must inspect current internal functions and upstream open-source candidates. They should download/pin and test the smallest relevant tool in a disposable sandbox, audit its licence/SBOM/security posture, benchmark it on the same task as the in-house alternative, and then choose reuse, adapter, upstream contribution, fork or build. Cloudroom Core remains a candidate execution/session runtime; Monaco remains the first browser editor. Neither decision is final until the same-task evidence exists.
+
+The new **W0-10** task prevents an agent from rejecting a candidate from its name or README alone and also prevents installing unverified software directly into a production/control-plane environment.
+
+## 25. Startup thesis and first measurable wedge
+
+The proposed company thesis is: **Miniature is a persistent browser workbench that converts user Aims and connected repositories into verified, reusable engineering outcomes through an observable, evidence-linked agent swarm.**
+
+The initial wedge should not be “everything AI” and should not require compute-market liquidity, Telegram ingestion, video archives, Android or unlimited external AI. Validate one complete journey first:
+
+GitHub connect → Monaco workspace → Aim → one or more isolated agents → tests → independent evaluation → reviewed patch/PR → repeat use.
+
+North-star candidates:
+- time to first independently accepted patch;
+- weekly active workspaces with at least one verified outcome;
+- accepted improvements per unit of total cost;
+- repeat use by repository/team;
+- defect escape and rollback rate;
+- free-tier cost per activated and retained workspace;
+- gross margin per successful workflow.
+
+The startup roadmap task W7-10 must choose at most two initial product bets, define 12/24/36-month gates, test willingness to pay, and include a kill/continue rule. Security posture checks can be a free baseline feature; expensive continuous managed red-team capacity may be a separate later product. The investor scenario model W7-08 remains a hypothesis until actual usage, cost, customer and revenue receipts replace assumptions.
+
+## 26. Product terms, rights and default media retention
+
+A product-facing legal draft was added at [docs/legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md](../legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md). It is explicitly not production-ready or a legal compliance certification.
+
+The default capture plan is transcript-first: transiently process user-selected audio/video, do not persist raw recordings in the Library/logs/backups by default, and retain only the requested transcript plus necessary source metadata. A future video archive requires a separately disclosed and approved feature. Transcripts may still contain personal or confidential data, so they retain source ACL and retention controls.
+
+A one-time Import My Selected Library grant can cover chosen accounts, repositories, exports, folders and categories without per-file prompts. It does not waive third-party terms, grant other participants' rights or automatically authorise cross-user model training/publication. Miniature Terms are the user's service agreement with Miniature; they cannot rewrite OpenAI, GitHub or Telegram contracts. Legal counsel must review the final operator, purposes, legal bases, retention and jurisdiction before launch.
