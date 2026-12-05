@@ -3485,7 +3485,8 @@
             "Test spoofed reactions, untrusted authors, stale head, duplicate polling, reaction removal, actor revocation, per-tenant isolation, rate limits and stop latency.",
             "Research OpenAI ChatGPT Work event-triggered GitHub tasks as an optional PR-opened/ready/review/comment/commit trigger for an eligible account; verify the exact user's Free-plan/Latvia availability and actual trigger set before depending on it.",
             "Keep the ChatGPT GitHub app's read-only boundary explicit: Work may read/review an authorised PR on an event trigger, but Miniature reaction posting or action calls require a separate official Miniature App/write integration and user-granted GitHub App scope.",
-            "Support three signal origins distinctly: CHATGPT_WORK_TRIGGERED_REVIEW, CHATGPT_APP_TOOL_CALL and EXTERNAL_ASSISTANT_GITHUB_WRITE; never conflate their actor or permission evidence."
+            "Support three signal origins distinctly: CHATGPT_WORK_TRIGGERED_REVIEW, CHATGPT_APP_TOOL_CALL and EXTERNAL_ASSISTANT_GITHUB_WRITE; never conflate their actor or permission evidence.",
+            "Where available, evaluate ChatGPT Work's GitHub event-triggered tasks for PR opened/ready/review/comment/commit events as an automatic ChatGPT-review trigger; verify actual Free/Latvia/account availability and preserve the read-only GitHub connector boundary."
           ],
           "required_artifacts": [
             "chatgpt_authored_reaction_demo",
@@ -5861,7 +5862,10 @@
             "Map AI research partners, universities, AI Factories, accelerator programmes, investors, open-source communities and talent availability by city/country; evaluate cross-border hiring and company substance requirements.",
             "Rank non-dilutive opportunities by probability-adjusted value, eligible cost, application effort, timing, co-funding and strategic benefit; never count a grant or GPU allocation before award.",
             "Identify strategic AI startup collaborations and joint research/compute proposals; distinguish paid vendor partnerships, grant consortia, customer pilots and equity deals.",
-            "Prepare an evidence-backed recommendation and tax questions for qualified cross-border counsel/accountants; do not recommend relocation from a headline rate."
+            "Prepare an evidence-backed recommendation and tax questions for qualified cross-border counsel/accountants; do not recommend relocation from a headline rate.",
+            "Test the founder's explicit scenario as assumptions, not facts: €35,000 described as free support (determine whether this means grant, voucher, compute allocation or credit); €10,000 profit versus $100 operating costs (clarify period, accounting basis, in-kind value, payroll and omitted COGS); a €2.5M EIC grant (verify 2027 eligibility, eligible-cost ceiling, grant intensity, match funding and TRL); and €10M for 1% equity (calculate implied post-money €1B if 1% is post-money, or the corresponding pre-money/dilution if otherwise).",
+            "Separate non-dilutive grants and compute allocations from equity investment, revenue, accounting profit, EBITDA, valuation and cash. Free compute has an in-kind value but is not unrestricted cash or revenue unless applicable accounting rules say otherwise.",
+            "Evaluate primary equity issuance, secondary share sales, strategic investment, convertible/quasi-equity, debt and share-backed lending separately; no assumed 15–30% LTV, investor demand or $25M cash balance without actual lender/investor terms and verified company financial statements."
           ],
           "required_artifacts": [
             "eu_non_dilutive_funding_register",
@@ -6004,7 +6008,10 @@
             "Separate SaaS revenue, enterprise revenue, marketplace GMV and platform fee revenue; deduct contributor payouts and direct costs before gross profit.",
             "Show gross profit, EBITDA, burn/runway, CAC/payback and illustrative EV ranges with source-linked multiple assumptions; label all projections ILLUSTRATIVE_NOT_FORECAST.",
             "Add sensitivity for high free usage with low conversion, low activity, unusually high agent fan-out, storage retention, ASR hours, ad revenue and compute-market utilisation.",
-            "Produce explicit kill/continue thresholds for the first 1,000-user pilot based on verified workspaces, repeat use, accepted patches, gross margin and support burden."
+            "Produce explicit kill/continue thresholds for the first 1,000-user pilot based on verified workspaces, repeat use, accepted patches, gross margin and support burden.",
+            "Include a founder-supplied scenario register for €35K free support/compute, €10K stated profit, $100 stated cost, €2.5M grant and €10M for 1% equity; label every item ASSUMPTION_TO_VERIFY and reconcile period, currency, gross/net basis, recurring nature and evidence.",
+            "For €10M offered for 1%, explicitly distinguish 1% pre-money versus post-money ownership and calculate implied enterprise/equity value, dilution, option pool, instrument rights and cash proceeds; evaluate plausibility against verified 1K-user activation, retention, revenue, margins, IP and defensibility.",
+            "Assess any share-backed borrowing, secondary sale or private equity approach only with verified cap table, transfer restrictions, share liquidity, lender eligibility, collateral valuation, covenants and actual financing quotes; never assume a fixed 15–30% LTV."
           ],
           "required_artifacts": [
             "1000_registered_user_funnel_model",
