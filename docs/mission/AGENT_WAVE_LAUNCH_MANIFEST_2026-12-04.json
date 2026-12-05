@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.7",
+  "schema_version": "command-center-master-mission.v1.8",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -215,7 +215,8 @@
             "Bind every privileged device/tool command to an exact canonical request hash, actor, task, device/workspace, target, executable/argv or script bytes, cwd, network scope, expiry and action count; changed arguments require a new grant and revocation invalidates queued work.",
             "Test prompt injection, shell/argument injection, path traversal, symlink escape, archive/decompression bombs, MIME spoofing, SSRF, DNS rebinding, redirect abuse, credential exfiltration, sandbox escape, tenant IDOR, replayed approval and stale-grant use.",
             "Define incident response and data-loss recovery: backup scope, encryption/key recovery, restore drills, RPO/RTO targets, audit-log retention, tenant export/deletion and verified restore receipts.",
-            "Classify each finding as IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED or UNKNOWN; a threat model or mock is not proof of a tested runtime control."
+            "Classify each finding as IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED or UNKNOWN; a threat model or mock is not proof of a tested runtime control.",
+            "Threat-model user-facing explanation and protective-note rendering for chain-of-thought leakage, prompt/system instruction disclosure, private-source echo, cross-tenant leakage, secrets and exploitable security details; a detail-toggle must never expose hidden internal reasoning."
           ],
           "required_artifacts": [
             "trust_boundary_data_flow_and_threat_model",
@@ -1382,7 +1383,9 @@
             "Indexes are rebuildable projections, not a second source-of-truth memory or event ledger.",
             "Use language-aware lexical retrieval and report recall separately by language, script and code-switching; retain the exact original-language excerpt alongside any English-normalized derivative.",
             "Only add multilingual embeddings to high-value chunks or measured lexical-recall gaps; compare index storage, embedding spend, retrieval recall and latency against FTS/BM25 before broad indexing.",
-            "Every context pack records tokenizer/model identity, token count method, source coverage, included IDs and omitted IDs; a generated summary never replaces the source archive."
+            "Every context pack records tokenizer/model identity, token count method, source coverage, included IDs and omitted IDs; a generated summary never replaces the source archive.",
+            "Provide ACL-filtered, source-grounded evidence references for user-facing explanations; show source coverage, omissions and unavailable/expired-source status without implying that an unopenable URL was retrieved.",
+            "Keep explanations grounded in the exact Aim, decision, source and artifact IDs visible to the requesting principal; never retrieve restricted evidence merely to make an explanation appear complete."
           ],
           "required_artifacts": [
             "context_capsule_contract",
@@ -2328,7 +2331,8 @@
             "Update the existing function graph and Golden Data lineage only after independent evaluation and M1-000 integration; never promote code solely for fewer lines, benchmark overfit or higher raw token throughput.",
             "Detect platform/runtime anomalies from authorised canonical events: repeated action or task loops, duplicate side effects, unusual token/cost/latency/queue/resource changes, permission/source-scope changes, unexpected tool/filesystem/network actions, ACL denials, stale/replayed leases, import/restore failures and contradictory evaluation evidence.",
             "Do not treat high usage, task novelty, repeated clarification or a budget request as proof of abuse. Classify expected complexity, capacity shortfall, provider limitation, configuration error, measurement gap, false positive, confirmed policy violation or unknown with source evidence and independent review.",
-            "Do not monitor global user keystrokes, clipboard history, unrelated tabs, ambient screen/audio/video or general personal computer activity. Device capture requires its own visible, scoped and revocable grant; operational agent telemetry is recorded by the host out of band."
+            "Do not monitor global user keystrokes, clipboard history, unrelated tabs, ambient screen/audio/video or general personal computer activity. Device capture requires its own visible, scoped and revocable grant; operational agent telemetry is recorded by the host out of band.",
+            "Observe authorised explanation events for evidence-link failures, privacy/redaction regressions, repeated misleading confidence, missing protective notes on material boundaries and unnecessary warning spam; emit evidence-backed cases without recording hidden reasoning or raw sensitive content."
           ],
           "required_artifacts": [
             "resource_friction_event_schema",
@@ -2552,7 +2556,9 @@
             "Provide rehydration only when the exact original source remains available and the requester still has a valid grant; otherwise show a missing/expired source state.",
             "Benchmark bytes/token saved against recall, source coverage, answer quality and rework; do not promote compression that causes material evidence loss.",
             "Represent a shared agent collaboration workspace as versioned, ACL-filtered evidence references, claims, questions, artifacts, checkpoints and task events. Each worker records which ContextBundle items it actually received and used.",
-            "Do not equate shared durable memory with pooled model context, shared hidden activations or merged token windows; enforce per-worker context ceilings and record the actual provider/model limits and truncation."
+            "Do not equate shared durable memory with pooled model context, shared hidden activations or merged token windows; enforce per-worker context ceilings and record the actual provider/model limits and truncation.",
+            "Define a versioned RationaleReceipt containing concise user-facing rationale, Aim/decision IDs, visible evidence refs, assumptions, uncertainty, observed actions, protective-note category and policy version; do not persist hidden chain-of-thought, private scratchpads, secrets or unnecessary raw prompts.",
+            "Record explanation visibility/detail preference and the exact evidence the viewer was authorised to see; re-check ACL at read time and preserve missing/expired source states."
           ],
           "required_artifacts": [
             "context_manifest_schema_and_tests",
@@ -2603,7 +2609,9 @@
             "Maintain versioned aggregate scorecards with confidence intervals and time-aware weighting while preserving immutable per-task historical receipts.",
             "Publish explainable score factors and calibration; score quality rather than verbosity, PR comment volume, number of generated tasks or raw token throughput.",
             "Test collusion, reciprocal rating, rating manipulation, task-difficulty imbalance, reviewer bias, missing telemetry, false allegations, appeals and cross-tenant score visibility.",
-            "Agent scores are advisory routing/evaluation signals, never direct grants of repository access, secrets, spend, dispatch authority or merge permission."
+            "Agent scores are advisory routing/evaluation signals, never direct grants of repository access, secrets, spend, dispatch authority or merge permission.",
+            "Evaluate explanation grounding, factuality, calibration, completeness, privacy-safe disclosure, source attribution and user comprehension; do not reward verbosity or expose hidden chain-of-thought as an evaluation target.",
+            "Test unnecessary warning rate, missed material protective-note rate, sensitive-value echo, cross-tenant leakage, overconfident wording and whether safe alternatives remain actionable."
           ],
           "required_artifacts": [
             "agent_scorecard_schema_and_tests",
@@ -3344,7 +3352,8 @@
             "Test permission-off zero-capture, exact-origin grants, activeTab one-shot behaviour, immediate revocation, selection-only capture, no typing/clipboard surveillance, ChatGPT DOM extraction denial, official export/share import, mobile share ingestion, idempotent retry and source-to-novelty-delta traceability.",
             "Support a user-triggered Save Conversation Link / Save Current Tab receipt: exact user-provided/shared URL, platform, source owner, timestamp, audience, intended Aim/task and private ACL/permission reference; URL presence alone is not evidence that the conversation contents are accessible or complete.",
             "A connector or isolated authorised browser may report OPENABLE, LOGIN_REQUIRED, EXPIRED, UNSUPPORTED or UNKNOWN for a user-selected link. Retrieve content only via an approved connector, official export or explicit user-mediated selection/share flow; never scrape ChatGPT private DOM, hidden identifiers, cookies or account history.",
-            "Keep private conversation/share URLs and raw content in the private source store. Public repository and PR records contain only sanitised source IDs, hashes and receipt references."
+            "Keep private conversation/share URLs and raw content in the private source store. Public repository and PR records contain only sanitised source IDs, hashes and receipt references.",
+            "Describe ChatGPT/OpenAI only as a provider or official interoperability route when the exact integration is implemented, permitted and tested; do not imply OpenAI/ChatGPT endorsement, sponsorship, approval or partnership without a documented agreement."
           ],
           "required_artifacts": [
             "chatgpt_github_miniature_integration_matrix",
@@ -5542,7 +5551,12 @@
             "Accept incomplete user answers and continue building a draft; ask only material unresolved questions, show why each answer is needed, reuse known authorised answers and prevent endless clarification loops.",
             "Treat requested access as a proposed capability grant, not automatic authority. Show source/target, purpose, actions, recipient, duration and consequences; only the authorised user/policy owner can approve it.",
             "Allow accepted capability proposals to create candidates in the existing NextAction/TaskSpec admission path, route work to the owning repository and return a source-linked Verified Delivery receipt. The AI may propose or implement in an isolated workspace but cannot self-approve production promotion.",
-            "Use MiniAIOS and MiniAI in your pocket only as proposed working names; preserve Miniature as the current product/repository identity until a separate branding decision."
+            "Use MiniAIOS and MiniAI in your pocket only as proposed working names; preserve Miniature as the current product/repository identity until a separate branding decision.",
+            "Provide a calm, compact user-facing explanation panel with a clearly labelled 'Why this result?' / 'Show explanation' control for additional safe detail: interpreted Aim, decisive evidence, observed actions, assumptions, uncertainty, high-level alternatives and next step.",
+            "Show a concise protective note automatically only when a material privacy, security, permission, irreversible-action, cost, data-loss or evidence limitation affects the result; offer on-demand detail for low-impact cases and avoid repetitive warning spam.",
+            "Protective notes state the user-visible reason, protected interest, safe alternative and required user action without echoing sensitive values, exposing hidden policy text or making unsupported judgements about a person.",
+            "The explanation control reveals only deliberately authored user-facing rationale and permitted evidence; it never exposes or persists hidden chain-of-thought, private scratchpads, internal prompts, secrets, credentials or other-tenant data.",
+            "Keep the experience non-paternalistic and low-stress: clear, respectful, specific language; no guilt, alarmism or unnecessary clarification gates."
           ],
           "required_artifacts": [
             "intelligence_iteration_tab_product_contract",
@@ -7291,5 +7305,6 @@
     "independent_launch_gate_required": true,
     "reciprocal_pitches_require_independent_sender_approval": true,
     "mutual_collaboration_requires_both_pitches_reviewed": true
-  }
+  },
+  "updated_at": "2026-12-05"
 }
