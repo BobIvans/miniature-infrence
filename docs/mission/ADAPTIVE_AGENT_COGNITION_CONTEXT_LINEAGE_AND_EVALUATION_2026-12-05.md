@@ -254,3 +254,33 @@ Sources:
 - OpenAI Terms of Use (effective January 1, 2026): https://platform.openai.com/policies/terms-of-use/
 - OpenAI export instructions: https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data
 - Telegram Content Licensing Terms: https://telegram.org/tos/content-licensing
+
+
+## 11. Normalised intent identity and temporal evolution
+
+Do not rely only on an LLM to decide whether a sentence is new. Use deterministic normalisation plus multiple retrieval signals and a temporal relation model:
+- preserve the exact original sentence, language, source locator, author kind, timestamp and content hash;
+- create a locale-aware normalised text projection (Unicode NFC, whitespace, casing, punctuation and safe typographic normalisation);
+- derive a structured IntentFrame with subject, desired action, object, constraints, measurable outcome and scope;
+- compute exact and normalised hashes;
+- retrieve lexical candidates with FTS/BM25, entity/symbol matches, graph links and optional semantic vectors;
+- score candidate relations using pinned, versioned thresholds;
+- classify EXACT_DUPLICATE, NORMALISED_DUPLICATE, NEAR_DUPLICATE, RELATED_EXTENSION, CONFLICT, SUPERSEDES, REOPENED or UNRELATED;
+- compute a novelty delta: new requirements, constraints, scope, evidence or success criteria absent from the older item;
+- preserve old and new source occurrences, temporal versions, supersession links and previous decisions.
+
+Never overwrite or delete the older idea because a newer paraphrase looks similar. An uncertain semantic match is a review candidate; an exact duplicate may link automatically while preserving each source occurrence. Cross-language Russian/English paraphrases require multilingual retrieval and evaluator-labelled pairs. W2-26 owns the full contract and benchmark.
+
+## 12. When research agents should run the intelligence acquisition motto
+
+Invoke source discovery selectively:
+- when a new Aim or startup wedge is proposed;
+- before a non-trivial custom function, dependency or fork;
+- before an architecture, provider, storage, inference, networking or protocol decision;
+- when a PR changes a critical function or introduces an upstream dependency;
+- after failed tasks, regressions, rate limits, security incidents or unexplained resource spikes;
+- on version/security advisory changes to pinned tools;
+- weekly for a bounded frontier/benchmark digest and monthly for a deeper architecture review;
+- before financing, tax, marketing or market-entry decisions.
+
+Every SOTA sweep returns sources, retrieval date, pinned version/commit, license/security state, matched benchmark, uncertainty and a coverage classification. Research does not imply dependency adoption. Use fixed network/interconnect fixtures to compare goodput, p95/p99 latency, jitter/loss, data locality, protocol overhead, queue delay, storage IOPS and cost per accepted task. Do not search or invoke an LLM for routine deterministic state transitions.
