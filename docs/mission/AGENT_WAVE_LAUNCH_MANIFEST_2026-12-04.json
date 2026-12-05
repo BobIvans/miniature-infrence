@@ -399,7 +399,8 @@
             "If access to the repository, package, docs or executable is unavailable, mark the candidate UNVERIFIED/BLOCKED and do not invent its behavior or claim it was tested.",
             "Produce ToolCandidateReceipts with source URL, exact version/hash, license, SBOM, security review, tested features, matched benchmark, costs, unresolved gaps and a reversible adoption recommendation.",
             "Do not turn every discovered tool into a dependency. Keep Miniature's Mission DAG, EventStore, Library, permissions, budget, scheduler and integration writer canonical.",
-            "Run no-spend metadata discovery first. Actual installation, deployment, external access, paid provider use or license-triggering activity requires an approved sandbox and resource policy."
+            "Run no-spend metadata discovery first. Actual installation, deployment, external access, paid provider use or license-triggering activity requires an approved sandbox and resource policy.",
+            "Maintain a per-source acquisition policy matrix that distinguishes APIs, public repository contents, official exports, user-selected transfers and prohibited automated extraction. For ChatGPT, the current Terms prohibit automated/programmatic extraction of service data or Output; require official export, explicit user-supplied transfer or official Apps SDK context handoff."
           ],
           "required_artifacts": [
             "tool_discovery_protocol",
@@ -5261,7 +5262,8 @@
             "Use the existing ranking/priority projection to choose what to implement; preserve the long-tail candidate pool and expose uncovered-source counts.",
             "Support user-supplied official exports from ChatGPT and, where providers expose them, Gemini, DeepSeek, Grok, Claude, Notion and other selected workspaces; support GitHub history, local notes and user-selected recordings as separately typed sources.",
             "Do not scrape signed-in AI chat tabs or assume access from a provider login. Every source enters through an official export, supported connector, user-selected share or explicit upload with source hash and owner grant.",
-            "Report expected versus received conversations/files, source date coverage, parse failures, duplicate and conflict rates, and unexported/unavailable gaps. Never label an unprovided chat as reviewed."
+            "Report expected versus received conversations/files, source date coverage, parse failures, duplicate and conflict rates, and unexported/unavailable gaps. Never label an unprovided chat as reviewed.",
+            "Apply source-platform extraction rules before any automated acquisition: current OpenAI Terms of Use prohibit automatically or programmatically extracting data or Output from ChatGPT Services. For ChatGPT, use an official user-requested export, explicit user-supplied selected content, or official Apps SDK/App context transfer; never scrape the ChatGPT DOM, automate account history extraction or reuse browser cookies. A user's ChatGPT login or acceptance of Miniature Terms does not override this rule."
           ],
           "required_artifacts": [
             "historical_intent_coverage_report",
