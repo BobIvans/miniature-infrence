@@ -112,6 +112,92 @@ Prices and allowances are a dated snapshot, not a promise. Supabase Free project
 11. **Retention/withdrawal:** delete or tombstone by source ID and propagate to derivatives, indexes and eligible datasets; retain only records legally required and disclose limits.
 12. **No automatic full-history claim:** every importer returns source coverage, expected counts, missing attachments, unsupported formats and extraction failures.
 
+
+## 5.1 Low-friction, user-triggered capture surfaces
+
+The capture interaction must feel like a small save gesture, not a surveillance layer. Use the least powerful supported permission for the chosen source. The UI may be compact and visually quiet, but collection must never be invisible: show the active source, purpose and destination, and make pause/revoke immediately reachable.
+
+### Desktop browser
+
+Provide three equivalent explicit triggers:
+
+1. A toolbar action: “Save to Miniature”.
+2. A page-selection context-menu action and configurable keyboard shortcut.
+3. An optional small selection chip, shown only after the user selects text on a site they explicitly enabled. Anchor it beside the selection or to a non-obstructive page edge; hide it when there is no selection, when focus is in a password/payment/security field, or when the site is not enabled. It must not follow the cursor, cover editable controls, intercept typing or continuously inspect pointer movement.
+
+Prefer the browser active-tab permission for one-shot capture after the user invokes the action. If the user chooses persistent capture for a specific site, request optional host permission for that exact origin and show the grant in the source-control panel. Do not request all-sites access by default. Cross-origin frames, protected browser pages and unsupported DOM surfaces must return an explicit unsupported/partial receipt rather than silently expanding permissions.
+
+A selection capture stores only the selected text and the minimum page context chosen by policy: canonical URL, title, origin, capture timestamp, selection locator/offsets when available, source adapter version and grant ID. Capturing the whole page is a separate action and separate scope. No keystroke stream, unsent draft, form contents, password, cookie, clipboard history or unrelated page content is collected.
+
+For a third-party AI site, do not infer that a prompt was submitted by watching every key event. A site-specific adapter may capture a submitted prompt only where the platform exposes an approved integration or explicitly supported transfer mechanism and the user has enabled that source/purpose. Otherwise use the visible Save action, selected-content share, official connector or official export. Adapter breakage must disable that capture route and report the gap; it must not fall back to DOM scraping, cookie access or hidden input monitoring.
+
+### Miniature Prompt Manager
+
+The first-party Prompt Manager is the reliable cross-provider capture surface. Text composed inside Miniature can be saved on submit as a user-authored prompt occurrence, with draft autosave only when the user explicitly enables it. A prompt sent to an external provider creates separate linked events: the user-authored prompt, the provider-route receipt and any returned response that the provider integration is authorised to return. Do not make a provider response appear as if it were user-authored.
+
+### Clipboard and desktop
+
+Do not install a global clipboard watcher. Offer “Save clipboard now” as a one-shot user action where the OS/browser grants access, or let the user paste directly into the Prompt Manager. Do not retain clipboard history or capture every copy operation. Browser page access, desktop UI Automation, keyboard/pointer injection, filesystem access and media capture remain separate capabilities.
+
+### Phone and tablet
+
+Do not make the mobile path depend on a desktop Chrome extension: standard Chrome mobile does not provide the desktop extension installation model. Use a responsive Miniature web/PWA surface first, with native share targets as the next route: Android Sharesheet / ACTION_SEND for user-selected text, URLs and files, and the iOS share sheet / UIActivityViewController or a Share Extension where a native companion is justified. The OS share action itself is the user's capture gesture. An official chat export or user-selected share is the route for app conversations; no global mobile keystroke or clipboard monitor is permitted.
+
+### ChatGPT-specific boundary
+
+As checked on 2026-12-05, the OpenAI Terms of Use effective 2026-01-01 prohibit automatically or programmatically extracting data or Output from OpenAI Services. Therefore do not scrape the ChatGPT DOM, watch its input field, automate account-history extraction, read ChatGPT cookies or proxy the consumer session. Supported routes are a user-requested official ChatGPT data export, text/content the user explicitly selects and shares or supplies, or an official supported app/context-transfer integration. The official export instructions are documented at https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data. Re-check the current terms and product documentation at implementation time; this statement is a dated integration constraint, not a claim that every future integration route is prohibited.
+
+### Capture receipt
+
+Each accepted gesture emits an immutable source occurrence before any novelty model runs. The receipt binds tenant/user, device, source origin/type, purpose, trigger mode, grant/policy version, source locator, timestamp and timestamp precision, original language/format, byte length, SHA-256, adapter version, extraction status, and retention/deletion lineage. The source payload remains private and ACL-protected. Public Git may contain only sanitized schemas, implementation notes and non-sensitive receipts.
+
+## 5.2 Novelty filtering as a non-destructive delta compiler
+
+Never decide whether to save the original by first asking an LLM whether the text is novel. The order is:
+
+1. Validate source, purpose, rights, target scope and active grant.
+2. Persist the original selected/submitted/shared occurrence or official import artifact, with its receipt and hash.
+3. Deterministically segment it into source-linked message, sentence, paragraph, code-symbol or media-time spans.
+4. Extract bounded candidate atoms: aim, request, idea, requirement, constraint, target, metric, question, evidence, decision, blocker and candidate function.
+5. Resolve exact IDs/hashes and deterministic lexical/entity/function matches before optional multilingual semantic retrieval.
+6. Compare structured fields, not just embedding cosine: subject, action, object, constraints, desired outcome, scope, time horizon and evidence requirements.
+7. Emit an immutable delta/relation record, then update the existing idea/function/task projections.
+
+Use the existing W2-26 intent-identity and temporal-evolution contract. Its relation vocabulary distinguishes exact/normalised/near duplicates, related extensions, conflicts, supersession, reopened ideas and unrelated material. A new constraint, target, metric, success criterion, evidence source or changed assumption is a material delta even when most of the sentence repeats an earlier idea.
+
+Every source occurrence survives, including exact repeats. A duplicate can increment an occurrence/frequency projection and link to a canonical idea; it cannot erase the original message or its source locator. A changed idea creates a new version/edge. Conflicts remain visible until reviewed. Ambiguous semantic matches are review candidates, never automatic destructive merges.
+
+The working-context optimiser may omit repeated wording and carry only the new delta plus exact source references. It must still be possible to rehydrate every authorised original. Keep word/character offsets or source spans for traceability; do not create a permanent database row for every repeated word. The raw source is the lossless archive; token/phrase indexes are rebuildable projections.
+
+The novelty score is a ranking signal, not a data-retention gate. Keep its dimensions separate:
+- semantic delta: genuinely new idea or relation;
+- constraint delta: changed scope, target, numbers, negation, assumptions or restrictions;
+- evidence delta: new source, experiment, failure, citation or implementation proof;
+- temporal delta: revival, supersession, changed validity or new iteration;
+- implementation delta: newly found function, code path, test, task or dependency;
+- actionability/impact: whether the change should alter the task DAG or current decision.
+
+Repeated statements may increase salience or priority, but must not be counted as new ideas. A one-number or negation change must not be normalised away. "Similar words" is not proof of "same requirement".
+
+## 5.3 Acceptance tests and efficiency metrics
+
+The capture and novelty path is not qualified until tests prove all of the following:
+
+- Permission OFF means zero source-content capture; revoked, expired or out-of-scope grants fail closed.
+- The one-shot browser action captures only the selected text and approved metadata; it does not collect keystrokes, unsent drafts, unrelated tabs or clipboard history.
+- The optional selection chip appears only on a user-enabled origin and never covers or intercepts an editable control; the toolbar/context-menu/shortcut path remains available if an overlay is unsupported.
+- Mobile share ingestion records exactly the shared item and the originating OS/share action, not unrelated app or device activity.
+- Every accepted source occurrence is persisted before semantic classification; process restart/retry is idempotent and does not lose or duplicate message occurrences.
+- Repeating an identical message preserves each occurrence while linking the same canonical idea.
+- Russian/English paraphrases can link as aliases without erasing their original wording; new constraints, changed numbers, negations, targets or success criteria produce explicit evolution/conflict deltas.
+- Two different functions, decisions or requirements with similar names/embeddings are not merged without evidence.
+- Every extracted atom and delta points to exact source/message/span IDs and hashes.
+- Missing archives, inaccessible chats, unsupported frames, parsing failures and revoked sources remain visible in coverage receipts; none can be represented as COMPLETE.
+- No new library, graph, task ledger, scheduler or permission authority is introduced: reuse W1-15, W2-02, W2-10, W2-12, W2-26 and W7-05.
+
+Benchmark against a human-adjudicated Russian/English corpus and a held-out chronological slice. Report capture completeness, source-span traceability, novel-delta recall, false-merge and false-split rates, contradiction detection, retrieval recall, context tokens, p50/p95 latency, cost per correctly reconciled idea, cost per accepted task and downstream rework. Compare full-history prompting, exact/FTS, hybrid retrieval and delta-only context on identical examples. Do not claim token or accuracy improvements until measured on this corpus. The hard invariants are zero destructive source loss, zero capture outside the grant, and no COMPLETE claim under incomplete source coverage.
+
+
 ## 6. Observation without prompt-token waste
 
 The worker host records typed events such as agent/run/task start and finish; model/provider route, latency and token/cost receipt; tool request, exact approved action, exit status and bounded output hash; file read/write path metadata, patch hash and test receipt; browser navigation/click where explicitly authorised; checkpoint, pause, budget extension, human approval and STOP; artifact/evaluation/decision references.
