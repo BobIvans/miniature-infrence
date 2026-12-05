@@ -537,3 +537,7 @@ Potential monetisation includes clearly labelled sponsor-supported free workspac
 ## 36. Future deployment and funding tasks
 
 W3-18 owns safe preview/staging/production deployment with branch pins, secret broker, environment protection, human approval, canary, health checks, rollback and independent receipts. W7-12 owns non-dilutive grants, free compute, equity/quasi-equity, tax, country, talent and startup collaboration research. W7-13 owns ads and product marketing evidence. W7-14 owns Telegram and BYOS/storage economics. W7-15 owns the 1,000-registered-user cohort and valuation sensitivity.
+
+
+## 37. ChatGPT Work event-triggered PR review option
+Evaluate OpenAI's current event-triggered ChatGPT Work tasks for GitHub PR opened/ready/closed events and supported review/comment/commit activity. This may provide a product-native trigger for ChatGPT to inspect new swarm PRs, subject to plan, region and account availability. The GitHub app remains read-only; a separate authorised Miniature App/GitHub App route is required for reaction posting, task mutations or STOP commands. This is an optional additional input, not a replacement for Miniature's canonical GitHub webhook PR Inbox.
