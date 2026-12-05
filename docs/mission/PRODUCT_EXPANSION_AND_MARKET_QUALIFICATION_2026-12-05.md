@@ -207,3 +207,151 @@ Treat connection quality as a measurable resource profile, not a single speed-te
 Compare the effective service against GPU clouds, VPS, object storage, CDN and network providers using current public tariffs and controlled measurements. Do not equate bandwidth measurement with permission to route arbitrary third-party traffic through a residential IP.
 
 The mobile roadmap must evaluate responsive web/PWA, Trusted Web Activity and a native Android app. A phone can be a user-facing Tab client and may optionally contribute selected device resources, but Android background limits, battery and thermal constraints, user-activity priority and Google Play requirements must be qualified first. The core browser Tab must work without the mobile app or a resource contribution offer.
+
+
+## 14. Ten concrete routes for ChatGPT Free, GitHub and Miniature
+
+The requirement is a browser-first Miniature product where users connect GitHub, edit in Monaco, direct Miniature's remote agent swarm and use ChatGPT Free as an external reasoning/supervision surface. The product must not require local Codex CLI. The routes below are separate patterns with different capabilities; they are not ten interchangeable ways to obtain a hidden Free API.
+
+| # | Route | What the user can do | Free-plan status / boundary | Product decision |
+|---:|---|---|---|---|
+| 1 | **Published Miniature ChatGPT App (Apps SDK + remote MCP)** | Open Miniature inside ChatGPT, authenticate to their own Miniature tenant, inspect mission/task/evidence and invoke explicitly scoped propose/pause/stop/review tools. Miniature workers continue executing remotely. | Best direct ChatGPT-to-Miniature route, but Free availability depends on app review, plan, region, account surface and current rollout. Must pass a real Free + Latvia/EEA acceptance test. | Primary official integration target; do not claim availability before the test receipt. |
+| 2 | **Miniature GitHub App / OAuth** | User connects GitHub directly to Miniature; Miniature provisions the selected repository in the Monaco Workbench and its workers use scoped repo access to prepare branches/patches/PRs. | Independent of ChatGPT's GitHub connection and not a way to consume ChatGPT inference. | Required for the first browser IDE journey. Keep read, branch-write and PR-write scopes separate. |
+| 3 | **ChatGPT GitHub app/connector** | User separately connects GitHub inside ChatGPT so ChatGPT can retrieve and reason about authorised repository files. | Documented connector is read/search-only; it does not push code, create commits or update PRs. Availability varies by plan and ChatGPT surface. | Useful additional context path, never the write path. |
+| 4 | **Pinned ReviewBundle / SupervisorBundle handoff** | Miniature exports a bounded packet with Aim, exact repo/commit, files, evidence, open questions and acceptance tests; user asks ChatGPT Free to review/plan; user imports the structured reply. | The dependable Free fallback. It is user-mediated, not live API access and not full-chat import. | Ship as a first-class experience, not a temporary workaround. |
+| 5 | **GitHub Issue / PR command round-trip** | User places an approved Miniature task or review receipt in an issue/PR comment; a signed Miniature GitHub App webhook maps it to the canonical Mission API and returns status/artifact links. ChatGPT may draft the comment, but the user decides to post it. | Works without ChatGPT plan sharing. A ChatGPT GitHub connector alone remains read-only. | Async bridge and audit trail; never treat an unsigned comment as authority. |
+| 6 | **Official ChatGPT data export → Source Library** | User requests their personal ChatGPT export, then imports the ZIP/JSON through Miniature's historical-intent pipeline. | Available to signed-in personal Free accounts as well as other listed individual plans; export can take time and only includes data present in that account export. | Use to recover prior ideas/functions that were not yet recorded in this repository. |
+| 7 | **User-triggered browser companion / selected-tab share** | User explicitly clicks “Share selected context” or “Record this Tab”; the companion sends only the chosen page snippet, capture or video artifact into the user's Library/ReviewBundle. | Does not read the user's private ChatGPT session or turn the ChatGPT page into an API. Requires explicit permission and visible UI. | Optional companion; use Chrome `activeTab` / `tabCapture` only after a user gesture and request narrow optional permissions. |
+| 8 | **Sign in with ChatGPT identity only** | User can use ChatGPT as an identity provider for account registration/login where the integration is enabled. | Sign-in shares only the approved identity claims. It does not expose ChatGPT chats, memories, files or model inference by itself. | Optional authentication choice; do not sell it as AI capacity. |
+| 9 | **Sign in with ChatGPT + plan usage** | In supported apps, an eligible user may separately authorise eligible AI requests to consume their own ChatGPT Work/Codex plan allowance. | Current Help Center lists Go, Plus, Pro and Business for commercial app plan use; Free is not listed. Open-source clients have a documented OAuth path for eligible accounts, while hosted commercial products require the relevant OpenAI eligibility/approval. It is quota-controlled, not unlimited. | Keep as a later optional provider adapter. Never claim Free users can fund Miniature inference through this route. |
+| 10 | **Miniature inference router: BYO provider / free official quota / open weights** | The Miniature website's own AI chat and agents use an explicitly configured provider key, the user's own eligible provider account, or self-hosted/open-weight inference. ChatGPT Free remains the separate external supervisor. | Can keep the website functional without borrowing ChatGPT Free. Each provider has its own terms, rate limits, privacy and cost. | Required architecture for in-site generation; provider-neutral and metered, with local/open models as an optional route. |
+
+### Recommended user journey (no CLI)
+
+1. User signs into Miniature and installs its GitHub App on one selected repository with least-privilege permissions.
+2. Miniature creates the remote workspace and opens the repository in **Monaco**; the user edits, searches, views diffs and runs permitted workspace commands in the browser.
+3. User states an Aim. Miniature compiles evidence-linked TaskSpecs and dispatches remote workers into isolated workspaces. Mission/EventStore, leases, approvals, evaluator and M1-000 remain authoritative.
+4. User opens ChatGPT Free separately. When the published Miniature app is available on that account/region, they connect it to their Miniature tenant and ask it to inspect or guide the swarm. Otherwise they use the pinned ReviewBundle flow.
+5. The Miniature App submits only explicit, bounded tool arguments. The swarm works in Miniature; ChatGPT is a supervisor/reasoning surface, not the execution host.
+6. The user reviews an exact patch/evaluation receipt. Miniature uses its own GitHub grant to apply the approved change.
+
+There are three separate grants: (a) the user's GitHub-to-Miniature grant, (b) the user's GitHub-to-ChatGPT read grant, and (c) the user's ChatGPT-App-to-Miniature OAuth grant. One does not imply another. The web IDE does not need the ChatGPT GitHub connector to open a repository. A ChatGPT App does not automatically inherit the user's GitHub grant.
+
+**Hard distinction:** a published Apps SDK app is ChatGPT calling Miniature tools from inside ChatGPT. It is not Miniature embedding the ChatGPT Free model in its own website. Sign-in with ChatGPT plan usage is a different documented integration and, under the current plan eligibility matrix, is not a Free-plan inference backend. Do not copy browser cookies, scrape ChatGPT tabs, replay hidden web requests or claim an unofficial consumer-chat endpoint.
+
+Primary OpenAI documentation reviewed 2026-12-05:
+- Apps submission and directory: https://openai.com/index/developers-can-now-submit-apps-to-chatgpt/
+- Apps/MCP quickstart: https://developers.openai.com/plugins/build/app-quickstart
+- ChatGPT app availability varies: https://help.openai.com/en/articles/20001497-troubleshooting-plugins-and-apps-in-chatgpt
+- ChatGPT GitHub connector (read-only): https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt
+- Sign in with ChatGPT plan eligibility: https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites
+- Sign in with ChatGPT developer quickstart: https://developers.openai.com/siwc/quickstart
+- OpenAI Free data export: https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data
+
+## 15. Telegram search capability is not a blanket right to build an AI corpus
+
+The MTProto method `messages.searchGlobal` has a real, useful search surface: query text, filters such as broadcasts/groups/users, date bounds and offset/pagination fields. It searches content visible to the currently authorised Telegram account; it is not an operator-level API for searching unrelated users' private accounts. The method is a search interface, not a guaranteed complete archive export or a 100,000-user bulk-ingestion contract.
+
+A critical rights restriction must be included in the architecture before any Telegram experiment:
+- Telegram API Terms prohibit using Telegram data for training, fine-tuning, benchmarking or other development/enhancement/deployment of AI/ML systems.
+- Telegram's Content Licensing Terms prohibit scraping, indexing, harvesting, aggregation or using Telegram data for AI/ML, with a narrow exception requiring every relevant user to provide explicit, informed, affirmative and continuing consent for the specific content and chat/context. Consent in one context is not transferable to other chats or the wider platform.
+- Telegram Bot Platform terms prohibit collection aimed at creating large datasets, ML models or AI products; content users voluntarily submit directly to a bot may be handled only with clear disclosure and individual, explicit, active and revocable consent.
+
+Therefore the earlier idea of treating an authenticated Chromium session as permission to gather all accessible Telegram content into a shared Miniature training/benchmark corpus is **not accepted**. Authentication proves account access, not platform licensing or every participant's rights. Do not extract/replay browser cookies, upload session files or build a shared index of private conversations.
+
+W7-04 must first produce a rights/capability decision matrix. Any approved initial test must use synthetic fixtures, properly licensed data or user-selected content whose permitted purpose has been verified. Personal search/archive storage, platform operation, research indexing and AI/ML use are separate purposes and need separate eligibility decisions. Until then:
+- `messages.searchGlobal` may be studied against synthetic/public test fixtures to understand filters, cursors and latency;
+- do not ingest private Telegram messages into Golden Data, model training, function discovery or cross-tenant retrieval;
+- a user's own export or selected message share may be retained only after a documented rights/terms review and a narrowly scoped consent flow;
+- all participants' content rights, retention/deletion, access restrictions and revocation must be considered, not just the exporting account's login.
+
+For permitted non-Telegram sources, the 100K-tenant retrieval architecture remains: stable source/tenant IDs, append-only occurrence records, per-tenant keys/ACLs, idempotent batches, resumable cursors, queues partitioned by tenant/source, metadata+FTS/BM25 before optional vectors, and ACL filtering before ranking. Benchmark at 1K/10K/100K using synthetic or properly licensed fixtures; publish freshness, ingest/index throughput, storage/egress and P50/P95/P99 latency. This scale test does not grant permission to ingest Telegram content.
+
+Primary Telegram terms:
+- MTProto search: https://core.telegram.org/method/messages.searchGlobal
+- API Terms: https://core.telegram.org/api/terms
+- Content Licensing Terms: https://telegram.org/tos/content-licensing
+- Bot Developer Terms: https://telegram.org/tos/bot-developers
+
+## 16. Platform agreement: one Tab to iterate intelligence
+
+**User-facing agreement copy (draft):**
+
+> Miniature is one Tab for turning Aims into tested outcomes. Connect only accounts, repositories, files, media and devices that you own or are authorised to use. You choose which sources are included, what each source is used for, how long it is retained, whether it may be sent to a named provider, and whether your device contributes resources. A broad “Import my selected library” grant can cover the source categories and accounts you select without asking you to approve every file separately. That grant is for the stated personal workspace/search purpose; it does not transfer ownership, override source-platform terms, authorise use of other people's data, or silently include model training, public sharing or third-party disclosure. Recording and device contribution are off until you explicitly enable them and remain visible, pausable and revocable. You can inspect source provenance, export your library and request deletion under the published retention policy.
+
+The product's organising language remains identity-neutral: **Aim → Observation → Experiment → Evidence → Outcome → Verified Function**. Do not present the product as a contest or hierarchy between a human and an AI. The internal accountability model remains explicit: authenticated principal, tenant, actor role, capability grant, source provenance, consent receipt, action authority and immutable event/evaluation receipt.
+
+A single broad opt-in over *selected sources* can prevent repetitive file-level prompts. It cannot waive third-party rights, change Telegram/OpenAI/GitHub terms, erase other participants' data rights or grant blanket model-training permission. Keep the following purposes separately selectable: personal retrieval; team sharing; external provider processing; public publication; model training/evaluation; resource contribution; media capture. Default optional purposes off.
+
+## 17. Selected-tab recording and function discovery
+
+Chrome provides a technically suitable user-triggered path: `activeTab` grants temporary access after the user invokes the extension, and `tabCapture` can provide the selected tab's media stream after an explicit user gesture. The `tabCapture` permission is separately declared and has a browser permission warning. This is not permission for silent all-tab recording.
+
+The browser companion should:
+- display a clear capture indicator and selected tab/window name;
+- request tab video, tab audio, microphone, system audio and camera as separate grants;
+- expose click and voice controls for start/pause/resume/stop only after consent;
+- preserve immutable original video/audio with hashes and timestamp metadata;
+- create versioned transcripts, keyframes, UI/action timelines and searchable derivatives;
+- let the user attach an Aim and expected result, then let agents propose reusable functions, tests, tutorials and a PatchBundle linked to exact timecodes;
+- measure dropped frames, A/V sync, recording overhead, indexing time, retrieval P50/P95 and storage cost;
+- retain source ACLs and delete/retention policy across original and derived artifacts.
+
+Primary Chrome references:
+- https://developer.chrome.com/docs/extensions/reference/permissions-list
+- https://developer.chrome.com/docs/extensions/reference/api/tabCapture
+- https://developer.chrome.com/docs/extensions/reference/api/desktopCapture
+
+## 18. Resource marketplace: payout arithmetic and network competitiveness
+
+The $3/day and $99/month targets are payout hypotheses, not a promise or a universal rate for every PC/phone. $3/day is about $90 per 30-day month. At 1,000 / 10,000 / 100,000 earning devices, this creates $90K / $900K / $9M monthly payout liability. At $99/month, it creates $99K / $990K / $9.9M per month.
+
+Do not mix payout split and gross margin:
+- At a 15% marketplace take rate, contributors receive 85% of buyer billings. Funding a $90/month contributor payout requires about $105.88/month in buyer billings per active device; Miniature retains about $15.88 before its own payment, coordination, support, fraud, infrastructure and tax costs. At $99 payout, billings are about $116.47 and the retained 15% is about $17.47.
+- At a 30% gross contribution margin (70% of billings paid to contributors), buyer billings need to be about $128.57 for a $90 payout and $141.43 for a $99 payout. This is a different commercial split, not the same as a 15% take rate.
+- At 1,000 devices these examples scale to approximately $106K–$141K monthly customer billings, depending on the split; at 100,000 devices, approximately $10.6M–$14.1M/month. This is before any additional cost not already counted in the margin definition.
+
+A fixed payout without committed buyer demand or a separately funded rewards budget is unsustainable. The contributor ledger must pay for verified accepted work or an explicitly funded reward campaign, not mere installation or idle uptime. Report actual demand, eligible hardware, job fill rate, utilisation, accepted quality, electricity/power, depreciation, owner priority, egress, storage, reliability, fraud and net payout. Phones should be treated as a distinct mobile class with foreground/background, battery, thermal and app-store constraints, not as cheap GPU servers.
+
+Do not position Miniature as a replacement ISP or promise the fastest residential internet. A competitive resource network would sell selected **edge compute, browser/codec sessions, locality, cache or authorised customer-owned QA**, where proximity and task fit matter. Qualify each node by sustained/burst upload and download, RTT, jitter, packet loss, uptime, route stability, region, caps and cost per delivered GB. Raw bandwidth does not confer permission to resell the user's residential IP. Keep arbitrary residential proxy/egress disabled; require verified customer-owned destinations and explicit opt-in for any QA route.
+
+Salad's published support guidance illustrates why rewards cannot be fixed in advance: rates vary by GPU, customer workload priority, demand, uptime and region, and container/bandwidth jobs may have idle gaps. Reference: https://support.salad.com/faq/jobs/how-much-can-i-earn-with-salad/
+
+## 19. Investor growth targets: 12, 24 and 36 months
+
+The following is a planning model to set milestones and discuss investor ambition. It is **ILLUSTRATIVE_NOT_FORECAST**: no customer count, contract, revenue, marketplace volume, margin or valuation in these rows is asserted to exist today. ARR is annualised run-rate at the milestone, not cumulative revenue. Compute marketplace revenue is only Miniature's fee, not total marketplace GMV.
+
+| Scenario / milestone | Paid seats × ARPU/month | Annual enterprise revenue | Marketplace GMV/month × fee | Annual platform revenue (ARR) | Gross margin / gross profit | Annual OpEx | EBITDA | Indicative EV / revenue | EV range |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Conservative / 12m | 500 × $15 | $30K | $10K × 12% | $134K | 50% / $67K | $600K | -$533K | 2–3× | $0.27–0.40M |
+| Conservative / 24m | 2K × $18 | $135K | $75K × 12% | $675K | 55% / $371K | $1.1M | -$729K | 2–4× | $1.35–2.70M |
+| Conservative / 36m | 5K × $20 | $360K | $200K × 12% | $1.85M | 60% / $1.11M | $1.5M | -$391K | 2–4× | $3.70–7.39M |
+| Base / 12m | 1.5K × $18 | $135K | $50K × 15% | $549K | 58% / $318K | $900K | -$582K | 3–5× | $1.65–2.75M |
+| Base / 24m | 8K × $20 | $600K | $250K × 15% | $2.97M | 65% / $1.93M | $2.4M | -$470K | 3–6× | $8.91–17.82M |
+| Base / 36m | 25K × $22 | $2.70M | $1M × 15% | $11.10M | 68% / $7.55M | $5M | $2.55M | 4–7× | $44.4–77.7M |
+| Upside / 12m | 5K × $20 | $360K | $150K × 18% | $1.88M | 62% / $1.17M | $1.5M | -$332K | 4–7× | $7.54–13.19M |
+| Upside / 24m | 30K × $24 | $3.60M | $1M × 18% | $14.40M | 72% / $10.37M | $7M | $3.37M | 5–8× | $72–115.2M |
+| Upside / 36m | 100K × $25 | $12M | $4M × 18% | $50.64M | 75% / $37.98M | $25M | $12.98M | 5–8× | $253.2–405.1M |
+
+Formulas: paid seats × ARPU × 12 + enterprise annual revenue + marketplace GMV/month × take rate × 12 = platform ARR; gross profit = ARR × gross margin; EBITDA = gross profit − OpEx. Rounded figures may differ slightly. The scenario EV multiple is a transparent sensitivity assumption, not a promised market multiple. The upside is an ambitious network-scale target and should not be used as the base operating budget.
+
+Before investor use, W7-08 must add editable assumptions for free-to-paid conversion, MAU, retention/churn, CAC/payback, support load, GPU/inference/storage/egress COGS, provider payout ratio, utilisation, working capital, taxes and financing. Show cash burn/runway, dilution and an EV-to-equity bridge (cash, debt and working capital). Use dated, source-linked public SaaS/marketplace valuation references and explain why a pre-revenue venture valuation is not a simple revenue multiple. A $1B debt facility is not inferred from a high upside EV row: debt capacity requires underwriting, collateral, cash flow, covenants and an actual lender.
+
+## 20. Future-work coverage and priority selection
+
+The following existing tasks now collectively cover the user's requested idea families; future chats must add newly recovered requirements to the same candidate graph, not create a second backlog:
+
+- **ChatGPT / GitHub / browser coding:** W3-02, W3-11, W3-12, W3-13, W7-01.
+- **Monaco one-Tab, identity-neutral Intelligence Iteration Surface and agreement copy:** W7-01, W7-02.
+- **Selected tab/video/voice → transcript/evidence → reusable function:** W5-01..W5-03, W7-03.
+- **Telegram and high-volume source indexing:** W5-05, W7-04, subject to the restrictive Telegram rights gate in Section 15.
+- **Recover missing historical ideas/functions from exports and prior projects:** W7-05.
+- **Voluntary PC/phone compute, RAM, storage, bandwidth and payout economics:** W6-08, W7-06, W7-09.
+- **SaaS product discovery, freemium security and marketing experiments:** W7-07.
+- **12/24/36-month profits, valuation, financing and investor assumptions:** W6-22, W7-08.
+- **Defensive destructive security exercises inside disposable clones:** W6-23.
+- **Durable execution, agent interoperability, observability/data lineage and distributed resource placement:** W0-09.
+
+The permanent completeness loop is: official/user-supplied exports and connected source receipts → preserve immutable original and provenance → extract ideas/functions/decisions → match against mission tasks, repo symbols, tests and runtime evidence → classify COVERED / PARTIAL / MISSING / DUPLICATE / CONFLICTED / SUPERSEDED / UNVERIFIABLE → create typed NextActionCandidates and ContextRevisionProposals → rank by expected impact, evidence, dependency, cost, risk and reversibility → let the existing scheduler select the next executable slice. W7-05 must not pretend to inspect chats, accounts or exports it has not received.
+
+Suggested first-product priority remains: (1) real GitHub-to-Monaco-to-agent patch journey, (2) Free ChatGPT App availability test plus manual ReviewBundle fallback, (3) function-level evidence/evaluation and one working worker, (4) selected-tab capture, (5) isolated security lab, (6) historical export completeness, (7) rights-qualified data ingestion, (8) measured contributor-market economics, then (9) broader SaaS marketing and investor scenarios. W0-09 is a comparative research gate, not permission to install every SOTA framework. Monaco remains the default editor; Cloudroom Core remains an optional harness/session adapter, not the IDE.
