@@ -642,3 +642,16 @@ No automatic access to all private conversations, every Telegram source, arbitra
 - OpenRouter routing controls: https://learn.openrouter.ai/courses/control-routing/provider-selection
 
 These sources establish external reference points only. They are not partnerships, endorsement, performance results for Miniature or evidence that the planned gateway/inference services have been implemented.
+
+
+### 10.10 Legacy archive reconciliation — useful seed, not runtime evidence
+
+The founder's historical OCC / Laya Context Library archive includes:
+- a dated action/function catalogue snapshot labelled 2026-10-02, with 83 registered action descriptions across context/library, file ingestion, repository intelligence, worktrees, GitHub, model routing, local inference and manual/multi-model handoff;
+- a local context-library shell with Corpus, Automation Scenarios, Prior Goals, Roadmap and Runtime Truth views;
+- explicit selection of source items into a bounded outgoing context pack before export;
+- an explicit distinction between historical content and current authorization.
+
+The same archived HTML labels microphone/voice and execution controls NOT_CONNECTED / disabled. This material is a historical requirements/catalogue seed, not a verified list of 83 functioning runtime handlers. Reconcile each candidate action against current code, schema, permission/effect class, tests, provider/OS support and an observed receipt before labelling it implemented.
+
+The exact Telegram source referred to by the founder as "Day start" has not been independently coverage-audited in this PR. Treat it as a user-selected future import source until the actual authorized export/connector is imported with message IDs, time coverage, hashes and gap accounting. Do not imply that all messages or all earlier chats are already present in the canonical Library.
