@@ -253,8 +253,3 @@ Control of the user's actual personal Windows/Mac desktop is an optional, separa
 This resolves the older local-runtime-first wording in this document: local PC control remains a supported optional integration, but local services, SQLite, native host, local Docker and local model serving are not required dependencies for the hosted Command Center.
 
 The operator UI can open in one tab and use a dark/black default theme with user-configurable colors. Remote shell, browser IDE, GPU and agent control are accessed through authenticated cloud APIs.
-
-## Conversation addendum — 2026-12-08
-
-The additional conversation capture, repository-wide open-PR crosswalk and next token-efficiency PR proposals are recorded in [CHAT_IDEA_REGISTER_AND_PR_RECONCILIATION_2026-12-08.md](CHAT_IDEA_REGISTER_AND_PR_RECONCILIATION_2026-12-08.md).
-This is an additive requirements record; it does not replace the canonical Memory Fabric, capture, provider-routing, PC-agent, music, wearable or governance contracts above. The PR crosswalk is dated 2026-12-08 and must be refreshed before dispatch or merge.
