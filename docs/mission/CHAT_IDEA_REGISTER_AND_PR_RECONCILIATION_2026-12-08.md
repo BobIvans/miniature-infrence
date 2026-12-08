@@ -319,3 +319,156 @@ The next engineering focus is **token efficiency with trustworthy measurement**,
 The highest-value existing token work is the Studious deterministic retrieval chain (#681, #684, #685, #686, #700, #702, #703) and its Miniature capsule integration (#723 → #16). Review and complete those existing owners rather than creating duplicate retrieval or memory infrastructure.
 
 Voice, Telegram, browser context, music, content, wearable input, no-code generation and regulated commerce remain part of the product roadmap, with the scope and gates above.
+
+---
+
+## 9. Product boundary, first vertical slice and disclosure policy — 2026-12-09
+
+### 9.1 What Miniature is
+
+**Product working name:** Universal AI Workspace / Miniature.
+
+Miniature is the company's own browser-based workspace and automation/control plane. It is not a ChatGPT clone, a prompt catalogue, a reseller of free quotas or a claim that every external model is already connected.
+
+The core product promise:
+
+> **One workspace. Your AI apps. One continuous mission.**
+
+The web tab should ultimately combine:
+1. **Workspace / Aims:** user goals, projects, current missions and decisions.
+2. **AI App Library:** catalog of external AI applications, model/provider adapters, tools and their verified capabilities, permissions, availability and cost/credit status.
+3. **Knowledge Library / Universal Memory:** user-selected conversations, files, transcripts, code and project evidence with timestamps, provenance, source hashes and retrieval controls.
+4. **Mission Control:** task DAG, agent/task state, assignments, events, checkpoints, review and evaluation.
+5. **Automation Workspace:** GitHub, browser, IDE and later local-device operations behind explicit, revocable grants.
+6. **Resource Control:** model selection, local/remote GPU, approved cloud/HPC allocations, credit expiry, cost reservations and hard stops.
+
+These are product areas, not six separate products or six simultaneous MVP commitments. The canonical ledger, task graph, memory identity and resource governor must be shared; UI areas are views over shared contracts, not duplicate databases or schedulers.
+
+### 9.2 AI applications are integrations, not company personnel or partners
+
+ChatGPT, Gemini, Claude, Codex, Grok, DeepSeek and other AI systems are **external software/model/tool integrations or user-selected reasoning surfaces**.
+
+They must never be represented as:
+- co-founders, employees, contractors or human team members;
+- advisors, mentors, investors or legal/technical partners;
+- confirmed commercial partners or committed contributors;
+- people who have agreed to participate in the company or accelerator.
+
+Their use in a workflow does not confer any partnership, endorsement, sponsorship, commitment, exclusive access or team status. Only real people who have knowingly agreed to participate may be listed as company/team members, advisers or project participants, with the correct relationship and permission to disclose.
+
+The product can let multiple AI applications collaborate through explicit handoffs:
+- the user selects a source/context bundle or task;
+- Miniature creates a bounded, provenance-preserving handoff;
+- the user or a permitted connector sends that handoff to an AI app/model;
+- the returned answer/artifact is explicitly imported and linked to its source, provider and task;
+- the evaluator checks the result before it changes canonical project state.
+
+A handoff is not an implicit connection to an account, full chat history, hidden model reasoning, private subscription allowance or another provider's credentials. Each integration needs its own supported API/MCP/export route, account consent, scope, cost policy and terms review.
+
+### 9.3 ChatGPT's role and integration boundaries
+
+There are three separate concepts; keep them separate in architecture, UI and investor language:
+
+1. **ChatGPT as a user-operated reasoning surface:** the founder/user can manually move a selected Context Bundle or ReviewBundle between Miniature and ChatGPT. This is a practical early workflow, not an API connection and not a team relationship.
+2. **An official Miniature app inside ChatGPT:** a future Apps SDK/MCP integration candidate, subject to OpenAI's current publication, product, plan and Latvia/EEA eligibility. It could let ChatGPT supervise a Miniature mission through narrowly scoped authenticated tools. It is not implemented or approved today.
+3. **ChatGPT model inference inside Miniature's own website:** a separate provider/API or expressly approved plan-use route. ChatGPT Free browser access must not be treated as an external API, a transferable token pool or an embedded model entitlement.
+
+Do not iframe, scrape or automate private consumer sessions; do not copy cookies/tokens; do not assume the ChatGPT GitHub connector can write to repositories. Miniature's own GitHub App and integration writer must own its separately authorised repository changes. The ChatGPT GitHub connector and Miniature GitHub connection remain distinct actors/scopes.
+
+Use provider-neutral contracts so the product can work with manual handoffs, user-selected exports, local/open-weight models and supported external APIs even if a particular ChatGPT integration is unavailable.
+
+### 9.4 First closed experiment — one complete vertical slice
+
+Start with one founder/operator, one Miniature workspace, one selected repository and one mission. One user is sufficient for technical qualification; this is not market validation or proof of product-market fit.
+
+The first demonstrator must do one real, repeatable job end to end:
+
+1. Create a typed Aim/Goal with success conditions, non-goals and a hard budget.
+2. Select one project/repository and one user-authorised context bundle.
+3. Create a small task plan with explicit ownership and acceptance tests.
+4. Dispatch one real worker in an isolated worktree against a pinned base SHA.
+5. Capture real run/task/heartbeat/checkpoint events and actual tool/token/time costs.
+6. Return a patch/artifact with a hash and reproducible test/evaluation receipt.
+7. Display it in the web tab with source context, status, diff, blockers and next action.
+8. Support pause/stop and restart/recovery without losing mission history.
+9. Keep merge, deployment, external publication, paid spend and other consequential actions behind separate explicit approvals.
+
+The initial UI may use mock fixtures for visual development, but it must label them as simulated. The acceptance demo must distinguish simulated state from a real process/worker receipt. Do not build a broad model marketplace, full multi-provider auto-routing, multi-tenant SaaS or full local-PC automation before this vertical slice is reliable.
+
+### 9.5 Build now, build next, build later
+
+**P0 — foundation and one real vertical slice**
+- Reconcile PR #87/#89/#82 source branches and dependencies against exact current main/base SHAs; no blind cherry-picking or merging of stacked PRs.
+- Fix the existing control-plane gaps from the 2026-12-04 code audit: atomic task claims; repository path/interface reservations; generation-fenced heartbeat/release/submit; atomic event/projection writes; durable hierarchical budget reservations; restart/checkpoint recovery; process-tree STOP; an actual host sandbox boundary.
+- Keep execution sequential/fan-out 1 until the above concurrency/fault tests pass.
+- Connect one real worker and one independent evaluator to the durable mission state.
+- Build the minimal browser tab: workspace/aim, selected context/library view, task/run timeline, agent status, artifact/diff/evaluation view and STOP.
+- Provide a manual, assistant-agnostic Context Bundle handoff first; no hidden consumer-account integration.
+
+**P1 — qualify the core collaboration loop**
+- Two genuinely overlapping workers in separate worktrees only after P0 acceptance.
+- A single integration writer and clean-checkout independent evaluator.
+- One canonical Library/EventStore owner selected after audit; source hash, provenance, access scope and retention are preserved.
+- First read-only Studious RepoIntel context adapter against exact SHA-bound capsules; no duplicate repository graph.
+- GitHub repository installation/selection through Miniature's own least-privilege app and explicit grants.
+- One or two external provider/model adapters selected by cost, capability, terms and measurable quality; keep local/open-weight lane separate.
+- Compare solo vs two-worker runs on matched tasks; promote parallelism only if accepted work per cost/time improves.
+
+**P2 — expand sources and automation selectively**
+- Opt-in imports for ChatGPT/Gemini/Claude/DeepSeek/Grok exports, selected files and transcripts; no assumption of automatic full-account history access.
+- Hybrid exact/FTS/BM25/repo-graph retrieval; optional embeddings/reranking only after same-corpus tests justify their cost.
+- Voice intake and one-shot transcription, then user-selected browser actions and a separately paired Windows Local PC Agent with revocable permissions.
+- Task-specific provider routing and cloud/HPC/GPU placement with true price, quota, regional and licence checks.
+- Official ChatGPT Apps SDK/MCP app research and eligibility test; manual bridge remains available if app distribution is not eligible or approved.
+
+**P3 — only after product/security/economics gates**
+- Multi-tenant SaaS, team collaboration, billing, role-based access and customer BYOC.
+- Broad autonomous browser/PC workflows, long-running opt-in audio/video ingestion and personal Telegram archive connectors.
+- Android/wearables, creator/media workflows, recommendation feeds and broader no-code automation.
+- Multi-GPU AMD/NVIDIA federation, large model-serving infrastructure and large-scale compute marketplace.
+- Studious/Web3 workflows beyond read-only research/evidence integration; retain their separate domain and financial execution controls.
+
+Deferred ideas are not rejected. They are kept in the backlog with owners, dependencies, evidence gates and no promise of an MVP date.
+
+### 9.6 What to show to whom
+
+| Audience | Show / disclose | Keep out unless specifically required |
+|---|---|---|
+| Founder/internal workbench | Full requirement register, architecture, trade-offs, failures, source history, budget envelope, provider status, backlog, permission model and detailed next tasks | Secrets/credentials still never enter docs, prompts or PRs |
+| Public site / early users | The problem, the real working flow, actual integrations, permissions, privacy/retention, current limits and honest roadmap | Unbuilt features, private algorithms, provider account details, unverified performance or credit ceilings |
+| Investors | Product thesis, narrow wedge, live demo, measurable differentiation, market, go-to-market, actual human team, IP strategy, traction/LOIs only if real, roadmap, capital request/use and material risks | Full private backlog, detailed security internals, unfiled patentable implementation recipes, personal data and unawarded provider-credit ceilings as if committed |
+| Grant agencies / technical evaluators | Relevant technical novelty, research question, current baseline, work packages, methods, deliverables, measurable results, budget, co-financing, risks, IP ownership, eligibility and actual applicant/team CVs | Claims that AI tools are human team members, invented partners/users, concealed ineligible costs or duplicate-funded invoices |
+| Engineering PRs | English requirements/contracts, exact status, source/commit references, file ownership, dependencies, acceptance tests, security boundaries, validation receipts and blockers | Marketing claims, unsupported implementation status, private personal history and secrets |
+
+Investor material may describe ChatGPT/Gemini/Codex/etc. as **targeted integrations or compatible tools** when accurate; it must not imply endorsement or a partnership. Show only integrations actually tested as connected, with future connectors clearly labelled planned.
+
+A grant application may require more technical detail than an investor deck. Do not withhold required R&D methodology, budget, team or eligibility facts from a funding evaluator. Public marketing can remain concise without making the grant submission misleading.
+
+### 9.7 Evidence and status language
+
+Use these exact status distinctions in product, investor and funding materials:
+- **Implemented:** code exists on an identified branch/commit and relevant tests/receipt are recorded.
+- **Tested:** named tests passed on an exact commit; state what they do not prove.
+- **Connected:** a real provider/account/device integration was authenticated and a dated receipt exists.
+- **Qualified:** independent acceptance criteria and benchmark conditions are met.
+- **Planned:** approved roadmap item without implementation evidence.
+- **Blocked:** a named requirement, permission, funding, provider, hardware or test is missing.
+
+An open Draft PR, architecture document, mocked worker, provider-credit application or AI-app catalogue entry is not proof of an implemented or connected capability.
+
+### 9.8 Current progress finding and immediate engineering direction
+
+The 2026-12-04 gap audit inspected code on the unmerged PR #87/#89 stack and found that:
+- the autonomous coding loop was deliberately sequential;
+- task leases lacked repository path/interface reservations;
+- lease acquisition and fencing checks had race windows;
+- event append and materialized state updates were separate operations;
+- budgets were process-local rather than durable shared reservations;
+- worktree isolation was not an OS/container sandbox;
+- the browser prototype was local/read-only and not a live hosted Command Center;
+- chunked ingestion and the decision service were still specifications rather than complete runtime services.
+
+The mission-contract CI pass reported for PR #94 validates static mission contracts and selected tests only. It does not prove a deployed hosted product, real multi-worker concurrency, real provider connections, sandbox isolation or restart/STOP qualification.
+
+Accordingly the immediate route is **P0 control-plane correctness → one real end-to-end worker/evaluator loop → minimal browser workspace → two-worker overlap → selective providers and larger memory imports**. Do not add a competing scheduler, second memory store, parallel PR tree or another feature catalogue.
+
