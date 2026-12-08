@@ -472,3 +472,173 @@ The mission-contract CI pass reported for PR #94 validates static mission contra
 
 Accordingly the immediate route is **P0 control-plane correctness → one real end-to-end worker/evaluator loop → minimal browser workspace → two-worker overlap → selective providers and larger memory imports**. Do not add a competing scheduler, second memory store, parallel PR tree or another feature catalogue.
 
+
+
+---
+
+## 10. Investor thesis: Universal AI Workspace + Intelligence / Inference Exchange — 2026-12-09
+
+### 10.1 Competitive ambition
+
+Miniature's ambition is not to be a thin chat interface or a directory of model names. It is to compete across two connected layers of the AI stack:
+
+**Layer A — Universal AI Workspace and orchestration**
+- A persistent workspace that unifies selected AI applications, user-authorized data sources, context, memory, goals, skills, tools and task execution.
+- A source-backed knowledge graph / mind map that connects chats, topics, ideas, decisions, goals (Aims), tasks, functions, artifacts and evidence.
+- A voice-first and text-first interface that turns a user's intent into bounded, inspectable work across supported browser, desktop, repository and cloud applications.
+- A versioned function/skill registry that aggregates permitted API, MCP, CLI, browser and local-PC capabilities into reusable workflows.
+- A durable mission/event layer that preserves progress, evaluates results and asks for human approval before consequential side effects.
+
+**Layer B — AI API aggregation, intelligent inference routing and own serving**
+- Integrate third-party frontier-model APIs first, using their published interfaces and the user's authorized provider accounts/keys, to deliver difficult reasoning, research, coding and multimodal capabilities that a new startup cannot economically reproduce immediately.
+- Build a provider-neutral API and inference gateway: normalized request/response contracts, provider/model capability registry, credentials by tenant or BYOK vault reference, usage metering, quotas, policy filters, retries/fallbacks, data-retention controls and auditable cost attribution.
+- Route to the best qualified execution path using measured task capability, accepted-result rate, effective cost per accepted result, time-to-first-token, throughput, latency, context limits, tool-call reliability, availability, privacy/retention requirements, region and license constraints.
+- Gradually add Miniature-operated inference endpoints and open-weight/local models for workloads where measured cost, latency, privacy, capacity or customization justify owning the serving layer.
+- Keep external API access, provider-hosted open-weight inference, and Miniature-owned inference as separate execution classes with separate billing, permissions and evidence.
+
+The API/gateway ambition is in the same broad category as model aggregation and routing platforms such as OpenRouter. Miniature must not claim to have already built an equivalent infrastructure or imply that an upstream provider is a partner. OpenRouter documents provider routing across effective price, speed/throughput, time-to-first-token, failure/rate-limit behaviour and tool-call quality; Miniature should benchmark against this real competitive baseline rather than describe the category as a trivial proxy.
+
+**Differentiation:** the inference gateway is only one part of the product. Miniature's intended advantage is that routing is informed by the user's source-linked Library, project and task state, evolving Aim graph, available skills/functions, permissions, independent evaluator and the real-world outcome required. A raw model response is not the final product; a verified, recoverable task result is.
+
+### 10.2 Investor-ready description
+
+> Miniature is building a Universal AI Workspace and Intelligence Exchange: one persistent environment that connects a user's AI applications, context, knowledge, tools and automations. We use leading third-party model APIs to solve demanding problems today, while developing a provider-neutral inference gateway and our own serving capabilities to improve the economics of routine and specialized workloads over time.
+>
+> The product turns voice or text into source-backed goals, maps related conversations and topics into an evolving knowledge graph, selects relevant context, dispatches work to the most suitable authorized AI apps or agents, and returns verified outcomes to one continuous workspace. Users can supervise work across supported web apps, repositories and local-PC tools without rebuilding project context for every provider or session.
+>
+> Our differentiation is not simply access to more models. It is the continuous system around them: Universal Library, context lineage, Aim graph, function/skill aggregation, governed automation, inference routing, evaluation and recovery. We measure progress by accepted work per euro and per unit of compute—not by the number of models listed or tokens consumed.
+
+Use terms such as **targeted integrations**, **supported provider APIs**, **planned gateway**, and **own inference roadmap** where accurate. Do not imply API partnerships, co-selling, model-provider endorsement, special quotas or access commitments without written agreements.
+
+### 10.3 The model-performance target is a qualification objective, not a current claim
+
+The product target is **Sonnet 5.5-class capability on a defined Miniature workload suite** covering long-horizon coding, repository understanding, browser/desktop task completion, research synthesis, tool use, memory retrieval and reliable recovery.
+
+Inkling 2 Mini is an important open-weight candidate for this research, not a proven equivalent to Sonnet 5.5:
+- It is a newly released open-weight, multimodal model under Apache 2.0 and supports a 1M-token context window.
+- Published model materials describe a compact looping architecture and strong results within its model class.
+- The model's reported benchmarks use different suites and conditions from Claude Sonnet 5.5. They do not prove capability equivalence.
+- The first qualification must pin the exact checkpoint, runtime, precision/quantization, GPU SKU, VRAM, driver and framework. AMD MI300X compatibility and performance must be independently tested; it must not be inferred from NVIDIA/Apple reference setups or a different Inkling model.
+
+Required evidence:
+1. Pin exact benchmark task set, source commits, prompts/tool settings, timeouts, evaluator and data rights.
+2. Run frontier API baselines and open-weight/local candidates on the same tasks and acceptance criteria.
+3. Record first-pass and final accepted results, regression rate, tool-call success, latency, tokens, cost, GPU-hour and failure/recovery.
+4. Separate capability score from infrastructure speed and from orchestration improvements.
+5. Promote an open-weight model to a route only for task classes where quality and reliability meet the declared threshold.
+6. State the tested hardware/runtime envelope; anything else remains NOT_QUALIFIED.
+
+The Sonnet 5.5-class objective is a long-term performance target and research comparator, not a representation that Inkling 2 Mini, MI300X or the current Miniature stack has achieved it.
+
+### 10.4 Universal Library, Aim graph and continuous context
+
+The Library must turn scattered user-authorized information into a navigable map of work, not an unfiltered transcript dump.
+
+Canonical relationships:
+SOURCE → CONVERSATION / DOCUMENT / REPOSITORY / MEDIA → TOPIC → IDEA → AIM → GOAL → TASK → FUNCTION / SKILL → RUN → EVENT → ARTIFACT → TEST → EVALUATION → DECISION.
+
+- **Topic** means a subject to investigate. **Aim** means an intended outcome. One topic may support several aims; one aim may draw evidence from many topics and sources.
+- Preserve immutable source identity, original content or permitted source pointer, timestamps, author/role, scope/ACL, hashes, import method, coverage gaps, retention and deletion/revocation state.
+- Build and update a mind map of topics, chats, goals, decisions, project functions, missing evidence and next research tasks. It is a queryable projection over canonical records, not another database with duplicate truth.
+- A user can select any node/aim and ask Miniature to find relevant prior conversations, Telegram messages, code, files, browser sources, research and completed work.
+- The system creates a bounded Context Bundle for the selected aim and chosen provider. It records exactly what was shared, with which application/provider, for what task, and which outputs came back.
+- Returned provider results are attributed and treated as candidate evidence. They do not silently overwrite the original source or become an approved user requirement.
+- A context update is versioned and source-linked. The user can accept, reject, correct or supersede it. New sessions can resume from compact state, event cursor and relevant evidence rather than copying all historical conversations into every prompt.
+
+The founder's named Telegram "Day start" channel is a concrete future import/use case **only for messages the user is authorized to access**. The first implementation requires the user to select/export/connect the source using a supported route, then records exact channel identity, date/cursor coverage, message IDs, media/transcription provenance and gaps. Do not claim that the channel or all historical Telegram content is already imported or available to Miniature.
+
+### 10.5 Voice-to-Aim and cross-application automation
+
+The intended universal workflow is:
+
+VOICE / TEXT / SELECTED SOURCE → INTENT PARSE → AIM / TOPIC / GOAL GRAPH → CONTEXT RETRIEVAL → PLAN → TOOL / AI APP ROUTE → EXECUTE → VERIFY → LEARN / UPDATE → NEXT ITERATION.
+
+Examples:
+- "Resume the Miniature funding work" retrieves current dated requirements, program terms, draft documents and pending questions.
+- "Research this topic" creates a bounded research Aim, finds related prior material, identifies unresolved questions and distributes research/evaluation tasks.
+- "Build this mind map on my PC" creates a structured graph in the workspace first, then uses a specifically authorized local-PC connector if the user requests writing/opening it on the device.
+- "Continue the repository task" resolves the exact repository and SHA, retrieves the prior run and context, and proposes the next bounded code task.
+- "Send this to another AI app" builds an explicit provider-specific Context Bundle for user-mediated handoff or a supported authorized API/MCP integration.
+
+Function/skill registry contract:
+- stable function/skill ID and version; purpose and supported app/provider;
+- typed input/output schema, preconditions, result/verification receipt and failure modes;
+- transport adapter: official API, MCP, CLI, browser/DOM/accessibility or paired local-PC service;
+- least-privilege scope, tenant/user consent, resource/cost envelope and data classification;
+- side-effect class, idempotency, timeout/retry and rate-limit policy;
+- human approval requirement, rollback/cancel plan and audit event;
+- benchmark/evaluation history and compatibility version.
+
+"Automate any app" is the product ambition, not an unconditional guarantee. Automation is enabled only where the app exposes an authorized API/MCP route, a supported connector, or a separately qualified browser/desktop interface. Unsupported apps remain MANUAL / NOT_CONNECTED. Screen observation or video demonstration may propose a reusable skill later, but never silently grants permission to execute it. Browser cookies, credentials and private sessions are never scraped or copied. Voice recording remains visible, consent-controlled and retention-limited; always-on recording is not part of the first pilot.
+
+### 10.6 Product moat and business model hypotheses
+
+Potential defensibility comes from the combination of:
+- source-linked and continuously versioned user/project memory;
+- a typed Aim-to-task graph that survives provider and chat changes;
+- a permissioned function/skill catalogue and reliable cross-app execution;
+- outcome-aware routing and provider/model evaluation over the user's actual workload;
+- reusable execution traces, independent evaluation and recovery evidence;
+- customer-controlled provider choice, BYOK, local deployment and data locality.
+
+Potential monetization hypotheses to validate, not commitments:
+- paid workspace / orchestration subscription;
+- metered use of the Miniature API gateway and managed provider routing;
+- Miniature-hosted inference where it is cost- and performance-competitive;
+- private/enterprise workspace, governance and deployment options;
+- paid connectors/automation packs or marketplace participation only after rights, support, safety and unit economics are demonstrated.
+
+Do not repackage or pool individual ChatGPT/Gemini/Codex subscriptions. Provider API costs and customer BYOK remain explicit, attributable and controlled by each provider's terms.
+
+### 10.7 Founder-only build order
+
+**P0 — prove one complete mission**
+- Keep one founder/operator and one connected repository.
+- Implement source-backed Aim/Context Bundle and one provider/manual handoff.
+- Complete one real task through a real worker, independent evaluator, artifact receipt, STOP and restart.
+- Record end-to-end accepted-goodput and cost.
+
+**P1 — provider/API foundation**
+- Establish provider-neutral request/response schemas and capability registry.
+- Add one or two officially supported external API adapters with user-owned credentials in a vault and strict spend limits.
+- Add per-provider usage receipts and matched evaluation.
+- Prototype routing over measured quality/cost/latency/availability and privacy constraints.
+- Add read-only Studious RepoIntel capsules by exact SHA.
+
+**P2 — continuous Library and function aggregation**
+- Opt-in chat/Telegram/file/browser imports with explicit source coverage.
+- Aim graph and source-backed mind map.
+- Versioned function/skill registry and first approved browser/PC workflows.
+- Context handoff and result ingestion across multiple supported AI applications.
+- Voice intake and local PC connector behind visible pairing and revocable grants.
+
+**P3 — build own inference and platform scale**
+- Qualify Inkling 2 Mini and other open-weight candidates on the same benchmark suite.
+- Test MI300X and other hardware independently; do not assume compatibility.
+- Operate the first Miniature inference endpoint and expose a stable developer API only after metering, isolation, reliability, retention and economics are proven.
+- Multi-tenant API gateway, hosted inference, BYOC, billing, marketplace and broader application control come after the founder-only vertical slice and two-worker qualification.
+
+### 10.8 Investor communication truth boundary
+
+The investor story can be ambitious and explicitly competitive. It must still separate:
+- **Existing / tested:** exact code, branch, tests and evidence receipts.
+- **Connected:** a real provider/account/app authorized and tested, with dated evidence.
+- **Qualified:** independent acceptance criteria met on a defined workload/hardware envelope.
+- **Planned:** roadmap item without implementation evidence.
+- **Target:** measured objective such as Sonnet 5.5-class task capability.
+- **Research candidate:** model or technology being assessed, not yet qualified.
+- **Partner:** only a real human or organization with an actual agreement/consent to be named.
+
+ChatGPT, Claude, Gemini, Codex, Grok, DeepSeek, Inkling and OpenRouter are external products, providers, models or market comparators—not the company's team, co-founders, advisers, employees or confirmed partners.
+
+No automatic access to all private conversations, every Telegram source, arbitrary desktop applications or unlimited API quotas is implied. The product builds authorized connectors and workflows progressively, and exposes unsupported operations as NOT_CONNECTED / MANUAL.
+
+### 10.9 External reference points checked 2026-12-09
+
+- Anthropic, Claude Sonnet 5.5 announcement (2026-09-28): https://www.anthropic.com/claude-sonnet-5-5
+- Thinking Machines Lab / Hugging Face, Inkling 2 Mini model card: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+- Hugging Face release/technical overview (2026-11-20): https://huggingface.co/blog/inkling2mini
+- OpenRouter provider selection and routing overview: https://learn.openrouter.ai/courses/what-is-openrouter/how-routing-works
+- OpenRouter routing controls: https://learn.openrouter.ai/courses/control-routing/provider-selection
+
+These sources establish external reference points only. They are not partnerships, endorsement, performance results for Miniature or evidence that the planned gateway/inference services have been implemented.
