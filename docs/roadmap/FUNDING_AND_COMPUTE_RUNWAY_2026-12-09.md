@@ -387,3 +387,136 @@ The primary metric is **verified accepted work per euro and per GPU-hour**, not 
 - [Microsoft for Startups](https://www.microsoft.com/en-us/startups)
 
 **Review rule:** re-verify every programme's active status, eligibility, caps, co-financing, call deadline and payment procedure at the time of submission. The values above are programme ceilings and published parameters checked on the date shown, not awards to this company.
+
+
+---
+
+## 8. December 2026 decision sprint — current programme status and realistic urgency
+
+**Research snapshot:** 2026-12-09. Re-check each live portal and call administrator before submission; balances and eligibility can change.
+
+### 8.1 Three currently open LIAA grant instruments to screen in parallel
+
+These are national Latvian programmes that can be accessed by eligible applicants in Riga. They are not three Riga municipal grants, and none is an unrestricted personal cash grant.
+
+| Priority | Programme | Published ceiling / coverage | What it actually finances | Founder-stage fit |
+|---|---|---|---|---|
+| A | Innovation Voucher | Up to €10,000 introductory voucher at 100%; up to €25,000 classic at 85%; design voucher up to €5,000 at 85%; highly qualified employee route up to €25,000 at 45% | Eligible technical-economic feasibility, industrial research, experimental development, design, IP, testing/certification or eligible highly qualified R&D employment | **First to pre-screen** if a Latvian-registered SME and a qualified external R&D provider are in place |
+| B | EC proposal-preparation support | Up to €15,000, covering 50% of eligible proposal-preparation cost | Staff/project-management and eligible technical, legal, accounting or other external support directly preparing a defined European Commission proposal | **Second**, if a real Horizon Europe / Digital Europe / other eligible call and a credible RIS3 project proposal are identified |
+| C | Latvian start-up support | Up to €300,000 (de minimis ceiling); up to 45% of actual eligible highly-qualified employee pay plus tax incentives | Salary co-financing for qualified employees conducting defined R&D / technological problem-solving / new-product development | **Conditional / later**: company must be a high-growth Latvian innovative start-up with qualifying VC investment or a product ready for testing with initial customers |
+ 
+LIAA's current platform marks all three routes open while funds remain. The €300,000 is a programme maximum, not a founder grant, cash advance or compute-credit ceiling. The 45% is applied to eligible highly qualified employee remuneration based on actual hours, not automatically to the founder's work.
+
+A fourth LIAA route is open but only for a narrower IP origin: **Support for knowledge-intensive start-ups** (up to €150,000 and up to 80%). The company must commercialize a product/technology developed by a qualifying research institution and hold the necessary transferred/licensed rights, or meet the specified scientist-founder condition. No such university-origin IP transfer has been verified for Miniature; do not present this as an available route unless documentary evidence exists.
+
+### 8.2 Innovation Voucher — strongest practical R&D route, but not free cash
+
+Current portal snapshot:
+- Applications are open while the programme has remaining funds; implementation ends no later than 2028-02-29.
+- Published total programme budget: €7,215,930.
+- Published remaining balance: **€1,072,623.70 as of 2026-12-07**.
+- A Latvian Commercial Register legal entity is required; the applicant must satisfy SME, tax-debt, insolvency, sanctions and de minimis conditions.
+- The eligible R&D activity generally has to be delivered by a qualified external service provider. The voucher operates as a payment guarantee to that provider for an approved scope; it is not unrestricted cash paid to the founder.
+- Current 2026-11-12 rule change: the old voucher-compliance certificate is no longer submitted at application; a conflict-of-interest declaration for the selected service provider is now required, and the service agreement is provided at the voucher-payment stage.
+- LIAA publishes an evaluation period of up to one month. The sequence then includes approval, voucher issuance, provider contract, delivery of the work, payment request and LIAA payment of its share to the provider.
+
+Recommended Miniature scope to assess with LIAA: a bounded R&D package for a novel, independently evaluated context-aware AI orchestration / inference-routing prototype. Possible eligible work packages to confirm include technical feasibility, experimental development of a provider-neutral execution/routing layer, privacy-preserving context lineage, or independent benchmark/testing. The project must identify genuine technological uncertainty and new knowledge; ordinary website development, routine integration, product marketing or a generic API wrapper should not be relabelled as R&D.
+
+**Urgency evidence:** the remaining balance is finite and was quantified by LIAA on 7 December. It is legitimate to ask whether the balance is current and whether a complete application can enter the current evaluation queue. It is not legitimate to claim that LIAA must spend its annual allocation by 31 December or to ask for preferential treatment on that assumption.
+
+### 8.3 EC proposal-preparation support — the real 31 December planning issue
+
+Current route:
+- Applications are open while funds remain; total programme allocation is €1,260,000.
+- The ceiling was increased to **€15,000 per company**, covering up to 50% of eligible costs (therefore the maximum grant requires up to €30,000 of eligible proposal-preparation costs).
+- It finances preparing an actual European Commission programme proposal (e.g. Horizon Europe, Digital Europe, European Innovation Fund, European Defence Fund, I3), not the full product build or general monthly operating costs.
+- Eligible costs start **no earlier than the day the application is submitted** on the LIAA platform.
+- The applicant must be a Latvian-registered legal entity meeting the programme's SME / other stated conditions.
+- LIAA publishes an evaluation target of up to one month. The payment request is tied to submission of the EC proposal and relevant call/result timetable; it is not December working capital.
+
+The 2026-12-03 LIAA notice explains a possible route for 2027 applicants: one of the conditions allowing the company to request payment soon after EC proposal submission is that its latest closed financial-year report shows R&D investment. For a company whose financial year matches the calendar year, actual eligible company R&D investment made in 2026 and correctly reflected in the 2026 annual report can therefore matter for 2027. The programme does not set a minimum amount; the amount must be real and above zero. Another qualifying condition can be that the applicant is the proposal coordinator or sole applicant, among the listed alternatives.
+
+**Do not manufacture this urgency.** No personal pre-company work, free promotional credits, donated usage, unpaid founder hours or paper invoices may be represented as company R&D spending. Do not backdate an expense. Ask LIAA and the accountant in writing what constitutes eligible R&D for the 2026 report, how the applicant's company must be formed, and whether the coordinator/sole-applicant route is more appropriate. If the company does not legally exist and cannot incur a real, proper expense, do not rush incorporation merely to create a year-end entry.
+
+### 8.4 NVA and founder legal-status gate
+
+NVA's current business-start measure says applications are **not being accepted** (page updated 2026-08-13). It is therefore not a December funding route today; ask when a new intake may open and whether a waiting/interest list exists.
+
+Separately, NVA's published unemployed-status criteria say a person must not be employed/self-employed under the applicable social-insurance law and must not carry out commercial activity (unless the activity is formally suspended under the rules). NVA provides a formal-information request process in Latvian for an individual legal assessment.
+
+Before registering an SIA, becoming a board member (paid or unpaid), registering self-employment or beginning commercial activity, obtain a written NVA answer about the exact proposed arrangement and its effect on:
+- current unemployed status and benefits;
+- whether holding shares alone differs from joining the board;
+- whether an unpaid board role is treated differently from a paid role;
+- dormant / non-trading company status, first invoices and actual commercial activity;
+- required notice timing and any transitional rules.
+
+This is a personal legal-status gate, not a public investor claim. Do not publish the founder's private benefit details in the PR or application materials. Do not register first and ask NVA afterwards.
+
+### 8.5 Other routes: compute, loans and closed intakes
+
+- **EuroHPC AI Factories Fast Lane:** currently an open rolling in-kind compute call for industry/SME/startup users familiar with HPC; up to 50,000 GPU-hours for one to three months, with a stated access target within four working days. The applicant must meet the industrial-user / organization criteria and should have a prepared HPC workload and technical plan. It is compute allocation, not cash; partition availability can be constrained by demand.
+- **LUMI AI Factory x 28DIGITAL Accelerator:** free 12-week programme, no equity, 10 selected startups; LUMI compute, data/AI services, mentoring and investor Demo Day. Info session: 2026-12-14 10:00 CET. Application deadline: **2027-01-11 17:00 CET**. It requires a Latvian or other eligible-country registered company no more than three years old, an AI use case, technical and business coverage, an IP plan and CVs of actual human participants. Ask the programme directly whether a solo founder demonstrably covering both domains is acceptable. AI tools are software integrations and cannot be named as human team members.
+- **ALTUM Start-up Loan:** up to €250,000 at a fixed rate from 4.9%, with an application possible before company formation if a clear business plan exists. This is debt, not a grant. Do not borrow for compute or runway without independently validated repayment capacity and a clear commercial use.
+- **NVA business-start support:** intake closed as above.
+- **LIAA business-incubation intake:** the 2026 autumn application window closed in September; monitor the next intake rather than describing it as currently open.
+- **Riga municipal programmes:** check only if the proposal genuinely meets their purpose. The municipality's social-enterprise grant is up to 90% / €15,000 for social-impact activity, not a general commercial AI SaaS grant; the storefront/historic-building support is not relevant to software R&D. Do not invent a Riga-only tech grant where the live city call does not support one.
+
+### 8.6 Should applications be made in parallel?
+
+**Yes for parallel eligibility checks and preparation; yes for separate formal applications where each programme's applicant and activity rules are met. No for double-claiming the same work or invoice.**
+
+Recommended parallel tracks:
+1. LIAA Innovation Voucher: one defined R&D/experimental-development scope, external provider, quote, deliverables and independent evaluation plan.
+2. LIAA EC proposal-preparation support: a different work package for preparing a named 2027 EC proposal, with separate staff/expert hours, quote, outputs and eligible-cost start date.
+3. LIAA start-up support: screen only if a Latvian company, qualified employee role, first-customer test readiness or qualifying VC status actually exists.
+4. EuroHPC Fast Lane: technical compute application with workload, GPU-hour estimate and HPC experience; no cash expenditure is claimed.
+5. LUMI: prepare the January application after the 14 December Q&A and confirm real team eligibility.
+6. NVA: submit the formal personal legal-status question before company registration or board appointment.
+7. ALTUM: ask for a loan consultation only as a separate fallback; do not book it as grant income.
+
+LIAA has specifically confirmed that an Innovation Voucher and a commercialization project can run simultaneously where the projects are unrelated or eligible activities are sequential and do not overlap. This is not a blanket waiver of every programme's rules. Before submitting multiple applications, obtain written confirmation for the exact combination, the applicant company, de minimis calculation, eligible periods and cost lines. Maintain a cost-allocation ledger and never submit one invoice/time record to two programmes.
+
+### 8.7 Honest urgency points to request faster decisions
+
+Use procedural facts, not pressure tactics:
+
+- **Finite voucher balance:** ask LIAA to confirm the latest remaining allocation and whether the application can be admitted to the current queue.
+- **One-month evaluation windows:** both the voucher and EC proposal-preparation pages describe evaluation within up to one month. Ask for the earliest complete-file review date and any missing-document pre-check; do not imply that the award or cash arrives in the same month.
+- **2026 reporting cutoff:** only relevant if a real legal entity can validly make and account for genuine R&D investment before its 2026 financial year closes. Ask an accountant/LIAA before incurring it; do not manufacture a spend.
+- **Different scope and no double funding:** explicitly show separate work packages, deliverables, provider invoices and accounting codes; this helps the agency assess rather than reconcile ambiguity later.
+- **NVA rights at risk:** explain factually that a company-registration/board decision is being held pending NVA's written status assessment. Ask for a written response or named case owner, not a favourable exception.
+- **January compute/application dates:** the LUMI Q&A is on 14 December and the call closes on 11 January 2027; EuroHPC Fast Lane is rolling but workload eligibility must be proved.
+
+Do not claim that public institutions have an incentive to exhaust annual budgets, that filing in several programmes automatically increases priority, or that an award is guaranteed before 31 December. The strongest urgency is a complete, eligible application tied to a published remaining balance, a genuine financial-year condition or a real programme deadline.
+
+### 8.8 Suggested 9–31 December action calendar
+
+| Date | Action | Evidence to retain |
+|---|---|---|
+| 9–10 Dec | Send separate written pre-screen requests to LIAA voucher and EC proposal support; ask about applicant formation, eligible R&D, supplier criteria, combination of programmes and fastest complete-file review | Email / e-address receipts and written answers |
+| 9–10 Dec | Send NVA a Latvian formal-information request about SIA share ownership, board membership, pay/no-pay, non-trading status and current benefit continuity | Securely signed request and acknowledgement |
+| 10–11 Dec | Ask ALTUM for a non-binding eligibility / repayment consultation only if a debt fallback is genuinely required | Indicative loan terms, not booked funding |
+| 10–13 Dec | Prepare separate voucher and EC-proposal work packages and costs; obtain service-provider quotes and check the supplier conflict-of-interest declaration | Scope, quote, CV/experience, deliverable and cost-allocation records |
+| 14 Dec, 10:00 CET | Attend LUMI AI Factory information session and ask the solo-founder/team-coverage question | Notes, eligibility answer and follow-up |
+| By 18 Dec | Decide whether any formal LIAA application can be submitted without risking NVA status or misaccounting | Written pre-screen answers and professional advice |
+| By 31 Dec | Close 2026 books normally; recognise only genuine eligible company R&D expenditure supported by source documents | Invoices, contracts, timesheets, payment evidence and accountant sign-off |
+| By 11 Jan 2027, 17:00 CET | Submit LUMI application only if the company/team and technical plan qualify | F6S submission receipt, deck and actual human CVs |
+
+**December success definition:** a complete eligible application submitted where legally possible, written NVA clarity, written LIAA combination/cost confirmation, and a January compute application ready. December cash-in-bank is not the base-case expectation.
+
+### 8.9 Official source register checked 2026-12-09
+
+- LIAA Innovation Voucher live eligibility/status and balance (balance dated 2026-12-07): https://liaa.business.gov.lv/atbalsta-iespejas/inovaciju-vauceru-atbalsts
+- LIAA 2026-10-05 update and simultaneous project rule: https://www.liaa.gov.lv/lv/jaunums/inovaciju-vauceriem-palielinats-finansejums-un-paplasinatas-atbalsta-iespejas
+- LIAA EC proposal-preparation support: https://liaa.business.gov.lv/atbalsta-iespejas/atbalsts-eiropas-komisijas-projektu-izstradei
+- LIAA 2026-12-03 R&D / 2026 annual-report notice: https://www.liaa.gov.lv/lv/jaunums/latvijas-uznemumi-var-pieteikties-eiropas-komisijas-finansetajam-programmam-ar-mazaku-finansialo-risku
+- LIAA start-up support: https://liaa.business.gov.lv/en/atbalsta-iespejas/jaunuznemumu-atbalsts
+- LIAA knowledge-intensive start-up support: https://liaa.business.gov.lv/atbalsta-iespejas/atbalsts-zinatnietilpigiem-jaunuznemumiem
+- NVA business-start measure and current closed intake: https://www.nva.gov.lv/lv/komercdarbibas-uzsaksana
+- NVA unemployed status criteria and formal-information request route: https://www.nva.gov.lv/en/acquiring-status-unemployed-person
+- ALTUM start-up loan: https://www.altum.lv/en/services/enterprises/loan-for-starting-a-business/
+- EuroHPC Fast Lane: https://www.eurohpc-ju.europa.eu/fast-lane-access-ai-factories_en
+- LUMI AI Factory Accelerator: https://lumi-ai-factory.eu/accelerator-program/
+
+This section is an opportunity-screening and planning record, not a legal eligibility opinion or an award notice. Revalidate each programme before committing a cost, company structure, employee hire or loan.
