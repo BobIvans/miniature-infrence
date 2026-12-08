@@ -338,3 +338,7 @@ Important boundaries: ChatGPT Free/Codex Local is a user-owned local harness wit
 ## Product expansion: ChatGPT, browser Tab, Telegram and market qualification
 
 The future product expansion portfolio is tracked in [PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md](PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md). It clarifies the browser-first user journey (no Codex CLI requirement), separate GitHub OAuth / ChatGPT GitHub read / ChatGPT App-MCP / SIWC routes, Cloudroom-versus-editor ADR, selected-tab recording to reusable functions, authorised Telegram 100K-tenant retrieval, contributor unit economics, SaaS demand experiments and illustrative investor scenarios. New assignments are W3-13 and W7-01..W7-08; existing W6-18 and W6-23 remain the owners for data annotation and isolated adversarial security testing. All new capabilities remain PLANNED until exact implementation and evaluation evidence exists.
+
+## Conversation addendum — 2026-12-08
+The additional conversation capture, repository-wide open-PR crosswalk and next token-efficiency PR proposals are recorded in [CHAT_IDEA_REGISTER_AND_PR_RECONCILIATION_2026-12-08.md](CHAT_IDEA_REGISTER_AND_PR_RECONCILIATION_2026-12-08.md).
+This is an additive requirements record; it does not replace the canonical Memory Fabric, capture, provider-routing, PC-agent, music, wearable or governance contracts above. The PR crosswalk is dated 2026-12-08 and must be refreshed before dispatch or merge.
