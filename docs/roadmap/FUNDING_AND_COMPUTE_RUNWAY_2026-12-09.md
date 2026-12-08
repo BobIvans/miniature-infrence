@@ -118,7 +118,21 @@ Official announcement:
 
 Relevant potential EC programmes include Horizon Europe, Digital Europe and other calls listed by LIAA. A successful EC application can be materially larger than a voucher, but competition, co-financing, consortium and work-package requirements are separate. Do not include an EC grant in the financing base case before the call and consortium have been validated.
 
-### 3.3 NVA business-starting support
+### 3.3 European Innovation Council (EIC) Accelerator — later-stage target
+
+**Priority: strategic 2027 pipeline; not a fast first-grant route.**
+
+The EIC Work Programme 2027 was published on 2026-11-05. The EIC Accelerator 2027 has an indicative programme budget of €578 million. For individual successful companies, the support can include a grant component of up to €2.5 million for innovation activities (the EIC page specifies TRL 6–8) and an investment component of €0.5–€10 million for scaling (TRL 6–9). The Accelerator is intended for startups and SMEs with a genuinely breakthrough product/business model and credible scale-up ambition, not an ordinary feature backlog or an unvalidated early demo.
+
+The application begins with a short proposal that may be submitted at any time. The EIC page says feedback normally takes approximately 4–6 weeks; only a successful short proposal is invited to prepare a full proposal. The 2027 full-proposal batching dates published on the page are 2027-01-20, 2027-03-17, 2027-09-01 and 2027-11-04. The first date is not a direct deadline for an applicant who has not yet passed the short-proposal stage.
+
+**Our gate:** do not make EIC the base-case source for the first founder-only prototype. Revisit after a working product, independent evidence of material technical novelty, measurable performance/economic advantage, credible IP/FTO strategy, market validation and a team/scale-up plan are in place. We should ask the Latvian EIC National Contact Point about fit before investing heavily in a full proposal.
+
+Official pages:
+- [EIC 2027 funding opportunities](https://eic.ec.europa.eu/eic-funding-opportunities/eic-funding-opportunities-2027_en)
+- [EIC Accelerator eligibility, amounts and application process](https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en)
+
+### 3.4 NVA business-starting support
 
 **Priority: monitor, but currently unavailable for new applications.**
 
@@ -126,7 +140,7 @@ The NVA business-starting/self-employment programme page currently says applicat
 
 Official page: [NVA support for starting a business](https://www.nva.gov.lv/en/support-starting-business)
 
-### 3.4 ALTUM
+### 3.5 ALTUM
 
 **Priority: contingency only; debt is not a grant.**
 
@@ -135,6 +149,18 @@ A startup loan may be considered if a credible cash-flow plan shows that debt ca
 Official page: [ALTUM startup loan](https://www.altum.lv/en/services/enterprises/loan-for-starting-a-business/)
 
 ---
+
+### 3.6 LIAA pre-incubation, business incubation and Idea Cup
+
+These are useful supporting routes, but they are not all immediate cash funding:
+
+- **Business pre-incubation:** non-financial consultations, training and mentoring for qualifying Latvian innovative/export-oriented companies up to three years old; the published availability runs until 2027-06-30. It provides no grant.
+- **Business incubation:** a future intake route for Latvian micro, small and medium companies no older than five years that have an MVP/product/technology at least around TRL 4/BIMRL 5. The published admission windows are in spring and autumn; the last listed intake was 2026-03-09 to 2026-03-31, so monitor the next intake rather than assume immediate admission. The programme lists 70% support, with detailed grant ceilings and eligible cost types governed by its call and participant status.
+- **Idea Cup (Ideju Kauss):** a competition for individual business-idea authors, with mentoring/training and cash prizes up to €10,000 (de minimis); the next availability is planned for August 2027. This is worth tracking as an individual-founder route, but it is not immediate December funding.
+
+Official pages:
+- [LIAA ideas and startups — pre-incubation and Idea Cup](https://liaa.business.gov.lv/en/support-opportunities/ideas-and-start-ups)
+- [LIAA development and innovation — business incubation](https://liaa.business.gov.lv/en/atbalsta-opportunities/development-and-innovation)
 
 ## 4. EU compute and accelerator targets
 
@@ -224,7 +250,9 @@ Official programme pages:
 | P1 | Apply to AMD AI Startup Program once company/website/ROCm evidence is ready | Potential $10k compute credits |
 | P1 | Apply to AWS Activate Founders and Microsoft for Startups | Early-stage cloud-credit runway; credits, not cash |
 | P1 | Apply to Google Start when the public MVP, company site/domain and billing setup satisfy eligibility | $2k first-stage cloud support |
+| P2 | Join LIAA pre-incubation; monitor the next business-incubation intake and August 2027 Idea Cup | Mentoring and a later potential grant/competition route; pre-incubation itself is non-financial |
 | P2 | Build a credible European proposal and assess LIAA EC proposal-preparation support | Up to €15k reimbursement for eligible proposal-preparation costs, not product feature development |
+| P3 | Prepare an EIC Accelerator short proposal only after TRL, novelty, market, IP and team gates are credible | Up to €2.5m grant and €0.5–€10m investment are programme ceilings for later-stage qualifying innovations, not a near-term forecast |
 | P2 | Consider larger LIAA classic voucher, EU calls or ALTUM only after scope/co-financing/repayment is evidenced | Avoid premature overfunding or debt |
 
 ### How much should be requested?
@@ -338,6 +366,10 @@ The primary metric is **verified accepted work per euro and per GPU-hour**, not 
 - [LIAA — EC proposal preparation support announcement, 2026-12-03](https://www.liaa.gov.lv/lv/jaunums/latvijas-uznemumi-var-pieteikties-eiropas-komisijas-finansetajam-programmam-ar-mazaku-finansiālo-risku)
 - [NVA — Business-starting support](https://www.nva.gov.lv/en/support-starting-business)
 - [ALTUM — Startup loan](https://www.altum.lv/en/services/enterprises/loan-for-starting-a-business/)
+- [EIC 2027 funding opportunities](https://eic.ec.europa.eu/eic-funding-opportunities/eic-funding-opportunities-2027_en)
+- [EIC Accelerator](https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en)
+- [LIAA ideas and startups](https://liaa.business.gov.lv/en/support-opportunities/ideas-and-start-ups)
+- [LIAA development and innovation](https://liaa.business.gov.lv/en/atbalsta-opportunities/development-and-innovation)
 - [EuroHPC — Fast Lane AI Factory access](https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/fast-lane-access-ai-factories_en)
 - [LUMI AI Factory — Accelerator programme and 2027 call](https://lumi-ai-factory.eu/accelerator-program/)
 - [AMD — AI Startup Program](https://www.amd.com/en/developer/programs/ai-start-up-program.html)
