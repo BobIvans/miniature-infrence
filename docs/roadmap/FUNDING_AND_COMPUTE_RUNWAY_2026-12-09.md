@@ -6,7 +6,7 @@
 **Purpose:** Record a dated, evidence-based sequence for financing and qualifying the first private AI-orchestration demonstrator, then expanding only when results justify it.
 
 > **Public positioning:** *One workspace. A whole AI workforce.*  
-> One founder, a carefully governed team of agents, and a budget governor whose favourite feature is saying “not today” before the cloud bill does.  
+> One founder, a carefully governed software-agent workforce, and a budget governor whose favourite feature is saying “not today” before the cloud bill does. The agents are product/runtime components, not human company personnel or partners.  
 > We do not promise infinite tokens. We aim to make every GPU-hour earn its keep.
 
 This document is a planning record, not a funding application, legal opinion, accounting instruction, investor offer or proof of technical performance. Program terms and remaining budgets must be rechecked immediately before applying.
@@ -194,7 +194,7 @@ Latvia is among the eligible company-registration countries. At the application 
 - at least one senior team member who can participate throughout, including the in-person Demo Day;
 - company registration certificate, English deck of up to 15 slides and CVs of participating members.
 
-A solo founder can submit only if the application credibly demonstrates the required technical and business capability; do not invent a co-founder or team member. If the business domain is a real gap, recruit a genuine collaborator/advisor and describe the actual arrangement.
+The call explicitly asks for a team covering both technical and business domains and requests CVs of all participating team members. Do not assume a solo application satisfies this condition; ask the programme at the 2026-12-14 information session whether one founder with demonstrable competence in both domains is acceptable or whether an additional human participant is expected. ChatGPT, Gemini, Codex or any other AI application/model is a software integration, not a human team member, co-founder, employee, adviser or confirmed partner. Do not list one as a person or represent it as having agreed to participate. Only real people who have explicitly agreed may be listed, with their actual roles and permission to disclose.
 
 The official page lists an information session on **2026-12-14 at 10:00 CET** and the application deadline above.
 
@@ -207,6 +207,14 @@ AIFA-LAT is a national infrastructure/competence-centre project coordinated by R
 A separate national AI infrastructure initiative or public-sector compute reservation should not be confused with startup grant money. Approach the relevant team for service access, onboarding, technical support and calls; do not apply for the entire project budget.
 
 ---
+
+
+
+### AI tools are product integrations, not human team members
+
+Miniature's product may coordinate or hand off work among ChatGPT, Gemini, Claude, Codex, Grok, DeepSeek and other AI applications through user-authorized exports, supported APIs, MCP apps or provider-specific connectors. These are external software integrations and reasoning/execution surfaces. They are not members of the company's human team, co-founders, advisers, mentors, employees, contractors or confirmed partners. No endorsement, sponsorship, commercial partnership or commitment is implied by designing an integration.
+
+The company's first closed technical experiment may be operated by one human founder. If a programme requires coverage of technical and business domains by a team, this must be met by real, consenting human participants or clarified in writing with the programme. An AI agent does not satisfy a human-team requirement.
 
 ## 5. US/EU provider credits for open-weight model experiments
 
