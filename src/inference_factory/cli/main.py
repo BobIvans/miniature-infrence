@@ -204,6 +204,27 @@ def _cmd_memory_capture_text(args: argparse.Namespace) -> int:
 
 
 
+
+def _cmd_memory_import_chatgpt(args: argparse.Namespace) -> int:
+    """Import a user-selected ChatGPT conversations.json or ZIP export."""
+    from inference_factory.memory.archive import MemoryArchive
+    from inference_factory.memory.chatgpt_export import ChatGPTExportImporter
+
+    store = EventStore(args.db)
+    try:
+        receipt = ChatGPTExportImporter(MemoryArchive(store)).import_file(
+            args.path,
+            project_id=args.project_id,
+            language=args.language,
+            tags=tuple(args.tag),
+            chunk_bytes=args.chunk_bytes,
+        )
+        print(json.dumps(receipt.model_dump(mode="json"), indent=2, sort_keys=True))
+    finally:
+        store.close()
+    return 0
+
+
 def _cmd_memory_import_telegram(args: argparse.Namespace) -> int:
     """Import a user-selected Telegram Desktop JSON export (no account API)."""
     from inference_factory.memory.archive import MemoryArchive
@@ -568,6 +589,19 @@ def build_parser() -> argparse.ArgumentParser:
     mem_capture.add_argument("--language", default="und")
     mem_capture.add_argument("--tag", action="append", default=[])
     mem_capture.set_defaults(fn=_cmd_memory_capture_text)
+
+
+    mem_chatgpt = mem_sub.add_parser(
+        "import-chatgpt",
+        help="import a user-selected ChatGPT conversations.json or ZIP export",
+    )
+    mem_chatgpt.add_argument("path")
+    mem_chatgpt.add_argument("--db", default="ledger.sqlite3")
+    mem_chatgpt.add_argument("--project-id", default=None)
+    mem_chatgpt.add_argument("--language", default="und")
+    mem_chatgpt.add_argument("--chunk-bytes", type=int, default=65536)
+    mem_chatgpt.add_argument("--tag", action="append", default=[])
+    mem_chatgpt.set_defaults(fn=_cmd_memory_import_chatgpt)
 
     mem_telegram = mem_sub.add_parser(
         "import-telegram",
