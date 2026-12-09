@@ -234,3 +234,17 @@ PR #102 is stacked on PR #101 and reuses PR #95, #99, #100 and #101. No new fund
 - [2026-12-09_USER_12B_TWO_YEAR_TRUMP_OPENAI_CAPITAL_PITCH_REQUEST.md](../archive/2026-12-09_USER_12B_TWO_YEAR_TRUMP_OPENAI_CAPITAL_PITCH_REQUEST.md) — exact founder request preserved as source material, not evidence of funding or policy.
 
 PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not create a duplicate funding ledger, task manifest, function registry or memory store.
+
+
+## MiniAIOS runtime consumer / Goal Evaluator — child of PR #106
+
+- `docs/architecture/MINIAIOS_RUNTIME_CONSUMER_AND_EVALUATOR_CONTRACT_2026-12-09.md` — Miniature-side ContextBundle consumer, GoalSpec/StepSpec DAG, run control, evaluation and MiniAI Pocket integration.
+- `docs/architecture/MINIAIOS_IMPLEMENTATION_SEQUENCE_2026-12-09.md` — cross-repository dependency order, merge/index gates, acceptance metrics and stop conditions.
+- Producer-side source/identity/graph/capsule contract is tracked in Studious Pancake PR #732: https://github.com/BobIvans/studious-pancake/pull/732. Its RepoIntel implementation and current-SHA index remain unverified until the producer PR stack is reconciled and indexed.
+
+- `docs/presentations/MINIAIOS_OPENAI_TECHNICAL_PILOT_APPENDIX_2027.md` — five-slide technical pilot appendix connecting Intent Delta, Goal Evaluator and bounded agent execution to a measurable 90-day OpenAI collaboration pilot.
+
+- `docs/strategy/MINIATURE_6T_SOVEREIGN_PRIVATE_CAPITAL_FEASIBILITY_AND_MARKET_STABILITY_2026-12-09.md` — sourced feasibility memo for the $6T/24-month sovereign borrowing idea, private-wealth collateral semantics, zero-fee economics, market-stability limits and a staged project-finance alternative.
+
+- `docs/strategy/MINIATURE_GLOBAL_DEMOCRATIC_AI_COMPUTE_AND_TRILLION_CAPITAL_CONSORTIUM_BLUEPRINT_2027.md` — expanded 12-rail capital architecture, 58 experiments, universal AI access pool, $6T feasibility boundary, key-actor asks, $5/day task-reward economics and 90-day experiments.
+- `docs/presentations/MINIATURE_DEMOCRATIC_AI_COMPUTE_AND_CAPITAL_CONSORTIUM_PITCH_2027_RU.md` — 12-slide Russian pitch for the U.S., EU, OpenAI, compute providers, institutional capital and universities.
