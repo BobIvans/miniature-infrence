@@ -101,6 +101,7 @@ The role roster is a pool of responsibilities, not a requirement to keep nine mo
 ### P0 — Make the control plane real and durable
 
 - Audit current main and all relevant open PR ancestry; do not assume any open PR is merged code.
+- Build the physical-GPU topology inventory from AMD SMI socket identity and child logical partitions (SPX/DPX/CPX); one physical card must not be counted as multiple cards in CPX.
 - Define hosted API, auth/tenant isolation, durable task/run/event contracts and source-of-truth ownership.
 - Implement MissionCommand parsing, GitHub App `issue_comment` webhook, signature/actor verification, idempotency and preflight.
 - Implement durable scheduler, worker registration, leases, heartbeats, cancellation, pause/stop, budgets and recovery.
@@ -137,10 +138,13 @@ The role roster is a pool of responsibilities, not a requirement to keep nine mo
 
 - CPU/API tasks remain usable with no GPU rented.
 - Model/provider registry, task classification, inference queue and batch/backpressure controls.
+- Dynamic resource allocation across compute partitions, HBM/KV, prefill/decode, CPU/tokenizer threads, storage/network, queue classes and agent slots; reuse the current scheduler/EventStore/lease/STOP blocks.
 - One physical MI300X campaign; exact SKU/account/credit/runtime verification before provisioning.
 - Drain → checkpoint → verify durable object hashes → release leases → provider destroy verification.
 - Inkling 2 Mini and compatible alternatives are experimental until exact ROCm/MI300X load, correctness and one-hour tests pass.
-- 30M output tokens/hour remains UNQUALIFIED until a full 60-minute steady-state receipt.
+- 30M delivered coding-task output tokens/hour remains the first strict output-only qualification gate; 100M/hour is the primary delivered coding-task output target (27,777.78 tok/s); 300M/hour (83,333.33 tok/s) is an extreme research stretch, not a forecast.
+- Compare SPX baseline, DPX two-partition replicas, then CPX only if each 24 GB partition can fit the exact model/runtime/KV. The optimizer must not reconfigure partition modes; changes require an idle GPU and privileged maintenance, and NPS changes require driver reload.
+- Use AMD Hyperloom as a bounded optimization researcher and Octave KV as a gfx942 candidate; do not transfer Qwen or multi-GPU speedups to Inkling without matched tests.
 
 ### P5 — Media, voice and full history intelligence
 
