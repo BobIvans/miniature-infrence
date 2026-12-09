@@ -342,3 +342,6 @@ The future product expansion portfolio is tracked in [PRODUCT_EXPANSION_AND_MARK
 ## Conversation addendum — 2026-12-08
 The additional conversation capture, repository-wide open-PR crosswalk and next token-efficiency PR proposals are recorded in [CHAT_IDEA_REGISTER_AND_PR_RECONCILIATION_2026-12-08.md](CHAT_IDEA_REGISTER_AND_PR_RECONCILIATION_2026-12-08.md).
 This is an additive requirements record; it does not replace the canonical Memory Fabric, capture, provider-routing, PC-agent, music, wearable or governance contracts above. The PR crosswalk is dated 2026-12-08 and must be refreshed before dispatch or merge.
+
+## Strategic leverage update — 2026-12-09
+The ranked strategic risks, outcome-first priorities and proposed work packages are recorded in [STRATEGIC_LEVERAGE_AND_BLIND_SPOT_REGISTER_2026-12-09.md](STRATEGIC_LEVERAGE_AND_BLIND_SPOT_REGISTER_2026-12-09.md). This supersedes any interpretation that token efficiency is the primary product priority: the immediate focus is verified end-to-end execution and human-attention control.
