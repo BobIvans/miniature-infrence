@@ -6,11 +6,11 @@
 
 ## 1. Executive decision
 
-Do not launch three independent model servers on one MI300X. The first target is **one verified serving engine, one model artifact, one exclusive GPU lease, and one traceable one-second probe**. The Chrome command center and agent shell can then be built around that real job lifecycle while the Web3 and other product work proceeds on CPU/offline fixtures.
+Do not launch three independent model servers on one MI300X. The first target is **one verified serving engine, one model artifact, one physical-GPU lease, and one traceable one-second probe**, followed by evidence-led SPX → DPX → CPX experiments. The Chrome command center and agent shell can then be built around that real job lifecycle while the Web3 and other product work proceeds on CPU/offline fixtures.
 
 For Inkling 2 Mini on MI300X/gfx942, the most concrete starting point found is **Seekr's ROCm-specific vLLM build and row-FP8 checkpoint**, not the generic upstream vLLM command and not the published SGLang Mini recipe. This is third-party experimental evidence, not an upstream AMD certification.
 
-The product's current headline capacity target is **100M qualified processed tokens/hour** (uncached prefill actually computed + accepted target output delivered once). Cache-served logical input, generated output, delivered coding output and accepted coding goodput remain separate scorecards. The historic 30M delivered-coding-output gate in the earlier campaign is a distinct metric, not a lower rung of 100M mixed tokens/hour.
+The primary target is **100M delivered coding-task output tokens/hour** (27,777.78 output tok/s). The **300M/hour** target (83,333.33 output tok/s) is an extreme stretch, not a forecast. The historic 30M delivered-coding-output gate is the first strict output-only qualification step. Prefill, cache-served input and mixed processed tokens are reported separately and never count toward the coding-output numerator.
 
 ## 2. Current compatibility evidence and engine decision
 
@@ -99,9 +99,9 @@ Do not count cached prompt tokens as newly computed prefill. Do not combine cach
 
 ### Target math and current evidence
 
-100M mixed processed tokens/hour = 27,777.8 mixed tokens/s. At a 75% input / 25% output mix, that means 20,833 input tokens/s + 6,944 output tokens/s. A separate 100M generated-output tokens/hour objective would require 27,777.8 output tokens/s.
+100M delivered coding-task output tokens/hour = 27,777.78 coding-output tokens/s. 300M/hour = 83,333.33 coding-output tokens/s. Prefill and cache reuse are diagnostic dimensions; do not add them to generated coding output.
 
-The Seekr concurrency-8 result of 1,190.9 shared-window decode output tokens/s is about 23.3x below 27,777.8 output tokens/s. Its 122.2 end-to-end output tokens/s is about 227x below a 100M output-only objective. These are different metrics and must not be compared as if equivalent.
+The Seekr concurrency-8 result of 1,190.9 shared-window decode output tokens/s is about 23.3x below the 100M coding-output target and about 70x below the 300M stretch. Its 122.2 end-to-end output tokens/s is about 227x below 100M and 682x below 300M. These are different published metrics; treat the ratios as scale comparisons, not forecasts.
 
 For orientation only: if the documented 122.2 end-to-end output tokens/s is divided by the fixed 384 output tokens/request, it implies roughly 0.318 completed requests/s. At 32,768 input tokens/request, that corresponds to about 10.4k input tokens/s plus 122 output tokens/s, or roughly 38M mixed logical tokens/hour. This derived figure assumes uniform prompt/completion sizes and the published request-rate definition; it is not an official reported mixed-throughput result and must be reproduced before use.
 
@@ -112,7 +112,7 @@ The browser tab is the operator control plane; it is not the GPU runtime and mus
 - **Chrome UI:** missions, Task DAG, named agents/sessions, GPU node, active lease owner, model/profile, queue, benchmark traces, logs, artifacts, evaluator results and operator decisions.
 - **Miniature Control API:** authenticated typed commands, durable Mission/Task/EventStore, admission, priorities, idempotency keys, lease/fencing, STOP, approvals and audit trail.
 - **Node Agent on the MI300X host:** allowlisted process lifecycle, AMD SMI/ROCm telemetry, runtime health, benchmark launch, log/trace collection and verified teardown.
-- **Inference engine:** one initial vLLM process and its internal continuous-batching scheduler. Agent requests enter the bounded shared queue. Add replicas only after a measured bottleneck and memory/throughput receipt.
+- **Inference engine:** begin with one vLLM process on SPX/NPS1. DPX two-replica and CPX partitioned replicas are explicit experimental profiles only after physical/logical topology discovery and per-partition model-fit checks. Agent requests enter the bounded shared queue.
 - **Browser connection:** HTTPS plus authenticated WebSocket/event stream. Closing/reloading Chrome must not duplicate or silently terminate a durable run.
 - **Decision Inbox:** surface only decisions and anomalies requiring user action; routine trace samples remain queryable in the event timeline.
 
@@ -155,7 +155,22 @@ Use the existing INF-094..INF-100 work-package owners in PR #94/#88; do not dupl
 
 **Integration rule:** agents may prepare independent patches in parallel; the coordinator integrates against pinned SHAs and runs tests. All live inference tests on the single MI300X are serialized by the existing lease/fencing mechanism.
 
-## 8. Source references
+## 9. Dynamic chip allocation and immediate agent dispatch
+
+The linked work order is the canonical implementation brief: [MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md](MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md).
+
+Key changes from the earlier conservative profile:
+- Treat AMD SPX/DPX/CPX as measurable hardware execution profiles, not as dynamic per-request knobs.
+- Add a physical-socket/partition topology model. One MI300X in CPX enumerates eight logical GPUs; the benchmark still records one physical card.
+- DPX is the first multi-worker packing candidate because each logical device has 96 GB. CPX is gated on 24 GB per partition and exact model/runtime/KV fit; the 29 GB Seekr row-FP8 artifact does not fit independently in one CPX partition.
+- Use AMD Hyperloom as an agentic optimization researcher under deterministic benchmark/evaluator control; do not accept its Qwen-specific speedup as an Inkling result.
+- Add Octave KV (`gfx942`) as a high-priority KV-capacity experiment only after exact Inkling attention-path and quality validation.
+- Model P/D disaggregation across partitions in simulation first; the 8-GPU published P/D gains are not single-chip evidence.
+- Build a dynamic resource allocator for compute, HBM/KV, queue slots, CPU/tokenizer threads, storage/network and agent admission. Do not let the optimizer change hardware partition mode or reload the driver.
+
+The current no-GPU coding wave is split into benchmark/topology truth, dynamic allocator/simulator, Hyperloom/runtime compatibility, Chrome/Node Agent UI, and coding-output accounting/evaluator. All work reuses existing owners and EventStore/lease/STOP; no parallel scheduler or benchmark is created.
+
+## 10. Source references
 
 - Thinking Machines Lab, Inkling 2 Mini model card: https://thinkingmachines.ai/model-card/inkling-2-mini/
 - Hugging Face, Inkling 2 Mini architecture and inference guide (including SGLang `SM103` prerequisite): https://huggingface.co/blog/inkling2mini
@@ -166,3 +181,9 @@ Use the existing INF-094..INF-100 work-package owners in PR #94/#88; do not dupl
 - vLLM engine arguments: https://docs.vllm.ai/en/stable/configuration/engine_args/
 
 **Safety and evidence boundary:** this document does not run hardware, download the model, rent compute, create spend, deploy a node, execute live Web3 actions, merge PRs or promote a model profile. All live actions remain behind the existing explicit approval, safety-default-off and exclusive-lease gates.
+
+- AMD MI300X compute/memory partitioning: https://instinct.docs.amd.com/projects/amdgpu-docs/en/latest/gpu-partitioning/mi300x/overview.html
+- AMD SMI partition lifecycle and physical socket identity: https://rocmdocs.amd.com/projects/amdsmi/en/latest/conceptual/partition.html
+- AMD Hyperloom agentic optimization: https://github.com/AMD-AGI/Hyperloom
+- vLLM Octave KV on gfx942: https://github.com/vllm-project/vllm/issues/59773
+- MI300X dynamic resource allocator and agent work order: MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md
