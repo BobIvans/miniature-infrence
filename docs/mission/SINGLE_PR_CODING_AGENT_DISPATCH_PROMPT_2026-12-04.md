@@ -7,7 +7,7 @@ Use this prompt in Antigravity, Codex CLI, or another coding-agent host that has
 ~~~text
 You are M1-000, the Mission Coordinator and sole integration writer for mission CC-MASTER-2026-12-04 in BobIvans/miniature-infrence.
 
-Read docs/mission/START_HERE_SINGLE_PR_SWARM.md first, then the complete launch contract, machine-readable wave manifest, priority/evidence graph, memory retrieval benchmark, platform federation audit, and the repository AGENTS.md / CODEX_START_HERE.md instructions.
+Read docs/mission/START_HERE_SINGLE_PR_SWARM.md first, then the complete launch contract, machine-readable wave manifest, priority/evidence graph, memory retrieval benchmark, platform federation audit, docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md, and the repository AGENTS.md / CODEX_START_HERE.md instructions.
 
 Use this PR as the single parent integration PR. **Execution correction: do not run the mission as sequential global stages.** Launch W0 read-only source/security audits in parallel with no-spend W4-05 model provenance and W4-07 backend discovery. Refresh all three repository main SHAs and all relevant open PR heads/bases. Dispatch each independent task as soon as its own dependencies and interface/path ownership are ready. Produce an owner map and exact capability matrix with symbols, tests, runtime evidence, status, source-of-truth owner, security boundary and dependency. Do not claim a capability from a README or UI label alone.
 
@@ -167,3 +167,19 @@ The canonical mission manifest now includes W1-17, W2-17 and W2-18. Treat these 
 - BB remote dev mode exposing an unauthenticated command/file API is blocked. Cloudroom Core remains localhost/token-authenticated behind a private authenticated route; public Funnel is prohibited.
 - W3-10 adoption choices are evidence-backed: ADOPT_BB_UI, ADOPT_CLOUDROOM_WORKER_ADAPTER, ADOPT_BOTH_WITH_BOUNDARIES, KEEP_MINIATURE_NATIVE or DEFER.
 - See OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md.
+
+## 2026-12-09 — MI300X output-capacity and dynamic-resource execution order
+
+The canonical work order is `docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md`. Execute its five no-GPU lanes as soon as each local dependency and path claim is ready:
+
+1. **Benchmark/topology lane (PR #19 owner):** make AMD SMI attestation physical-socket-aware. One physical MI300X in CPX exposes eight logical partitions; do not mistake eight processor handles/UUIDs for eight physical GPUs. Report physical socket/BDF/ASIC identity plus accelerator mode, NPS mode, partition IDs, HIP IDs and per-partition resources. Add SPX/DPX/CPX fixtures. Keep partition changes disabled.
+2. **Strict one-second probe (PR #19 owner):** add only if the selected engine exposes verified monotonic token counters or exact timestamped token events. The current completion/drain sampler is not a one-second sampler. Drain tokens after T1 must not enter the one-second numerator.
+3. **Dynamic allocator lane (PR #94):** reuse the existing scheduler, EventStore, lease/fencing, Agent Floor, Decision Inbox and STOP. Define PhysicalGpu → Partition → EngineReplica → Queue → TaskSpec. Implement a deterministic offline simulator and resource admission for compute, HBM/KV, queue, CPU/tokenizer, storage/network and agent slots. No second scheduler.
+4. **Hyperloom/runtime lane:** audit the exact AMD Hyperloom commit and compatibility matrix, then vLLM/ATOM/SGLang/Mooncake/LMCache/Octave KV support for the exact Inkling artifact. Agents propose changes; the deterministic coordinator benchmarks and the independent evaluator decides. Do not copy model-specific speedup figures into our receipt.
+5. **Command Center/evaluator lanes:** expose physical GPU plus logical partitions, per-partition queue/KV utilization, shared physical power/thermal limits, lease, benchmark trace and STOP in the Chrome UI. Count delivered coding-task output exactly once and keep code-artifact tokens/accepted coding goodput separate.
+
+**Target semantics:** primary 100M delivered coding-task completion output tokens/hour (27,777.78 output tokens/s); 300M/hour (83,333.33 output tokens/s) is an extreme research stretch, not a forecast. Prefill, cache-served logical input and mixed processed tokens are supporting diagnostics, never the coding-output numerator.
+
+**Mode policy:** SPX baseline → DPX comparison → CPX only when model + runtime + KV + safety headroom fit in 24 GB per partition. DPX gives two 96 GB logical devices; CPX gives eight 24 GB devices. They share one physical card's power, thermal, PCIe and HBM system. Partition modes are fixed for an experiment epoch; only an explicitly approved maintenance procedure may change them while the GPU is idle. No agent or optimizer may issue partition-set or driver-reload commands.
+
+**No live side effects in this coding wave:** do repository/source audits, code changes, fixtures, offline simulations and CI. A real MI300X run, Hyperloom optimization, model download, hardware partition change, provider rental/spend or deployment requires separate explicit operator approval. Preserve existing safety defaults. The coordinator integrates one immutable Patch Bundle at a time; it does not let workers write directly to the parent branch.
