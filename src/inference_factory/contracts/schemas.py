@@ -16,6 +16,18 @@ from inference_factory.contracts.integrity import GenerationIntegrityEvent
 from inference_factory.contracts.lease import Lease
 from inference_factory.contracts.task import Task
 from inference_factory.contracts.worker import WorkerCapability
+from inference_factory.compute.contracts import (
+    ComputeNode,
+    NodeIdentity,
+    NodeCapabilities,
+    ResourceSnapshot,
+    RuntimeProfile,
+    ComputeLease,
+    HealthReceipt,
+    RunReceipt,
+    CostReceipt,
+    RevocationReceipt,
+)
 
 EXPORTED_SCHEMAS: dict[str, type] = {
     "ChangeIntent": ChangeIntent,
@@ -25,6 +37,16 @@ EXPORTED_SCHEMAS: dict[str, type] = {
     "WorkerCapability": WorkerCapability,
     "EvaluationReceipt": EvaluationReceipt,
     "GenerationIntegrityEvent": GenerationIntegrityEvent,
+    "ComputeNode": ComputeNode,
+    "NodeIdentity": NodeIdentity,
+    "NodeCapabilities": NodeCapabilities,
+    "ResourceSnapshot": ResourceSnapshot,
+    "RuntimeProfile": RuntimeProfile,
+    "ComputeLease": ComputeLease,
+    "HealthReceipt": HealthReceipt,
+    "RunReceipt": RunReceipt,
+    "CostReceipt": CostReceipt,
+    "RevocationReceipt": RevocationReceipt,
 }
 
 SCHEMA_DIRNAME = "schemas"

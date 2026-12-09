@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compute_failover_policy.schema.json",
+  "title": "ComputeFailoverPolicy",
+  "description": "Explicit owner-approved limits for automatic replacement-instance provisioning after a compute instance terminates. Tab reload alone never triggers provisioning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "mission_id",
+    "enabled",
+    "approved_by",
+    "approval_receipt_id",
+    "allowed_backend_profile_ids",
+    "allowed_provider_skus",
+    "max_replacement_attempts",
+    "max_hourly_cost",
+    "max_additional_total_cost",
+    "max_total_runtime_minutes",
+    "expires_at",
+    "require_model_compatibility",
+    "require_checkpoint_integrity",
+    "tab_reload_can_trigger_failover",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compute-failover-policy.v1"
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "approval_receipt_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "allowed_backend_profile_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "allowed_provider_skus": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "max_replacement_attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "max_hourly_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_additional_total_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_total_runtime_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "require_model_compatibility": {
+      "const": true
+    },
+    "require_checkpoint_integrity": {
+      "const": true
+    },
+    "tab_reload_can_trigger_failover": {
+      "const": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "enabled": {
+            "const": true
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approved_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_receipt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allowed_backend_profile_ids": {
+            "minItems": 1
+          },
+          "allowed_provider_skus": {
+            "minItems": 1
+          },
+          "max_replacement_attempts": {
+            "minimum": 1
+          },
+          "max_hourly_cost": {
+            "exclusiveMinimum": 0
+          },
+          "max_additional_total_cost": {
+            "exclusiveMinimum": 0
+          },
+          "max_total_runtime_minutes": {
+            "minimum": 1
+          }
+        }
+      }
+    }
+  ]
+}

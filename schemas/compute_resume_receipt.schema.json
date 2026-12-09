@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compute_resume_receipt.schema.json",
+  "title": "ComputeResumeReceipt",
+  "description": "Evidence that a logical agent run was safely resumed on a replacement compute instance from an externally stored checkpoint.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "resume_id",
+    "checkpoint_id",
+    "checkpoint_sha256",
+    "mission_id",
+    "task_id",
+    "logical_run_id",
+    "previous_attempt_id",
+    "new_attempt_id",
+    "new_session_id",
+    "source_instance_id",
+    "target_instance_id",
+    "target_backend_profile_id",
+    "task_spec_sha256",
+    "resume_from_event_cursor",
+    "fencing_token",
+    "model_compatibility_verdict",
+    "workspace_restore_verdict",
+    "kv_cache_disposition",
+    "completed_action_dedupe_count",
+    "resumed_at",
+    "verdict"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compute-resume-receipt.v1"
+    },
+    "resume_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "checkpoint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "logical_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "previous_attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "new_attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "new_session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source_instance_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "target_instance_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "target_backend_profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "resume_from_event_cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fencing_token": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "model_compatibility_verdict": {
+      "enum": [
+        "EXACT_PROFILE_MATCH",
+        "QUALIFIED_COMPATIBLE_PROFILE",
+        "BLOCKED_INCOMPATIBLE",
+        "UNKNOWN"
+      ]
+    },
+    "workspace_restore_verdict": {
+      "enum": [
+        "HASH_VERIFIED",
+        "BLOCKED_HASH_MISMATCH",
+        "RESTORE_PENDING"
+      ]
+    },
+    "kv_cache_disposition": {
+      "enum": [
+        "NOT_USED",
+        "RESTORED_EXACT_PROFILE",
+        "DISCARDED_AND_RECOMPUTED",
+        "PORTABILITY_UNKNOWN"
+      ]
+    },
+    "completed_action_dedupe_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "resumed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verdict": {
+      "enum": [
+        "RESUMED",
+        "QUEUED_FOR_CAPACITY",
+        "BLOCKED_COMPATIBILITY",
+        "BLOCKED_CHECKPOINT_INTEGRITY",
+        "BLOCKED_BUDGET_OR_APPROVAL"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "receipt_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
