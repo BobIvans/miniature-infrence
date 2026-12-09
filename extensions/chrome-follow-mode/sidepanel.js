@@ -18,6 +18,10 @@ let sentenceIndex = 0;
 let currentUtterance = null;
 let recognition = null;
 let micActive = false;
+let micStream = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let recordedUrl = null;
 let sourceKind = "selected_visible_text";
 let voices = [];
 
@@ -248,18 +252,102 @@ function appendTranscript(text) {
   transcriptField.scrollTop = transcriptField.scrollHeight;
 }
 
+
+async function ensureMicStream() {
+  if (micStream?.active) return micStream;
+  if (!navigator.mediaDevices?.getUserMedia) {
+    throw new Error("Запись с микрофона недоступна в этом браузере.");
+  }
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  return micStream;
+}
+
+function refreshRecordingControls() {
+  const state = mediaRecorder?.state ?? "inactive";
+  $("recordStart").disabled = state === "recording" || state === "paused";
+  $("recordPause").disabled = state !== "recording";
+  $("recordResume").disabled = state !== "paused";
+  $("recordStop").disabled = state === "inactive";
+}
+
+async function startRecording() {
+  try {
+    if (mediaRecorder && mediaRecorder.state !== "inactive") return;
+    const stream = await ensureMicStream();
+    const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg"]
+      .find((candidate) => MediaRecorder.isTypeSupported?.(candidate));
+    mediaRecorder = mimeType
+      ? new MediaRecorder(stream, { mimeType })
+      : new MediaRecorder(stream);
+    recordedChunks = [];
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data?.size) recordedChunks.push(event.data);
+    };
+    mediaRecorder.onstop = () => {
+      const type = mediaRecorder?.mimeType || "audio/webm";
+      const blob = new Blob(recordedChunks, { type });
+      if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+      recordedUrl = URL.createObjectURL(blob);
+      $("recordedAudio").src = recordedUrl;
+      $("recordedAudio").hidden = false;
+      $("saveAudio").href = recordedUrl;
+      $("saveAudio").download = `miniature-voice-${new Date().toISOString().replaceAll(":", "-")}.webm`;
+      $("saveAudio").textContent = `Сохранить запись (${Math.round(blob.size / 1024)} KiB)`;
+      $("saveAudio").hidden = false;
+      $("recordStatus").textContent = "● Запись остановлена — прослушай и сохрани файл вручную";
+      refreshRecordingControls();
+      if (!micActive) releaseMicStream();
+    };
+    mediaRecorder.start(1000);
+    $("recordStatus").textContent = "● ИДЁТ ЗАПИСЬ — аудио остаётся в памяти этой панели";
+    refreshRecordingControls();
+  } catch (error) {
+    $("recordStatus").textContent = error.message || String(error);
+  }
+}
+
+function pauseRecording() {
+  if (mediaRecorder?.state !== "recording") return;
+  mediaRecorder.pause();
+  $("recordStatus").textContent = "Ⅱ Запись на паузе";
+  refreshRecordingControls();
+}
+
+function resumeRecording() {
+  if (mediaRecorder?.state !== "paused") return;
+  mediaRecorder.resume();
+  $("recordStatus").textContent = "● ИДЁТ ЗАПИСЬ";
+  refreshRecordingControls();
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  } else {
+    $("recordStatus").textContent = "● Запись выключена";
+    refreshRecordingControls();
+  }
+}
+
+function releaseMicStream() {
+  if (!micStream) return;
+  for (const track of micStream.getTracks()) track.stop();
+  micStream = null;
+}
+
 function stopRecognition() {
   if (!recognition) return;
   try { recognition.stop(); } catch { /* It may already be stopped. */ }
   recognition = null;
   micActive = false;
+  if (!mediaRecorder || mediaRecorder.state === "inactive") releaseMicStream();
   document.body.classList.remove("mic-active");
   $("micStatus").textContent = "Микрофон выключен";
   micStartButton.disabled = false;
   micStopButton.disabled = true;
 }
 
-function startRecognition() {
+async function startRecognition() {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) {
     $("micStatus").textContent = "Распознавание речи недоступно в этом браузере.";
@@ -286,8 +374,11 @@ function startRecognition() {
       if (command === "pause") pauseReading();
       else if (command === "resume") resumeReading();
       else if (command === "stop") stopReading();
-      else if (command === "record_stop") stopRecognition();
-      else if (command === "record_start") $("micStatus").textContent = "● Микрофон уже активен";
+      else if (command === "record_start") void startRecording();
+      else if (command === "record_pause") pauseRecording();
+      else if (command === "record_resume") resumeRecording();
+      else if (command === "record_stop") stopRecording();
+      else if (command === "mic_stop") stopRecognition();
       else appendTranscript(text);
     }
   };
@@ -300,8 +391,10 @@ function startRecognition() {
       try { instance.start(); } catch { stopRecognition(); }
     }
   };
-  try { instance.start(); }
-  catch (error) {
+  try {
+    await ensureMicStream();
+    instance.start();
+  } catch (error) {
     $("micStatus").textContent = error.message || String(error);
     stopRecognition();
   }
@@ -314,6 +407,10 @@ $("resume").addEventListener("click", resumeReading);
 $("stop").addEventListener("click", stopReading);
 $("micStart").addEventListener("click", startRecognition);
 $("micStop").addEventListener("click", stopRecognition);
+$("recordStart").addEventListener("click", startRecording);
+$("recordPause").addEventListener("click", pauseRecording);
+$("recordResume").addEventListener("click", resumeRecording);
+$("recordStop").addEventListener("click", stopRecording);
 $("copyTranscript").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(transcriptField.value);
@@ -331,5 +428,9 @@ textField.addEventListener("input", () => {
 
 window.addEventListener("pagehide", () => {
   stopReading();
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    try { mediaRecorder.stop(); } catch { /* Panel is closing. */ }
+  }
   stopRecognition();
+  if (recordedUrl) URL.revokeObjectURL(recordedUrl);
 });
