@@ -3827,7 +3827,7 @@
         {
           "id": "W4-04",
           "owner": "M1-008",
-          "scope": "Run the early, reproducible Inkling 2 Mini raw-throughput baseline and controlled concurrency sweep as soon as its local candidate, durability, STOP/destroy and approval gates pass. This benchmark runs in parallel with agent/Tab implementation and does not wait for W2-06.",
+          "scope": "Run the early, reproducible Inkling 2 Mini throughput baseline and controlled concurrency sweep as soon as its local candidate, topology-aware benchmark, durability, STOP/destroy and approval gates pass. This starts with SPX/NPS1 and runs in parallel with agent/Tab implementation; later DPX/CPX tests are separate partition-profile experiments.",
           "dependencies": [
             "W1-02",
             "W1-09",
@@ -3836,7 +3836,8 @@
             "W4-02",
             "W4-03",
             "W4-05",
-            "W4-07"
+            "W4-07",
+            "W4-12"
           ],
           "acceptance": [
             "Start raw Inkling 2 Mini throughput qualification as soon as W4-02 hardware/launch preflight and W4-03 `EXPERIMENTAL_RUN_AUTHORIZED_PENDING_REPRODUCTION` or stronger candidate verdict, plus W1-02/W1-09/W1-10 durable STOP gates, pass; do not wait for W2-06, a two-worker swarm, full Tab or one-hour sustained qualification.",
@@ -3982,7 +3983,10 @@
             "W2-09",
             "W4-03",
             "W4-04",
-            "W4-07"
+            "W4-07",
+            "W4-12",
+            "W4-14",
+            "W4-15"
           ],
           "paths": [
             "src/inference_factory/benchmarks/optimization",
@@ -4004,7 +4008,11 @@
             "Audit NVIDIA FLARE/SM120 as a separately pinned Inkling 2 Mini candidate: resolve immutable model revision, FLARE source PR/full commit, CUDA/driver/container/compiler/kernel provenance, publisher-key trust and SHA-256 manifest. The model card reports C1/C8 tok/s 201.0/865.4 on RTX PRO 6000 Blackwell; resolve exact metric definition and independently reproduce before comparison or promotion.",
             "Include the AMD ROCm AITER master switch and compatible fused linear/MoE/RMSNorm kernels, AITER MHA versus supported Triton/split-prefill-decode alternatives, chunked prefill, batch-token budgets, sequence limits, graph/capture modes, KV/prefix cache, DSpark acceptance settings and host NUMA/thread placement as separately measured candidates.",
             "Do not blindly copy another model card's 2,048-token batch budget or 0.65 GPU memory setting; build a model-specific matched sweep and retain the best stable configuration with exact hashes.",
-            "Prepare CPU-only optimization branches and experiment fixtures in parallel, but serialize actual candidate runs on the one physical GPU lease so measurements remain attributable."
+            "Prepare CPU-only optimization branches and experiment fixtures in parallel, but serialize actual candidate runs on the one physical GPU lease so measurements remain attributable.",
+            "Add hardware partition layout as a pinned experiment dimension: SPX/NPS1 baseline, DPX/NPS2 dual-partition, and CPX/NPS4 only when each assigned model/runtime/KV replica fits the 24GB partition. Partition count is not physical GPU count.",
+            "Compare AITER, graph/capture, batch, sequence, prefix-cache, DSpark and Octave KV one variable at a time. Hyperloom may propose candidates, but deterministic benchmark receipts and independent quality evaluation decide.",
+            "Test prefill/decode disaggregation first in a simulator; only attempt a real one-card partitioned P/D topology after engine and KV-connector support for the exact Inkling artifact is proven. Multi-GPU P/D gains are not single-chip evidence.",
+            "Include dynamic resource signals and outcomes: per-partition compute, physical HBM pressure/bandwidth, KV occupancy/evictions, queue state, prefill/decode service rates, CPU/tokenizer/scheduler load, storage/network transfer and accepted coding goodput."
           ],
           "required_artifacts": [
             "baseline_bottleneck_profile",
@@ -4051,7 +4059,9 @@
             "W3-10",
             "W3-11",
             "W4-02",
-            "W4-07"
+            "W4-07",
+            "W4-12",
+            "W4-13"
           ],
           "acceptance": [
             "Deliver one authenticated Agent & Inference Floor tab with a source editor/file tree, scoped terminal/run panel, agent cards/inspector, AMD node panel, inference queue/throughput panel and optimization results panel.",
@@ -4064,7 +4074,12 @@
             "Show benchmark and profiler receipts, candidate profiles, matched baseline comparisons, evaluator verdicts and rollback/promotion status; do not display mock fixtures as live.",
             "Preserve one physical-GPU exclusive benchmark lease for isolated tests; multiple agents may work on CPU/code in parallel, while model requests share the canonical inference admission queue in explicitly labelled load tests.",
             "Enforce tenant ACL, role capabilities, exact request preview, budget approval and immediate STOP/revoke; read-only observers cannot launch, approve, mutate budgets or control the chip.",
-            "Test reconnect/replay, stale process evidence, revoked grants, failed launch, GPU disappearance, STOP/reap, unverified destroy, no telemetry counters, inaccessible provider and accessible workbench interaction."
+            "Test reconnect/replay, stale process evidence, revoked grants, failed launch, GPU disappearance, STOP/reap, unverified destroy, no telemetry counters, inaccessible provider and accessible workbench interaction.",
+            "Show one physical GPU socket/BDF with its SPX/DPX/CPX logical partition map, partition UUID/HIP ID, CU/HBM capacity and lease hierarchy; never present CPX as eight physical cards.",
+            "Show partition-level queue/KV utilization separately from parent physical-card HBM, power, thermal and PCIe constraints; mark unsupported telemetry UNKNOWN.",
+            "Display separate 30M gate, 100M delivered coding-output primary target and 300M stretch labels. Prefill, cache hits and mixed processed tokens must never be shown as coding-output progress.",
+            "Expose the hierarchy of physical GPU, logical partition, serving replica, queue, request and TaskSpec through real API/EventStore-backed projections; fixture data must be labelled SIMULATED.",
+            "Make the UI resource controls policy-bounded: queue shares and concurrency are schedulable; accelerator/NPS reconfiguration is a disabled maintenance workflow that requires a separately approved offline epoch."
           ],
           "required_artifacts": [
             "agent_inference_floor_navigation_and_layout",
@@ -4093,7 +4108,7 @@
         {
           "id": "W4-10",
           "owner": "M1-007",
-          "scope": "Qualify maximum useful single-MI300X Inkling coding inference throughput under controlled multi-agent load, including the sustained 30M delivered coding completion tokens/hour target. Separate model sequence concurrency from agent process concurrency and accepted coding goodput.",
+          "scope": "Qualify maximum useful single-MI300X Inkling coding inference throughput under controlled multi-agent load. The first strict gate is 30M delivered coding-task completion output tokens/hour; the primary target is 100M/hour (27,777.78 output tokens/s); 300M/hour (83,333.33 output tokens/s) is an extreme research stretch, not a forecast. Separate model sequence concurrency from agent process concurrency, and measure accepted coding goodput independently.",
           "paths": [
             "src/inference_factory/benchmarks/throughput_envelope",
             "schemas/inference_throughput_receipt.schema.json",
@@ -4104,27 +4119,37 @@
             "W2-14",
             "W4-04",
             "W4-08",
-            "W4-09"
+            "W4-09",
+            "W4-12",
+            "W4-13",
+            "W4-15"
           ],
           "acceptance": [
-            "Run only on one exact owner-approved AMD MI300X/gfx942 physical GPU UUID with one pinned Inkling 2 Mini checkpoint, runtime/container, ROCm/backend, tokenizer/renderer and configuration identity.",
-            "Define the qualification target as more than 30,000,000 successfully delivered coding completion output tokens during a continuous 3,600-second measurement window (>8,333.33 output tokens/s); prompt/input/prefill tokens are excluded.",
-            "Record separately all generated completion tokens, successfully delivered completion tokens, retries/wasted/cancelled tokens, input/prefill throughput, decode throughput, end-to-end output throughput and accepted coding goodput.",
-            "Ramp active model request concurrency progressively (1, 2, 4, 8, 16, 32, 64, 128, 256 and higher only when measured HBM/KV, p95 latency, error and quality limits permit); report the maximum stable/useful level and the first binding limit.",
+            "Run only on one exact owner-approved AMD MI300X/gfx942 physical GPU socket/BDF with one pinned Inkling 2 Mini checkpoint, runtime/container, ROCm/backend, tokenizer/renderer and configuration identity. Logical SPX/DPX/CPX partitions are child devices of that same physical card and never increase physical GPU count.",
+            "Define the first strict output-only gate as at least 30,000,000 successfully delivered coding-task completion output tokens during a continuous 3,600-second window (8,333.33 output tokens/s). Define the primary target as at least 100,000,000 delivered coding-task completion output tokens during a continuous 3,600-second window (27,777.78 output tokens/s).",
+            "Record 300,000,000 delivered coding-task completion output tokens/hour (83,333.33 output tokens/s) only as an EXTREME_STRETCH_RESEARCH target; do not describe it as probable, feasible or achieved without a separately reproduced receipt.",
+            "Exclude prompts, input/prefill, cache-served logical input, mixed processed tokens, tool payloads, rejected speculative drafts, retries, duplicate stream delivery, cancelled/abandoned output and non-coding workload output from the coding-output numerator.",
+            "Record separately raw generated output, target-accepted output, exactly-once delivered output, delivered coding-task output, code-artifact tokens, uncached prefill, cache-served input, mixed processed tokens, rejected drafts, retries/waste and accepted coding goodput.",
+            "Ramp active model request concurrency progressively (1, 2, 4, 8, 16, 32, 64, 128, 256 and higher only when measured HBM/KV, p95 latency, error and quality limits permit); report the maximum stable/useful level and first binding limit.",
             "Ramp actual coding worker processes separately (1, 2, 4, 8, 16 and higher only when the two-worker proof, lease isolation, RAM, evaluator and integrator capacity pass); do not infer live processes from logical task records.",
-            "Compare isolated maximum-throughput tests with a separate real coding-agent load profile. In the latter, multiple agents share one serving admission queue and use continuous batching; do not load a separate full model copy per agent by default.",
+            "Compare SPX one-engine baseline, DPX two-partition replicas and CPX partition placements as distinct profiles. DPX/CPX results still count as one physical MI300X and must include combined physical-card throughput, memory bandwidth, thermal/power and per-partition resource evidence.",
+            "Do not load the ~29GB Seekr row-FP8 artifact as a full independent replica into a CPX partition exposing 24GB. A smaller artifact requires separate exact model/runtime/quality approval and verified HBM headroom.",
+            "Compare isolated maximum-throughput tests with a separate real coding-agent load profile. In the latter, multiple agents share the canonical inference admission queue and continuous batching; do not load a separate full model copy per agent by default.",
             "Use fixed pinned coding prompts/repository fixtures, tokenizer, context/output lengths, sampling settings, cache policy, warm-up and concurrency when comparing profiles; include realistic coding tasks and independent patch/test evaluation in the mixed-workload profile.",
-            "A 30M/hour PASS requires the full hour, one physical card, complete provenance and no unapproved model/hardware substitution; a short peak or another model's result is NOT_MET for this target.",
+            "A 30M or 100M PASS requires the full hour, one physical card, complete provenance and no unapproved model/hardware substitution; a short peak or another model's result is NOT_MET for either target.",
             "Define non-regression gates for coding correctness, evaluator pass rate, source grounding, retries/rework, p95 queue/latency, OOM/failure, thermal/power limits and cost; reject a raw-token gain that damages accepted goodput.",
             "Persist every sample, raw log, workload/config/model/runtime hash, hardware fingerprint, cost, failure and teardown receipt to the external object store; stop/reap process trees and verify provider destroy/billing state before the next campaign.",
-            "If the 30M/hour target is not met, publish the best measured sustained envelope, bottleneck profile, confidence/variance and ranked next optimization hypotheses without inflating metrics or changing Inkling's trained three-pass core."
+            "If targets are not met, publish best measured sustained envelope, bottleneck profile, confidence/variance and ranked next hypotheses without inflating metrics or changing Inkling's trained three-pass core."
           ],
           "required_artifacts": [
             "inference_throughput_receipt_schema",
             "single_mi300x_max_concurrency_sweep",
             "agent_process_vs_model_sequence_ramp_receipt",
-            "one_hour_30m_coding_output_target_verdict",
+            "one_hour_30m_coding_output_gate_verdict",
+            "one_hour_100m_coding_output_target_verdict",
+            "300m_extreme_stretch_feasibility_assessment",
             "accepted_coding_goodput_and_quality_receipt",
+            "single_physical_gpu_topology_and_partition_receipt",
             "single_gpu_teardown_and_billing_verification_receipt"
           ],
           "interfaces": [
@@ -4205,6 +4230,210 @@
             "No silent paid fallback or provider quota circumvention",
             "No local Codex CLI as a prerequisite for the first user-facing Miniature site"
           ]
+        },
+        {
+          "id": "W4-12",
+          "owner": "M1-007",
+          "scope": "Extend the existing PR #19 MI300X benchmark with physical-socket-aware SPX/DPX/CPX topology discovery and a strict one-second early-signal sampler. Keep PR #19 as the benchmark code owner; PR #94 tracks the contract and cross-PR acceptance. This is a no-GPU implementation/fixture task.",
+          "dependencies": [
+            "W0-04",
+            "W0-06",
+            "W4-05",
+            "W4-07"
+          ],
+          "paths": [
+            "src/inference_factory/benchmarking/mi300x_live.py",
+            "tests/test_mi300x_live_benchmark.py",
+            "docs/benchmarking/MI300X_LIVE_QUALIFICATION_RU.md"
+          ],
+          "acceptance": [
+            "Use the pinned AMD SMI API to identify one physical MI300X socket/BDF and enumerate its logical processor/partition handles; do not equate processor handle count or partition UUID count with physical GPU count.",
+            "Record physical identity plus accelerator mode, memory mode, partition IDs, per-partition UUID/HIP IDs, CU/HBM capacity and source/timestamp for supported XCP metrics; physical-board power/thermal/PCIe limits remain parent-level constraints.",
+            "Provide deterministic fixtures for SPX=1, DPX=2 and CPX=8 logical partitions, all grouped under exactly one physical MI300X socket. Unknown SDK fields stay UNKNOWN; do not infer topology from handle count.",
+            "Keep this benchmark read-only with respect to partition configuration: no amd-smi partition set, mode change, privileged operation or driver reload.",
+            "Implement a separate one-second probe only when the exact serving engine provides verified monotonic token counters or exact timestamped token events. Warm model/graph outside the timer; sample T0, offer load for 1.000 second, sample T1.",
+            "Count only exact token-counter deltas or token events within [T0,T1]. Exclude post-window drain. Never infer token counts from SSE chunk counts or final per-request usage for requests completed after T1.",
+            "If the pinned engine lacks trustworthy in-window token semantics, emit UNSUPPORTED/INCONCLUSIVE with missing telemetry, not an estimated TPS value.",
+            "Repeat at least three one-second windows and label EARLY_SIGNAL, never PASS or one-hour qualification.",
+            "Preserve existing loopback, explicit approval, exact pin, budget, runtime, AMD-SMI, stop/reap and teardown gates for any later live experiment."
+          ],
+          "required_artifacts": [
+            "physical_gpu_socket_partition_topology_receipt",
+            "spx_dpx_cpx_fixture_test_receipt",
+            "one_second_engine_counter_semantics_receipt",
+            "one_second_early_signal_receipt_schema",
+            "post_window_drain_exclusion_test_receipt"
+          ],
+          "interfaces": [
+            "physical-gpu-topology.v1",
+            "gpu-partition-snapshot.v1",
+            "one-second-inference-sample.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No GPU execution or model load",
+            "No partition mode changes or driver reload",
+            "No fabricated one-second tokens from SSE chunks",
+            "No partition count treated as physical card count",
+            "No weakening of PR #19 approval/budget gates"
+          ],
+          "source_contract_refs": [
+            "https://instinct.docs.amd.com/projects/amdgpu-docs/en/latest/gpu-partitioning/mi300x/overview.html",
+            "https://rocmdocs.amd.com/projects/amdsmi/en/latest/conceptual/partition.html"
+          ],
+          "wave": "W4-P3-INFERENCE_FACTORY"
+        },
+        {
+          "id": "W4-13",
+          "owner": "M1-007",
+          "scope": "Implement an inference-specific multi-resource allocation adapter over the existing Mission DAG, hierarchical admission, resource-vector reservations, leases/fencing and EventStore. Build the first deterministic offline simulator; do not create a second scheduler or lease authority.",
+          "dependencies": [
+            "W1-09",
+            "W1-13",
+            "W2-01",
+            "W2-13",
+            "W2-14",
+            "W4-07"
+          ],
+          "paths": [
+            "src/inference_factory/resources/accelerator_partition_allocator.py",
+            "tests/inference/resources/test_accelerator_partition_allocator.py",
+            "schemas/accelerator_partition_snapshot.schema.json",
+            "docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md"
+          ],
+          "acceptance": [
+            "Represent PhysicalGpu → Partition[] → EngineReplica[] → Queue[] → Request/TaskSpec[] with typed physical socket/BDF, logical partition IDs, HIP IDs, mode/NPS topology, model/runtime fit, resource limits and evidence timestamps.",
+            "Use the existing physical-GPU lease as the parent authority. Child partition reservations are strictly contained subleases with monotonic fencing tokens; they cannot authorize overlapping independent physical-card benchmarks.",
+            "Allocate resource vectors across compute/CU, HBM/KV bytes and token blocks, prefill/decode queue capacity, CPU cores/RAM/tokenizer threads, storage/cache I/O, network/RDMA bandwidth when verified, agent slots and approved budget.",
+            "Use deterministic admission policies first: model fit, HBM/KV headroom, queue/deadline class, prefix locality, fairness, interactive SLO protection, background batch packing, thermal/power backpressure and no-progress handling.",
+            "All eight logical CPX partitions share one physical-card power/thermal/PCIe/HBM parent budget. Do not sum child capacities as independent physical-card capacity or imply eight independent HBM systems.",
+            "Support SPX→DPX→CPX as separate experiment epochs. No live partition-mode mutation, driver reload, root command or provider operation is exposed to the allocator.",
+            "Implement trace-replay/offline simulation for prefill/decode interference, queue scheduling, resource contention, partition placement and work stealing; label simulated data separately from GPU measurements.",
+            "Adapt concurrency, batch-token budget, engine replica selection, queue shares and CPU/tokenizer placement only through allowlisted controls. Never change model architecture/loop passes or raise spend/permissions automatically.",
+            "Return allocation decisions with expected benefit, uncertainty, constraints, fallback, rollback, profile/config hash and trace evidence; unknown telemetry cannot be treated as zero.",
+            "Demonstrate fairness and backpressure: no starvation of interactive tasks, no unbounded batch queue, no over-admission beyond KV/HBM/CPU/budget/attention capacity."
+          ],
+          "required_artifacts": [
+            "accelerator_partition_snapshot_contract",
+            "inference_resource_vector_adapter",
+            "parent_child_lease_and_fencing_tests",
+            "offline_dynamic_resource_trace_simulator",
+            "allocation_policy_ablation_receipt",
+            "scheduler_integration_and_backpressure_tests"
+          ],
+          "interfaces": [
+            "accelerator-resource-vector.v1",
+            "partition-child-reservation.v1",
+            "dynamic-inference-allocation.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No second scheduler/task ledger/EventStore/lease authority",
+            "No live GPU mode change",
+            "No privileged host control",
+            "No unapproved spend or provider provisioning",
+            "No model per agent by default",
+            "No synthetic performance proof"
+          ],
+          "wave": "W4-P3-INFERENCE_FACTORY"
+        },
+        {
+          "id": "W4-14",
+          "owner": "M1-007",
+          "scope": "Perform a source-pinned, no-spend compatibility and integration audit of AMD Hyperloom as the optimization researcher for the existing Inference Factory. Produce an Inkling/MI300X decision; do not run Hyperloom on hardware or allow it to self-approve results.",
+          "dependencies": [
+            "W0-04",
+            "W0-06",
+            "W0-09",
+            "W4-05",
+            "W4-07"
+          ],
+          "paths": [
+            "docs/mission/MI300X_HYPERLOOM_ROCM_KERNEL_AND_SERVING_COMPATIBILITY_AUDIT_2026-12-09.md"
+          ],
+          "acceptance": [
+            "Resolve the exact Hyperloom repository, MIT license, immutable release/commit, supported MI300X hardware, ROCm, Python, framework and container matrix.",
+            "Separate Hyperloom's validated support of MI300X from support of the exact Inkling 2 Mini architecture/checkpoint and Seekr row-FP8 fork. Generic framework compatibility is not model qualification.",
+            "Audit its optimization loop, agents, candidate search, kernel-edit mechanism, benchmark coordinator, correctness verifier, artifacts, session persistence, resource requirements, dependencies, security boundary, command allowlist and rollback.",
+            "Record the vendor-reported Qwen3-32B-FP8 MI300X concurrency-4 gain as THIRD_PARTY_CLAIM only; do not transfer the multiplier to Inkling.",
+            "Map supported profile controls for vLLM/SGLang/ATOM, AITER, attention/MoE kernels, Triton/HIP, graph capture, batching, cache and concurrency; identify exact version pins and unsupported options.",
+            "Confirm the Hyperloom execution path cannot change SPX/DPX/CPX or NPS modes, reload the GPU driver, provision cloud hardware, alter budgets or bypass physical-card leases.",
+            "Propose an adapter that lets Hyperloom propose a patch/config/profile while the existing deterministic benchmark coordinator and independent evaluator issue the accepted verdict.",
+            "Deliver ADOPT_FOR_RESEARCH / ADOPT_WITH_ADAPTER / DEFER / BLOCKED verdict with an SBOM/dependency/license/security and rollback review; no package installation or runtime execution in this task."
+          ],
+          "required_artifacts": [
+            "hyperloom_source_and_license_receipt",
+            "mi300x_rocm_framework_compatibility_matrix",
+            "hyperloom_inkling_applicability_verdict",
+            "optimization_loop_and_security_review",
+            "hyperloom_adoption_decision_receipt"
+          ],
+          "interfaces": [
+            "external-optimizer-adapter.v1",
+            "optimization-candidate.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No Hyperloom hardware run",
+            "No model download or dependency installation",
+            "No acceptance based on Hyperloom agent claims alone",
+            "No privileged partition changes or driver reload",
+            "No spend/provision/deployment"
+          ],
+          "wave": "W4-P3-INFERENCE_FACTORY"
+        },
+        {
+          "id": "W4-15",
+          "owner": "M1-007",
+          "scope": "Audit and simulate high-leverage KV, cache, prefill/decode and MoE serving candidates for exact Inkling 2 Mini on one MI300X. Prioritize Octave KV/gfx942 and same-card P/D/ATOM/Mooncake/MORI-IO feasibility; keep other-model and multi-GPU results separate.",
+          "dependencies": [
+            "W0-04",
+            "W4-05",
+            "W4-07",
+            "W4-12"
+          ],
+          "paths": [
+            "docs/mission/MI300X_KV_PREFIX_PD_AND_MOE_PARALLELISM_COMPATIBILITY_2026-12-09.md",
+            "src/inference_factory/benchmarks/optimization",
+            "tests/inference/optimization"
+          ],
+          "acceptance": [
+            "Audit Octave KV/k3v3 source and immutable build requirements for gfx942. Record the published MI300X capacity result separately from output tokens/s and verify support for Inkling's exact attention head dimensions, local/global attention, looped-layer cache semantics and row-FP8 runtime.",
+            "Compare KV cache candidates only as separate exact profiles: default dtype, FP8 where supported, Octave k3v3 where supported; record memory capacity, eviction, read bandwidth, latency, numerical drift, long-context recall and coding/tool correctness.",
+            "Prefix/radix cache experiments use exact shared-prefix and changed-prefix controls, cold/warm states, cache-hit counters and prefill-compute savings. Do not claim cache hits are zero HBM traffic or output decode acceleration.",
+            "Audit LMCache tiered HBM/DRAM/NVMe support and exact ROCm/gfx942 versions. Include serialization, transfer, restore, memory-copy, pinned-memory and SSD overhead; no cache tier is presumed to improve output throughput.",
+            "Audit ATOM, Mooncake and MORI-IO connector compatibility for one physical MI300X, including actual KV transport and peer-to-peer paths. P/D on one card must not be inferred from multi-GPU benchmark gains.",
+            "Build an offline discrete-event simulator for prefill/decode interference and P/D placement over SPX/DPX/CPX partitions, including duplicated model weights, KV transfer bytes/latency and shared physical HBM/power constraints.",
+            "Evaluate DP/EP vs TP as a separate model-specific option. Multi-MI300X DP8/EP8 or TP8 claims are not single-card evidence; account for weight duplication, all-to-all, KV and synchronization.",
+            "Return a source-pinned compatibility matrix and prioritized experiment plan. Real GPU experiments remain behind W4-04/W4-08 and explicit owner approval."
+          ],
+          "required_artifacts": [
+            "octave_kv_gfx942_source_and_build_receipt",
+            "inkling_kv_compatibility_verdict",
+            "prefix_cache_cold_warm_ablation_plan",
+            "lmcache_rocm_compatibility_receipt",
+            "single_card_pd_connector_matrix",
+            "offline_pd_and_partition_simulation_receipt",
+            "moe_parallelism_single_card_verdict"
+          ],
+          "interfaces": [
+            "kv-cache-profile.v1",
+            "prefill-decode-placement.v1",
+            "moe-parallelism-profile.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MODERATE",
+          "non_goals": [
+            "No Octave KV enablement without exact model validation",
+            "No multi-GPU throughput relabelled as single-chip",
+            "No unsupported P2P/KV connector claims",
+            "No model download, GPU execution, spend or deployment",
+            "No KV capacity number presented as output TPS"
+          ],
+          "wave": "W4-P3-INFERENCE_FACTORY"
         }
       ]
     },
@@ -7219,7 +7448,54 @@
       "https://docs.vllm.ai/en/latest/models/supported_models/",
       "https://rocm.docs.amd.com/en/docs-10.1.0/reference/hip-programming.html",
       "https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_guide.html"
-    ]
+    ],
+    "mi300x_partition_policy": {
+      "supported_profiles": [
+        {
+          "accelerator_mode": "SPX",
+          "memory_mode": "NPS1",
+          "logical_devices": 1,
+          "compute_units_per_logical_device": 304,
+          "hbm_gb_per_logical_device": 192
+        },
+        {
+          "accelerator_mode": "DPX",
+          "memory_mode": "NPS2",
+          "logical_devices": 2,
+          "compute_units_per_logical_device": 152,
+          "hbm_gb_per_logical_device": 96
+        },
+        {
+          "accelerator_mode": "CPX",
+          "memory_mode": "NPS4",
+          "logical_devices": 8,
+          "compute_units_per_logical_device": 38,
+          "hbm_gb_per_logical_device": 24
+        }
+      ],
+      "physical_gpu_is_acceptance_unit": true,
+      "logical_partitions_are_not_physical_gpus": true,
+      "all_partitions_share_physical_hbm_power_thermal_pcie_constraints": true,
+      "partition_child_reservation_must_be_contained_by_physical_gpu_lease": true,
+      "partition_mode_is_experiment_epoch_not_per_request_actuator": true,
+      "automatic_partition_mode_switch": false,
+      "require_all_gpu_workloads_stopped_for_partition_change": true,
+      "require_driver_reload_after_memory_partition_change": true,
+      "privileged_partition_commands_excluded_from_agent_capabilities": true,
+      "source_contract_refs": [
+        "https://instinct.docs.amd.com/projects/amdgpu-docs/en/latest/gpu-partitioning/mi300x/overview.html",
+        "https://rocmdocs.amd.com/projects/amdsmi/en/latest/conceptual/partition.html"
+      ]
+    },
+    "mi300x_measurement_policy": {
+      "strict_one_second_probe_requires_verified_monotonic_engine_counters_or_timestamped_token_events": true,
+      "exclude_post_window_drain_tokens": true,
+      "sse_chunk_count_is_not_token_count": true,
+      "unavailable_in_window_usage_verdict": "UNSUPPORTED_OR_INCONCLUSIVE",
+      "repeated_windows_minimum": 3,
+      "one_second_result_label": "EARLY_SIGNAL_NOT_QUALIFICATION",
+      "one_hour_acceptance_uses_exact_3600_second_window": true
+    }
   },
   "execution_model": {
     "mode": "CONTINUOUS_PARALLEL_CLOSED_LOOP",
@@ -7416,6 +7692,46 @@
         "W7-07",
         "W7-08"
       ]
+    },
+    {
+      "id": "DYNAMIC_SINGLE_CHIP_RESOURCE_FACTORY",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W0-04",
+        "W0-06",
+        "W0-09",
+        "W1-09",
+        "W1-13",
+        "W1-17",
+        "W2-13",
+        "W2-14",
+        "W4-05",
+        "W4-07",
+        "W4-12",
+        "W4-13",
+        "W4-14",
+        "W4-15",
+        "W4-09"
+      ]
+    },
+    {
+      "id": "100M_CODING_OUTPUT_AND_300M_STRETCH_QUALIFICATION",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W1-02",
+        "W1-09",
+        "W1-10",
+        "W2-09",
+        "W2-11",
+        "W2-14",
+        "W4-03",
+        "W4-04",
+        "W4-08",
+        "W4-10",
+        "W4-12",
+        "W4-13",
+        "W4-15"
+      ]
     }
   ],
   "observer_telemetry_policy": {
@@ -7574,5 +7890,5 @@
     "reciprocal_pitches_require_independent_sender_approval": true,
     "mutual_collaboration_requires_both_pitches_reviewed": true
   },
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-09"
 }
