@@ -253,3 +253,8 @@ PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not creat
 ## Institutional AI capital and founder ownership — 2026-12-09
 
 Read `docs/strategy/MINIATURE_INSTITUTIONAL_CAPITAL_ACCESS_AND_OWNERSHIP_PLAN_RU_2026-12-09.md` for scenario-based company funding access, primary vs secondary share proceeds, minority/control-sale options, SPV financing, OpenAI demand economics and legal gates. Source research: Studious Pancake PR #733. This is a strategy document, not a live valuation, securities offer or funding commitment.
+
+
+## Institutional AI capital pitch pack — 2027
+
+Read `docs/presentations/MINIATURE_INSTITUTIONAL_AI_CAPITAL_AND_COMPUTE_CONSORTIUM_PITCH_2027_RU.md` and `docs/presentations/MINIATURE_INSTITUTIONAL_INVESTOR_OUTREACH_BRIEFS_2027_RU.md` for the Russian investor presentation and audience-specific briefs for OpenAI, NVIDIA, BlackRock/Larry Fink, Blackstone, Brookfield, Apollo, KKR, Goldman Sachs and public-sector partners. Depends on strategy PR #112 and research PR Studious #733. All capital amounts are scenario assumptions; no partnership, outreach or funding is claimed.
