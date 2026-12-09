@@ -20,6 +20,7 @@ import json
 from pydantic import Field, model_validator
 
 from inference_factory.contracts.base import VersionedModel
+from inference_factory.memory.archive import MemoryArchive, MemoryHit
 from inference_factory.repo_intel.provider import (
     REPO_INTEL_MODES,
     RepoIntelRequest,
@@ -36,6 +37,7 @@ BLOCK_TYPES = (
     "recent_diffs",
     "accepted_patterns",
     "tool_schemas",
+    "memory_evidence",
 )
 
 _MODE_FOR_BLOCK = {
@@ -85,12 +87,21 @@ class PackRequest(VersionedModel):
     accepted_patterns: tuple[str, ...] = ()
     include_tool_schemas: bool = False
     tool_schemas_json: str | None = None
+    include_memory: bool = False
+    memory_query: str | None = None
+    memory_project_id: str | None = None
+    memory_source_kinds: tuple[str, ...] = ()
+    memory_limit: int = Field(default=5, ge=1, le=20)
     budget_bytes: int = Field(default=16_000, ge=256)
 
     @model_validator(mode="after")
     def _check_tools(self) -> "PackRequest":
         if self.include_tool_schemas and not self.tool_schemas_json:
             raise ValueError("include_tool_schemas requires tool_schemas_json")
+        if self.include_memory and not (self.memory_query or "").strip():
+            raise ValueError("include_memory requires memory_query")
+        if not self.include_memory and self.memory_query:
+            raise ValueError("memory_query requires include_memory=True")
         return self
 
 
@@ -144,6 +155,7 @@ _DEFAULT_RELEVANCE = {
     "recent_diffs": 0.6,
     "accepted_patterns": 0.5,
     "tool_schemas": 0.95,
+    "memory_evidence": 0.85,
 }
 
 
@@ -152,9 +164,11 @@ class ContextPackBuilder:
         self,
         provider: RepoIntelligenceProvider | None,
         *,
+        memory_archive: MemoryArchive | None = None,
         max_bytes: int = 16_000,
     ) -> None:
         self._provider = provider
+        self._memory_archive = memory_archive
         self._max_bytes = max_bytes
 
     def build(self, request: PackRequest, *, now: int) -> ContextPack:
@@ -167,6 +181,15 @@ class ContextPackBuilder:
 
         if request.include_tool_schemas:
             blocks.append(self._tool_schemas_block(request))
+
+        if request.include_memory:
+            if self._memory_archive is None:
+                notes.append("memory_evidence: local memory archive unavailable")
+            else:
+                memory_blocks, memory_note = self._memory_blocks(request)
+                blocks.extend(memory_blocks)
+                if memory_note:
+                    notes.append(memory_note)
 
         for block_type in ("symbols", "dep_closure", "reverse_dep_closure",
                            "related_tests", "recent_diffs", "accepted_patterns"):
@@ -236,6 +259,62 @@ class ContextPackBuilder:
                 provider_status="LOCAL",
             ),
         )
+
+
+    def _memory_blocks(
+        self, request: PackRequest
+    ) -> tuple[list[ContextPackBlock], str | None]:
+        """Build source-linked local memory blocks; never call an LLM/provider."""
+        if self._memory_archive is None or not request.memory_query:
+            return [], None
+
+        hits = self._memory_archive.search(
+            request.memory_query,
+            project_id=request.memory_project_id,
+            source_kinds=request.memory_source_kinds,
+            limit=request.memory_limit,
+        )
+        if not hits:
+            return [], "memory_evidence: no lexical source matches"
+
+        blocks: list[ContextPackBlock] = []
+        for hit in hits:
+            # Verify the full immutable artifact before using its indexed excerpt.
+            self._memory_archive.read_verified_source(hit)
+            content = json.dumps(
+                {
+                    "source_id": hit.source_id,
+                    "source_kind": hit.source_kind,
+                    "title": hit.title,
+                    "source_uri": hit.source_uri,
+                    "project_id": hit.project_id,
+                    "language": hit.language,
+                    "tags": list(hit.tags),
+                    "artifact_id": hit.artifact_id,
+                    "content_sha256": hit.content_sha256,
+                    "excerpt": hit.excerpt,
+                    "retrieval_mode": "deterministic_lexical",
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+                indent=2,
+            )
+            blocks.append(ContextPackBlock(
+                block_type="memory_evidence",
+                title=f"memory: {hit.title}",
+                content=content,
+                bytes=len(content.encode("utf-8")),
+                provenance=BlockProvenance(
+                    source_ref=f"memory:{hit.source_id}:{hit.artifact_id}",
+                    repo_sha=request.repo_sha,
+                    content_hash=hit.content_sha256,
+                    index_version="memory-lexical-v1",
+                    relevance=min(1.0, max(0.0, hit.score / 4.0)),
+                    freshness="unknown",
+                    provider_status="LOCAL_MEMORY",
+                ),
+            ))
+        return blocks, None
 
     def _query_provider(self, request: PackRequest, mode: str, now: int) -> RepoIntelResponse | None:
         if self._provider is None:
