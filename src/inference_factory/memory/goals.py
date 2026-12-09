@@ -46,7 +46,7 @@ _GOAL_PATTERNS = (
     re.compile(
         r"\b(хочу|хотим|мне нужно|нам нужно|необходимо|надо|следует|"
         r"давай|давайте|следующий шаг|позже нужно|планируем|"
-        r"нужно будет)\b",
+        r"нужно|нужно будет)\b",
         re.IGNORECASE,
     ),
     re.compile(
@@ -159,10 +159,10 @@ def _candidate_signal(sentence: str) -> tuple[CandidateType, float, str] | None:
 
     if is_question:
         return ("question", 0.78 if clean.endswith("?") else 0.68, "question_marker")
+    if is_follow_up and len(clean.split()) >= 3:
+        return ("follow_up", 0.70, "deferred_or_follow_up_phrase")
     if is_goal:
         return ("goal", 0.82, "explicit_intent_phrase")
-    if is_follow_up and len(clean.split()) >= 3:
-        return ("follow_up", 0.62, "deferred_or_follow_up_phrase")
     return None
 
 
