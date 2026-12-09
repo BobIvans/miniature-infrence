@@ -623,3 +623,42 @@ Miniature не должна рассчитывать экономику на т�
 - No investment, government application, partner submission, lobbying, fund formation, borrowing, share issuance or compute procurement is performed by this document.
 
 **Definition of success:** Miniature demonstrates a real research or enterprise workflow, obtains legitimate technical/compute participation, builds repeatable project diligence and records actual unique cash deployed. Only then can it credibly ask institutional and public partners to expand the system.
+
+
+---
+
+## 16. Дополнительная конкретика по OpenAI Genesis support — 22 июля 2026 года
+
+OpenAI опубликовала отдельное описание своей программы для Genesis researchers. В нём указаны следующие виды поддержки:
+
+- **$4M Codex access** примерно для 2,000 Genesis researchers в National Laboratories и университетах.
+- **$3M API support** для двух крупных научных кампаний.
+- Возможность предоставить участвующим исследователям **до $10M API usage за $2.5M расходов**.
+- Доступ для выбранных исследователей National Laboratories к специализированному GPT-Rosalind по допустимым биологическим проектам.
+- Ранний доступ доверенным руководителям National Laboratories к отдельным моделям и функциям для подготовки workflows, evaluation и infrastructure.
+- Дополнительный управляемый доступ к продвинутым cyber capabilities для отдельных исследователей кибербезопасности National Laboratories, работающих над defensive research.
+
+Источник: https://openai.com/index/advancing-the-next-era-of-national-science/
+
+### Как это использовать в Miniature proposal
+
+Это не свободные credits для внешнего стартапа и не cash grant. Поддержка адресована участвующим Genesis researchers, научным кампаниям и выбранным лабораториям. Мы не должны заявлять право на эти ресурсы, пока не найдена соответствующая eligibility route и не заключено соглашение с участником программы.
+
+Но она показывает, какой продуктовый формат уже используется:
+1. назначить конкретную научную команду и research problem;
+2. обеспечить approved access к Codex/API/model capabilities;
+3. использовать HPC and experimental resources;
+4. организовать повторяемый workflow;
+5. сравнить baseline и AI-assisted research;
+6. измерить воспроизводимость, время, стоимость и научный результат;
+7. проверить безопасность, data rights и human review.
+
+**Предлагаемый Miniature role:** стать workflow, provenance, permission, compute-routing и evidence layer вокруг конкретного исследовательского пилота. Просить OpenAI о техническом участии и допустимом партнёрском доступе, а не просить передать Miniature часть $200M Genesis contribution.
+
+### Не складывать публичные суммы автоматически
+
+- White House October 2026: $2.4B industry commitments для Genesis SI science tools/compute, включая $200M OpenAI.
+- OpenAI July 2026: отдельные подробные Codex/API support examples для Genesis researchers.
+- DOE July 2026: более $800M партнёрских commitments, объявленных на первом Genesis Summit.
+
+Это публикации с разной датой, уровнем детализации и возможным пересечением категорий. До получения project-level commitment ledger нельзя складывать их в один независимый «новый капитал» и тем более приписывать Miniature.
