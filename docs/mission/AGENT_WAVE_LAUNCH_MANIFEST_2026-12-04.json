@@ -5827,7 +5827,8 @@
             "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
             "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
             "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md",
-            "docs/strategy/MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md"
+            "docs/strategy/MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md",
+            "docs/archive/2026-12-09_FOUNDER_SOURCE_CAPTURE_4T_TECH_CAPITAL_BRAINSTORM.md"
           ],
           "dependencies": [
             "W0-08",
@@ -6272,7 +6273,8 @@
             "docs/mission/STARTUP_THESIS_AND_MILESTONE_ROADMAP_2026-12-05.md",
             "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
             "docs/strategy/OPENAI_TECHNOLOGY_PARTNER_PITCH_MINIATURE_2026-12-09.md",
-            "docs/strategy/MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md"
+            "docs/strategy/MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md",
+            "docs/archive/2026-12-09_FOUNDER_SOURCE_CAPTURE_4T_TECH_CAPITAL_BRAINSTORM.md"
           ],
           "acceptance": [
             "State one primary startup thesis and differentiate the first product from generic chat, cloud IDE, coding-agent orchestrator, personal knowledge archive and compute marketplace.",
