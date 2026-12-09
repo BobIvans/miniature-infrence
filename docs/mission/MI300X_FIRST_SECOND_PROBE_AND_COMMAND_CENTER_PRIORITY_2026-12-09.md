@@ -10,7 +10,7 @@ Do not launch three independent model servers on one MI300X. The first target is
 
 For Inkling 2 Mini on MI300X/gfx942, the most concrete starting point found is **Seekr's ROCm-specific vLLM build and row-FP8 checkpoint**, not the generic upstream vLLM command and not the published SGLang Mini recipe. This is third-party experimental evidence, not an upstream AMD certification.
 
-The product's current headline capacity target is **100M mixed processed tokens/hour** (input + generated output), while uncached prefill, cache-served logical input, generated output, delivered coding output and accepted coding goodput remain separate scorecards. The historic 30M delivered-coding-output gate in the earlier campaign is a distinct metric, not a lower rung of 100M mixed tokens/hour.
+The product's current headline capacity target is **100M qualified processed tokens/hour** (uncached prefill actually computed + accepted target output delivered once). Cache-served logical input, generated output, delivered coding output and accepted coding goodput remain separate scorecards. The historic 30M delivered-coding-output gate in the earlier campaign is a distinct metric, not a lower rung of 100M mixed tokens/hour.
 
 ## 2. Current compatibility evidence and engine decision
 
