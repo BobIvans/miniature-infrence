@@ -223,3 +223,14 @@ This PR reuses PR #95 as the canonical funding opportunity register and PR #99 a
 - [2026-12-09_USER_900B_OPENAI_TRUMP_US_EU_CAPITAL_FLOW_REQUEST.md](../archive/2026-12-09_USER_900B_OPENAI_TRUMP_US_EU_CAPITAL_FLOW_REQUEST.md) — preserves the founder's latest request as historical source material, not third-party funding evidence.
 
 PR #102 is stacked on PR #101 and reuses PR #95, #99, #100 and #101. No new funding register, AUM ledger, function registry or memory store is introduced.
+
+
+## PR #105 — $12B Western Frontier AI Acceleration Compact and OpenAI presentation package
+
+- [MINIATURE_WESTERN_FRONTIER_AI_ACCELERATION_COMPACT_12B_24M_2027_2028.md](../strategy/MINIATURE_WESTERN_FRONTIER_AI_ACCELERATION_COMPACT_12B_24M_2027_2028.md) — 24-month $12B ecosystem target, financing sources vs uses, stage gates, $100B/$900B scale ladder, U.S.-led/allied-compatible governance, public benefit, safety, and partner roles.
+- [MINIATURE_OPENAI_COLLABORATION_PITCH_2027.md](../presentations/MINIATURE_OPENAI_COLLABORATION_PITCH_2027.md) — 12-slide English OpenAI partnership pitch with Russian founder notes, 90-day pilot proposal, Apps SDK/MCP integration, measurable scorecard, explicit resource request and separate optional equity discussion.
+- [US_EU_PUBLIC_PRIVATE_AI_ACCELERATION_COMPACT_BRIEF_12B.md](../presentations/US_EU_PUBLIC_PRIVATE_AI_ACCELERATION_COMPACT_BRIEF_12B.md) — non-partisan U.S./allied public-sector concept note and government ask.
+- [INSTITUTIONAL_CAPITAL_PARTNER_BRIEF_12B.md](../presentations/INSTITUTIONAL_CAPITAL_PARTNER_BRIEF_12B.md) — project finance, data-room requirements, investor roles, diligence and next-step request for asset managers, private credit, family offices and infrastructure investors.
+- [2026-12-09_USER_12B_TWO_YEAR_TRUMP_OPENAI_CAPITAL_PITCH_REQUEST.md](../archive/2026-12-09_USER_12B_TWO_YEAR_TRUMP_OPENAI_CAPITAL_PITCH_REQUEST.md) — exact founder request preserved as source material, not evidence of funding or policy.
+
+PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not create a duplicate funding ledger, task manifest, function registry or memory store.
