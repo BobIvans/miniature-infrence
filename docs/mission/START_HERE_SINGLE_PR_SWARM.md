@@ -258,3 +258,12 @@ Read `docs/strategy/MINIATURE_INSTITUTIONAL_CAPITAL_ACCESS_AND_OWNERSHIP_PLAN_RU
 ## Institutional AI capital pitch pack — 2027
 
 Read `docs/presentations/MINIATURE_INSTITUTIONAL_AI_CAPITAL_AND_COMPUTE_CONSORTIUM_PITCH_2027_RU.md` and `docs/presentations/MINIATURE_INSTITUTIONAL_INVESTOR_OUTREACH_BRIEFS_2027_RU.md` for the Russian investor presentation and audience-specific briefs for OpenAI, NVIDIA, BlackRock/Larry Fink, Blackstone, Brookfield, Apollo, KKR, Goldman Sachs and public-sector partners. Depends on strategy PR #112 and research PR Studious #733. All capital amounts are scenario assumptions; no partnership, outreach or funding is claimed.
+
+ 
+## AI capital acceleration and OpenAI partnership — 2026-12-09
+
+Read:
+- `docs/strategy/AI_CAPITAL_ACCELERATION_55T_GLOBAL_MARKET_PLAYBOOK_RU_2026-12-09.md` — full financing-rails map, the $5.5T 2026–2030 market context, an explicitly extreme 12-month ecosystem scenario, capital-flow acceleration mechanisms, anti-double-counting controls, risks and 12-month implementation gates.
+- `docs/presentations/OPENAI_PARTNERSHIP_MULTIPATH_PITCH_AND_PILOT_OUTCOMES_RU_2027.md` — six distinct OpenAI partnership approaches, pitch variants, 90-day pilot and measurable outcomes.
+
+These extend Miniature #113 and depend on capital/ownership PR #112 and source research Studious #733. $5.5T remains a market-wide 2026–2030 forecast; a one-year $5.5T outcome is a global ecosystem stress scenario, not a Miniature forecast. Do not mix market-wide capital with Miniature cash, project/SPV capital, founder secondary, non-cash compute or customer usage.
