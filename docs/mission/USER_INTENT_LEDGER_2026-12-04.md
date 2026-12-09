@@ -441,3 +441,55 @@ The current PR audit found #94 as the canonical Draft parent; #57 (ChatGPT Repo-
 ### Privacy and provenance
 
 This is a sanitised public projection, not a verbatim transcript. No raw private chats, advertiser credentials, cookies, browsing history, private share URLs, recording bytes, customer data or training content are committed to public Git. Exact source capture remains unverified until the user authorises a private archive/import and receives a hash-backed receipt.
+
+
+## 19. Cross-chat memory shell, global growth, public compute, voice creative and post-quantum security — 2026-12-09
+
+- Source ID: SRC-CHAT-2026-12-09-ADS-MEMORY-COMPUTE-004
+- Message ID: MSG-2026-12-09-001
+- Source capture: docs/mission/USER_SOURCE_CAPTURE_2026-12-09_ADS_MEMORY_COMPUTE.md
+- Canonical specification: docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md
+- Government letter draft: docs/mission/WHITE_HOUSE_PUBLIC_COMPUTE_ACCESS_LETTER_DRAFT_2026-12-09.md
+- Public source wording: explicitly requested by user to be preserved verbatim in this public repository for this message and the immediately preceding assistant response.
+- Capture completeness: this one user message and prior answer are captured; this is not a complete account history or a private archive import.
+
+### User-authored intent projection
+
+The user wants Miniature to become a provider-neutral, low-friction AI memory/execution shell across PC, mobile and browser environments; to preserve unique facts, ideas, decisions and goals across user-authorised AI chats and libraries; to detect unanswered questions and unfinished aims; to route them back to one or more authorised AI sessions; and to schedule, automate and verify progress.
+
+The user also wants a more ambitious global marketing, sponsored-discovery and compute-provider network; OpenAI/ChatGPT Ads and Partner Network engagement; distribution through X/web/Chrome/mobile and other partners; transparent data/training-sharing options; free/low-bandwidth user access where funded and lawful; compute contribution/revenue-sharing; Russian storytelling, rap and user-voice marketing; public compute proposals in the U.S./EU; and future-ready security.
+
+### Engineering and legal boundaries
+
+- ChatGPT Pro remains ad-free as a viewer plan. The “New to ChatGPT ads?” prompt on Pro is advertiser onboarding. OpenAI Ads Manager, Partner Network, ChatGPT App/MCP, API inference and a commercial revenue-share agreement are distinct.
+- OpenAI Partner Network Technology/Marketplace application is a possible future route, not a confirmed partnership. Thinking Machines Lab outreach must be company-to-company, complementary and evidence-based; no assumption about Mira Murati's personal interest or company sale.
+- The six partner routes are captured in the architecture document. Device/store distribution does not grant store-user identities or universal OS/cookie access. Global growth network is a future federated partner inventory marketplace, not cross-site surveillance.
+- ChatGPT Ads context may influence relevance; advertisers do not get private conversations. Miniature must likewise separate contextual placement from access to private source content.
+- Two AI sessions can share a versioned authorised memory shell and handoff records, but separate context windows do not pool into a single 2M-token context. Each session gets its own finite, source-linked ContextBundle and exact receipt.
+- Durable memory is private external storage with ACL, quotas, retention, integrity and deletion/export controls; it is not infinite context, unlimited storage or indefinite retention.
+- OpenAI supported-country list currently omits Russia; do not offer unsupported ChatGPT access, proxy around provider restrictions or promise universal provider availability. Provide only legally available provider routes.
+- Resource contribution is opt-in, metered and revocable. No generic residential-IP proxy resale or unapproved third-party egress. RAM is reserved for bounded isolated jobs, not magically pooled.
+- No government application should hide a 10B resource request or confuse GPU-hours, accelerator-hours, model tokens and credits. The proposed public letter is a draft with explicit placeholders and has not been sent. A 1% equity sale is separate from public compute and must not be presented as an undisclosed quid pro quo.
+- “Unlimited free storage for one year” is not an approved claim; require finite quotas, cost, retention and restore proof.
+- Post-quantum security is a cryptographic-agility/migration research requirement based on NIST standards, not a claim that quantum PCs automatically improve latent-space reasoning or make Miniature quantum-proof.
+- User voice/music/rap marketing uses user-owned recordings and rights-cleared music; no third-party voice impersonation or unapproved publication.
+
+### New task ownership
+
+W7-21 Cross-Chat Memory Shell and Aim Revival; W7-22 Public Compute Access and Resource Opportunity Gateway; W7-23 Federated Growth and Sponsored Marketplace Network; W7-24 Russian/English Story, Voice and Music Creative Factory. Existing owners W0-06, W1-02, W1-15, W1-18, W2-03, W2-17, W2-26, W7-09, W7-13, W7-17, W7-18 and W7-19 are extended rather than duplicated.
+
+### Related PR audit
+
+- PR #94 remains the canonical parent mission.
+- PR #95 already contains the 2026-12-09 EU/LIAA/EuroHPC/provider-credit compute runway; reuse it rather than duplicating a second grant tracker.
+- PR #57 records a ChatGPT Repo-to-Agent-Swarm SaaS integration concept.
+- PR #65 records Riga/EU compute and an X launch plan.
+- PR #67 records music/TikTok creator automation.
+- PR #71 records an AI/compute/Web3 hub and X copy.
+- PR #87 records a Chrome-first Control Center source candidate.
+- PR #88 is a large aggregate runtime source candidate.
+All remain separate Draft/source candidates unless their exact branch/CI/runtime evidence changes; none is proof of an approved OpenAI partnership, campaign, live swarm or delivered marketplace.
+
+### Source handling
+
+This is a user-authorised verbatim public capture for the exact message and preceding assistant response referenced above. Future messages should be preserved as original occurrences in an authorised private archive when available; the public repository receives a sanitised projection by default. Exact verbatim public capture requires a specific user request. No private third-party archive, credentials, cookies, browser history, raw voice recordings or ChatGPT private account history is included.
