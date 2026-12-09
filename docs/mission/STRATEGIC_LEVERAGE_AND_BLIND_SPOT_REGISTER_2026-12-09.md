@@ -240,3 +240,10 @@ The highest-leverage direction is **verified end-to-end execution plus human-att
 For immediate engineering, finish the known Miniature P0 control-plane work and prove one real task through a real worker, independent evaluator, artifact receipt, STOP and restart. In parallel, qualify the exact Studious-to-Miniature context-capsule pair. The first genuinely new product-control candidate is the Operator Attention / Decision Inbox, because a large swarm that overwhelms its human supervisor is not a scalable product.
 
 Treat token usage, routing and cache as measurable subsystems in this outcome loop. Optimise them after the workflow has a trustworthy quality and recovery baseline. Then run one design-partner experiment before expanding into a universal marketplace.
+
+
+## Addendum — MI300X inference optimisation is a parallel technical campaign (2026-12-09)
+
+The outcome-first product priority does **not** mean we should postpone inference optimisation. It means the 30M/hour objective is a concrete technical programme inside the Inference Factory, not a substitute for accepted user outcomes. Future swarms should run this campaign in parallel with Command Center, LAYA, worker and evaluator work, using the existing INF-094..INF-100 owners rather than creating duplicate work packages.
+
+The campaign contract, metric separation, reuse map across Miniature/Studious, parallel work lanes, one-GPU experiment isolation, browser-tab boundary and one-versus-two-MI300X decision are documented in [ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md](docs/mission/ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md). The primary 30M counter is delivered coding-task completion output on one physical MI300X; raw generated output, code-artifact tokens and accepted coding goodput remain separate. No GPU run or spend is implied.
