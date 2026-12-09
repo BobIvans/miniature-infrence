@@ -142,14 +142,47 @@ def _read_export(path: Path) -> tuple[bytes, str]:
     return raw, text
 
 
-def _iter_messages(conversation: dict[str, Any]) -> tuple[list[tuple[str, str]], int, int]:
+
+def _ordered_message_nodes(conversation: dict[str, Any]) -> list[dict[str, Any]]:
     mapping = conversation.get("mapping")
     if isinstance(mapping, dict):
-        nodes = list(mapping.values())
-    elif isinstance(conversation.get("messages"), list):
-        nodes = conversation["messages"]
-    else:
-        raise ChatGPTExportError("conversation does not contain a mapping or messages list")
+        current_node = conversation.get("current_node")
+        if current_node is not None and str(current_node) in mapping:
+            path: list[dict[str, Any]] = []
+            seen: set[str] = set()
+            node_id = str(current_node)
+            while node_id and node_id not in seen:
+                seen.add(node_id)
+                node = mapping.get(node_id)
+                if not isinstance(node, dict):
+                    break
+                path.append(node)
+                parent = node.get("parent")
+                node_id = str(parent) if parent is not None else ""
+            return list(reversed(path))
+
+        indexed = list(enumerate(mapping.values()))
+
+        def sort_key(pair: tuple[int, Any]) -> tuple[int, float, int]:
+            index, node = pair
+            message = node.get("message") if isinstance(node, dict) else None
+            value = message.get("create_time") if isinstance(message, dict) else None
+            try:
+                return (0, float(value), index)
+            except (TypeError, ValueError):
+                return (1, float(index), index)
+
+        indexed.sort(key=sort_key)
+        return [node for _index, node in indexed if isinstance(node, dict)]
+
+    messages = conversation.get("messages")
+    if isinstance(messages, list):
+        return [node for node in messages if isinstance(node, dict)]
+    raise ChatGPTExportError("conversation does not contain a mapping or messages list")
+
+
+def _iter_messages(conversation: dict[str, Any]) -> tuple[list[tuple[str, str]], int, int]:
+    nodes = _ordered_message_nodes(conversation)
 
     fragments: list[tuple[str, str]] = []
     imported = 0
