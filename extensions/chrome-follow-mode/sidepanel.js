@@ -273,6 +273,9 @@ function refreshRecordingControls() {
 async function startRecording() {
   try {
     if (mediaRecorder && mediaRecorder.state !== "inactive") return;
+    if (typeof MediaRecorder === "undefined") {
+      throw new Error("Запись аудио MediaRecorder не поддерживается этим браузером.");
+    }
     const stream = await ensureMicStream();
     const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg"]
       .find((candidate) => MediaRecorder.isTypeSupported?.(candidate));
