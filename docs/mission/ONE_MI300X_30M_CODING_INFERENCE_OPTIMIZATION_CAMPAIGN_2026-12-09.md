@@ -1,6 +1,6 @@
-# One-MI300X 30M Intermediate Coding Inference Qualification
+# One-MI300X 30M Coding-Output Qualification (Separate Metric)
 
-> **Scope update (2026-12-09):** 30M/hour is now the first one-card qualification rung, not the ultimate stretch goal. The canonical stretch target is **100M delivered output tokens/hour (27,777.78 tokens/s)** and the expanded quality-first campaign is [ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md](ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md). This document remains the Stage-1 30M coding-task gate; no previous result is retroactively upgraded.
+> **Scope correction (2026-12-09):** the current headline capacity target is **100M qualified processed tokens/hour** (uncached prefill actually computed + accepted target output delivered once). Cache-served logical input is a separate counter. This document preserves the historic **30M delivered coding-output tokens/hour** test as a distinct output-only qualification; it is not a lower rung of the 100M mixed processed-token target. See [the 100M quality-first factory](ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md) and [the MI300X first-second probe and command-center priority](MI300X_FIRST_SECOND_PROBE_AND_COMMAND_CENTER_PRIORITY_2026-12-09.md). No previous result is retroactively upgraded.
 
 **Date:** 2026-12-09  
 **Owner:** Miniature Inference Factory / Command Center  
@@ -13,7 +13,7 @@ Yes: future AI swarms should treat inference throughput and software optimisatio
 
 This does not replace the product-level objective of verified user outcomes. It defines a focused hardware/software objective inside the Inference Factory:
 
-- **Stage-1 qualification gate:** at least 30,000,000 delivered coding-task completion output tokens in one 3,600-second steady-state window on exactly one physical MI300X. This is an interim gate under the new 100M/hour stretch objective.
+- **Retained output-only qualification:** at least 30,000,000 delivered coding-task completion output tokens in one 3,600-second steady-state window on exactly one physical MI300X. This is a distinct historical output-only gate; it is not the first rung of the 100M mixed processed-token target.
 - **Required rate:** 8,333.33 coding-task completion output tokens/second, sustained for the complete hour.
 - **Separate quality objective:** improve accepted coding work per hour without violating correctness, regression, safety, latency, stability or cost limits.
 - **No claim of feasibility or completion:** current published evidence is far below the target, is workload-specific and is not our own measurement.
