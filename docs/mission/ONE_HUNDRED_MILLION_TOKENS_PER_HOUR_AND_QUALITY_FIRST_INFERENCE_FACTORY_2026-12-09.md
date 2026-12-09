@@ -540,3 +540,25 @@ No model weights are downloaded, no cloud GPU is provisioned or rented, no provi
 `live_enabled=false`, `sign_enabled=false`, `send_enabled=false`, `execution_authority=NONE`.
 
 **Decision:** adopt 100M delivered output tokens/hour as the one-MI300X stretch target; retain 30M/hour as the first qualification rung; optimize the full stack against independently accepted work; reuse INF-094..INF-100 and current Studious PR owners; dispatch broad parallel offline research but serialize physical GPU experiments under one exclusive lease; never trade correctness, quality or operator control for a raw TPS headline.
+
+
+---
+
+## 14. Primary references and provenance
+
+The following sources are starting evidence, not proof that this repository has reproduced their results:
+
+- **Thinking Machines Lab — Inkling 2 Mini release and model evaluation table (20 November 2026):** https://thinkingmachines.ai/news/inkling-2-mini/ . Author-reported architecture, model size, weight footprint and benchmark results. The page explicitly notes that evaluation setups vary by model.
+- **AMD — MI300X Performance Validation Guide:** https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi300x-performance-validation-guide.pdf . Vendor-reported hardware and benchmark reference; distinguish one-card from multi-card tables.
+- **AMD ROCm — MI300X LLM inference best practices:** https://rocm.blogs.amd.com/artificial-intelligence/LLM_Inference/README.html . Vendor-reported deployment and serving configuration guidance.
+- **PIE Project — AMD MI300X benchmark dashboard:** https://pie-project.org/benchmarks/platforms/amd . Third-party project benchmark results; verify exact benchmark version, request mix, batch and output-count methodology before comparing.
+- **vLLM — ROCm attention backends and AITER:** https://vllm.ai/blog/2026-02-27-rocm-attention-backend . Maintainer/vendor ecosystem benchmark claims for selected attention paths, not a universal model multiplier.
+- **AMD ROCm — vLLM V1 performance optimization:** https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html . Vendor guidance for environment flags, graph modes and backend selection.
+- **DeepSeek — V4.1 Flash model card:** https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash . Model-authored architecture and parameter disclosures.
+- **vLLM — DeepSeek V4.1 Flash serving recipe:** https://github.com/vllm-project/vllm/blob/main/recipes/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml . Maintainer recipe with platform-specific MI300X TP4/offload/graph notes and reported TP2 fit failure.
+- **AMD ROCm — speculative decoding on MI300X:** https://rocm.blogs.amd.com/artificial-intelligence/ssd_mi300x/README.html . Vendor-reported results for specific Llama 70B/draft workloads; not Inkling/DeepSeek evidence.
+- **vLLM issue #70172 — FP8 KV skip-layer fallback report (26 November 2026):** https://github.com/vllm-project/vllm/issues/70172 . Author-reported single-MI300X issue and measurements; treat as a regression lead, not a general rule.
+- **PolyKV paper:** https://arxiv.org/abs/2604.24971 . Research prototype for shared compressed KV; its evaluated models/context/agent count are much narrower than a production swarm.
+- **Anthropic — Claude Sonnet 5.5 announcement:** https://www.anthropic.com/claude-sonnet-5-5 . Vendor-reported model claims. Cross-model equivalence requires same task set, harness, tool permissions and budgets; this charter does not claim that equivalence.
+
+Evidence labels in receipts must say one of: `vendor-reported`, `maintainer-reported`, `author-reported`, `third-party-measured`, `independently-reproduced` or `forecast`. Do not collapse these provenance tiers.
