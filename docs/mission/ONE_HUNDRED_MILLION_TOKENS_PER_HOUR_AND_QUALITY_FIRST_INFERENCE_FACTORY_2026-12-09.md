@@ -52,7 +52,7 @@ Never multiply estimated gains from quantization × AITER × batching × graphs 
 
 MI300X is a 192 GB HBM device. Public results show that throughput is highly model- and workload-dependent:
 
-- AMD's MI300X validation guide reports a single-card Llama 2 70B offline result around 3,063 tokens/s. This is a historical, model-specific result, not a ceiling for every smaller model.
+- AMD's MLPerf v4.1 reporting for a single MI300X Llama 2 70B configuration is about 3,063 offline tokens/s (with about 2,520 server tokens/s). This is a historical, model-specific result, not a ceiling for every smaller model.
 - A public MI300X comparison lists batched decode above 30k tokens/s for a 0.8B-class model. This demonstrates that the 100M/hour arithmetic is not physically absurd for a small model; it does not demonstrate frontier intelligence.
 - vLLM and AMD report 1.2–4.4x AITER throughput improvements for selected MHA/MLA comparisons. That result is backend/model/workload-specific and is not a universal multiplier.
 - A reported 28,308 tokens/s would mathematically equal 101.9M tokens/hour, but this campaign does not accept that number as a verified single-MI300X frontier-model result until the original model, GPU count, precision, context, concurrency, measurement window and metric definition are checked.
@@ -549,7 +549,7 @@ No model weights are downloaded, no cloud GPU is provisioned or rented, no provi
 The following sources are starting evidence, not proof that this repository has reproduced their results:
 
 - **Thinking Machines Lab — Inkling 2 Mini release and model evaluation table (20 November 2026):** https://thinkingmachines.ai/news/inkling-2-mini/ . Author-reported architecture, model size, weight footprint and benchmark results. The page explicitly notes that evaluation setups vary by model.
-- **AMD — MI300X Performance Validation Guide:** https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi300x-performance-validation-guide.pdf . Vendor-reported hardware and benchmark reference; distinguish one-card from multi-card tables.
+- **AMD — MLPerf v4.1 MI300X submission analysis:** https://www.amd.com/en/blogs/2024/engineering-insights-unveiling-mlperf-results-on.html . Vendor-reported single-card and 8-GPU Llama 2 70B comparison; distinguish the one-card entry from multi-card system totals. **AMD — MI300X Performance Validation Guide:** https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi300x-performance-validation-guide.pdf . Hardware reference.
 - **AMD ROCm — MI300X LLM inference best practices:** https://rocm.blogs.amd.com/artificial-intelligence/LLM_Inference/README.html . Vendor-reported deployment and serving configuration guidance.
 - **PIE Project — AMD MI300X benchmark dashboard:** https://pie-project.org/benchmarks/platforms/amd . Third-party project benchmark results; verify exact benchmark version, request mix, batch and output-count methodology before comparing.
 - **vLLM — ROCm attention backends and AITER:** https://vllm.ai/blog/2026-02-27-rocm-attention-backend . Maintainer/vendor ecosystem benchmark claims for selected attention paths, not a universal model multiplier.
