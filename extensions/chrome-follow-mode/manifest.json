@@ -7,8 +7,7 @@
   "permissions": [
     "activeTab",
     "scripting",
-    "sidePanel",
-    "storage"
+    "sidePanel"
   ],
   "action": {
     "default_title": "Open Miniature Audio Follow Mode"
