@@ -37,7 +37,10 @@ export function parseVoiceCommand(value) {
     ["resume", ["продолжай", "продолжить", "возобнови", "continue", "resume", "resume reading"]],
     ["stop", ["стоп", "останови", "прекрати", "stop", "stop reading"]],
     ["record_start", ["начни запись", "запиши", "start recording"]],
-    ["record_stop", ["закончи запись", "останови запись", "stop recording"]]
+    ["record_pause", ["пауза записи", "приостанови запись", "pause recording"]],
+    ["record_resume", ["продолжи запись", "возобнови запись", "resume recording"]],
+    ["record_stop", ["закончи запись", "останови запись", "stop recording"]],
+    ["mic_stop", ["выключи микрофон", "отключи микрофон", "stop microphone"]]
   ]);
   for (const [command, phrases] of commands) {
     if (phrases.includes(text)) return command;
