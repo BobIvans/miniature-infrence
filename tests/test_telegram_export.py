@@ -121,3 +121,27 @@ def test_chunk_size_out_of_range_is_rejected(tmp_path):
             )
     finally:
         store.close()
+
+
+
+def test_telegram_import_cli_then_memory_search(tmp_path, capsys):
+    from inference_factory.cli.main import main
+
+    export = _export(tmp_path / "telegram.json", [
+        {"id": 31, "type": "message", "date": "2026-12-09",
+         "from": "Ivan", "text": "Remember the Miniature context capsule feature."},
+    ])
+    db = tmp_path / "memory.sqlite3"
+    assert main([
+        "memory", "import-telegram", str(export),
+        "--db", str(db), "--project-id", "miniature", "--language", "en",
+    ]) == 0
+    receipt = capsys.readouterr().out
+    assert "imported_messages" in receipt
+
+    assert main([
+        "memory", "search", "context capsule",
+        "--db", str(db), "--project-id", "miniature",
+    ]) == 0
+    result = capsys.readouterr().out
+    assert "message_id=31" in result
