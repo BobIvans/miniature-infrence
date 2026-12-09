@@ -36,6 +36,20 @@
     <div class="muted small">Прокрутка исходной страницы выполняется по совпадению текста. Если совпадение не найдено, чтение продолжится здесь.</div>
   </section>
 
+  <section class="recording">
+    <div class="section-title">Запись голоса</div>
+    <div id="recordStatus" class="status" role="status">● Запись выключена</div>
+    <div class="row">
+      <button id="recordStart">Начать запись</button>
+      <button id="recordPause" disabled>Пауза записи</button>
+      <button id="recordResume" disabled>Продолжить запись</button>
+      <button id="recordStop" disabled>Остановить запись</button>
+    </div>
+    <audio id="recordedAudio" controls hidden></audio>
+    <a id="saveAudio" hidden>Сохранить аудиофайл</a>
+    <p class="muted small">Запись сохраняется локально в памяти панели до ручного сохранения файла. При закрытии панели несохранённый аудиофрагмент теряется.</p>
+  </section>
+
   <section class="voice">
     <div class="row">
       <button id="micStart">Включить голосовое управление</button>
