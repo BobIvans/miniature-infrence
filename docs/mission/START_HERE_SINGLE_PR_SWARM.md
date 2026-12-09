@@ -245,3 +245,6 @@ PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not creat
 - `docs/presentations/MINIAIOS_OPENAI_TECHNICAL_PILOT_APPENDIX_2027.md` — five-slide technical pilot appendix connecting Intent Delta, Goal Evaluator and bounded agent execution to a measurable 90-day OpenAI collaboration pilot.
 
 - `docs/strategy/MINIATURE_6T_SOVEREIGN_PRIVATE_CAPITAL_FEASIBILITY_AND_MARKET_STABILITY_2026-12-09.md` — sourced feasibility memo for the $6T/24-month sovereign borrowing idea, private-wealth collateral semantics, zero-fee economics, market-stability limits and a staged project-finance alternative.
+
+- `docs/strategy/MINIATURE_GLOBAL_DEMOCRATIC_AI_COMPUTE_AND_TRILLION_CAPITAL_CONSORTIUM_BLUEPRINT_2027.md` — expanded 12-rail capital architecture, 58 experiments, universal AI access pool, $6T feasibility boundary, key-actor asks, $5/day task-reward economics and 90-day experiments.
+- `docs/presentations/MINIATURE_DEMOCRATIC_AI_COMPUTE_AND_CAPITAL_CONSORTIUM_PITCH_2027_RU.md` — 12-slide Russian pitch for the U.S., EU, OpenAI, compute providers, institutional capital and universities.
