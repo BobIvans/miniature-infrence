@@ -336,3 +336,16 @@ Additional current OpenAI Ads Manager plugin guide: https://help.openai.com/en/a
 - OpenAI Ads Manager account setup: https://help.openai.com/en/articles/20001213-setting-up-your-ads-manager-account
 
 Dynamic availability and policy statements were checked on 2026-12-09 and must be revalidated before a campaign, partner application, resource request or user-facing claim. This document is a research/task contract, not legal advice or proof of awards, partnerships, product deployment or revenue.
+
+
+### 6.3 Future conversation auto-save — private by default
+
+For a Miniature-native workspace, offer a one-time **Auto-save this workspace/thread** permission. After explicit selection of scope, purpose, source categories, retention and withdrawal method, each future visible user message can be appended as its own immutable private source occurrence. The user may separately include visible assistant final replies; those are recorded as assistant-authored records, never as user requests.
+
+The capture receipt must preserve original bytes/text, language, author/source, thread/message IDs, order/cursor, timestamp, attachment references, SHA-256, consent/purpose version, retention and any omissions. The memory system then creates separate normalized IntentFrames, novelty deltas and Aim candidates without replacing the original source.
+
+A user can pause or revoke the scope, inspect capture coverage, export the archive and request deletion/derivative processing under the data lifecycle agreement. Auto-save applies only to the selected Miniature workspace/thread/project. It does not silently capture other browser tabs, local applications, third-party accounts or the whole device.
+
+External ChatGPT and other AI histories remain separate: use official exports, approved connectors or explicit user-selected share/selection routes only. A chat URL is a locator, not full-content access. Never capture hidden chain-of-thought, internal prompts, tool scratchpads, secrets, credentials or other tenants' material.
+
+The private auto-save grant does not authorise publishing raw messages to public Git, ad targeting, third-party training or public sharing. Those require separate, purpose-specific approval. Public Git receives sanitised projections by default; exact verbatim publication requires a specific user request for that source.
