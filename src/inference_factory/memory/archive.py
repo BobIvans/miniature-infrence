@@ -294,6 +294,25 @@ class MemoryArchive:
         )
         return tuple(candidates[:limit])
 
+
+    def read_verified_source(self, hit: MemoryHit) -> str:
+        """Read a retrieved source only after re-verifying artifact identity and SHA-256."""
+        raw, meta = self._store.get_artifact(hit.artifact_id)
+        if meta.get("source_id") not in (None, hit.source_id):
+            raise MemoryIntegrityError(
+                f"artifact/source identity mismatch for {hit.source_id}"
+            )
+        if hashlib.sha256(raw).hexdigest() != hit.content_sha256:
+            raise MemoryIntegrityError(
+                f"source hash mismatch for {hit.source_id}"
+            )
+        try:
+            return raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise MemoryIntegrityError(
+                f"source is no longer valid UTF-8 for {hit.source_id}"
+            ) from exc
+
     def build_capsule(
         self,
         query: str,
