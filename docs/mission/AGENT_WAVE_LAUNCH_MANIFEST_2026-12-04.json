@@ -1399,7 +1399,8 @@
           ],
           "paths": [
             "src/inference_factory/memory/retrieval",
-            "tests/memory/retrieval"
+            "tests/memory/retrieval",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Apply exact source/message/idea/function/decision IDs and tenant ACL filters before semantic ranking.",
@@ -2167,7 +2168,8 @@
             "schemas/assistant_context_claim_receipt.schema.json",
             "src/inference_factory/context_relay",
             "tests/context_relay",
-            "docs/mission/REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md"
+            "docs/mission/REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Create immutable ContextItems with CTX ID, identity/content SHA-256, originating assistant-session label, exact source refs, destination repo owner/base SHA/path scope, compact summary, actions, decisions, open questions and artifact pointers.",
@@ -2463,7 +2465,8 @@
             "schemas/context_revision_proposal.schema.json",
             "src/inference_factory/context_registry/revisions",
             "tests/context_registry/revisions",
-            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md"
+            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "dependencies": [
             "W1-02",
@@ -2577,7 +2580,8 @@
             "schemas/context_lineage_edge.schema.json",
             "src/inference_factory/context_registry/lineage",
             "tests/context_registry/lineage",
-            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Each run records mission/task/logical-run/attempt/session/worker IDs, model/provider version, prompt-template hash, tool-schema version, ContextBundle ID/hash and output artifact hashes.",
@@ -2686,7 +2690,8 @@
             "schemas/intent_relation.schema.json",
             "src/inference_factory/intent_reconciliation/identity",
             "tests/intent_reconciliation/identity",
-            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md"
+            "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Preserve exact original text, language, source ID, source locator, author kind, timestamp and content hash; normalized text is a separate immutable derived projection.",
@@ -2865,7 +2870,9 @@
           "paths": [
             "src/inference_factory/integrations",
             "tests/integrations",
-            "schemas/integration_connection.schema.json"
+            "schemas/integration_connection.schema.json",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Use official OAuth/API mechanisms with least-privilege scopes, selected workspace/page/repository grants, explicit user initiation, token rotation, revoke and auditable access receipts.",
@@ -4565,6 +4572,10 @@
             "User can inspect, export, delete or revoke permitted recordings through the source/consent ledger.",
             "STOP immediately halts capture and produces an auditable finalisation receipt.",
             "Agent telemetry is captured by the worker host/event instrumentation rather than prompt narration; this reduces token overhead without secretly video-recording users or agents."
+          ],
+          "paths": [
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ]
         },
         {
@@ -4606,6 +4617,10 @@
             "No hidden recording",
             "No public raw-media storage",
             "No false completeness claim"
+          ],
+          "paths": [
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ]
         },
         {
@@ -4618,7 +4633,9 @@
           ],
           "paths": [
             "src/inference_factory/memory/media_retrieval",
-            "tests/memory/media_retrieval"
+            "tests/memory/media_retrieval",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Search exact IDs and metadata before semantic expansion; enforce tenant ACL and consent at query time.",
@@ -4701,7 +4718,8 @@
             "src/inference_factory/history_ingest/telegram_user_cloud",
             "schemas/telegram_user_archive_manifest.schema.json",
             "tests/history_ingest/telegram_user_cloud",
-            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md"
+            "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "dependencies": [
             "W1-02",
@@ -4770,7 +4788,8 @@
             "schemas/telegram_voice_transcript.schema.json",
             "web/command_center/library/telegram_voice",
             "tests/history_ingest/telegram_voice",
-            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md"
+            "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Support only a user-selected account/channel/source and visibly authorised browser or official client session; no reusable cookie/session export is uploaded to Miniature.",
@@ -5581,7 +5600,8 @@
             "schemas/partner_decision.schema.json",
             "schemas/partner_credit_offer.schema.json",
             "tests/partner_discovery",
-            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Default partner discovery is disabled and requires a separate purpose-specific, revocable opt-in independent from compute contribution, training, media capture, app connection and ordinary retrieval.",
@@ -5738,7 +5758,8 @@
           "paths": [
             "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md",
             "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
-            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "dependencies": [
             "W0-08",
@@ -5947,6 +5968,9 @@
             "No hidden recording",
             "No cookie/session-token harvesting",
             "No capture outside the specifically selected source"
+          ],
+          "paths": [
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ]
         },
         {
@@ -6109,7 +6133,10 @@
             "assumption_and_evidence_register"
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
-          "risk_tier": "HIGH"
+          "risk_tier": "HIGH",
+          "paths": [
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
+          ]
         },
         {
           "id": "W7-09",
@@ -6267,7 +6294,8 @@
           ],
           "paths": [
             "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
-            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Maintain a dated funding register separating non-dilutive grants/vouchers, AI Factory compute allocations, tax/payroll support, equity/quasi-equity, loans, guarantees and private investment.",
@@ -6472,7 +6500,8 @@
           ],
           "paths": [
             "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
-            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Compare at least three candidate segments: independent developers/freelancers, small engineering/product teams and research/knowledge teams; separate qualitative pain evidence, usage evidence and willingness-to-pay evidence.",
@@ -6517,7 +6546,8 @@
           ],
           "paths": [
             "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
-            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Accept a user-started screen recording or explicit media upload; preserve the private original, SHA-256, source owner, build/commit, capture date, rights/voice/bystander permissions and retention receipt.",
@@ -6572,7 +6602,8 @@
           ],
           "paths": [
             "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
-            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Maintain a dated official capability matrix for each channel: self-service country eligibility, advertiser legal-entity requirement, account verification, supported objective, API/partner availability, creative specs, moderation, billing, currency, attribution, data received and retention.",
@@ -6628,7 +6659,8 @@
           ],
           "paths": [
             "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
-            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md"
+            "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Compare direct sponsorship, fixed placements, disclosed affiliate listings and a later marketplace; calculate advertiser verification, moderation, fraud, billing, support and compliance costs before proposing a full exchange.",
@@ -6733,7 +6765,8 @@
             "W7-02"
           ],
           "paths": [
-            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md"
+            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Expose one versioned project/tenant memory shell with source, idea, Aim, decision, task, run, artifact, test and evaluation identities; retain one canonical Library/EventStore/Task DAG.",
@@ -6786,7 +6819,8 @@
           ],
           "paths": [
             "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
-            "docs/roadmap/FUNDING_AND_COMPUTE_RUNWAY_2026-12-09.md"
+            "docs/roadmap/FUNDING_AND_COMPUTE_RUNWAY_2026-12-09.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Ingest and date-stamp official opportunity data for EuroHPC AI Factories/AI Factory Antennas, LIAA, LUMI, NAIRR, NSF/DOE, universities, cloud provider startup credits and approved partner capacity.",
@@ -6839,7 +6873,8 @@
             "W7-19"
           ],
           "paths": [
-            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md"
+            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
+            "docs/mission/FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Define advertiser, publisher, sponsor, user, marketplace supplier and attribution roles with written contract, inventory ownership, country, audience and termination rights.",
@@ -6893,7 +6928,8 @@
           ],
           "paths": [
             "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
-            "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md"
+            "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
           ],
           "acceptance": [
             "Accept a Russian-language creative brief or voice brainstorm, organise it into a user-approved story, rhyme/rap/spoken-word variants, short/long script and explicit call to action.",
