@@ -313,6 +313,61 @@ class MemoryArchive:
                 f"source is no longer valid UTF-8 for {hit.source_id}"
             ) from exc
 
+
+    def relevant_excerpt(
+        self,
+        hit: MemoryHit,
+        query: str,
+        *,
+        max_bytes: int = 1_200,
+    ) -> str:
+        """Return the highest-overlap source paragraphs within a strict UTF-8 byte limit."""
+        if not 128 <= max_bytes <= 16 * 1024:
+            raise ValueError("max_bytes must be between 128 and 16384")
+        query_terms = set(_tokens(query))
+        if not query_terms:
+            raise ValueError("query must contain at least one searchable word")
+
+        source_text = self.read_verified_source(hit)
+        paragraphs = [
+            paragraph.strip()
+            for paragraph in re.split(r"\n\s*\n", source_text)
+            if paragraph.strip()
+        ]
+        ranked = []
+        for index, paragraph in enumerate(paragraphs):
+            overlap = len(query_terms & set(_tokens(paragraph)))
+            if overlap:
+                ranked.append((overlap, -index, paragraph))
+        ranked.sort(reverse=True)
+        if not ranked and paragraphs:
+            ranked = [(0, 0, paragraphs[0])]
+
+        selected: list[str] = []
+        used = 0
+        for _overlap, _position, paragraph in ranked:
+            separator = 2 if selected else 0
+            remaining = max_bytes - used - separator
+            if remaining <= 0:
+                break
+            encoded = paragraph.encode("utf-8")
+            if len(encoded) > remaining:
+                # Trim only on Unicode code-point boundaries.
+                clipped = []
+                clipped_bytes = 0
+                for char in paragraph:
+                    width = len(char.encode("utf-8"))
+                    if clipped_bytes + width > remaining:
+                        break
+                    clipped.append(char)
+                    clipped_bytes += width
+                if clipped:
+                    selected.append("".join(clipped))
+                break
+            selected.append(paragraph)
+            used += separator + len(encoded)
+        return "\n\n".join(selected)
+
     def build_capsule(
         self,
         query: str,
