@@ -14,6 +14,12 @@ from inference_factory.memory.telegram_export import (
     TelegramImportReceipt,
 )
 
+from inference_factory.memory.chatgpt_export import (
+    ChatGPTExportError,
+    ChatGPTExportImporter,
+    ChatGPTImportReceipt,
+)
+
 from inference_factory.memory.goals import (
     GoalCandidate,
     GoalDiscovery,
@@ -35,6 +41,9 @@ __all__ = [
     "MemoryHit",
     "MemoryIntegrityError",
     "MemorySourceReceipt",
+    "ChatGPTExportError",
+    "ChatGPTExportImporter",
+    "ChatGPTImportReceipt",
     "GoalCandidate",
     "GoalDiscovery",
     "GoalDiscoveryIntegrityError",
