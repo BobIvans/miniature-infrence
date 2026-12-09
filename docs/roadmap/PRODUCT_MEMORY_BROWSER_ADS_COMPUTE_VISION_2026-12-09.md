@@ -345,7 +345,7 @@ Do not expect the App Directory to guarantee promotion. OpenAI's current develop
 
 OpenAI's current policy says ads may appear for Free and Go users, while Plus, Pro, Business, Enterprise and Edu are ad-free. Ads are separate from answers and advertiser access to chats/memories is not provided. Therefore the proposed audience “ChatGPT Pro users via ChatGPT Ads” is not currently a valid placement assumption.
 
-A business may use Ads Manager where supported, but this is paid advertising, not a partnership or free promotion. Verify current country availability before budgeting.
+A business may use Ads Manager where supported, but this is paid advertising, not a partnership or free promotion. Self-service advertiser billing requires the legal entity to be based in a supported country; the current availability list includes Latvia. This does not mean an individual without a legal entity can open a self-service advertiser account. Verify current country and account requirements before budgeting. Source: https://help.openai.com/en/articles/20001245-ads-manager-availability-by-country
 
 ### Monetisation inside ChatGPT
 
