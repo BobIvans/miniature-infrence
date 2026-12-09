@@ -358,7 +358,7 @@ async function startRecognition() {
   }
   if (micActive) return;
   const instance = new Recognition();
-  instance.lang = "ru-RU";
+  instance.lang = $("recognitionLanguage").value || "ru-RU";
   instance.continuous = true;
   instance.interimResults = true;
   recognition = instance;
@@ -369,10 +369,14 @@ async function startRecognition() {
   micStopButton.disabled = false;
 
   instance.onresult = (event) => {
+    const interim = [];
     for (let index = event.resultIndex; index < event.results.length; index += 1) {
       const item = event.results[index];
       const text = item[0]?.transcript ?? "";
-      if (!item.isFinal) continue;
+      if (!item.isFinal) {
+        interim.push(text);
+        continue;
+      }
       const command = parseVoiceCommand(text);
       if (command === "pause") pauseReading();
       else if (command === "resume") resumeReading();
@@ -383,6 +387,11 @@ async function startRecognition() {
       else if (command === "record_stop") stopRecording();
       else if (command === "mic_stop") stopRecognition();
       else appendTranscript(text);
+    }
+    if (micActive && interim.length) {
+      $("micStatus").textContent = "● Микрофон активен · " + interim.join(" ");
+    } else if (micActive) {
+      $("micStatus").textContent = "● Микрофон активен — слушаю команды";
     }
   };
   instance.onerror = (event) => {
