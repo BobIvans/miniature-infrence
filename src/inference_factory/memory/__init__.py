@@ -8,6 +8,12 @@ from inference_factory.memory.archive import (
     MemorySourceReceipt,
 )
 
+from inference_factory.memory.telegram_export import (
+    TelegramExportError,
+    TelegramExportImporter,
+    TelegramImportReceipt,
+)
+
 from inference_factory.memory.skills import (
     MIN_MATCHED_TASKS,
     SKILL_STATUSES,
@@ -21,6 +27,9 @@ __all__ = [
     "MemoryHit",
     "MemoryIntegrityError",
     "MemorySourceReceipt",
+    "TelegramExportError",
+    "TelegramExportImporter",
+    "TelegramImportReceipt",
     "MIN_MATCHED_TASKS",
     "SKILL_STATUSES",
     "SkillRecord",
