@@ -243,3 +243,5 @@ PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not creat
 - Producer-side source/identity/graph/capsule contract is tracked in Studious Pancake PR #732: https://github.com/BobIvans/studious-pancake/pull/732. Its RepoIntel implementation and current-SHA index remain unverified until the producer PR stack is reconciled and indexed.
 
 - `docs/presentations/MINIAIOS_OPENAI_TECHNICAL_PILOT_APPENDIX_2027.md` — five-slide technical pilot appendix connecting Intent Delta, Goal Evaluator and bounded agent execution to a measurable 90-day OpenAI collaboration pilot.
+
+- `docs/strategy/MINIATURE_6T_SOVEREIGN_PRIVATE_CAPITAL_FEASIBILITY_AND_MARKET_STABILITY_2026-12-09.md` — sourced feasibility memo for the $6T/24-month sovereign borrowing idea, private-wealth collateral semantics, zero-fee economics, market-stability limits and a staged project-finance alternative.
