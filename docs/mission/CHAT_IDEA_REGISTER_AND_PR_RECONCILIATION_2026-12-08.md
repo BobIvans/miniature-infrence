@@ -214,13 +214,13 @@ The #684 → #685 → #686 → #700 → #702 → #703 dependency chain is alread
 
 Other relevant Studious work includes #706 (runtime event capture), #709 (evidence-backed test selection), #713 (performance diagnostics), #719 (function/problem/tool index) and #728 (read-only Market Fabric export). Reconcile their exact owners before adding new intelligence instrumentation.
 
-## 6. Token efficiency: current gap analysis
+## 6. Resource efficiency: supporting metric, not the top-level priority
 
-The December 4 Inference Factory efficiency contract already names progressive context retrieval, stable prompt prefixes, structured outputs, avoiding narration overhead, task-aware model selection, batching, original-preserving transformations and retry accounting. Miniature #89 also defines finite per-task model/tool/step limits. Studious #684–#702 adds LLM-free indexing and measured token-aware context packs.
+The December 4 Inference Factory efficiency contract already names progressive context retrieval, stable prompt prefixes, structured outputs, avoiding narration overhead, task-aware model selection, batching, original-preserving transformations and retry accounting. Miniature #89 also defines finite per-task model/tool/step limits. Studious #684–#702 adds LLM-free indexing and measured token-aware context packs. These are valuable capabilities, but their purpose is to improve verified outcomes and total lifecycle economics; token reduction is not the mission and should not displace the P0 execution/recovery work.
 
 The evidence points to an integration gap, not an empty budget implementation. Miniature #89 defines hierarchical goal/worker/task budgets, but the #94 mission audit explicitly says usage is process-local and not a durable shared reservation across workers. Scaling #27 already implements a durable local provider-budget contract in the existing Content Lab SQLite store: atomic BEGIN IMMEDIATE reservation, idempotent operation keys, settle/release and NEEDS_RECONCILIATION for unknown outcomes. Its runtime still requires money_budget=0 and the contract does not by itself provide Miniature-wide multi-worker accounting. Scaling #28/#29 add strict backend adapters that report usage, but their PRs report zero real provider calls/spend and do not invent actual charges. The missing work is to connect/extend these existing owners into Miniature's one canonical cross-worker reservation and usage ledger, not to create another database or duplicate the SQLite provider-budget system. The next optimization work should be measurement-led, not a blind addition of semantic cache or another model router.
 
-### Immediate PR candidate — integrate durable provider budgets with shared agent usage
+### Candidate after the P0 execution baseline — integrate durable provider budgets with shared agent usage
 
 **Suggested title:** feat(usage): durable provider usage receipts and hierarchical reservations
 
@@ -286,17 +286,18 @@ These are candidates for the backlog, not instructions to dispatch all of them a
 | P2 | Gaze/eyebrow discrete-input adapter | Miniature #20/#68 wearable contracts and Local PC Agent grants | Existing wearable plans do not prove calibrated, low-false-positive webcam gesture control |
 | P3 / blocked | EU regulated-product catalog and dropshipping compliance gate | Scaling #64 and a separately approved product/legal workstream | Product classification, supplier and country-specific legality must precede any listing/order automation |
 
-## 8. Recommended execution order
+## 8. Recommended execution order — verified outcomes first
 
-1. **Reconcile before adding:** refresh exact branch heads, base SHAs, CI, changed-file ownership and parent dependencies for Miniature #94/#89/#88/#87/#32/#82/#72, Scaling #10/#25–#29, and the Studious #684→#703 plus #723 chain. The PR descriptions are useful evidence, but statuses and SHAs must be refreshed before a coding wave.
-2. **Close the token-accounting gap:** implement or verify durable shared reservations and exact usage receipts using one canonical ledger. First reconcile Scaling #27 and Miniature's existing budget/usage owner.
-3. **Run a same-task cost baseline:** deterministic CPU baseline, local AMD route, low-cost API route and frontier route on the same golden workload. Record output quality and accepted artifacts.
-4. **Only then optimize dispatch/caching:** add measured quality-aware routing and safe request coalescing; add semantic cache only when repeated-query evidence justifies it.
-5. **Connect retrieval to memory:** complete Studious producer and Miniature consumer integration; then connect AI-chat exports and the authorised Telegram importer to one source-backed idea map.
-6. **Implement visible voice capture and local ASR:** validate one-shot capture on Windows, then add a separate opt-in persistent mode. Do not label 24/7 support as implemented before device, privacy, retention and soak tests pass.
-7. **Add active-tab and PC automation:** start with selected browser profile/windows and low-risk actions; use explicit grants, previews, confirmation and STOP.
-8. **Build creator workflows and no-code tools:** after the core memory/task/inference path works; maintain music rights and voice-permission receipts.
-9. **Explore eye gestures and regulated commerce last:** both require independent qualification and must not delay token and voice foundations.
+1. **Reconcile ownership and exact refs:** refresh branch heads, base SHAs, changed paths, CI and dependency order for Miniature #94/#89/#88/#87/#32/#82/#72, Scaling #10/#25–#29, and Studious #684→#703 plus #723. Do not start duplicate work from stale descriptions.
+2. **Finish the existing P0 control-plane work:** atomic claims, path/interface reservations, generation fencing, atomic event/projection updates, checkpoint/restart, durable budget reservations, process-tree STOP and a real sandbox. Reuse the already assigned RES/STATE/BUDGET/STOP/PAR owners rather than opening a parallel architecture PR.
+3. **Prove one real vertical slice:** one founder/operator, one repository, one Aim, one real worker and one independent evaluator. Deliver a hash-bound patch/artifact, reproducible test receipt, real usage/time record, STOP and restart/recovery proof.
+4. **Qualify the cross-repo integration:** pin one Studious #723 producer SHA and one Miniature #16 consumer SHA; run producer and consumer contract fixtures together and record the compatibility pair.
+5. **Qualify trust boundaries and external effects:** run adversarial prompt-injection/secret/ACL tests across retrieved inputs and tool paths; verify uncertain remote outcomes are reconciled before retry. Reuse existing security and Function/Skill contracts.
+6. **Reduce operator overload:** prototype the read-only Operator Attention / Decision Inbox over existing events and NextActionCandidate. Measure interruptions, approval wait and operator minutes before enabling live approvals.
+7. **Measure user value:** capture a manual baseline, then compare the same task class through Miniature. Measure correctness, elapsed time, operator effort, rework, recovery and user return—not only generated tokens.
+8. **Optimise the economics:** reconcile durable usage receipts with Scaling #27 and Miniature's budget/EventStore owners; compare CPU/RepoIntel, local AMD, low-cost API and frontier routes on matched held-out tasks. Only then add quality-aware routing or request coalescing.
+9. **Expand sources and modalities selectively:** integrate authorised chat/Telegram imports, visible voice capture, active-tab/PC actions, creator workflows and wearables only when the core loop and data-lifecycle gates pass.
+10. **Scale and commercialise later:** two-worker concurrency after P0; more workers, multi-tenant SaaS, broad marketplace and large GPU federation only after isolation, reliability, support and unit economics are independently qualified.
 
 ## 9. Non-negotiable safety, privacy and evidence boundaries
 
@@ -314,13 +315,15 @@ These are candidates for the backlog, not instructions to dispatch all of them a
 
 ## 10. Decision
 
-The next engineering focus is **token efficiency with trustworthy measurement**, not a new broad product build. The best first incremental PR is the durable, shared, idempotent provider-usage and budget-reservation layer, provided the reconciliation confirms Scaling #27 and Miniature #94/#89 do not already implement it.
+The previous recommendation to make token efficiency the first incremental PR was too narrow and is superseded by the strategic register dated 2026-12-09.
 
-The highest-value existing token work is the Studious deterministic retrieval chain (#681, #684, #685, #686, #700, #702, #703) and its Miniature capsule integration (#723 → #16). Review and complete those existing owners rather than creating duplicate retrieval or memory infrastructure.
+The highest-leverage direction is **verified end-to-end execution plus human-attention control**. First close the known Miniature P0 control-plane gaps and prove one real task through a real worker, independent evaluator, artifact receipt, STOP and restart. In parallel, qualify one exact Studious-to-Miniature context-capsule compatibility pair.
 
-Voice, Telegram, browser context, music, content, wearable input, no-code generation and regulated commerce remain part of the product roadmap, with the scope and gates above.
+The first new product-control candidate is the Operator Attention / Decision Inbox. The next cross-repository candidate is producer/consumer contract qualification. External side-effect reconciliation, source revocation/deletion and prompt-injection isolation must be proven at runtime using the existing canonical owners.
 
----
+Token accounting, routing, request coalescing and caching remain important supporting optimisations. They should be measured against accepted task quality and total lifecycle cost after a correctness/recovery baseline exists—not treated as the main product objective.
+
+See [STRATEGIC_LEVERAGE_AND_BLIND_SPOT_REGISTER_2026-12-09.md](STRATEGIC_LEVERAGE_AND_BLIND_SPOT_REGISTER_2026-12-09.md) for the ranked strategic risks, new work-package candidates and acceptance criteria.
 
 ## 9. Product boundary, first vertical slice and disclosure policy — 2026-12-09
 
