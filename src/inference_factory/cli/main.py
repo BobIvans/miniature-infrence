@@ -224,6 +224,78 @@ def _cmd_memory_import_telegram(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def _cmd_memory_goals(args: argparse.Namespace) -> int:
+    from inference_factory.memory.goals import GoalDiscovery
+
+    store = EventStore(args.db)
+    try:
+        candidates = GoalDiscovery(store).discover(
+            project_id=args.project_id,
+            source_kinds=tuple(args.source_kind),
+            limit=args.limit,
+            include_reviewed=not args.proposed_only,
+        )
+        if args.state:
+            candidates = tuple(
+                candidate for candidate in candidates
+                if candidate.review_state == args.state
+            )
+        print(json.dumps(
+            [candidate.model_dump(mode="json") for candidate in candidates],
+            indent=2,
+            sort_keys=True,
+        ))
+    finally:
+        store.close()
+    return 0
+
+
+def _cmd_memory_review_goal(args: argparse.Namespace) -> int:
+    from inference_factory.memory.goals import GoalDiscovery
+
+    store = EventStore(args.db)
+    try:
+        receipt = GoalDiscovery(store).review(
+            args.candidate_id,
+            args.decision,
+            note=args.note,
+        )
+        print(json.dumps(receipt.model_dump(mode="json"), indent=2, sort_keys=True))
+    finally:
+        store.close()
+    return 0
+
+
+def _cmd_memory_map(args: argparse.Namespace) -> int:
+    from inference_factory.memory.goals import GoalDiscovery
+
+    store = EventStore(args.db)
+    try:
+        mind_map = GoalDiscovery(store).build_map(
+            project_id=args.project_id,
+            limit=args.limit,
+            include_reviewed=not args.proposed_only,
+        )
+    finally:
+        store.close()
+
+    if args.format == "mermaid":
+        rendered = mind_map.to_mermaid()
+    else:
+        rendered = json.dumps(
+            mind_map.model_dump(mode="json"),
+            indent=2,
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+    if args.out:
+        Path(args.out).write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered, end="\n" if not rendered.endswith("\n") else "")
+    return 0
+
+
 def _cmd_memory_search(args: argparse.Namespace) -> int:
     from inference_factory.memory.archive import MemoryArchive
 
@@ -508,6 +580,38 @@ def build_parser() -> argparse.ArgumentParser:
     mem_telegram.add_argument("--chunk-bytes", type=int, default=65536)
     mem_telegram.add_argument("--tag", action="append", default=[])
     mem_telegram.set_defaults(fn=_cmd_memory_import_telegram)
+
+
+    mem_goals = mem_sub.add_parser(
+        "goals", help="find source-linked goals, questions and follow-ups for review"
+    )
+    mem_goals.add_argument("--db", default="ledger.sqlite3")
+    mem_goals.add_argument("--project-id", default=None)
+    mem_goals.add_argument("--limit", type=int, default=100)
+    mem_goals.add_argument("--source-kind", action="append", default=[])
+    mem_goals.add_argument("--state", choices=("proposed", "accepted", "deferred", "dismissed"))
+    mem_goals.add_argument("--proposed-only", action="store_true")
+    mem_goals.set_defaults(fn=_cmd_memory_goals)
+
+    mem_review = mem_sub.add_parser(
+        "review-goal", help="accept, defer or dismiss a memory candidate (no task execution)"
+    )
+    mem_review.add_argument("candidate_id")
+    mem_review.add_argument("--decision", choices=("accept", "defer", "dismiss"), required=True)
+    mem_review.add_argument("--note", default=None)
+    mem_review.add_argument("--db", default="ledger.sqlite3")
+    mem_review.set_defaults(fn=_cmd_memory_review_goal)
+
+    mem_map = mem_sub.add_parser(
+        "map", help="export a source-linked goal mind map as Mermaid or JSON"
+    )
+    mem_map.add_argument("--db", default="ledger.sqlite3")
+    mem_map.add_argument("--project-id", default=None)
+    mem_map.add_argument("--limit", type=int, default=100)
+    mem_map.add_argument("--format", choices=("mermaid", "json"), default="mermaid")
+    mem_map.add_argument("--proposed-only", action="store_true")
+    mem_map.add_argument("--out", default=None)
+    mem_map.set_defaults(fn=_cmd_memory_map)
 
     mem_search = mem_sub.add_parser("search", help="lexically search captured sources")
     mem_search.add_argument("query")
