@@ -276,3 +276,12 @@ Read:
 - `docs/presentations/OPENAI_WEB3_RWA_AI_FINANCING_PARTNERSHIP_APPENDIX_RU_2027.md` — optional Web3/RWA appendix for OpenAI: product-first partnership, capital-readiness evidence and regulated infrastructure rails.
 
 Parent: Miniature PR #114. Web3 asset tokenization does not create underlying capital or remove securities/fund/payment rules. Stablecoin throughput, TVL, token market cap and DePIN network-token value must not be reported as financing. No token, fund, lending, wallet, collateral or financial transaction was activated by these documents.
+
+
+## Trump-era Genesis Mission, GENIUS Act and Web3 AI capital acceleration — 2027–2028
+
+- `docs/strategy/TRUMP_GENESIS_GENIUS_AI_CAPITAL_ACCELERATION_2027_2028_RU.md` — two-year public/private AI financing architecture; Genesis Mission and GENIUS Act boundaries; tokenized asset and project-finance classes; scenario ranges for ecosystem capital, Miniature OpCo and in-kind compute; capital attribution and anti-double-counting.
+- `docs/presentations/OPENAI_TRUMP_GENESIS_GENIUS_TWO_YEAR_COALITION_PITCH_RU_2027.md` — OpenAI, U.S. public-interest and institutional-investor pitch; 90-day pilot; optional regulated Web3 rails; measurable partner outcomes and explicit asks.
+- `docs/strategy/AI_CAPITAL_FLOW_SCENARIO_MODEL_AND_ATTRIBUTION_2027_2028.md` — separate 24-month scenarios for new AI project capital, Miniature financing/revenue/founder secondary, OpenAI paid usage and compute credits; attribution dictionary and stress tests.
+
+Parent: Miniature PR #116. All amounts are conditional planning scenarios, not commitments, forecasts or available government budgets. GENIUS Act regulates payment stablecoins; it is not an AI funding appropriation or a blanket tokenized-securities exemption. No token, fund, issuer, custody, lending or securities activity is activated by these documents.
