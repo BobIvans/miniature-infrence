@@ -1103,6 +1103,137 @@
         "Hermes remains optional unless an evidence-based bake-off proves a benefit without introducing a second scheduler, ledger, memory owner or permission authority.",
         "No GPU rental, model download, paid provider call or cloud provisioning is required for offline acceptance tests."
       ]
+    },
+    {
+      "id": "INF-095",
+      "title": "Real Git worktree lifecycle and immutable candidate patch integration",
+      "owner_role": "agent-runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-060",
+        "INF-094"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Real per-task Git worktree/branch creation from the exact admitted base SHA; keep the in-memory/scratch implementation as a test adapter only.",
+        "Path-safe worktree lifecycle, write-scope enforcement, crash retention and terminal cleanup.",
+        "Immutable candidate patch artifact with base SHA, changed paths, binary patch or Git-object reference, patch SHA-256, candidate tree SHA, task/worker/attempt/intent IDs.",
+        "Actual diff validation against ChangeIntent and a single integration-writer path that applies candidates only to a clean integration checkout."
+      ],
+      "acceptance": [
+        "Workers cannot access or mutate the primary checkout or protected integration branch; workers cannot push or merge.",
+        "Two real temporary Git worktrees are isolated; overlapping protected scopes are serialized/denied before mutation.",
+        "Stale base, path traversal, symlink escape, undeclared files, protected paths, unsafe submodule changes and silent scope expansion fail closed.",
+        "The immutable patch applies to a fresh checkout of the exact base and reproduces the recorded candidate tree SHA.",
+        "Crash recovery retains the worktree and artifact evidence; cleanup occurs only after terminal state and durable evidence."
+      ]
+    },
+    {
+      "id": "INF-096",
+      "title": "Durable ChangeIntent reservation, recovery and monotonic fencing",
+      "owner_role": "platform-runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-059",
+        "INF-060",
+        "INF-095"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Append-only persistence of intent versions, scope, base/dependency hashes, admission decisions, conflicts, leases/fencing generations, expiry, release, cancellation and supersession in the canonical EventStore.",
+        "Rebuildable active-intent projection after restart; in-memory active maps are caches, never authority.",
+        "Atomic admission/reservation and durable monotonic fencing generation allocation using the existing canonical ledger.",
+        "Explicit queue semantics for ADMITTED_SERIAL; mutation begins only after conflict release and fresh admission."
+      ],
+      "acceptance": [
+        "Restart reconstructs active reservations, expiry, conflict state and next fencing generation from the ledger alone.",
+        "Concurrent multi-connection/process admission cannot grant overlapping protected writers simultaneously.",
+        "Fencing generations never repeat or decrease after restart, retry, duplicate delivery or second-process admission.",
+        "A stale worker cannot publish, evaluate as current or integrate after lease expiry/reassignment.",
+        "ADMITTED_SERIAL cannot write until the conflicting owner releases and the scheduler records a fresh admission.",
+        "Ledger/admission unavailability, stale base and dependency drift fail closed; duplicate release/cancel/expiry events are idempotent."
+      ]
+    },
+    {
+      "id": "INF-097",
+      "title": "Clean-checkout independent evaluator and candidate-bound commitment receipts",
+      "owner_role": "evaluation",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-095",
+        "INF-096"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Real evaluator that materializes the exact candidate patch over its pinned base in a fresh disposable checkout and executes protected acceptance commands.",
+        "Evaluator-owned protected tests/holdouts, bounded unprivileged execution, command/environment/test-suite hashes and immutable logs.",
+        "Versioned EvaluationReceipt fields separating base_commit, candidate_patch_sha256, candidate_tree_sha or candidate commit, evaluator version, test-suite identity and eventual integration_commit_sha.",
+        "Executable and individually persisted integration gates: base fetched, diff matches intent, dependencies verified, protected tests passed, evaluator evidence matches candidate, integration commit created and verified."
+      ],
+      "acceptance": [
+        "Artifact existence or implementer self-report cannot produce PASS; acceptance commands execute against the exact candidate.",
+        "Candidate substitution, base drift, patch mutation, test-suite mutation, wrong evaluator version and self-approval invalidate or reject the receipt.",
+        "Timeout, saturation, missing dependencies and unavailable test environments produce INCONCLUSIVE, never PASS.",
+        "Mutation tests detect wrong-base comparison, skipped test execution, patch substitution, test tampering and self-approval.",
+        "Integration refuses missing/mismatched/non-PASS evidence and records the actual verified integration commit SHA."
+      ]
+    },
+    {
+      "id": "INF-098",
+      "title": "OS-level worker process supervision, capability revocation and hard halt",
+      "owner_role": "security-reliability",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-063",
+        "INF-094"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Process registry binding worker process trees to goal/task/attempt/lease/intent IDs, executable identity, argv hash, cwd and capability grants without storing secrets.",
+        "Cross-platform process-tree supervision (Linux process groups and Windows Job Objects or an explicitly qualified platform-specific equivalent), deadlines, cancellation and bounded output capture.",
+        "Out-of-band stop sequence: stop dispatch, cancel queues, reject new tool calls, revoke grants, terminate process trees, wait for exit and detect orphan descendants.",
+        "Durable stop/revoke receipts and authorization checks at each side-effecting tool boundary."
+      ],
+      "acceptance": [
+        "A non-cooperative fake worker that spawns descendants cannot keep running after the bounded hard-stop sequence.",
+        "Halt prevents new dispatch and new tool calls; restart remains halted until explicit operator resume.",
+        "Expired leases/revoked grants prevent publication and side effects even while a process remains alive.",
+        "Fault tests cover halt-vs-dispatch, halt-vs-tool-call, process-spawn races, graceful-timeout escalation and orphan detection.",
+        "The system reports hard-stop success only after process-tree exit is verified; already-completed external effects are not falsely described as rolled back."
+      ]
+    },
+    {
+      "id": "INF-099",
+      "title": "Real backend usage reconciliation and cache-aware accepted-task economics",
+      "owner_role": "coding-evaluation",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-064",
+        "INF-076",
+        "INF-094"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Actual provider/backend usage extraction into the existing UsageReport, CounterSet, committed ledger and GoodputReport path; no parallel accounting subsystem.",
+        "Preservation of input_tokens, cached_input_tokens, uncached_prefill_tokens, output_tokens, code_output_tokens, reasoning_output_tokens, draft_tokens, accepted_draft_tokens and rejected_draft_tokens with source/schema/version and measured-vs-unavailable state.",
+        "Task/attempt/worker/goal linkage for usage, model/tool calls, runtime, queue/test/evaluation time, actual spend and independently accepted outcomes.",
+        "Matched replay reports optimizing cost/time per accepted task or patch while separating provider prompt-cache billing from local GPU KV residency/reuse."
+      ],
+      "acceptance": [
+        "Fake provider fixtures cover cached/fresh usage, absent fields, schema variants, malformed usage and failed exits without external calls.",
+        "All nine counters round-trip distinctly; absent values remain UNAVAILABLE; no character-based token estimation or synthetic usage is allowed.",
+        "Accepted/rejected speculative draft counters are never double-counted in output_tokens; rejected drafts never count as committed output.",
+        "Provider cache billing and local GPU KV residency are separate measurements; unexposed telemetry remains UNAVAILABLE.",
+        "Integrity-failed attempts receive no committed-output credit; generation token telemetry is not confused with accepted task/patch outcomes.",
+        "Cost per accepted task/patch is UNPRICED when tariff or actual spend is unknown; no invented dollar values.",
+        "Matched task replay measures total cost/time and quality, so prompt-size reduction alone cannot promote a context strategy."
+      ]
     }
   ],
   "target_profile": {
@@ -1165,5 +1296,5 @@
       "note": "Do not dispatch these targets for the active campaign."
     }
   },
-  "validation_note": "INF-058..INF-093 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. Reconciled 2026-11-30: INF-058..INF-065 and INF-071/072/074/076/087/090 are mock_implemented (CPU/mock only; never MI300X evidence); hardware-only work stays proposed. INF-086 includes SGLang LMCache MP and conditional CPU-DRAM/NVMe tiers (decision interfaces exist, no tier activated); INF-087 admission/session-affinity/prefill circuit breaker is mock-implemented with measurement-driven thresholds pending; INF-090 supplies the streaming output-integrity/loop watchdog. INF-091 (Seekr backend/profile/dry-run renderer, primary lane), INF-092 (goal-aware context compiler) and INF-093 (bounded parallel iteration integration) were added without duplicates or cycles. Runtime priority updated: 1. Seekr FP8+ROCm vLLM (primary baseline candidate, locally UNQUALIFIED until reproduced), 2. Radiance IQ4R-V4+DFlash2 (challenger), 3. SGLang (challenger), 4. llama.cpp/ROCmFPX (fallback). The 30M/hour target remains unqualified."
+  "validation_note": "INF-058..INF-093 cover the active control-plane, evidence and Inkling-2-Mini qualification work packages; INF-079 remains superseded. Reconciled 2026-11-30: INF-058..INF-065 and INF-071/072/074/076/087/090 are mock_implemented (CPU/mock only; never MI300X evidence); hardware-only work stays proposed. INF-086 includes SGLang LMCache MP and conditional CPU-DRAM/NVMe tiers (decision interfaces exist, no tier activated); INF-087 admission/session-affinity/prefill circuit breaker is mock-implemented with measurement-driven thresholds pending; INF-090 supplies the streaming output-integrity/loop watchdog. INF-091 (Seekr backend/profile/dry-run renderer, primary lane), INF-092 (goal-aware context compiler) and INF-093 (bounded parallel iteration integration) were added without duplicates or cycles. Runtime priority updated: 1. Seekr FP8+ROCm vLLM (primary baseline candidate, locally UNQUALIFIED until reproduced), 2. Radiance IQ4R-V4+DFlash2 (challenger), 3. SGLang (challenger), 4. llama.cpp/ROCmFPX (fallback). The 30M/hour target remains unqualified. Added TASK_003 / INF-095..INF-099 as proposed real-runtime completion packages for Git worktrees, durable ChangeIntent/fencing recovery, clean-checkout evaluator and candidate-bound receipts, OS process supervision, and real usage/cache-aware accepted-task economics. Existing INF-058..INF-094 statuses remain unchanged and continue to describe mock-tested/specification scope; the new packages do not claim implementation."
 }
