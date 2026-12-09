@@ -68,9 +68,11 @@ A one-second probe is a **smoke/trace window**, not a performance qualification.
 
 1. **Preflight receipt:** physical GPU UUID, `gfx942` check, GPU count, HBM capacity/free memory, temperature, clocks, power, driver, ROCm, HIP, PyTorch, engine commit, checkpoint hashes and conversion manifest. Unknown values stay UNKNOWN.
 2. **Load and warm-up:** load the pinned model once; complete warm-up and graph capture before the clock starts. Record cold-start/load duration separately.
-3. **One-second offered-load window:** send the fixed request set for exactly 1.000 second after warm-up; timestamp first token and every streamed token with a monotonic clock. Let in-flight requests drain after the measurement window, but do not add post-window tokens to the one-second numerator.
+3. **One-second offered-load window:** sample the pinned engine's verified monotonic token counters at T0, submit the fixed offered load for exactly 1.000 second, then sample at T1. Use engine metrics or exact timestamped token events with documented semantics. Do not infer token counts from SSE chunk counts or backfill the interval using final usage for requests that finish later. If the pinned engine exposes no trustworthy one-second counters/events, report the probe as UNSUPPORTED/INCONCLUSIVE rather than fabricating a TPS number. Let in-flight requests drain after T1, but exclude post-T1 work from the one-second numerator.
 4. **Repeat:** at minimum three one-second windows per test cell. Label this EARLY_SIGNAL, not PASS.
-5. **Stability follow-up:** only after the one-second smoke trace, run 10–60 second samples. A one-hour soak is a later qualification gate, not something inferred from the first second.
+5. **Stability follow-up:** only after the one-second smoke trace, run the existing longer completion-based trials and then 10–60 second samples. A one-hour soak is a later qualification gate, not something inferred from the first second.
+
+**Existing PR #19 benchmark audit:** `src/inference_factory/benchmarking/mi300x_live.py` currently defaults to 30-second trials and rejects `trial_seconds < 5`; its window runner waits for request futures to complete and summarizes exact completed-request usage over elapsed wall time. This is a useful longer qualification path, but it is not a strict one-second token-window sampler. Do not simply lower the 5-second minimum or reuse completion-time usage to claim one-second throughput. Extend the existing benchmark path with a separate one-second metrics/event probe, keep its longer-trial gate intact, and add tests proving that post-window drain tokens are excluded. PR #19 is Open Draft; its benchmark and tests still require normal branch/CI review.
 
 ### Initial test cells
 
