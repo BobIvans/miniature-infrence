@@ -234,3 +234,10 @@ PR #102 is stacked on PR #101 and reuses PR #95, #99, #100 and #101. No new fund
 - [2026-12-09_USER_12B_TWO_YEAR_TRUMP_OPENAI_CAPITAL_PITCH_REQUEST.md](../archive/2026-12-09_USER_12B_TWO_YEAR_TRUMP_OPENAI_CAPITAL_PITCH_REQUEST.md) — exact founder request preserved as source material, not evidence of funding or policy.
 
 PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not create a duplicate funding ledger, task manifest, function registry or memory store.
+
+
+## MiniAIOS runtime consumer / Goal Evaluator — child of PR #106
+
+- `docs/architecture/MINIAIOS_RUNTIME_CONSUMER_AND_EVALUATOR_CONTRACT_2026-12-09.md` — Miniature-side ContextBundle consumer, GoalSpec/StepSpec DAG, run control, evaluation and MiniAI Pocket integration.
+- `docs/architecture/MINIAIOS_IMPLEMENTATION_SEQUENCE_2026-12-09.md` — cross-repository dependency order, merge/index gates, acceptance metrics and stop conditions.
+- Producer-side source/identity/graph/capsule contract is tracked in Studious Pancake PR #732: https://github.com/BobIvans/studious-pancake/pull/732. Its RepoIntel implementation and current-SHA index remain unverified until the producer PR stack is reconciled and indexed.
