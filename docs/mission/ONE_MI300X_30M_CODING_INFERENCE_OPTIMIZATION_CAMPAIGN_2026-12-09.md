@@ -1,4 +1,6 @@
-# One-MI300X 30M Coding Inference Optimisation Campaign
+# One-MI300X 30M Intermediate Coding Inference Qualification
+
+> **Scope update (2026-12-09):** 30M/hour is now the first one-card qualification rung, not the ultimate stretch goal. The canonical stretch target is **100M delivered output tokens/hour (27,777.78 tokens/s)** and the expanded quality-first campaign is [ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md](ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md). This document remains the Stage-1 30M coding-task gate; no previous result is retroactively upgraded.
 
 **Date:** 2026-12-09  
 **Owner:** Miniature Inference Factory / Command Center  
@@ -11,7 +13,7 @@ Yes: future AI swarms should treat inference throughput and software optimisatio
 
 This does not replace the product-level objective of verified user outcomes. It defines a focused hardware/software objective inside the Inference Factory:
 
-- **Primary stretch target:** at least 30,000,000 delivered coding-task completion output tokens in one 3,600-second steady-state window on exactly one physical MI300X.
+- **Stage-1 qualification gate:** at least 30,000,000 delivered coding-task completion output tokens in one 3,600-second steady-state window on exactly one physical MI300X. This is an interim gate under the new 100M/hour stretch objective.
 - **Required rate:** 8,333.33 coding-task completion output tokens/second, sustained for the complete hour.
 - **Separate quality objective:** improve accepted coding work per hour without violating correctness, regression, safety, latency, stability or cost limits.
 - **No claim of feasibility or completion:** current published evidence is far below the target, is workload-specific and is not our own measurement.
@@ -25,7 +27,7 @@ Existing documents use both “committed output tokens/hour” and “coding com
 | Metric | Definition | Use |
 |---|---|---|
 | Raw generated output tokens | Every model completion token emitted by the serving engine, all task classes | Hardware/server capacity diagnostic |
-| Delivered coding-task output tokens | Exact completion tokens delivered for TaskSpecs explicitly classified as code generation, code editing or test-fix work; counted once by request/sequence identity | The 30M/hour campaign target |
+| Delivered coding-task output tokens | Exact completion tokens delivered for TaskSpecs explicitly classified as code generation, code editing or test-fix work; counted once by request/sequence identity | The 30M/hour Stage-1 qualification gate |
 | Code-artifact tokens | Tokens attributable to accepted source/diff/artifact spans, only if a verified output-to-artifact mapping exists | Strict code-only diagnostic; otherwise UNAVAILABLE |
 | Accepted coding goodput | Independently evaluated accepted patches/tasks per hour, plus regression, rework and test outcomes | Product-value and quality gate |
 | Input/prefill tokens | Prompt tokens processed, separately split by cache state where available | Prefill and context-efficiency diagnostic |
@@ -96,7 +98,7 @@ Do not assume the winning setting in advance. Use the existing campaign loop and
 5. **Optimise one material variable at a time.** Candidate families include AITER on/off and supported subfeatures; attention/MoE backend; graph/compile mode; max batched tokens; max active sequences; continuous batching; chunked prefill; queue/admission policy; prefix-cache state; KV-cache layout/budget; tokenizer/CPU threads; speculative decoding; and precision/quantization. Use only combinations verified for the pinned Inkling artifact and ROCm build.
 6. **Run a matched coding workload.** Use a fixed, held-out task set at the same repository SHA and context budget. Measure task completion, patch acceptance, tests, regressions, rework, retries and total wall time. Compare raw throughput and accepted coding goodput together.
 7. **Promote or roll back.** Persist the immutable config and receipt. Keep the prior best profile. Never mutate the profile mid-run or promote an unqualified experimental profile into normal LAYA routing.
-8. **Run a full soak.** After a profile is selected, run a separate 3,600-second steady-state window after warm-up. PASS the 30M target only if at least 30M eligible delivered coding-task output tokens are reconciled during that exact window on one physical GPU UUID, with fixed model/runtime/workload pins, stable process, no hidden fallback/restarts/OOM and quality within the frozen non-regression gate. Otherwise record NOT_MET, the maximum verified result and the next bottleneck hypothesis.
+8. **Run a full soak.** After a profile is selected, run a separate 3,600-second steady-state window after warm-up. PASS the 30M Stage-1 gate only if at least 30M eligible delivered coding-task output tokens are reconciled during that exact window on one physical GPU UUID, with fixed model/runtime/workload pins, stable process, no hidden fallback/restarts/OOM and quality within the frozen non-regression gate. Otherwise record NOT_MET, the maximum verified result and the next bottleneck hypothesis.
 
 Every experiment receipt includes hardware identity, model and tokenizer hashes, engine/runtime/container pins, workload/task mix, concurrency, prompt/output distribution, cache state, run/config hash, exact duration, input/prefill/decode/end-to-end token rates, coding-task tokens, artifact-token status, accepted tasks/patches, evaluator results, TTFT/TPOT p50/p95, queue wait, retries/waste, HBM/KV and GPU utilisation, clocks/thermal/power when available, CPU/RAM, failures, spend and teardown verification.
 
