@@ -493,3 +493,33 @@ All remain separate Draft/source candidates unless their exact branch/CI/runtime
 ### Source handling
 
 This is a user-authorised verbatim public capture for the exact message and preceding assistant response referenced above. Future messages should be preserved as original occurrences in an authorised private archive when available; the public repository receives a sanitised projection by default. Exact verbatim public capture requires a specific user request. No private third-party archive, credentials, cookies, browser history, raw voice recordings or ChatGPT private account history is included.
+
+
+## 20. Future message auto-save and private continuous conversation provenance — 2026-12-09
+
+- Source ID: SRC-CHAT-2026-12-09-CONTINUOUS-MESSAGE-AUTOSAVE-005
+- Record ID: REQ-2026-12-09-PRIVATE-THREAD-AUTOSAVE-011
+- Capture status: DISTILLED_ONLY_PUBLIC
+- Canonical requirement: W1-15, W2-02, W2-26 and W7-21 in Manifest v2.1.
+- Canonical specification: docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md
+
+### User intent projection
+
+The user wants future messages in their Miniature workspace to be remembered as source occurrences, so later agents can recover exact facts, ideas, requirements, questions and aims and reconcile them with delivered work. They want a low-friction setting rather than manually saving each message, while preserving the original wording and being able to revisit prior contexts/bookmarks.
+
+### Approved design contract to implement
+
+- Offer an explicit one-time **Auto-save this workspace/thread** consent for the exact Miniature-native workspace/project/thread, specifying visible user messages, optional visible assistant final replies, attachments, purpose, recipient, retention, private storage and withdrawal.
+- Append exact visible messages as immutable private source occurrences with author kind, timestamp, order/cursor, language, stable source/message IDs, content hash, source scope, attachments, consent and capture receipt.
+- Save visible assistant final replies only as distinct assistant-authored records; do not misattribute them as user requests.
+- Derive separate normalized IntentFrames, novelty deltas, unanswered-question candidates and Aim relations. Never replace or delete the original source occurrence.
+- Show coverage, omissions, errors, included/omitted attachments, latest saved cursor, pause/revocation state and last verified hash.
+- Support pause, revoke, export and data-subject lifecycle requests; revocation blocks future capture and routes prior data through the declared retention/deletion policy.
+- Keep this scope limited to the selected Miniature-native workspace/thread. It does not permit reading the user's entire desktop, all browser tabs, third-party applications or other AI accounts.
+- External AI histories require official export, an approved connector or explicit user-selected share/selection. No ChatGPT consumer DOM/API/cookie scraping or account pooling.
+- Never store hidden chain-of-thought, internal prompts, tool scratchpads, secrets, credentials, unrelated tenant material or private data without rights.
+- Private auto-save is not public publication, advertising use, third-party training permission or onward data sharing. Those are independent permissions. Public Git receives sanitised projections by default; exact verbatim public publication requires a specific source-level user request.
+
+### Source handling
+
+This is a new product requirement, not evidence that the runtime archive has been implemented. It must not be described as already auto-saving future messages until a real consent flow, private object store, integrity hash, coverage receipt, pause/revoke and restore/export tests pass.
