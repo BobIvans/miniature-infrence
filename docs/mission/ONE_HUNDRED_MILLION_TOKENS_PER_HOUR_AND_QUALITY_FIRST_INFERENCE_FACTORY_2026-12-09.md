@@ -6,6 +6,7 @@
 **Scope clarification:** the current headline target is 100M **mixed processed tokens/hour** (uncached prefill + delivered target output). The prior 30M delivered-coding-output goal remains a separate output-only qualification, not an intermediate rung of the mixed-token target.  
 **Canonical parent:** Miniature PR #94.  
 **Related source plan:** `ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md`.
+**Related execution priority:** `MI300X_FIRST_SECOND_PROBE_AND_COMMAND_CENTER_PRIORITY_2026-12-09.md`.
 
 ---
 
