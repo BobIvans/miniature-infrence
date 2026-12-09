@@ -348,7 +348,7 @@ A credible target can grow from measured project mandates and transaction throug
 1. Gartner, 12 Nov 2026 — Worldwide AI spending to reach ~$4.05T in 2027; infrastructure ~$2.397T: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-ai-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027
 2. PwC, 2 Sep 2026 — AI infrastructure capex outlook: https://www.pwc.com/gx/en/news-room/press-releases/2026/global-investment-in-ai-infrastructure.html
 3. IMF, April 2026 — Global Financial Stability Report, data-centre capex and financing mix: https://www.imf.org/-/media/files/publications/gfsr/2026/april/english/ch1.pdf
-4. Bank of England, Financial Stability Report, Nov 2026 — AI financing links and hyperscaler commitments: https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026
+4. Bank of England, Financial Stability Report, Nov 2026 — AI financing links and hyperscaler commitments: https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf#page=30
 5. ECB, Financial Stability Review, Nov 2026 — debt financing of AI: https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html
 6. McKinsey, Global Private Markets Report 2026 — PE buyout returns: https://www.mckinsey.com/industries/private-capital/our-insights/global-private-markets-report/private-equity
 7. McKinsey, Private Credit in 2025: https://www.mckinsey.com/industries/private-capital/our-insights/global-private-markets-report/private-credit
