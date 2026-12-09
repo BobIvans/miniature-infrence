@@ -14,6 +14,14 @@ from inference_factory.memory.telegram_export import (
     TelegramImportReceipt,
 )
 
+from inference_factory.memory.goals import (
+    GoalCandidate,
+    GoalDiscovery,
+    GoalDiscoveryIntegrityError,
+    GoalReviewReceipt,
+    MemoryMindMap,
+)
+
 from inference_factory.memory.skills import (
     MIN_MATCHED_TASKS,
     SKILL_STATUSES,
@@ -27,6 +35,11 @@ __all__ = [
     "MemoryHit",
     "MemoryIntegrityError",
     "MemorySourceReceipt",
+    "GoalCandidate",
+    "GoalDiscovery",
+    "GoalDiscoveryIntegrityError",
+    "GoalReviewReceipt",
+    "MemoryMindMap",
     "TelegramExportError",
     "TelegramExportImporter",
     "TelegramImportReceipt",
