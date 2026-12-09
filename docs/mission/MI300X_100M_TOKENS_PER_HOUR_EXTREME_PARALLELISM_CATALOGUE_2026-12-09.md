@@ -1,4 +1,4 @@
-# MI300X 100M/hour — Extreme Parallelism and Shell Strategy Catalogue
+# MI300X 100M Coding-Output / 300M Stretch — Extreme Parallelism and Shell Strategy Catalogue
 
 **Status:** research backlog, not performance evidence. Target date: 2026-12-09. Parent: Miniature PR #94. Research-only: no model download, GPU rental, benchmark, spend, deployment or merge.
 
@@ -12,7 +12,7 @@
 - **Delivered coding output:** generated output attributable to completed coding TaskSpecs.
 - **Accepted coding goodput:** independently accepted useful task/patch outcomes per hour.
 
-At a 75% input / 25% output mix, 100M mixed tokens/hour means 75M input/hour (20,833 tok/s) plus 25M output/hour (6,944 tok/s). It does not mean 100M generated tokens/hour. 100M generated output/hour requires 27,778 decode tok/s, before prefill. Never count cache-served tokens as freshly computed prefill.
+100M delivered coding-task output tokens/hour requires 27,777.78 output tok/s; 300M/hour requires 83,333.33 output tok/s. Input/prefill, cached logical input, mixed processed tokens, raw output, delivered coding-task output, code-artifact tokens and accepted coding goodput must be separate. Never count prefill or cache-served input as generated coding output.
 
 The supplied Inkling numbers (26.4B total / ~5.4B active, 192GB HBM3, 5.3TB/s, 60–100k prefill tok/s, 15–22k decode tok/s) are **unverified planning assertions**, not a benchmark receipt. Verify exact model card/config, recurrent/loop semantics, parameter accounting, quantized artifact size, ROCm path and exact MI300X SKU. Active MoE parameters affect per-token compute; inactive experts still occupy weight memory unless explicitly offloaded/sharded. 26.4B one-byte weights are ~26.4GB decimal before scales, padding, metadata and runtime copies—not a guarantee of 165GB free KV. Runtime, graphs, activations, fragmentation, buffers and safety margin consume HBM.
 
@@ -285,7 +285,7 @@ All PRs/source branches must be rechecked at exact SHA and are not assumed merge
 
 ## English execution charter for PR #94
 
-> **Mission:** qualify the highest sustained, quality-preserving inference goodput on one physical AMD MI300X for Inkling 2 Mini, targeting 100M/hour mixed processed tokens while maintaining separate generated-output and accepted-coding-goodput scorecards.
+> **Mission:** qualify 100M delivered coding-task output tokens/hour on one physical AMD MI300X for Inkling 2 Mini; research 300M/hour as an extreme stretch. Maintain separate prefill, cache, mixed-processed, generated-output, code-artifact and accepted-coding-goodput scorecards.
 >
 > **Method:** reuse INF-094..INF-100, the existing Inference Factory, Mission DAG, leases/fencing, EventStore, Agent Floor, STOP, Studious RepoIntel and runtime telemetry. First establish exact model/hardware/runtime provenance and request-to-task token attribution. Benchmark one shared serving engine, sweep concurrency and token budgets, find the saturation knee, then run controlled one-variable experiments across runtime/kernels, precision/KV, batching, prefill/cache, graphs, speculation, CPU/NUMA and shell scheduling. Maintain immutable manifests and an independent coding evaluator.
 >
@@ -302,3 +302,8 @@ All PRs/source branches must be rechecked at exact SHA and are not assumed merge
 3. Verify code-output attribution and usage reconciliation before claiming coding-token performance.
 4. Build benchmark manifest and exclusive GPU lease gate before any live run.
 5. Keep PR #94 Draft until implementation evidence and independent review pass.
+
+
+## 2026-12-09 dynamic chip allocation addendum
+
+Use the direct [MI300X dynamic resource factory and agent work order](MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md). It establishes the verified SPX/DPX/CPX resource sizes, the physical-GPU versus logical-partition accounting rule, DPX-first/CPX-fit gates, AMD Hyperloom optimization loop, Octave KV on gfx942, and a dynamic allocator for GPU compute, HBM/KV, prefill/decode, CPU, storage/network, queue and agent budgets. Hardware partition-mode changes are maintenance operations, not live per-request scheduling actions.
