@@ -351,10 +351,11 @@ class ChatGPTExportImporter:
             for header, body in fragments:
                 header_size = len(header.encode("utf-8"))
                 body_budget = max(1, chunk_bytes - header_size - 16)
-                for part_index, part in enumerate(_split_utf8(body, body_budget), start=1):
+                parts = _split_utf8(body, body_budget)
+                for part_index, part in enumerate(parts, start=1):
                     prefix = header.rstrip("\n")
-                    if len(_split_utf8(body, body_budget)) > 1:
-                        prefix += f" | part={part_index}"
+                    if len(parts) > 1:
+                        prefix += f" | part={part_index}/{len(parts)}"
                     fragment = prefix + "\n" + part
                     fragment_size = len(fragment.encode("utf-8"))
                     if fragment_size > chunk_bytes:
