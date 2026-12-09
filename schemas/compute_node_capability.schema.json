@@ -1,0 +1,594 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/compute_node_capability.schema.json",
+  "title": "Compute Node Capability Snapshot",
+  "description": "Short-lived, owner-scoped hardware capability snapshot. Reported telemetry is evidence input, not trusted proof by itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "node_id",
+    "owner_subject_id",
+    "device_fingerprint_sha256",
+    "agent_version",
+    "node_state",
+    "observed_at",
+    "expires_at",
+    "platform",
+    "cpu",
+    "memory",
+    "accelerators",
+    "storage",
+    "network",
+    "power",
+    "owner_limits",
+    "consent_ids",
+    "telemetry_receipt_id",
+    "trust_level",
+    "attestation_receipt_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "compute-node-capability.v1"
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "owner_subject_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "device_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "agent_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "node_state": {
+      "enum": [
+        "ONLINE",
+        "DEGRADED",
+        "DRAINING",
+        "OFFLINE",
+        "QUARANTINED",
+        "REVOKED",
+        "UNKNOWN"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os_family",
+        "os_version",
+        "architecture"
+      ],
+      "properties": {
+        "os_family": {
+          "enum": [
+            "WINDOWS",
+            "LINUX",
+            "MACOS",
+            "OTHER"
+          ]
+        },
+        "os_version": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "arm64",
+            "aarch64",
+            "other"
+          ]
+        },
+        "region_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vendor",
+        "model",
+        "architecture",
+        "physical_cores",
+        "logical_cores",
+        "instruction_sets",
+        "numa_nodes",
+        "benchmark_receipt_ids"
+      ],
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "architecture": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "physical_cores": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "logical_cores": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "instruction_sets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "numa_nodes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "measured_memory_bandwidth_bytes_per_second": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "benchmark_receipt_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_bytes",
+        "allocatable_bytes",
+        "os_free_bytes",
+        "system_reserve_bytes",
+        "reservation_bytes"
+      ],
+      "properties": {
+        "total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allocatable_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "os_free_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "system_reserve_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reservation_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_type": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    },
+    "accelerators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "device_id",
+          "kind",
+          "vendor",
+          "model",
+          "architecture",
+          "memory_bytes",
+          "allocatable_memory_bytes",
+          "driver_version",
+          "runtime_name",
+          "runtime_version",
+          "qualification_state"
+        ],
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "kind": {
+            "enum": [
+              "DISCRETE_GPU",
+              "INTEGRATED_GPU",
+              "NPU",
+              "VIDEO_ENCODER",
+              "VIDEO_DECODER",
+              "OTHER"
+            ]
+          },
+          "vendor": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "architecture": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "allocatable_memory_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "driver_version": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "runtime_name": {
+            "enum": [
+              "CUDA",
+              "ROCm",
+              "DirectML",
+              "CoreML",
+              "OpenVINO",
+              "CPU",
+              "OTHER"
+            ]
+          },
+          "runtime_version": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "framework_profiles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "qualified_model_profile_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "qualification_state": {
+            "enum": [
+              "PREFLIGHT_ONLY",
+              "SOFTWARE_VALIDATED",
+              "HARDWARE_VALIDATED",
+              "EXPERIMENTAL",
+              "BLOCKED",
+              "UNKNOWN"
+            ]
+          },
+          "benchmark_receipt_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            }
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "device_id",
+          "kind",
+          "total_bytes",
+          "allocatable_bytes",
+          "read_iops",
+          "write_iops",
+          "read_bytes_per_second",
+          "write_bytes_per_second"
+        ],
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "kind": {
+            "enum": [
+              "NVME",
+              "SSD",
+              "HDD",
+              "OTHER"
+            ]
+          },
+          "total_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "allocatable_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "read_iops": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "write_iops": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "read_bytes_per_second": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "write_bytes_per_second": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "encryption_at_rest": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured_ingress_bytes_per_second",
+        "measured_egress_bytes_per_second",
+        "control_plane_rtt_ms",
+        "jitter_ms",
+        "packet_loss_percent",
+        "nat_class",
+        "egress_policy"
+      ],
+      "properties": {
+        "measured_ingress_bytes_per_second": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "measured_egress_bytes_per_second": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "control_plane_rtt_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "jitter_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "packet_loss_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "nat_class": {
+          "enum": [
+            "PUBLIC",
+            "SYMMETRIC_NAT",
+            "RESTRICTED_NAT",
+            "UNKNOWN"
+          ]
+        },
+        "egress_policy": {
+          "enum": [
+            "NONE",
+            "ALLOWLISTED_DOMAINS",
+            "USER_DIRECTED_BROWSER_ONLY"
+          ]
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugged_in",
+        "battery_state",
+        "thermal_state",
+        "max_contribution_watts"
+      ],
+      "properties": {
+        "plugged_in": {
+          "type": "boolean"
+        },
+        "battery_state": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "CHARGING",
+            "DISCHARGING",
+            "FULL",
+            "UNKNOWN"
+          ]
+        },
+        "thermal_state": {
+          "enum": [
+            "NORMAL",
+            "WARM",
+            "THROTTLED",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        },
+        "max_contribution_watts": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "owner_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_cpu_cores",
+        "max_host_ram_bytes",
+        "max_gpu_percent",
+        "max_gpu_vram_bytes",
+        "max_disk_bytes",
+        "max_network_egress_bytes",
+        "idle_only",
+        "owner_priority",
+        "visible_active_status",
+        "pause_supported",
+        "revoke_supported"
+      ],
+      "properties": {
+        "max_cpu_cores": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_host_ram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_gpu_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_gpu_vram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_disk_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_network_egress_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "idle_only": {
+          "type": "boolean"
+        },
+        "owner_priority": {
+          "const": true
+        },
+        "visible_active_status": {
+          "const": true
+        },
+        "pause_supported": {
+          "const": true
+        },
+        "revoke_supported": {
+          "const": true
+        }
+      }
+    },
+    "consent_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "telemetry_receipt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "benchmark_receipt_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "trust_level": {
+      "enum": [
+        "SELF_REPORTED",
+        "BENCHMARKED",
+        "DEVICE_ATTESTED",
+        "QUARANTINED"
+      ]
+    },
+    "attestation_receipt_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    }
+  }
+}

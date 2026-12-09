@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/agent_loop_policy.schema.json",
+  "title": "Bounded Agent Loop Policy",
+  "description": "Finite per-attempt limits for an outer agent execution. There is no global lifetime cap on logical agents, child TaskSpecs, DAG depth or resumed milestones. New tasks are admitted by the canonical coordinator; every attempt remains finite and checkpointable. This does not alter a model's trained internal architecture or fixed loop passes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "max_agent_steps",
+    "max_model_calls",
+    "max_tool_calls",
+    "max_retries",
+    "max_child_tasks",
+    "max_recursion_depth",
+    "max_wall_seconds",
+    "max_new_tokens_per_call",
+    "model_request_timeout_seconds",
+    "tool_timeout_seconds",
+    "repeated_action_limit",
+    "no_progress_window",
+    "retry_only_idempotent_tools",
+    "pause_on_stagnation",
+    "propagate_stop",
+    "on_limit"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agent-loop-policy.v1"
+    },
+    "max_agent_steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_model_calls": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_tool_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_retries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_child_tasks": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_recursion_depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_wall_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_new_tokens_per_call": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "model_request_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tool_timeout_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "repeated_action_limit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "no_progress_window": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "retry_only_idempotent_tools": {
+      "const": true
+    },
+    "pause_on_stagnation": {
+      "const": true
+    },
+    "propagate_stop": {
+      "const": true
+    },
+    "on_limit": {
+      "enum": [
+        "CHECKPOINT_AND_PAUSE",
+        "FAIL_RETRYABLE",
+        "FAIL_FINAL",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "profile_id": {
+      "enum": [
+        "QUICK",
+        "SMOKE",
+        "BALANCED",
+        "DEEP",
+        "EXPERIMENTAL"
+      ]
+    },
+    "max_total_new_tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "budget_extension_policy": {
+      "enum": [
+        "DISABLED",
+        "CHECKPOINT_REQUEST_USER_APPROVAL"
+      ]
+    },
+    "no_progress_profile": {
+      "enum": [
+        "STRICT",
+        "TASK_AWARE",
+        "LONG_HORIZON"
+      ]
+    }
+  }
+}

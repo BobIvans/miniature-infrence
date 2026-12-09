@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/resource_reservation.schema.json",
+  "title": "Node-local Resource Reservation",
+  "description": "A durable reservation receipt for one physical node resource. HOST_RAM and GPU_HBM remain distinct and are never silently pooled across nodes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reservation_id",
+    "request_id",
+    "node_id",
+    "resource_kind",
+    "resource_bytes",
+    "reserved_by_task_id",
+    "worker_id",
+    "state",
+    "created_at",
+    "expires_at",
+    "idempotency_key",
+    "node_fingerprint",
+    "policy_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "resource-reservation.v1"
+    },
+    "reservation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "resource_kind": {
+      "enum": [
+        "HOST_RAM",
+        "GPU_HBM",
+        "CPU_CORES",
+        "DISK_BYTES"
+      ]
+    },
+    "resource_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reserved_by_task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "worker_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "state": {
+      "enum": [
+        "PLANNED",
+        "ACTIVE",
+        "RELEASED",
+        "EXPIRED",
+        "REVOKED",
+        "REJECTED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "node_fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "source_offer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "consent_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "lease_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "fencing_token": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "released_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "resource_kind": {
+            "const": "HOST_RAM"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "resource_bytes": {
+            "minimum": 1
+          }
+        }
+      }
+    }
+  ]
+}

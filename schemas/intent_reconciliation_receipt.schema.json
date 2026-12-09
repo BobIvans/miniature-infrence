@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/intent_reconciliation_receipt.schema.json",
+  "title": "Intent-to-Implementation Reconciliation Receipt",
+  "description": "Append-only mapping from preserved user requests to exact implementation evidence; no hidden chain-of-thought.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "mission_id",
+    "run_id",
+    "source_records",
+    "items",
+    "correlations",
+    "coverage",
+    "reviewer",
+    "created_at",
+    "policy_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "intent-reconciliation-receipt.v1"
+    },
+    "receipt_id": {
+      "type": "string"
+    },
+    "mission_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "source_records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "correlations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "reviewer": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "string"
+    }
+  }
+}

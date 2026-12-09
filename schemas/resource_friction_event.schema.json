@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/resource_friction_event.schema.json",
+  "title": "ResourceFrictionEvent",
+  "description": "Typed evidence event that triggers platform optimization review without continuous LLM polling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "mission_id",
+    "occurred_at",
+    "friction_type",
+    "severity",
+    "source_refs",
+    "subject",
+    "observed",
+    "policy_context",
+    "dedupe_key"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "resource-friction-event.v1"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "friction_type": {
+      "enum": [
+        "OOM",
+        "HOST_RAM_PRESSURE",
+        "GPU_HBM_PRESSURE",
+        "KV_CACHE_THRASH",
+        "GPU_IDLE",
+        "THERMAL_THROTTLE",
+        "STORAGE_QUOTA",
+        "OBJECT_OPERATION_SPIKE",
+        "DB_BLOAT",
+        "WAL_BACKLOG",
+        "BACKUP_LAG",
+        "RESTORE_FAILURE",
+        "RETRIEVAL_MISS",
+        "CONTEXT_ROLLOVER_FAILURE",
+        "QUEUE_LAG",
+        "LEASE_CONTENTION",
+        "SCHEDULER_STARVATION",
+        "EVALUATOR_BOTTLENECK",
+        "INTEGRATOR_BACKLOG",
+        "HTTP_429",
+        "HTTP_403",
+        "CAPTCHA_CHALLENGE",
+        "DNS_FAILURE",
+        "EGRESS_QUOTA",
+        "ACCESS_DENIED",
+        "PARSER_FAILURE",
+        "UNSUPPORTED_FORMAT",
+        "CORRUPT_ARCHIVE",
+        "LOW_ACCEPTED_GOODPUT",
+        "COST_REGRESSION",
+        "OTHER"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "INFO",
+        "WARN",
+        "DEGRADED",
+        "BLOCKING",
+        "CRITICAL"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "run_id",
+        "worker_id",
+        "node_id",
+        "provider_route_id"
+      ],
+      "properties": {
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "worker_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "node_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "provider_route_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "host_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        }
+      }
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_name",
+        "metric_value",
+        "unit",
+        "window_seconds",
+        "baseline_ref"
+      ],
+      "properties": {
+        "metric_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "metric_value": {
+          "type": [
+            "number",
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "window_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "baseline_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "status_code": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        }
+      }
+    },
+    "policy_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "authorization_state",
+        "retry_after_seconds"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "authorization_state": {
+          "enum": [
+            "AUTHORIZED",
+            "USER_ACTION_REQUIRED",
+            "DENIED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "retry_after_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "dedupe_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "redacted_detail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  }
+}
