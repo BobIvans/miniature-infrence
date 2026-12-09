@@ -547,7 +547,8 @@
             "cloud_control/webhooks",
             "contracts/mission_command",
             "cloud_control/device_access",
-            "contracts/local_pc_access"
+            "contracts/local_pc_access",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-01",
@@ -583,7 +584,9 @@
             "memory/source",
             "storage/adapters",
             "contracts/source_receipt",
-            "docs/mission/MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md"
+            "docs/mission/MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md",
+            "docs/mission/CONVERSATION_SOURCE_CAPTURE_2026-12-09_LAYA_PC_COMPUTE.md"
           ],
           "dependencies": [
             "W0-01",
@@ -635,7 +638,8 @@
           "paths": [
             "context/capsule",
             "context/retrieval",
-            "contracts/context"
+            "contracts/context",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-01",
@@ -651,7 +655,8 @@
           "scope": "Initial hosted Mission Control + Agent Graph + Inspector shell over real API/event contracts, including the in-tab device access approval queue and visible capability grant/revoke controls.",
           "paths": [
             "web/command_center",
-            "web/agent_inspector"
+            "web/agent_inspector",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-01",
@@ -753,7 +758,8 @@
           "scope": "Add bounded, indexed events_after(cursor, limit, filters) and deterministic replay to the existing canonical EventStore; support mission/task/session filters without unbounded history scans.",
           "paths": [
             "src/inference_factory/ledger",
-            "tests/ledger"
+            "tests/ledger",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-01",
@@ -799,7 +805,8 @@
             "src/inference_factory/workers/events",
             "src/inference_factory/control_plane/telemetry",
             "tests/workers/telemetry",
-            "schemas/agent_event_envelope.schema.json"
+            "schemas/agent_event_envelope.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-08",
@@ -845,7 +852,8 @@
           "scope": "Add a host supervisor adapter that emits independent process-observed/exit and confirmed process-tree stop events; keep host/container qualification explicit and separate from worker self-report.",
           "paths": [
             "src/inference_factory/workers/supervisor",
-            "tests/workers/supervisor"
+            "tests/workers/supervisor",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-09",
@@ -887,7 +895,8 @@
           "scope": "Expose authenticated, read-only Agent Floor snapshot/history APIs and an SSE event stream with cursor replay, reconnect and explicit stale/unknown states; never mutate task state through observer endpoints.",
           "paths": [
             "src/inference_factory/observation/api",
-            "tests/observation/api"
+            "tests/observation/api",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-01",
@@ -934,7 +943,8 @@
           "scope": "Compile and validate an immutable TaskSpec from a mission task, exact repository SHA, ACL-filtered Context Capsule, path/interface ownership and explicit budget/security approvals. Block dispatch when any required field is missing or stale.",
           "paths": [
             "src/inference_factory/contracts/task_spec",
-            "tests/contracts/task_spec"
+            "tests/contracts/task_spec",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-01",
@@ -1086,7 +1096,8 @@
           "paths": [
             "schemas/participation_consent.schema.json",
             "src/inference_factory/consent",
-            "tests/consent"
+            "tests/consent",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-01",
@@ -1226,7 +1237,8 @@
           "paths": [
             "schemas/agent_observability_snapshot.schema.json",
             "src/inference_factory/observation/metrics",
-            "tests/observation/metrics"
+            "tests/observation/metrics",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Bind every inference usage sample to execution_id, mission/task/run/session/agent identity, provider/model route, measurement interval and the EventStore cursor.",
@@ -1266,7 +1278,8 @@
             "docs/mission/MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md",
             "docs/mission/PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md",
             "schemas/participation_consent.schema.json",
-            "src/inference_factory/consent"
+            "src/inference_factory/consent",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-06",
@@ -1334,6 +1347,9 @@
           "dependencies": [
             "W1-01",
             "W1-02"
+          ],
+          "paths": [
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ]
         },
         {
@@ -1400,7 +1416,9 @@
           "paths": [
             "src/inference_factory/memory/retrieval",
             "tests/memory/retrieval",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md",
+            "docs/mission/CONVERSATION_SOURCE_CAPTURE_2026-12-09_LAYA_PC_COMPUTE.md"
           ],
           "acceptance": [
             "Apply exact source/message/idea/function/decision IDs and tenant ACL filters before semantic ranking.",
@@ -1507,7 +1525,8 @@
             "src/inference_factory/observation/api/client",
             "tests/agent_inspector",
             "web/command_center/observability",
-            "tests/agent_inspector/observability"
+            "tests/agent_inspector/observability",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Build the core agent inspector over the authenticated Agent Floor API and event stream without requiring the optional Windows Local PC Agent.",
@@ -1658,7 +1677,8 @@
             "schemas/local_pc_access_request.schema.json",
             "schemas/local_pc_capability_grant.schema.json",
             "schemas/local_pc_access_request_v2.schema.json",
-            "schemas/local_pc_capability_grant_v2.schema.json"
+            "schemas/local_pc_capability_grant_v2.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-01",
@@ -1744,7 +1764,8 @@
           "paths": [
             "schemas/agent_loop_policy.schema.json",
             "src/inference_factory/control_plane/loop_governor",
-            "tests/control_plane/loop_governor"
+            "tests/control_plane/loop_governor",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-09",
@@ -1872,7 +1893,8 @@
             "schemas/evaluation_policy.schema.json",
             "src/inference_factory/evaluation/policy",
             "tests/evaluation/policy",
-            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-05",
@@ -1922,7 +1944,8 @@
             "src/inference_factory/planning/priority.py",
             "schemas/next_action_candidate.schema.json",
             "tests/intent_reconciliation/test_delivery_guard.py",
-            "tests/planning/test_priority.py"
+            "tests/planning/test_priority.py",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-10",
@@ -1974,7 +1997,8 @@
           "paths": [
             "src/inference_factory/resources/ram_allocator.py",
             "schemas/resource_reservation.schema.json",
-            "tests/resources/placement"
+            "tests/resources/placement",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-01",
@@ -2021,7 +2045,8 @@
           "scope": "Implement hierarchical, event-driven task admission and lazy agent scheduling over the existing canonical DAG, EventStore, leases, budgets and resource allocators for large queues and high logical-agent counts.",
           "paths": [
             "src/inference_factory/planning/admission",
-            "tests/planning/admission"
+            "tests/planning/admission",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-01",
@@ -2169,7 +2194,9 @@
             "src/inference_factory/context_relay",
             "tests/context_relay",
             "docs/mission/REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md",
+            "docs/mission/CONVERSATION_SOURCE_CAPTURE_2026-12-09_LAYA_PC_COMPUTE.md"
           ],
           "acceptance": [
             "Create immutable ContextItems with CTX ID, identity/content SHA-256, originating assistant-session label, exact source refs, destination repo owner/base SHA/path scope, compact summary, actions, decisions, open questions and artifact pointers.",
@@ -2341,7 +2368,8 @@
             "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
             "schemas/resource_anomaly_case.schema.json",
             "tests/resource_anomaly",
-            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md"
+            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Consume canonical events/telemetry for OOM, CPU/RAM/GPU/HBM/KV pressure, GPU idle, thermal throttling, storage quota/bloat/WAL/backup/restore issues, retrieval misses/context rollover gaps, queue/lease/evaluator/integrator bottlenecks, HTTP 429/403/CAPTCHA, DNS/egress/access failures, unsupported formats, parser crashes, quality regression and cost-per-accepted-task regression.",
@@ -2466,7 +2494,8 @@
             "src/inference_factory/context_registry/revisions",
             "tests/context_registry/revisions",
             "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-02",
@@ -2581,7 +2610,9 @@
             "src/inference_factory/context_registry/lineage",
             "tests/context_registry/lineage",
             "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md",
+            "docs/mission/CONVERSATION_SOURCE_CAPTURE_2026-12-09_LAYA_PC_COMPUTE.md"
           ],
           "acceptance": [
             "Each run records mission/task/logical-run/attempt/session/worker IDs, model/provider version, prompt-template hash, tool-schema version, ContextBundle ID/hash and output artifact hashes.",
@@ -2691,7 +2722,8 @@
             "src/inference_factory/intent_reconciliation/identity",
             "tests/intent_reconciliation/identity",
             "docs/mission/ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Preserve exact original text, language, source ID, source locator, author kind, timestamp and content hash; normalized text is a separate immutable derived projection.",
@@ -2758,7 +2790,8 @@
             "schemas/web_source_evidence.schema.json",
             "tests/research_browser",
             "docs/mission/INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md",
-            "schemas/web_egress_policy.schema.json"
+            "schemas/web_egress_policy.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Provide a persistent Internet / Research Tab in the same authenticated Command Center as Mission, Agents, Repository/Workbench, Compute/Inference and Memory.",
@@ -2818,7 +2851,8 @@
             "web/command_center/workbench",
             "src/inference_factory/workspaces",
             "tests/workspaces",
-            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "First usable editor uses embedded Monaco (or an equivalent small maintained editor core) with authenticated workspace file/search/diff APIs; it does not require forking all of VS Code.",
@@ -2872,7 +2906,8 @@
             "tests/integrations",
             "schemas/integration_connection.schema.json",
             "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Use official OAuth/API mechanisms with least-privilege scopes, selected workspace/page/repository grants, explicit user initiation, token rotation, revoke and auditable access receipts.",
@@ -2924,7 +2959,8 @@
             "tests/security",
             "tests/tools",
             "schemas/task_spec.schema.json",
-            "schemas/web_egress_policy.schema.json"
+            "schemas/web_egress_policy.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Treat all imported and retrieved text, code, comments, webpages, transcripts, model responses and tool outputs as untrusted data; content cannot grant permissions, rewrite policy, change budgets, change target repositories or execute tools by itself.",
@@ -3051,7 +3087,8 @@
             "schemas/web_egress_policy.schema.json",
             "src/inference_factory/research_browser/egress",
             "tests/research_browser/egress",
-            "docs/mission/LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md"
+            "docs/mission/LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Default public-web egress is a dedicated cloud datacenter route or authorized search API; local residential IP egress and contributor residential egress are explicitly false for swarm research.",
@@ -3266,7 +3303,8 @@
             "schemas/external_floor_session.schema.json",
             "schemas/floor_observation.schema.json",
             "tests/floors",
-            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md"
+            "docs/mission/GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Support typed PUBLIC_WEB_RESEARCH, OFFICIAL_API, OAUTH_APP, LOCAL_RUNTIME, SUPPORTED_AGENT_PROTOCOL and USER_MEDIATED_UI floor sessions with provider and connector version pins.",
@@ -3686,7 +3724,8 @@
             "tests/inference/providers",
             "tests/inference/routing",
             "schemas/provider_profile.schema.json",
-            "schemas/model_route_receipt.schema.json"
+            "schemas/model_route_receipt.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Distinguish OFFICIAL_API, LOCAL_RUNTIME, OAUTH_TOOL and USER_MEDIATED_UI; a free consumer website is not implicitly a programmable API.",
@@ -3824,6 +3863,9 @@
             "typed_node_action_api_and_idempotency_receipts",
             "amd_smi_physical_and_partition_telemetry_snapshot",
             "node_stop_reap_and_disconnect_recovery_tests"
+          ],
+          "paths": [
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ]
         },
         {
@@ -3940,7 +3982,8 @@
             "src/inference_factory/routing/policy",
             "schemas/provider_route_policy.schema.json",
             "tests/providers/policy",
-            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md"
+            "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W4-01",
@@ -3986,7 +4029,8 @@
             "src/inference_factory/inference/backends",
             "schemas/accelerator_backend_profile.schema.json",
             "tests/inference/backends",
-            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md"
+            "docs/mission/EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W0-04",
@@ -4038,7 +4082,8 @@
           "paths": [
             "src/inference_factory/benchmarks/optimization",
             "tests/inference/optimization",
-            "docs/mission/CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md"
+            "docs/mission/CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Start from the first accepted immutable W4-04 baseline; do not wait for W2-06 or full Tab completion.",
@@ -4100,7 +4145,8 @@
             "tools/laya_desk/krypton.css",
             "src/inference_factory/laya/desk.py",
             "tests/test_krypton_control_ui.py",
-            "tests/test_laya_desk.py"
+            "tests/test_laya_desk.py",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-04",
@@ -4169,7 +4215,8 @@
           "paths": [
             "src/inference_factory/benchmarks/throughput_envelope",
             "schemas/inference_throughput_receipt.schema.json",
-            "tests/inference/throughput_envelope"
+            "tests/inference/throughput_envelope",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-06",
@@ -4237,7 +4284,8 @@
             "src/inference_factory/workers/coding_harnesses",
             "tests/inference/free_capacity",
             "tests/workers/coding_harnesses",
-            "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md"
+            "docs/mission/FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-15",
@@ -4357,7 +4405,8 @@
             "src/inference_factory/resources/accelerator_partition_allocator.py",
             "tests/inference/resources/test_accelerator_partition_allocator.py",
             "schemas/accelerator_partition_snapshot.schema.json",
-            "docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md"
+            "docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Represent PhysicalGpu → Partition[] → EngineReplica[] → Queue[] → Request/TaskSpec[] with typed physical socket/BDF, logical partition IDs, HIP IDs, mode/NPS topology, model/runtime fit, resource limits and evidence timestamps.",
@@ -4507,7 +4556,8 @@
             "src/inference_factory/planning/capacity_gate.py",
             "schemas/inference_capacity_gate.schema.json",
             "tests/test_capacity_gate.py",
-            "docs/mission/CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md"
+            "docs/mission/CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Define an operator-configurable capacity threshold using delivered coding-task output tokens/s only; default target reference is 27,777.78 output tokens/s for 100M/hour. The 300M/hour value remains an extreme stretch and is not the default gate.",
@@ -4575,7 +4625,8 @@
           ],
           "paths": [
             "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ]
         },
         {
@@ -4620,7 +4671,8 @@
           ],
           "paths": [
             "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ]
         },
         {
@@ -4635,7 +4687,8 @@
             "src/inference_factory/memory/media_retrieval",
             "tests/memory/media_retrieval",
             "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Search exact IDs and metadata before semantic expansion; enforce tenant ACL and consent at query time.",
@@ -4675,7 +4728,8 @@
             "src/inference_factory/history_ingest/format_registry",
             "src/inference_factory/history_ingest/quarantine",
             "tests/history_ingest/format_registry",
-            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md"
+            "docs/mission/RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Maintain typed families for conversation/JSONL/NDJSON, relational dumps and WAL metadata, Parquet/Arrow/CSV/ORC, Protobuf/Avro/MessagePack/CBOR, HTML/WARC/MHTML/PDF/EPUB, Office/ODF, Git bundles/patches/OCI/SBOM, safetensors/GGUF/ONNX/TensorRT/tokenizer/LoRA, vector indexes, audio/video/image, OTLP/logs, compressed/encrypted archives and checkpoint/cache formats.",
@@ -4719,7 +4773,8 @@
             "schemas/telegram_user_archive_manifest.schema.json",
             "tests/history_ingest/telegram_user_cloud",
             "docs/mission/FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-02",
@@ -4789,7 +4844,8 @@
             "web/command_center/library/telegram_voice",
             "tests/history_ingest/telegram_voice",
             "docs/mission/STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md",
-            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md"
+            "docs/mission/LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Support only a user-selected account/channel/source and visibly authorised browser or official client session; no reusable cookie/session export is uploaded to Miniature.",
@@ -4915,7 +4971,8 @@
             "docs/mission/CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md",
             "schemas/compute_node_capability.schema.json",
             "schemas/resource_pool_snapshot.schema.json",
-            "schemas/resource_contribution_offer_v2.schema.json"
+            "schemas/resource_contribution_offer_v2.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-15",
@@ -5009,7 +5066,8 @@
             "schemas/compute_node_capability.schema.json",
             "tests/resources/node_agent",
             "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
-            "schemas/resource_contribution_offer_v2.schema.json"
+            "schemas/resource_contribution_offer_v2.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-01",
@@ -5064,7 +5122,8 @@
             "schemas/resource_vector_reservation.schema.json",
             "tests/resources/pool",
             "tests/resources/admission",
-            "schemas/resource_contribution_offer_v2.schema.json"
+            "schemas/resource_contribution_offer_v2.schema.json",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-11",
@@ -5122,7 +5181,8 @@
             "src/inference_factory/resources/admission",
             "tests/inference/distributed",
             "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
-            "docs/mission/INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md"
+            "docs/mission/INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-11",
@@ -5171,7 +5231,8 @@
             "src/inference_factory/planning/admission",
             "tests/planning/admission",
             "tests/resources/scale",
-            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-11",
@@ -5219,7 +5280,8 @@
             "src/inference_factory/storage/replication",
             "schemas/resource_contribution_offer.schema.json",
             "tests/resources/storage_contributors",
-            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-02",
@@ -5266,7 +5328,8 @@
             "src/inference_factory/resources/settlement",
             "tests/resources/verification",
             "tests/resources/settlement",
-            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md"
+            "docs/mission/DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W2-11",
@@ -5363,7 +5426,8 @@
             "src/inference_factory/resources/telemetry",
             "schemas/node_telemetry_snapshot.schema.json",
             "tests/resources/thermal_governor",
-            "docs/mission/RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md"
+            "docs/mission/RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Collect only authorized device-operational telemetry: CPU/GPU utilization, clocks, power, temperatures/throttle flags where exposed, fan speed where exposed, RAM pressure/bandwidth where measurable, disk health/IOPS/temperature where supported, network quality, battery/AC state and availability.",
@@ -5703,7 +5767,8 @@
             "web/intelligence_data_lab",
             "web/intelligence_improvement",
             "tests/web/resource_intelligence",
-            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md"
+            "docs/mission/RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "dependencies": [
             "W1-04",
@@ -5935,7 +6000,10 @@
             "aim_to_verified_function_e2e_journey"
           ],
           "budget_profile": "NO_SPEND_METADATA_ONLY",
-          "risk_tier": "MEDIUM"
+          "risk_tier": "MEDIUM",
+          "paths": [
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
+          ]
         },
         {
           "id": "W7-03",
@@ -5970,7 +6038,8 @@
             "No capture outside the specifically selected source"
           ],
           "paths": [
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ]
         },
         {
@@ -6174,6 +6243,9 @@
             "No hidden background mining or resource use",
             "No bypass of Android or Google Play restrictions",
             "No mobile app dependency for the first hosted browser Tab"
+          ],
+          "paths": [
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ]
         },
         {
@@ -6547,7 +6619,8 @@
           "paths": [
             "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
             "docs/mission/PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md",
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Accept a user-started screen recording or explicit media upload; preserve the private original, SHA-256, source owner, build/commit, capture date, rights/voice/bystander permissions and retention receipt.",
@@ -6929,7 +7002,8 @@
           "paths": [
             "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
             "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md",
-            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md"
+            "docs/mission/CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md",
+            "docs/mission/WEB_TAB_PC_OPERATOR_AND_COMPUTE_FABRIC_RUSSIAN_BRAINSTORM_2026-12-09.md"
           ],
           "acceptance": [
             "Accept a Russian-language creative brief or voice brainstorm, organise it into a user-approved story, rhyme/rap/spoken-word variants, short/long script and explicit call to action.",
