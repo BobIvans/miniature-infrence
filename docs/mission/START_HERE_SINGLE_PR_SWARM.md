@@ -197,3 +197,12 @@ Three implementation-oriented product specifications extend existing canonical m
 - [CONVERSATION_SOURCE_CAPTURE_2026-12-09_LAYA_PC_COMPUTE.md](CONVERSATION_SOURCE_CAPTURE_2026-12-09_LAYA_PC_COMPUTE.md) — append-only capture of the full preceding visible strategy response and the PC/compute request. Visible text only; no hidden reasoning or scratchpad.
 - Crosswalk added to existing mission tasks for Mission API/Agent Floor, source/context, direct Local PC Agent, Web Operator, cloud workspace, inference routing, media, voluntary compute and creator surfaces. No new task IDs or duplicate runtime owner were introduced.
 - Current boundary: the old Laya/OCC function catalogue is a reconciliation seed, not proof of working handlers. Every function must be tied to code, schema, permission/effect class, tests and a real execution receipt before being marked IMPLEMENTED.
+
+
+## OpenAI Technology Partner pitch and $4T capital formation architecture — 2026-12-09
+
+- [OPENAI_TECHNOLOGY_PARTNER_PITCH_MINIATURE_2026-12-09.md](../strategy/OPENAI_TECHNOLOGY_PARTNER_PITCH_MINIATURE_2026-12-09.md) — a 12-slide English partner pitch with Russian founder notes, measurable demo, pilot, honest partner/resource request, OpenAI for Startups VC-referral route and non-endorsement boundary. Draft; not submitted.
+- [MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md](../strategy/MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md) — multi-organisation capital network, source categories, HoldCo/OpCo/fund/SPV/R&D structure, cheapest-funding comparison, FX hedge formula, $4T full-deployment sensitivity, 12-month execution sequence and EU regulatory gates. Strategy/scenario only; no capital commitment or fund launch claimed.
+- [2026-12-09_FOUNDER_SOURCE_CAPTURE_4T_TECH_CAPITAL_BRAINSTORM.md](../archive/2026-12-09_FOUNDER_SOURCE_CAPTURE_4T_TECH_CAPITAL_BRAINSTORM.md) — historical founder-supplied $4T brainstorm captured separately from the corrected strategy; the source text is preserved, not certified.
+- Linked to existing W6-19/W6-22/W7-08/W7-10/W7-12/W7-16/W7-18/W7-22/W7-23. PR #95 remains the canonical funding/compute opportunity register. No parallel funding database or new task IDs created.
+- Capital accounting separates cash received, LP commitments, AUM/NAV, debt drawn, capex, compute credits, project investment and platform fees. A $4T 2027 AI-spending forecast is a market-spending estimate, not $4T new cash raised by one consortium.
