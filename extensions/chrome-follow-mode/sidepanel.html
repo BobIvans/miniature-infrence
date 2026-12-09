@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miniature Follow Mode</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand">MINIATURE</div>
+    <h1>Audio Follow Mode</h1>
+    <p class="muted">Слушай текст, следи за фрагментом, сохраняй свои мысли.</p>
+  </header>
+
+  <section class="toolbar" aria-label="Capture controls">
+    <button id="capture">Захватить видимый текст</button>
+    <div class="source" id="source">Источник ещё не выбран</div>
+  </section>
+
+  <section class="playback" aria-label="Speech playback">
+    <div class="row">
+      <button id="play" disabled>▶ Читать</button>
+      <button id="pause" disabled>Ⅱ Пауза</button>
+      <button id="resume" disabled>Продолжить</button>
+      <button id="stop" disabled>Стоп</button>
+    </div>
+    <label for="voice">Голос</label>
+    <select id="voice"></select>
+    <div class="status" id="playStatus" role="status">Ожидает текст</div>
+  </section>
+
+  <section class="follow" aria-live="polite">
+    <div class="section-title">Сейчас звучит</div>
+    <div id="current" class="current">После захвата текста здесь появится произносимый фрагмент.</div>
+    <div class="muted small">Прокрутка исходной страницы выполняется по совпадению текста. Если совпадение не найдено, чтение продолжится здесь.</div>
+  </section>
+
+  <section class="voice">
+    <div class="row">
+      <button id="micStart">Включить голосовое управление</button>
+      <button id="micStop" disabled>Отключить микрофон</button>
+    </div>
+    <div id="micStatus" class="status" role="status">Микрофон выключен</div>
+    <p class="muted small">После включения можно говорить «пауза», «продолжай», «стоп». Распознавание речи зависит от браузера и может обрабатывать аудио через сервис распознавания браузера. Рекомендуются наушники, чтобы голос синтезатора не попадал в микрофон.</p>
+  </section>
+
+  <section>
+    <label for="text">Захваченный текст</label>
+    <textarea id="text" rows="12" placeholder="Нажми «Захватить видимый текст» или вставь свой текст."></textarea>
+  </section>
+
+  <section>
+    <label for="transcript">Твоя расшифровка / заметки</label>
+    <textarea id="transcript" rows="6" placeholder="Речь будет добавляться сюда. Текст можно исправить перед копированием."></textarea>
+    <div class="row">
+      <button id="copyTranscript">Копировать расшифровку</button>
+      <button id="clearTranscript" class="secondary">Очистить</button>
+    </div>
+  </section>
+
+  <footer>
+    <span class="privacy">Запись не начинается автоматически. Индикатор активного микрофона остаётся видимым. Автоматической отправки текста в ChatGPT нет.</span>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
