@@ -267,3 +267,12 @@ Read:
 - `docs/presentations/OPENAI_PARTNERSHIP_MULTIPATH_PITCH_AND_PILOT_OUTCOMES_RU_2027.md` — six distinct OpenAI partnership approaches, pitch variants, 90-day pilot and measurable outcomes.
 
 These extend Miniature #113 and depend on capital/ownership PR #112 and source research Studious #733. $5.5T remains a market-wide 2026–2030 forecast; a one-year $5.5T outcome is a global ecosystem stress scenario, not a Miniature forecast. Do not mix market-wide capital with Miniature cash, project/SPV capital, founder secondary, non-cash compute or customer usage.
+
+
+## Web3 / RWA / on-chain AI financing — 2026-12-09
+
+Read:
+- `docs/strategy/WEB3_RWA_AND_ONCHAIN_CAPITAL_RAILS_FOR_AI_FINANCING_RU_2026-12-09.md` — asset taxonomy, tokenized bonds/MMFs/private credit/receivables, collateral and settlement routes, DePIN compute sourcing, grants, AI project SPV capital stack, Miniature evidence adapter, EU/US legal boundaries, risk controls and 12-month roadmap.
+- `docs/presentations/OPENAI_WEB3_RWA_AI_FINANCING_PARTNERSHIP_APPENDIX_RU_2027.md` — optional Web3/RWA appendix for OpenAI: product-first partnership, capital-readiness evidence and regulated infrastructure rails.
+
+Parent: Miniature PR #114. Web3 asset tokenization does not create underlying capital or remove securities/fund/payment rules. Stablecoin throughput, TVL, token market cap and DePIN network-token value must not be reported as financing. No token, fund, lending, wallet, collateral or financial transaction was activated by these documents.
