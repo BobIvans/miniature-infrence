@@ -345,3 +345,8 @@ This is an additive requirements record; it does not replace the canonical Memor
 
 ## Strategic leverage update — 2026-12-09
 The ranked strategic risks, outcome-first priorities and proposed work packages are recorded in [STRATEGIC_LEVERAGE_AND_BLIND_SPOT_REGISTER_2026-12-09.md](STRATEGIC_LEVERAGE_AND_BLIND_SPOT_REGISTER_2026-12-09.md). This supersedes any interpretation that token efficiency is the primary product priority: the immediate focus is verified end-to-end execution and human-attention control.
+
+
+## One-MI300X inference optimisation campaign — 2026-12-09
+
+Inference throughput optimisation is a parallel technical workstream, not a replacement for the outcome-first product objective. Future swarms should reuse the existing Miniature INF-094..INF-100 campaign owners and Studious RepoIntel/tokenizer/observability blocks. The campaign charter is [ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md](docs/mission/ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md). It defines the 30M coding-task output target, separate raw/output/artifact/accepted-goodput counters, matched one-variable experiments, one-hour soak, no-new-dependencies default, exclusive single-MI300X measurement lease and the LAYA-tab-as-control-plane boundary. No second GPU is required to build the tab or optimise/qualify the single-card target.
