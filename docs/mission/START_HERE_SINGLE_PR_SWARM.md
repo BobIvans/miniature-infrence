@@ -206,3 +206,12 @@ Three implementation-oriented product specifications extend existing canonical m
 - [2026-12-09_FOUNDER_SOURCE_CAPTURE_4T_TECH_CAPITAL_BRAINSTORM.md](../archive/2026-12-09_FOUNDER_SOURCE_CAPTURE_4T_TECH_CAPITAL_BRAINSTORM.md) — historical founder-supplied $4T brainstorm captured separately from the corrected strategy; the source text is preserved, not certified.
 - Linked to existing W6-19/W6-22/W7-08/W7-10/W7-12/W7-16/W7-18/W7-22/W7-23. PR #95 remains the canonical funding/compute opportunity register. No parallel funding database or new task IDs created.
 - Capital accounting separates cash received, LP commitments, AUM/NAV, debt drawn, capex, compute credits, project investment and platform fees. A $4T 2027 AI-spending forecast is a market-spending estimate, not $4T new cash raised by one consortium.
+
+
+## PR #101 — Capital Market, U.S. AI Consortium and Universal Compute
+
+- [MINIATURE_CAPITAL_MARKET_AND_UNIVERSAL_COMPUTE_CONSORTIUM_2026-12-09.md](../strategy/MINIATURE_CAPITAL_MARKET_AND_UNIVERSAL_COMPUTE_CONSORTIUM_2026-12-09.md) — core architecture for user-uploaded functions, verified marketplace, compute supply and entitlements, project intake, capital provider mandates, deal room, financing receipts and AI-safety evaluation.
+- [MINIATURE_US_AI_CAPITAL_CONSORTIUM_AND_COMPUTE_ROADMAP_2027_RU_2026-12-09.md](../strategy/MINIATURE_US_AI_CAPITAL_CONSORTIUM_AND_COMPUTE_ROADMAP_2027_RU_2026-12-09.md) — Russian deep dive covering OpenAI, Acquisition.com, NVIDIA's $500B third-party-capital target, U.S. government funding, Trump-policy alignment, borrowing/leverage, latest open-weight models, vLLM/SGLang, memory experiments and PR sequence.
+- [2026-12-09_USER_100B_900B_TRUMP_OPENAI_CAPITAL_CONSORTIUM_BRAINSTORM_VERBATIM.md](../archive/2026-12-09_USER_100B_900B_TRUMP_OPENAI_CAPITAL_CONSORTIUM_BRAINSTORM_VERBATIM.md) — founder request preserved as source material, not as verified market facts or third-party commitments.
+
+This PR reuses PR #95 as the canonical funding opportunity register and PR #99 as the capital/funding architecture parent. It introduces no second funding database, memory ledger, function registry or task manifest.
