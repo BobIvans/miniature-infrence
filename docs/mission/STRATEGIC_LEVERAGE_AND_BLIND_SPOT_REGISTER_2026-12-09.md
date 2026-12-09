@@ -247,3 +247,18 @@ Treat token usage, routing and cache as measurable subsystems in this outcome lo
 The outcome-first product priority does **not** mean we should postpone inference optimisation. It means the 30M/hour objective is a concrete technical programme inside the Inference Factory, not a substitute for accepted user outcomes. Future swarms should run this campaign in parallel with Command Center, LAYA, worker and evaluator work, using the existing INF-094..INF-100 owners rather than creating duplicate work packages.
 
 The campaign contract, metric separation, reuse map across Miniature/Studious, parallel work lanes, one-GPU experiment isolation, browser-tab boundary and one-versus-two-MI300X decision are documented in [ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md](docs/mission/ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md). The primary 30M counter is delivered coding-task completion output on one physical MI300X; raw generated output, code-artifact tokens and accepted coding goodput remain separate. No GPU run or spend is implied.
+
+
+## Addendum — 100M/hour stretch goal and fast-first paired-observer quality loop (2026-12-09)
+
+The new inference stretch target is **100M delivered output tokens/hour on one pinned physical MI300X** (27,777.78 delivered output tokens/s). The prior 30M/hour target is retained as Stage 1. This is an unqualified target, not a claimed hardware result.
+
+Use [ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md](ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md) as the current experiment charter. It records 130 distinct software/runtime candidates, model fit and ROCm corrections, the Top-20 experiment order, explicit measurement gates, and the reuse map for Miniature INF-094..INF-100 and the existing Studious RepoIntel/event/diagnostic PR owners.
+
+The accepted quality pattern is **fast planner/scout → isolated primary implementer → two asymmetric, evidence-constrained observers → conflict-triggered arbiter → bounded fix loop → independent sealed evaluator → immutable artifact/evaluation/usage receipt**. Observers review diffs and source/test evidence, not the entire prior chat by default. They consume real compute; they are not free output acceleration. Speculative decoding is a distinct token-level runtime technique and must be benchmarked separately. No majority vote replaces tests or independent evaluation.
+
+Cautionary evidence corrections:
+- 100M/hour requires 27,777.78 delivered output tokens/s; a small-model batched decode benchmark cannot be presented as a frontier coding-model result.
+- DeepSeek V4.1 Flash is documented as 552B total with 8–16B active; the current vLLM MI300X recipe uses TP4/offload and notes TP2 fails the tested KV fit. It is not a one-card candidate merely because active parameters are low.
+- Inkling 2 Mini is an open-weight, 26.4B total / 3.4B active looped MoE with a published ~20GB artifact, but its native NVFP4/MXFP8 representation does not itself prove a supported, correct or fast ROCm/gfx942 deployment.
+- No claimed multiplier may be stacked from isolated AITER, batching, KV, quantization or speculative-decoding reports. Only matched end-to-end receipts establish combined gains.
