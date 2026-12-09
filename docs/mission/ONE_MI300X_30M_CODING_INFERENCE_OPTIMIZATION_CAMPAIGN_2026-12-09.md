@@ -1,6 +1,6 @@
 # One-MI300X 30M Coding-Output Qualification (Separate Metric)
 
-> **Scope correction (2026-12-09):** the current headline capacity target is **100M qualified processed tokens/hour** (uncached prefill actually computed + accepted target output delivered once). Cache-served logical input is a separate counter. This document preserves the historic **30M delivered coding-output tokens/hour** test as a distinct output-only qualification; it is not a lower rung of the 100M mixed processed-token target. See [the 100M quality-first factory](ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md) and [the MI300X first-second probe and command-center priority](MI300X_FIRST_SECOND_PROBE_AND_COMMAND_CENTER_PRIORITY_2026-12-09.md). No previous result is retroactively upgraded.
+> **Scope correction (2026-12-09):** the primary target is **100M delivered coding-task output tokens/hour**; **300M/hour** is an extreme research stretch (83,333.33 output tok/s), not a forecast. This document preserves the historic **30M delivered coding-output tokens/hour** test as the first strict output-only qualification gate. Prefill and cache-served input never count toward generated coding output. See [the 100M quality-first factory](ONE_HUNDRED_MILLION_TOKENS_PER_HOUR_AND_QUALITY_FIRST_INFERENCE_FACTORY_2026-12-09.md), [the MI300X first-second probe](MI300X_FIRST_SECOND_PROBE_AND_COMMAND_CENTER_PRIORITY_2026-12-09.md) and [the dynamic resource factory and agent work order](MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md). No previous result is retroactively upgraded.
 
 **Date:** 2026-12-09  
 **Owner:** Miniature Inference Factory / Command Center  
@@ -13,7 +13,7 @@ Yes: future AI swarms should treat inference throughput and software optimisatio
 
 This does not replace the product-level objective of verified user outcomes. It defines a focused hardware/software objective inside the Inference Factory:
 
-- **Retained output-only qualification:** at least 30,000,000 delivered coding-task completion output tokens in one 3,600-second steady-state window on exactly one physical MI300X. This is a distinct historical output-only gate; it is not the first rung of the 100M mixed processed-token target.
+- **Retained output-only qualification:** at least 30,000,000 delivered coding-task completion output tokens in one 3,600-second steady-state window on exactly one physical MI300X. This is the first strict output-only qualification gate toward the 100M delivered coding-task output target.
 - **Required rate:** 8,333.33 coding-task completion output tokens/second, sustained for the complete hour.
 - **Separate quality objective:** improve accepted coding work per hour without violating correctness, regression, safety, latency, stability or cost limits.
 - **No claim of feasibility or completion:** current published evidence is far below the target, is workload-specific and is not our own measurement.
@@ -165,11 +165,11 @@ Every future swarm planning cycle should:
 **Highest-leverage immediate gap:** exact, end-to-end attribution from TaskSpec → request/sequence → model completion usage → delivered coding-task output → artifact/patch → independent evaluator. Until that lineage is trustworthy, a “maximum tokens/hour” result can be numerically impressive but cannot substantiate the coding target.
 
 
-## 2026-12-09 target revision — 100M/hour and extreme-parallelism catalogue
+## 2026-12-09 target revision — 100M primary / 300M stretch and dynamic resource factory
 
-The historical 30M/hour objective is preserved above as the original campaign target. The current planning target is now **100M processed tokens/hour**, with separate scorecards for mixed input+output, uncached prefill, cache-served input, generated output, delivered coding output and accepted coding goodput. A 75% input / 25% output mix at 100M total means 20,833 input tok/s + 6,944 output tok/s; it is not 100M generated output tokens/hour. A pure-output 100M/hour target requires 27,778 decode tok/s.
+The historic 30M/hour objective is preserved as the first strict coding-output qualification gate. The primary target is **100M delivered coding-task output tokens/hour** (27,777.78 output tok/s); the 300M/hour value (83,333.33 output tok/s) is an extreme research stretch. Mixed processed tokens, uncached prefill, cache-served input, generated output across all workloads, delivered coding-task output, code-artifact tokens and accepted coding goodput remain separate scorecards. Do not add input or cache hits to generated coding output.
 
-The 120-item software and shell strategy catalogue, top-20 experiment order, multiplier ledger, parallelism boundaries, benchmark receipt and execution charter are in [MI300X_100M_TOKENS_PER_HOUR_EXTREME_PARALLELISM_CATALOGUE_2026-12-09.md](MI300X_100M_TOKENS_PER_HOUR_EXTREME_PARALLELISM_CATALOGUE_2026-12-09.md).
+The 120-item software and shell strategy catalogue remains in [MI300X_100M_TOKENS_PER_HOUR_EXTREME_PARALLELISM_CATALOGUE_2026-12-09.md](MI300X_100M_TOKENS_PER_HOUR_EXTREME_PARALLELISM_CATALOGUE_2026-12-09.md). The implementation priority and direct agent work order are in [MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md](MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md).
 
 Important corrections: active MoE parameters do not remove inactive experts from weight residency; FP8 weight size is not the same as free KV capacity; 2–4 processes on one MI300X do not create independent compute devices and may reduce throughput; HIP streams do not reserve CUs; graph capture is not automatically a whole-model persistent megakernel. All supplied throughput and hardware figures remain unverified until exact model/runtime/GPU receipts exist.
 
