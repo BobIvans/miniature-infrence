@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v1.9",
+  "schema_version": "command-center-master-mission.v2.0",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -216,7 +216,11 @@
             "Test prompt injection, shell/argument injection, path traversal, symlink escape, archive/decompression bombs, MIME spoofing, SSRF, DNS rebinding, redirect abuse, credential exfiltration, sandbox escape, tenant IDOR, replayed approval and stale-grant use.",
             "Define incident response and data-loss recovery: backup scope, encryption/key recovery, restore drills, RPO/RTO targets, audit-log retention, tenant export/deletion and verified restore receipts.",
             "Classify each finding as IMPLEMENTED_VERIFIED, PARTIAL, DOC_ONLY, PLANNED, BLOCKED or UNKNOWN; a threat model or mock is not proof of a tested runtime control.",
-            "Threat-model user-facing explanation and protective-note rendering for chain-of-thought leakage, prompt/system instruction disclosure, private-source echo, cross-tenant leakage, secrets and exploitable security details; a detail-toggle must never expose hidden internal reasoning."
+            "Threat-model user-facing explanation and protective-note rendering for chain-of-thought leakage, prompt/system instruction disclosure, private-source echo, cross-tenant leakage, secrets and exploitable security details; a detail-toggle must never expose hidden internal reasoning.",
+            "Maintain a cryptographic asset and dependency inventory covering public-key key establishment, signatures, certificates, long-lived encrypted archives, backups, tenant keys and third-party processors; identify quantum-vulnerable algorithms and crypto-agility requirements.",
+            "Evaluate approved post-quantum and hybrid key-establishment/signature implementations against current NIST standards (including FIPS 203, 204 and 205) and current EU guidance; test downgrade resistance, key rotation, recovery, interoperability and measured performance.",
+            "Treat quantum threats as cryptographic migration risks, not as evidence that quantum PCs automatically improve latent-space model reasoning or can be used as a general-purpose encryption-breaking service; do not claim quantum-proof security.",
+            "Keep penetration testing and cryptographic stress tests confined to owned or explicitly authorised synthetic/test systems; do not pool user devices into an unauthorised cracking service."
           ],
           "required_artifacts": [
             "trust_boundary_data_flow_and_threat_model",
@@ -1102,7 +1106,9 @@
             "Add independent, named-purpose consent for Miniature service use, private archive, external inference-provider disclosure, analytics, research/evaluation, Miniature model training, named third-party/partner model training, public licensing and resource contribution; each purpose has its own data categories, recipients, region, retention, rights and withdrawal path.",
             "Never infer Miniature training or onward-disclosure permission from a provider's own model-improvement toggle, ChatGPT plan, imported conversation, cookie consent or acceptance of the core Terms.",
             "Before any training dataset admission, validate contributor rights, third-party confidential data, source-platform terms, sensitive-data category, lawful basis, license compatibility and purpose-specific consent; exclusion/withdrawal must propagate to future datasets and derivative indexes where technically possible.",
-            "A consented transfer to OpenAI/ChatGPT or another model provider requires the exact documented API/Apps/contract route, named recipient, purpose, region, data fields and current terms; no implied partnership."
+            "A consented transfer to OpenAI/ChatGPT or another model provider requires the exact documented API/Apps/contract route, named recipient, purpose, region, data fields and current terms; no implied partnership.",
+            "Treat compute contribution, RAM reservation, network egress, storage replicas, advertising preferences and partner data sharing as separately scoped optional purposes; no blanket 'use every device/network resource' permission.",
+            "A revenue-share offer for contributor resources must show actual workload, metered usage, gross receipts, deductions, net payout formula, tax treatment, pause/withdrawal and dispute process; do not promise fixed earnings."
           ],
           "required_artifacts": [
             "participation_consent_schema",
@@ -1276,7 +1282,9 @@
             "Test data-subject requests, revoked purpose, conflicting legal hold, cross-tenant export denial, disconnected provider, lost BYOS authorization, immutable audit retention and deletion propagation across derivatives.",
             "Define an archive integrity and insider-risk control profile: tenant-key isolation, role separation, time-limited just-in-time decryption, dual-control break-glass, signed/hash-chained privileged-access receipts, independent backups and verified restore.",
             "Publish the source-to-derivative lifecycle for originals, retrieval chunks/indexes, transcripts, research datasets, training candidates, model experiment artifacts, backups and legal holds; support access/export, correction, restriction, consent withdrawal and deletion workflows.",
-            "Do not retain all user content indefinitely or claim perfect protection against malicious administrators; state exact retention periods, exceptions, residual risk and security incident process in the agreement."
+            "Do not retain all user content indefinitely or claim perfect protection against malicious administrators; state exact retention periods, exceptions, residual risk and security incident process in the agreement.",
+            "Define an honest encryption boundary: E2EE applies only where service operators cannot access plaintext; cloud inference requires a disclosed user-authorised decryption/processing boundary or an explicitly qualified confidential-computing design.",
+            "Add a crypto-agility and post-quantum migration schedule for long-retention archives, tenant keys, signed receipts, backup keys and provider integrations; cite exact standard/version and test interoperability before changing production suites."
           ],
           "required_artifacts": [
             "data_lifecycle_and_user_rights_matrix",
@@ -1395,7 +1403,10 @@
             "Only add multilingual embeddings to high-value chunks or measured lexical-recall gaps; compare index storage, embedding spend, retrieval recall and latency against FTS/BM25 before broad indexing.",
             "Every context pack records tokenizer/model identity, token count method, source coverage, included IDs and omitted IDs; a generated summary never replaces the source archive.",
             "Provide ACL-filtered, source-grounded evidence references for user-facing explanations; show source coverage, omissions and unavailable/expired-source status without implying that an unopenable URL was retrieved.",
-            "Keep explanations grounded in the exact Aim, decision, source and artifact IDs visible to the requesting principal; never retrieve restricted evidence merely to make an explanation appear complete."
+            "Keep explanations grounded in the exact Aim, decision, source and artifact IDs visible to the requesting principal; never retrieve restricted evidence merely to make an explanation appear complete.",
+            "Support a shared, ACL-filtered project memory shell across explicitly authorised chat/model sessions, with per-session ContextBundles, exact source coverage, included/omitted refs, version and retrieval cursor; preserve one canonical source Library and task ledger.",
+            "Identify unreviewed questions, unanswered requests, unexplored aims, unfinished goals and stale promises only when their original source occurrence is present and within the current user's scope; link every candidate to original text and prior outcome evidence.",
+            "Never treat a user-provided link as proof of full conversation access; use official exports, approved connectors or explicit user-selected content and record unsupported/expired/private sources as inaccessible or unknown."
           ],
           "required_artifacts": [
             "context_capsule_contract",
@@ -2165,7 +2176,12 @@
             "A new ChatGPT chat can supervise through an authorized MCP/App tool if connected; otherwise export one copy-ready Markdown/JSON packet and use current GitHub evidence without pretending it is a live EventStore stream.",
             "Expose a live coverage board for batches of assignments (for example 10 tickets distributed to 4 reviewer chats): atomically show READY, CLAIMED, PICKED_UP, PROCESSING, REVIEW_RETURNED, VERIFIED, BLOCKED, STALE and RELEASED totals, with the remaining unclaimed tickets visible.",
             "Support multiple read-only reviewers against exact pinned sources while preventing duplicate exclusive claims; claim expiry or session disconnect returns only unprocessed work to READY after lease/fencing reconciliation.",
-            "Provide optional GitHub reaction/emoji aliases as presentation projections: ⬜ READY, 👀 CLAIMED, 🧵 PICKED_UP, 🛠 PROCESSING, 🧪 VERIFY, ✅ VERIFIED/APPLIED, ⚠️ STALE, 🧱 BLOCKED and ↩️ RELEASED. Emoji alone never proves a state transition; the exact typed claim/receipt in EventStore remains authoritative."
+            "Provide optional GitHub reaction/emoji aliases as presentation projections: ⬜ READY, 👀 CLAIMED, 🧵 PICKED_UP, 🛠 PROCESSING, 🧪 VERIFY, ✅ VERIFIED/APPLIED, ⚠️ STALE, 🧱 BLOCKED and ↩️ RELEASED. Emoji alone never proves a state transition; the exact typed claim/receipt in EventStore remains authoritative.",
+            "Support an explicit sequential baton workflow where Model/Session A prepares a bounded research or implementation packet and Model/Session B resumes from the same versioned memory shell, reads only authorised deltas and returns its own evidence/receipt.",
+            "Allow optional parallel read-only critique from two or more sessions while preserving one exclusive implementation claim, one canonical event ledger and one integration writer.",
+            "Record for every model session the exact ContextBundle version/hash, tokenizer/model identity, context ceiling, included/omitted source IDs, cursor and budget; never claim that two separate model windows pool into a combined 2M-token attention context.",
+            "Provide a memory-shell snapshot/restore and a concise copy-ready handoff for another ChatGPT account where no official live connector exists; never scrape another consumer ChatGPT account or assume cross-account session access.",
+            "Support user-selected long-horizon tasks with resumable checkpoints, versioned aims, next actions, due/review schedule and source-linked completion evidence; old unresolved aims remain visible until verified, superseded or closed by the user."
           ],
           "required_artifacts": [
             "assistant_context_item_schema",
@@ -2675,7 +2691,10 @@
             "Exact duplicates may link automatically while preserving occurrences; uncertain semantic matches and conflicts require review and cannot silently auto-merge.",
             "Compare old and new ideas in Russian and English and handle paraphrases, transliteration, typos and sentence fragments; benchmark false-merge and missed-duplicate rates on adjudicated pairs.",
             "Expose why a candidate was classified as old/new/extension/conflict and provide exact earlier/newer source references.",
-            "Feed the relation and novelty projection into W2-12 priority ranking and W7-05 historical-intent coverage; do not add a second backlog or replace DeliveryGuard."
+            "Feed the relation and novelty projection into W2-12 priority ranking and W7-05 historical-intent coverage; do not add a second backlog or replace DeliveryGuard.",
+            "For each authorised source occurrence, extract candidate questions, commitments, requested features, hypotheses and goals; track states OPEN_UNANSWERED, UNEXPLORED, PLANNED, IN_PROGRESS, BLOCKED, DELIVERED_VERIFIED, SUPERSEDED and NEEDS_REVIEW with exact provenance.",
+            "Compare assistant proposals/commitments with user requests and repository/test/runtime evidence; never label a suggestion as a user aim or a planned/spec-only item as delivered.",
+            "Generate a ranked RevisitQueue of high-value unresolved aims with reason, age, dependencies, novelty delta, source coverage, owner and suggested next action; require user or existing policy approval before automatic execution."
           ],
           "required_artifacts": [
             "intent_identity_schema",
@@ -6101,7 +6120,10 @@
             "The first browser product remains usable without installing an Android app or enabling device contribution.",
             "Prototype MiniAI in your pocket as a responsive/PWA mobile companion to the same Miniature identity, Aim graph, conversation continuity, Library, task DAG and Agent Floor; do not create a second scheduler, source ledger or permission authority.",
             "Support user-selected Android Sharesheet/ACTION_SEND and iOS Share Sheet ingestion for text, links and files. Any background device compute/storage contribution requires a separate visible, metered, owner-pausable and revocable grant.",
-            "Do not market a mobile residential-IP proxy, guaranteed daily earnings or background resource use. Student reward programmes require verified paid workload demand, real device/network costs, legal/ISP/app-store review and measured net payout data."
+            "Do not market a mobile residential-IP proxy, guaranteed daily earnings or background resource use. Student reward programmes require verified paid workload demand, real device/network costs, legal/ISP/app-store review and measured net payout data.",
+            "Optimise the mobile/PWA experience for older or low-RAM phones and poor/intermittent networks with small bundles, accessible controls, progressive enhancement, resumable transfer, offline drafts and clear queued/synced/failed states.",
+            "Provide a lawful provider-routing matrix by country and provider; do not promise ChatGPT/API access in unsupported locations or tunnel requests through another user's IP to evade a provider's geographic restrictions.",
+            "Allow a bounded shared inference-credit pool to subsidise selected low-bandwidth user journeys only when funding, provider rights, availability, fair-use quotas and per-user cost are independently verified; do not describe this as free ChatGPT access unless OpenAI has explicitly authorised that service."
           ],
           "required_artifacts": [
             "android_pwa_distribution_adr",
@@ -6303,7 +6325,10 @@
             "Add a channel-specific ChatGPT Ads qualification: as checked 2026-12-05, Latvia is listed for OpenAI Ads Manager self-service for advertiser legal entities based there; verify advertiser account/billing eligibility, policy approval and campaign limits at launch time.",
             "Distinguish viewer-plan ad eligibility (Free/Go may see ads; Plus/Pro/Business/Enterprise/Edu remain ad-free) from advertiser access and campaign billing; a free ChatGPT login does not make paid ad impressions free.",
             "Evaluate OpenAI Ads Manager and X Ads as paid outbound channels only after audience/claim evidence; campaign creation is draft-only and no campaign may publish or spend without exact budget, region, billing and human approval receipts.",
-            "Record current ChatGPT Ads EEA controls: personalised ads are not initially available in the EEA; do not build Latvia targeting plans that assume advertiser access to user chats, chat history or memory."
+            "Record current ChatGPT Ads EEA controls: personalised ads are not initially available in the EEA; do not build Latvia targeting plans that assume advertiser access to user chats, chat history or memory.",
+            "Treat a Pro-tier 'New to ChatGPT ads?' prompt as an advertiser onboarding invitation, not evidence that ChatGPT Pro users receive ads or that advertising delivery is free; check current OpenAI Ads Manager terms, account and campaign billing before any claim.",
+            "Research the OpenAI Partner Network Technology and Marketplace application routes separately from paid ChatGPT Ads, published ChatGPT Apps SDK/MCP integration and OpenAI API inference; no path grants another path's rights or a guaranteed revenue share.",
+            "Create a factual Miniature customer promise around authorised-library memory, unfinished-aim discovery and verified delivery only when the exact imported-source coverage and runtime tests support the wording."
           ],
           "required_artifacts": [
             "ad_sponsored_free_tier_comparison",
@@ -6492,7 +6517,11 @@
             "Show a human review stage for script, captions, product claims, final frame, CTA, destination and channel-specific export; approvals are asset-hash and destination specific.",
             "Never fake agents as RUNNING, fake browser/Chromium/Google Docs activity, fake tests/PRs/metrics, user testimonials, ChatGPT/OpenAI endorsements or product capability that is only planned.",
             "Test subtitle timing, aspect ratio, crop safety, audio levels, accessibility, source-to-output provenance, asset-version consistency, claim invalidation and re-approval after edits.",
-            "Store private source video and generated binary exports outside public Git; public repo contains schemas, scripts, sanitised storyboards and evidence references only."
+            "Store private source video and generated binary exports outside public Git; public repo contains schemas, scripts, sanitised storyboards and evidence references only.",
+            "Extend the source-recording workflow to optional Russian-language brainstorming, spoken-word/rap/rhyming ad scripts, user's own voice recording, disclosed local/cloud autotune and effects, English adaptation, licensed original backing music and aligned short/long video variants.",
+            "Require explicit rights/consent for the user's recorded voice, lyrics, samples, beat, music, synthetic voice conversion and each destination; prohibit third-party voice impersonation without rights and consent.",
+            "Allow local processing or a named cloud processor only with clear data-routing/retention disclosure; training on voice/audio remains a separate opt-in.",
+            "Create a meaning-preserving English adaptation and bilingual captions; have the user approve the original Russian story, translation, pronunciation, music mix and final asset hashes before export or posting."
           ],
           "required_artifacts": [
             "one_recording_capture_receipt",
@@ -6543,7 +6572,10 @@
             "Default campaigns to PAUSED/DRAFT; verify pause state and delivery state after each action; STOP must prevent future activation and issue a bounded cancellation workflow.",
             "Ingest only permitted aggregate reporting such as impressions, clicks, spend and conversions; do not ingest private platform conversations, personal ad profiles or unrelated identifiers.",
             "Test budget overspend guards, daily versus total budget semantics, currency mismatch, country ineligibility, rejected creative, stale approval, duplicate publish, pause/stop, delayed metrics and provider/API outages.",
-            "No autonomous campaign publication, paid spend, advertiser account creation, public post or partner outreach without a separate user action and approval receipt."
+            "No autonomous campaign publication, paid spend, advertiser account creation, public post or partner outreach without a separate user action and approval receipt.",
+            "As checked 2026-12-09, OpenAI Help Center says the 'New to ChatGPT ads?' invitation can appear on Pro as advertiser onboarding, while Pro remains an ad-free viewer tier; eligible new advertisers may receive conditional credit only after qualifying ad spend.",
+            "Record Latvia self-service eligibility as dependent on the legal entity that advertises and is billed being based in a listed available country; recheck current Ads Manager country/account eligibility at campaign creation.",
+            "Keep ChatGPT Ads (paid media buying), Partner Network (partner application), ChatGPT App/MCP (official distribution/invocation), API model access and commercial revenue-sharing agreement as separate routes with distinct approvals and data rights."
           ],
           "required_artifacts": [
             "openai_ads_manager_country_and_account_receipt",
@@ -6594,7 +6626,12 @@
             "Do not transfer user-level identifiers, email lists, cookies, device IDs or profile data to advertisers or data brokers; report only aggregated metrics with cohort minimums and privacy review.",
             "Verify cookie/SDK/extension/store policies for each deployment; non-essential tracking remains off until the required consent and legal review is complete.",
             "Test ad disclosure, ranking independence, frequency caps, dismiss/disable, malicious advertiser, deceptive landing page, cross-tenant isolation, sensitive-context suppression and no-data-egress guarantees.",
-            "No ad server or revenue projection is treated as production-ready until security, privacy, legal, billing and moderation gates pass."
+            "No ad server or revenue projection is treated as production-ready until security, privacy, legal, billing and moderation gates pass.",
+            "Research a federated global growth/sponsored-discovery network with Miniature-owned inventory first and separately contracted publisher/app/community inventory later; track inventory owner, country, placement, ad disclosure, consent, advertiser checks, revshare, reporting and termination.",
+            "Use first-party context and declared preferences only where law/policy permits; do not match cross-site cookies, fingerprint devices, buy/sell user-level profiles, or use private chats, code, broad browser history or sensitive categories for advertising.",
+            "Allow contracted partner publishers to carry approved Miniature offers and approved sponsors to list integrations/compute services in Miniature Marketplace; user clicks or connections must be voluntary and attribution aggregate/purpose-limited.",
+            "Keep sponsored directory listings separate from AI-generated recommendations, evidence ranking, model routing, benchmark scores and technical suitability results; clearly distinguish paid placement from independent evidence.",
+            "Prove the economics and operating controls for publisher/advertiser onboarding, fraud, moderation, billing, revshare, attribution, privacy requests and dispute resolution before any programmatic exchange."
           ],
           "required_artifacts": [
             "sponsored_discovery_product_adr",
@@ -6667,6 +6704,210 @@
             "No blanket training sublicence",
             "No resale of user content",
             "No unsupported perfect-unlearning claim"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-21",
+          "owner": "M1-003",
+          "scope": "Deliver the user-facing cross-chat memory shell and unfinished-Aim revival flow. Multiple authorised AI sessions use the same source-linked project memory and task/evidence graph while keeping independent finite context windows.",
+          "dependencies": [
+            "W2-03",
+            "W2-17",
+            "W2-24",
+            "W2-26",
+            "W7-02"
+          ],
+          "paths": [
+            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md"
+          ],
+          "acceptance": [
+            "Expose one versioned project/tenant memory shell with source, idea, Aim, decision, task, run, artifact, test and evaluation identities; retain one canonical Library/EventStore/Task DAG.",
+            "Support two-session sequential handoff (Session A produces research/task packet; Session B resumes from same approved shell version and only the later delta) and optional concurrent read-only challenge.",
+            "Keep individual provider/model context windows separate; record model/version, actual context ceiling, tokenizer method, included/omitted source IDs and exact ContextBundle hashes; do not claim pooled or guaranteed 2M-token attention.",
+            "Allow each session only after user/admin connector permission; enforce tenant/source ACL, purpose grant, short-lived connector credentials, user revocation and no account/cookie scraping.",
+            "Extract and classify user-authorised prior requests, unique facts, questions and aims as OPEN_UNANSWERED, UNEXPLORED, PLANNED, IN_PROGRESS, BLOCKED, DELIVERED_VERIFIED, SUPERSEDED or NEEDS_REVIEW.",
+            "Create a RevisitQueue with original source occurrence, evidence coverage, novelty delta, owner, dependency, age, value/risk and one suggested next action; preserve distinct occurrences and language.",
+            "Never call a goal delivered because a chat said it was done; require exact repository commit/function/test/runtime/evaluation evidence according to the Aim type.",
+            "Show the user what was imported, what could not be opened, which conversations were not included and what the memory system knows only from a summary.",
+            "Support a low-friction UI that can open a source/aim bookmark from the project memory and return to the exact source/task context when authorised.",
+            "Test session A/B handoff, concurrent reviewer claims, stale versions, context truncation, duplicate import, revoked access, missing source and cross-tenant isolation."
+          ],
+          "required_artifacts": [
+            "cross_chat_memory_shell_product_contract",
+            "session_context_bundle_and_cursor_schema",
+            "two_session_baton_handoff_e2e",
+            "unanswered_aim_revisit_queue",
+            "source_coverage_and_missing_access_ui",
+            "cross_session_acl_and_revocation_tests"
+          ],
+          "interfaces": [
+            "shared-memory-shell.v1",
+            "revisit-queue-item.v1",
+            "assistant-session-handoff.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No pooled context-window claim",
+            "No hidden access to private AI chats",
+            "No automatic marking of undocumented aims as delivered",
+            "No infinite-memory or infinite-retention promise"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-22",
+          "owner": "M1-007",
+          "scope": "Build a public compute access and opportunity gateway that aggregates verified EU/Latvia, U.S. research, provider-credit and partner compute routes, then matches them to eligible, costed Miniature workloads.",
+          "dependencies": [
+            "W0-08",
+            "W1-18",
+            "W7-08",
+            "W7-16"
+          ],
+          "paths": [
+            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
+            "docs/roadmap/FUNDING_AND_COMPUTE_RUNWAY_2026-12-09.md"
+          ],
+          "acceptance": [
+            "Ingest and date-stamp official opportunity data for EuroHPC AI Factories/AI Factory Antennas, LIAA, LUMI, NAIRR, NSF/DOE, universities, cloud provider startup credits and approved partner capacity.",
+            "For every opportunity capture applicant country/legal entity, organisation type, US/EU/Latvia eligibility, federal-grant requirement, technical/research purpose, deadlines, evaluation process, resource unit, duration, cash/credit/allocation type, reporting restrictions and official URL.",
+            "Reuse the existing PR #95 funding/compute runway as the canonical Latvia/EU/funding snapshot; do not create a duplicate grant database or funding tracker.",
+            "Track state as NOT_RESEARCHED, RESEARCHED, ELIGIBILITY_UNKNOWN, ELIGIBLE_CONFIRMED, DRAFT, SUBMITTED, APPROVED, ALLOCATED, CONSUMED, EXPIRED or REJECTED with exact evidence and reviewer.",
+            "Distinguish tokens, GPU-hours, accelerator-hours, cloud credits, cash grants, reimbursements, loans and software licences; never add them as one undifferentiated funding total.",
+            "Represent 30M, 1B and 10B compute ambitions only after the resource unit, model, precision, workload, duration, throughput, utilization, energy, cost and independent metric are defined.",
+            "For US NAIRR/startup access, verify US-based researcher/startup/small-business and federal-grant eligibility; use a genuine eligible institutional partner only with transparent workshare/IP/funding terms.",
+            "For EU AI Factory access, verify Latvia/participating-state eligibility, startup/SME status, access mode, allocation ceiling, period and actual current application terms before submission.",
+            "Model a shared compute subsidy pool for low-bandwidth users only with awarded credits/capacity, approved providers, quotas, per-task cost, availability, abuse protection and fairness controls.",
+            "Do not represent Miniature as a channel to bypass ChatGPT/OpenAI supported-country restrictions, sanctions, provider terms or export controls.",
+            "Require actual named human applicant/approver and a legal/technical review before any application, grant, allocation acceptance, spend or public claim.",
+            "Test expired offers, ineligible entities, unsupported geographies, unit conversion errors, duplicate funding, double billing and capacity exhaustion."
+          ],
+          "required_artifacts": [
+            "public_compute_opportunity_catalogue",
+            "official_eligibility_receipts",
+            "compute_unit_normalisation_contract",
+            "30m_1b_10b_scenario_metric_definition",
+            "nairr_eurohpc_lia_programme_matrix",
+            "shared_compute_subsidy_unit_economics",
+            "application_and_award_state_ledger"
+          ],
+          "interfaces": [
+            "public-compute-opportunity.v1",
+            "compute-allocation-receipt.v1",
+            "compute-unit.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No guaranteed free government compute",
+            "No misleading US eligibility",
+            "No hidden 10B resource request",
+            "No double-counted credits or grants"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-23",
+          "owner": "M1-009",
+          "scope": "Architect a federated global growth and sponsored marketplace network spanning Miniature-owned web/mobile inventory, contracted publisher partners, developer communities, AI-tool directories and compute providers. The design is ambitious in reach but privacy-preserving in data handling.",
+          "dependencies": [
+            "W0-06",
+            "W1-15",
+            "W1-18",
+            "W7-16",
+            "W7-18",
+            "W7-19"
+          ],
+          "paths": [
+            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md"
+          ],
+          "acceptance": [
+            "Define advertiser, publisher, sponsor, user, marketplace supplier and attribution roles with written contract, inventory ownership, country, audience and termination rights.",
+            "Map the six acquisition/partner routes: ChatGPT Ads; OpenAI Partner Network; ChatGPT App/MCP; model/cloud commercial partners; web/browser/mobile/device/community distribution; federated publisher plus compute marketplace.",
+            "Support Miniature-owned inventory first; onboard external publisher inventory only via a verified contract/SDK placement and explicit publisher permission.",
+            "Offer clear sponsored labeling, advertiser identity, Why shown, hide/report, frequency caps, user preference controls, sponsor due diligence and contextual relevance explanations.",
+            "Keep ads independent from model answers, evidence ranking, tool choice, task priority, benchmark outputs, provider routing and technical scores.",
+            "No third-party cookie syncing, cross-device fingerprinting, hidden browser history, private chat/repository targeting, personal data brokerage, user-level export to advertisers or residential IP resale.",
+            "Allow partners to list relevant cloud/HPC/AI products with independently sourced cost/availability/eligibility fields; label paid placement separately from verified suitability and published benchmarks.",
+            "Support an open-marketplace future architecture for direct sponsorship, affiliate links, partner listings, referral fees, publisher revenue share and metered compute marketplace take rates, each with explicit terms and user choice.",
+            "Measure only aggregate impressions, clicks, opt-in leads and qualified conversions with cohort minimums and privacy-preserving attribution; give advertisers no user content or individual profiles.",
+            "Model payout waterfall, refunds, fraud, chargebacks, tax, support, consent, publisher split and contribution costs before any revenue forecast.",
+            "Require review of Chrome Web Store Limited Use, Apple ATT/App Store privacy, Google Play Data Safety/Ads ID and GDPR/ePrivacy requirements for each placement surface and geography.",
+            "Test publisher removal, ad disable preference, attribution isolation, sponsor abuse, misleading claims, model-ranking independence, frequency limits and no sensitive-context delivery."
+          ],
+          "required_artifacts": [
+            "federated_growth_network_architecture",
+            "six_partner_access_route_matrix",
+            "publisher_inventory_and_contract_schema",
+            "sponsor_and_advertiser_due_diligence",
+            "cross_partner_revenue_share_model",
+            "privacy_safe_aggregate_attribution",
+            "sponsored_ranking_independence_tests"
+          ],
+          "interfaces": [
+            "publisher-inventory.v1",
+            "growth-partner.v1",
+            "sponsored-offer.v1",
+            "revenue-share-receipt.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No surveillance ad network",
+            "No unapproved third-party ad overlays",
+            "No user-profile/data brokerage",
+            "No claimed OpenAI/Google/Apple endorsement"
+          ],
+          "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
+        },
+        {
+          "id": "W7-24",
+          "owner": "M1-005",
+          "scope": "Extend the one-recording creative factory into a Russian/English storytelling and music-led marketing studio using user-owned narration/voice, rights-cleared original music and verified Miniature product footage.",
+          "dependencies": [
+            "W5-02",
+            "W2-24",
+            "W7-02",
+            "W7-13",
+            "W7-17"
+          ],
+          "paths": [
+            "docs/mission/UNIVERSAL_GROWTH_NETWORK_PUBLIC_COMPUTE_AND_CROSS_CHAT_MEMORY_2026-12-09.md",
+            "docs/mission/ADVERTISING_GROWTH_AND_CONSENTED_DATA_COLLABORATION_2026-12-05.md"
+          ],
+          "acceptance": [
+            "Accept a Russian-language creative brief or voice brainstorm, organise it into a user-approved story, rhyme/rap/spoken-word variants, short/long script and explicit call to action.",
+            "Support a user's own recording through local or explicitly selected cloud audio processing, including lawful pitch correction/autotune/effects, with visible preview and retention controls.",
+            "Create a Russian master and a meaning-preserving English adaptation, aligned lyrics, subtitles, pronunciation guide and caption variants.",
+            "Generate draft original music/backing tracks and assemble only rights-cleared samples/beats/music; retain model, prompt, source, licence, territory and attribution metadata.",
+            "Do not clone or impersonate another real person's voice without appropriate rights and consent; do not train on voice/audio unless separately opted in.",
+            "Bind every spoken/onscreen factual statement to a MarketingClaimEvidence receipt and the exact product/build/runtime evidence; never dramatise a feature that exists only in a plan.",
+            "Produce reviewed 9:16, 1:1, 16:9 and long-form exports with loudness, caption timing, accessibility, disclosure and destination-specific validation.",
+            "Require human approval of voice, lyrics, translation, music, visual, claims, final asset hash and each external posting destination; default to export/draft only."
+          ],
+          "required_artifacts": [
+            "ru_story_and_rap_brief",
+            "user_voice_capture_and_rights_receipt",
+            "autotune_effects_preview",
+            "ru_en_adaptation_and_subtitle_bundle",
+            "music_license_and_provenance_receipt",
+            "verified_claim_asset_map",
+            "human_asset_destination_approval"
+          ],
+          "interfaces": [
+            "voice-creative-source.v1",
+            "music-asset-rights.v1",
+            "multilingual-ad-asset.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "MEDIUM",
+          "non_goals": [
+            "No unlicensed music or voice impersonation",
+            "No unapproved posting",
+            "No fabricated product footage or metrics",
+            "No public storage of original voice/media files"
           ],
           "wave": "W7-P5-PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION"
         }
