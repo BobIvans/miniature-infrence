@@ -49,7 +49,7 @@ def _conversation(conversation_id="conversation-1", title="Miniature plans"):
             },
             "assistant-final": {
                 "id": "assistant-final",
-                "parent": "user-node",
+                "parent": "analysis-node",
                 "message": {
                     "id": "message-assistant-1",
                     "author": {"role": "assistant", "name": None},
@@ -93,7 +93,7 @@ def test_import_uses_current_conversation_branch_and_skips_hidden_analysis(tmp_p
         assert receipt.conversation_count == 1
         assert receipt.message_node_count == 4
         assert receipt.imported_messages == 2
-        assert receipt.skipped_messages == 1
+        assert receipt.skipped_messages == 2
         assert receipt.chunk_count == 1
         assert receipt.conversation_ids == ("conversation-1",)
 
