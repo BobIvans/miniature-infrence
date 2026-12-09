@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
-
 import pytest
 
 from inference_factory.ledger.store import EventStore
@@ -179,3 +177,38 @@ def test_capsule_is_deterministic_for_same_inputs(tmp_path):
         assert first.model_dump() == second.model_dump()
     finally:
         store.close()
+
+
+
+def test_memory_cli_capture_search_and_capsule(tmp_path, capsys):
+    from inference_factory.cli.main import main
+
+    source = tmp_path / "note.txt"
+    source.write_text(
+        "Miniature memory archive should retrieve agent context.",
+        encoding="utf-8",
+    )
+    db = tmp_path / "memory.sqlite3"
+    capsule = tmp_path / "capsule.md"
+
+    assert main([
+        "memory", "capture-text", str(source),
+        "--db", str(db), "--source-kind", "note",
+        "--project-id", "miniature",
+    ]) == 0
+    captured = capsys.readouterr().out
+    assert "source_id" in captured
+
+    assert main([
+        "memory", "search", "agent context",
+        "--db", str(db), "--project-id", "miniature",
+    ]) == 0
+    search_output = capsys.readouterr().out
+    assert "memory archive" in search_output
+
+    assert main([
+        "memory", "capsule", "agent context",
+        "--db", str(db), "--project-id", "miniature",
+        "--budget-bytes", "2048", "--out", str(capsule),
+    ]) == 0
+    assert "Context capsule" in capsule.read_text(encoding="utf-8")
