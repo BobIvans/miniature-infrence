@@ -7,7 +7,8 @@ from inference_factory.memory.archive import (
     MemoryIntegrityError,
     MemorySourceReceipt,
 )
-\nfrom inference_factory.memory.skills import (
+
+from inference_factory.memory.skills import (
     MIN_MATCHED_TASKS,
     SKILL_STATUSES,
     SkillRecord,
@@ -15,7 +16,12 @@ from inference_factory.memory.archive import (
 )
 
 __all__ = [
-    "MemoryArchive",\n    "MemoryCapsule",\n    "MemoryHit",\n    "MemoryIntegrityError",\n    "MemorySourceReceipt",\n    "MIN_MATCHED_TASKS",
+    "MemoryArchive",
+    "MemoryCapsule",
+    "MemoryHit",
+    "MemoryIntegrityError",
+    "MemorySourceReceipt",
+    "MIN_MATCHED_TASKS",
     "SKILL_STATUSES",
     "SkillRecord",
     "SkillRegistry",
