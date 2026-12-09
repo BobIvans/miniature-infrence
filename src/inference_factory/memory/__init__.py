@@ -1,5 +1,13 @@
 """Worker memory: versioned skill records with independent promotion (INF-072)."""
 
+from inference_factory.memory.archive import (
+    MemoryArchive,
+    MemoryCapsule,
+    MemoryHit,
+    MemoryIntegrityError,
+    MemorySourceReceipt,
+)
+
 from inference_factory.memory.skills import (
     MIN_MATCHED_TASKS,
     SKILL_STATUSES,
@@ -8,6 +16,11 @@ from inference_factory.memory.skills import (
 )
 
 __all__ = [
+    "MemoryArchive",
+    "MemoryCapsule",
+    "MemoryHit",
+    "MemoryIntegrityError",
+    "MemorySourceReceipt",
     "MIN_MATCHED_TASKS",
     "SKILL_STATUSES",
     "SkillRecord",

@@ -176,6 +176,75 @@ def _code_revision_or_unknown() -> str:
     return code_revision()
 
 
+
+def _cmd_memory_capture_text(args: argparse.Namespace) -> int:
+    """Explicitly import one local UTF-8 text file into the local memory archive."""
+    from inference_factory.memory.archive import MAX_SOURCE_BYTES, MemoryArchive
+
+    path = Path(args.path)
+    if path.stat().st_size > MAX_SOURCE_BYTES:
+        raise ValueError(
+            f"source is {path.stat().st_size} bytes; maximum is {MAX_SOURCE_BYTES}"
+        )
+    content = path.read_text(encoding="utf-8")
+    store = EventStore(args.db)
+    try:
+        receipt = MemoryArchive(store).capture_text(
+            source_kind=args.source_kind,
+            title=args.title or path.name,
+            text=content,
+            project_id=args.project_id,
+            language=args.language,
+            tags=tuple(args.tag),
+        )
+        print(json.dumps(receipt.model_dump(mode="json"), indent=2, sort_keys=True))
+    finally:
+        store.close()
+    return 0
+
+
+def _cmd_memory_search(args: argparse.Namespace) -> int:
+    from inference_factory.memory.archive import MemoryArchive
+
+    store = EventStore(args.db)
+    try:
+        hits = MemoryArchive(store).search(
+            args.query,
+            project_id=args.project_id,
+            source_kinds=tuple(args.source_kind),
+            limit=args.limit,
+        )
+        print(json.dumps(
+            [hit.model_dump(mode="json") for hit in hits],
+            indent=2,
+            sort_keys=True,
+        ))
+    finally:
+        store.close()
+    return 0
+
+
+def _cmd_memory_capsule(args: argparse.Namespace) -> int:
+    from inference_factory.memory.archive import MemoryArchive
+
+    store = EventStore(args.db)
+    try:
+        capsule = MemoryArchive(store).build_capsule(
+            args.query,
+            budget_bytes=args.budget_bytes,
+            project_id=args.project_id,
+            limit=args.limit,
+        )
+    finally:
+        store.close()
+    rendered = capsule.as_markdown()
+    if args.out:
+        Path(args.out).write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered, end="")
+    return 0
+
+
 def _cmd_functions_build(args: argparse.Namespace) -> int:
     """Build the function-card inventory for a repo at an exact SHA (V2 §2/§9)."""
     from inference_factory.functions import (
@@ -380,6 +449,51 @@ def build_parser() -> argparse.ArgumentParser:
     fs.add_argument("--catalog", required=True)
     fs.add_argument("--symbol", required=True)
     fs.set_defaults(fn=_cmd_functions_show)
+
+    mem = sub.add_parser(
+        "memory",
+        help="local-first memory capture, lexical search and context capsules",
+    )
+    mem_sub = mem.add_subparsers(dest="memory_cmd", required=True)
+
+    mem_capture = mem_sub.add_parser(
+        "capture-text",
+        help="explicitly import one local UTF-8 text file (stored in local plaintext SQLite)",
+    )
+    mem_capture.add_argument("path")
+    mem_capture.add_argument("--db", default="ledger.sqlite3")
+    mem_capture.add_argument(
+        "--source-kind",
+        choices=(
+            "chat_export", "telegram_export", "note", "transcript",
+            "browser_capture", "github_reference", "document",
+        ),
+        default="note",
+    )
+    mem_capture.add_argument("--title", default=None)
+    mem_capture.add_argument("--project-id", default=None)
+    mem_capture.add_argument("--language", default="und")
+    mem_capture.add_argument("--tag", action="append", default=[])
+    mem_capture.set_defaults(fn=_cmd_memory_capture_text)
+
+    mem_search = mem_sub.add_parser("search", help="lexically search captured sources")
+    mem_search.add_argument("query")
+    mem_search.add_argument("--db", default="ledger.sqlite3")
+    mem_search.add_argument("--limit", type=int, default=20)
+    mem_search.add_argument("--project-id", default=None)
+    mem_search.add_argument("--source-kind", action="append", default=[])
+    mem_search.set_defaults(fn=_cmd_memory_search)
+
+    mem_capsule = mem_sub.add_parser(
+        "capsule", help="build a small source-linked context capsule"
+    )
+    mem_capsule.add_argument("query")
+    mem_capsule.add_argument("--db", default="ledger.sqlite3")
+    mem_capsule.add_argument("--limit", type=int, default=10)
+    mem_capsule.add_argument("--project-id", default=None)
+    mem_capsule.add_argument("--budget-bytes", type=int, default=8000)
+    mem_capsule.add_argument("--out", default=None)
+    mem_capsule.set_defaults(fn=_cmd_memory_capsule)
 
     ef = sub.add_parser("efficiency", help="intelligence-efficiency operations (V2 §7)")
     ef_sub = ef.add_subparsers(dest="efficiency_cmd", required=True)
