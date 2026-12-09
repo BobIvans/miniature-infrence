@@ -241,3 +241,5 @@ PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not creat
 - `docs/architecture/MINIAIOS_RUNTIME_CONSUMER_AND_EVALUATOR_CONTRACT_2026-12-09.md` — Miniature-side ContextBundle consumer, GoalSpec/StepSpec DAG, run control, evaluation and MiniAI Pocket integration.
 - `docs/architecture/MINIAIOS_IMPLEMENTATION_SEQUENCE_2026-12-09.md` — cross-repository dependency order, merge/index gates, acceptance metrics and stop conditions.
 - Producer-side source/identity/graph/capsule contract is tracked in Studious Pancake PR #732: https://github.com/BobIvans/studious-pancake/pull/732. Its RepoIntel implementation and current-SHA index remain unverified until the producer PR stack is reconciled and indexed.
+
+- `docs/presentations/MINIAIOS_OPENAI_TECHNICAL_PILOT_APPENDIX_2027.md` — five-slide technical pilot appendix connecting Intent Delta, Goal Evaluator and bounded agent execution to a measurable 90-day OpenAI collaboration pilot.
