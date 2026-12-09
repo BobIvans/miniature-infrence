@@ -3751,7 +3751,7 @@
         {
           "id": "W4-02",
           "owner": "M1-007",
-          "scope": "Implement the early MI300X hardware/runtime/model fingerprint and bounded launch/stop/destroy controller. It runs in parallel with Command Center and coding-worker implementation and must not depend on the complete Tab or two-worker swarm.",
+          "scope": "Implement the early MI300X hardware/runtime/model fingerprint and bounded launch/stop/destroy controller plus the outbound-authenticated MI300X Node Agent. It must not depend on the complete Tab or two-worker swarm.",
           "dependencies": [
             "W1-02",
             "W1-09",
@@ -3769,14 +3769,24 @@
             "The instance launch receipt and teardown receipt include actual cost and provider state; power-off alone is not treated as destroy/billing termination.",
             "Keep the Command Center/API, canonical Postgres/EventStore and ObjectStore outside the GPU instance; the GPU node is an ephemeral execution worker with an explicit TTL and maximum approved cost.",
             "Before every idle/max-lifetime/budget teardown, use the minimum durable stop chain: persist run/event/benchmark receipts through W1-02 external storage, emit W1-09 checkpoint/terminal events, reap the serving process tree through W1-10, verify hashes/ACL and provider destroy/billing state. Full W1-16 browser-tab restoration proceeds in parallel but is not a prerequisite for the first isolated benchmark.",
-            "Explicit STOP and budget deadline terminate workers and destroy the provider instance; verify provider-side destroy/billing state, not just process exit or power-off."
+            "Explicit STOP and budget deadline terminate workers and destroy the provider instance; verify provider-side destroy/billing state, not just process exit or power-off.",
+            "Provide an outbound-authenticated Node Agent connection from the GPU host to the Miniature Control API; do not require a publicly reachable privileged GPU-control port.",
+            "Expose read-only health/snapshot operations and a strict allowlist of typed lifecycle actions: PREFLIGHT, COLLECT_GPU_SNAPSHOT, START_APPROVED_PROFILE, DRAIN_ENGINE, STOP_JOB, REAP_PROCESS_TREE and COLLECT_RECEIPT. Reject arbitrary shell strings, executable/argv payloads, driver changes, GPU reset, clock/voltage controls and partition-mode mutation.",
+            "Bind every node command to actor, node ID, physical GPU identity, TaskSpec/run ID, physical-GPU lease generation, idempotency key, approved profile, budget receipt and expiry. Reject stale generations and duplicate non-idempotent commands.",
+            "Emit heartbeat, NodeHealth, GpuSnapshot, ProcessObserved, JobStarted, JobStopped, ProcessTreeReaped, BenchmarkReceipt and NodeDisconnected events into the existing canonical EventStore path; command completion must have an immutable event/receipt.",
+            "Use AMD SMI Python APIs for physical device metrics and partition XCP metrics; record physical socket/BDF identity and map every logical partition to that physical GPU. Sensor age/source/unsupported status must be explicit.",
+            "Expose no arbitrary Node Agent shell/driver operation to browser controls or model tools. STOP must propagate out-of-band from the browser session and be verified by the host supervisor."
           ],
           "required_artifacts": [
             "mi300x_hardware_fingerprint",
             "gpu_launch_preflight_receipt",
             "owner_spend_approval_receipt",
             "serving_model_compatibility_verdict",
-            "gpu_teardown_verified_receipt"
+            "gpu_teardown_verified_receipt",
+            "outbound_node_agent_auth_and_heartbeat_contract",
+            "typed_node_action_api_and_idempotency_receipts",
+            "amd_smi_physical_and_partition_telemetry_snapshot",
+            "node_stop_reap_and_disconnect_recovery_tests"
           ]
         },
         {
@@ -4046,53 +4056,57 @@
         {
           "id": "W4-09",
           "owner": "M1-005",
-          "scope": "Build the integrated Agent & Inference Floor tab inside the existing Command Center: a VS Code-style workspace/editor and terminal, real Agent Floor, AMD MI300X control/telemetry, model serving status, token/concurrency dashboard, benchmark artifacts and optimization experiment controls. Miniature remains the sole task, lease, permission, budget, EventStore, STOP and integration authority.",
+          "scope": "Turn the existing Krypton Control Center / Laya Desk Compute-Inference view into the first authenticated Chrome Operator Tab for one MI300X and the canonical agent swarm. Reuse its current HTML/CSS/JS shell; do not create a parallel dashboard or require a full IDE adapter for this MVP.",
           "paths": [
-            "web/inference_floor",
-            "tests/web/inference_floor"
+            "tools/laya_desk/krypton.html",
+            "tools/laya_desk/krypton.js",
+            "tools/laya_desk/krypton.css",
+            "src/inference_factory/laya/desk.py",
+            "tests/test_krypton_control_ui.py",
+            "tests/test_laya_desk.py"
           ],
           "dependencies": [
             "W1-04",
             "W1-11",
             "W1-17",
+            "W2-01",
             "W2-05",
-            "W3-10",
-            "W3-11",
+            "W2-09",
             "W4-02",
             "W4-07",
-            "W4-12",
-            "W4-13"
+            "W4-12"
           ],
           "acceptance": [
-            "Deliver one authenticated Agent & Inference Floor tab with a source editor/file tree, scoped terminal/run panel, agent cards/inspector, AMD node panel, inference queue/throughput panel and optimization results panel.",
-            "Use Miniature-native Monaco/process/ACP as the fallback; use BB/Cloudroom/code-server only when W3-10's pinned independent decision supports the adapter. Do not create a second scheduler or agent registry.",
-            "Map the editor and terminal to the exact task-owned worktree, base SHA, path/interface lease, TaskSpec and capability grants; commands execute through the authenticated Mission API/host supervisor, never unrestricted browser-side shell access.",
-            "Show live Agent Floor liveness only from fresh canonical EventStore, heartbeat and host-process observations; reconnect from cursor and distinguish queued, active, stale, unknown, stopped and completed.",
-            "Show the physical GPU UUID/SKU, gfx942, driver/ROCm/runtime fingerprints, HBM, utilization, temperature, power and sensor age where supported; missing sensors remain UNKNOWN.",
-            "Show model/checkpoint/runtime identity, serving endpoint health, active/queued requests, decode sequences, prefill/decode/end-to-end output tokens/s, TTFT, TPOT, queue latency, errors, retries and the 30M/hour target progress with source/counter provenance.",
-            "Provide owner-approved preflight, launch, drain, STOP and destroy-status actions through W4-02 and the authenticated Mission API; the browser never directly opens a raw GPU control socket or bypasses approval.",
-            "Show benchmark and profiler receipts, candidate profiles, matched baseline comparisons, evaluator verdicts and rollback/promotion status; do not display mock fixtures as live.",
-            "Preserve one physical-GPU exclusive benchmark lease for isolated tests; multiple agents may work on CPU/code in parallel, while model requests share the canonical inference admission queue in explicitly labelled load tests.",
-            "Enforce tenant ACL, role capabilities, exact request preview, budget approval and immediate STOP/revoke; read-only observers cannot launch, approve, mutate budgets or control the chip.",
-            "Test reconnect/replay, stale process evidence, revoked grants, failed launch, GPU disappearance, STOP/reap, unverified destroy, no telemetry counters, inaccessible provider and accessible workbench interaction.",
-            "Show one physical GPU socket/BDF with its SPX/DPX/CPX logical partition map, partition UUID/HIP ID, CU/HBM capacity and lease hierarchy; never present CPX as eight physical cards.",
-            "Show partition-level queue/KV utilization separately from parent physical-card HBM, power, thermal and PCIe constraints; mark unsupported telemetry UNKNOWN.",
-            "Display separate 30M gate, 100M delivered coding-output primary target and 300M stretch labels. Prefill, cache hits and mixed processed tokens must never be shown as coding-output progress.",
-            "Expose the hierarchy of physical GPU, logical partition, serving replica, queue, request and TaskSpec through real API/EventStore-backed projections; fixture data must be labelled SIMULATED.",
-            "Make the UI resource controls policy-bounded: queue shares and concurrency are schedulable; accelerator/NPS reconfiguration is a disabled maintenance workflow that requires a separately approved offline epoch."
+            "Use the existing Krypton Control Center Compute / Inference view and Coding Swarm / Trace views from the current PR #88 code candidate. PR #87 contains overlapping UI files and PR #89 is an older stacked worker-loop candidate; coordinate one file owner and do not have agents rewrite the same HTML/JS/CSS in parallel.",
+            "Expose one Chrome Operator Tab with current control-plane authentication/connection, mission/Aim, Agent Floor, physical MI300X node, model/runtime, GPU lease, benchmark traces, optimization candidates, Decision Inbox and STOP state.",
+            "Use the authenticated Control API and existing canonical EventStore/Mission DAG/TaskSpec/lease/supervisor. The browser does not call AMD SMI, ROCm, GPU sockets or host process APIs directly.",
+            "Show live worker status only from canonical events plus fresh heartbeat/host-process evidence; task rows alone are not proof of running agents. Reconnect and replay events by the durable W1-11 cursor.",
+            "Expose typed mission/task actions: queue TaskSpec, set task priority, pause/resume admission, cancel task, request checkpoint, handoff/retry, STOP mission, and inspect immutable artifacts/evaluation receipts. All commands are authenticated, idempotent and fenced.",
+            "Show actual Node Agent heartbeat, physical MI300X UUID/BDF/socket, gfx target, driver/ROCm, accelerator/NPS profile, partition map, HBM, GFX/UMC activity, clocks, temperature, power and sensor age where supported. Unsupported sensors remain UNKNOWN.",
+            "Expose only typed node actions owned by W4-02: PREFLIGHT, COLLECT_GPU_SNAPSHOT, START_APPROVED_PROFILE, DRAIN_ENGINE, STOP_JOB, REAP_PROCESS_TREE and COLLECT_RECEIPT. Benchmark launches require explicit approval, budget receipt and physical-GPU lease.",
+            "Build benchmark panels for delivered coding-task output tokens/s, all-workload generated output, uncached prefill, cache-served logical input, mixed processed tokens, accepted coding goodput, TTFT, TPOT/ITL, p50/p95 latency, queue depth, retries, OOMs and thermal/power evidence as separate fields.",
+            "Render one-second metrics only as EARLY_SIGNAL, using verified monotonic engine counters/token events from PR #19. Do not infer token count from SSE chunks or add post-window drain output. Formal target gates use exact 3,600-second receipts.",
+            "Show candidate profile comparisons and receipts from W4-08/PR #19: hypothesis, exact config hashes, baseline, measured delta, quality, latency, memory, cost, verdict and rollback status. Simulated candidates/data must be visibly SIMULATED.",
+            "Keep one model engine and one physical-GPU lease for isolated benchmarks. Multiple agents share the canonical inference queue; CPU-side coding/research/UI work can proceed concurrently.",
+            "Preserve the existing loopback-only Laya Desk server as a local-development adapter. For a remote GPU node, the browser uses the authenticated Control API and the node connects outbound; do not expose the loopback server or privileged node port publicly.",
+            "Provide a visible STOP that remains effective if the browser disconnects; STOP/reap completion comes from host process supervision, not from a button click acknowledgement.",
+            "Test authentication, tenant ACL, stale fencing, duplicate command idempotency, cursor replay, disconnected node, stale heartbeat, revoked grants, failed preflight, STOP/reap, sensor UNKNOWN and fixture/live separation.",
+            "Keep the existing editor/terminal/full workbench as a later extension. It must not block the first usable operator tab."
           ],
           "required_artifacts": [
-            "agent_inference_floor_navigation_and_layout",
-            "vscode_style_workbench_task_scope_receipt",
-            "live_agent_floor_and_token_dashboard_receipt",
-            "mi300x_launch_stop_destroy_ui_receipt",
-            "optimization_candidate_comparison_ui_receipt",
-            "tenant_acl_and_revoke_e2e_receipt"
+            "chrome_operator_tab_navigation_and_layout",
+            "agent_floor_live_event_and_command_receipt",
+            "mi300x_node_snapshot_and_partition_status_view",
+            "benchmark_live_trace_and_metric_provenance_view",
+            "typed_mission_and_node_command_e2e_tests",
+            "operator_tab_stop_disconnect_recovery_receipt"
           ],
           "interfaces": [
-            "agent-inference-floor-ui.v1",
-            "gpu-node-control-ui.v1",
-            "inference-throughput-view.v1"
+            "operator-tab-ui.v1",
+            "operator-snapshot.v1",
+            "agent-command.v1",
+            "node-action.v1",
+            "benchmark-observability-view.v1"
           ],
           "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
           "risk_tier": "HIGH",
@@ -4103,6 +4117,12 @@
             "No automatic GPU provisioning or spend",
             "No one-model-copy-per-agent assumption",
             "No replacement scheduler, EventStore, lease authority or integration writer"
+          ],
+          "source_contract_refs": [
+            "https://github.com/BobIvans/miniature-infrence/pull/88",
+            "https://github.com/BobIvans/miniature-infrence/pull/87",
+            "https://github.com/BobIvans/miniature-infrence/pull/89",
+            "docs/mission/CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md"
           ]
         },
         {
@@ -4432,6 +4452,60 @@
             "No unsupported P2P/KV connector claims",
             "No model download, GPU execution, spend or deployment",
             "No KV capacity number presented as output TPS"
+          ],
+          "wave": "W4-P3-INFERENCE_FACTORY"
+        },
+        {
+          "id": "W4-16",
+          "owner": "M1-009",
+          "scope": "Implement the inference Capacity Gate and human-approved Aim Steering workflow. Convert sustained coding-output evidence into a Decision Inbox proposal to reprioritize queued agents toward another declared product Aim; do not create a second scheduler or auto-switch aims.",
+          "dependencies": [
+            "W1-17",
+            "W2-12",
+            "W2-14",
+            "W2-20",
+            "W4-09"
+          ],
+          "paths": [
+            "src/inference_factory/planning/capacity_gate.py",
+            "schemas/inference_capacity_gate.schema.json",
+            "tests/test_capacity_gate.py",
+            "docs/mission/CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md"
+          ],
+          "acceptance": [
+            "Define an operator-configurable capacity threshold using delivered coding-task output tokens/s only; default target reference is 27,777.78 output tokens/s for 100M/hour. The 300M/hour value remains an extreme stretch and is not the default gate.",
+            "Treat one-second samples as EARLY_SIGNAL only. A default capacity proposal requires three consecutive 60-second windows at/above the configured target with complete source counters and no missing critical telemetry.",
+            "Require per-profile quality and reliability guards before proposing a switch: independent evaluator pass rate, regression/rework ceiling, p95 latency ceiling, error/cancel/OOM ceiling and stable process/node health. Unknown required values block the gate rather than being treated as zero.",
+            "On gate pass, create a durable Decision Inbox proposal with the measured windows, metric definitions, receipt refs, proposed next Aim, resource/queue impact, inference reserve and rollback. Never silently change active aims.",
+            "Default policy is MANUAL_APPROVAL_ONLY. Only an explicit operator approval creates a new immutable Aim/Task DAG revision and reprioritizes queued tasks through existing W2-14 admission. Active tasks and leases are not killed or mutated.",
+            "Support an explicit inference reserve and bounded queue share after Aim switch. Do not change model profile, GPU partition mode, worker permissions, provider budget or hardware configuration automatically.",
+            "Allow the operator to inspect active/queued Aims, select a next Aim, edit its TaskSpec/acceptance criteria, preview exact task and resource changes, approve/reject, and roll back to the prior priority policy.",
+            "Use the existing W2-12 NextActionCandidate, W2-14 hierarchical admission, W2-20 resource observer, canonical EventStore and DecisionReceipt. Do not add a new task scheduler, metrics database or aim ledger.",
+            "Provide deterministic replay tests for threshold boundaries, missing counters, single one-second spikes, quality failure, 60-second window stability, duplicate proposals, stale approval, rejection, approval, active-task preservation and rollback."
+          ],
+          "required_artifacts": [
+            "inference_capacity_gate_schema",
+            "rolling_output_tps_capacity_gate_policy",
+            "aim_switch_decision_proposal_and_receipt",
+            "task_reprioritization_and_inference_reserve_tests",
+            "capacity_gate_replay_and_rollback_receipt"
+          ],
+          "interfaces": [
+            "inference-capacity-gate.v1",
+            "aim-steering-proposal.v1",
+            "aim-steering-decision.v1"
+          ],
+          "budget_profile": "NO_SPEND_METADATA_ONLY",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No automatic aim switch without operator approval",
+            "No prefill/cache/mixed tokens used as coding-output gate",
+            "No automatic GPU partition changes or provider spend",
+            "No active task/lease cancellation on a capacity threshold",
+            "No second scheduler, task ledger, EventStore or metric database"
+          ],
+          "source_contract_refs": [
+            "docs/mission/CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md"
           ],
           "wave": "W4-P3-INFERENCE_FACTORY"
         }
@@ -7731,6 +7805,28 @@
         "W4-12",
         "W4-13",
         "W4-15"
+      ]
+    },
+    {
+      "id": "CHROME_OPERATOR_TAB_AND_AIM_STEERING",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W1-04",
+        "W1-09",
+        "W1-10",
+        "W1-11",
+        "W1-17",
+        "W2-01",
+        "W2-05",
+        "W2-09",
+        "W2-12",
+        "W2-14",
+        "W2-20",
+        "W4-02",
+        "W4-07",
+        "W4-09",
+        "W4-12",
+        "W4-16"
       ]
     }
   ],
