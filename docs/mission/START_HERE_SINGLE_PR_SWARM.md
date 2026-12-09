@@ -248,3 +248,8 @@ PR #105 is stacked on PR #104. It reuses PR #95/#99/#100/#101 and does not creat
 
 - `docs/strategy/MINIATURE_GLOBAL_DEMOCRATIC_AI_COMPUTE_AND_TRILLION_CAPITAL_CONSORTIUM_BLUEPRINT_2027.md` — expanded 12-rail capital architecture, 58 experiments, universal AI access pool, $6T feasibility boundary, key-actor asks, $5/day task-reward economics and 90-day experiments.
 - `docs/presentations/MINIATURE_DEMOCRATIC_AI_COMPUTE_AND_CAPITAL_CONSORTIUM_PITCH_2027_RU.md` — 12-slide Russian pitch for the U.S., EU, OpenAI, compute providers, institutional capital and universities.
+
+
+## Institutional AI capital and founder ownership — 2026-12-09
+
+Read `docs/strategy/MINIATURE_INSTITUTIONAL_CAPITAL_ACCESS_AND_OWNERSHIP_PLAN_RU_2026-12-09.md` for scenario-based company funding access, primary vs secondary share proceeds, minority/control-sale options, SPV financing, OpenAI demand economics and legal gates. Source research: Studious Pancake PR #733. This is a strategy document, not a live valuation, securities offer or funding commitment.
