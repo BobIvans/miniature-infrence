@@ -31,6 +31,8 @@ OpenAI's Help Center currently explains that the prompt **“New to ChatGPT ads?
 
 A Free or Pro ChatGPT login does not itself make advertising free. Advertiser access, country/legal-entity eligibility, billing, campaign approval and paid delivery are separate.
 
+OpenAI also officially documents an **Ads Manager plugin in ChatGPT and Codex**. It can draft titles/descriptions from a public website or brief, find/use/generate creative after the user chooses, create coordinated ad variants, preview the landing page/image/copy/campaign settings/budget/targeting, and only then upload or save the ad with the status the user confirms. It can find/manage campaigns and review metrics including impressions, clicks, spend, CTR, CPC and CPM (and attributed conversions when configured). For an existing account it can read back supported changes to verify them. A user can draft/preview before connecting an eligible write-enabled advertiser account, but publishing/activation and spend still require account eligibility, billing, policy approval and exact user confirmation. See the official plugin guide: https://help.openai.com/en/articles/20001558-using-the-ads-manager-plugin-in-chatgpt-and-codex.
+
 ### 2.2 Available OpenAI access points
 
 As checked on 2026-12-09:
@@ -286,12 +288,12 @@ No cloning/impersonation of a third party's voice without explicit rights/consen
 
 ## 14. Task map and current PR links
 
-Canonical parent: **PR #94** (single mission DAG). Existing related PR #95 already covers the dated funding/compute runway, so do not create a duplicate funding PR.
+Canonical parent: **PR #94** (single mission DAG). Existing related PR #95 already covers the dated funding/compute runway, so do not create a duplicate funding PR. Parallel source candidates PR #96 (real agent runtime completion pack) and PR #97 (memory/browser/ads/compute product vision) were also found on the older PR #12 stack; PR #98 is the new independent ChatGPT review handoff stacked on #94.
 
 | Work | Existing/new task | Related PR(s) |
 |---|---|---|
 | Conversation-to-aim reconciliation and unfinished-goal discovery | W2-10, W2-26 | #94 |
-| Cross-chat context relay and common memory shell | W2-03, W2-17, W2-24, new W7-21 | #94; parallel review PR #96 |
+| Cross-chat context relay and common memory shell | W2-03, W2-17, W2-24, new W7-21 | #94; parallel review handoff PR #98 |
 | Low-resource mobile client | W7-09 | #87 source candidate; #94 task owner |
 | Public compute and grant access aggregator | W0-08, W7-08, new W7-22 | #95 funding snapshot; #94 task contract |
 | Global federated ad/discovery and distribution network | W7-13, W7-18, W7-19, new W7-23 | #57, #65, #71, #94 |
@@ -329,5 +331,8 @@ Canonical parent: **PR #94** (single mission DAG). Existing related PR #95 alrea
 - EuroHPC AI Factories, FAQ and access modes: https://www.eurohpc-ju.europa.eu/ai-factories_en ; https://www.eurohpc-ju.europa.eu/ai-factories/faqs-ai-factories_en ; https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/playground-access-ai-factories_en
 - NSF NAIRR and eligibility: https://www.nsf.gov/focus-areas/si/nairr and https://www.microsoft.com/en-us/research/project/national-ai-research-resource-nairr-pilot/who-can-apply/
 - NIST PQC transition report and migration FAQ: https://www.nist.gov/publications/transition-post-quantum-cryptography-standards and https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/
+
+Additional current OpenAI Ads Manager plugin guide: https://help.openai.com/en/articles/20001558-using-the-ads-manager-plugin-in-chatgpt-and-codex
+- OpenAI Ads Manager account setup: https://help.openai.com/en/articles/20001213-setting-up-your-ads-manager-account
 
 Dynamic availability and policy statements were checked on 2026-12-09 and must be revalidated before a campaign, partner application, resource request or user-facing claim. This document is a research/task contract, not legal advice or proof of awards, partnerships, product deployment or revenue.
