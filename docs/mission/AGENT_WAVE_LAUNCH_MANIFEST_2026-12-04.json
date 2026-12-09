@@ -6575,7 +6575,10 @@
             "No autonomous campaign publication, paid spend, advertiser account creation, public post or partner outreach without a separate user action and approval receipt.",
             "As checked 2026-12-09, OpenAI Help Center says the 'New to ChatGPT ads?' invitation can appear on Pro as advertiser onboarding, while Pro remains an ad-free viewer tier; eligible new advertisers may receive conditional credit only after qualifying ad spend.",
             "Record Latvia self-service eligibility as dependent on the legal entity that advertises and is billed being based in a listed available country; recheck current Ads Manager country/account eligibility at campaign creation.",
-            "Keep ChatGPT Ads (paid media buying), Partner Network (partner application), ChatGPT App/MCP (official distribution/invocation), API model access and commercial revenue-sharing agreement as separate routes with distinct approvals and data rights."
+            "Keep ChatGPT Ads (paid media buying), Partner Network (partner application), ChatGPT App/MCP (official distribution/invocation), API model access and commercial revenue-sharing agreement as separate routes with distinct approvals and data rights.",
+            "Use the official ChatGPT/Codex Ads Manager plugin, where it is available to the authenticated user, for URL/brief-based ad drafts, creative variants, preview, supported campaign management and aggregate performance review; verify the exact connected advertiser account and supported write permissions.",
+            "Before any plugin upload or campaign mutation, display the exact advertiser, account, landing page, image, copy, campaign/ad group, target, region, budget, schedule and requested status; require user confirmation and verify the resulting resource state by reading it back.",
+            "Provide a manual Ads Manager export/checklist fallback when the plugin is unavailable in the user's ChatGPT/Codex surface; do not claim Miniature itself has Ads Manager API/plugin credentials unless an actual authorised integration receipt exists."
           ],
           "required_artifacts": [
             "openai_ads_manager_country_and_account_receipt",
