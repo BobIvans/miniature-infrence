@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "mission": "KRYPTON-300M-UNIVERSAL-FACTORY-2026-12-09",
+  "plan_id": "UNIVERSAL-COMPUTE-FABRIC-2026-12-09",
+  "repository": "BobIvans/miniature-infrence",
+  "proposed_title": "feat(compute): federate local PC and cloud AMD/NVIDIA compute nodes",
+  "audit_snapshot": {
+    "audited_at": "2026-12-09",
+    "miniature_main_sha": "e8154a68b78229403dda95ef01f59974fa67220e",
+    "studious_main_sha": "d0f461e09229b774e6db67273b624fce404dd93",
+    "repointel_mcp_connected": false,
+    "fallback_disclosed": "github_cli_api",
+    "occupied_pr_numbers": [112, 113],
+    "target_pr_allocation": "next_available_draft_pr_114_plus",
+    "reusable_open_prs": {
+      "88": "docs/krypton-operator-shell-inkling-mi300x-2026-12-03",
+      "89": "feat/krypton-autonomous-coding-loop-2026-12-03",
+      "94": "feat/one-pr-command-center-agent-swarm-2026-12-04",
+      "111": "docs/miniaios-runtime-consumer-goal-evaluator-2026-12-09"
+    }
+  },
+  "policy": {
+    "keep_draft": true,
+    "require_owner_approval_for_merge": true,
+    "allow_real_cloud_spend": false,
+    "allow_gpu_provisioning_without_approval": false,
+    "allow_arbitrary_shell_public_api": false,
+    "allow_duplicate_scheduler_ledger_budget": false,
+    "unavailable_never_zero": true
+  },
+  "reused_canonical_owners": [
+    "src/inference_factory/control_plane/governor.py::BudgetGovernor",
+    "src/inference_factory/ledger/store.py::EventStore",
+    "src/inference_factory/control_plane/halt.py::HaltSupervisor",
+    "src/inference_factory/control_plane/scheduler.py::AgentScheduler",
+    "src/inference_factory/contracts/task.py::TaskGraph",
+    "src/inference_factory/contracts/lease.py::Lease",
+    "src/inference_factory/inference/profiles/model.py::ProfileManifest",
+    "src/inference_factory/inference/backends/base.py::Backend",
+    "src/inference_factory/accounting/committed_ledger.py::CommittedOutputLedger",
+    "src/inference_factory/observability/tracing.py::TraceContext"
+  ],
+  "work_packages": [
+    {
+      "id": "UCF-W0",
+      "wave": 0,
+      "execution_mode": "serial",
+      "title": "Audit, base reconciliation, license pinning and compute contract freeze",
+      "owner_role": "architecture-coordinator",
+      "depends_on": [],
+      "owned_paths": [
+        "pyproject.toml",
+        "src/inference_factory/contracts/schemas.py",
+        "src/inference_factory/compute/contracts.py",
+        "src/inference_factory/compute/errors.py",
+        "tests/compute/test_compute_contracts.py"
+      ],
+      "deliverables": [
+        "Verified main/PR SHAs and RepoIntel MCP status",
+        "Reconciled baseline control-plane/schema foundation",
+        "Pinned optional compute extras and dev linters/typecheckers with licenses",
+        "Frozen ComputeNode, NodeIdentity, NodeCapabilities, ResourceSnapshot, RuntimeProfile, ComputeLease, HealthReceipt, RunReceipt, CostReceipt, RevocationReceipt"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_compute_contracts.py",
+        "mypy src/inference_factory/compute",
+        "black --check src/inference_factory/compute tests/compute",
+        "flake8 src/inference_factory/compute tests/compute"
+      ]
+    },
+    {
+      "id": "UCF-W1A",
+      "wave": 1,
+      "execution_mode": "parallel_worktree",
+      "title": "Unified resource control, GPU exclusivity, fencing, cost ceilings and restart recovery",
+      "owner_role": "scheduler-distributed-systems",
+      "depends_on": ["UCF-W0"],
+      "owned_paths": [
+        "src/inference_factory/compute/registry.py",
+        "src/inference_factory/compute/reservations.py",
+        "src/inference_factory/compute/controller.py",
+        "src/inference_factory/compute/recovery.py",
+        "tests/compute/test_resource_control.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_resource_control.py"
+      ]
+    },
+    {
+      "id": "UCF-W1B",
+      "wave": 1,
+      "execution_mode": "parallel_worktree",
+      "title": "Windows local PC agent with scoped monitoring, pairing, heartbeats and process-tree kill",
+      "owner_role": "security-reliability",
+      "depends_on": ["UCF-W0"],
+      "owned_paths": [
+        "src/inference_factory/compute/agents/base.py",
+        "src/inference_factory/compute/agents/windows_agent.py",
+        "src/inference_factory/compute/agents/process_tree.py",
+        "src/inference_factory/compute/agents/service_lifecycle.py",
+        "tests/compute/test_windows_agent.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_windows_agent.py"
+      ]
+    },
+    {
+      "id": "UCF-W1C",
+      "wave": 1,
+      "execution_mode": "parallel_worktree",
+      "title": "Linux AMD ROCm / AMD SMI agent with strict UNAVAILABLE telemetry and systemd template",
+      "owner_role": "runtime-engine",
+      "depends_on": ["UCF-W0"],
+      "owned_paths": [
+        "src/inference_factory/compute/agents/amd_rocm_agent.py",
+        "src/inference_factory/compute/agents/amd_smi_probe.py",
+        "docs/operations/SYSTEMD_COMPUTE_NODE_TEMPLATE.md",
+        "tests/compute/test_amd_rocm_agent.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_amd_rocm_agent.py"
+      ]
+    },
+    {
+      "id": "UCF-W1D",
+      "wave": 1,
+      "execution_mode": "parallel_worktree",
+      "title": "NVIDIA NVML / nvidia-smi adapter separated from AMD ROCm capabilities",
+      "owner_role": "runtime-engine",
+      "depends_on": ["UCF-W0"],
+      "owned_paths": [
+        "src/inference_factory/compute/agents/nvidia_nvml_agent.py",
+        "src/inference_factory/compute/agents/nvidia_probe.py",
+        "tests/compute/test_nvidia_agent.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_nvidia_agent.py"
+      ]
+    },
+    {
+      "id": "UCF-W1E",
+      "wave": 1,
+      "execution_mode": "parallel_worktree",
+      "title": "Cloud provider adapter contracts, mock providers, TTL expiry and spend guardrails",
+      "owner_role": "economics-operations",
+      "depends_on": ["UCF-W0"],
+      "owned_paths": [
+        "src/inference_factory/compute/providers/__init__.py",
+        "src/inference_factory/compute/providers/base.py",
+        "src/inference_factory/compute/providers/mock_provider.py",
+        "src/inference_factory/compute/providers/pricing.py",
+        "tests/compute/test_cloud_providers.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_cloud_providers.py"
+      ]
+    },
+    {
+      "id": "UCF-W2",
+      "wave": 2,
+      "execution_mode": "serial",
+      "title": "RuntimeProfile binding, bounded operator gateway and infctl compute CLI",
+      "owner_role": "integration-release",
+      "depends_on": ["UCF-W1A", "UCF-W1B", "UCF-W1C", "UCF-W1D", "UCF-W1E"],
+      "owned_paths": [
+        "src/inference_factory/compute/__init__.py",
+        "src/inference_factory/compute/gateway.py",
+        "src/inference_factory/compute/profile_binding.py",
+        "src/inference_factory/cli/compute_cmd.py",
+        "src/inference_factory/cli/main.py",
+        "tests/compute/test_gateway_and_cli.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/compute/test_gateway_and_cli.py"
+      ]
+    },
+    {
+      "id": "UCF-W3",
+      "wave": 3,
+      "execution_mode": "serial",
+      "title": "Independent acceptance suite (cases 1-10), restart-recovery faults, replay and linters",
+      "owner_role": "independent-evaluation",
+      "depends_on": ["UCF-W2"],
+      "owned_paths": [
+        "tests/compute/test_acceptance_matrix.py",
+        "tests/compute/test_restart_and_faults.py",
+        "tests/compute/replay_compute_fabric.py"
+      ],
+      "acceptance_commands": [
+        "pytest tests/",
+        "python tests/compute/replay_compute_fabric.py",
+        "mypy src/inference_factory",
+        "black --check src tests",
+        "flake8 src tests"
+      ]
+    },
+    {
+      "id": "UCF-W4",
+      "wave": 4,
+      "execution_mode": "serial",
+      "title": "Freeze downstream API contract, compile exact PR receipt and open Draft PR",
+      "owner_role": "integration-release",
+      "depends_on": ["UCF-W3"],
+      "owned_paths": [],
+      "deliverables": [
+        "Exact base/head SHAs and changed paths receipt",
+        "Frozen ComputeGateway and DTO contract for downstream PR #113+ consumer",
+        "Draft PR on next free PR number (#114+), unmerged pending owner approval"
+      ],
+      "acceptance_commands": [
+        "gh pr list -R BobIvans/miniature-infrence --state open"
+      ]
+    }
+  ]
+}
