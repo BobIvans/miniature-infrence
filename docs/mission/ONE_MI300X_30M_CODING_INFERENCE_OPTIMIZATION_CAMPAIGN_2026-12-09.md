@@ -163,3 +163,14 @@ Every future swarm planning cycle should:
 6. leave browser UI, control plane, model serving and GPU count as separate layers.
 
 **Highest-leverage immediate gap:** exact, end-to-end attribution from TaskSpec → request/sequence → model completion usage → delivered coding-task output → artifact/patch → independent evaluator. Until that lineage is trustworthy, a “maximum tokens/hour” result can be numerically impressive but cannot substantiate the coding target.
+
+
+## 2026-12-09 target revision — 100M/hour and extreme-parallelism catalogue
+
+The historical 30M/hour objective is preserved above as the original campaign target. The current planning target is now **100M processed tokens/hour**, with separate scorecards for mixed input+output, uncached prefill, cache-served input, generated output, delivered coding output and accepted coding goodput. A 75% input / 25% output mix at 100M total means 20,833 input tok/s + 6,944 output tok/s; it is not 100M generated output tokens/hour. A pure-output 100M/hour target requires 27,778 decode tok/s.
+
+The 120-item software and shell strategy catalogue, top-20 experiment order, multiplier ledger, parallelism boundaries, benchmark receipt and execution charter are in [MI300X_100M_TOKENS_PER_HOUR_EXTREME_PARALLELISM_CATALOGUE_2026-12-09.md](MI300X_100M_TOKENS_PER_HOUR_EXTREME_PARALLELISM_CATALOGUE_2026-12-09.md).
+
+Important corrections: active MoE parameters do not remove inactive experts from weight residency; FP8 weight size is not the same as free KV capacity; 2–4 processes on one MI300X do not create independent compute devices and may reduce throughput; HIP streams do not reserve CUs; graph capture is not automatically a whole-model persistent megakernel. All supplied throughput and hardware figures remain unverified until exact model/runtime/GPU receipts exist.
+
+Future swarms must parallelise research, CPU-side code, retrieval, offline tests, UI and simulation in isolated worktrees, but serialize all live experiments on one physical MI300X behind the existing exclusive lease/fencing gate. Do not create a second scheduler, router, cache, telemetry store, benchmark system, RepoIntel graph or MCP server. Reuse INF-094..INF-100 and the existing Miniature/Studious owners. PR #94 remains Draft; no model download, GPU spend, benchmark, deployment, merge or profile promotion is authorised by this documentation change.
