@@ -279,8 +279,11 @@ class ContextPackBuilder:
 
         blocks: list[ContextPackBlock] = []
         for hit in hits:
-            # Verify the full immutable artifact before using its indexed excerpt.
-            self._memory_archive.read_verified_source(hit)
+            excerpt = self._memory_archive.relevant_excerpt(
+                hit,
+                request.memory_query,
+                max_bytes=1_200,
+            )
             content = json.dumps(
                 {
                     "source_id": hit.source_id,
@@ -292,7 +295,7 @@ class ContextPackBuilder:
                     "tags": list(hit.tags),
                     "artifact_id": hit.artifact_id,
                     "content_sha256": hit.content_sha256,
-                    "excerpt": hit.excerpt,
+                    "excerpt": excerpt,
                     "retrieval_mode": "deterministic_lexical",
                 },
                 ensure_ascii=False,
