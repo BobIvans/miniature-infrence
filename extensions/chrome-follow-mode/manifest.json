@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Miniature Audio Follow Mode",
+  "version": "0.1.0",
+  "description": "Follow selected visible text with synchronized speech, voice commands and editable transcription.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "action": {
+    "default_title": "Open Miniature Audio Follow Mode"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
