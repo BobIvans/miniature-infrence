@@ -667,3 +667,17 @@ Market figures are time-stamped snapshots and must be refreshed before an invest
 4. No duplicate canonical registry or mission task IDs are introduced.
 5. No runtime, financial or government-facing action is claimed.
 6. Keep Draft pending founder, engineering, security, legal and independent financial review.
+
+
+---
+
+## Follow-up research and founder-intent archive
+
+This architecture is expanded by two companion documents in the same PR:
+
+- [Miniature U.S. AI Capital Consortium and Compute Roadmap 2027 — Russian deep dive](MINIATURE_US_AI_CAPITAL_CONSORTIUM_AND_COMPUTE_ROADMAP_2027_RU_2026-12-09.md) — deeper review of OpenAI/ChatGPT pathways, Acquisition.com, NVIDIA and the existing $500B capital-platform initiative, U.S. government programmes, lawful policy alignment, the $6T/$12T borrowing scenarios, open-weight models and inference optimizations, durable conversation/PR memory, and the complete function-to-capital implementation sequence.
+- [Founder request: $100B/$900B, Trump, OpenAI and U.S. AI capital consortium — verbatim archive](../archive/2026-12-09_USER_100B_900B_TRUMP_OPENAI_CAPITAL_CONSORTIUM_BRAINSTORM_VERBATIM.md) — preserves the user-provided prompt as historical brainstorming, not verified evidence.
+
+The follow-up explicitly corrects the $60B misconception: the public NVIDIA reference is approximately $50–60B of estimated build cost for a 1-GW AI factory, not a $60B free-compute programme for startups. It also distinguishes the OpenAI/NVIDIA letter of intent for up to $100B of staged intended investment from the separate NVIDIA/six-financial-institution MOU targeting more than $500B of third-party capital.
+
+These additions remain documentation-only. No application, government outreach, OpenAI partnership, investor solicitation, fund formation, loan, FX trade, asset purchase, compute provisioning or external spend was initiated.
