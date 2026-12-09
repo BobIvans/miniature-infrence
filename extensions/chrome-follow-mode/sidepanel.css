@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; min-width: 280px; display: grid; gap: 16px; }
+header { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-bottom: 12px; }
+.brand { font-size: 11px; letter-spacing: .16em; font-weight: 800; opacity: .7; }
+h1 { margin: 6px 0 2px; font-size: 21px; }
+p { margin: 4px 0; }
+.muted { opacity: .68; }
+.small { font-size: 12px; }
+section { display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+button, select, textarea {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 9px;
+  padding: 9px 10px;
+  font: inherit;
+}
+button { cursor: pointer; font-weight: 650; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.secondary { opacity: .78; }
+#capture { width: 100%; }
+.source, .status { font-size: 12px; opacity: .75; overflow-wrap: anywhere; }
+.playback .row button { flex: 1 1 38%; }
+.current {
+  min-height: 74px;
+  border-radius: 10px;
+  padding: 12px;
+  background: color-mix(in srgb, #2688dc 13%, transparent);
+  outline: 1px solid color-mix(in srgb, #2688dc 28%, transparent);
+  font-size: 15px;
+}
+.section-title { font-weight: 750; }
+textarea { width: 100%; resize: vertical; }
+footer { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-top: 12px; }
+.privacy { font-size: 11px; opacity: .72; }
+body.mic-active #micStart { outline: 2px solid #d34b4b; }
