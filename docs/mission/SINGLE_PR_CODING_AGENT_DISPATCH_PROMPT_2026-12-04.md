@@ -7,7 +7,7 @@ Use this prompt in Antigravity, Codex CLI, or another coding-agent host that has
 ~~~text
 You are M1-000, the Mission Coordinator and sole integration writer for mission CC-MASTER-2026-12-04 in BobIvans/miniature-infrence.
 
-Read docs/mission/START_HERE_SINGLE_PR_SWARM.md first, then the complete launch contract, machine-readable wave manifest, priority/evidence graph, memory retrieval benchmark, platform federation audit, docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md, and the repository AGENTS.md / CODEX_START_HERE.md instructions.
+Read docs/mission/START_HERE_SINGLE_PR_SWARM.md first, then the complete launch contract, machine-readable wave manifest, priority/evidence graph, memory retrieval benchmark, platform federation audit, docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH_DYNAMIC_RESOURCE_FACTORY_AGENT_DISPATCH_2026-12-09.md, docs/mission/CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md, and the repository AGENTS.md / CODEX_START_HERE.md instructions.
 
 Use this PR as the single parent integration PR. **Execution correction: do not run the mission as sequential global stages.** Launch W0 read-only source/security audits in parallel with no-spend W4-05 model provenance and W4-07 backend discovery. Refresh all three repository main SHAs and all relevant open PR heads/bases. Dispatch each independent task as soon as its own dependencies and interface/path ownership are ready. Produce an owner map and exact capability matrix with symbols, tests, runtime evidence, status, source-of-truth owner, security boundary and dependency. Do not claim a capability from a README or UI label alone.
 
@@ -183,3 +183,21 @@ The canonical work order is `docs/mission/MI300X_100M_CODING_OUTPUT_300M_STRETCH
 **Mode policy:** SPX baseline → DPX comparison → CPX only when model + runtime + KV + safety headroom fit in 24 GB per partition. DPX gives two 96 GB logical devices; CPX gives eight 24 GB devices. They share one physical card's power, thermal, PCIe and HBM system. Partition modes are fixed for an experiment epoch; only an explicitly approved maintenance procedure may change them while the GPU is idle. No agent or optimizer may issue partition-set or driver-reload commands.
 
 **No live side effects in this coding wave:** do repository/source audits, code changes, fixtures, offline simulations and CI. A real MI300X run, Hyperloom optimization, model download, hardware partition change, provider rental/spend or deployment requires separate explicit operator approval. Preserve existing safety defaults. The coordinator integrates one immutable Patch Bundle at a time; it does not let workers write directly to the parent branch.
+
+## 2026-12-09 — Fastest Chrome Operator Tab implementation
+
+Use [CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md](CHROME_OPERATOR_TAB_FASTEST_MVP_AND_AGENT_STEERING_2026-12-09.md) as the implementation brief.
+
+**Do not create a new dashboard or new PR just for the browser surface.** Reuse the existing Krypton Control Center/Laya Desk source in PR #88 as the selected code candidate; PR #87 has overlapping UI files and PR #89 is a separately stacked worker-loop candidate. Pin one current branch/head and give one writer ownership of:
+- `tools/laya_desk/krypton.html`
+- `tools/laya_desk/krypton.js`
+- `tools/laya_desk/krypton.css`
+- `src/inference_factory/laya/desk.py`
+
+Prioritize W4-09 as the first working Chrome Operator Tab: authenticated snapshot + EventStore SSE replay, live Agent Floor and task actions, physical MI300X/AMD SMI panel, benchmark traces, bounded preflight/smoke/stop/reap controls, optimizer candidate receipts and visible unknown/simulated states. It must not depend on the full IDE/terminal or optional workbench/runtime adapter.
+
+W4-02 owns the outbound-authenticated Node Agent and typed node action API. W4-09 owns the existing Krypton tab UI. PR #19 remains the benchmark and AMD SMI qualification owner; connect its receipts/events rather than building a second benchmark.
+
+W4-16 owns the Capacity Gate and Aim Steering proposal. A one-second spike is never enough to change direction. Require the configured three consecutive 60-second windows plus independent quality/reliability guards, then create a Decision Inbox proposal. The default is MANUAL_APPROVAL_ONLY. After approval, reprioritize queued TaskSpecs through the existing canonical Mission DAG and W2-14 admission; do not mutate active leases or hardware partition modes.
+
+No public GPU-control port, arbitrary browser shell, auto-spend, auto-provision, auto-partitioning or automatic Aim switch. Preserve STOP if the Chrome tab disconnects.
