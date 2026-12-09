@@ -2,13 +2,13 @@
 
 **Purpose:** Preserve the user's supplied request and the immediately preceding assistant answer as conversation-source material for product strategy and future retrieval.
 
-**Status:** Verbatim source record as supplied in this chat. The previous assistant answer is preserved as a conversation artifact, not as verified external evidence. The separate product vision document contains the reviewed requirements and factual corrections.
+**Status:** The assistant's previous answer is preserved below as a normalized text capture (not a byte-for-byte export of the rendered UI); it is a conversation artifact, not verified external evidence. The user's complete latest request is preserved separately in USER_REQUEST_VERBATIM.md. The separate product vision document contains the reviewed requirements and factual corrections.
 
 **Privacy:** This repository is public. This file is committed only because the user explicitly requested that this text be saved in the repository. Do not append future private chats automatically. Future captures require a user-selected export or explicit capture/consent.
 
 ---
 
-## Previous assistant response
+## Previous assistant response (normalized text capture)
 
 Я бы строил стратегию не вокруг обычных startup-грантов, а вокруг **получения вычислительных ресурсов (GPU/AI inference) без регистрации компании, выручки, инвестиций и готового Proof of Concept**.
 
