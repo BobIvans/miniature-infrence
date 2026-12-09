@@ -3,7 +3,7 @@
 **Date:** 2026-12-09  
 **Owner:** Miniature Inference Factory / Command Center  
 **Status:** Proposed research and engineering charter. No GPU run, model download, rental, deployment, merge or spend is claimed.  
-**Scope clarification:** the current headline target is 100M **mixed processed tokens/hour** (uncached prefill + delivered target output). The prior 30M delivered-coding-output goal remains a separate output-only qualification, not an intermediate rung of the mixed-token target.  
+**Scope clarification:** the primary target is 100M **delivered coding-task output tokens/hour** (27,777.78 output tokens/s) on one physical MI300X. **300M coding-output tokens/hour** (83,333.33 output tokens/s) is a separate extreme research stretch, not a forecast. The historic 30M delivered-coding-output target remains a first qualification gate. Mixed processed tokens (uncached prefill + output) are diagnostic only and never count toward the output-only target.  
 **Canonical parent:** Miniature PR #94.  
 **Related source plan:** `ONE_MI300X_30M_CODING_INFERENCE_OPTIMIZATION_CAMPAIGN_2026-12-09.md`.
 **Related execution priority:** `MI300X_FIRST_SECOND_PROBE_AND_COMMAND_CENTER_PRIORITY_2026-12-09.md`.
@@ -12,15 +12,15 @@
 
 ## 1. New target and the exact arithmetic
 
-The new headline capacity target is **100,000,000 qualified processed tokens in one measured 3,600-second interval** on one pinned physical MI300X. For this metric, qualified processed tokens = **uncached prefill tokens actually computed + accepted target-model output tokens actually delivered once**. Cache-served logical input tokens are reported separately and are not counted as newly computed prefill.
+The primary target is **100,000,000 delivered coding-task completion output tokens in one measured 3,600-second interval** on one pinned physical MI300X.
 
-`100,000,000 / 3,600 = 27,777.78 qualified processed tokens/second`.
+`100,000,000 / 3,600 = 27,777.78 delivered coding-task output tokens/second`.
 
-This is a target, not a reported result. A separate 100M **output-only** tokens/hour target would also require 27,777.78 generated output tokens/second and is materially harder. Do not silently substitute one definition for the other. The historical 30M delivered-coding-output/hour objective is a distinct output-only qualification, not a rung of this mixed processed-token target.
+The **300,000,000/hour stretch** requires `83,333.33 delivered coding-task output tokens/second`. This is an extreme research stretch, not a forecast or an established capability. The historic 30M delivered-coding-output/hour gate is retained as the first strict qualification rung. Input/prefill, cache-served logical input, mixed processed tokens, raw output, rejected speculative drafts, retries and duplicate delivery are separate counters and do not inflate the coding-output numerator.
 
 There are two distinct programme objectives:
 
-1. **Capacity objective:** 100M qualified processed tokens/hour, calculated as uncached prefill actually computed + accepted target-model output actually delivered once. Report generated output separately; exclude cache-served logical input, rejected speculative drafts, abandoned responses, retries and duplicate delivery from the qualified processed numerator.
+1. **Capacity objective:** 100M delivered coding-task completion output tokens/hour, counted once by eligible TaskSpec/request/sequence/delivery identity. Exclude input/prefill, cache-served logical input, rejected speculative drafts, abandoned responses, retries, duplicate delivery and non-coding workload output. The 300M/hour value is an extreme stretch on the same definition.
 2. **Intelligence and work objective:** maximize validated work completed per hour without degrading task quality, safety, correctness or operator control. This is measured separately as accepted tasks, accepted patches, independent evaluation pass rate, regression rate, cost per accepted result and operator interventions.
 
 A single GPU can potentially reach very high aggregate token rates with a small model and a batch-heavy workload. That does **not** establish frontier-model throughput, useful coding throughput or Sonnet-class reasoning. The model, benchmark suite, prompt/output distribution and quality threshold must accompany every throughput number.
@@ -34,8 +34,9 @@ A single GPU can potentially reach very high aggregate token rates with a small 
 | Prefill tokens | Newly computed prompt/context tokens | Prefill throughput |
 | Raw target output tokens | Tokens emitted by the target model before delivery filtering | Diagnostic only |
 | Accepted/committed output tokens | Tokens retained after any speculative verifier or runtime rejection | Decode accounting |
-| Delivered output tokens | Accepted tokens actually delivered once to the caller | Output-only diagnostic and part of the qualified processed numerator | 
-| Qualified processed tokens | Uncached prefill tokens actually computed + delivered output tokens | 100M/hour numerator |
+| Delivered output tokens | Accepted tokens actually delivered once to the caller | General output-only diagnostic | 
+| Delivered coding-task output tokens | Delivered output attributed to eligible code TaskSpecs, exactly once | **100M/hour primary numerator; 300M/hour stretch** |
+| Qualified processed tokens | Uncached prefill actually computed + delivered output | Secondary mixed-workload diagnostic only |
 | Coding-task output tokens | Delivered tokens attributed to a declared code TaskSpec | Coding-specific throughput |
 | Code artifact tokens | Tokenizer count of the actual patch/files, not all model prose | Artifact efficiency |
 | Accepted goodput | Evaluator-passed tasks/patches per hour, with severity and regression checks | Primary engineering outcome |
@@ -89,7 +90,7 @@ The optimization objective is a constrained Pareto frontier, not a single TPS sc
 subject to `quality >= frozen baseline`, `safety invariants hold`, `latency SLOs hold`, `cost/energy budget holds`.
 
 The factory must retain per-profile scores for:
-- aggregate qualified processed tokens/s and tokens/hour, plus generated-output tokens/s and tokens/hour separately;
+- delivered coding-task output tokens/s and tokens/hour (primary target); generated output across all workloads; uncached prefill; mixed processed tokens as a separate diagnostic;
 - single-request decode speed and p50/p95/p99 inter-token latency;
 - TTFT and total completion latency;
 - prefill tokens/s and queue depth;
@@ -159,7 +160,7 @@ Every experiment has immutable inputs:
 
 ### 5.2 One-hour acceptance
 
-Warm up outside the measured interval. Start a new immutable measurement window and run for exactly 3,600 seconds. A profile meets 100M/hour only when at least 100M qualified processed tokens (uncached prefill actually computed + delivered target output) are reconciled during that interval on one declared physical MI300X UUID, with:
+Warm up outside the measured interval. Start a new immutable measurement window and run for exactly 3,600 seconds. A profile meets the primary 100M/hour target only when at least 100M eligible delivered coding-task completion output tokens are reconciled during that interval on one declared physical MI300X, with:
 - no hidden model/runtime fallback;
 - no unaccounted restart, OOM, duplicated retry or delivery;
 - fixed model, tokenizer, runtime, precision and workload manifest;
@@ -399,7 +400,7 @@ All multipliers below are **unknown until matched measurement**, unless supporte
 | AMD speculative decoding write-up | SSD speedups are reported for a specific Llama 70B draft/target setup | Speculation deserves a model/runtime-specific experiment | Universal speedup on Inkling or high-concurrency DeepSeek |
 | vLLM DeepSeek V4.1 Flash recipe | MI300X uses TP4, CPU Engram offload, Triton MXFP4 expert path and FULL_DECODE_ONLY graphs; TP2 failed the stated KV fit test | Model-specific fit/runtime blockers and engineering work | One-card serving or 100M/hour on one MI300X |
 
-For the target rate, report measured `qualified_processed_tokens / 3600` and the corresponding tokens/s; also report output-only TPS separately. If qualified processed throughput is below target, the gap is `27,777.78 / measured_qualified_processed_tps`; it is not a prediction that any stack of toggles will close that gap.
+For the primary target, report measured `delivered_coding_task_output_tokens / 3600` and output TPS. The 100M threshold is 27,777.78 coding-output tokens/s; the 300M stretch is 83,333.33 coding-output tokens/s. Report prefill and mixed processed tokens separately. If measured coding-output TPS is below target, report the exact measured gap; do not imply that combining speculative multipliers will close it.
 
 ---
 
@@ -541,7 +542,7 @@ A profile cannot skip from IMPLEMENTED to PROMOTED. Optimizer authors cannot app
 No model weights are downloaded, no cloud GPU is provisioned or rented, no provider account or paid service is created, no GPU experiment is launched, no deployment is performed and no PR is merged as part of this document revision. The user must separately approve any future spend, download, hardware execution, provider activation, deployment or merge. Existing financial/Web3 safety defaults remain unchanged:
 `live_enabled=false`, `sign_enabled=false`, `send_enabled=false`, `execution_authority=NONE`.
 
-**Decision:** adopt 100M qualified processed tokens/hour (uncached prefill actually computed + delivered target output) as the one-MI300X capacity target; retain 30M delivered coding-output/hour as a separate strict output-only qualification, not a lower rung; optimize the full stack against independently accepted work; reuse INF-094..INF-100 and current Studious PR owners; dispatch broad parallel offline research but serialize physical GPU experiments under one exclusive lease; never trade correctness, quality or operator control for a raw TPS headline.
+**Decision:** adopt 100M delivered coding-task completion output tokens/hour as the one-MI300X primary target, retain 30M/hour as the first strict output-only gate, and record 300M/hour as an extreme research stretch. Optimize the full stack against independently accepted work; reuse INF-094..INF-100 and current Studious PR owners; dispatch broad parallel offline research but serialize physical GPU experiments under one physical-card lease; never trade correctness, quality or operator control for a raw TPS headline.
 
 
 ---
