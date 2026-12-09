@@ -483,9 +483,10 @@ NVIDIA's >$500B target shows the approximate scale of one announced multi-instit
 9. **Financial regulation:** fund management, lending, investment advice, securities placement, custody and payments may require permissions.
 10. **Data protection and cyber risk:** access controls, tenant isolation, data residency, incident response and export controls.
 11. **Double counting / greenwashing / impact claims:** capital, compute, carbon and public benefit need verifiable calculation.
+12. **Circular and opaque financing:** the Bank of England's November 2026 report notes that major hyperscalers/chip designers can simultaneously be investors, customers and suppliers; leases, purchase agreements, backstops, guarantees, SPVs and off-balance-sheet commitments can obscure where exposures sit. Miniature's evidence layer should therefore expose related-party links, recourse, guarantees, counterparty concentration and ultimate exposure to authorised reviewers, not simply maximise headline financing volume.
 12. **Market stability:** чрезмерное кредитное плечо и слабая прозрачность могут создать системный риск.
 
-Bank of England's November 2026 Financial Stability Report notes that private-market data-centre exposure disclosure remains limited and higher AI credit exposures can reinforce vulnerabilities in private markets. The goal is not only to increase funding volume but to improve its underwriting, transparency and resilience.
+Bank of England's November 2026 Financial Stability Report notes that private-market data-centre exposure disclosure remains limited, complex and circular financing arrangements can obscure ultimate exposures, and higher AI credit exposures can reinforce vulnerabilities in private markets. It also describes hyperscalers as simultaneously investors, customers and suppliers in some arrangements, and reports very large debt and off-balance-sheet commitments. The goal is not only to increase funding volume but to improve underwriting, transparency, resilience and visibility into concentration risk.
 
 ---
 
@@ -514,7 +515,7 @@ Bank of England's November 2026 Financial Stability Report notes that private-ma
 4. Morgan Stanley, 17 Nov 2026, “How Credit Markets Are Financing AI Infrastructure”:
    https://www.morganstanley.com/insights/articles/credit-markets-financing-ai-infrastructure
 5. Bank of England, Financial Stability Report, November 2026:
-   https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026
+   https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf
 6. OpenAI Partner Network:
    https://openai.com/business/partners/
 
