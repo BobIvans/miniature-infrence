@@ -178,3 +178,14 @@ This PR is a mission/dispatch specification. It does not itself deploy the hoste
 - **W7-12..W7-15** — EU non-dilutive funding/AI compute and jurisdiction research; video/ad monetisation; Telegram BYOS/storage economics; 1,000-registered-user financial sensitivity.
 
 The Telegram personal archive is a specific future research case, not a blanket permission to use every private channel or to create a shared AI/ML corpus. The “unlimited free storage” statement is not approved as a Miniature guarantee; W7-14 must qualify actual platform limits, rights, restore and cost first.
+
+
+## Laya Context Flightdeck, Creator Studio and Funding Navigator — 2026-12-09
+
+Three implementation-oriented product specifications extend existing canonical mission owners; they do not create duplicate memory, graph, task, consent, media or funding systems:
+
+- [LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md](LAYA_CONTEXT_FLIGHTDECK_AND_TOKEN_BUDGET_EXECUTION_2026-12-09.md) — Russian-first Topic/Aim map, source rail and inspector, click-to-inspect context tray, cheap-first C0–C3 retrieval, provider-specific token counting and usage receipts, content-addressed cache, source coverage, permissioned app connectors, Telegram export/approved personal archive and resumable Russian voice transcription. Reuses W2-03/W2-17/W2-22/W2-24/W2-26/W3-03/W5-02/W5-05/W5-06/W7-21.
+- [CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md](CREATOR_STUDIO_AND_SOCIAL_DISTRIBUTION_EXECUTION_2026-12-09.md) — user-started screen/audio capture, private creator workflow, own-voice low-latency effects, Russian-to-English lyrical adaptation with rhythm/rhyme review, media formats, rights-aware references, Spotify catalogue/API limits, export and later private/public feed stages. Reuses W5-01/W5-02/W5-03/W7-03/W7-17/W7-24.
+- [FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md](FUNDING_NAVIGATOR_OPENAI_AND_PUBLIC_COMPUTE_EXECUTION_2026-12-09.md) — source-verified funding opportunity pipeline, eligibility and application states, cash-vs-credit-vs-compute accounting, OpenAI Technology/Marketplace and VC referral routes, EuroHPC/LIAA and strict US programme eligibility, consortium design and investor-safe claims. PR #95 remains the canonical funding opportunity register. Reuses W6-19/W6-22/W7-08/W7-12/W7-16/W7-18/W7-19/W7-22/W7-23.
+
+**Implementation boundary:** these are specifications and task-to-document links, not deployed features. Telegram, microphone/screen capture, external app access, social publishing, model routing, public compute awards, partner status and funding are not claimed active until their exact connector, permission, test and receipt gates pass. Existing send/sign/deploy/financial-execution defaults remain disabled.
