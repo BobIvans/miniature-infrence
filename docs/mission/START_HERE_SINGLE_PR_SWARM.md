@@ -215,3 +215,11 @@ Three implementation-oriented product specifications extend existing canonical m
 - [2026-12-09_USER_100B_900B_TRUMP_OPENAI_CAPITAL_CONSORTIUM_BRAINSTORM_VERBATIM.md](../archive/2026-12-09_USER_100B_900B_TRUMP_OPENAI_CAPITAL_CONSORTIUM_BRAINSTORM_VERBATIM.md) — founder request preserved as source material, not as verified market facts or third-party commitments.
 
 This PR reuses PR #95 as the canonical funding opportunity register and PR #99 as the capital/funding architecture parent. It introduces no second funding database, memory ledger, function registry or task manifest.
+
+
+## PR #102 — $900B Western AI Capital Flow / OpenAI / U.S.–EU Strategy
+
+- [MINIATURE_900B_WESTERN_AI_CAPITAL_FLOW_AND_OPENAI_PUBLIC_PRIVATE_DEAL_STRATEGY_2026-12-09_RU.md](../strategy/MINIATURE_900B_WESTERN_AI_CAPITAL_FLOW_AND_OPENAI_PUBLIC_PRIVATE_DEAL_STRATEGY_2026-12-09_RU.md) — Russian strategy separating NVIDIA's up-to-$100B intent for OpenAI from Miniature funding; OpenAI's Genesis science resources; $2.4B industry commitments; NVIDIA's separate >$500B financing-platform target; legitimate profit-share mechanisms; U.S. and EU public compute routes; $900B unique-deployed-cash measurement; institutional strategy; and public-interest proposal.
+- [2026-12-09_USER_900B_OPENAI_TRUMP_US_EU_CAPITAL_FLOW_REQUEST.md](../archive/2026-12-09_USER_900B_OPENAI_TRUMP_US_EU_CAPITAL_FLOW_REQUEST.md) — preserves the founder's latest request as historical source material, not third-party funding evidence.
+
+PR #102 is stacked on PR #101 and reuses PR #95, #99, #100 and #101. No new funding register, AUM ledger, function registry or memory store is introduced.
