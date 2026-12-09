@@ -171,3 +171,64 @@ def test_tampered_memory_source_fails_context_assembly_closed(tmp_path, fixed_no
             )
     finally:
         store.close()
+
+
+
+def test_context_pack_selects_relevant_middle_paragraph_not_source_prefix(tmp_path, fixed_now):
+    store = EventStore(tmp_path / "memory.sqlite3")
+    try:
+        archive = MemoryArchive(store)
+        archive.capture_text(
+            source_kind="chat_export",
+            title="Long conversation",
+            text=(
+                "This is a long opening about unrelated personal notes and background. "
+                "It does not describe the feature we need.\n\n"
+                "The key decision is to preserve cached_input_tokens, "
+                "uncached_prefill_tokens and output_tokens from exact backend usage reports.\n\n"
+                "Another unrelated closing paragraph talks about scheduling."
+            ),
+            project_id="miniature",
+        )
+        pack = ContextPackBuilder(None, memory_archive=archive).build(
+            _request(
+                include_memory=True,
+                memory_query="cached input tokens uncached prefill backend usage",
+                memory_project_id="miniature",
+                budget_bytes=8000,
+            ),
+            now=fixed_now(),
+        )
+        blocks = [b for b in pack.blocks if b.block_type == "memory_evidence"]
+        assert len(blocks) == 1
+        body = json.loads(blocks[0].content)
+        assert "cached_input_tokens" in body["excerpt"]
+        assert "unrelated personal notes" not in body["excerpt"]
+        assert len(body["excerpt"].encode("utf-8")) <= 1200
+    finally:
+        store.close()
+
+
+def test_relevant_excerpt_obeys_utf8_bytes_and_verifies_hash(tmp_path):
+    store = EventStore(tmp_path / "memory.sqlite3")
+    try:
+        archive = MemoryArchive(store)
+        receipt = archive.capture_text(
+            source_kind="note",
+            title="Unicode memory",
+            text="Нерелевантный абзац.\n\nНужно сохранить контекст и доказательства. " * 20,
+            project_id="miniature",
+        )
+        hit = archive.search("сохранить контекст доказательства", project_id="miniature")[0]
+        excerpt = archive.relevant_excerpt(hit, "сохранить контекст доказательства", max_bytes=160)
+        assert len(excerpt.encode("utf-8")) <= 160
+        assert "контекст" in excerpt
+
+        store._conn.execute(
+            "UPDATE artifacts SET content=? WHERE artifact_id=?",
+            (b"tampered", receipt.artifact_id),
+        )
+        with pytest.raises(MemoryIntegrityError):
+            archive.relevant_excerpt(hit, "сохранить контекст", max_bytes=160)
+    finally:
+        store.close()
