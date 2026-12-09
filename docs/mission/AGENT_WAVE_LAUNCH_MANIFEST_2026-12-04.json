@@ -1,5 +1,5 @@
 {
-  "schema_version": "command-center-master-mission.v2.0",
+  "schema_version": "command-center-master-mission.v2.1",
   "mission_id": "CC-MASTER-2026-12-04",
   "state": "SPEC_READY_RUNTIME_NOT_DEPLOYED",
   "canonical_repository": "BobIvans/miniature-infrence",
@@ -1108,7 +1108,11 @@
             "Before any training dataset admission, validate contributor rights, third-party confidential data, source-platform terms, sensitive-data category, lawful basis, license compatibility and purpose-specific consent; exclusion/withdrawal must propagate to future datasets and derivative indexes where technically possible.",
             "A consented transfer to OpenAI/ChatGPT or another model provider requires the exact documented API/Apps/contract route, named recipient, purpose, region, data fields and current terms; no implied partnership.",
             "Treat compute contribution, RAM reservation, network egress, storage replicas, advertising preferences and partner data sharing as separately scoped optional purposes; no blanket 'use every device/network resource' permission.",
-            "A revenue-share offer for contributor resources must show actual workload, metered usage, gross receipts, deductions, net payout formula, tax treatment, pause/withdrawal and dispute process; do not promise fixed earnings."
+            "A revenue-share offer for contributor resources must show actual workload, metered usage, gross receipts, deductions, net payout formula, tax treatment, pause/withdrawal and dispute process; do not promise fixed earnings.",
+            "Provide a one-time, user-visible Auto-save this workspace/thread consent profile for Miniature-native conversations. It must state whether exact visible user messages, visible assistant replies, user-selected attachments and source metadata are stored in the user's private Library, for which project/purpose, recipients, retention and withdrawal route.",
+            "Enablement applies only to the named workspace/thread or project scope; it never silently extends to other accounts, tenants, browser tabs, third-party apps or the user's entire device. The user can pause or revoke the scope at any time.",
+            "Keep future third-party AI conversation import separate: require the provider's official export, an approved connector, or explicit user-selected share/selection; never scrape ChatGPT consumer DOM, hidden endpoints, cookies or unloaded history.",
+            "Public Git publication is a separate action from private conversation auto-save. Do not copy all future user messages or assistant replies into public Git by default; publish only sanitised projections unless the user explicitly requests a particular exact source to be made public."
           ],
           "required_artifacts": [
             "participation_consent_schema",
@@ -1358,7 +1362,11 @@
             "Tests cover duplicate imports, interrupted/resumed imports, corrupt archive/hash mismatch, missing attachments, partial exports, unknown provider totals and exact source-message provenance.",
             "The importer must expose per-source export acquisition status, expected versus received archives, message/attachment counts, unsupported export surfaces and resumable cursor state; importing the visible subset of a consumer AI site must never be treated as a complete account history.",
             "Preserve BCP-47 language tags at archive, conversation, message and chunk level, including mixed-language or code-switched content; never overwrite original bytes/text with translations.",
-            "Stream large multilingual archives and derive normalized text in bounded jobs; record the actual model/tokenizer used for token counts rather than treating word counts as token counts."
+            "Stream large multilingual archives and derive normalized text in bounded jobs; record the actual model/tokenizer used for token counts rather than treating word counts as token counts.",
+            "For a Miniature-native workspace with an active explicit AUTO_SAVE_THREAD grant, append each visible user message as an immutable private source occurrence and optionally save visible assistant final replies under a distinct author/type. Record exact text bytes, source/thread/message IDs, author kind, timestamp, language, attachment refs, consent/purpose receipt, content hash and ordered cursor before producing any normalized summary.",
+            "Capture only visible conversation messages the user has authorised. Exclude hidden chain-of-thought, internal system/developer prompts, hidden tool reasoning, secrets, credentials and content from unrelated tenants/accounts; assistant-visible tool results require their own explicit source policy before retention.",
+            "Support pause, revoke, retention expiry, export and deletion/derivative lineage for an auto-saved thread. Revocation prevents future capture and initiates the applicable downstream lifecycle workflow; do not silently delete or overwrite prior immutable source occurrences.",
+            "The same auto-save contract must not infer access to consumer ChatGPT/other AI sessions. External histories are imported only through official exports, approved integrations or user-selected content and record unsupported/missing source coverage."
           ],
           "required_artifacts": [
             "history_import_receipt_schema",
@@ -2694,7 +2702,10 @@
             "Feed the relation and novelty projection into W2-12 priority ranking and W7-05 historical-intent coverage; do not add a second backlog or replace DeliveryGuard.",
             "For each authorised source occurrence, extract candidate questions, commitments, requested features, hypotheses and goals; track states OPEN_UNANSWERED, UNEXPLORED, PLANNED, IN_PROGRESS, BLOCKED, DELIVERED_VERIFIED, SUPERSEDED and NEEDS_REVIEW with exact provenance.",
             "Compare assistant proposals/commitments with user requests and repository/test/runtime evidence; never label a suggestion as a user aim or a planned/spec-only item as delivered.",
-            "Generate a ranked RevisitQueue of high-value unresolved aims with reason, age, dependencies, novelty delta, source coverage, owner and suggested next action; require user or existing policy approval before automatic execution."
+            "Generate a ranked RevisitQueue of high-value unresolved aims with reason, age, dependencies, novelty delta, source coverage, owner and suggested next action; require user or existing policy approval before automatic execution.",
+            "After an authorised private source occurrence is appended, create a separate immutable normalized IntentFrame/novelty projection; preserve original wording/hash and original language. Run duplicate, relation, unanswered-question and Aim extraction incrementally by source cursor.",
+            "For each auto-saved workspace, expose a source-coverage and capture-status view with enabled scope, earliest/latest saved cursor, included user/assistant message counts, attachment coverage, omissions, errors, pause/revocation state and last verified hash.",
+            "Allow a user to browse/bookmark a closed or saved ad, link, idea or task as a source reference in the private Library; the bookmark records the chosen URL/source and hash/metadata only when content access is permitted, and never treats the link alone as a full-content archive."
           ],
           "required_artifacts": [
             "intent_identity_schema",
@@ -6734,7 +6745,11 @@
             "Never call a goal delivered because a chat said it was done; require exact repository commit/function/test/runtime/evaluation evidence according to the Aim type.",
             "Show the user what was imported, what could not be opened, which conversations were not included and what the memory system knows only from a summary.",
             "Support a low-friction UI that can open a source/aim bookmark from the project memory and return to the exact source/task context when authorised.",
-            "Test session A/B handoff, concurrent reviewer claims, stale versions, context truncation, duplicate import, revoked access, missing source and cross-tenant isolation."
+            "Test session A/B handoff, concurrent reviewer claims, stale versions, context truncation, duplicate import, revoked access, missing source and cross-tenant isolation.",
+            "Offer a user-controlled 'Auto-save this workspace' setting that enables append-only capture of future visible messages for the selected Miniature-native thread/project after one explicit scope/purpose/retention grant; allow pause/revoke and clear status/coverage indicators.",
+            "Keep user messages and visible assistant final responses as distinct author/source records with original bytes/hash and temporal order; internal hidden reasoning, prompts, tool scratchpads and unrelated tenant content are never captured.",
+            "Make external AI chat access opt-in per official export/approved connector/user-selected share and keep its terms/rights separate from Miniature-native thread auto-save.",
+            "When a user closes/dismisses a creative/ad/task view, offer a one-tap private bookmark/save-reference action for that item and return it later through the same memory shell; do not auto-save ads or unrelated page activity without a user action."
           ],
           "required_artifacts": [
             "cross_chat_memory_shell_product_contract",
