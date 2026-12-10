@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "project": "amd-inference-factory",
   "lifecycle": "ACTIVE",
-  "effective_date": "2026-11-29",
+  "effective_date": "2026-12-10",
   "objective": "Build a universal, bounded and durable agent shell, then use it to qualify the best safe single-MI300X inference factory within AMD's $100 credit. Optimize for independently verified useful work, accepted coding outcomes and quality-adjusted committed output per dollar.",
   "active_scope": {
     "hardware": [
@@ -20,7 +20,17 @@
     "platform_smoke": "Explicitly named smaller or compatible control model may be used; results must not be attributed to 1017.",
     "output_target_tokens_per_hour": 500000000,
     "output_target_status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
-    "definition_of_done_requires_500m": false
+    "definition_of_done_requires_500m": false,
+    "owner_directed_focus": "TASK_003: Inkling 2 Mini on one MI300X; proposed next model-specific lane after Task 001 prerequisites.",
+    "inkling_model_candidate": {
+      "model_id": "thinkingmachines/Inkling-2-Mini",
+      "serving_candidate": "seekr-org/Inkling-2-Mini-FP8-ROCm",
+      "status": "EXPERIMENTAL_CUSTOM_ROCM_FORK; UPSTREAM_VLLM_ROCM_UNSUPPORTED",
+      "hardware": "1 physical AMD MI300X (gfx942)",
+      "code_output_target_tokens_per_hour": 300000000,
+      "required_code_output_tokens_per_second": 83333.333333,
+      "definition_of_done": false
+    }
   },
   "metric_contract": "docs/benchmarking/BENCHMARK_CONTRACT.md",
   "agent_protocol": "docs/architecture/AGENT_WORKSPACE_PROTOCOL.md",
@@ -772,6 +782,239 @@
         "Pause/cancel/halt behavior is tested during in-flight model/tool calls and after process restart.",
         "No operator endpoint can bypass cloud-spend approval, evaluator gates, merge authority or financial-action boundaries."
       ]
+    },
+    {
+      "id": "INF-083",
+      "title": "Inkling 2 Mini / Seekr ROCm single-MI300X qualification",
+      "owner_role": "inference-runtime",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066",
+        "INF-064"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Pinned compatibility matrix for upstream vLLM ROCm, exact Seekr serving branch, Inkling checkpoint/conversion, MI300X gfx942 and AITER operators.",
+        "Byte-accurate model/runtime/KV/graph memory profile and model/tokenizer/checkpoint/container hashes.",
+        "Reproducible one-card serving launcher and startup, correctness, cancellation, tool-call and long-context smoke receipts."
+      ],
+      "acceptance": [
+        "Exact tested source commits and artifacts are immutable in the receipt.",
+        "Upstream ROCm support and the custom Seekr fork are reported as separate profiles.",
+        "Seekr published baseline is independently reproduced or deviations are documented.",
+        "Unsupported operations, including LoRA on the current ROCm model path, fail closed rather than silently substituting."
+      ]
+    },
+    {
+      "id": "INF-084",
+      "title": "Inkling workload corpus, decode saturation and single-card concurrency sweep",
+      "owner_role": "benchmark-capacity",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-083",
+        "INF-074",
+        "INF-061"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Pinned synthetic and real coding-agent workload manifests with prompt/output distributions and replay schedules.",
+        "Exclusive single-MI300X benchmark lease and concurrency/batch sweep with output, code-output, latency, HBM/KV and utilization receipts.",
+        "Sustained benchmark and baseline comparison artifact with per-run raw data."
+      ],
+      "acceptance": [
+        "Sweep starts from published 1/8 concurrency recipe and increases only when HBM/KV and engine capability gates pass.",
+        "Input, cache, prefill, committed output, code output, reasoning output and speculative counters remain separate.",
+        "At least three measured repetitions and a sustained soak support headline results."
+      ]
+    },
+    {
+      "id": "INF-085",
+      "title": "Inkling MoE/AITER profiler-led expert, GEMM, graph and kernel optimization",
+      "owner_role": "kernel-performance",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-083",
+        "INF-084",
+        "INF-075"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Per-operator/per-expert profile: expert coverage, token distribution, GEMM shapes, padding, dispatch overhead and weight/HBM traffic.",
+        "One-variable AITER, attention, graph, layout, precision and supported-kernel ablations.",
+        "Reference-kernel correctness and end-to-end performance receipts."
+      ],
+      "acceptance": [
+        "Every optimized kernel ties to a measured hotspot and pinned source/license.",
+        "Generic AITER support is not proof of the exact Inkling operator path.",
+        "Only independently repeated quality-preserving improvements are promoted."
+      ]
+    },
+    {
+      "id": "INF-086",
+      "title": "Inkling DSpark speculative decoding acceptance and batch-aware tuning",
+      "owner_role": "inference-runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-083",
+        "INF-084",
+        "INF-061"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Draft/accepted/rejected token telemetry and acceptance-length histogram.",
+        "Supported speculative-token-count and sampling-configuration sweeps at multiple concurrency levels.",
+        "Output TPS, TPOT, verification-overhead and quality comparison against speculation-off baseline."
+      ],
+      "acceptance": [
+        "Unaccepted drafts never count as committed output.",
+        "Preferred configuration is chosen by committed goodput and correctness, not draft acceptance alone."
+      ]
+    },
+    {
+      "id": "INF-087",
+      "title": "Inkling adaptive-loop research controller and repeated-action watchdog",
+      "owner_role": "agent-runtime",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-083",
+        "INF-084",
+        "INF-061"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Separate variable-loop checkpoint qualification and fixed 1/2/3/4+ loop ablations.",
+        "Bounded per-request loop policy with calibrated uncertainty/task signals and decision telemetry.",
+        "Watchdog for repeated outputs, tool calls, unchanged diffs and recurring test failures."
+      ],
+      "acceptance": [
+        "Research checkpoint is not relabelled as production checkpoint.",
+        "Loop reduction/adaptive routing passes matched coding/tool/quality tests.",
+        "Watchdog stops or pivots within explicit step/time/tool budgets."
+      ]
+    },
+    {
+      "id": "INF-088",
+      "title": "Repo-aware Strategy Intelligence Agent for closed-loop optimization campaigns",
+      "owner_role": "strategy-intelligence",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-064",
+        "INF-071",
+        "INF-075",
+        "INF-077"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Source/date/provenance-aware research intake and structured optimization hypothesis schema.",
+        "Code/PR/RepoIntel crosswalk, duplicate detection, compatibility checks and bottleneck-weighted ranking.",
+        "Validated work-package DAG generation, isolated agent dispatch, experiment receipt learning and compact operator summaries."
+      ],
+      "acceptance": [
+        "Agent checks merged code, open PRs and docs separately before proposing implementation.",
+        "No GPU experiment dispatch without exclusive lease and owner-approved resource envelope.",
+        "Promoted recommendations link to measured evidence; negative results remain searchable."
+      ]
+    },
+    {
+      "id": "INF-089",
+      "title": "GoldenTrajectoryBuffer and permissioned verified-experience dataset",
+      "owner_role": "learning-systems",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-064",
+        "INF-072",
+        "INF-081"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Source-linked episodes containing context capsule, visible outputs, tool results, diffs, tests, evaluator labels and resource receipts.",
+        "Permission, retention, redaction, provenance, train/validation/holdout and deletion contracts.",
+        "Failure and success sampling with deduplication and mutation-aware memory links."
+      ],
+      "acceptance": [
+        "Hidden provider chain-of-thought and unauthorized provider output are excluded.",
+        "Every example traces to source artifacts and independently evaluated outcome.",
+        "Secrets, credentials and unrelated private data are excluded from training corpora."
+      ]
+    },
+    {
+      "id": "INF-090",
+      "title": "Offline self-distillation, adapter/LoRA and test-time adaptation lifecycle",
+      "owner_role": "learning-systems",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-089",
+        "INF-061",
+        "INF-087"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Versioned student/adapter dataset builder, training recipe, candidate registry and resource scheduler.",
+        "Offline self-distillation and failure-correction experiments with held-out coding/tool/long-horizon evaluation.",
+        "Reversible adapter selection and rollback; TTT/TTA and specialist adapters as isolated experiments."
+      ],
+      "acceptance": [
+        "Current ROCm LoRA incompatibility is a blocker until an exact supported route is demonstrated.",
+        "No live base-weight mutation during serving.",
+        "Candidate adapter is promoted only after independent scorecard comparison against stable base."
+      ]
+    },
+    {
+      "id": "INF-091",
+      "title": "Theta weight-space learning feasibility for compact adapters and student models",
+      "owner_role": "research-ml",
+      "priority": "P3",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-089"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Reproducible Theta environment/model/data/license inventory.",
+        "Small adapter or compact-model encode/decode/refinement experiment with reconstruction and downstream task scores.",
+        "Explicit scale gap and compatibility report before any Inkling-sized experiment is proposed."
+      ],
+      "acceptance": [
+        "No claim that Theta can optimize Inkling's 26.4B looped MoE weights.",
+        "Decoded candidates pass independent evaluation and retain a reversible base checkpoint.",
+        "Compare total compute/time, not optimizer-step count alone."
+      ]
+    },
+    {
+      "id": "INF-092",
+      "title": "Model, adapter, loop-policy and runtime candidate promotion/canary/rollback gate",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-061",
+        "INF-084",
+        "INF-085",
+        "INF-086",
+        "INF-087",
+        "INF-090"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Immutable model/runtime/adapter/loop-policy scorecards and benchmark receipts.",
+        "Quality-floor, latency, reliability, safety, resource-cost and compatibility gates.",
+        "Canary selection, promotion decision and verified rollback to last-known-good profile."
+      ],
+      "acceptance": [
+        "Implementation worker cannot approve its own candidate.",
+        "Candidate increasing raw TPS but failing code quality/tool correctness is rejected.",
+        "Rollback restores exact prior model/runtime/configuration and passes smoke tests."
+      ]
     }
   ],
   "target_profile": {
@@ -827,7 +1070,16 @@
       "status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
       "definition_of_done": false,
       "note": "Retained from the prior strategy; it is a separate total committed-output metric, not interchangeable with code-output tokens/hour."
+    },
+    "inkling_300m_code_output_candidate": {
+      "target_tokens_per_hour": 300000000,
+      "required_sustained_tokens_per_second": 83333.333333,
+      "status": "UNQUALIFIED_RESEARCH_TARGET",
+      "hardware": "1 physical AMD MI300X (gfx942)",
+      "model_reference": "Thinking Machines Inkling 2 Mini via Seekr custom ROCm FP8 candidate",
+      "definition_of_done": false,
+      "baseline_evidence": "Seekr-published: 1,190.9 decode tokens/s at concurrency 8 and 122.2 end-to-end output tokens/s for technical documents at 32,768 prompt / 384 generated tokens; not independently reproduced."
     }
   },
-  "validation_note": "INF-058..INF-078 are the active one-MI300X control-plane and inference/evaluation work packages. INF-074..INF-076 make workload replay, bottleneck attribution and coding goodput explicit prerequisites for broad performance promotion. INF-077..INF-078 are conditional universalization work; they must extend existing registries and the canonical RepoIntel owner rather than create duplicates."
+  "validation_note": "INF-058..INF-092 cover the one-MI300X agent/control plane, benchmark, Inkling candidate, Strategy Intelligence and permissioned model-learning roadmap. INF-083..INF-092 are proposed; no runtime implementation, GPU launch or 300M/hour qualification is implied."
 }
