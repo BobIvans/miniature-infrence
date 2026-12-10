@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "project": "amd-inference-factory",
   "lifecycle": "ACTIVE",
-  "effective_date": "2026-12-10",
+  "effective_date": "2026-12-11",
   "objective": "Build a universal, bounded and durable agent shell, then use it to qualify the best safe single-MI300X inference factory within AMD's $100 credit. Optimize for independently verified useful work, accepted coding outcomes and quality-adjusted committed output per dollar.",
   "active_scope": {
     "hardware": [
@@ -21,7 +21,7 @@
     "output_target_tokens_per_hour": 500000000,
     "output_target_status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
     "definition_of_done_requires_500m": false,
-    "owner_directed_focus": "TASK_003: Inkling 2 Mini on one MI300X; proposed next model-specific lane after Task 001 prerequisites.",
+    "owner_directed_focus": "TASK_003: qualify Inkling 2 Mini on one MI300X and extend to a proposed Nanbeige4.3-3B worker + Inkling senior-review portfolio only after separate model and co-resident qualification; Task 001 prerequisites remain first.",
     "inkling_model_candidate": {
       "model_id": "thinkingmachines/Inkling-2-Mini",
       "serving_candidate": "seekr-org/Inkling-2-Mini-FP8-ROCm",
@@ -30,7 +30,22 @@
       "code_output_target_tokens_per_hour": 300000000,
       "required_code_output_tokens_per_second": 83333.333333,
       "definition_of_done": false
-    }
+    },
+    "model_portfolio_candidates": [
+      {
+        "model_id": "Nanbeige/Nanbeige4.3-3B",
+        "role": "HIGH_VOLUME_WORKER_CANDIDATE",
+        "status": "ROCM_MI300X_UNQUALIFIED",
+        "engine_candidate": "SGLang ROCm candidate; exact gfx942 compatibility must be proven"
+      },
+      {
+        "model_id": "thinkingmachines/Inkling-2-Mini",
+        "serving_candidate": "seekr-org/Inkling-2-Mini-FP8-ROCm",
+        "role": "SENIOR_REVIEW_AND_VISION_CANDIDATE",
+        "status": "EXPERIMENTAL_CUSTOM_ROCM_VLLM_FORK; NOT_YET_REPRODUCED"
+      }
+    ],
+    "model_portfolio_policy": "SPX/NPS1 single physical-card baseline; dual-engine co-residency requires measured aggregate HBM/KV reservations and global inference admission. Do not hard-code a 110 GB / 70 GB split or independent per-process memory fractions."
   },
   "metric_contract": "docs/benchmarking/BENCHMARK_CONTRACT.md",
   "agent_protocol": "docs/architecture/AGENT_WORKSPACE_PROTOCOL.md",
@@ -1085,6 +1100,163 @@
         "Cold-start and resume evaluations preserve completed work, constraints, source provenance and open blockers without repeating accepted steps.",
         "Memory retrieval is progressively expanded and source-grounded; raw evidence remains recoverable after compaction."
       ]
+    },
+    {
+      "id": "INF-095",
+      "title": "Dual-model portfolio contract and dynamic model router",
+      "owner_role": "inference-systems-architect",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-062",
+        "INF-083",
+        "INF-088",
+        "INF-092",
+        "INF-093"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Versioned model-role and routing policy for Nanbeige worker tasks, Inkling senior review and deterministic-tool-first execution.",
+        "Unified inference admission across both engines with per-model priority, request budgets, cancellation, fairness and escalation.",
+        "Model identity, compatibility and health contracts; logical worker sessions remain separate from active GPU decode streams.",
+        "Operator-visible routing reasons, escalation receipts, rejection reasons and rollback to the deterministic policy."
+      ],
+      "acceptance": [
+        "No duplicate scheduler, task ledger, EventStore or model registry is introduced.",
+        "Inkling is not invoked for every worker draft; only bounded high-value escalations are admitted.",
+        "Independent evaluation, not the proposing worker or Inkling reviewer, decides patch acceptance.",
+        "Unqualified model/runtime combinations fail closed and remain visibly labelled CANDIDATE or BLOCKED."
+      ]
+    },
+    {
+      "id": "INF-096",
+      "title": "Nanbeige4.3-3B ROCm MI300X model and cache qualification",
+      "owner_role": "inference-performance",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-075",
+        "INF-083",
+        "INF-093"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Pinned Nanbeige model/config/tokenizer/checkpoint hashes and exact SGLang/vLLM ROCm compatibility matrix for gfx942.",
+        "BF16 single-model baseline, loop/cache correctness checks, tool-call parser tests, cancellation and context-length sweeps.",
+        "Measured weight residency, per-sequence KV allocation, runtime buffers, graph/workspace and peak HBM receipts.",
+        "Optional FP8/quantized KV or weight candidate only when the exact backend supports it and independent quality tests pass."
+      ],
+      "acceptance": [
+        "Generic model-card quickstarts are not treated as proof of ROCm/MI300X support.",
+        "The exact looped model architecture and two-pass cache identity are validated by tests and engine telemetry.",
+        "No max-running-requests or KV limit is inferred solely from theoretical payload math.",
+        "All single-model benchmarks are pinned, repeatable and visibly distinguished from co-resident results."
+      ]
+    },
+    {
+      "id": "INF-097",
+      "title": "Co-resident HBM/KV reservation and dual-engine qualification",
+      "owner_role": "inference-performance",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-062",
+        "INF-075",
+        "INF-083",
+        "INF-093",
+        "INF-096"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Physical-card memory ledger covering both models' weights, KV pools, graphs, workspaces, activations, convolution state, draft state, vision memory, allocator headroom and guard reserve.",
+        "Serialized engine startup and admission reservation preventing one engine from consuming the other's committed memory budget.",
+        "SPX/NPS1 co-resident baseline and separate owner-approved DPX/NPS2 comparison plan.",
+        "Idle, simultaneous, burst, escalation, cancellation, restart, OOM and long-context stress receipts."
+      ],
+      "acceptance": [
+        "No independent guessed SGLang/vLLM memory fractions are treated as a shared reservation protocol.",
+        "Both engines fit measured peak memory plus guard headroom before co-resident operation is enabled.",
+        "One physical MI300X lease and one global inference admission boundary govern both servers.",
+        "Static KV-pool changes require supported engine resizing or controlled drain/restart and requalification."
+      ]
+    },
+    {
+      "id": "INF-098",
+      "title": "Dual-model workload, routing and quality-adjusted goodput evaluation",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-092",
+        "INF-095",
+        "INF-096",
+        "INF-097"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Sealed repository-task comparisons for Nanbeige-only, Inkling-only and Nanbeige-to-Inkling review cascade.",
+        "Accepted code tokens, accepted patches/tasks per hour, test correctness, tool-call reliability, latency, retries and HBM cost scorecards.",
+        "Routing thresholds and escalation policy calibrated against task complexity, deterministic failures and independent verifier signals."
+      ],
+      "acceptance": [
+        "The cascade is promoted only when it improves accepted coding goodput without reducing quality or reliability.",
+        "Inkling review is advisory and cannot self-approve the worker's patch.",
+        "Results distinguish raw output, committed code output, accepted code output, prefill and rejected speculative drafts.",
+        "The evaluator uses protected holdouts and reports confidence intervals and failures."
+      ]
+    },
+    {
+      "id": "INF-099",
+      "title": "Dynamic ContextPack and model-aware KV admission",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-062",
+        "INF-081",
+        "INF-094",
+        "INF-095",
+        "INF-097"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Task-conditioned initial context policies for short tool work, ordinary coding, patch review and complex debugging, with evidence-driven expansion.",
+        "Checkpoint/compaction triggers based on context pressure, task milestones, handoff and active GPU queue; preserve provenance and artifact references.",
+        "Per-model context-length admission using measured KV allocator telemetry, shared-prefix accounting and runtime memory guard.",
+        "Evaluation of context cost, retrieval latency, task continuity, repeated work and downstream correctness."
+      ],
+      "acceptance": [
+        "Logical memory history is durable and progressively retrievable; no unbounded prompt or live KV claim is made.",
+        "Raw artifacts remain addressable after compaction and summaries cannot become the sole source of truth.",
+        "Context limits and active sequences are bounded by measured runtime allocation and global resource budgets.",
+        "No duplicate memory store, task ledger, RepoIntel graph or scheduler is introduced."
+      ]
+    },
+    {
+      "id": "INF-100",
+      "title": "Low-compute consent-aware PC and voice observation pipeline",
+      "owner_role": "agent-systems",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071",
+        "INF-081",
+        "INF-094"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Event-first PC observation via approved UI Automation/accessibility metadata, active-window and browser context, process/terminal/Git/test events and resource telemetry.",
+        "VAD-gated segmented mono Opus audio capture with encryption, consent indicators, retention and deletion controls.",
+        "Deferred multilingual CPU/NPU ASR with measured real-time factor and word error rate for English, Russian and Latvian; no continuous transcription on the MI300X hot path.",
+        "UI-change/event-triggered screenshot capture with privacy redaction and selective Inkling Vision routing; text/DOM/accessibility remains the default.",
+        "Zstandard event/text compaction and artifact deduplication with reproducible compression-ratio and CPU-cost measurements."
+      ],
+      "acceptance": [
+        "Near-zero compute claims apply only to event capture/compression, not accurate continuous speech transcription.",
+        "No keylogging, unrestricted clipboard capture or covert recording is implemented.",
+        "Audio/screen capture is visible, permissioned, encrypted and subject to retention/deletion policy.",
+        "Screenshots are captured only when visual evidence adds value; raw media remains in the artifact store."
+      ]
     }
   ],
   "target_profile": {
@@ -1151,5 +1323,5 @@
       "baseline_evidence": "Seekr-published: 1,190.9 decode tokens/s at concurrency 8 and 122.2 end-to-end output tokens/s for technical documents at 32,768 prompt / 384 generated tokens; not independently reproduced."
     }
   },
-  "validation_note": "INF-058..INF-094 cover the one-MI300X control plane, system topology, Inkling qualification/optimization and durable agent memory handoff. INF-083..INF-094 are proposed and do not imply runtime deployment, GPU launch or target qualification."
+  "validation_note": "INF-058..INF-100 cover the single-MI300X control plane, host/system qualification, Inkling and Nanbeige model qualification, proposed dual-model admission and co-resident HBM/KV reservation, dynamic context continuity and consent-aware PC/voice observation. INF-083..INF-100 are proposed and do not imply runtime deployment, model download, GPU launch, remote spend, target qualification or merge."
 }
