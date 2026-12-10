@@ -208,13 +208,16 @@
       "deliverables": [
         "Root-goal to worker/model/tool/GPU budget envelopes enforced at service boundaries.",
         "Capability/quality/cost-aware bounded worker placement, fairness, retry budgets and backpressure.",
-        "Separate inference admission API for one MI300X with priority, deadline, token budget, cancellation and queue state."
+        "Separate inference admission API for one MI300X with priority, deadline, token budget, cancellation and queue state.",
+        "Separate resource budgets and pressure signals for GPU HBM/KV, host DRAM, pinned memory, CPU threads, PCIe transfers, disk/artifacts and agent working-context budgets."
       ],
       "acceptance": [
         "Children cannot exceed parent token, dollar, tool, runtime or GPU limits.",
         "Thousands of logical waiting sessions are distinct from active GPU decode streams.",
         "GPU concurrency is bounded by the inference scheduler.",
-        "Evaluator, CI, provider and GPU saturation cause backpressure."
+        "Evaluator, CI, provider and GPU saturation cause backpressure.",
+        "Dormant/logically queued agents do not retain full model prompts or reserve active GPU KV; their durable state is checkpointed externally.",
+        "Host memory or persistent memory is never represented as free HBM or free model context."
       ]
     },
     {
@@ -597,13 +600,18 @@
         "A profiler-backed stage and operator breakdown for queueing, tokenization, CPU scheduling, prefill, decode, MoE expert kernels, attention/indexing, KV/cache, Engram/host offload and artifact/tool overhead.",
         "Byte-accurate HBM, host-memory, PCIe/NUMA and KV traffic accounting, plus active-parameter/dtype-aware compute estimates and a profile-specific roofline.",
         "Capture GPU clocks, utilization, temperature, power/energy and throttling indicators where the provider exposes them.",
-        "A versioned experiment registry with baseline, single-variable ablations, environment pins, feature flags, quality results, statistical intervals and rollback."
+        "A versioned experiment registry with baseline, single-variable ablations, environment pins, feature flags, quality results, statistical intervals and rollback.",
+        "Host-to-GPU system qualification: CPU/RAM/NUMA/PCIe, pinned memory, transfer bandwidth/latency, storage and request-network path.",
+        "Causal request-to-token waterfall using ROCm Systems Profiler, ROCm Compute Profiler/rocprofiler, AMD-SMI and runtime metrics; attribute time/bytes across tokenizer, frontend, queues, CPU scheduling, launch, prefill, each Inkling loop pass, MoE, attention, caches, sampling and response streaming.",
+        "Inkling-specific per-pass KV-cache and convolution-state telemetry, including cache blocks, allocation, preemption, memory pressure and message/controller kernel timing."
       ],
       "acceptance": [
         "Every promoted optimization is tied to a measured bottleneck and an end-to-end matched result.",
         "No theoretical peak, structured-sparsity rate, kernel microbenchmark or predicted speedup is presented as achieved serving throughput.",
         "No expected speedups are multiplied; combined changes are remeasured as a new configuration.",
-        "Unavailable profiler counters or provider telemetry are explicitly marked unavailable, never fabricated."
+        "Unavailable profiler counters or provider telemetry are explicitly marked unavailable, never fabricated.",
+        "Top bottlenecks are assigned to compute, HBM/cache, PCIe/NUMA/host transfer, CPU/frontend, scheduler, kernel-launch or workload regime using measured traces.",
+        "Profiler collection overhead and multi-pass counter collection are isolated from headline serving runs."
       ]
     },
     {
@@ -748,13 +756,19 @@
         "Create long-horizon multi-session task scenarios with handoffs, context pressure, compaction, memory retrieval, contradictions and source updates.",
         "Measure fact coverage, provenance retention, retrieval precision, contradiction handling, stale-memory invalidation and task outcome after compaction.",
         "Validate skill/memory promotion and forgetting against sealed holdouts; preserve exact source hashes and immutable artifact references.",
-        "Specify retention, redaction and deletion semantics for prompts, artifacts and derived memories."
+        "Specify retention, redaction and deletion semantics for prompts, artifacts and derived memories.",
+        "Agent task continuity tests across context compaction, clean-process worker replacement, lease transfer and resume from immutable AgentCheckpoint references.",
+        "Separate episodic, relational/semantic and procedural memory with source-linked raw evidence and progressive task-conditioned context reconstruction.",
+        "Memory-tier cost/latency accounting distinguishing model KV/HBM from task checkpoints, working sets and cold artifact storage."
       ],
       "acceptance": [
         "Every durable factual claim remains traceable to evidence and its source/revision; unknown or stale claims are explicitly marked.",
         "Compaction cannot remove, rewrite or become the authority for security, approval, budget or halt policy.",
         "Memory/skill promotion requires independent evaluation and does not leak sealed holdouts into worker context.",
-        "The benchmark reports task-quality and cost effects, not summary similarity alone."
+        "The benchmark reports task-quality and cost effects, not summary similarity alone.",
+        "A replacement agent completes tasks without receiving the full transcript and without repeating accepted work.",
+        "Memory facts retain source/hash/time provenance and corrections invalidate or version stale records.",
+        "Quality, retrieval precision, context tokens, retrieval latency and downstream task success are all measured."
       ]
     },
     {
@@ -1015,6 +1029,62 @@
         "Candidate increasing raw TPS but failing code quality/tool correctness is rejected.",
         "Rollback restores exact prior model/runtime/configuration and passes smoke tests."
       ]
+    },
+    {
+      "id": "INF-093",
+      "title": "MI300X host, firmware, NUMA, PCIe and HBM topology qualification",
+      "owner_role": "system-performance",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-066"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Immutable host/GPU fingerprint covering CPU topology, RAM, BIOS/firmware, kernel, ROCm, GPU UUID/gfx942, PCIe, IOMMU, NUMA, compute/HBM partition mode, power and thermal state.",
+        "Measured CPU-to-GPU unidirectional/bidirectional transfer bandwidth and latency, NUMA distance, pinned/pageable memory behavior, CPU/RAM bandwidth and storage/model-load path.",
+        "Controlled system-setting A/B receipts for applicable CPU affinity, NUMA balancing, helper-thread affinity, clocks/power and supported GPU partition modes.",
+        "Single-card baseline topology profile linked to the exact runtime/model benchmark receipt."
+      ],
+      "acceptance": [
+        "No system setting is changed globally without recording the baseline and a reversible controlled experiment.",
+        "SPX/NPS1 is retained as the whole-device Inkling baseline unless a model-compatible alternative passes.",
+        "CPX/NPS4 is not proposed as a full-Inkling profile when per-slice HBM cannot hold the model and runtime state.",
+        "Host RAM and PCIe offload are never counted as HBM; their transfer cost is measured end-to-end.",
+        "Hardware/firmware/provider capabilities are discovered at runtime rather than inferred from the MI300X product name."
+      ]
+    },
+    {
+      "id": "INF-094",
+      "title": "Durable agent checkpoint, context handoff, memory retrieval and resume",
+      "owner_role": "agent-systems",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-059",
+        "INF-060",
+        "INF-061",
+        "INF-064",
+        "INF-071",
+        "INF-081"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Versioned AgentCheckpoint schema binding task phase, goal/dependencies, repo/base SHA, ChangeIntent, worktree/diff, decisions, blockers, next action, budgets, event cursor and immutable artifact hashes.",
+        "Transactional checkpoint and lease/fencing handoff protocol allowing a different worker to resume after context pressure, worker crash, host restart or owner transfer.",
+        "Task-conditioned ContextPack reconstruction using existing MemoryArchive, EventStore, RepoIntel and evidence artifacts; no duplicate memory store, task ledger or code graph.",
+        "Progressive memory tiers separating active prompt/KV, working set, durable task checkpoint, episodic/relational/procedural knowledge and immutable raw evidence.",
+        "Long-horizon task-resume and memory-continuity benchmark with retrieval cost, provenance, recall, quality and duplicate-work metrics."
+      ],
+      "acceptance": [
+        "A replacement worker can resume a task from a clean process using the checkpoint and artifact references without reading the full transcript.",
+        "Lease fencing prevents the prior worker from committing after release/expiry and prevents two workers from concurrently mutating the same task/worktree.",
+        "Checkpoint snapshots and event cursors are transactionally linked or recoverable with idempotent replay.",
+        "Only authorized visible outputs, tool results, decisions and evidence are retained; hidden provider chain-of-thought is excluded.",
+        "Task memory is distinct from model KV cache; exact KV restore is not claimed without engine-supported cache checkpoint identity.",
+        "Cold-start and resume evaluations preserve completed work, constraints, source provenance and open blockers without repeating accepted steps.",
+        "Memory retrieval is progressively expanded and source-grounded; raw evidence remains recoverable after compaction."
+      ]
     }
   ],
   "target_profile": {
@@ -1081,5 +1151,5 @@
       "baseline_evidence": "Seekr-published: 1,190.9 decode tokens/s at concurrency 8 and 122.2 end-to-end output tokens/s for technical documents at 32,768 prompt / 384 generated tokens; not independently reproduced."
     }
   },
-  "validation_note": "INF-058..INF-092 cover the one-MI300X agent/control plane, benchmark, Inkling candidate, Strategy Intelligence and permissioned model-learning roadmap. INF-083..INF-092 are proposed; no runtime implementation, GPU launch or 300M/hour qualification is implied."
+  "validation_note": "INF-058..INF-094 cover the one-MI300X control plane, system topology, Inkling qualification/optimization and durable agent memory handoff. INF-083..INF-094 are proposed and do not imply runtime deployment, GPU launch or target qualification."
 }
