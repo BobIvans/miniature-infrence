@@ -158,3 +158,11 @@ Technology-driven productivity can help future fiscal capacity but is not guaran
 - Revenue and cash flow.
 - Defaults and recoveries.
 - Incremental productivity and federal revenue versus counterfactual.
+
+
+## 2026-12-10 baseline-source clarification
+
+The 30% comparator is approximately the earlier IDC forecast of 2025–2030 CAGR for **AI infrastructure spending**, not a verified growth rate for the entire technology market or technology funding pool. IDC later revised its AI infrastructure forecast to about 33% CAGR for 2025–2030. Do not compare 3,000% against 30% without using the same metric and denominator.
+
+- IDC earlier 30% forecast: https://www.idc.com/resource-center/blog/ai-infrastructure-spending-holds-near-90-billion-in-q1-2026-as-arm-overtakes-x86-in-accelerated-servers-2026-forecast-raised-to-497-billion/
+- IDC updated ~33% forecast: https://www.idc.com/resource-center/blog/ai-infrastructure-spending-jumps-to-121-billion-in-q2-2026/
