@@ -303,3 +303,6 @@ Related canonical documents:
 - ../strategy/MINIATURE_GLOBAL_DEMOCRATIC_AI_COMPUTE_AND_TRILLION_CAPITAL_CONSORTIUM_BLUEPRINT_2027.md — 2026-12-10 addendum confines 3,000%/30,000% to small-base access-network moonshot metrics, not total technology-market growth or investment returns.
 
 **Canonical ownership and controls:** PR #95 remains the single Funding Opportunity Registry. Existing project IDs, function registry, memory, task/event ledger, identity/permission controls and audit system remain authoritative. No parallel investor CRM, capital ledger or scheduler is created. All named institutions and people are prospective stakeholders only; no outreach, commitment, partnership, grant application, fund/SPV, loan, guarantee or capital transaction is claimed.
+
+
+**Current access snapshot added 2026-12-10:** the PR #119 master plan includes a dated execution register distinguishing currently usable EuroHPC AI Factory Fast Lane/Large Scale routes and LIAA Innovation Vouchers from the closed OSC Equipment Finance and NSFF calls; it also records the 15 Jan 2027 DOE Genesis deadline with U.S.-domestic applicant limits, and separates OpenAI founder support, VC-partner credits and Partner Network eligibility. Re-check the official source and current balance/deadline in canonical PR #95 before each submission.
