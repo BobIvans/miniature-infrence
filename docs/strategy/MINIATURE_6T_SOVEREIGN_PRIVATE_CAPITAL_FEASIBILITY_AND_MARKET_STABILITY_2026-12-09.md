@@ -227,3 +227,15 @@ Primary sources checked 9 December 2026:
 - U.S. Treasury, Q4 refunding statement, 4 Nov 2026: https://home.treasury.gov/news/press-releases/sb0678
 
 This memo is a conceptual risk screen, not an estimate of Treasury market capacity, an official Treasury proposal, an investment recommendation or legal/fiscal advice. No investor, private-wealth fund, lender, government office or elected official has endorsed this structure.
+
+
+---
+
+## 2026-12-10 clarification — sovereign borrowing is not generally secured by private AUM
+
+The $6T / 24-month case remains a stress test, not a recommended base-case issuance plan. The public/private capital proposal is now specified in **US_SOVEREIGN_PRIVATE_TECHNOLOGY_CAPITAL_UNLOCK_MASTER_PLAN_2027_2032_RU.md** (Miniature PR #119).
+
+Do not describe Treasury securities as being borrowed "against" private equity or private-wealth fund assets. Federal debt is a federal obligation. Private assets can support a defined private fund facility, project loan, guarantee or collateralised transaction only when the owner has authority, the assets are identified, valued, legally pledged and available under enforceable documents. Private AUM/NAV is not sovereign collateral.
+
+The intended multiplier is programme-level credit enhancement: a capped, appropriated public credit subsidy or guarantee supports eligible loans or funds, which independently combine it with private capital. The programme's public contingent liabilities, private funded capital, commitments, drawdowns and actual project deployment must be separately recorded. This does not make borrowing free and does not guarantee that AI productivity will offset sovereign debt.
+

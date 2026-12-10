@@ -285,3 +285,24 @@ Parent: Miniature PR #114. Web3 asset tokenization does not create underlying ca
 - `docs/strategy/AI_CAPITAL_FLOW_SCENARIO_MODEL_AND_ATTRIBUTION_2027_2028.md` — separate 24-month scenarios for new AI project capital, Miniature financing/revenue/founder secondary, OpenAI paid usage and compute credits; attribution dictionary and stress tests.
 
 Parent: Miniature PR #116. All amounts are conditional planning scenarios, not commitments, forecasts or available government budgets. GENIUS Act regulates payment stablecoins; it is not an AI funding appropriation or a blanket tokenized-securities exemption. No token, fund, issuer, custody, lending or securities activity is activated by these documents.
+
+
+## PR #119 — Sovereign–Private Technology Capital Unlock, $4T capacity and 3,000% metric correction — 2026-12-10
+
+Read:
+- ../strategy/US_SOVEREIGN_PRIVATE_TECHNOLOGY_CAPITAL_UNLOCK_MASTER_PLAN_2027_2032_RU.md — federated US/EU public/private technology capital network; OSC as one window rather than the whole system; 12 financing rails; public credit subsidies, fund-level finance, SBIC, private LP/co-investment, private credit, project finance, leasing, offtake, capital markets, digital settlement; fiscal-sustainability guardrails; $4T multi-year capacity/flow ambition.
+- ../strategy/TRILLION_SCALE_CAPITAL_UNLOCK_SCENARIOS_AND_3000_PERCENT_METRIC_RU.md — $1.154T US PE and $4.63T global dry-powder references; reallocation sensitivities; 30% vs 3,000% arithmetic; OSC credit-subsidy examples; staged $1B–$4T scenario ladder; explicit non-additivity and no-cash-claim rules.
+- ../presentations/US_ALLIED_AI_PRODUCTIVITY_CREDIT_AND_PRIVATE_CAPITAL_COMPACT_2027_EN.md — non-partisan U.S.–allied public-policy concept for a bounded, federated credit-enhancement and project-origination pilot; it is not a request for unlimited Treasury debt or a claim that AI will automatically repay federal debt.
+- ../presentations/BLACKROCK_AND_INSTITUTIONAL_AI_CAPITAL_PARTNER_BRIEF_2027_EN.md — investor-facing project-readiness and capital participation proposition for asset managers, private equity, private credit, pension, insurance and infrastructure investors; no claim of support or commitment by BlackRock or Larry Fink.
+- ../architecture/WEALTH_UNLOCK_CAPITAL_COORDINATION_FUNCTIONS_AND_SEQUENCE_2027.md — 42 proposed function contracts, in phases from programme discovery and eligibility through project diligence, mandate matching, capital-stack modelling, closing/drawdown receipts, anti-double-counting, risk, fiscal and productivity reporting.
+- ../archive/2026-12-10_USER_3000_PERCENT_MULTIORG_WEALTH_UNLOCK_REQUEST.md — founder source request preserved as historical context, not market evidence.
+
+Related canonical documents:
+- ../strategy/MINIATURE_4T_TECH_CAPITAL_FORMATION_ARCHITECTURE_2026-12-09.md — 2026-12-10 addendum clarifies that $4T is a multi-year network capacity/financing-flow objective, not ready cash.
+- ../strategy/MINIATURE_6T_SOVEREIGN_PRIVATE_CAPITAL_FEASIBILITY_AND_MARKET_STABILITY_2026-12-09.md — 2026-12-10 addendum clarifies that private AUM/NAV is not sovereign collateral; public credit enhancement is distinct from Treasury borrowing.
+- ../strategy/MINIATURE_GLOBAL_DEMOCRATIC_AI_COMPUTE_AND_TRILLION_CAPITAL_CONSORTIUM_BLUEPRINT_2027.md — 2026-12-10 addendum confines 3,000%/30,000% to small-base access-network moonshot metrics, not total technology-market growth or investment returns.
+
+**Canonical ownership and controls:** PR #95 remains the single Funding Opportunity Registry. Existing project IDs, function registry, memory, task/event ledger, identity/permission controls and audit system remain authoritative. No parallel investor CRM, capital ledger or scheduler is created. All named institutions and people are prospective stakeholders only; no outreach, commitment, partnership, grant application, fund/SPV, loan, guarantee or capital transaction is claimed.
+
+
+**Current access snapshot added 2026-12-10:** the PR #119 master plan includes a dated execution register distinguishing currently usable EuroHPC AI Factory Fast Lane/Large Scale routes and LIAA Innovation Vouchers from the closed OSC Equipment Finance and NSFF calls; it also records the 15 Jan 2027 DOE Genesis deadline with U.S.-domestic applicant limits, and separates OpenAI founder support, VC-partner credits and Partner Network eligibility. Re-check the official source and current balance/deadline in canonical PR #95 before each submission.
