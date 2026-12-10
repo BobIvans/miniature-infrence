@@ -530,3 +530,44 @@ Therefore the programme must name the exact denominator: AI infrastructure spend
 IDC sources:
 - Earlier forecast (~30% CAGR): https://www.idc.com/resource-center/blog/ai-infrastructure-spending-holds-near-90-billion-in-q1-2026-as-arm-overtakes-x86-in-accelerated-servers-2026-forecast-raised-to-497-billion/
 - Later updated forecast (~33% CAGR): https://www.idc.com/resource-center/blog/ai-infrastructure-spending-jumps-to-121-billion-in-q2-2026/
+
+
+---
+
+## 2026-12-10 execution register — routes that can be pursued now
+
+This is a dated status snapshot, not a second funding database. PR #95 remains the canonical opportunity register; every item must be rechecked there before application.
+
+| Route | Current status on 10 Dec 2026 | Practical use for Miniature |
+|---|---|---|
+| EuroHPC AI Factories Fast Lane | Current access route for SMEs/startups; up to 50,000 GPU-hours for 1–3 months, with assessment target within four working days | Prepare one narrow benchmarked workload and submit a technical compute request |
+| EuroHPC AI Factories Large Scale | Access route for more than 50,000 GPU-hours for up to 12 months; continuous call with scheduled cutoffs and technical/peer review | Use only with a mature workload, storage/data plan, scaling evidence and compute justification |
+| LIAA Innovation Vouchers | Applications accepted while programme funds remain; implementation end no later than 29 Feb 2028; total programme envelope €7,215,930 | Qualifying Latvian company may request up to €10k introductory support (up to 100%), €25k classic voucher (up to 85%), €5k design voucher (up to 85%) or €25k qualified-employee support (up to 45%), subject to detailed rules |
+| DOE Genesis Mission Platform R&D Partnerships | Up to $20M total; anticipated awards up to $2M; deadline 15 Jan 2027, 5 p.m. EST; lead institution plus collaborator; consortium membership required before award | U.S. domestic organisations are described as eligible applicants. A Latvian company should not assume it can lead; only consider a collaborator role if the solicitation and lead institution confirm eligibility in writing |
+| OSC Equipment Finance NOFA | The prior Application Part 1 window closed 3 Feb 2025; OSC says it is developing additional instruments | Not a currently open general application route; monitor future Federal Register/OSC notices |
+| OSC National Security Fund Finance | Published 2026 call deadline was 1 Nov 2026 | Closed for new submissions under that call; future windows require a new notice |
+| OpenAI startup support | Founder route exists; additional benefits/credits may depend on backing by a participating VC partner | Use OpenAI products/API and build proof; ask an eligible VC partner about portfolio benefits. Do not budget universal credits |
+| OpenAI VC Partnerships | Application is for venture capital firms backing AI startups, not a startup founder applying as a portfolio company | Potential future route only if Miniature operates a genuine VC firm; otherwise approach an existing partner VC |
+| OpenAI Partner Network | Build/co-sell/deliver programme with a partner application and selection | Apply only with product integration, customer proof and delivery capability; no grant or equity is implied |
+| EXIM ExportAI / ExportSI | Export-finance channel for eligible U.S. exporters and qualifying U.S. technology exports | Possible future U.S. export-project financing route; not a general grant for a Latvian startup |
+
+Immediate execution order:
+1. Prepare one EuroHPC Fast Lane workload package and one Large Scale candidate only if the workload justifies it.
+2. Confirm Latvian legal-entity eligibility and select the correct LIAA voucher type before booking any expenditure.
+3. For DOE Genesis, identify an eligible U.S. domestic lead and a university/lab collaborator; ask in writing whether the proposed Latvian participant may be a collaborator and what cost/share/IP/export terms apply before investing in an application.
+4. Track future OSC openings; do not treat the closed 2024 Equipment Finance NOFA or expired 2026 NSFF deadline as accessible cash.
+5. Build OpenAI proof through API integration and customer results; credits, VC referrals, Partner Network status and equity are distinct outcomes.
+
+Official sources:
+- EuroHPC Fast Lane: https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/fast-lane-access-ai-factories_en
+- EuroHPC Large Scale: https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/large-scale-access-ai-factories_en
+- LIAA Innovation Vouchers (5 Oct 2026): https://www.liaa.gov.lv/en/article/funding-innovation-vouchers-has-been-increased-and-support-options-have-been-expanded
+- DOE Genesis Mission R&D Partnerships (2 Dec 2026): https://www.energy.gov/science/articles/energy-department-announces-20-million-funding-advance-genesis-mission-platform
+- TechWerx opportunity page: https://www.techwerx.org/opportunities
+- OSC Credit Program status: https://www.cto.mil/osc/credit-program/
+- OSC Fund Finance status: https://www.cto.mil/osc/fund-finance/
+- OpenAI for Startups: https://openai.com/startups
+- OpenAI VC Partnership application: https://openai.com/form/vc-partnerships-application/
+- OpenAI Partner Network: https://openai.com/business/partners/
+- EXIM ExportAI Initiative: https://exim.gov/about/special-initiatives/export-ai-initiative
+
