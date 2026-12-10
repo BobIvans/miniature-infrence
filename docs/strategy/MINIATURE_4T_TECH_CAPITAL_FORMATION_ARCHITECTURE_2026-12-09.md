@@ -368,3 +368,18 @@ Miniature should build a **technology capital-orchestration platform** and becom
 The $4T figure is a market-scale ambition anchored to the scale of global AI spending, not a year-one fundraising forecast. A realistic one-year plan is to prove a single financeable technology project, become a useful diligence/workflow layer, win actual customer revenue and establish lawful capital partnerships. Only after that can a network credibly expand its annual capital routed into technology.
 
 The objective is to increase genuine technology funding, reduce information and transaction friction, and lower the cost of capital without relying on unhedged currency speculation, excessive leverage, opaque related-party deals or inflated performance claims.
+
+
+---
+
+## 2026-12-10 clarification — $4T is a long-range network target, not ready cash
+
+The $4T headline must identify one of three different measures:
+1. capital capacity mapped across independent mandates and facilities;
+2. cumulative unique financing facilitated through actual closings over multiple years;
+3. new cash actually drawn and deployed in eligible technology projects.
+
+These measures are not interchangeable. Dry powder, AUM, LP commitments, undrawn facilities, guarantees, public principal ceilings, customer spending and market capex cannot be added as if each were new cash. The global private-market dry-powder estimate includes US capital and must not be added to the US PE subset.
+
+The associated 3,000% annual-growth ambition cannot be applied to the entire technology market as a sustainable forecast. It may remain a small-base stretch KPI for an explicitly defined Miniature metric. See the 2027–2032 sovereign/private capital master plan and scenario model in Miniature PR #119.
+
