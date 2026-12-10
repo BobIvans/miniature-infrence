@@ -298,3 +298,30 @@ This adds two explicit requirements:
 - externalize durable agent task state through checkpoint → verify → handoff/release → context recompile → resume, so workers can be replaced without losing evidence or repeating accepted work.
 
 Reuse Task 001's task ledger and leases, MemoryArchive, Observation Distiller, RepoIntel and evidence store. Do not build duplicate memory/scheduler/graph systems. Model KV cache and durable agent memory remain separate. Agent count must not control GPU decode concurrency.
+
+
+## 11. Dual-model portfolio extension — Nanbeige workers + Inkling senior reviewer
+
+The new [MI300X Dual-Model Dynamic Inference Portfolio](MI300X_DUAL_MODEL_DYNAMIC_INFERENCE_PORTFOLIO.md) extends Task 003 with a second model candidate and a model-aware serving policy.
+
+**Portfolio decision (proposed, unqualified):**
+- Nanbeige4.3-3B is the high-volume worker candidate for short-turn extraction, tool use, test-failure triage and bounded patch alternatives.
+- Inkling 2 Mini remains the senior architecture/review and selective vision candidate. Route only the best small shortlist and high-complexity cases to it; its review is advisory and independent evaluation remains authoritative.
+- Deterministic repository retrieval, parsers, static analysis, tests and evaluators should handle work that does not require model inference.
+- Logical worker sessions are not active GPU decode streams. Begin isolated concurrency sweeps at 1/2/4/8 and scale only when accepted coding goodput, p95 latency, error rate and memory headroom support it.
+
+**Critical compatibility boundary:**
+- Nanbeige's generic model-card SGLang recipe is not proof of ROCm/gfx942 compatibility. INF-096 must qualify exact SGLang/vLLM builds, model-loop cache correctness, tool parser and BF16 baseline on MI300X before any serving claim.
+- Inkling's first MI300X candidate remains the exact pinned Seekr ROCm vLLM fork and converted checkpoint. The current published SGLang support matrix does not qualify Inkling on MI300X; do not silently substitute upstream SGLang or upstream vLLM.
+- The 110 GB / 70 GB split and independent 0.57 / 0.36 server fractions are not approved co-host settings. INF-097 must measure actual weights, KV pools, graph/workspace, runtime peak and guard headroom, then serialize startup under one physical-GPU memory ledger.
+- Start SPX/NPS1 as the whole-device baseline. DPX/NPS2 is a separate owner-approved experiment; CPX/NPS4 is not an initial full-Inkling profile.
+
+**KV and context policy:**
+- Treat published KV arithmetic as an architectural payload estimate, not the serving allocator's measured reservation. Nanbeige's two loop passes require pass-specific cache accounting; Inkling has 40 local-window and 8 global attention layer-visits at its configured three-pass depth, plus separate convolution-state/runtime costs.
+- The detailed per-context tables and Nmax formula live in the dual-model portfolio document. Runtime allocation, not spreadsheet estimates, is the source of truth for max active sequences.
+- Use dynamically compiled 4K–8K working ContextPacks for ordinary coding, 8K–16K for patch review and 16K–32K for complex debugging. Expand to 64K+ only when relevant evidence requires it.
+- "Unlimited memory" means durable external task history plus progressive retrieval, not unlimited prompt or live KV. Start compaction at 70–75% of the configured working window and at task/handoff/milestone boundaries. Keep raw source evidence addressable and preserve provenance; do not persist hidden model chain-of-thought.
+
+**New proposed work packages:** INF-095 dual-model router; INF-096 Nanbeige ROCm qualification; INF-097 co-resident HBM/KV reservation and two-engine qualification; INF-098 routing/quality evaluation; INF-099 dynamic ContextPack and model-aware KV admission; INF-100 low-compute PC/voice observation. All remain proposed and must pass owner approval, compatibility and independent evaluation gates.
+
+No co-resident server, model download, GPU execution, hardware change, provider spend, deployment or merge is implied by this extension.
