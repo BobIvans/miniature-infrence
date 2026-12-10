@@ -517,3 +517,16 @@ Stop or redesign a programme if:
 12. U.S. Treasury, Debt Limit, https://www.treas.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/debt-limit
 13. EXIM, Export AI Initiative, https://exim.gov/about/special-initiatives/export-ai-initiative
 
+
+
+---
+
+## 2026-12-10 measurement note — the 30% comparator is not all technology capital
+
+The frequently cited 30% annual growth figure should be qualified. IDC's earlier AI infrastructure forecast described approximately 30% CAGR from 2025 to 2030 for **AI infrastructure spending**, not the entire technology market and not the amount of cash or private capital available to invest. A later IDC update raised the forecast to approximately 33% CAGR from 2025 to 2030, with 2026 AI infrastructure spending projected at $521B and 2030 at $1.33T.
+
+Therefore the programme must name the exact denominator: AI infrastructure spending, private technology financing, new capital commitments, gross project-finance volume, or Miniature-facilitated capital. These are different indicators. The 3,000% scenario is not comparable to IDC's market-spending CAGR unless it measures the same market, geography, time period and accounting basis.
+
+IDC sources:
+- Earlier forecast (~30% CAGR): https://www.idc.com/resource-center/blog/ai-infrastructure-spending-holds-near-90-billion-in-q1-2026-as-arm-overtakes-x86-in-accelerated-servers-2026-forecast-raised-to-497-billion/
+- Later updated forecast (~33% CAGR): https://www.idc.com/resource-center/blog/ai-infrastructure-spending-jumps-to-121-billion-in-q2-2026/
