@@ -27,7 +27,8 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware execution, evidence and security.
 - [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-082 for replay, profiling, accepted coding work, capability governance, security, memory fidelity and operator control.
 - [Inkling 2 Mini / 300M-hour campaign](docs/roadmap/TASK_003_INKLING_MI300X_300M_GOODPUT.md) — INF-083..INF-100 for exact model qualification, batch saturation, MoE kernels, DSpark, adaptive loops, Strategy Intelligence and permissioned model learning.
-- [MI300X system capacity and agent memory continuity](docs/architecture/MI300X_SYSTEM_CAPACITY_AND_AGENT_MEMORY_CONTINUITY.md) — full hardware data-path qualification, per-pass Inkling memory, and checkpoint/handoff/resume architecture.\n- [MI300X dual-model dynamic inference portfolio](docs/roadmap/MI300X_DUAL_MODEL_DYNAMIC_INFERENCE_PORTFOLIO.md) — Nanbeige worker + Inkling senior-review routing, KV payload estimates, co-resident memory qualification, dynamic contexts, and voice/PC capture.
+- [MI300X system capacity and agent memory continuity](docs/architecture/MI300X_SYSTEM_CAPACITY_AND_AGENT_MEMORY_CONTINUITY.md) — full hardware data-path qualification, per-pass Inkling memory, and checkpoint/handoff/resume architecture.
+- [MI300X dual-model dynamic inference portfolio](docs/roadmap/MI300X_DUAL_MODEL_DYNAMIC_INFERENCE_PORTFOLIO.md) — Nanbeige worker + Inkling senior-review routing, KV payload estimates, co-resident memory qualification, dynamic contexts, and voice/PC capture.
 
 
 ## Hardware and model reality
