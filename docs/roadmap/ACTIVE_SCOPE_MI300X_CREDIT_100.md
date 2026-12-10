@@ -81,3 +81,12 @@ No campaign advances unless:
 - no unresolved blocker is hidden by a model/provider substitution.
 
 Cloud and GPU operations require prospective owner authorization.
+
+
+## Owner-directed model-focus update — 2026-12-10
+
+The next focused model-specific optimization lane is **Task 003: Inkling 2 Mini on one MI300X**, after Task 001 control-plane prerequisites and under the same one-card credit/approval limits. The research target is 300M committed code-output tokens/hour; it is UNQUALIFIED and is not a forecast or Definition of Done.
+
+This is separate from Task 002's DeepSeek-V4.1-Flash-1017 feasibility lane. Do not substitute Inkling results for DeepSeek results or claim the Seekr custom ROCm branch is upstream vLLM support. Current public vLLM documentation lists the Inkling 2 Mini looped model as unsupported on ROCm; Seekr's custom converted checkpoint is the candidate path to reproduce and qualify. See docs/roadmap/TASK_003_INKLING_MI300X_300M_GOODPUT.md.
+
+Optimization order: baseline reproduction → concurrency saturation and telemetry → profiler-led AITER/MoE/kernel tuning → DSpark evaluation → variable-loop/watchdog experiments → evidence-backed Strategy Intelligence → permissioned adapter/self-distillation and Theta research. No GPU launch, model download, cloud spend or merge is authorized by this roadmap.
