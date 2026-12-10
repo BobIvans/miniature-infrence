@@ -318,11 +318,11 @@ Recommended capture pipeline:
 2. small VAD gate (for example Silero VAD) to segment speech and avoid storing long silence;
 3. encode speech segments as mono Opus, start at 16–20 kbit/s wideband speech quality; this is approximately 7.2–9 MB/hour of continuous speech before container overhead, multiplied by the measured speech duty cycle;
 4. store encrypted, timestamped chunks and event metadata; batch and deduplicate text events;
-5. transcribe asynchronously with a quantized multilingual CPU/NPU ASR model during idle CPU windows; benchmark language error rate and real-time factor for English, Russian and Latvian;
-6. if CPU budget is near zero, defer transcription and retain the compact encrypted Opus segments until an approved batch window or explicit retrieval;
+5. transcribe asynchronously with a quantized multilingual CPU ASR candidate such as whisper.cpp. Its published multilingual GGML artifacts include tiny-q5_1 (~31 MiB), base-q5_1 (~57 MiB), small-q5_1 (~181 MiB) and large-v3-turbo-q5_0 (~547 MiB); these are model file sizes, not full runtime RAM. Use multilingual weights (not .en-only), select auto/en/ru/lv as appropriate, and benchmark word-error rate plus real-time factor on real English/Russian/Latvian samples from the target PC. Start with tiny-q5_1 or base-q5_1 for the lowest CPU load; use small-q5_1 or large-v3-turbo-q5_0 only if measured accuracy justifies the extra work;
+6. keep transcription as a deferred background job with a CPU quota and backpressure. If CPU budget is near zero, defer it and retain compact encrypted Opus segments until an approved batch window or explicit retrieval;
 7. compress text/event JSONL with Zstandard at a low online level (for example level 1–3); use a trained dictionary only after measuring repeated project vocabulary. Reserve high compression levels for offline archival, not always-on capture.
 
-For screen capture, prefer semantic UI events; use event-triggered keyframes (WebP/AVIF) only when visual evidence adds information. Store source hashes and retention/deletion metadata. Recording must be visible, consented where other people may be captured, locally controlled and protected from secrets or unrelated private content.
+For screen capture, prefer Windows UI Automation events and filtered accessibility/control trees; Microsoft's UIA exposes desktop controls as a tree and supports event subscriptions, which is much cheaper and more searchable than periodic full screenshots. Use event-triggered keyframes (WebP/AVIF) only when visual evidence adds information. Store source hashes and retention/deletion metadata. Recording must be visible, consented where other people may be captured, locally controlled and protected from secrets or unrelated private content.
 
 ## 8. Benchmarks and acceptance gates
 
@@ -372,7 +372,7 @@ These packages extend the existing INF-058..094 DAG; they do not create a second
 - SGLang Inkling support and hardware matrix: https://www.sglang.io/blog/inkling-2-small-day0-support
 - SGLang memory-fraction tuning: https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hyperparameter_tuning.mdx
 - AMD MI300X partitioning: https://rocmdocs.amd.com/projects/amdsmi/en/latest/conceptual/partition.html
-- Opus recommended voice bitrates: https://www.rfc-editor.org/rfc/rfc7587
+- Opus recommended voice bitrates: https://www.rfc-editor.org/rfc/rfc7587\n- whisper.cpp multilingual quantized model inventory: https://huggingface.co/ggerganov/whisper.cpp\n- Windows UI Automation overview and event model: https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview
 
 ## 11. Handoff
 
