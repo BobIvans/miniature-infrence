@@ -730,3 +730,15 @@ Expand only if:
 - results are independently reproducible.
 
 The trillion-scale ambition is worth pursuing as a long-horizon ecosystem goal precisely because it is decomposed into repeatable, testable capital and compute transactions. The first win is not a trillion-dollar announcement. It is a verified project, a real customer, a real compute allocation, a real capital close and a result that can be repeated.
+
+
+---
+
+## 2026-12-10 clarification — 3,000% is not the growth rate of the total technology market
+
+The 3,000% / 30,000% figures in Section 3 remain a **moonshot for small-base Miniature access-network metrics**, such as useful compute delivered, eligible users served, verified tasks per subsidy dollar or third-party capacity actually consumed. They are not a forecast or proposed sustainable annual growth rate for the total US/global technology-capital market, total investment or investor returns.
+
+A +3,000% increase means the measured result reaches 31x its starting level; it is 100 times the incremental growth of a +30% increase. Any use of the figure must specify the exact metric, baseline, period and evidence state.
+
+For the wider multi-organisation public/private financing architecture, use **US_SOVEREIGN_PRIVATE_TECHNOLOGY_CAPITAL_UNLOCK_MASTER_PLAN_2027_2032_RU.md** and **TRILLION_SCALE_CAPITAL_UNLOCK_SCENARIOS_AND_3000_PERCENT_METRIC_RU.md**. The $4T ambition is a multi-year financing-capacity/flow moonshot, not $4T of immediately liquid cash or a one-year market forecast. See Miniature PR #119.
+
