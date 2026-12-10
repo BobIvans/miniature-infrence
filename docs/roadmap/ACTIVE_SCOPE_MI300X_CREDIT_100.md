@@ -90,3 +90,8 @@ The next focused model-specific optimization lane is **Task 003: Inkling 2 Mini 
 This is separate from Task 002's DeepSeek-V4.1-Flash-1017 feasibility lane. Do not substitute Inkling results for DeepSeek results or claim the Seekr custom ROCm branch is upstream vLLM support. Current public vLLM documentation lists the Inkling 2 Mini looped model as unsupported on ROCm; Seekr's custom converted checkpoint is the candidate path to reproduce and qualify. See docs/roadmap/TASK_003_INKLING_MI300X_300M_GOODPUT.md.
 
 Optimization order: baseline reproduction → concurrency saturation and telemetry → profiler-led AITER/MoE/kernel tuning → DSpark evaluation → variable-loop/watchdog experiments → evidence-backed Strategy Intelligence → permissioned adapter/self-distillation and Theta research. No GPU launch, model download, cloud spend or merge is authorized by this roadmap.
+
+
+## Full-stack platform and agent-memory continuity — 2026-12-10
+
+Task 003 requires host/firmware/CPU/NUMA/PCIe/HBM topology qualification before Inkling throughput optimization and a durable agent checkpoint → handoff → release → resume path before increasing long-running logical worker count. Reuse Task 001's task ledger/leases, the existing MemoryArchive and Studious RepoIntel; do not create a second memory store, code graph or scheduler. Model KV cache remains separate from durable agent task memory. See INF-093..INF-094 and docs/architecture/MI300X_SYSTEM_CAPACITY_AND_AGENT_MEMORY_CONTINUITY.md.
