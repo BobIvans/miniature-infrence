@@ -287,3 +287,14 @@ Maintain:
 The first coding-agent response must be a short Russian status summary: repository SHA/PR state, model/runtime support verdict, reproduced/not reproduced evidence, top three telemetry-backed bottlenecks, next bounded packages/dependencies, and whether GPU execution occurred with owner approval.
 
 Do not return a huge unranked optimization catalogue. The Strategy Agent reads the evidence and assigns the next experiment; the operator sees compact status and can expand the traces/artifacts.
+
+
+## 10. Additional required engineering direction
+
+Before implementing model-specific kernels, execute the platform and agent-continuity work in [MI300X System Capacity and Agent Memory Continuity](../architecture/MI300X_SYSTEM_CAPACITY_AND_AGENT_MEMORY_CONTINUITY.md).
+
+This adds two explicit requirements:
+- qualify the complete host/CPU/NUMA/PCIe/firmware/HBM/runtime path and profile the request-to-token waterfall, including Inkling's per-pass KV and convolution-state caches;
+- externalize durable agent task state through checkpoint → verify → handoff/release → context recompile → resume, so workers can be replaced without losing evidence or repeating accepted work.
+
+Reuse Task 001's task ledger and leases, MemoryArchive, Observation Distiller, RepoIntel and evidence store. Do not build duplicate memory/scheduler/graph systems. Model KV cache and durable agent memory remain separate. Agent count must not control GPU decode concurrency.
