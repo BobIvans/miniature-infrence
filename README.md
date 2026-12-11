@@ -29,6 +29,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [Inkling 2 Mini / 300M-hour campaign](docs/roadmap/TASK_003_INKLING_MI300X_300M_GOODPUT.md) — INF-083..INF-100 for exact model qualification, batch saturation, MoE kernels, DSpark, adaptive loops, Strategy Intelligence and permissioned model learning.
 - [MI300X system capacity and agent memory continuity](docs/architecture/MI300X_SYSTEM_CAPACITY_AND_AGENT_MEMORY_CONTINUITY.md) — full hardware data-path qualification, per-pass Inkling memory, and checkpoint/handoff/resume architecture.
 - [MI300X dual-model dynamic inference portfolio](docs/roadmap/MI300X_DUAL_MODEL_DYNAMIC_INFERENCE_PORTFOLIO.md) — Nanbeige worker + Inkling senior-review routing, KV payload estimates, co-resident memory qualification, dynamic contexts, and voice/PC capture.
+- [Local Google memory fabric, retrieval and decision engine](docs/architecture/LOCAL_GOOGLE_MEMORY_FABRIC_RETRIEVAL_AND_DECISION_ENGINE_2026-12-11.md) — resumable ingestion, typed provenance, hybrid multilingual search, graph ranking, RU/EN translation, and bounded decision planning.
 
 
 ## Hardware and model reality
