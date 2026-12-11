@@ -347,3 +347,23 @@ New design requirements:
 New proposed work packages INF-101..INF-107 cover durable ingestion/transfer, Local Google retrieval, temporal GraphRank, CPU multilingual embeddings, code-safe RU/EN translation, bounded typed planning and the end-to-end retrieval benchmark. They remain proposed and must be reconciled with PR #94's mission manifest and PR #120's observation DAG before implementation.
 
 No service is deployed, no throughput or retrieval latency is claimed, and no model download/GPU launch/provider spend/deployment/merge is authorized by this specification.
+
+
+## 13. Pre-launch capacity and evolutionary coding strategy
+
+The new [MI300X Pre-Launch Capacity and Evolutionary Swarm Playbook](MI300X_PRELAUNCH_CAPACITY_AND_EVOLUTIONARY_SWARM_PLAYBOOK_2026-12-11.md) and [Small-Model Agent Brief](MI300X_SMALL_MODEL_AGENT_BRIEF_2026-12-11.md) are the implementation-facing entrypoints for small English coding models.
+
+The operating decision is **independent divergence first, evidence exchange second, selective expert review last**:
+- Start with three Nanbeige candidate roles: correctness/minimal, performance/resource and alternative/robustness.
+- Run deterministic tests/static checks/benchmarks before cross-pollination.
+- Keep a diverse 3–5 candidate Hall of Fame and revise only the top two using compact diffs and exact failure/benchmark receipts.
+- Preserve a fresh independent branch where budget permits; stop after 2–3 rounds or on stagnation.
+- Red-Team outputs are untrusted test proposals until checked against the task contract/reference behavior. Candidate code/tests require a real unprivileged sandbox; /dev/shm is not a sandbox.
+- Inkling reviews only high-risk/cross-file/disputed tasks and the top one or two candidates. It cannot self-approve.
+- Compare independent sampling, private self-revision, top-2 cross-pollination, Red-Team and selective-Inkling arms at the same total model-call/token/resource budget.
+- Start active decode concurrency at 1/2/4/8 sweeps per model. Three logical candidate workers do not imply three or twenty active GPU sequences.
+- Optimize accepted coding goodput and accepted tasks/hour, not raw TPS or consensus alone.
+
+This extends W2-11/W2-15/W2-20/W2-25 and W4-08/W4-10 of PR #94. The matching canonical task is W2-27. The matching Task 003 work package is INF-108; INF-098 now includes the matched topology evaluation. No new scheduler, EventStore, evaluator, RepoIntel graph or memory archive is created.
+
+No measured throughput uplift, sandbox qualification, multi-model fit or runtime deployment is implied by these documents.
