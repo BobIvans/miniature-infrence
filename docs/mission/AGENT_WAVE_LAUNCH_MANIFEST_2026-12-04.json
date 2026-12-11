@@ -2786,6 +2786,85 @@
             "No autonomous privileged action, deployment, merge or GPU launch"
           ],
           "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
+        },
+        {
+          "id": "W2-28",
+          "owner": "M1-004",
+          "scope": "Build a persistent Windows Local Operator Companion (tray, always-on-top panel and global hotkey) that makes the existing W2-08 PC Agent transparent and easy to govern from anywhere on the desktop. Integrate exact-hash ActionPlan approvals, canonical event supervision, W2-13 node-local RAM reservations and W2-14 lazy admission; do not create a second PC agent, event store, scheduler or resource ledger.",
+          "paths": [
+            "src/inference_factory/local_operator",
+            "tests/local_operator",
+            "docs/mission/LOCAL_OPERATOR_EVENT_SUPERVISOR_AND_RAM_AWARE_EXECUTION_2026-12-11.md"
+          ],
+          "dependencies": [
+            "W1-01",
+            "W1-09",
+            "W1-10",
+            "W1-11",
+            "W1-13",
+            "W1-14",
+            "W2-07",
+            "W2-08",
+            "W2-12",
+            "W2-13",
+            "W2-14"
+          ],
+          "acceptance": [
+            "Provide a persistent Windows tray/overlay/global-hotkey surface over the existing paired Local PC Agent; selecting or viewing an app does not silently capture its content or user input.",
+            "Show one transparent approval card with exact ActionPlan, device, mission/task/run, target, capabilities, executable/argv or script hash, cwd, changed paths, network destinations, timeout, output cap, resource budget, risk, expiry and evidence.",
+            "A primary Approve this plan action authorizes only the immutable displayed ActionPlan hash and its explicitly bounded steps; changed inputs or scope require a new grant.",
+            "Support DENY, ALLOW_ONCE, ALLOW_FOR_TASK and a time/action/path/capability-limited WORKSPACE_SESSION grant through the existing LocalPcCapabilityGrant/DecisionReceipt path; no unlimited global approve-all permission.",
+            "Expose programmable actions only through the existing versioned Function/Skill Registry with input/output schemas, required capabilities, idempotency, cancellation, limits and evidence outputs; no model-generated executable handlers.",
+            "Keep workspace execution, filesystem read/write, browser, UI Automation, keyboard/pointer, screen, microphone and camera permissions separate; preserve non-admin execution, shell=False and workspace confinement.",
+            "Wire the panel to canonical EventStore/Agent Floor events and W2-14 admission projections; distinguish observed, inferred, proposed, approved, executing, verified, failed and unknown.",
+            "P0 STOP/revoke and capability-denied actions synchronously block new dispatch; local STOP works without network/ChatGPT and process-tree termination is independently confirmed before STOPPED.",
+            "Use W2-13 durable node-local HOST_RAM reservations and live OS telemetry; preserve a configurable adaptive Windows/user-foreground reserve rather than consuming all physical RAM or using pagefile thrashing as capacity.",
+            "Use measured per-workload peak memory estimates and telemetry freshness; unknown memory demand is admitted conservatively. Resource reservation, task claim, lease/fencing token and event commit are atomic/idempotent.",
+            "Use W2-14 lazy admission with separate logical tasks, worker processes, model requests, decode streams, evaluator slots and browser sessions; 1,000 logical records must not create 1,000 processes or model streams.",
+            "Recompute admission on relevant resource/task/lease/process events, apply fairness/backpressure and keep evaluator/recovery capacity reserved; no LLM polling for routine admission.",
+            "Under high memory pressure, stop new admission, checkpoint/pause eligible low-priority workers and preserve the foreground user session; never terminate unrelated user apps.",
+            "Run independent clean-workspace evaluation with reserved capacity and issue EvaluationReceipt; worker cannot author or approve its own verdict.",
+            "Qualify on the actual 16-GB-class Windows development device using sequential and 1/2/4/8-worker trials; report P50/P95/P99 RAM, OS headroom, pressure, foreground responsiveness, queue latency and accepted tasks/hour before raising concurrency.",
+            "Stress 1,000 logical task records with bounded process count, memory use, fairness and restart replay; report measured limits and do not claim 1,000 simultaneous OS workers.",
+            "ChatGPT Desktop/MCP is an optional transport to the same read/proposal APIs; ChatGPT Free copy/paste handoff remains supported and neither route bypasses local approval.",
+            "Tests use synthetic/fake tasks first; no live PC automation, hidden capture, paid provider, GPU launch, auto-install, auto-merge or production deployment is enabled."
+          ],
+          "required_artifacts": [
+            "windows_operator_companion_receipt",
+            "floating_panel_and_global_hotkey_test_receipt",
+            "action_plan_hash_and_approval_receipt",
+            "workspace_session_scope_and_revoke_receipt",
+            "event_supervisor_p0_p1_delivery_receipt",
+            "adaptive_host_ram_admission_and_pressure_receipt",
+            "evaluator_reserved_capacity_receipt",
+            "16gb_device_parallelism_benchmark",
+            "1000_logical_task_bounded_process_stress_receipt"
+          ],
+          "interfaces": [
+            "local-operator-panel.v1",
+            "action-plan-approval.v1",
+            "event-supervisor-ui.v1",
+            "adaptive-host-resource-policy.v1"
+          ],
+          "budget_profile": "APPROVAL_REQUIRED_NO_AUTOSPEND",
+          "risk_tier": "HIGH",
+          "non_goals": [
+            "No duplicate Local PC Agent, EventStore, scheduler or resource ledger",
+            "No unlimited global approve-all grant or privilege escalation",
+            "No hidden keylogging, screen/audio/video capture or credential/cookie access",
+            "No 1000-process fan-out or GPU decode-stream claims from logical task count",
+            "No use of 100 percent physical RAM or pagefile thrashing as an admission strategy",
+            "No cross-node RAM pooling",
+            "No unapproved external side effects, spend, merge or deployment"
+          ],
+          "source_contract_refs": [
+            "docs/mission/LOCAL_OPERATOR_EVENT_SUPERVISOR_AND_RAM_AWARE_EXECUTION_2026-12-11.md",
+            "docs/mission/DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md",
+            "schemas/resource_reservation.schema.json",
+            "schemas/local_pc_access_request.schema.json",
+            "schemas/local_pc_capability_grant.schema.json"
+          ],
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         }
       ]
     },
