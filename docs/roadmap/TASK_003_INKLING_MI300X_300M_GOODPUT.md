@@ -325,3 +325,25 @@ The new [MI300X Dual-Model Dynamic Inference Portfolio](MI300X_DUAL_MODEL_DYNAMI
 **New proposed work packages:** INF-095 dual-model router; INF-096 Nanbeige ROCm qualification; INF-097 co-resident HBM/KV reservation and two-engine qualification; INF-098 routing/quality evaluation; INF-099 dynamic ContextPack and model-aware KV admission; INF-100 low-compute PC/voice observation. All remain proposed and must pass owner approval, compatibility and independent evaluation gates.
 
 No co-resident server, model download, GPU execution, hardware change, provider spend, deployment or merge is implied by this extension.
+
+
+## 12. Local Google memory search, ingestion and decision engine
+
+The new [Local Google — Memory Fabric, Hybrid Search and Decision Engine](../architecture/LOCAL_GOOGLE_MEMORY_FABRIC_RETRIEVAL_AND_DECISION_ENGINE_2026-12-11.md) specification fills the data collection, durable transfer, search-index, graph-ranking and bilingual context-normalization gaps around the existing memory architecture.
+
+Reuse PR #94's typed identity/provenance graph, EventStore, Task Ledger, ReviewBundle, hybrid retrieval and multi-index chunking; reuse PR #120's selected-source observation, raw evidence archive, Universal Distiller, Memory Gate, MemoryArchive and adaptive Context Compiler; reuse Studious Pancake RepoIntel for SHA-bound repository/function retrieval. Do not introduce a second knowledge graph, event store, archive, scheduler or task ledger.
+
+New design requirements:
+- selected-source ingestion with a durable local outbox, immutable artifact hashes, idempotent cursors, resumable transfer and partial-import receipts;
+- CPU-first exact, multilingual lexical/BM25, entity, vector and query-conditioned graph retrieval, fused by RRF and evidence-aware reranking;
+- typed episodic/relational/action/outcome records with provenance, observed-time, valid-time, verification, ACL and supersession/conflict links;
+- Pydantic/JSON Schema validation, Arrow/Parquet for bulk data only, DuckDB FTS as an optional rebuildable projection, and a vector-index adapter selected by benchmark;
+- DuckDB VSS/HNSW remains experimental pending durability/recovery and recall/p95 evaluation; it must not become canonical memory storage;
+- FastText language identification and multilingual CPU embeddings are candidates, but no unmeasured per-event latency promise;
+- RU↔EN translation is a derived sidecar/context view. Tree-sitter and a Markdown parser protect code, identifiers, links and source hashes; Python docstrings are not rewritten automatically;
+- MCTS is offline/replay-only until it beats deterministic best-first/beam search on evaluator-owned holdouts at comparable budgets;
+- PC/voice capture reuses PR #120/INF-100, is explicit and revocable, uses Windows UI Automation and VAD-gated encrypted audio, and does not become covert surveillance.
+
+New proposed work packages INF-101..INF-107 cover durable ingestion/transfer, Local Google retrieval, temporal GraphRank, CPU multilingual embeddings, code-safe RU/EN translation, bounded typed planning and the end-to-end retrieval benchmark. They remain proposed and must be reconciled with PR #94's mission manifest and PR #120's observation DAG before implementation.
+
+No service is deployed, no throughput or retrieval latency is claimed, and no model download/GPU launch/provider spend/deployment/merge is authorized by this specification.
