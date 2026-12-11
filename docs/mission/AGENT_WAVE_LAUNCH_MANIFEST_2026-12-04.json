@@ -2728,6 +2728,64 @@
             "No automatic merge of conflicts"
           ],
           "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
+        },
+        {
+          "id": "W2-27",
+          "owner": "M1-000",
+          "scope": "Implement the bounded, diversity-aware evolutionary coding loop over existing worker leases, isolated worktrees, ContextPacks, candidate artifacts and the independent deterministic evaluator. Generate a small set of independent Nanbeige candidate patches (correctness/minimal, performance/resource, alternative/robustness), evaluate them before sibling exposure, preserve a diverse Hall of Fame, cross-pollinate only the top two with compact diffs and verified failure/benchmark receipts, optionally add contract-checked Red-Team tests, and escalate only the best one or two candidates to Inkling when task risk/complexity warrants it. Keep the loop bounded with stagnation/quality/budget stop conditions. Do not create a second scheduler, evaluator, artifact store or memory graph.",
+          "dependencies": [
+            "W2-06",
+            "W2-07",
+            "W2-11",
+            "W2-14",
+            "W2-15",
+            "W2-25"
+          ],
+          "paths": [
+            "docs/mission/AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json"
+          ],
+          "source_contract_refs": [
+            "https://github.com/BobIvans/miniature-infrence/pull/121",
+            "https://github.com/BobIvans/miniature-infrence/blob/docs/inkling-mi300x-300m-agent-roadmap-2026-12-10/docs/roadmap/MI300X_SMALL_MODEL_AGENT_BRIEF_2026-12-11.md",
+            "https://github.com/BobIvans/miniature-infrence/blob/docs/inkling-mi300x-300m-agent-roadmap-2026-12-10/docs/roadmap/MI300X_PRELAUNCH_CAPACITY_AND_EVOLUTIONARY_SWARM_PLAYBOOK_2026-12-11.md"
+          ],
+          "interfaces": [
+            "evolution-candidate.v1",
+            "candidate-evidence.v1",
+            "evolution-round.v1"
+          ],
+          "risk_tier": "HIGH",
+          "acceptance": [
+            "Round-one candidates are generated independently from the same immutable TaskSpec/ContextPack before any sibling candidate is exposed.",
+            "Candidate identity pins task ID, exact base SHA, worktree, model/tokenizer/runtime/config, prompt profile, output artifact and parent candidate IDs.",
+            "Hard correctness/security/static gates run before Pareto ranking; self-reported model fitness is never authoritative.",
+            "Candidate selection preserves multiple meaningfully distinct parents and a fresh independent exploration candidate where budget permits; ranking is not top-1 vote or embedding similarity alone.",
+            "Cross-iteration messages contain only compact diffs, changed symbols, validated failure/test/benchmark receipts, source hashes and next action; no hidden chain-of-thought or raw transcript exchange.",
+            "Red-Team-generated tests are untrusted proposals and must be checked against the task contract or trusted reference behavior before becoming evaluator inputs.",
+            "Candidate code and generated tests execute only in a qualified, unprivileged sandbox with isolated workspace, default-deny egress, bounded CPU/RAM/PIDs/time/output and process-tree supervision; /dev/shm alone is not a sandbox.",
+            "Each candidate uses a separate worktree; shared writable worktrees and overlapping path/interface leases are denied.",
+            "The loop is bounded to an initial 2–3 rounds and stops on stagnation, budget/deadline, missing evidence, regression or safety/correctness failure.",
+            "Inkling is an optional reviewer of the best one or two high-value candidates; it cannot commit, self-approve or replace deterministic evaluation.",
+            "The deterministic evaluator can complete the objective acceptance path without a second LLM.",
+            "Independent sampling, private self-revision, cross-pollination, Red-Team augmentation and selective Inkling review are compared at matched total model-call/output-token/resource budgets before promotion.",
+            "Promotion optimizes independently accepted coding goodput and accepted tasks/hour, not raw TPS or consensus alone."
+          ],
+          "required_artifacts": [
+            "candidate_task_spec_and_context_hash",
+            "candidate_archive_and_parent_lineage",
+            "round_evaluation_and_failure_receipts",
+            "sandbox_execution_and_test_validation_receipt",
+            "matched_topology_ablation_report",
+            "independent_evaluation_receipt"
+          ],
+          "non_goals": [
+            "No 20-stream default or assumption that logical workers equal GPU decode streams",
+            "No mechanical concatenation of overlapping patches",
+            "No LLM-only test oracle or majority-vote acceptance",
+            "No hidden reasoning capture or raw transcript broadcast",
+            "No autonomous privileged action, deployment, merge or GPU launch"
+          ],
+          "wave": "W2-P1-REAL_PARALLEL_CODING_LOOP"
         }
       ]
     },
@@ -3667,7 +3725,7 @@
         {
           "id": "W4-01",
           "owner": "M1-007",
-          "scope": "Implement provider-neutral inference registry, capability-aware model router, inference queue, batching, fairness, backpressure, spend control and model-route receipts across local Inkling, Gemini, xAI/Grok, OpenAI and eligible Anthropic model profiles.",
+          "scope": "Implement provider-neutral inference registry, capability-aware model router, inference queue, batching, fairness, backpressure, spend control and model-route receipts across local Inkling, Gemini, xAI/Grok, OpenAI and eligible Anthropic model profiles. Include task-class-aware model priority and bounded Inkling expert-review reservations; active worker, reviewer and independent evaluator requests must share one physical-card admission budget.",
           "dependencies": [
             "W2-01",
             "W2-09",
@@ -4018,7 +4076,7 @@
         {
           "id": "W4-08",
           "owner": "M1-007",
-          "scope": "Own the continuous inference optimisation loop after the first baseline: profile the bottleneck, compare runtime/kernel/graph/batching/KV/speculative/quantisation/loop-variant candidates, run matched experiments and promote only quality-preserving improvements. This track runs while the Command Center, worker swarm and editor are still being built.",
+          "scope": "Own the continuous inference optimisation loop after the first baseline: profile the bottleneck, compare runtime/kernel/graph/batching/KV/speculative/quantisation/loop-variant candidates, run matched experiments and promote only quality-preserving improvements. This track runs while the Command Center, worker swarm and editor are still being built. Include matched comparisons of single-worker, independent candidate, diversity-aware cross-pollination, Red-Team and selective-Inkling topologies, using accepted coding goodput and quality as promotion signals.",
           "dependencies": [
             "W2-09",
             "W4-03",
@@ -4158,7 +4216,7 @@
         {
           "id": "W4-10",
           "owner": "M1-007",
-          "scope": "Qualify maximum useful single-MI300X Inkling coding inference throughput under controlled multi-agent load. The first strict gate is 30M delivered coding-task completion output tokens/hour; the primary target is 100M/hour (27,777.78 output tokens/s); 300M/hour (83,333.33 output tokens/s) is an extreme research stretch, not a forecast. Separate model sequence concurrency from agent process concurrency, and measure accepted coding goodput independently.",
+          "scope": "Qualify maximum useful single-MI300X Inkling coding inference throughput under controlled multi-agent load. The first strict gate is 30M delivered coding-task completion output tokens/hour; the primary target is 100M/hour (27,777.78 output tokens/s); 300M/hour (83,333.33 output tokens/s) is an extreme research stretch, not a forecast. Separate model sequence concurrency from agent process concurrency, and measure accepted coding goodput independently. Compare a single-worker baseline with small independent candidate pools, evidence-based cross-iteration and selective Inkling review at matched request/token budgets; report accepted coding goodput, accepted tasks/hour and quality separately from raw output TPS.",
           "paths": [
             "src/inference_factory/benchmarks/throughput_envelope",
             "schemas/inference_throughput_receipt.schema.json",
@@ -7092,7 +7150,17 @@
       "old_instance_fencing_rejects_late_outputs_after_replacement_resume",
       "completed_tool_actions_are_not_repeated_after_compute_failover",
       "failover_requires_explicit_owner_approved_provider_sku_and_cost_envelope",
-      "browser_tab_reload_never_launches_gpu_or_triggers_compute_failover"
+      "browser_tab_reload_never_launches_gpu_or_triggers_compute_failover",
+      "evolution_round_one_candidates_independent",
+      "candidate_archive_preserves_diversity_and_parent_lineage",
+      "cross_iteration_uses_compact_verified_artifacts_only",
+      "red_team_tests_validated_before_evaluator_use",
+      "candidate_and_test_execution_qualified_in_unprivileged_sandbox",
+      "each_candidate_has_isolated_worktree_and_path_lease",
+      "inkling_escalation_is_shortlist_and_budget_bounded",
+      "independent_sampling_vs_evolutionary_topology_matched_ablation",
+      "evolution_stop_on_stagnation_budget_or_regression",
+      "accepted_coding_goodput_not_raw_tps_controls_promotion"
     ],
     "all_agent_states_truthful": true,
     "task_and_function_graph_source_linked": true,
@@ -8087,6 +8155,21 @@
         "W4-12",
         "W4-16"
       ]
+    },
+    {
+      "id": "DIVERSITY_AWARE_EVOLUTIONARY_CODING_AND_VERIFICATION",
+      "mode": "PARALLEL_WITH_LOCAL_GATES",
+      "tasks": [
+        "W2-06",
+        "W2-07",
+        "W2-11",
+        "W2-14",
+        "W2-15",
+        "W2-25",
+        "W2-27",
+        "W4-08",
+        "W4-10"
+      ]
     }
   ],
   "observer_telemetry_policy": {
@@ -8245,5 +8328,5 @@
     "reciprocal_pitches_require_independent_sender_approval": true,
     "mutual_collaboration_requires_both_pitches_reviewed": true
   },
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-11"
 }
