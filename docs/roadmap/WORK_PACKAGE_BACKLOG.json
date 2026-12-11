@@ -1190,19 +1190,22 @@
         "INF-092",
         "INF-095",
         "INF-096",
-        "INF-097"
+        "INF-097",
+        "INF-108"
       ],
       "source_task": "TASK_003",
       "deliverables": [
         "Sealed repository-task comparisons for Nanbeige-only, Inkling-only and Nanbeige-to-Inkling review cascade.",
         "Accepted code tokens, accepted patches/tasks per hour, test correctness, tool-call reliability, latency, retries and HBM cost scorecards.",
-        "Routing thresholds and escalation policy calibrated against task complexity, deterministic failures and independent verifier signals."
+        "Routing thresholds and escalation policy calibrated against task complexity, deterministic failures and independent verifier signals.",
+        "Matched topology comparison for one-worker baseline, independent candidate pool, private revision, diversity-aware cross-pollination, Red-Team augmentation and selective Inkling review."
       ],
       "acceptance": [
         "The cascade is promoted only when it improves accepted coding goodput without reducing quality or reliability.",
         "Inkling review is advisory and cannot self-approve the worker's patch.",
         "Results distinguish raw output, committed code output, accepted code output, prefill and rejected speculative drafts.",
-        "The evaluator uses protected holdouts and reports confidence intervals and failures."
+        "The evaluator uses protected holdouts and reports confidence intervals and failures.",
+        "Topology comparisons use the same task set, base SHA, total model-call/output-token budget and protected holdout; only accepted coding goodput and independent evaluation can justify promotion."
       ]
     },
     {
@@ -1438,6 +1441,40 @@
         "Promotion requires independent evaluation and no material regression in evidence completeness, ACL, provenance or accepted task quality.",
         "All original sources and raw evidence remain recoverable under the authorized retention policy."
       ]
+    },
+    {
+      "id": "INF-108",
+      "title": "Diversity-aware evolutionary coding and evidence-based cross-iteration",
+      "owner_role": "agent-learning-evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-074",
+        "INF-084",
+        "INF-092",
+        "INF-095"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Versioned candidate, parent, iteration and evidence contracts for a bounded evolutionary coding loop over isolated worktrees.",
+        "Independent candidate generation profiles for correctness/minimal, performance/resource and alternative/robustness strategies, plus an optional Red-Team test-proposal role.",
+        "Diversity-aware 3–5 candidate archive and Pareto selection using correctness gates, accepted task outcome, performance, maintainability, risk and semantic/AST/file-level diversity.",
+        "Compact cross-pollination packages containing diffs, changed symbols, trusted failure receipts, benchmark comparisons, source hashes and next action; no raw transcript or hidden reasoning exchange.",
+        "Bounded 2–3 round targeted revision, fresh independent exploration, stagnation detection and stop conditions.",
+        "Sandboxed candidate/test execution contract with task-scoped workspaces, read-only inputs, default-deny egress, CPU/RAM/PID/time/output limits and process-tree supervision.",
+        "Equal-budget replay comparison of independent sampling, private self-revision, top-2 cross-pollination, Red-Team augmented evolution and selective Inkling review."
+      ],
+      "acceptance": [
+        "Candidate generators start independently before seeing sibling outputs; cross-pollination occurs only after first-round evidence exists.",
+        "Generated Red-Team tests are treated as untrusted proposals and validated against task requirements/reference behavior before becoming evaluator inputs.",
+        "Candidate code and tests execute only in a qualified unprivileged sandbox; a temporary RAM directory or pytest subprocess alone is not considered sandboxing.",
+        "No candidate shares a writable worktree; all outputs bind to exact base SHA, worktree, patch and artifact hashes.",
+        "A diverse Hall of Fame preserves more than one candidate and a fresh exploration branch when budget permits.",
+        "Inkling is invoked only for high-value shortlist review; neither worker nor reviewer can self-approve.",
+        "The deterministic evaluator can complete the objective acceptance path without a second LLM.",
+        "Evolution is promoted only if it improves accepted coding goodput/quality at a matched total call/token/resource budget; debate consensus alone is insufficient.",
+        "Initial rounds are bounded and stop on no improvement, invalid evidence, budget exhaustion or a safety/correctness failure."
+      ]
     }
   ],
   "target_profile": {
@@ -1504,5 +1541,5 @@
       "baseline_evidence": "Seekr-published: 1,190.9 decode tokens/s at concurrency 8 and 122.2 end-to-end output tokens/s for technical documents at 32,768 prompt / 384 generated tokens; not independently reproduced."
     }
   },
-  "validation_note": "INF-058..INF-107 cover the single-MI300X control plane, dual-model qualification, durable agent memory continuity, permissioned observation, resumable source ingestion, Local Google hybrid retrieval, temporal GraphRank, CPU multilingual embeddings, code-safe RU/EN translation and bounded decision planning. INF-083..INF-107 are proposed and do not imply runtime deployment, model download, GPU launch, remote spend, target qualification or merge."
+  "validation_note": "INF-058..INF-108 cover one-MI300X qualification, dual-model routing, durable memory, Local Google ingestion/retrieval, context continuity, consent-aware capture and diversity-aware evolutionary coding. INF-083..INF-108 are proposed and do not imply runtime deployment, model download, GPU launch, remote spend, target qualification or merge."
 }
