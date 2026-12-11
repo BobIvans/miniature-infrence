@@ -1257,6 +1257,187 @@
         "Audio/screen capture is visible, permissioned, encrypted and subject to retention/deletion policy.",
         "Screenshots are captured only when visual evidence adds value; raw media remains in the artifact store."
       ]
+    },
+    {
+      "id": "INF-101",
+      "title": "Resumable source ingestion, canonical envelopes and remote transfer",
+      "owner_role": "agent-systems",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071",
+        "INF-081",
+        "INF-094",
+        "INF-100"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Connect approved selected-source adapters and PC/voice capture to the existing EventStore, MemoryArchive and Artifact Store.",
+        "Durable local outbox/inbox, idempotent cursor replay, immutable hashes, bounded/resumable artifact transfer and source completeness receipts.",
+        "Versioned envelopes preserving source, occurrence, ACL, language, timestamps, valid-time, provenance, redaction, retention and deletion lineage.",
+        "Partial-import and crash-recovery fixtures covering duplicate delivery, interrupted upload, revocation and missing/unsupported media."
+      ],
+      "acceptance": [
+        "No new canonical event ledger, source identity system, MemoryArchive or artifact store is introduced.",
+        "A source cursor advances only after the referenced evidence and receipts are durable and hash-verified.",
+        "Replays are idempotent and preserve source occurrences; semantic similarity never deletes or merges source records.",
+        "Capture remains explicit, scoped, revocable and tenant/ACL checked."
+      ]
+    },
+    {
+      "id": "INF-102",
+      "title": "Local Google exact, lexical and hybrid retrieval orchestrator",
+      "owner_role": "memory-retrieval",
+      "priority": "P0",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071",
+        "INF-081",
+        "INF-101"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "One query orchestrator for exact ID/SHA/path/symbol resolution, metadata/ACL filters, multilingual FTS/BM25, entity lookup, bounded candidate sets and RRF fusion.",
+        "Task-aware progressive retrieval and evidence coverage/abstention integration with the existing Context Compiler and ReviewBundle.",
+        "Rebuildable local search projections with generation IDs, source watermarks, idempotent incremental updates and recovery/rebuild commands.",
+        "Benchmark adapters for existing SQLite/Postgres FTS and DuckDB FTS without selecting multiple engines by default."
+      ],
+      "acceptance": [
+        "Exact identifiers, ACL, exact repository SHA and retention rules are hard gates that semantic scores cannot override.",
+        "Original text and translated search projections remain separate, versioned and source-linked.",
+        "Unknown/partial/conflicting evidence is reported rather than filled with low-quality guesses.",
+        "No duplicate Context Compiler, MemoryArchive, identity graph or canonical source store is created."
+      ]
+    },
+    {
+      "id": "INF-103",
+      "title": "Temporal, entity and evidence GraphRank projection",
+      "owner_role": "memory-retrieval",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-071",
+        "INF-072",
+        "INF-102"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Rebuildable entity/episode/decision/task/evidence adjacency projection using existing canonical IDs and relation schemas.",
+        "Query-conditioned 1-2 hop expansion and bounded Personalized PageRank/GraphRank, with relation weights, temporal validity and provenance.",
+        "Explanation paths showing why a graph neighbor was retrieved and links to source/evaluation/decision receipts.",
+        "Conflict, alias, evolution, revival, supersession, causal and task-outcome relations reconciled with existing graph schemas."
+      ],
+      "acceptance": [
+        "Studious RepoIntel remains the repository/function graph owner; Miniature does not clone its full graph.",
+        "PageRank/centrality is a retrieval feature, never a truth or permission signal; popularity cannot override evidence quality.",
+        "Historical and superseded claims remain addressable and time-aware; negative outcomes are scoped to matching model/runtime/workload conditions.",
+        "Graph projection can be rebuilt from canonical events and does not become a new source of truth."
+      ]
+    },
+    {
+      "id": "INF-104",
+      "title": "CPU multilingual embeddings and rebuildable vector index adapter",
+      "owner_role": "memory-retrieval",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-101",
+        "INF-102",
+        "INF-062"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "FastEmbed/ONNX CPU candidate benchmark with multilingual Russian/English coverage and fixed model/tokenizer/version fingerprints.",
+        "Dedicated bounded CPU worker, batching, thread quotas, backpressure and query/document embedding contracts.",
+        "Exact cosine-search baseline and pluggable HNSW/vector-index comparison with Recall@K, p95, memory, rebuild and deletion measurements.",
+        "Embedding sidecars preserving original language, translated projection identity and source/artifact hashes."
+      ],
+      "acceptance": [
+        "English-only embedding models are not used as the default for Russian/English mixed data.",
+        "No 1-2 ms latency or fixed corpus capacity is claimed without target-host measurement.",
+        "Vector indexes are rebuildable projections; they cannot replace canonical events, MemoryArchive or raw evidence.",
+        "DuckDB VSS persistence/recovery limits are explicitly accounted for before any durable use."
+      ]
+    },
+    {
+      "id": "INF-105",
+      "title": "RU-EN AST and Markdown-safe translation/context normalization",
+      "owner_role": "language-pipeline",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-101",
+        "INF-104",
+        "INF-095"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Language detection and confidence contracts, translation model adapters and CPU-first RU-to-EN / EN-to-RU benchmark.",
+        "Source-preserving translation sidecars with original byte/line spans, source SHA, target language, model/license/version and terminology glossary.",
+        "Tree-sitter comment-node extraction and Markdown-aware prose/code segmentation with exact protection of code fences, inline code, symbols, filenames, flags and hashes.",
+        "Python docstring classification as runtime string content; optional derived overlay only, never automatic source rewrite.",
+        "Translated ContextPack and final explanation adapters that preserve original user input and untranslated executable patch bytes."
+      ],
+      "acceptance": [
+        "Translation never silently mutates canonical source or generated executable code.",
+        "Protected code spans remain byte-identical; source maps and line/byte provenance remain recoverable.",
+        "Commercial use is blocked for models with non-commercial-only licenses unless rights are confirmed; NLLB CC-BY-NC is not assumed commercially usable.",
+        "No third MI300X/SGLang translator instance is enabled until CPU alternatives fail the quality/latency benchmark."
+      ]
+    },
+    {
+      "id": "INF-106",
+      "title": "Typed decision planner and bounded graph-search evaluation",
+      "owner_role": "strategy-intelligence",
+      "priority": "P2",
+      "status": "proposed",
+      "depends_on": [
+        "INF-088",
+        "INF-092",
+        "INF-098",
+        "INF-103"
+      ],
+      "source_task": "TASK_003",
+      "deliverables": [
+        "Typed action and state proposals using existing GoalContract, TaskSpec, ChangeIntent, budgets, leases and DecisionReceipt.",
+        "Deterministic best-first/beam-search baseline and an offline bounded MCTS candidate over replay/simulation environments.",
+        "Evaluator-grounded reward using accepted outcomes, correctness, latency/cost, risk and resource use; immutable decision/experiment receipts.",
+        "Operator-visible branch comparisons and reasoned next-action candidates with approval and rollback references."
+      ],
+      "acceptance": [
+        "Simulated rollouts cannot execute external or privileged actions, acquire live permissions or bypass the existing scheduler.",
+        "Candidate generator does not evaluate or self-approve its own work; protected holdouts are not available to workers.",
+        "MCTS is promoted only if it beats the simpler baseline at comparable model/tool/resource budgets.",
+        "No claim of 20 parallel workers or 15K tok/s is inferred from logical branches."
+      ]
+    },
+    {
+      "id": "INF-107",
+      "title": "Local Google ingestion, retrieval and memory-continuity benchmark",
+      "owner_role": "evaluation",
+      "priority": "P1",
+      "status": "proposed",
+      "depends_on": [
+        "INF-081",
+        "INF-101",
+        "INF-102",
+        "INF-103",
+        "INF-104",
+        "INF-105"
+      ],
+      "source_task": "TASK_001",
+      "deliverables": [
+        "Private hash-pinned bilingual chronological corpus with source, chat, code, task, decision, voice transcript and approved desktop fixtures.",
+        "Paired retrieval arms for exact/FTS, entity/RepoIntel, multilingual dense, RRF, GraphRank, temporal/conflict reranking and adaptive ContextPack.",
+        "Metrics for Recall@K, Precision@K, MRR, nDCG, grounded answer quality, provenance/ACL, false merge/split, ingestion completeness, p50/p95, CPU/storage/token cost and accepted-task outcome.",
+        "Restart/replay, source revocation/deletion, stale index, contradictory fact and worker handoff evaluation."
+      ],
+      "acceptance": [
+        "No benchmark speed, accuracy, 10M-record capacity or latency figure is claimed before measured on the private corpus.",
+        "Chronological holdouts prevent future facts leaking into earlier queries.",
+        "Promotion requires independent evaluation and no material regression in evidence completeness, ACL, provenance or accepted task quality.",
+        "All original sources and raw evidence remain recoverable under the authorized retention policy."
+      ]
     }
   ],
   "target_profile": {
@@ -1323,5 +1504,5 @@
       "baseline_evidence": "Seekr-published: 1,190.9 decode tokens/s at concurrency 8 and 122.2 end-to-end output tokens/s for technical documents at 32,768 prompt / 384 generated tokens; not independently reproduced."
     }
   },
-  "validation_note": "INF-058..INF-100 cover the single-MI300X control plane, host/system qualification, Inkling and Nanbeige model qualification, proposed dual-model admission and co-resident HBM/KV reservation, dynamic context continuity and consent-aware PC/voice observation. INF-083..INF-100 are proposed and do not imply runtime deployment, model download, GPU launch, remote spend, target qualification or merge."
+  "validation_note": "INF-058..INF-107 cover the single-MI300X control plane, dual-model qualification, durable agent memory continuity, permissioned observation, resumable source ingestion, Local Google hybrid retrieval, temporal GraphRank, CPU multilingual embeddings, code-safe RU/EN translation and bounded decision planning. INF-083..INF-107 are proposed and do not imply runtime deployment, model download, GPU launch, remote spend, target qualification or merge."
 }
