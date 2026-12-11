@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/assistant_context_claim_receipt.schema.json",
+  "title": "AssistantContextClaimReceipt",
+  "description": "Append-only evidence that a specific assistant chat or agent picked up, processed, applied, rejected or released a context item.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "context_item_id",
+    "context_item_sha256",
+    "claim_generation",
+    "actor_id",
+    "actor_type",
+    "assistant_session_id",
+    "transition",
+    "occurred_at",
+    "idempotency_key"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "assistant-context-claim-receipt.v1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "context_item_id": {
+      "type": "string",
+      "pattern": "^CTX-[A-Z0-9][A-Z0-9._:-]{1,250}$"
+    },
+    "context_item_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "claim_generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "actor_type": {
+      "enum": [
+        "CHATGPT_CHAT",
+        "OTHER_ASSISTANT_CHAT",
+        "CODING_AGENT",
+        "HUMAN"
+      ]
+    },
+    "assistant_session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "transition": {
+      "enum": [
+        "PICKED_UP",
+        "PROCESSING",
+        "APPLIED",
+        "REJECTED",
+        "BLOCKED",
+        "RELEASED",
+        "LEASE_EXPIRED"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lease_expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "result_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1024
+    },
+    "applied_repository_full_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "applied_commit_sha": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{7,64}$"
+    },
+    "applied_pr_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "outcome_summary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 4000
+    },
+    "evidence_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

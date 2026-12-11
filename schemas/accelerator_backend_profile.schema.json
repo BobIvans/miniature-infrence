@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/accelerator_backend_profile.schema.json",
+  "title": "Single-GPU Accelerator Backend Profile",
+  "description": "Pinned backend and hardware fingerprint; one inference interface may select separately built/qualified vendor runtimes but does not claim universal kernel compatibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "backend_id",
+    "vendor",
+    "device_model",
+    "architecture",
+    "physical_gpu_count",
+    "driver_version",
+    "runtime_name",
+    "runtime_version",
+    "framework_name",
+    "framework_version",
+    "kernel_profile",
+    "model_compatibility_verdict",
+    "runtime_image_digest",
+    "source_sha256",
+    "qualification_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "accelerator-backend.v1"
+    },
+    "backend_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "vendor": {
+      "enum": [
+        "AMD",
+        "NVIDIA",
+        "CPU"
+      ]
+    },
+    "device_model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "device_uuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "physical_gpu_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "memory_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "driver_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "runtime_name": {
+      "enum": [
+        "ROCm",
+        "CUDA",
+        "CPU"
+      ]
+    },
+    "runtime_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "compiler_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "framework_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "framework_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "kernel_profile": {
+      "enum": [
+        "HIP",
+        "CUDA",
+        "TRITON_AMD",
+        "TRITON_CUDA",
+        "FRAMEWORK_DEFAULT",
+        "CPU_REFERENCE"
+      ]
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 512
+    },
+    "model_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "quantization": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "model_compatibility_verdict": {
+      "enum": [
+        "PASS",
+        "BLOCKED",
+        "UNKNOWN",
+        "NOT_TESTED"
+      ]
+    },
+    "runtime_image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "qualification_state": {
+      "enum": [
+        "PREFLIGHT_ONLY",
+        "SOFTWARE_VALIDATED",
+        "HARDWARE_VALIDATED",
+        "BLOCKED",
+        "EXPERIMENTAL"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 1200
+      }
+    },
+    "tested_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "receipt_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    }
+  }
+}

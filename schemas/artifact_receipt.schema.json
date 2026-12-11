@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/artifact_receipt.schema.json",
+  "title": "Immutable ArtifactReceipt",
+  "description": "A provenance- and ACL-bound pointer to immutable result bytes. The receipt contains metadata and a private storage locator, never the artifact bytes themselves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "mission_id",
+    "task_id",
+    "run_id",
+    "kind",
+    "media_type",
+    "content_sha256",
+    "byte_length",
+    "storage",
+    "created_at",
+    "created_by",
+    "source_ids",
+    "access",
+    "retention_policy",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "artifact-receipt.v1"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^ART-[A-Z0-9][A-Z0-9._:-]{1,250}$"
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "task_id": {
+      "type": ["string", "null"],
+      "maxLength": 160
+    },
+    "run_id": {
+      "type": ["string", "null"],
+      "maxLength": 256
+    },
+    "kind": {
+      "enum": [
+        "PATCH_BUNDLE",
+        "CHECKPOINT",
+        "EVALUATION_LOG",
+        "TEST_LOG",
+        "SOURCE_ORIGINAL",
+        "TRANSCRIPT",
+        "SCREENSHOT",
+        "VIDEO",
+        "AUDIO",
+        "REPORT",
+        "OTHER"
+      ]
+    },
+    "media_type": {
+      "type": "string",
+      "pattern": "^[a-z0-9.+-]+/[a-z0-9.+-]+$",
+      "maxLength": 128
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "object_key"
+      ],
+      "properties": {
+        "backend": {
+          "enum": [
+            "LOCAL_ENCRYPTED",
+            "PRIVATE_OBJECT_STORE"
+          ]
+        },
+        "object_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(?:/|$)).+$"
+        },
+        "version_id": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "actor_type"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actor_type": {
+          "enum": [
+            "HUMAN",
+            "WORKER",
+            "COORDINATOR",
+            "EVALUATOR",
+            "SYSTEM"
+          ]
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "scope"
+      ],
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "scope": {
+          "enum": [
+            "PRIVATE",
+            "MISSION",
+            "TEAM"
+          ]
+        },
+        "acl_policy_id": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        }
+      }
+    },
+    "retention_policy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "verified_at",
+        "verifier_id"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "HASH_VERIFIED",
+            "QUARANTINED"
+          ]
+        },
+        "verified_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "verifier_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "failure_code": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        }
+      }
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  }
+}

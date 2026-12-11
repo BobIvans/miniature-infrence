@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/provider_route_policy.schema.json",
+  "title": "Provider Route Policy",
+  "description": "User-isolated provider route with current quota and data-use terms; unknown policy cannot receive private payloads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider_id",
+    "integration_kind",
+    "official_integration",
+    "model_id",
+    "data_use_policy",
+    "quota_state",
+    "experimental",
+    "policy_checked_at",
+    "policy_source"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "provider-route-policy.v1"
+    },
+    "provider_id": {
+      "type": "string"
+    },
+    "integration_kind": {
+      "enum": [
+        "OFFICIAL_API",
+        "OAUTH",
+        "MCP",
+        "SUPPORTED_PLAN_CONNECTION",
+        "LOCAL_RUNTIME"
+      ]
+    },
+    "official_integration": {
+      "const": true
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "data_use_policy": {
+      "enum": [
+        "NOT_USED_FOR_TRAINING",
+        "MAY_BE_USED_FOR_IMPROVEMENT",
+        "UNKNOWN"
+      ]
+    },
+    "quota_state": {
+      "enum": [
+        "CURRENT",
+        "LIMITED",
+        "EXHAUSTED",
+        "UNKNOWN"
+      ]
+    },
+    "experimental": {
+      "type": "boolean"
+    },
+    "policy_checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_source": {
+      "type": "string"
+    }
+  }
+}

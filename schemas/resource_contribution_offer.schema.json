@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/resource_contribution_offer.schema.json",
+  "title": "User Resource Contribution Offer",
+  "description": "Voluntary per-device resource offer; RAM remains reserved per worker and is not network-pooled.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "offer_id",
+    "subject_id",
+    "device_id",
+    "state",
+    "resource_types",
+    "limits",
+    "allowed_workload_classes",
+    "schedule",
+    "network_policy",
+    "compensation",
+    "consent_ids",
+    "created_at",
+    "expires_at",
+    "policy_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "resource-contribution-offer.v1"
+    },
+    "offer_id": {
+      "type": "string"
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "DRAFT",
+        "OFFERED",
+        "ACCEPTED",
+        "ACTIVE",
+        "PAUSED",
+        "WITHDRAWN",
+        "EXPIRED",
+        "SUSPENDED"
+      ]
+    },
+    "resource_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "CPU",
+          "GPU",
+          "NPU",
+          "RAM_RESERVATION",
+          "RAM_BANDWIDTH",
+          "DISK_STORAGE",
+          "STORAGE_IOPS",
+          "NETWORK_INGRESS",
+          "NETWORK_EGRESS",
+          "VIDEO_CODEC"
+        ]
+      }
+    },
+    "limits": {
+      "type": "object"
+    },
+    "allowed_workload_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schedule": {
+      "type": "object"
+    },
+    "network_policy": {
+      "type": "object"
+    },
+    "compensation": {
+      "type": "object"
+    },
+    "consent_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "string"
+    }
+  }
+}

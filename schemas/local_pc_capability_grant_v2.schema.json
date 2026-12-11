@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/local_pc_capability_grant_v2.schema.json",
+  "title": "Local PC Capability Grant v2",
+  "description": "Expiring, revocable grant bound to the exact request, task and device; does not grant administrator privileges.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_id",
+    "request_id",
+    "request_sha256",
+    "task_spec_sha256",
+    "mission_id",
+    "task_id",
+    "run_id",
+    "session_id",
+    "device_id",
+    "approved_by",
+    "approved_at",
+    "scope",
+    "execution_profile",
+    "capabilities",
+    "target_ids",
+    "max_actions",
+    "expires_at",
+    "policy_version",
+    "risk_acknowledged",
+    "administrator_privileges_allowed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "local-pc-capability-grant.v2"
+    },
+    "grant_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "task_spec_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mission_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "enum": [
+        "ONE_COMMAND",
+        "TASK",
+        "WORKSPACE_SESSION"
+      ]
+    },
+    "execution_profile": {
+      "enum": [
+        "STANDARD_ALLOWLISTED_ARGV",
+        "USER_AUTHORIZED_GENERAL_COMMAND"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "max_actions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "risk_acknowledged": {
+      "const": true
+    },
+    "administrator_privileges_allowed": {
+      "const": false
+    }
+  }
+}

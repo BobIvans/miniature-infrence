@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/agent_observability_snapshot.schema.json",
+  "title": "AgentObservabilitySnapshot",
+  "description": "A bounded, source-backed snapshot of agent liveness, per-agent inference usage and aggregate throughput. It contains counters and rates, never prompts or hidden reasoning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "mission_id",
+    "generated_at",
+    "window_seconds",
+    "event_cursor",
+    "freshness",
+    "agent_counts",
+    "aggregate",
+    "per_agent",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agent-observability-snapshot.v1"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^OBS-[A-Z0-9][A-Z0-9._:-]{1,250}$"
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3600
+    },
+    "event_cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "latest_event_at",
+        "projection_lag_events",
+        "telemetry_lag_ms",
+        "state"
+      ],
+      "properties": {
+        "latest_event_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "projection_lag_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "telemetry_lag_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "FRESH",
+            "DELAYED",
+            "STALE",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "agent_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_total",
+        "planned",
+        "dispatched",
+        "claimed",
+        "started_unconfirmed",
+        "running",
+        "live_confirmed",
+        "stale",
+        "submitted",
+        "completed",
+        "failed",
+        "stopped",
+        "paused"
+      ],
+      "properties": {
+        "logical_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "planned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dispatched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "claimed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started_unconfirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "running": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "live_confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stale": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "submitted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stopped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paused": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "cached_input_tokens",
+        "input_tokens_per_second",
+        "output_tokens_per_second",
+        "active_generations",
+        "queue_depth",
+        "ttft_ms_p50",
+        "tpot_ms_p50",
+        "error_count",
+        "accepted_tasks",
+        "accepted_goodput_tasks_per_hour",
+        "output_rate_formula"
+      ],
+      "properties": {
+        "input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cached_input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "input_tokens_per_second": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_tokens_per_second": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "active_generations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queue_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ttft_ms_p50": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tpot_ms_p50": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted_tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted_goodput_tasks_per_hour": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_rate_formula": {
+          "const": "SUM_UNIQUE_OUTPUT_TOKENS_IN_WINDOW_DIVIDED_BY_WALL_WINDOW_SECONDS"
+        }
+      }
+    },
+    "per_agent": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_id",
+          "session_id",
+          "task_id",
+          "status",
+          "model_executions"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "session_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 256
+          },
+          "task_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "DISPATCHED",
+              "CLAIMED",
+              "STARTED_UNCONFIRMED",
+              "RUNNING",
+              "LIVE_CONFIRMED",
+              "STALE",
+              "SUBMITTED",
+              "COMPLETED",
+              "FAILED",
+              "STOPPED",
+              "PAUSED",
+              "UNKNOWN"
+            ]
+          },
+          "current_activity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "heartbeat_age_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "model_executions": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "execution_id",
+                "provider_id",
+                "model_id",
+                "input_tokens",
+                "output_tokens",
+                "input_tokens_per_second",
+                "output_tokens_per_second",
+                "counter_basis",
+                "ttft_ms",
+                "tpot_ms"
+              ],
+              "properties": {
+                "execution_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "provider_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "model_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "input_tokens": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "output_tokens": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "cached_input_tokens": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "input_tokens_per_second": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "output_tokens_per_second": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "counter_basis": {
+                  "enum": [
+                    "INFERENCE_ENGINE_COUNTER",
+                    "PROVIDER_USAGE_RECEIPT",
+                    "TOKENIZER_ESTIMATE",
+                    "UNAVAILABLE"
+                  ]
+                },
+                "ttft_ms": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "tpot_ms": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "error_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_source",
+        "aggregation_version",
+        "estimated_values_labelled",
+        "hidden_reasoning_collected"
+      ],
+      "properties": {
+        "metric_source": {
+          "enum": [
+            "INFERENCE_ENGINE_AND_EVENTSTORE",
+            "PROVIDER_USAGE_AND_EVENTSTORE",
+            "MIXED",
+            "FIXTURE",
+            "UNKNOWN"
+          ]
+        },
+        "aggregation_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "estimated_values_labelled": {
+          "const": true
+        },
+        "hidden_reasoning_collected": {
+          "const": false
+        }
+      }
+    }
+  }
+}

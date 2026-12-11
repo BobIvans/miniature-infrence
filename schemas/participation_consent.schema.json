@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/participation_consent.schema.json",
+  "title": "Purpose-Specific Participation Consent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "consent_id",
+    "tenant_id",
+    "subject_id",
+    "actor_id",
+    "schedule",
+    "purpose",
+    "data_categories",
+    "recipient_scopes",
+    "state",
+    "affirmative_action",
+    "agreement_version",
+    "policy_version",
+    "granted_at",
+    "withdrawal"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "participation-consent.v1"
+    },
+    "consent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "schedule": {
+      "enum": [
+        "CORE_SERVICE",
+        "PRIVATE_LIBRARY",
+        "INTERNAL_RESEARCH",
+        "MODEL_TRAINING",
+        "EXTERNAL_PROVIDER_SHARING",
+        "BETA_EXPERIMENTAL_MODEL",
+        "COMPUTE_CONTRIBUTION",
+        "DEVICE_ACCESS",
+        "SCREEN_AUDIO_VIDEO_CAPTURE",
+        "COLLABORATION_SHARING",
+        "MARKETPLACE"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "data_categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "recipient_scopes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "state": {
+      "enum": [
+        "GRANTED",
+        "DENIED",
+        "WITHDRAWN",
+        "EXPIRED",
+        "SUSPENDED"
+      ]
+    },
+    "affirmative_action": {
+      "enum": [
+        "CHECKBOX",
+        "BUTTON",
+        "SIGNED_FORM",
+        "OAUTH_SCOPE_GRANT",
+        "DEVICE_PAIRING"
+      ]
+    },
+    "agreement_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "withdrawal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "withdrawable",
+        "future_collection_stops"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "withdrawable": {
+          "const": true
+        },
+        "future_collection_stops": {
+          "const": true
+        },
+        "withdrawn_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "withdrawal_effect": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        }
+      }
+    },
+    "reward_terms_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "training_run_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "source_lineage_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      }
+    }
+  }
+}

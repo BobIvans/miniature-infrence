@@ -1,0 +1,180 @@
+# START HERE — Single-PR Command Center Mission
+
+This is the single canonical parent mission for the browser AI Command Center and coordinated coding-agent build.
+
+## Read order
+
+1. [COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md](COMMAND_CENTER_MASTER_CONTEXT_2026-12-04.md) — product mission and component ownership.
+2. [MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md](MASTER_AGENT_SWARM_LAUNCH_CONTRACT_2026-12-04.md) — trigger, idempotency, task claims, worktree isolation, Patch Bundles and integration rules.
+3. [AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json](AGENT_WAVE_LAUNCH_MANIFEST_2026-12-04.json) — machine-readable task DAG, roles, wave ordering and acceptance.
+4. [ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md](ARCHITECTURE_GAP_AUDIT_AND_FOUNDATION_EXECUTION_2026-12-04.md) — code-level audit of PR #87/#89 and the P0 implementation sequence.
+5. [AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md](AGENT_RESERVATION_AND_WORKTREE_STATE_CONTRACT_2026-12-04.md) — authoritative claims, leases, fencing, separate worktrees and restart recovery.
+6. [FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md](FUNCTION_PRIORITY_AND_OBSERVABILITY_GRAPH_2026-12-04.md) and [COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md](COMMAND_CENTER_EVIDENCE_AND_PRIORITY_GRAPH_2026-12-04.md) — priorities, source-to-result graph and ReviewBundle.
+7. [AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md](AGENT_FLOOR_OBSERVATION_FACTORY_2026-12-04.md) — event-derived worker visibility, previous-iteration handoff and infrastructure gates.
+8. [USER_INTENT_LEDGER_2026-12-04.md](USER_INTENT_LEDGER_2026-12-04.md), [AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md](AGENT_MEMORY_CONSUMER_CONTRACT_2026-12-04.md) and [MASTER_PROJECT_MEMORY_AND_SOURCE_COVERAGE_2026-12-04.md](MASTER_PROJECT_MEMORY_AND_SOURCE_COVERAGE_2026-12-04.md) — source identities and memory ownership.
+9. **W2-02 in the manifest** — import user-authorized prior chat/export archives into private content-addressed storage; reconcile coverage before claiming full history. Current repo memory is curated/partial, not a full account-history export.
+9. [MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md](MEMORY_RETRIEVAL_TYPE2_BENCHMARK_PLAN_2026-12-04.md) and [MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md](MEMORY_RETRIEVAL_SOTA_AND_PROJECT_ABLATION_2026-12-04.md) — hybrid retrieval and same-corpus evaluation.
+10. [CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md](CHUNKED_INGESTION_AND_MULTI_INDEX_RETRIEVAL_2026-12-04.md) — format-aware chunk hierarchy, idempotent jobs and incremental indexes.
+11. [INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md](INKLING_INTERNET_TAB_SWARM_AND_CROSS_INSTANCE_CONTINUITY_2026-12-04.md) — official Inkling intelligence baseline, Internet Research Tab, agent-executable web tools, checkpoint/failover and same-logical-run migration. [CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md](CONTINUOUS_PARALLEL_INFERENCE_OPTIMIZATION_LOOP_2026-12-04.md) — concurrent workstreams, early Inkling baseline, benchmark/STOP/optimise loop and metric contract. [INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md](INFERENCE_FACTORY_WAVE_SCHEDULER_AND_LIFECYCLE_2026-12-04.md) and [INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md](INFERENCE_FACTORY_AUTOSCALING_AND_TOKEN_EFFICIENCY_2026-12-04.md) — scheduler and GPU lifecycle.
+12. [PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md](PLATFORM_FEDERATION_AND_WEB_RUNTIME_AUDIT_2026-12-04.md) — repository ownership, hosted web runtime, AMD/NVIDIA, Supabase and local connector boundaries.
+13. [CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md](CLOUD_AI_COMMAND_CENTER_MASTER_BUILD_2026-12-04.md) and [PARALLEL_LAUNCH_PLAN_2026-12-04.md](PARALLEL_LAUNCH_PLAN_2026-12-04.md) — full implementation components and dependencies.
+14. [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) — copy-ready English coordinator prompt.
+15. [schemas/artifact_receipt.schema.json](../../schemas/artifact_receipt.schema.json), [schemas/decision_receipt.schema.json](../../schemas/decision_receipt.schema.json) and [scripts/mission/validate_mission.py](../../scripts/mission/validate_mission.py) — immutable artifact provenance, consequence-aware decision contract and static mission validator.
+16. [schemas/agent_event_envelope.schema.json](../../schemas/agent_event_envelope.schema.json) and [schemas/task_spec.schema.json](../../schemas/task_spec.schema.json) — durable event identity and immutable worker dispatch packet contracts.
+17. [DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md](DIRECT_LOCAL_PC_AGENT_NO_EXTENSION_2026-12-04.md) — Windows-first PC/browser control, in-tab permission requests, exact CLI previews and revocable capability grants.
+18. [INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md](INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md) — exact model profile, MI300X compatibility verdict, launch/spend gates and bounded loop policy.
+19. [schemas/local_pc_access_request.schema.json](../../schemas/local_pc_access_request.schema.json), [schemas/local_pc_capability_grant.schema.json](../../schemas/local_pc_capability_grant.schema.json) and [schemas/agent_loop_policy.schema.json](../../schemas/agent_loop_policy.schema.json) — typed approval and finite execution limits.
+20. [CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md](CONSENTED_EXPERIMENTAL_ROUTING_AND_USER_RESOURCE_CONTRIBUTION_2026-12-04.md) — purpose-specific consent, experimental provider routing, resource contribution, advanced PC permissions and history reconciliation.
+21. [schemas/local_pc_access_request_v2.schema.json](../../schemas/local_pc_access_request_v2.schema.json), [schemas/local_pc_capability_grant_v2.schema.json](../../schemas/local_pc_capability_grant_v2.schema.json), [schemas/participation_consent.schema.json](../../schemas/participation_consent.schema.json), [schemas/resource_contribution_offer.schema.json](../../schemas/resource_contribution_offer.schema.json), [schemas/provider_route_policy.schema.json](../../schemas/provider_route_policy.schema.json), [schemas/intent_reconciliation_receipt.schema.json](../../schemas/intent_reconciliation_receipt.schema.json), [schemas/evaluation_policy.schema.json](../../schemas/evaluation_policy.schema.json) and [schemas/accelerator_backend_profile.schema.json](../../schemas/accelerator_backend_profile.schema.json) — v2 PC grants, consent, provider, resource and intent evidence contracts.
+22. [VALIDATION_RECEIPT_2026-12-04.md](VALIDATION_RECEIPT_2026-12-04.md) — successful mission-contract CI receipt and explicit limitations.
+23. [ADAPTIVE_AGENT_AUTONOMY_AND_ESCALATION_2026-12-04.md](ADAPTIVE_AGENT_AUTONOMY_AND_ESCALATION_2026-12-04.md) — QUICK/SMOKE/DEEP/LONG_HORIZON budget profiles, evidence-based extension and progress-aware stall handling.
+24. [HISTORICAL_INTENT_GAP_AUDIT_2026-12-04.md](HISTORICAL_INTENT_GAP_AUDIT_2026-12-04.md) — compare every imported request with exact code, symbols, tests and runtime evidence; find forgotten work without deleting source occurrences.
+25. [PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md](PLATFORM_ECOSYSTEM_USER_PARTICIPATION_AND_MULTIMODAL_FACTORY_2026-12-04.md) — multi-provider architecture, adaptable tab, purpose-specific contribution, experimental routing and commercial participation boundaries.
+26. [DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md](DATA_CAPTURE_AND_LOW_COST_STORAGE_ARCHITECTURE_2026-12-04.md) — out-of-band telemetry, authorized multimodal capture, Supabase/R2 split and cost-aware indexing.
+27. [EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md](EDITOR_AGENT_RUNTIME_AND_GPU_PORTABILITY_DECISION_2026-12-04.md) — Type-2/no-second-LLM evaluation, one-agent→two-worker MVP, durable tab across GPU teardown, Monaco/Theia/code-server decision and AMD/NVIDIA portability.
+28. [schemas/evaluation_policy.schema.json](../../schemas/evaluation_policy.schema.json) and [schemas/accelerator_backend_profile.schema.json](../../schemas/accelerator_backend_profile.schema.json) — deterministic evaluator contract and per-device vendor backend fingerprint. [schemas/compute_checkpoint_manifest.schema.json](../../schemas/compute_checkpoint_manifest.schema.json), [schemas/compute_resume_receipt.schema.json](../../schemas/compute_resume_receipt.schema.json), [schemas/compute_failover_policy.schema.json](../../schemas/compute_failover_policy.schema.json) and [schemas/web_source_evidence.schema.json](../../schemas/web_source_evidence.schema.json) — portable run checkpoints, replacement-instance resume, approved failover and web evidence provenance.
+29. [AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md](AUTOMATIC_FUNCTION_BACKLOG_AND_REPOSITORY_INTELLIGENCE_2026-12-04.md) — request-to-delivery guard, automatically refreshed next-action pool, Tree-sitter/SCIP exact-SHA graph indexing, hierarchical admission, per-node RAM placement and large-agent scheduling.
+30. [schemas/next_action_candidate.schema.json](../../schemas/next_action_candidate.schema.json) and [schemas/resource_reservation.schema.json](../../schemas/resource_reservation.schema.json) — durable candidate and node-local resource reservation contracts; see W2-12, W2-13 and W2-14 in the manifest.
+31. [delivery_guard.py](../../src/inference_factory/intent_reconciliation/delivery_guard.py), [priority.py](../../src/inference_factory/planning/priority.py) and [ram_allocator.py](../../src/inference_factory/resources/ram_allocator.py) — first tested deterministic function prototypes; they are not yet wired to live services.
+32. [RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md](RESOURCE_INTELLIGENCE_AND_DATA_ANNOTATION_EXECUTION_CONTRACT_2026-12-04.md) — binding contract for authorized source capture, screenshots, resource requests, anomaly investigation, multidimensional GoldenExample labels and the integrated Command Center Resource/Data Lab; W2-20, W6-18 and W6-21 own implementation.
+
+## Canonical truth and repository ownership
+
+- Miniature owns mission/task/run state, agent orchestration, leases, workspaces, model admission, evaluator and hosted Control Center.
+- Studious Pancake owns RepoIntel and Web3/flashloan domain evidence.
+- Miniature owns the standalone permissioned Local PC Agent and the Mission API/device command contract.
+- Scaling Chrome Extensions owns its optional browser extension, legacy capture/desktop adapters and local source Library; it is not required for direct PC control.
+- Cross-repository work must land in the canonical owner repository and be linked here by exact commit/PR/evaluation receipts.
+- Open or closed historical PRs are source references, not proof of merged/runtime-qualified capabilities.
+- Do not create a second scheduler, task ledger, Library, function registry or RepoIntel graph.
+
+## Trigger
+
+**Available now:** copy the contents of [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md) into a coordinator session in Antigravity/Codex or another host with repository access and genuine subagent/worktree support. Begin with W0 read-only audit. If the host cannot spawn independent subagents, report this and perform the audit sequentially. Never fabricate parallel sessions.
+
+**Not deployed yet:** /swarm plan, launch, status, pause, resume and stop via GitHub comments. These become executable only after a signed GitHub App webhook, authenticated Cloud Mission API, durable command/task state, scheduler and workers are implemented and deployed. A plain GitHub comment or this ChatGPT tab does not launch agents.
+
+## First useful tab
+
+The separate hosted web app becomes useful when it shows authenticated mission state, at least one real cloud worker, task events, a clickable agent inspector, a selected repository/function task, patch/evaluator evidence, a real STOP and restart recovery. Two overlapping isolated workers are the first parallelism qualification. GPU benchmarks, full archives, voice/video and Web3 actions are later capability expansions, not prerequisites for the first useful tab.
+
+This PR is a mission/dispatch specification. It does not itself deploy the hosted UI, webhook, workers or GPU runtime. The current local Krypton page at 127.0.0.1:8765 remains a separate local prototype until its real event/worker APIs and security boundaries are qualified.
+
+26. [DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md](DISTRIBUTED_AI_COMPUTE_EXCHANGE_2026-12-04.md) — multi-resource PC contributions, RAM/VRAM/cache semantics, node agents, heterogeneous AMD/NVIDIA inference, fair admission and 1,000-agent scale gates.
+27. [schemas/compute_node_capability.schema.json](../../schemas/compute_node_capability.schema.json), [schemas/resource_pool_snapshot.schema.json](../../schemas/resource_pool_snapshot.schema.json) and [schemas/resource_vector_reservation.schema.json](../../schemas/resource_vector_reservation.schema.json) — typed hardware inventory, aggregate capacity projection and unit-correct node-local reservations.
+
+28. [schemas/resource_contribution_offer_v2.schema.json](../../schemas/resource_contribution_offer_v2.schema.json) — strict typed contribution offer, schedule, network cap, owner controls and compensation policy.
+
+29. [RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md](RESOURCE_GOVERNOR_AND_COLLECTIVE_MODEL_INTELLIGENCE_EXPERIMENT_FACTORY_2026-12-04.md) — dynamic resource/thermal/acoustic governor, complexity-aware collective problem solving, broad distillation/latent reasoning/inference experiment catalogue, evidence aggregation and purpose-specific contribution rules.
+
+30. [OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md](OPEN_WORLD_AGENT_DAG_UI_OBSERVATION_AND_RESIDENTIAL_EGRESS_2026-12-04.md) — open-ended dynamic task graph, Sonnet-class evaluation, independent UI observer, click-to-outcome analytics, one integrated hardware participation package and future paid residential egress.
+
+
+## Live Command Center Eye and cross-chat relay
+
+- [REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md](REALTIME_OBSERVABILITY_AND_ASSISTANT_CONTEXT_RELAY_2026-12-04.md) — live agent counts, per-agent and combined tokens/sec, GitHub evidence relay, multi-chat ContextItem claims/acknowledgements, exact/near-duplicate handling and conservative Free-plan context budgets.
+- [schemas/agent_observability_snapshot.schema.json](../../schemas/agent_observability_snapshot.schema.json), [schemas/assistant_context_item.schema.json](../../schemas/assistant_context_item.schema.json) and [schemas/assistant_context_claim_receipt.schema.json](../../schemas/assistant_context_claim_receipt.schema.json) — typed observability and cross-assistant context identity/claim receipts.
+- W1-17 implements the metrics projection; W2-05 renders the Eye; W2-17 implements assistant ContextItem claims and acknowledgements; W2-18 relays high-signal evidence to GitHub. All remain implementation tasks, not deployed capabilities.
+
+
+## Low-cost continuous runtime, lossless thread and safe egress
+
+- [LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md](LOW_COST_CONTINUOUS_COMMAND_CENTER_AND_SAFE_EGRESS_2026-12-04.md) — Supabase/Neon/Postgres + R2/Queues cost split, Monaco→optional code-server, multilingual source memory, transparent internal context rollover, 1,000+ logical-agent scheduling and residential-IP-safe shared egress.
+- [schemas/conversation_segment_manifest.schema.json](../../schemas/conversation_segment_manifest.schema.json) — immutable internal segment/checkpoint manifest for one stable visible conversation thread.
+- [schemas/web_egress_policy.schema.json](../../schemas/web_egress_policy.schema.json) — shared per-host quotas, cloud egress route, 429/403 behavior and explicit residential-IP denial.
+- **W2-19** implements persistent thread continuity and automatic internal segment rollover; **W3-07** implements the shared Web Egress Broker; **W6-10** qualifies 1,000+ logical agent records separately from actual running processes/model streams.
+- Current design rejects literal infinite context/bandwidth claims. Miniature can preserve an effectively unbounded archive over time within explicit storage, retention, cost and retrieval-quality limits. ChatGPT Free's own context window and user interface remain outside Miniature's control.
+
+32. [LIVE_SWARM_OBSERVER_AUTHOR_DATA_PROVENANCE_AND_CHATGPT_PARTNER_SURFACE_2026-12-04.md](LIVE_SWARM_OBSERVER_AUTHOR_DATA_PROVENANCE_AND_CHATGPT_PARTNER_SURFACE_2026-12-04.md) — observer-to-author mode, live cursor/event transfer, data-family/training lineage, Inkling Sonnet-5.5-class target, ChatGPT partner app boundary.
+33. [CHATGPT_LIVE_SWARM_SUPERVISOR_HANDOFF_PROMPT_2026-12-04.md](CHATGPT_LIVE_SWARM_SUPERVISOR_HANDOFF_PROMPT_2026-12-04.md) — copy-ready new-chat supervisor prompt to fetch the latest PR/CI, pull live event deltas where connected, audit agent evidence and hand off a compact next-chat packet.
+
+
+## Adaptive resource optimization, Telegram mirror and broader data formats
+
+- [RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md](RESOURCE_SELF_OPTIMIZATION_ADAPTIVE_EGRESS_TELEGRAM_AND_FORMATS_2026-12-04.md) — event-driven agent review of shell/resource inefficiency; adaptive rather than fixed per-host egress; human CAPTCHA checkpoint in the same allowed session; controlled customer-authorized egress QA; Telegram secondary mirror; broad typed-format inventory; foundational server services.
+- Schemas: [resource_friction_event.schema.json](../../schemas/resource_friction_event.schema.json), [optimization_proposal.schema.json](../../schemas/optimization_proposal.schema.json), [storage_format_manifest.schema.json](../../schemas/storage_format_manifest.schema.json), [telegram_mirror_receipt.schema.json](../../schemas/telegram_mirror_receipt.schema.json) and updated [web_egress_policy.schema.json](../../schemas/web_egress_policy.schema.json).
+- New tasks: W2-20 platform self-optimization; W3-09 Telegram private-channel mirror; W5-04 format registry/quarantine; W6-17 independent residential-egress marketplace safety gate.
+- W3-07 now uses shared adaptive host+API-route quotas rather than one fixed request per domain. CAPTCHA is a same-session human checkpoint, and a refusal cannot trigger exit rotation.
+- W6-15 is constrained to verified customer-authorized QA destinations, not general proxy resale or bypass access.
+
+
+## Open-source agent workbench and harness candidates
+
+- [OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md](OPEN_SOURCE_AGENT_IDE_AND_HARNESS_RUNTIME_EVALUATION_2026-12-04.md) — evaluate BB (web/desktop/CLI/HTTP API agentic IDE, MIT) and David Ondrej's Cloudroom Core (self-hosted Rust CLI harness runtime, Apache-2.0) as optional adapters.
+- **W3-10** compares BB, Cloudroom Core, BB+Cloudroom and Miniature-native Monaco/process/ACP against the same CPU-only synthetic tasks. It tests session mapping, security, STOP, persistence, cost, resource use and accepted coding goodput.
+- Miniature keeps Mission DAG, TaskSpec, leases/fencing, permissions, budgets, source memory, STOP, evaluator and integration writer. No BB/Cloudroom adoption before a hash-pinned independent DecisionReceipt.
+- Never expose BB unauthenticated remote dev API or Cloudroom Core through public Funnel/open ports.
+
+
+## Golden data, interactive external floors and partner discovery
+
+- [GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md](GOLDEN_DATA_AGENT_FLOORS_AND_CONSENTED_PARTNER_DISCOVERY_2026-12-04.md) — end-to-end aim identification and evidence iteration; independent golden-data quality and rights gates; Internet/app/AI/coding/ChatGPT floor adapters; opt-in collaboration capsules; sender-approved one-page partner pitches; double opt-in, private decline, revoke and funded-credit rules.
+- **W3-11** specifies the shared external-app and AI floor event contract. **W6-18** owns golden-data selection and adjudication. **W6-19** owns the opt-in partner discovery and pitch workflow. **W6-20** is the independent privacy/fairness/security/economics launch gate.
+- Partner discovery is `NOT_ENABLED`; only owner-approved collaboration capsules are eligible. A decline leaves all unshared content private. The already-delivered pitch cannot be guaranteed erased from recipient copies. A 50% discount is only an illustrative target, never a promise.
+- Golden-data quality never grants data-use or model-training rights. The existing source-to-dataset eligibility gate remains mandatory.
+- [OBSERVER_AUTHOR_REALTIME_AIM_EVOLUTION_AND_CONTEXT_HANDOFF_2026-12-04.md](OBSERVER_AUTHOR_REALTIME_AIM_EVOLUTION_AND_CONTEXT_HANDOFF_2026-12-04.md) — observer write/share modes, live AimSpec evolution, exhaustive typed evidence envelope, replay-safe data transfer, new-chat supervisor handoff and explicit evaluation gates.
+- [MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md](MEMORY_FABRIC_AND_PROVIDER_FOUNDATION_2026-12-04.md) — one continuous visible conversation across internal context/session rollovers; federated storage/BYOS and encrypted replica tiers; current server/provider role matrix; adaptive high-parallelism egress; Telegram's secondary-mirror boundary; emerging data-format inventory.
+- **W0-08** performs the no-spend Type-2 review of the minimum server/provider portfolio beyond AMD. It is an architecture assessment, not a provider provisioning task.
+
+34. [MI300X_FASTEST_PATH_AND_AGENT_INFERENCE_FLOOR_2026-12-04.md](MI300X_FASTEST_PATH_AND_AGENT_INFERENCE_FLOOR_2026-12-04.md) — binding route for early one-chip baseline, ROCm optimization, VS Code-style Agent & Inference Floor, independent agent/model concurrency ramps and the sustained 30M coding completion output tokens/hour gate.
+
+
+## Free ChatGPT supervision, pinned multi-review and Telegram BYOS
+
+- [FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md](FREE_CHATGPT_BRIDGE_PINNED_REVIEWS_TYPED_CONTEXT_AND_TELEGRAM_BYOS_2026-12-04.md) — manual ChatGPT Free review bridge, exact-commit ReviewAssignments for parallel chats, typed ContextRevisionProposal approval and safe GitHub projection, Telegram user-account BYOS separate from Bot API mirroring, searchable tenant-scoped archive, and current storage/provider limits.
+- **W2-21** pins each review packet to exact repository/PR/file/artifact hashes and accepts only matching reviewer receipts; changed heads make old reviews stale for the new head.
+- **W2-22** turns source-linked observations into typed, append-only context change proposals; approved patches pass existing CI/evaluator and the single integration writer before GitHub changes.
+- **W5-05** evaluates a separate user-authorized Telegram TDLib/MTProto archive adapter. W3-09 remains the compact Bot API mirror; neither replaces the canonical Source Library/EventStore or independent backup.
+- ChatGPT Free stays USER_MEDIATED_UI, not a backend API/pooled token allowance. Four review chats receive four immutable bounded packets and return explicit assignment/hash receipts.
+
+
+## Free Codex Local, coding-capacity aggregation and further SOTA research
+- [FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md](FREE_CODING_HARNESS_AGGREGATION_AND_INNOVATION_FINANCING_RESEARCH_2026-12-05.md) — corrected ChatGPT Free/Codex Local path, hosted Codex/app approval boundaries, Cloudroom compute-credit vs model-token separation, local VS Code/PC access, typed free-capacity routing, live reviewer coverage/emoji aliases, user data lifecycle, multi-resource placement, SOTA interop research and non-dilutive financing readiness.
+- **W0-09** — no-spend Type-2 review of Temporal/Restate/Hatchet/DBOS, LangGraph/PydanticAI/Mastra, MCP/A2A/AG-UI/ACP, OpenTelemetry/OpenLineage/MLflow/DVC/lakeFS and Ray resource placement; no duplicate control plane.
+- **W1-18** — user data access/retrieval/export, correction, restriction, consent withdrawal, deletion, retention, legal holds, security suspension and restore agreement/control qualification.
+- **W4-11** — user-owned local Codex Free harness and dynamic eligible-free-coding-capacity registry; no transferable subscriptions, no hidden credentials, no unlimited-token claim.
+- **W6-22** — no-spend evidence-based non-dilutive financing, company unit-economics and debt-capacity research; USD 1B facility feasibility remains NOT_ESTIMABLE without verified financial/collateral evidence.
+- **W2-17/W2-21** now define live review coverage and emoji status aliases. The remaining six of ten tickets stay visibly READY after four assignments are claimed; emoji reactions are presentation only, never proof of pickup or completion.
+- **W6-08** now explicitly prefers the smallest feasible node for small jobs and reserves large compatible nodes for workloads that need them, using the existing typed resource-vector allocator.
+
+
+## ChatGPT Free app bridge, browser IDE and defensive swarm security
+
+- [CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md](CHATGPT_FREE_APP_BRIDGE_AND_SECURE_BROWSER_IDE_2026-12-05.md) — preferred ChatGPT integration research path via a published Apps SDK/MCP app; distinguishes app-directory distribution, private custom MCP, read-only ChatGPT GitHub connector and external website plan usage; defines a Miniature GitHub App/workspace flow, browser IDE candidates and an isolated attacker/defender security lab.
+- **W3-12** — official Miniature ChatGPT Apps SDK/MCP supervisor app with Free/Latvia/EEA distribution gate and manual fallback.
+- **W6-23** — isolated defensive swarm security/resilience lab using disposable clones, synthetic tenants, bounded attacker/defender agents and independent evaluation.
+- **W3-02/W3-10** — compare Monaco, code-server, OpenVSCode Server and Theia separately from Cloudroom/BB harnesses. Cloudroom Core is not the VS Code web editor; do not fork it for IDE UI without measured need.
+- **W4-11 is deferred/optional** — local Codex CLI is not a requirement for the first user-facing Miniature site or ChatGPT Free supervisor path.
+- **W2-20** adds function/symbol-level refactoring with characterization, property/fuzz/mutation tests, matched performance/security benchmarks and independent promotion.
+
+
+## Product expansion and commercial qualification
+
+[PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md](PRODUCT_EXPANSION_AND_MARKET_QUALIFICATION_2026-12-05.md) — future product agreement and tasks: ChatGPT/GitHub route matrix, browser-first Tab/IDE, Cloudroom Core alternatives, selected-tab video/voice capture, Telegram 100K-tenant search/indexing, data labelling, compute rewards economics, security lab, SaaS experiments and illustrative investor scenarios. See W3-13 and W7-01..W7-08 in the manifest.
+
+
+## GitHub PR Inbox, agent cognition and product legal draft
+
+- [GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md](GITHUB_PR_INBOX_AND_CHATGPT_REVIEW_FEDERATION_2026-12-05.md) — webhook-first PR ingestion, manual Sync GitHub, bounded reaction reconciliation, PR snapshots, emoji/comment command mapping, pinned review packets and per-chat USED/PICKED_UP tracking.
+- [ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md](ADAPTIVE_AGENT_COGNITION_CONTEXT_LINEAGE_AND_EVALUATION_2026-12-05.md) — intelligence acquisition motto; T1/T2/T3 adaptive thinking; numeric context lineage; compression; agent scorecards and independent peer evaluation.
+- [../legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md](../legal/TERMS_OF_SERVICE_PRIVACY_AND_DATA_USE_DRAFT_2026-12-05.md) — draft only for legal review; selected-library grant, GitHub/ChatGPT rights, local-model and transcript-only retention defaults, Telegram source gate and missing privacy/legal decisions.
+- **W0-10** — tool discovery and learn-before-build: inspect upstream source, license, SBOM, security, pin and test candidates in disposable sandboxes before choosing reuse/adapter/fork/build.
+- **W2-23/W2-24/W2-25** — adaptive cognitive depth, context lineage/compression and independent agent scorecards.
+- **W3-14/W3-15** — GitHub PR Inbox/webhook/manual sync and parallel ChatGPT review-assignment federation with per-assignment used tracking.
+- **W7-10/W7-11** — startup thesis/milestones and Terms/Privacy legal-review work.
+- North-star direction: one browser Tab, one connected repository, one verified patch loop. External models, raw video storage, Telegram AI ingestion, local CLI, compute rewards and broad marketplace expansion are not MVP prerequisites.
+
+
+
+## ChatGPT-authored PR signals, Telegram personal voice archive and startup funding
+
+- [MULTI_AGENT_FRAMEWORK_FAILURE_MODES_AND_OPEN_SOTA_2026-12-05.md](MULTI_AGENT_FRAMEWORK_FAILURE_MODES_AND_OPEN_SOTA_2026-12-05.md) — current CrewAI/LangGraph/AutoGen-Microsoft Agent Framework/Hugging Face comparison, production failure hypotheses, long-horizon/coordination/observability/security open SOTA and matched benchmark plan.
+- [STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md](STARTUP_FUNDING_TELEGRAM_ARCHIVE_AND_MARKET_EXPANSION_2026-12-05.md) — founder's personal Telegram voice archive use case, visible Chromium/TDLib navigation, resumable message cursor, Russian/English transcript-only Library, BYOS/unlimited-storage qualification, ChatGPT-authored emoji demo, urgent STOP, safe production deployment, EU grants/AI Factory compute, Latvia/EU tax and talent comparison, ads and 1K-user model.
+- **W0-11/W0-12** — version-pinned multi-agent framework failure benchmarks and event-driven SOTA/network-interconnectivity research.
+- **W2-26** — multilingual normalized intent identity and temporal idea evolution: exact/normalized/semantic duplicates, extensions, conflicts, supersession, novelty delta and preserved original occurrences.
+- **W3-16** — ChatGPT-authored GitHub reactions as an assistant-to-Miniature signal protocol; reaction polling is asynchronous, while App/comment/Tab commands provide the urgent STOP path.
+- **W3-18** — GitHub-connected preview/staging/production deployment with exact SHA, protected secrets, approval, canary and rollback.
+- **W5-06** — personal Telegram voice archive/transcription candidate with visible session, message-ID cursor, resumable downloads, Russian/English transcript and raw-audio discard by default.
+- **W7-12..W7-15** — EU non-dilutive funding/AI compute and jurisdiction research; video/ad monetisation; Telegram BYOS/storage economics; 1,000-registered-user financial sensitivity.
+
+The Telegram personal archive is a specific future research case, not a blanket permission to use every private channel or to create a shared AI/ML corpus. The “unlimited free storage” statement is not approved as a Miniature guarantee; W7-14 must qualify actual platform limits, rights, restore and cost first.

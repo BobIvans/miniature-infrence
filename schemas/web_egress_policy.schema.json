@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/web_egress_policy.schema.json",
+  "title": "WebEgressPolicy",
+  "description": "A mission-scoped shared egress policy for all research workers and browsers. The gateway protects the user's residential IP and coordinates host-level request budgets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adaptive_control",
+    "conditional_requests",
+    "contributor_residential_egress",
+    "created_at",
+    "default_route",
+    "human_challenge",
+    "local_residential_ip_egress",
+    "max_bytes_per_task",
+    "max_concurrent_requests_per_host",
+    "max_requests_per_host_per_hour",
+    "minimum_interval_ms_per_host",
+    "mission_id",
+    "on_http_403_or_captcha",
+    "on_http_429",
+    "policy_id",
+    "proxy_rotation_to_bypass_blocks",
+    "residential_egress_use",
+    "respect_robots_policy",
+    "respect_site_terms_and_api_quotas",
+    "rpc_is_separate_pool",
+    "schema_version",
+    "shared_cache"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "web-egress-policy.v1"
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "default_route": {
+      "enum": [
+        "CLOUD_DATACENTER_EGRESS",
+        "AUTHORIZED_SEARCH_API_ONLY",
+        "DENY"
+      ]
+    },
+    "local_residential_ip_egress": {
+      "const": false
+    },
+    "contributor_residential_egress": {
+      "const": false
+    },
+    "allowed_hosts": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 10000,
+      "items": {
+        "type": "string",
+        "maxLength": 253
+      }
+    },
+    "blocked_hosts": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 10000,
+      "items": {
+        "type": "string",
+        "maxLength": 253
+      }
+    },
+    "max_concurrent_requests_per_host": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Per-host authorized ceiling; runtime concurrency is adaptive and starts at adaptive_control.cold_start_concurrency. This value is not a universal concurrency default."
+    },
+    "minimum_interval_ms_per_host": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 3600000
+    },
+    "max_requests_per_host_per_hour": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "max_bytes_per_task": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "respect_robots_policy": {
+      "const": true
+    },
+    "respect_site_terms_and_api_quotas": {
+      "const": true
+    },
+    "shared_cache": {
+      "const": true
+    },
+    "conditional_requests": {
+      "const": true
+    },
+    "on_http_429": {
+      "const": "HONOR_RETRY_AFTER_BACKOFF_AND_HOST_CIRCUIT_BREAKER"
+    },
+    "on_http_403_or_captcha": {
+      "const": "STOP_ROUTE_AND_REQUIRE_AUTHORIZED_SOURCE"
+    },
+    "proxy_rotation_to_bypass_blocks": {
+      "const": false
+    },
+    "user_agent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "rpc_is_separate_pool": {
+      "const": true
+    },
+    "rpc_endpoint_allowlist": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 1000,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "adaptive_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "cold_start_concurrency",
+        "minimum_concurrency",
+        "authorized_concurrency_ceiling",
+        "increase_after_successful_windows",
+        "max_increase_step",
+        "decrease_on_429",
+        "honor_retry_after",
+        "decrease_on_latency_regression",
+        "authorization_required_to_raise_ceiling"
+      ],
+      "properties": {
+        "mode": {
+          "const": "ADAPTIVE_PER_HOST_AND_ROUTE"
+        },
+        "cold_start_concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "authorized_concurrency_ceiling": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "increase_after_successful_windows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_increase_step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decrease_on_429": {
+          "const": true
+        },
+        "honor_retry_after": {
+          "const": true
+        },
+        "decrease_on_latency_regression": {
+          "const": true
+        },
+        "authorization_required_to_raise_ceiling": {
+          "const": true
+        }
+      }
+    },
+    "human_challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captcha_action",
+        "continue_after_user_solves",
+        "continue_same_authorized_session",
+        "automated_bypass_allowed",
+        "switch_egress_after_challenge_denial"
+      ],
+      "properties": {
+        "captcha_action": {
+          "const": "PAUSE_AND_REQUEST_USER_IN_SAME_AUTHORIZED_SESSION"
+        },
+        "continue_after_user_solves": {
+          "type": "boolean"
+        },
+        "continue_same_authorized_session": {
+          "const": true
+        },
+        "automated_bypass_allowed": {
+          "const": false
+        },
+        "switch_egress_after_challenge_denial": {
+          "const": false
+        }
+      }
+    },
+    "residential_egress_use": {
+      "const": "DISABLED_EXCEPT_SEPARATE_APPROVED_CUSTOMER_AUTHORIZED_TEST_SESSION"
+    }
+  }
+}

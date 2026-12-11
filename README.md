@@ -4,6 +4,14 @@ A portable, evidence-driven inference factory and universal agent shell. The act
 
 The first objective is not to maximize raw token counts or agent count. It is to maximize independently verified useful work and quality-adjusted committed output per dollar.
 
+## Canonical one-PR Command Center campaign
+
+The current coordinated browser Command Center and agent-swarm build is tracked by the [single parent mission PR #94](https://github.com/BobIvans/miniature-infrence/pull/94). Start at [START_HERE_SINGLE_PR_SWARM.md](docs/mission/START_HERE_SINGLE_PR_SWARM.md). Repository engineering, agent contracts, schemas and logs are in English; user-facing conversation is in Russian.
+
+The mission starts with a read-only W0 audit. A copy-ready coordinator prompt is available in [SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md](docs/mission/SINGLE_PR_CODING_AGENT_DISPATCH_PROMPT_2026-12-04.md). It can be pasted into Antigravity/Codex only where the host actually supports independent subagents and isolated worktrees. A GitHub comment is not an executable trigger until the authenticated webhook and Cloud Mission API are implemented and deployed. The current ChatGPT conversation tab is not the deployed Command Center.
+
+For this campaign, workers use separate branches/worktrees and path leases, but only one integration writer updates the parent PR. Do not create one child PR per Miniature task. Cross-repository source changes remain in the canonical owner repository and are referenced by exact commit/PR receipts here.
+
 ## Current execution order
 
 1. **[Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane](docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md)** — first coding-agent assignment. Build one durable control plane for bounded long-running parallel work: goal/task graph, task ledger, leases/fencing, isolated worktrees, ChangeIntent, evaluator, budget governor, inference admission, telemetry, recovery and local scale simulation. No GPU/cloud spend.
@@ -37,6 +45,14 @@ Therefore:
 - A smaller model or V4-0731 can be used only as a clearly named platform control; it is not 1017 evidence.
 - Do not silently substitute FP8 (0909), V4-0731, a derivative quantization or a multi-GPU/per-GPU-normalized result.
 - One physical GPU is the active budget envelope. No MI355X rental or 8× MI300X node is part of this campaign.
+
+### Inkling 2 Mini compatibility note
+
+The upstream Inkling 2 Mini checkpoint is about 20GB, 26.4B parameters and has a fixed three-pass looped core. Stock upstream ROCm serving remains **BLOCKED_PLATFORM_COMPATIBILITY** for the exact Mini/MI300X lane in the current vLLM support note.
+
+A separate third-party candidate, `seekr-org/Inkling-2-Mini-FP8-ROCm`, reports a 29GB row-scaled E4M3FNUZ conversion and a custom ROCm vLLM build on one MI300X. Its published model card reports 122.2 end-to-end output tokens/s at concurrency 8; these are author-reported results, not our measurements. The fork's source repository/full commit and all immutable model file hashes are not yet pinned. Mission task W4-05 performs a no-spend provenance audit before model download or GPU launch; until it passes independent reproduction, the candidate remains **EXPERIMENTAL** and the default compatibility resolver remains blocked.
+
+At 122.2 end-to-end output tokens/s, the reported rate is about 439,920 tokens/hour; the 30M/hour target requires about 8,333 output tokens/s, roughly 68 times higher. It is not currently qualified. See [the launch gate and benchmark sequence](docs/mission/INKLING_2_MINI_MI300X_COMPATIBILITY_AND_LAUNCH_GATE_2026-12-04.md).
 
 ## Agent-scale architecture
 

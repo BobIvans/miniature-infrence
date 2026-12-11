@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniature-infrence.local/schemas/storage_format_manifest.schema.json",
+  "title": "StorageFormatManifest",
+  "description": "Content-addressed manifest for an original object and its versioned type-specific derivatives, including opaque/unsupported formats.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "tenant_id",
+    "source_sha256",
+    "byte_length",
+    "detected_mime",
+    "format_family",
+    "detection_method",
+    "ingested_at",
+    "storage_ref",
+    "classification",
+    "parser_state",
+    "provenance",
+    "consent",
+    "retention",
+    "derivatives"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "storage-format-manifest.v1"
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "original_filename": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1024
+    },
+    "detected_mime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "detected_magic_signature": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "format_family": {
+      "enum": [
+        "CONVERSATION",
+        "RELATIONAL_DB",
+        "COLUMNAR",
+        "EVENT_SCHEMA",
+        "WEB_ARCHIVE",
+        "DOCUMENT",
+        "CODE_BUILD",
+        "AI_MODEL",
+        "VECTOR_INDEX",
+        "AUDIO",
+        "VIDEO_IMAGE",
+        "TELEMETRY",
+        "ARCHIVE_BINARY",
+        "SECRET_IDENTITY",
+        "CHECKPOINT_CACHE",
+        "UNKNOWN"
+      ]
+    },
+    "format_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "format_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "detection_method": {
+      "enum": [
+        "MAGIC_AND_MIME",
+        "CONTENT_SNIFF",
+        "PROVIDER_EXPORT_MANIFEST",
+        "USER_DECLARED",
+        "UNKNOWN"
+      ]
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "storage_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "classification": {
+      "enum": [
+        "PRIVATE",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "PUBLIC",
+        "UNKNOWN"
+      ]
+    },
+    "parser_state": {
+      "enum": [
+        "QUARANTINED",
+        "OPAQUE_PRESERVED",
+        "SUPPORTED",
+        "PARSED",
+        "FAILED",
+        "UNSUPPORTED",
+        "BLOCKED"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_uri",
+        "producer",
+        "parser_registry_version"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "producer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "parser_registry_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose_id",
+        "consent_receipt_id",
+        "authorized"
+      ],
+      "properties": {
+        "purpose_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "consent_receipt_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "authorized": {
+          "type": "boolean"
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "expires_at",
+        "deletion_lineage_enabled"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "deletion_lineage_enabled": {
+          "const": true
+        }
+      }
+    },
+    "derivatives": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "sha256",
+          "transform",
+          "transform_version",
+          "derived_only"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "transform": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "transform_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 35
+          },
+          "source_offsets": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "derived_only": {
+            "const": true
+          }
+        }
+      }
+    },
+    "quarantine_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    },
+    "extraction_error_class": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "processing_cost_microusd": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  }
+}
