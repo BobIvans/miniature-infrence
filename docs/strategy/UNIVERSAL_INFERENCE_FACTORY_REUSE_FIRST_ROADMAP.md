@@ -361,6 +361,7 @@ This table is the operational answer to the earlier six-layer brainstorm. “Rea
 - AITER's operator-level speedups do not multiply into the same end-to-end speedup. Profile one hot path and measure the complete request.
 - Quantization reduces memory/compute cost only through a supported implementation; it does not certify unchanged model capability. Compare task quality, code correctness and language/reasoning quality.
 - The current upstream DeepSeek V4.1 recipe has model-specific DSpark settings and AMD-specific overrides. Do not reuse the previous 1017 assumptions for the selected 1214 checkpoint without pinning its exact model revision and passing the same startup/correctness/stress gates.
+- At review time, the main vLLM recipe and the separate vLLM Recipes repository show different AMD adaptive-verification settings for DeepSeek V4.1-Flash (the former lists MI300X as enabled; the latter documents an AMD override with adaptive verification disabled). Treat this as upstream/version drift: pin the exact vLLM commit, recipe source and container, then prove the option starts and passes correctness/stress on the target device before enabling it.
 
 ## 12. Universal GitHub Function Discovery and Integration Factory
 
