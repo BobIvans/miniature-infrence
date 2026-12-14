@@ -25,6 +25,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 - [Agent-shell tooling decision matrix](docs/architecture/AGENT_SHELL_TOOLING_DECISION_MATRIX.md) — durable execution, MCP, A2A and observability boundaries.
 - [Advanced swarm architecture index](docs/architecture/ADVANCED_SWARM_INDEX.md) — recursive goals, ChangeIntent, reusable primitives, cache-aware execution, evidence and security.
 - [Inference evidence and coding-goodput workstreams](docs/roadmap/INFERENCE_EVIDENCE_AND_GOODPUT_WORKSTREAMS.md) — INF-074..INF-082 for replay, profiling, accepted coding work, capability governance, security, memory fidelity and operator control.
+- [Universal inference factory reuse-first roadmap](docs/strategy/UNIVERSAL_INFERENCE_FACTORY_REUSE_FIRST_ROADMAP.md) — proposed future model matrix (Nanbeige4.3-3B, Inkling-2-Mini, DeepSeek-V4.1-Flash-1214), capability-driven profiles, upstream reuse and staged implementation; does not change the active one-MI300X credit campaign.
 
 
 ## Hardware and model reality
