@@ -460,3 +460,133 @@ The fastest low-risk sequence is **not** “install all repos into one Python en
 7. Only then generalize the winning profile into the universal deployment manifest.
 
 The discovery/integration pipeline should automate source inspection and compatibility reports in parallel, but should not block the first serving baseline or introduce another task graph. Every accepted capability becomes a versioned manifest and a small adapter/PR; every failed attempt becomes a provenance-rich rejected receipt so the same dependency or compatibility problem is not rediscovered.
+
+
+## 15. Final de-duplicated application stack (canonical priority list)
+
+**This section supersedes any broader or ambiguous “install all tools” wording earlier in this research pack.** The final stack is deliberately small. A component enters the active profile only when it has a distinct owner/function and is compatible with the exact model, GPU, ROCm build and workload.
+
+### 15.1 Core applications — use once, not as alternatives
+
+| Priority | Application / component | Owns this responsibility | Decision |
+|---|---|---|---|
+| P0 | **AMD ROCm + one pinned `rocm/vllm` container image** | Driver-compatible userspace, PyTorch/ROCm/vLLM dependency closure and reproducible serving environment | One official image per qualified profile. Pin digest/tag; no `:latest` in benchmark receipts. |
+| P0 | **vLLM V1** | OpenAI-compatible API, model loading, scheduler, continuous/in-flight batching, paged KV allocation, built-in prefix caching, chunked prefill and supported graph execution | The only default serving engine in the first reference lane. |
+| P0 | **ROCm AITER** | AMD-specific operator/kernel implementation selected by vLLM: supported linear/GEMM, MoE, RMSNorm, MHA/MLA/attention paths | Use the vLLM-integrated library with `VLLM_ROCM_USE_AITER=1` where supported. It is not a second inference server. Verify selected backends in logs and traces; feature flags are not proof that every operator uses AITER. |
+| P0 | **AMD SMI / `amd-smi` + ROCm hardware probe** | ASIC, HBM, firmware, physical/logical device enumeration, accelerator/memory partition capabilities, clocks/power and device health | Read-only discovery first; partition changes are separate, owner-approved experiments. |
+| P0 | **ROCprofiler-SDK / `rocprofv3`** | End-to-end GPU trace: HIP API, kernel dispatch, memory copies, allocations and scratch | Use on the baseline and only when diagnosing; tracing is measurement infrastructure, not an inference accelerator. |
+| P0 | **Docker + `uv`** | Containerized ROCm engine dependencies + locked Python control-plane dependencies | Keep GPU runtime packages inside the pinned container; use `uv` for the factory/control-plane environment, not to replace ROCm image/driver pinning. |
+| P0 | **vLLM serving benchmark + factory-owned receipt/evaluator** | Matched request replay, output TPS/latency/quality/cost measurements | Reuse vLLM's benchmark client where suitable; keep a single canonical schema and replay corpus in Miniature Inference. Add a separate evaluator (for example lm-evaluation-harness) only for the task/model quality suite. |
+
+### 15.2 Optional alternatives — do not run as one combined runtime
+
+| Priority | Component | What it duplicates / how it differs | Decision |
+|---|---|---|---|
+| P1 | **ATOM, preferably via its official vLLM out-of-tree plugin for a vLLM-owned serving process** | Alternative AMD model/backend execution path. Its plugin can reuse vLLM's API, engine and scheduler, but may bring a different AITER/build dependency and override model execution. | Make a separate pinned profile and benchmark it against the P0 vLLM+AITER baseline. Do not activate vLLM AITER and ATOM overrides blindly in one profile; inspect actual backend ownership and package compatibility. ATOM also has a native server, but that is a separate serving-engine lane—not an extra server to stack on the same replica. |
+| P2 | **SGLang** | Alternative serving engine with RadixAttention/cache-aware scheduling and its own router | Separate A/B lane only if vLLM/ATOM leave a measured gap or a target model has better SGLang support. Never combine vLLM and SGLang schedulers in one replica. |
+| P2 | **PyTorch TunableOp** | Narrow GEMM/batched-GEMM algorithm tuning across rocBLAS/hipBLASLt; not a universal model or scheduler auto-tuner | Optional one-time tuning experiment for identified GEMM bottlenecks. Save results and benchmark warmed runtime; don't leave broad tuning enabled in production without proving benefit. |
+| P2 | **AMD Quark** | Offline weight/activation/KV quantization and export; not a serving engine | Use only when model memory or measured math throughput justifies a precision experiment. Keep original checkpoint and calibration/evaluation records. |
+| P2 | **FlashInfer ROCm** | Alternative attention/decode kernel library; overlaps AITER attention functionality | Not in the default MI300X stack. Test only a specific supported operation through a compatible engine integration, against AITER on the same model/workload. |
+| P2 | **XGrammar (or the engine's built-in structured-output backend)** | Grammar-constrained JSON/regex/CFG generation, not general token throughput | Use only for structured-output tasks. Do not install a second grammar stack if the chosen engine already exposes a compatible implementation. |
+| P2 | **RouteLLM OR optillm, not both initially** | Application/model selection or reasoning strategy proxy; not GPU scheduling, KV or kernel acceleration | Exclude from the raw-throughput core. Evaluate later for quality-adjusted work/cost. Best-of-N, MCTS and MoA can multiply generated tokens and latency, so count them as extra compute rather than a free speedup. |
+
+### 15.3 Conditional distributed/memory components — choose one architecture
+
+| Component | Distinct purpose | Activation condition | Non-duplication rule |
+|---|---|---|---|
+| **LMCache** | KV cache offload/reuse connector, with HIP/ROCm build path | HBM KV pressure, repeated prefill or a supported cross-replica transfer use case is measured | First candidate for a vLLM-compatible KV tier. It is not needed just because the model has a long context. |
+| **Mooncake** | Distributed KV/object store and transfer architecture | Multiple serving pools/nodes and meaningful cross-pool KV reuse/transfer | Alternative distributed cache design; do not deploy alongside LMCache as a second general KV source without a measured multi-tier design. |
+| **MoRI / NIXL** | AMD-oriented GPU memory/transport and connector layer for transfers/collectives | Matching RDMA/network and multi-GPU/multi-node topology exists | Transport primitive, not a KV cache policy. Use only if the selected serving connector (for example llm-d) explicitly supports the exact transport. |
+| **llm-d** | Kubernetes/distributed gateway and prefill/decode pool orchestration | Multiple prefill/decode worker pools and operational need for disaggregation | One distributed control/router plane. It is not a local single-card speed optimization. |
+| **SGLang Router** | SGLang worker routing and cache-aware selection | SGLang replicas are deployed and need a router | Do not put it in front of llm-d or another router unless the topology explicitly calls for layered routing and the extra hop is measured. |
+
+### 15.4 Explicitly do not add as separate dependencies
+
+- **fastsafetensors:** AMD's official vLLM ROCm Docker guidance already sets `SAFETENSORS_FAST_GPU=1` in the image. Keep the upstream path; do not add a competing loader unless profiling shows the image's loader is insufficient.
+- **A separate chunked-prefill package, prefix-cache package, PagedAttention package or continuous-batching scheduler:** these are serving-engine responsibilities already supplied by vLLM V1 (or the chosen alternative engine). Do not build a parallel scheduler/cache.
+- **mini-infer:** useful reference/demo, but overlaps the server/scheduler/cache baseline; do not add beside vLLM.
+- **Nix + Pixi + Bazel in addition to Docker + uv:** not a universal dependency fix. Add a second build system only for a demonstrated native/toolchain closure problem.
+- **A second repository graph or agent/task ledger:** Studious Pancake remains RepoIntel owner; Miniature Inference's existing task and evidence architecture remains canonical.
+- **One “universal autotuner” from ATOM:** ATOM has serving benchmarks, scripts, result schemas and tuning patches for particular models/operations, but the reviewed tree does not establish a general framework-agnostic `atom.autotuner` that automatically discovers the Pareto frontier for arbitrary vLLM/SGLang/ATOM profiles. Build the small experiment controller around existing benchmark APIs; do not depend on an unverified generic autotuner claim.
+
+### 15.5 Default feature policy for the MI300X P0 lane
+
+| Feature | Default policy | Reason |
+|---|---|---|
+| AITER master switch | ON only in the pinned AITER-enabled profile, then verify actual selected kernels | AITER is an operator library; not every model/operator/backend is eligible. |
+| Continuous batching | Engine default | Native serving responsibility. |
+| Chunked prefill | Engine default when supported; tune `max_num_batched_tokens` | V1 enables chunked prefill where possible; scheduler already arbitrates prefill/decode. |
+| Prefix caching | Engine default when supported | vLLM V1 already enables it by default; don't add RadixAttention as a second cache. |
+| Paged KV | Engine default | Built-in memory management. |
+| FP8 KV cache | Candidate, not universal default | Current vLLM docs specify ROCm support for FP8 E4M3. Verify model scale handling, quality and concurrency on the exact build. |
+| INT4 / UltraQuant / TurboQuant KV | OFF by default | A generic CLI enum or another accelerator's result does not establish the MI300X backend path. Require exact ROCm backend + model correctness tests. |
+| `--num-scheduler-steps 8` or similar | Do not hard-code | Sweep only if the selected vLLM build exposes the option and a CPU scheduling bottleneck is measured. |
+| HIP graph capture | Engine/model/hardware profile only | Graph compatibility and capture mode differ by backend/model; capture can also consume memory. |
+| DSpark/MTP/EAGLE/lookahead | Only exact model-native supported path | No cross-model assumption; count accepted/rejected drafts and net committed output. |
+| Quark quantization | Offline experiment only | Requires calibration, model-format support and independent quality measurement. |
+| CPX/NPS4 | Optional topology experiment, not baseline | Compute and HBM memory partitioning are separate; probe actual topology and HBM after partitioning. |
+
+## 16. Model-specific deployment routes and the 2× MI300X decision
+
+The following matrix is the model-specific target policy. It is a qualification plan, not a claim that the listed profile has already been run by this repository.
+
+### 16.1 Nanbeige4.3-3B
+
+**Recommended first bring-up model.**
+
+1. Start with one physical MI300X in SPX/NPS1 and a pinned ROCm vLLM image.
+2. Run the official model-card vLLM loading/serving path with the exact model revision. The model card provides generic vLLM/SGLang examples, but these do not by themselves prove ROCm/gfx942 qualification.
+3. Enable AITER only after confirming that the looped architecture is recognized and the intended ops select supported AITER kernels; compare AITER on/off using the same fixed workload.
+4. Retain engine-native continuous batching, chunked prefill and prefix cache. Test FP8 E4M3 KV only if long context/concurrency is an actual bottleneck and quality passes.
+5. Do not add Engram offload, LMCache, Mooncake, P/D, INT4 KV or speculative decoding without model-specific evidence. No draft head is assumed merely because another model supports MTP/DSpark.
+6. On **two physical MI300X**, test **DP=2 (one full replica per physical card)** as the first aggregate-throughput candidate. Compare against one replica and against any model-parallel layout; keep per-replica latency and aggregate output TPS separate.
+7. CPX/NPS4 is a later comparison against SPX, not a default. The official AMD partition docs describe CPX as eight logical XCP devices from one eight-XCC MI300X, while NPS4 creates four HBM NUMA domains. They do not guarantee eight independent 24-GB memory pools. Query the actual firmware's supported accelerator/memory combinations and device memory after switching.
+
+### 16.2 Inkling 2 Mini (not Inkling 2 Small)
+
+**Second model to qualify; use the exact Mini checkpoint and architecture.**
+
+1. Current vLLM supported-model documentation lists `Inkling2LoopForConditionalGeneration` as Inkling 2 Mini and describes a ROCm path for CDNA3 (MI300 series), CDNA4 and RDNA4 with supported NVFP4/MXFP8 routed-expert formats. This establishes current documented software support, not a dedicated two-card MI300X throughput benchmark.
+2. Do not transfer the Inkling 2 Small TP8 MI300X recipe or its DSpark/throughput measurements to Inkling 2 Mini. Small and Mini are different model implementations.
+3. Begin with the current pinned vLLM ROCm build, the exact Mini checkpoint and a no-speculation smoke test. Inspect actual attention/MoE dispatch, precision path, local/global attention, loop passes, image path if required, and KV residency.
+4. Evaluate model-native DSpark only if the exact Mini checkpoint/build accepts it on gfx942, then compare with no speculation. Do not add generic EAGLE/MTP flags.
+5. AITER should be treated as an operator-level candidate; it may not own every loop/attention/MoE path. Compare actual backend traces rather than assuming the master switch accelerates the entire loop.
+6. On two physical MI300X, test DP=2 if the chosen checkpoint, maximum context and runtime workspace fit independently on each card. TP=2 is a separate experiment, not the default for a model that can be replicated.
+
+### 16.3 DeepSeek-V4.1-Flash-1214
+
+**Large model feasibility gate; not the two-card throughput baseline.**
+
+1. Pin the exact 1214 model revision, tokenizer, config, weight shard hashes and the exact `deepseek-recipe` protocol version. The 1214 checkpoint is a distinct weight update; older 1017 benchmark and configuration claims are not 1214 evidence.
+2. Use the current official vLLM V4.1 recipe as the launch starting point. The MI300X gfx942 recipe specifies TP4, Engram CPU offload to pinned host memory and the gfx942 Triton MXFP4 expert fallback (no FP4 MFMA). It reports TP2 has negative available KV-cache memory and is not offered.
+3. On gfx942 the recipe sets `VLLM_USE_BREAKABLE_CUDAGRAPH=0` and `FULL_DECODE_ONLY` capture with eager prefill because piecewise capture segfaults in the documented recipe. Pin the exact recipe revision and re-check this field before each future vLLM upgrade; do not combine this with an older generic HIP graph profile.
+4. The V4.1 recipe uses model-native **DSpark** (five drafted tokens per round in the current recipe). It does not imply generic MTP/EAGLE support. Test the exact AMD adaptive-verification setting at launch: current upstream recipe variants/forks have shown version drift, so require a successful startup, acceptance counters, correctness and stress run before enabling adaptive verification.
+5. The official MI300X recipe is TP4 across four physical cards; the documented TP2 path is not available on MI300X. **Two physical MI300X do not currently have an official supported MI300X V4.1 TP profile.** Keep the two-card deployment status BLOCKED_UNQUALIFIED rather than forcing TP2 or assuming four logical partitions solve the HBM/collective constraints.
+6. LMCache/Mooncake/NIXL/P/D should not be added to make the two-card profile look supported. Use these only after a real multi-pool/network topology and a measured cache-transfer bottleneck exist.
+
+### 16.4 Final model priority for two physical MI300X
+
+| Rank | Model | First two-card route to test | Production status before direct test |
+|---:|---|---|---|
+| 1 | Nanbeige4.3-3B | DP=2, one replica per physical MI300X | CANDIDATE; exact ROCm looped-model smoke and sustained tests required |
+| 2 | Inkling 2 Mini | DP=2 if each full replica fits; otherwise separately study model parallelism | DOCUMENTED ROCm CDNA3 path; exact MI300X Mini profile and quality/throughput remain to qualify |
+| 3 | DeepSeek V4.1 Flash 1214 | No supported two-card MI300X recipe; official MI300X recipe starts at TP4 | BLOCKED_UNQUALIFIED for two cards |
+
+Do not sum two independent single-stream rates to predict saturated batch throughput. Benchmark both single-stream latency and a fixed aggregate concurrency sweep with the same model revision, precision, context and quality gate.
+
+## 17. Final recommended sequence
+
+The fastest non-duplicative route is:
+
+1. **F0:** Finish the model/hardware/engine/precision capability manifest and fail-closed resolver (offline).
+2. **F1:** Bring up one pinned `rocm/vllm` + AITER profile and a single-model smoke test. Use Nanbeige first as a small control model; no cloud spend or two-card launch without explicit owner approval.
+3. **F2:** Capture the baseline with vLLM benchmark + `rocprofv3`. Preserve engine-native batching, chunked prefill, prefix cache and paged KV; tune only `max_num_batched_tokens`, concurrency and context.
+4. **F3:** Test FP8 KV and model-native graph settings one at a time; retain BF16/native cache fallback.
+5. **F4:** Qualify Inkling 2 Mini on the current vLLM ROCm CDNA3 path; test model-specific attention, quantization and DSpark independently.
+6. **F5:** Build a separate ATOM OOT/native-engine profile and compare it to vLLM+AITER. Add SGLang only if there is a measured engine-level reason.
+7. **F6:** Add Quark only after memory/compute measurements show that offline quantization is worthwhile; add TunableOp only for identified GEMM bottlenecks.
+8. **F7:** Consider LMCache only for measured KV pressure. For distributed serving, select a single router/control plane and a compatible KV transport/store, not every project in the table.
+9. **F8:** Test CPX/NPS4, CPU/NUMA pinning and other host settings as reversible hardware experiments.
+10. **F9+:** Only then consider cross-model routing, P/D disaggregation, custom kernels and persistent/loop-specific optimizations.
+
+No component is “production qualified” because a package installed or a server started. Qualification requires exact model+hardware+runtime identity, correctness/quality, benchmark receipt, sustained behavior and rollback.
