@@ -160,7 +160,7 @@ Do not assume FlashInfer, CUDA-only kernels, ThunderKittens or NVIDIA-specific i
 | [deepseek-recipe](https://github.com/deepseek-ai/deepseek-recipe) | DeepSeek V4/V4.1 API conversion, prompt encoding and response parsing | P1 for 1214 | Add a model-protocol adapter; keep inference, tools and HTTP serving in the factory. |
 | [llm-d](https://github.com/llm-d/llm-d) + NIXL/MoRI-IO | Cluster routing and prefill/decode disaggregation with KV transfer | P2 multi-node | Adopt only with real multi-pool hardware/network and measured P/D benefit. |
 | [LMCache](https://github.com/LMCache/LMCache), [Mooncake](https://github.com/kvcache-ai/Mooncake), [MoRI](https://github.com/ROCm/mori) | KV cache/storage/transport options | P2 conditional | Compare one backend at a time after a profiler proves KV movement/eviction is limiting. |
-| [AMD SMI](https://github.com/ROCm/rocm_smi_lib) | Hardware inventory and partition management | P0 | Probe supported profiles before changing partitions; re-enumerate devices afterward. |
+| [AMD SMI](https://github.com/ROCm/rocm-systems/tree/develop/projects/amdsmi) | Hardware inventory and partition management | P0 | Probe supported profiles before changing partitions; re-enumerate devices afterward. |
 
 For every adopted component, record exact URL, immutable commit/tag, license, dependency closure, supported GPU/model/engine matrix, security notes, owner, tests, benchmark scope and rollback. Re-check the upstream revision at implementation time; this table is a shortlist, not blanket approval.
 
