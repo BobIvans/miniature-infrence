@@ -311,3 +311,151 @@ A speedup is promoted only if it is reproduced end-to-end for the same model, wo
 - llm-d P/D and KV transfer: https://github.com/llm-d/llm-d
 
 External versions, model files, supported hardware, licenses and integration instructions are time-sensitive. Re-fetch and pin exact revisions for every implementation PR.
+
+
+## 11. Complete status matrix for the previously brainstormed optimizations
+
+This table is the operational answer to the earlier six-layer brainstorm. “Ready” means an upstream implementation exists; it does **not** mean every feature is compatible with every model or belongs in one launch command.
+
+| Previously proposed strategy | Current reuse path | Factory disposition |
+|---|---|---|
+| Continuous / in-flight batching | vLLM V1, SGLang, ATOM schedulers | READY — baseline for online serving; tune from replay, do not bolt on a second scheduler. |
+| Chunked prefill / decode prioritization | vLLM V1 scheduling; SGLang/ATOM equivalents | READY — built into current engines when supported; tune batched-token budget and fairness. |
+| Prefix / radix caching | vLLM Automatic Prefix Caching; SGLang RadixAttention; ATOM prefix cache | READY — choose engine-native cache. Keep cache identity exact. |
+| Paged KV allocation / block management | Serving engine cache manager | READY — use the selected engine's implementation. |
+| FP8 KV cache | vLLM ROCm supports FP8 E4M3; AMD quantization/engine paths | CONDITIONAL — validate exact model, cache backend and quality; no automatic enable-all. |
+| INT4/3-bit KV, TurboQuant, per-token scaling | Model/engine-specific codecs | EXPERIMENTAL — do not make a universal default; validate attention quality and kernel support. |
+| Host KV / CPU offload | Engine- or connector-specific offload | CONDITIONAL — only when HBM/KV pressure is measured and transfer latency is acceptable. |
+| LMCache / Mooncake / MoRI / NIXL | vLLM/SGLang connectors and AMD/distributed recipes | READY FOR SELECTED DISTRIBUTED TOPOLOGIES; not a single-GPU speed switch. Pick one backend per experiment. |
+| AMD fused attention / GEMM / RMSNorm / MoE / RoPE+KV | ROCm AITER as integrated by vLLM/SGLang/ATOM | READY on supported gfx/model/operator combinations. Confirm actual kernel selection in logs/profiler. |
+| Triton / Composable Kernel / FlyDSL / HIP / assembly | Existing AITER backends and upstream kernel projects | READY AS DEVELOPMENT BUILDING BLOCKS; use only for identified hot operators, not as five parallel backends. |
+| FlashInfer | AMD ROCm port documents selected attention/prefill/decode operations on MI300X/MI325X | CONDITIONAL / ACTIVE DEVELOPMENT — evaluate only if the serving engine exposes a compatible backend; do not assume CUDA feature parity. |
+| HIP graphs / graph capture / torch.compile | vLLM, SGLang and ATOM supported graph/compile paths | CONDITIONAL — enable only for model+shape+backend combinations validated by the pinned release. Graphs may consume extra HBM. |
+| Warmup / Triton autotune cache | Engine and kernel-library warmup/caches | READY — make warmup part of launch and measure cold-start separately. |
+| Continuous scheduler overlap / multi-step scheduling | Engine-native scheduler options | CONDITIONAL — prefer upstream controls; measure CPU scheduling vs GPU idle time before changing settings. |
+| FP8 / INT8 / INT4-FP8 / MX quantization | AMD Quark + model/engine quantization loaders | READY AS OFFLINE PIPELINE; each artifact requires calibration, supported kernel proof and quality receipt. |
+| MXFP4 / NVFP4 on MI300X | Depends on exact gfx942 kernel implementation; AITER/engine support matrix | CONDITIONAL — do not assume native FP4 MFMA or that NVFP4 and MXFP4 are interchangeable. Use exact supported backend. |
+| Native MTP / DSpark / EAGLE / DFlash / n-gram / suffix / lookahead | Engine speculative-decoding features; ATOM and vLLM model recipes | MODEL-SPECIFIC — only the exact algorithm supported by target model+engine+ROCm build. N-gram/suffix can be lighter; draft-model methods can add memory and verification cost. |
+| Dynamic/adaptive speculation / tree verification | Model and engine-specific speculative implementation | CONDITIONAL / EXPERIMENTAL — do not assume identical support on ROCm and CUDA or across draft/target combinations. |
+| Cross-model draft→refiner | Custom orchestration | FUTURE CUSTOM — block/semantic-level refinement, not ordinary token-level speculation when tokenizers differ. |
+| Jump-forward / grammar constrained JSON | Engine grammar backends, e.g. XGrammar integration where exposed | CONDITIONAL — useful for structured decoding, not a general speed boost for free text. |
+| Token healing | Tokenizer/engine-specific | CONDITIONAL — correctness/compatibility feature; benchmark if it affects the workload. |
+| NUMA pinning / CPU governor / IRQ affinity / hugepages | Linux and host tooling | READY AS HOST-TUNING EXPERIMENTS — only change one parameter at a time; retain rollback. |
+| GPU SPX/DPX/QPX/CPX partitioning | AMD SMI | READY AS HARDWARE CONFIGURATION, not guaranteed inference gain. On MI300X, CPX creates eight logical GPUs from one physical GPU; probe memory partition and topology after changing mode. |
+| Multi-GPU TP/EP/DP and collectives | Engine distributed runtimes + ROCm/RCCL/MoRI | CONDITIONAL — depends on exact model, physical topology, memory fit and supported collective path. |
+| P/D disaggregation / cache-aware routing | llm-d, SGLang Router, vLLM connectors, NIXL/MoRI-IO/Mooncake | READY FOR QUALIFIED MULTI-POOL DEPLOYMENTS; requires actual separate pools, network and connector compatibility. |
+| Semantic response cache | Application-layer cache (e.g. Redis/vector store) | CONDITIONAL — only deterministic/safely invalidated requests; not counted as generated tokens and never used to fake benchmark throughput. |
+| Rust gateway / router | SGLang Router and other engine gateways | READY WHEN MULTIPLE REPLICAS EXIST; not a substitute for GPU scheduling or one-replica kernel tuning. |
+| Persistent mega-kernels / single-kernel whole-model execution | No universal drop-in for these model paths | CUSTOM R&D — defer until traces show launch-bound workload and existing engines cannot solve it. |
+| L2 cache pinning / loop-unrolled custom graphs | Low-level HIP/compiler/model changes | CUSTOM R&D — do not assume the weights fit in L2 or that cache hints pin them. |
+| Pre-swizzled HBM layout / fused one-shot xGMI collectives | Kernel/layout-specific implementation | CUSTOM R&D — not generic flags or ready packages. |
+| GPUDirect RDMA / zero-copy network I/O | Compatible NIC, driver, runtime, NIXL/MoRI and topology | CONDITIONAL INFRASTRUCTURE — does not apply to a single-card local server without the matching network path. |
+| Power cap / fixed clocks / disable ACS, ECC or C-states | BIOS/firmware/host policy | NOT A UNIVERSAL FACTORY DEFAULT — do not disable reliability/security functions or raise power limits without hardware/vendor/operator validation. |
+| Pure C++/Rust serving datapath | Existing runtimes plus selective native extensions | CONDITIONAL — only replace a measured Python/frontend bottleneck; avoid rewriting the engine. |
+
+### Critical corrections to earlier brainstorm figures
+
+- The six layers cover the main optimization domains, but they do not prove that “99% of possible performance” is covered or that enabling all rows will increase throughput. There is no measurable universal 99% completeness metric.
+- The previous claims of fixed 750 W limits, fixed 660 GB/s per CPX partition, 32 MB L2 per logical GPU, 12–15% L2 hit benefit, guaranteed 80–88% memory efficiency, 99.9% quality after a named quantization, and fixed 1,200–85,000 token/s outcomes are not universal facts. Keep them out of profiles until verified on the exact hardware/model/runtime.
+- CPX accelerator partitioning and HBM memory partitioning are distinct controls. Logical GPU count is not extra physical silicon or an automatic equal-sized memory pool.
+- AITER's operator-level speedups do not multiply into the same end-to-end speedup. Profile one hot path and measure the complete request.
+- Quantization reduces memory/compute cost only through a supported implementation; it does not certify unchanged model capability. Compare task quality, code correctness and language/reasoning quality.
+- The current upstream DeepSeek V4.1 recipe has model-specific DSpark settings and AMD-specific overrides. Do not reuse the previous 1017 assumptions for the selected 1214 checkpoint without pinning its exact model revision and passing the same startup/correctness/stress gates.
+
+## 12. Universal GitHub Function Discovery and Integration Factory
+
+This is a companion capability of Miniature Inference, not another runtime or scheduler. It can supply upstream components to the inference factory and later be reused for arbitrary repositories/languages.
+
+### Candidate discovery
+
+Search in this order:
+1. Official upstream docs, release notes, model/engine recipes and issue/PR discussions.
+2. GitHub repository search and code search for exact capability/symbol/algorithm names.
+3. Search low-star and recently active repositories; stars are weak adoption evidence, not a quality score.
+4. Search the dependency ecosystem and security advisories (for example deps.dev, OSV and OpenSSF Scorecard) when the candidate adds transitive/native dependencies.
+5. Search our own external-repository evidence ledger and past accepted/rejected integration receipts before repeating research.
+
+Rank candidates by actual code-path relevance, tested behavior, maintainership, license/provenance, dependency closure, target-platform compatibility, benchmark quality and integration cost—not star count.
+
+### Source inspection and integration route selection
+
+For each candidate, obtain the repository tree and pinned commit, then parse only the relevant source/test/config area. Use Git history, symbols, imports, callers, dependency manifests, tests and benchmark scripts. Use the existing Studious Pancake RepoIntel for our own repositories; do not pretend its current Python parser already covers every external language or vendor a second graph database.
+
+Choose the least complex integration method in this order:
+
+1. Existing official SDK/package with a pinned version.
+2. Official plugin/entry-point/backend interface.
+3. Thin adapter/wrapper behind a local interface.
+4. Isolated subprocess/container when native dependencies conflict or the component has a separate lifecycle.
+5. Git submodule or carefully scoped vendoring when source ownership and updates require it.
+6. Source extraction only when the transitive dependency closure, license, runtime assumptions and tests are understood.
+7. Port/reimplementation only when the above routes fail or cannot meet the acceptance target.
+
+For vLLM specifically, use its entry-point plugin architecture where available. ATOM's documented vLLM out-of-tree backend is an example of a package/plugin route: vLLM can continue owning API, scheduler and engine while ATOM supplies model/platform/backend paths. That is faster and less invasive than copying ATOM into vLLM.
+
+### Dependency-isolation rules
+
+- The AMD serving lane is a pinned container/image profile because ROCm driver, PyTorch, vLLM, AITER and native wheel ABI compatibility must agree.
+- Use `uv` for the Python control-plane/application packages and lockfile, not as a substitute for pinning the GPU base image, kernel driver or native ROCm ABI.
+- Keep GPU runtime dependencies out of the default control-plane dependency group. Use separate images/environments for vLLM, ATOM plugin, SGLang and kernel-development tooling when their wheels or framework versions conflict.
+- Use native package managers for other languages (Cargo, Go modules, pnpm/npm, Maven/Gradle, CMake/Conan/vcpkg). Add Pixi, Nix or Bazel only when the specific build needs them; do not require all dependency systems in every repo.
+- Generate a dependency compatibility report before changing existing lockfiles. Do not upgrade unrelated packages; keep optional extras, constraints, pinned images and clean-environment tests.
+- A container isolates userspace dependencies, not host driver, GPU firmware, kernel or device topology requirements.
+
+### Capability manifest for every external function/repository
+
+Every candidate is stored as data with:
+- source URL, immutable commit/tag, retrieval date, license and provenance;
+- exact file/symbol/API and source tests;
+- direct/transitive Python and native dependencies;
+- runtime/ABI, compiler, OS, ROCm/GPU architecture and supported model matrix;
+- integration route (package/plugin/adapter/service/extraction);
+- feature flag, health check, fallback/rollback and owner;
+- correctness, security and performance evidence;
+- observed source benchmark conditions and our own matched benchmark receipt;
+- lifecycle: candidate, compatible, tested, qualified, blocked, superseded or removed.
+
+A repository is not “integrated” because it was cloned or a package installed. Integration is complete only after the factory adapter builds in a clean pinned environment, passes tests, runs against the target, and produces evidence.
+
+## 13. Fastest combined implementation route (PR sequence)
+
+This order is deliberately narrower than activating every idea at once. It gets an out-of-box baseline early, then reuses upstream blocks without mixing incompatible engines.
+
+| PR / stage | Deliverable | Reuse | Exit criterion |
+|---|---|---|---|
+| F0 — source/contract freeze | Model manifests, hardware/engine capability schemas, exact source and license pins | Existing schemas/registry, AMD model recipes | Offline resolver rejects unsupported combinations and produces deterministic profile explanations. |
+| F1 — reference serving image | One pinned ROCm+PyTorch+vLLM+AITER image, hardware probe, OpenAI API smoke command | Official AMD/vLLM image or supported wheel set | Clean start/health/API and exact selected model identity; no hidden fallback. |
+| F2 — default scheduler/cache stack | Continuous batching, chunked prefill, bounded admission, prefix cache, paged KV, warmup | Engine-native features | Same-workload baseline for latency, throughput, HBM and correctness. |
+| F3 — ATOM plugin lane | Separate image/profile using vLLM+ATOM OOT plugin+AITER where exact architecture is supported | Official ATOM image/plugin guide | Same request corpus as F1; compare end-to-end quality and speed, retain one winner per workload. |
+| F4 — SGLang comparison lane | Separate image/profile with SGLang+ROCm+AITER and its native router/cache | Official AMD SGLang image/docs | Matched comparison; do not colocate a second engine in the same process/replica. |
+| F5 — precision/quantization profiles | Quark calibration and export, model-native quantization, FP8 KV candidate | AMD Quark and supported engine loaders | Per-model quality floor, memory fit, output TPS and cost measured. Keep reference precision. |
+| F6 — speculative decoding | Add only the exact model-native method (e.g. DSpark/MTP/EAGLE/n-gram where supported) | Engine recipes and native heads/draft model | Startup, exact-output/distribution contract as applicable, acceptance/rejection counters, stress and quality receipt. |
+| F7 — profiler-led kernel tuning | rocprofv3 baseline, AITER kernel selection, then one Triton/CK/FlyDSL alternative for a proven hotspot | ROCprofiler-SDK, AITER, upstream kernel PRs | Kernel + end-to-end gain repeated; no regression to quality or target SLO. |
+| F8 — host/partition tuning | NUMA/CPU/hugepage sweeps; SPX first, DPX/QPX/CPX only if useful | AMD SMI and Linux tooling | Before/after receipt including memory partitions, device enumeration, tail latency, aggregate throughput and rollback. |
+| F9 — distributed serving | Separate replicas, gateway, then P/D + KV connector if actual multi-pool hardware exists | SGLang Router / llm-d / NIXL / MoRI-IO / Mooncake / LMCache | Matched aggregate throughput, interconnect traffic, fault recovery and p99; separate total node and per-GPU metrics. |
+| F10 — frontier R&D | Persistent kernels, custom layouts, cross-tokenizer block-refiner | Existing HIP/Triton/compiler primitives | Only start when a profiler and accepted workload establish the bottleneck and upstream lacks an adequate path. |
+
+### Required result for every optimization PR
+
+- Baseline and candidate use same model revision, tokenizer, precision (unless precision itself is the experiment), prompt set, output length, GPU count and concurrency.
+- Record cold start/JIT separately from warmed steady state.
+- Measure single-stream latency and aggregate throughput separately.
+- Separate committed output, reasoning output, code output, input/prefill, cached input and rejected drafts.
+- Record TTFT, TPOT/ITL, p50/p90/p95/p99, errors, HBM/host RAM/PCIe transfers, clocks/power where available, and cost.
+- Run at least three measured repetitions plus a sustained soak for any promoted production claim.
+- Require an independent correctness/quality evaluator and rollback.
+- Do not multiply per-feature speedups. Benchmark combinations after single-feature ablations identify compatible winners.
+
+## 14. Recommended first implementation decision
+
+The fastest low-risk sequence is **not** “install all repos into one Python environment.” Instead:
+
+1. Keep Task 001 / Task 002 and the existing one-MI300X credit boundary unchanged until the owner explicitly changes scope.
+2. Build the capability resolver and benchmark receipt schemas offline.
+3. Start one official AMD serving container for the first supported control model using vLLM+AITER.
+4. In parallel prepare the separate ATOM OOT plugin image; ATOM is a particularly valuable integration candidate because it uses the formal vLLM plugin boundary.
+5. Compare SGLang only as a separate server/profile.
+6. Add Quark, speculative decoding, optional cache connectors and host tuning in separate experiments.
+7. Only then generalize the winning profile into the universal deployment manifest.
+
+The discovery/integration pipeline should automate source inspection and compatibility reports in parallel, but should not block the first serving baseline or introduce another task graph. Every accepted capability becomes a versioned manifest and a small adapter/PR; every failed attempt becomes a provenance-rich rejected receipt so the same dependency or compatibility problem is not rediscovered.
