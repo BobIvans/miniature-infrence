@@ -14,7 +14,7 @@
 
 1. Прочитать [краткий исполнительный бриф](docs/REPO_EXECUTION_BRIEF_RU.md).
 2. Прочитать [инструкцию агентам](AGENTS.md).
-3. Все существующие backlog и открытые PR находятся в HOLD/FUTURE; не диспетчеризировать их.
+3. Все 25 INF- и 15 MVP-пакетов находятся в parked. Из прежних 69 открытых PR 68 закрыты как FROZEN (ветки сохранены); открыт только PR очистки #126. Не диспетчеризировать старые ветки и backlog.
 4. Единственная допустимая операция до новой спецификации — аудит/очистка документов и подготовка manifest. Никаких GPU/cloud launches, model downloads, paid APIs или side-projects.
 
 ## Источники управления
@@ -23,6 +23,7 @@
 - [Управление через GitHub и ChatGPT](docs/OPERATOR_AND_GITHUB_SWARM_PROTOCOL_RU.md)
 - [Замороженный INF backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)
 - [Замороженные MVP workstreams](docs/roadmap/MVP_WORKSTREAMS.json)
+- [Текущий active scope](docs/roadmap/ACTIVE_SCOPE.md)
 - [Нейтральный execution profile](docs/roadmap/ACTIVE_EXECUTION_PROFILE.json)
 
 ## Правила результата
