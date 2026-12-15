@@ -12,26 +12,45 @@
   },
   "model_targets": [
     {
-      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "variant": "FP8 (1017)",
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "variant_policy": {
+        "reference": "BF16",
+        "performance_candidate": "Qwen/Qwen4-35B-A3B-FP8",
+        "checkpoint_revision_and_hashes_required": true
+      },
       "serving_status": "BLOCKED_UNQUALIFIED",
-      "reason": "Current official vLLM recipe uses MI300X TP4; full checkpoint footprint is approximately 476 GiB. No full-model TP1 profile is established.",
+      "qualification_state": "KERNEL_PATH_PRESENT_WHOLE_MODEL_UNQUALIFIED",
+      "reason": "Upstream vLLM contains Qwen4 AMD QSA operations/tests with gfx942 paths, but the current official Qwen4 AMD end-to-end recipe lists MI350X/MI355X, not MI300X. Full Qwen4 serving on one physical MI300X has not been qualified.",
       "allow_default_launch": false,
-      "allow_override": false,
+      "allow_override": true,
+      "override_requires_owner_approval": true,
       "qualification_required": [
-        "byte_accurate_weight_and_runtime_memory_accounting",
-        "exact_checkpoint_and_shard_hashes",
-        "model_load_and_stable_serving",
-        "committed_output_benchmark",
-        "independent_quality_gate",
-        "sustained_soak_and_failure_recovery"
+        "exact_checkpoint_tokenizer_generation_config_and_shard_hashes",
+        "pinned_vllm_rocm_aiter_container_and_kernel_commits",
+        "full_model_load_and_real_generation_on_one_mi300x_gfx942",
+        "qsa_gdn_moe_hyperconnection_and_tokenizer_correctness",
+        "byte_accurate_hbm_ple_host_ram_kv_and_workspace_accounting",
+        "bf16_reference_quality_receipt",
+        "official_fp8_candidate_quality_and_performance_ablation",
+        "native_mtp_on_off_correctness_and_committed_output_measurement",
+        "russian_code_tool_call_and_long_context_evaluation",
+        "sustained_soak_failure_recovery_and_cost_receipt"
       ]
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "variant": "FP8 1017",
+      "lifecycle": "HISTORICAL_BLOCKED_TARGET",
+      "serving_status": "BLOCKED_UNQUALIFIED",
+      "reason": "Previous target only. Current official recipe uses MI300X TP4 and approximately 476 GiB checkpoint footprint; no one-card TP1 profile is established.",
+      "allow_default_launch": false,
+      "allow_override": false
     },
     {
       "model_id": "explicitly_pinned_platform_control_model",
       "variant": "must_be_named_in_run_receipt",
       "serving_status": "CANDIDATE",
-      "reason": "Used only to validate ROCm/container/runtime and benchmark harness on one MI300X. Results never count as 1017 qualification.",
+      "reason": "Used only to validate ROCm/container/runtime and benchmark harness on one MI300X. Results never count as Qwen4 or DeepSeek qualification.",
       "allow_default_launch": false,
       "allow_override": true
     }
@@ -43,10 +62,11 @@
     "container_digest_required": true,
     "nightly_or_latest_tags_forbidden_in_receipts": true,
     "alternatives": {
-      "sglang": "DEFERRED_SEPARATE_COMPARISON_LANE",
+      "sglang": "P1 separate comparison lane only after primary baseline; current Qwen4 AMD cookbook targets MI350X/MI355X, so gfx942 requires separate qualification.",
       "atom": "ARCHIVED_NOT_ACTIVE",
       "tensorrt_or_cuda_only": "UNSUPPORTED"
-    }
+    },
+    "minimum_model_runtime": "Qwen4-capable pinned vLLM build; official recipe currently documents vLLM 0.36.0-or-newer/nightly support. Resolve exact commit and image digest before implementation."
   },
   "active_optimizations": [
     "continuous_batching",
@@ -61,15 +81,17 @@
     "quality_cost_benchmarking"
   ],
   "conditional_optimizations": [
-    "native_1017_dspark_after_exact_amd_qualification",
-    "host_offload_only_after_transfer_bottleneck_measurement",
+    "qwen4_in_checkpoint_native_mtp_after_exact_gfx942_qualification",
+    "official_fp8_checkpoint_after_bf16_reference_quality_gate",
+    "host_memory_ple_placement_with_byte_level_accounting",
     "lmcache_only_if_kv_pressure_is_measured",
     "custom_persistent_kernels_only_after_profiler_evidence"
   ],
   "prohibited_by_default": [
-    "unsupported_full_1017_tp1",
+    "unqualified_qwen4_full_model_launch_as_supported",
     "unverified_weight_quantization",
-    "legacy_mtp_eagle_dflash_assumptions",
+    "unverified_qwen4_nvfp4_weights_or_nvfp4_kv_on_gfx942",
+    "unqualified_qwen4_mtp_eagle_dflash_or_external_draft_paths",
     "multi_gpu_tp_ep_dp",
     "remote_rdma_cxl_mooncake",
     "nvme_active_kv",
@@ -108,5 +130,6 @@
     "required_sustained_output_tps": 138889,
     "status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
     "definition_of_done_requirement": false
-  }
+  },
+  "primary_target_model_id": "Qwen/Qwen4-35B-A3B"
 }
