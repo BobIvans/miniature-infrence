@@ -10,7 +10,7 @@ Build one application-specific control plane with replaceable adapters. Do not c
 
 The shell owns the goal contract, task identity, budgets, capability grants, ChangeIntent, acceptance policy, integration authority and durable decision ledger. External systems may execute work or transport messages, but they do not get to override those authorities.
 
-The single-MI300X campaign is a resource profile, not a limit on the general-purpose design. The agent shell may manage many logical tasks and long-running agent-hours, while the separate inference-admission service caps active requests to one GPU.
+The repository is FROZEN / DISPATCH DISABLED. The future campaign is intended for four physical accelerators, but the exact topology, model, runtime and budget are TBD. The agent shell may manage many logical tasks over time; the inference-admission service must cap active requests to measured capacity after approval.
 
 ## Recommended boundaries and candidates
 
