@@ -1,4 +1,4 @@
-> **CURRENT HARDWARE SCOPE (2026-11-29).** Active benchmark campaigns use exactly one physical MI300X (gfx942). Full DeepSeek 1017 TP1 is BLOCKED_UNQUALIFIED until proven. The 500M output-token/hour goal is an unqualified research target. Never report multi-GPU normalized, total-token, cached-input or speculative-draft counters as single-card committed output.
+> **CURRENT HARDWARE SCOPE (2026-12-15).** Active benchmark campaigns use exactly one physical MI300X (gfx942). Qwen4-35B-A3B is the selected model candidate; its gfx942 QSA kernel path exists, but whole-model MI300X serving remains BLOCKED_UNQUALIFIED until the exact profile is independently qualified ([profile](../roadmap/QWEN4_MI300X_SINGLE_CARD_PROFILE.md)). DeepSeek 1017 TP1 remains a separate blocked/historical target. The 500M output-token/hour goal is an unqualified research target. Never report multi-GPU normalized, total-token, cached-input or speculative-draft counters as single-card committed output.
 
 # Benchmark Contract
 
