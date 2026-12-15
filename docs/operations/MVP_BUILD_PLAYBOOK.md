@@ -1,5 +1,7 @@
 # MVP Build and Integration Playbook
 
+> **FUTURE / HOLD.** Последовательность ниже — исторический planning template, не активное поручение. Любой запуск требует нового owner-approved GoalContract.
+
 ## MVP definition
 
 Build only the minimum system that proves the three outcomes: AMD code-generation endpoint, repository-aware coordination, and independently verified multi-agent development. Do not integrate every researched layer in the first campaign.
