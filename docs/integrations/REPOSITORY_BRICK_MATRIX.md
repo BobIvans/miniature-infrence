@@ -6,9 +6,9 @@ Reviewed 2026-11-29. This is a selection guide, not blanket approval to vendor e
 
 | Function | Repository | Decision | Fit and boundary |
 |---|---|---|---|
-| AMD model serving | [vLLM](https://github.com/vllm-project/vllm) | **P0 baseline** | Mature serving API, batching, prefix cache and current AMD model recipes. Pin the exact ROCm image, commit and model. The documented V4.1-Flash profiles are MI355X TP2 and MI300X TP4; neither is a one-GPU claim. |
+| Model serving | Owner-selected inference runtime (TBD) | **FUTURE / HOLD** | Select only after the four-accelerator manifest and workload are approved. Pin exact image, commit, model revision, license and compatibility evidence. |
 | AMD kernels | [AITER](https://github.com/ROCm/aiter) | **P0 kernel layer** | AMD operator library used by AMD serving stacks; Triton, CK and assembly backends. It is not a separate inference server. |
-| AMD alternative engine | [ATOM](https://github.com/ROCm/ATOM) | **P1 comparison** | AMD-specific lightweight vLLM-like engine, plus a vLLM integration route. Benchmark as a separate backend. Do not mix multiple engines in one replica or assume native 1017 support without a pinned recipe. |
+| Alternative inference backend | Candidate runtime adapters | **FUTURE / HOLD** | Compare only after one primary runtime is qualified. One engine per benchmark; no assumed model support. |
 | Agentic serving alternative | [SGLang](https://github.com/sgl-project/sglang) | **P1 experiment** | Agentic serving, prefix sharing and cache-aware scheduling. The current V4.1 ROCm recipe uses a preview image; the V4.1 backend has batch-composition nondeterminism and does not expose a deterministic-inference switch. Run a separate quality comparison. |
 | Multi-GPU transport / memory | [MoRI](https://github.com/ROCm/mori) | **P2** | RDMA/GPU transport, expert parallel collectives, KV transfer and UMBP. Not required for one GPU and not extra local HBM. |
 | Shared KV store | [Mooncake](https://github.com/kvcache-ai/Mooncake) | **P2** | Consider only after measurement shows repeated prefill or cross-replica KV movement is a bottleneck. Remote KV adds transfer and correctness constraints. |
@@ -25,7 +25,7 @@ Reviewed 2026-11-29. This is a selection guide, not blanket approval to vendor e
 
 ## Selected Frankenstein assembly
 
-1. **vLLM + AITER** is the first AMD serving path. Keep an OpenAI-compatible endpoint behind a small engine adapter.
+1. **the selected runtime + compatible kernel library** is the first AMD serving path. Keep an OpenAI-compatible endpoint behind a small engine adapter.
 2. **multi-agents** runs code workers in isolated worktrees and returns candidate patches plus run records.
 3. **AgentSync** supplies live team presence, task/file-scope claims and MCP messages. Its overlap warnings are advisory, so Git and CI remain authoritative.
 4. **Studious Pancake existing repo intelligence** supplies snapshots, symbols/imports, SCC groups, context packs, history, coverage and exact source references.
@@ -38,7 +38,7 @@ The commit hashes below are the latest commit-search results observed on 2026-11
 
 | Repository | Review commit | Licence observed |
 |---|---|---|
-| vLLM | 1687c2e0aa82f1aa384c2ca47212918486380906 | Apache-2.0 |
+| the selected runtime | 1687c2e0aa82f1aa384c2ca47212918486380906 | Apache-2.0 |
 | SGLang | b39770b1a55fc4a6cb2730fe7012d432f250c71c | Apache-2.0 |
 | AITER | b4d0133c8c53414fe8db336dbd00922113eaf94a | MIT |
 | ATOM | c543d1bdf8a67f7f635d40703858cff53501f92f | MIT |
