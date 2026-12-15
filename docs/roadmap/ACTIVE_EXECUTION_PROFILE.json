@@ -7,23 +7,14 @@
   "hardware": {
     "physical_accelerator_count": 4,
     "exact_sku": "TBD",
-    "architecture": "TBD",
-    "interconnect": "TBD",
-    "per_device_memory_bytes": "probe_after_owner_approval",
-    "host_cpu_ram_storage_network": "TBD"
+    "topology": "TBD"
   },
   "model": {
     "model_id": null,
-    "checkpoint_revision": null,
-    "tokenizer_revision": null,
-    "precision": null,
-    "license_review": "PENDING"
+    "checkpoint_revision": null
   },
   "runtime": {
-    "primary_engine": null,
-    "container_digest": null,
-    "runtime_versions": null,
-    "alternatives": []
+    "primary_engine": null
   },
   "limits": {
     "max_active_workers": 0,
