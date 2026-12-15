@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "miniature-infrence",
-  "review_date": "2026-11-29",
+  "review_date": "2026-12-15",
   "stacked_on": {
     "repository": "BobIvans/miniature-infrence",
     "pull_request": 1,
@@ -20,7 +20,10 @@
     "do_not_create_second_trading_graph_or_execution_authority": true,
     "agent_sync_claims_are_advisory_until_git_ci_gate": true,
     "no_signing_sending_borrowing_spending_or_live_promotion": true,
-    "no_automatic_archival_of_protected_gates": true
+    "no_automatic_archival_of_protected_gates": true,
+    "dispatch_enabled": false,
+    "automatic_task_selection": false,
+    "owner_approval_required": true
   },
   "roles": [
     "coordinator-architect",
@@ -40,7 +43,7 @@
       "title": "Pin the upstream brick set and compatibility matrix",
       "priority": "P0",
       "owner_role": "coordinator-architect",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [],
       "repositories": [
         "vllm-project/vllm",
@@ -57,7 +60,9 @@
         "every selected brick has immutable revision and licence",
         "no duplicate owner or conflicting serving engine is selected",
         "source date and compatibility caveats recorded"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-002",
@@ -65,7 +70,7 @@
       "title": "Hardware fingerprint and benchmark receipt",
       "priority": "P0",
       "owner_role": "inference-runtime",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-001"
       ],
@@ -76,10 +81,12 @@
         "output/total/cache/prefill and latency result schema"
       ],
       "acceptance": [
-        "detects MI300X/MI355X or explicitly reports unsupported",
+        "detects accelerator profile A (TBD)/accelerator profile B (TBD) or explicitly reports unsupported",
         "does not silently fall back to another device or precision",
         "separates model load success, single-stream decode and sustained throughput"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-003",
@@ -87,7 +94,7 @@
       "title": "vLLM plus AITER reference serving lane",
       "priority": "P0",
       "owner_role": "inference-runtime",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-002"
       ],
@@ -104,7 +111,9 @@
         "uses supported upstream TP layout for the exact SKU",
         "output TPS and code-task quality reported separately from total TPS",
         "one compatible code-model smoke test works even when full V4.1 is not one-card feasible"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-004",
@@ -112,7 +121,7 @@
       "title": "Read-only Studious repo-intelligence adapter",
       "priority": "P0",
       "owner_role": "repository-intelligence",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-001"
       ],
@@ -129,7 +138,9 @@
         "each response is bound to repo SHA and source hash/range",
         "unsupported language and partial scan explicit",
         "no second graph or raw-market database"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-005",
@@ -137,7 +148,7 @@
       "title": "multi-agents worker/worktree adapter",
       "priority": "P0",
       "owner_role": "agent-orchestration",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-001",
         "MVP-003"
@@ -155,7 +166,9 @@
         "local AMD endpoint works through SDK harness or explicitly tested alternative",
         "unpriced custom endpoint spend remains UNPRICED",
         "no direct main edits"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-006",
@@ -163,7 +176,7 @@
       "title": "AgentSync MCP presence and claim adapter",
       "priority": "P0",
       "owner_role": "agent-orchestration",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-001"
       ],
@@ -179,7 +192,9 @@
         "claim lifecycle and heartbeat expiry visible",
         "overlap warnings serialize work before write",
         "Git worktrees and protected merge checks remain authoritative"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-007",
@@ -187,7 +202,7 @@
       "title": "Protected clean-checkout evaluator and single merge queue",
       "priority": "P0",
       "owner_role": "independent-evaluation",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-004",
         "MVP-005",
@@ -204,7 +219,9 @@
         "clean checkout reproduces tests",
         "conflicting patches rejected or serialized",
         "only authorized maintainer can merge"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-008",
@@ -212,7 +229,7 @@
       "title": "ATOM backend comparison",
       "priority": "P1",
       "owner_role": "inference-runtime",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-003"
       ],
@@ -229,7 +246,9 @@
         "same GPU/model/workload and benchmark contract as vLLM baseline",
         "one engine per replica",
         "native V4.1 support proven or status BLOCKED"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-009",
@@ -237,7 +256,7 @@
       "title": "SGLang AMD agentic-serving experiment",
       "priority": "P1",
       "owner_role": "inference-runtime",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-003"
       ],
@@ -255,7 +274,9 @@
         "preview support distinguished from stable release support",
         "determinism limitation tested against fixed coding tasks",
         "MoRI/Mooncake included only if the selected topology requires them"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-010",
@@ -263,7 +284,7 @@
       "title": "Tree-sitter parser adapter for one missing language",
       "priority": "P1",
       "owner_role": "repository-intelligence",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-004"
       ],
@@ -279,7 +300,9 @@
         "Python AST path remains unchanged",
         "parse errors and unsupported grammars explicit",
         "incremental and clean snapshot outputs match"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-011",
@@ -287,7 +310,7 @@
       "title": "Goal-to-task planner and deterministic plan validator",
       "priority": "P1",
       "owner_role": "coordinator-architect",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-004",
         "MVP-005",
@@ -303,7 +326,9 @@
         "LLM proposes but deterministic code validates DAG and scopes",
         "every task has one owner, SHA, budget and acceptance criteria",
         "unknown capability becomes BLOCKED/RESEARCH, not invented"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-012",
@@ -311,7 +336,7 @@
       "title": "Component effectiveness and reversible lifecycle",
       "priority": "P1",
       "owner_role": "independent-evaluation",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-007",
         "MVP-011"
@@ -326,7 +351,9 @@
         "measures accepted-task lift, cost, regression and trust",
         "does not auto-archive protected safety/test/evidence gates",
         "low evidence or low use in unrelated tasks cannot trigger archive"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-013",
@@ -334,7 +361,7 @@
       "title": "Paired solo-versus-swarm trials on bounded Studious tasks",
       "priority": "P1",
       "owner_role": "web3-flashloan-domain-review",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-004",
         "MVP-007",
@@ -352,7 +379,9 @@
         "same tasks and equivalent base SHAs used for comparison",
         "flashloan/strategy owners and safety rules preserved",
         "accepted patch rate, time, tokens, cost and regressions reported"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-014",
@@ -360,7 +389,7 @@
       "title": "Clone/install, recovery and end-to-end MVP qualification",
       "priority": "P1",
       "owner_role": "integration-release",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-003",
         "MVP-007",
@@ -378,7 +407,9 @@
         "all external revisions and container images pinned",
         "no trading execution authority introduced",
         "all blockers and unsupported configurations visible"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     },
     {
       "id": "MVP-015",
@@ -386,7 +417,7 @@
       "title": "Evaluate temporal memory and multi-node KV only after a measured gap",
       "priority": "P2",
       "owner_role": "coordinator-architect",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "MVP-012",
         "MVP-014"
@@ -405,7 +436,11 @@
         "does not duplicate Studious evidence store",
         "justified by measured use case",
         "rollback and data migration plan exist"
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: future idea only; no implementation until new owner-approved scope."
     }
-  ]
+  ],
+  "lifecycle": "FROZEN",
+  "validation_note": "All 15 MVP packages are frozen. Some overlap with the INF backlog; do not interpret them as 15 additional independent tasks."
 }
