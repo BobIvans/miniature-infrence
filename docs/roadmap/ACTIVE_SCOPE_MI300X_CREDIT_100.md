@@ -22,7 +22,7 @@ Primary inference metric: committed output tokens/sec, with code output and reas
 
 ## Single-card truth
 
-The current official DeepSeek V4.1 vLLM recipe records a checkpoint footprint of approximately 476 GiB and MI300X reference layout TP4. It does not establish full 1017 TP1 on one MI300X. Therefore the profile registry must reject full-model TP1 by default. A successful small-model or V4-0731 smoke qualifies platform bring-up only; it is not 1017 qualification.
+Qwen4-35B-A3B is the selected one-card candidate. Upstream vLLM has Qwen4 model integration and AMD gfx942 QSA kernel/test paths, but its current end-to-end AMD recipe lists MI350X/MI355X rather than MI300X. The Qwen4 MI300X profile therefore remains BLOCKED_UNQUALIFIED until full model serving is independently tested. A kernel test or successful checkpoint load is not full serving qualification. DeepSeek V4.1-Flash-1017 remains a separate blocked/historical target: its approximately 476-GiB checkpoint and MI300X TP4 recipe do not establish one-card TP1.
 
 Do not confuse one physical MI300X with:
 - an 8× MI300X node;
