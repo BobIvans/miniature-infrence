@@ -365,7 +365,7 @@
         "Explicit verdict: BLOCKED_MEMORY, BLOCKED_BACKEND, LOAD_ONLY, CORRECT_BUT_SLOW or SUSTAINED_SUPPORTED."
       ],
       "acceptance": [
-        "Exact legacy profile checkpoint/shard identity is verified; 0909 and 0731 remain control-only.",
+        "Exact legacy profile checkpoint/shard identity is verified; legacy profile and legacy profile remain control-only.",
         "Memory fit and successful load do not count as inference qualification.",
         "Any speed/quality result uses one physical accelerator profile A (TBD) and committed output counters.",
         "If unsupported, resolver remains fail-closed."
