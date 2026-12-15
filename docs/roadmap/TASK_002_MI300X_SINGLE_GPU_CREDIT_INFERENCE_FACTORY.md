@@ -4,7 +4,7 @@
 **Status:** next implementation assignment; depends on Task 001 control-plane interfaces  
 **Hardware:** exactly one physical AMD Instinct MI300X (gfx942)  
 **Credit:** AMD Developer Cloud $100 MI300X-only credit; owner approval required before any instance launch  
-**Primary model target:** DeepSeek-V4.1-Flash-1017 (FP8 1017)  
+**Primary model target:** Qwen4-35B-A3B (BF16 reference; official FP8 checkpoint is the throughput candidate; gfx942 end-to-end serving remains BLOCKED_UNQUALIFIED)  
 **Primary runtime lane:** vLLM + ROCm + AITER
 
 ## Mission
@@ -22,24 +22,27 @@ The 500M committed output tokens/hour target is a stretch research target, not a
 
 ## 1. Hardware and model reality — fail closed
 
-AMD documents MI300X with 192 GB HBM3 and peak theoretical memory bandwidth of 5.3 TB/s. The current vLLM DeepSeek V4.1 recipe gives a full 1017 checkpoint footprint of approximately 476 GiB and uses TP4 on MI300X. The recipe does not establish TP1 on one MI300X. Engram pinned-host offload alone does not make the remaining model and runtime memory fit proven.
+The active model candidate is Qwen4-35B-A3B. Official deployment material reports approximately 72.7 GiB of BF16 GPU weights plus a 41 GiB PLE table on host RAM, or 39.7 GiB FP8 GPU weights plus a 20.5 GiB PLE table on host RAM. These are upstream sizing figures, not a local MI300X memory measurement. Runtime workspaces, KV cache, graph pools, allocator headroom, model state and host-side buffers still need byte-accurate accounting.
+
+The upstream vLLM model implementation includes AMD QSA operations and gfx942/CDNA3 code paths, with dedicated ROCm tests. That is evidence of kernel-level support, not proof that the complete Qwen4 model has a production-ready MI300X profile. The current official Qwen4 AMD deployment recipe lists MI350X/MI355X, not MI300X. Therefore the exact Qwen4-on-MI300X deployment status is **KERNEL_PATH_PRESENT / WHOLE_MODEL_UNQUALIFIED**.
 
 Consequently:
 
-- The default resolver must return BLOCKED_UNQUALIFIED for full 1017 TP1 unless a versioned, independently tested profile is added.
-- Do not attempt repeated full-model loads as a substitute for byte-accurate feasibility analysis.
-- Do not report LOAD_ONLY as SERVING_SUPPORTED.
-- Do not use TP4 results, multi-GPU throughput divided by GPU count, or MI355X numbers as one-card results.
-- Do not silently substitute FP8 (0909), V4-0731, a smaller model, an Unsloth GGUF or another checkpoint. Label platform control models exactly.
-- If selective expert-weight or Engram offload is researched, distinguish HBM from host RAM and measure the actual PCIe/NUMA data path, expert locality, stalls and end-to-end output throughput. This is an experimental path, not the default.
+- The default resolver must return BLOCKED_UNQUALIFIED for Qwen4 on one MI300X until a versioned, independently tested end-to-end profile is added.
+- Use the BF16 checkpoint as the quality/reference candidate, then test the official FP8 checkpoint as a separate matched candidate. Do not silently substitute NVFP4, an unofficial conversion or another Qwen revision.
+- Keep PLE/n-gram placement explicit. The upstream vLLM recipe places the PLE table in host memory by default; do not assume it must reside in HBM to preserve quality.
+- Start with a bounded context (32K/64K), then grow only after KV/state memory and latency are measured. A native 1M context limit does not mean 1M context fits on one MI300X.
+- Do not copy MI350X/MI355X AITER, graph, expert-quantization, MTP or SGLang launch flags to gfx942 without exact support checks.
+- Do not use H200, MI350X or MI355X benchmark figures as one-MI300X results.
+- Keep DeepSeek-V4.1-Flash-1017 as a separate blocked/historical target. Its TP4 / approximately 476-GiB recipe is not a Qwen4 memory or performance profile.
 
-The first GPU smoke test may use a smaller ROCm-compatible model or a previously documented MI300X control model. Its results qualify the platform/runtime path only, not 1017.
+A failed or partial model load is not serving qualification. The first model smoke must prove full request generation, not merely import, tokenizer initialization or checkpoint deserialization.
 
 ## 2. Single-engine policy
 
 - Primary lane: pinned vLLM + ROCm + AITER build.
 - One active serving engine/replica on the card during each benchmark.
-- SGLang is a separate comparison lane only after the baseline is stable; do not combine serving engines.
+- SGLang is a separate comparison lane only after the baseline is stable; the current Qwen4 AMD cookbook targets MI350X/MI355X, so gfx942 requires its own pin and qualification. Do not combine serving engines.
 - ATOM, TileRT and additional runtimes are deferred unless an exact model/hardware compatibility case is demonstrated.
 - Pin container digest, driver, ROCm, PyTorch, vLLM, AITER and all kernel/toolchain commits.
 - Record actual GPU architecture, HBM bytes, host RAM, NUMA, PCIe and device identity at launch.
@@ -68,9 +71,9 @@ The first GPU smoke test may use a smaller ROCm-compatible model or a previously
 
 ### P2 — model-specific speculative decoding
 
-For exact 1017, investigate only the checkpoint-native DSpark path and the exact ROCm/vLLM compatibility. Keep adaptive verification disabled unless the exact build passes startup, correctness, stress and quality gates. Measure draft acceptance length/rate, verification overhead and committed output throughput.
+For Qwen4, investigate only the in-checkpoint native MTP path supported by the exact pinned runtime. The current vLLM recipe documents a short three-token draft, but that is not proof of MI300X/gfx942 compatibility. Keep speculative decoding off for the first baseline; then compare no-MTP vs native MTP with matched prompt traces, draft acceptance, verifier overhead, quality and committed output throughput.
 
-Do not assume legacy MTP, EAGLE-3, Medusa or DFlash is compatible with 1017. Do not infer DSpark results from another checkpoint.
+Do not infer MTP, EAGLE, DFlash2, DSpark or speculative-decoding results from another Qwen revision, runtime, precision or GPU.
 
 ### P3 — optional memory and experimental optimization
 
@@ -105,7 +108,7 @@ Define a pinned baseline coding/agent evaluation suite with:
 - reasoning tokens, code-output tokens and total committed output;
 - human/independent evaluator score.
 
-A candidate optimization is promotable only if it preserves the agreed quality floor (initial target: at least 99% relative score to the pinned reference, with per-category hard floors) and yields a reproducible net performance or cost improvement. If the baseline model cannot run on one MI300X, do not claim a 1017 quality score from a substitute model.
+A candidate optimization is promotable only if it preserves the agreed quality floor (initial target: at least 99% relative score to the pinned reference, with per-category hard floors) and yields a reproducible net performance or cost improvement. For Qwen4, compare FP8 and each serving optimisation against the exact BF16 checkpoint/tokenizer reference. Do not transfer a score from another Qwen revision, another GPU or a substituted model.
 
 ## 6. Benchmark contract
 
@@ -125,9 +128,7 @@ Test at minimum concurrency 1, 2, 4, 8, 16, 32 and 64 where memory permits, with
 
 ## 7. 500M output tokens/hour — honest qualification
 
-500,000,000 committed output tokens/hour equals approximately **138,889 committed output tokens/second** sustained. AMD's published 5.3 TB/s is a theoretical hardware bandwidth figure, not an application throughput promise. No current evidence in this repository qualifies 138,889 output TPS on one MI300X for exact 1017.
-
-A first-order compute sanity check is stronger than the bandwidth comparison alone: the current vLLM recipe reports 16B active parameters per generated token. At the conventional two-FLOP-per-parameter estimate, 138,889 output TPS would require about 4.44 PFLOP/s. AMD specifies 2.61 PFLOP/s peak FP8 for one MI300X before actual serving losses. The 5.22 PFLOP/s structured-sparsity figure must not be used unless the exact 1017 kernels are shown to map to that hardware mode; MoE expert sparsity does not prove that mapping. See [the full 500M/hour feasibility note](../benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md).
+500,000,000 committed output tokens/hour equals approximately **138,889 committed output tokens/second** sustained. AMD's published 5.3 TB/s is a theoretical hardware bandwidth figure, not an application throughput promise. No current evidence in this repository qualifies 138,889 output TPS on one MI300X for Qwen4. The earlier compute-bound estimate based on 16B active parameters belonged to the former DeepSeek V4.1 target and must not be carried over. Qwen4 has a hybrid GDN/QSA/MoE architecture plus PLE and MTP components; use the exact implementation's operation mix, memory traffic, measured kernel throughput and sustained committed output rate for a model-specific roofline. See [the feasibility note](../benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md) for the general campaign boundary, not a Qwen4 speed estimate.
 
 The task must:
 - retain 500M/hour as a north-star experiment;
@@ -145,7 +146,7 @@ Track this separately from the existing 500M committed-output/hour north star an
 
 The requested target is **300,000,000 committed code-output tokens/hour** on exactly one physical MI300X, or **83,333.33 code-output tokens/second sustained**. Code-output tokens are a classified subset of committed model output; reasoning output must be reported separately. Input, cached input, prefill and rejected speculative drafts do not count.
 
-Using the model card's 16B active decode parameters and the conventional 2-FLOP-per-parameter estimate gives a first-order requirement of approximately **2.67 PFLOP/s**. AMD specifies 2.61 PFLOP/s peak dense FP8 for MI300X. This simplified comparison is a strong feasibility warning, not a complete roofline for the model's mixed FP8/FP4 kernels: the structured-sparsity peak is not assumed to apply, and the exact gfx942 FP4 expert path must be profiled. Classify the target as UNQUALIFIED until a sustained, quality-preserving, single-card measurement proves it. Do not use it as Definition of Done or a forecast.
+The previous 16B-active-parameter arithmetic was specific to DeepSeek V4.1 and is not applicable to Qwen4. Recalculate any compute/roofline estimate from Qwen4's exact pinned architecture and kernels; include GDN, QSA, expert routing, PLE and MTP costs rather than treating active expert parameters as the whole model. Classify the code-output target as UNQUALIFIED until a sustained, quality-preserving, single-card measurement proves it. Do not use it as Definition of Done or a forecast.
 
 The benchmark must publish three separate counters: committed output tokens/hour, committed code-output tokens/hour and committed reasoning-output tokens/hour. Never relabel one as another.
 
@@ -166,7 +167,7 @@ The agent must not create, power on, or modify cloud instances without this appr
 - Single-MI300X capability fingerprint and fail-closed profile resolver.
 - Reproducible, pinned ROCm serving image and one-engine launcher.
 - Successful platform smoke with an explicitly named compatible control model.
-- Exact 1017 memory/TP1 feasibility verdict with full accounting; no substituted-model result is called 1017.
+- Exact Qwen4 MI300X memory, kernel and full-serving qualification verdict with full accounting; no MI35x/H200 result is called MI300X evidence. DeepSeek 1017 remains a separate blocked/historical target.
 - P0 batching, prefix cache, chunked prefill and inference-admission controls implemented and independently tested.
 - Kernel/speculative candidates versioned behind feature flags and accepted only through quality/performance gates.
 - Benchmark receipts separate committed output, cached input, prefill and speculative work.
