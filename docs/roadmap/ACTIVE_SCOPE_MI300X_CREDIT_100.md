@@ -16,7 +16,7 @@ Primary inference metric: committed output tokens/sec, with code output and reas
 ## Active execution sequence
 
 1. **Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane.** Local-only. Build the goal/task authority, durable ledger, bounded DAG, worker capability registry, leases/fencing, isolated worktrees, ChangeIntent, integration gate, independent evaluator, hierarchical budgets, inference-admission boundary, telemetry, crash recovery and mock scale harness.
-2. **Task 002 — Single-MI300X Credit-Optimized Inference Factory.** One gfx942 card; pinned vLLM + ROCm + AITER as the primary lane; platform smoke on an explicitly identified compatible model; exact 1017 TP1 feasibility remains blocked/research-only until proven.
+2. **Task 002 — Single-MI300X Credit-Optimized Inference Factory.** One gfx942 card; pinned vLLM + ROCm + AITER as the primary lane; Qwen4-35B-A3B is the selected candidate, with full-model serving still BLOCKED_UNQUALIFIED until proven. See [Qwen4 single-card profile](QWEN4_MI300X_SINGLE_CARD_PROFILE.md).
 3. **Optimization campaigns.** Continuous batching, prefix caching, chunked prefill, inference admission, AITER/kernel selection, supported graph capture, then exact-checkpoint-compatible speculative decoding. Every experiment must be a matched ablation with quality/cost receipts.
 4. **Promotion.** Promote only independently reproduced improvements that meet correctness, quality, latency, reliability and budget gates.
 
@@ -46,7 +46,7 @@ Do not confuse one physical MI300X with:
 - hierarchical resource governor and scheduler backpressure.
 
 ### Conditional experiments
-- native 1017 DSpark only after exact AMD compatibility;
+- Qwen4 in-checkpoint native MTP only after exact gfx942 compatibility and matched measurement;
 - host-memory Engram/weight offload only with byte-level accounting and measured PCIe/NUMA stalls;
 - LMCache/host KV only if measurements show KV pressure is the bottleneck;
 - custom persistent/monokernels only after a profiler shows launch/dispatch bottleneck and memory headroom exists;
@@ -60,7 +60,7 @@ Do not confuse one physical MI300X with:
 - CXL, RDMA, remote HBM, MoRI/Mooncake and multi-node KV;
 - NVMe active-KV tiering and remote cache orchestration;
 - broad ATOM/SGLang/TileRT bake-offs before baseline;
-- speculative methods not natively supported by exact 1017;
+- speculative methods not natively supported by the exact selected Qwen4 checkpoint and runtime;
 - aggressive KV compression, pruning, early exit and unvalidated quantization;
 - GPU agent spawning or optimization sweeps without explicit per-run budget authorization.
 
