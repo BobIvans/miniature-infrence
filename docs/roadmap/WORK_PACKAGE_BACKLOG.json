@@ -1,32 +1,22 @@
 {
   "schema_version": "2.0.0",
   "project": "amd-inference-factory",
-  "lifecycle": "ACTIVE",
-  "effective_date": "2026-11-29",
-  "objective": "Build a universal, bounded and durable agent shell, then use it to qualify the best safe single-MI300X inference factory within AMD's $100 credit. Optimize for independently verified useful work, accepted coding outcomes and quality-adjusted committed output per dollar.",
+  "lifecycle": "FROZEN",
+  "effective_date": "2026-12-15",
+  "objective": "Build a universal, bounded and durable agent shell, then use it to qualify the best safe single-accelerator profile A (TBD) inference factory within AMD's $100 credit. Optimize for independently verified useful work, accepted coding outcomes and quality-adjusted committed output per dollar.",
   "active_scope": {
-    "hardware": [
-      {
-        "sku": "AMD Instinct MI300X",
-        "architecture": "gfx942",
-        "physical_gpu_count": 1,
-        "provider": "AMD Developer Cloud",
-        "credit_usd": 100
-      }
-    ],
-    "primary_model_target": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "primary_engine": "vLLM + ROCm + AITER",
-    "full_1017_tp1_status": "BLOCKED_UNQUALIFIED",
-    "platform_smoke": "Explicitly named smaller or compatible control model may be used; results must not be attributed to 1017.",
-    "output_target_tokens_per_hour": 500000000,
-    "output_target_status": "UNQUALIFIED_RESEARCH_NORTH_STAR",
-    "definition_of_done_requires_500m": false
+    "status": "FROZEN",
+    "dispatch_enabled": false,
+    "hardware": "four physical accelerators (exact SKU/topology TBD)",
+    "model": "not selected",
+    "runtime": "not selected",
+    "owner_approval_required": true
   },
   "metric_contract": "docs/benchmarking/BENCHMARK_CONTRACT.md",
   "agent_protocol": "docs/architecture/AGENT_WORKSPACE_PROTOCOL.md",
   "archive": {
     "legacy_backlog": "docs/archive/WORK_PACKAGE_BACKLOG_DUAL_SKU_ARCHIVE.json",
-    "hardware_strategy": "docs/archive/MI355X_DUAL_SKU_AND_MULTI_GPU_ROADMAP_ARCHIVE.md",
+    "hardware_strategy": "docs/archive/accelerator profile B (TBD)_DUAL_SKU_AND_MULTI_GPU_ROADMAP_ARCHIVE.md",
     "rule": "Archived work packages are not dispatchable. Reactivation requires separate owner-approved scope, budget and versioned tasks."
   },
   "policy": {
@@ -41,19 +31,22 @@
     "no_unbounded_recursive_spawning": true,
     "child_budgets_and_permissions_cannot_exceed_parent": true,
     "one_inference_admission_scheduler_separate_from_agent_scheduler": true,
-    "one_physical_mi300x_only": true,
+    "one_physical_four_accelerators_tbd_only": true,
     "cloud_launch_requires_prospective_owner_approval": true,
     "no_paid_external_provider_spend_without_approval": true,
     "no_cloud_provision_or_model_download_in_task_001": true,
     "no_pr_merge_without_human_approval": true,
-    "full_1017_tp1_fails_closed_until_qualified": true,
-    "no_0909_or_0731_substitution_for_1017_evidence": true,
+    "full_legacy_profile_tp1_fails_closed_until_qualified": true,
+    "no_legacy_profile_or_legacy_profile_substitution_for_legacy_profile_evidence": true,
     "output_tps_excludes_input_cache_and_rejected_drafts": true,
     "multi_gpu_metrics_never_claimed_as_single_gpu": true,
     "append_only_decision_and_evidence_ledger": true,
     "out_of_band_halt_authority_required": true,
     "no_agent_signing_or_live_financial_authority": true,
-    "repo_intel_graph_is_canonical_no_duplicate_code_graph": true
+    "repo_intel_graph_is_canonical_no_duplicate_code_graph": true,
+    "dispatch_enabled": false,
+    "automatic_task_selection": false,
+    "all_work_requires_new_owner_approved_goal": true
   },
   "work_packages": [
     {
@@ -61,7 +54,7 @@
       "title": "Agent-shell domain contracts and single-authority architecture",
       "owner_role": "agent-systems-architect",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [],
       "source_task": "TASK_001",
       "source_legacy_ids": [
@@ -79,14 +72,16 @@
         "Child tasks cannot raise inherited limits or permissions.",
         "Cycles, duplicates, missing criteria and over-budget plans fail closed.",
         "Positive, negative and migration tests pass."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-059",
       "title": "Durable task ledger, event log, leases, fencing and recovery",
       "owner_role": "platform-runtime",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058"
       ],
@@ -110,14 +105,16 @@
         "Committed state cannot be detached from its dispatch event.",
         "Fault injection covers worker crash, duplicate delivery, lost response and process restart.",
         "Model checking or equivalent bounded-state verification finds no duplicate live lease, stale commit or lost transactional event under the declared state model."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-060",
       "title": "Worker adapters, isolated worktrees and ChangeIntent integration fence",
       "owner_role": "agent-runtime",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-059"
@@ -140,14 +137,16 @@
         "Stale workers cannot publish after lease expiry or expand ChangeIntent silently.",
         "Out-of-scope diffs are rejected or quarantined.",
         "Workers cannot self-approve or merge."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-061",
       "title": "Independent evaluator, sealed holdouts and reproducible task replay",
       "owner_role": "evaluation",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-059"
@@ -174,14 +173,16 @@
         "Verdicts are persisted with artifact hashes and exact source revisions.",
         "Mutation tests detect representative faults.",
         "No skill or reusable primitive is promoted based on a single success or implementer self-report."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-062",
       "title": "Hierarchical budgets, capability scheduling and inference admission boundary",
       "owner_role": "scheduler-economics",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-059"
@@ -198,21 +199,23 @@
       "deliverables": [
         "Root-goal to worker/model/tool/GPU budget envelopes enforced at service boundaries.",
         "Capability/quality/cost-aware bounded worker placement, fairness, retry budgets and backpressure.",
-        "Separate inference admission API for one MI300X with priority, deadline, token budget, cancellation and queue state."
+        "Separate inference admission API for one accelerator profile A (TBD) with priority, deadline, token budget, cancellation and queue state."
       ],
       "acceptance": [
         "Children cannot exceed parent token, dollar, tool, runtime or GPU limits.",
         "Thousands of logical waiting sessions are distinct from active GPU decode streams.",
         "GPU concurrency is bounded by the inference scheduler.",
         "Evaluator, CI, provider and GPU saturation cause backpressure."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-063",
       "title": "Policy enforcement, capabilities, approvals and out-of-band halt",
       "owner_role": "security-reliability",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-060"
@@ -236,14 +239,16 @@
         "Sensitive actions require prospective service-level authorization.",
         "Studious/financial integrations remain read-only.",
         "A revoked grant cannot authorize a subsequent side effect, and halt stops new dispatch independently of worker cooperation."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-064",
       "title": "Causal observability, OpenTelemetry traces and evidence artifact store",
       "owner_role": "observability",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-059",
         "INF-060",
@@ -267,14 +272,16 @@
         "Metrics distinguish logical sessions, worker processes, model requests and GPU decode streams.",
         "Large artifacts are stored outside the ledger with verified hashes.",
         "Context compaction cannot weaken policy state."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-065",
       "title": "Agent-shell scale simulation, concurrency and fault-injection qualification",
       "owner_role": "reliability-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-059",
         "INF-060",
@@ -298,14 +305,16 @@
         "No duplicate live lease, stale commit, silent event loss or budget bypass under fault injection.",
         "Integration remains serialized; evaluator saturation applies backpressure.",
         "Receipts are reproducible; simulator results are not misrepresented as live AI agents."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-066",
-      "title": "Single-MI300X gfx942 runtime profile and credit-safe platform bring-up",
+      "title": "Single-accelerator profile A (TBD) accelerator profile A (TBD) runtime profile and credit-safe platform bring-up",
       "owner_role": "amd-runtime",
       "priority": "P0",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-062",
@@ -321,23 +330,25 @@
         "INF-054"
       ],
       "deliverables": [
-        "Actual gfx942/HBM/host RAM/NUMA/PCIe/ROCm fingerprint and fail-closed one-GPU profile.",
+        "Actual accelerator profile A (TBD)/HBM/host RAM/NUMA/PCIe/ROCm fingerprint and fail-closed one-GPU profile.",
         "Pinned single-engine vLLM + ROCm + AITER image/launcher.",
         "Platform smoke using an explicitly identified compatible control model."
       ],
       "acceptance": [
-        "Exactly one physical MI300X is declared and measured.",
+        "Exactly one physical accelerator profile A (TBD) is declared and measured.",
         "Container, driver, runtime, engine and model identity are pinned.",
-        "Full 1017 TP1 is rejected by default.",
+        "Full legacy profile TP1 is rejected by default.",
         "No cloud launch or spend without owner approval; unrun GPU tests are NOT RUN."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-067",
-      "title": "Exact 1017 single-MI300X TP1 memory and serving feasibility verdict",
+      "title": "Exact legacy profile single-accelerator profile A (TBD) TP1 memory and serving feasibility verdict",
       "owner_role": "amd-runtime-memory",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-066"
       ],
@@ -354,18 +365,20 @@
         "Explicit verdict: BLOCKED_MEMORY, BLOCKED_BACKEND, LOAD_ONLY, CORRECT_BUT_SLOW or SUSTAINED_SUPPORTED."
       ],
       "acceptance": [
-        "Exact 1017 checkpoint/shard identity is verified; 0909 and 0731 remain control-only.",
+        "Exact legacy profile checkpoint/shard identity is verified; legacy profile and legacy profile remain control-only.",
         "Memory fit and successful load do not count as inference qualification.",
-        "Any speed/quality result uses one physical MI300X and committed output counters.",
+        "Any speed/quality result uses one physical accelerator profile A (TBD) and committed output counters.",
         "If unsupported, resolver remains fail-closed."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-068",
-      "title": "Single-MI300X quality-preserving inference optimization campaign",
+      "title": "Single-accelerator profile A (TBD) quality-preserving inference optimization campaign",
       "owner_role": "inference-optimization",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-061",
         "INF-066",
@@ -388,7 +401,7 @@
       ],
       "deliverables": [
         "Matched ablation campaign for batching, prefix cache, chunked prefill, graphs, AITER and exact-shape custom kernels.",
-        "Native 1017 DSpark compatibility only after exact AMD qualification.",
+        "Native legacy profile DSpark compatibility only after exact AMD qualification.",
         "Optimization ledger with source, commit, license, workload, end-to-end gain, quality delta and rollback."
       ],
       "acceptance": [
@@ -396,14 +409,16 @@
         "No unvalidated quantization, pruning, early exit or legacy speculative method is promoted.",
         "Every performance change is reproduced with the same model, workload, concurrency and hardware.",
         "Quality, latency and cost gates pass before promotion."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-069",
-      "title": "500M output-token/hour roofline, achieved frontier and quality-cost report",
+      "title": "high-throughput output objective roofline, achieved frontier and quality-cost report",
       "owner_role": "performance-evaluation",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-061",
         "INF-067",
@@ -417,24 +432,26 @@
         "INF-052"
       ],
       "deliverables": [
-        "Exact conversion of 500M output tokens/hour to 138,889 committed output TPS.",
+        "Exact conversion of high-throughput output objective to 138,889 committed output TPS.",
         "Measured one-card roofline using active-weight, KV and transfer traffic.",
         "Sustained benchmark and quality-adjusted useful-task results with confidence intervals.",
-        "Link and reconcile the first-order compute feasibility analysis in docs/benchmarking/MI300X_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md; retain the explicit assumption and do not call it a measured ceiling."
+        "Link and reconcile the first-order compute feasibility analysis in docs/benchmarking/accelerator profile A (TBD)_500M_OUTPUT_TOKENS_HOUR_FEASIBILITY.md; retain the explicit assumption and do not call it a measured ceiling."
       ],
       "acceptance": [
         "500M/hour remains UNQUALIFIED unless exact single-card evidence meets the threshold in a sustained run.",
         "Multi-GPU normalized values, total-token values and cache-hit counts are excluded.",
         "Report includes actual physical GPU, exact model, runtime, workload and quality receipt.",
-        "500M/hour is not forecast as achievable on one MI300X for exact 1017 unless exact operator profiling and sustained committed-output evidence overturn the documented arithmetic blocker."
-      ]
+        "500M/hour is not forecast as achievable on one accelerator profile A (TBD) for exact legacy profile unless exact operator profiling and sustained committed-output evidence overturn the documented arithmetic blocker."
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-070",
       "title": "Standards adapter decision: MCP tools, A2A remote agents and durable execution substrate",
       "owner_role": "platform-architecture",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-062",
@@ -456,14 +473,16 @@
         "No protocol or framework creates a competing task scheduler or ledger.",
         "A2A/MCP version, authentication, identity and artifact rules are tested before activation.",
         "Temporal is adopted only if it replaces—not duplicates—the workflow execution substrate and passes operations/cost criteria."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-071",
       "title": "Canonical RepoIntel and evidence-aware context assembly adapter",
       "owner_role": "repo-intelligence",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-060",
@@ -485,14 +504,16 @@
         "No competing repository code graph or duplicate canonical market/financial store is created.",
         "Retrieved content is untrusted and cannot grant tools or permissions.",
         "Context bundle is reproducible and references exact sources and commit hashes."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-072",
       "title": "Evidence-backed experience, reusable skill and code-primitive lifecycle",
       "owner_role": "agent-learning-evaluation",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-061",
         "INF-064",
@@ -513,14 +534,16 @@
         "A skill is promoted only after repeated independent results across its declared applicability set.",
         "Retrieved skill content is untrusted data and cannot grant tools, permissions or budget.",
         "Failed or stale skills can be quarantined and rolled back without erasing evidence."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-073",
       "title": "Offline agent-harness, team-composition and model-routing optimization",
       "owner_role": "agent-harness-research",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-061",
         "INF-064",
@@ -544,14 +567,16 @@
         "Candidate changes never modify the live harness or evaluator holdouts directly.",
         "Promotion requires repeated statistically credible quality/cost improvement and hard per-category safety floors.",
         "No optional stage is skipped and no reasoning budget is reduced without task-class-specific evidence."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-074",
       "title": "Reproducible coding workload corpus and inference load/replay harness",
       "owner_role": "performance-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-061",
         "INF-066"
@@ -569,14 +594,16 @@
         "No cached input, prefill, rejected draft or tool payload is counted as committed output.",
         "Every run records model/tokenizer, hardware, runtime, precision, workload SHA, concurrency, latency percentiles, quality and cost/unpriced status.",
         "GPU execution remains disabled until the separate owner approval required by TASK_002."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-075",
-      "title": "MI300X profile-guided bottleneck attribution, roofline and experiment control",
+      "title": "accelerator profile A (TBD) profile-guided bottleneck attribution, roofline and experiment control",
       "owner_role": "inference-performance",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-066",
         "INF-067",
@@ -594,14 +621,16 @@
         "No theoretical peak, structured-sparsity rate, kernel microbenchmark or predicted speedup is presented as achieved serving throughput.",
         "No expected speedups are multiplied; combined changes are remeasured as a new configuration.",
         "Unavailable profiler counters or provider telemetry are explicitly marked unavailable, never fabricated."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-076",
       "title": "Coding-agent end-to-end goodput and accepted-work frontier",
       "owner_role": "coding-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-061",
         "INF-064",
@@ -619,14 +648,16 @@
         "Only independently evaluated task outcomes count; hidden holdouts remain evaluator-owned.",
         "Comparisons use matched tasks and report uncertainty, sample size and per-task-class results.",
         "Swarm promotion requires measured marginal accepted-work lift over the solo baseline without violating quality or safety floors."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-077",
       "title": "Goal-conditioned strategy, tool and repository capability catalog contract",
       "owner_role": "platform-architecture",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-058",
         "INF-070",
@@ -645,14 +676,16 @@
         "There is exactly one authoritative task/evidence source; strategy catalog entries are declarative inputs, not executable permissions.",
         "Every strategy recommendation carries source provenance, applicable goal classes, measurable baseline, acceptance metric and stop/rollback condition.",
         "Archived or incompatible components cannot be dispatched by the active plan."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-078",
       "title": "Cross-language RepoIntel coverage through the canonical parser interface",
       "owner_role": "repo-intelligence",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-071"
       ],
@@ -668,14 +701,16 @@
         "Unsupported or partial language coverage is reported as unknown, not silently treated as a complete graph.",
         "Parser changes have pinned versions, license review, corpus tests, malformed-file tests and before/after coverage receipts.",
         "Implementation is dispatched only for languages actually required by an approved goal."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-079",
-      "title": "300M committed code-output tokens/hour feasibility and quality frontier",
+      "title": "high-throughput code-output objective feasibility and quality frontier",
       "owner_role": "performance-evaluation",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-068",
         "INF-074",
@@ -685,23 +720,25 @@
       "source_task": "TASK_002",
       "deliverables": [
         "Define and implement a receipt-backed metric for committed code-output tokens/hour, separate from total committed output, reasoning output, input/cache/prefill and rejected speculative drafts.",
-        "Run controlled single-physical-MI300X experiments across the qualified workload and runtime profiles; include sustained duration, quality and accepted coding-task outcomes.",
+        "Run controlled single-physical-accelerator profile A (TBD) experiments across the qualified workload and runtime profiles; include sustained duration, quality and accepted coding-task outcomes.",
         "Publish measured compute and memory rooflines, utilization, host-offload and kernel-path evidence, with explicit uncertainty and exact hardware/model/runtime identities.",
-        "Classify 300M code-output tokens/hour as QUALIFIED, EXPERIMENTAL, NOT_FEASIBLE_UNDER_PROFILE or UNQUALIFIED; retain it as a research target unless evidence supports promotion."
+        "Classify high-throughput code-output objective as QUALIFIED, EXPERIMENTAL, NOT_FEASIBLE_UNDER_PROFILE or UNQUALIFIED; retain it as a research target unless evidence supports promotion."
       ],
       "acceptance": [
-        "Every reported result uses exactly one physical MI300X (gfx942) and the exact named model/precision; no multi-GPU normalized result is presented as single-card evidence.",
+        "Every reported result uses exactly one physical accelerator profile A (TBD) (accelerator profile A (TBD)) and the exact named model/precision; no multi-GPU normalized result is presented as single-card evidence.",
         "Code-output, reasoning-output and total committed output counters reconcile to the same run receipt and remain separate from aggregate coding-token allowance.",
         "Quality, correctness, latency, memory safety and accepted-task goodput gates are met before any performance claim is promoted.",
         "The 300M/hour stretch target is not a Definition-of-Done promise or forecast in the absence of reproducible sustained evidence."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-080",
       "title": "Adversarial security qualification for the governed agent swarm",
       "owner_role": "security-reliability",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-063",
         "INF-065",
@@ -719,14 +756,16 @@
         "Workers cannot read unrelated secrets, escape scoped worktrees or mutate protected evaluator artifacts under tested threat scenarios.",
         "Revocation and halt take effect independently of coordinator/worker model cooperation and survive restart/retry paths.",
         "The security suite runs without live credentials, cloud provisioning, financial authority or external paid services."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-081",
       "title": "Long-horizon memory, context compaction and evidence-faithfulness qualification",
       "owner_role": "agent-learning-evaluation",
       "priority": "P2",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-064",
         "INF-071",
@@ -745,14 +784,16 @@
         "Compaction cannot remove, rewrite or become the authority for security, approval, budget or halt policy.",
         "Memory/skill promotion requires independent evaluation and does not leak sealed holdouts into worker context.",
         "The benchmark reports task-quality and cost effects, not summary similarity alone."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     },
     {
       "id": "INF-082",
       "title": "Operator control surface for long-running swarm runs and safe intervention",
       "owner_role": "platform-runtime",
       "priority": "P1",
-      "status": "proposed",
+      "status": "parked",
       "depends_on": [
         "INF-059",
         "INF-063",
@@ -771,24 +812,18 @@
         "All state-changing actions are capability-checked, auditable, idempotent and fenced against stale workers.",
         "Pause/cancel/halt behavior is tested during in-flight model/tool calls and after process restart.",
         "No operator endpoint can bypass cloud-spend approval, evaluator gates, merge authority or financial-action boundaries."
-      ]
+      ],
+      "dispatchable": false,
+      "park_reason": "FROZEN: superseded by future four-accelerator scope; owner approval required."
     }
   ],
   "target_profile": {
-    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "variant": "FP8 (1017)",
-    "primary_engine": "vLLM + ROCm + AITER",
-    "hardware_profiles": [
-      {
-        "sku": "AMD Instinct MI300X",
-        "architecture": "gfx942",
-        "hbm_gb": 192,
-        "physical_gpus": 1,
-        "serving_profile_status": "PLATFORM_SMOKE_CANDIDATE; FULL_1017_TP1_BLOCKED_UNQUALIFIED",
-        "single_card_policy": "One physical card only. Do not use TP4 results or substitute checkpoints."
-      }
-    ],
-    "checkpoint_0909_policy": "historical control only; never substitute for exact 1017 evidence"
+    "profile_id": "pending-four-accelerator-profile",
+    "hardware_id": "TBD",
+    "model_id": null,
+    "runtime_id": null,
+    "status": "NOT_APPROVED",
+    "launch_allowed": false
   },
   "upstream_protocols": {
     "temporal": "candidate durable execution substrate; ADR required; no second scheduler",
@@ -797,29 +832,29 @@
     "opentelemetry": "trace/metrics conventions; traces are not authoritative ledger"
   },
   "excluded_from_active_scope": [
-    "MI355X/gfx950 rental and implementation",
-    "MI300X TP4 and 8-GPU node usage",
+    "accelerator profile B (TBD)/accelerator profile B (TBD) rental and implementation",
+    "accelerator profile A (TBD) TP4 and 8-GPU node usage",
     "multi-GPU TP/EP/DP/DeepEP/RCCL",
     "P/D disaggregation across GPUs or nodes",
     "CXL/RDMA/remote HBM/MoRI/Mooncake",
     "NVMe active-KV hierarchy",
     "multi-engine SGLang/ATOM/TileRT bake-off",
-    "gfx950-only kernels and graph settings"
+    "accelerator profile B (TBD)-only kernels and graph settings"
   ],
   "performance_targets": {
     "metric_semantics": {
-      "aggregate_coding_token_allowance": "PR #2's docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md describes an aggregate coding-service resource budget, not a per-hour MI300X throughput claim; PR #2 is a separate, currently unmerged documentation branch.",
+      "aggregate_coding_token_allowance": "PR #2's docs/operations/300M_TOKEN_BUDGET_PLAYBOOK.md describes an aggregate coding-service resource budget, not a per-hour accelerator profile A (TBD) throughput claim; PR #2 is a separate, currently unmerged documentation branch.",
       "committed_output_tokens": "Accepted model output tokens only; report code-output and reasoning-output subsets separately. Exclude input, cached-input, prefill, rejected speculative drafts and tool payload bytes.",
       "code_output_tokens": "Committed output tokens classified as code by the versioned benchmark parser; do not infer code-output volume from total model output."
     },
-    "requested_single_mi300x_code_output_stretch": {
+    "requested_single_four_accelerators_tbd_code_output_stretch": {
       "target_tokens_per_hour": 300000000,
       "required_sustained_tokens_per_second": 83333.333333,
       "status": "UNQUALIFIED_RESEARCH_TARGET",
-      "hardware": "1 physical AMD MI300X (gfx942)",
-      "model_reference": "DeepSeek-V4.1-Flash-1017; exact profile must be independently qualified",
+      "hardware": "1 physical AMD accelerator profile A (TBD) (accelerator profile A (TBD))",
+      "model_reference": "selected model (TBD); exact profile must be independently qualified",
       "definition_of_done": false,
-      "qualification": "Must be measured as sustained committed code-output tokens, with model/runtime identity, quality floor, workload, latency, confidence interval and cost receipt. The first-order 16B-active-parameter, 2-FLOP estimate implies ~2.67 PFLOP/s, slightly above MI300X's 2.61 PFLOP/s dense FP8 peak before overhead; this is a warning bound, not a complete mixed-FP8/FP4 roofline or proof of impossibility."
+      "qualification": "Must be measured as sustained committed code-output tokens, with model/runtime identity, quality floor, workload, latency, confidence interval and cost receipt. The first-order 16B-active-parameter, 2-FLOP estimate implies ~2.67 PFLOP/s, slightly above accelerator profile A (TBD)'s 2.61 PFLOP/s dense FP8 peak before overhead; this is a warning bound, not a complete mixed-FP8/FP4 roofline or proof of impossibility."
     },
     "existing_committed_output_north_star": {
       "target_tokens_per_hour": 500000000,
@@ -829,5 +864,5 @@
       "note": "Retained from the prior strategy; it is a separate total committed-output metric, not interchangeable with code-output tokens/hour."
     }
   },
-  "validation_note": "INF-058..INF-078 are the active one-MI300X control-plane and inference/evaluation work packages. INF-074..INF-076 make workload replay, bottleneck attribution and coding goodput explicit prerequisites for broad performance promotion. INF-077..INF-078 are conditional universalization work; they must extend existing registries and the canonical RepoIntel owner rather than create duplicates."
+  "validation_note": "All 25 INF packages are preserved as future ideas only. They are not an active task queue and must not be dispatched until a new owner-approved GoalContract is committed."
 }
