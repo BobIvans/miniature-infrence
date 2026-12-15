@@ -1,4 +1,6 @@
-# MVP Repository Brick Matrix
+# Future Repository Brick Matrix
+
+> **FUTURE / HOLD.** Оценка компонентов сохранена как справочник; P0/P1 labels в таблицах не означают активный dispatch. До новой аппаратной/runtime спецификации ничего из списка не устанавливать и не включать.
 
 Reviewed 2026-11-29. This is a selection guide, not blanket approval to vendor every repository.
 
