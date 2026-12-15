@@ -2,6 +2,8 @@
 
 # Benchmark Contract
 
+> **FUTURE / TEMPLATE ONLY.** Нет активного hardware/model профиля и нет разрешённого benchmark запуска. Использовать только после утверждения нового четырёхускорительного manifest.
+
 ## 1. Purpose
 
 This contract prevents the factory from confusing:
@@ -116,16 +118,12 @@ Use peak results for research exploration, never as the production headline. The
 
 ## 8. Target math
 
-| Output tokens/hour | Required output TPS |
-|---:|---:|
-| 20,000,000 | 5,555.6 |
-| 100,000,000 | 27,777.8 |
-| 300,000,000 | 83,333.3 |
-| 500,000,000 | 138,888.9 |
-| 1,200,000,000 | 333,333.3 |
-| 2,000,000,000 | 555,555.6 |
+Нет утверждённого throughput target для будущей конфигурации. После выбора workload и hardware manifest требуемая скорость считается как:
 
-These are arithmetic requirements, not expected throughput. For per-agent stream rate r, continuously decoding streams are target_output_tps / r. If decode duty cycle is d, admitted session capacity is approximately target_output_tps / (r × d), before queueing and safety headroom.
+`required_output_tps = approved_committed_output_tokens_per_hour / 3600`
+
+Это арифметика, а не прогноз. Не переносить исторические числовые цели в новую кампанию. Разделять committed output, code output, reasoning, prefill, cache-read и rejected speculative tokens.
+
 
 ## 9. Cost accounting
 
