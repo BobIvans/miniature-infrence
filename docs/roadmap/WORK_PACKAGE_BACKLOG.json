@@ -31,13 +31,13 @@
     "no_unbounded_recursive_spawning": true,
     "child_budgets_and_permissions_cannot_exceed_parent": true,
     "one_inference_admission_scheduler_separate_from_agent_scheduler": true,
-    "one_physical_mi300x_only": true,
+    "one_physical_four_accelerators_tbd_only": true,
     "cloud_launch_requires_prospective_owner_approval": true,
     "no_paid_external_provider_spend_without_approval": true,
     "no_cloud_provision_or_model_download_in_task_001": true,
     "no_pr_merge_without_human_approval": true,
-    "full_1017_tp1_fails_closed_until_qualified": true,
-    "no_0909_or_0731_substitution_for_1017_evidence": true,
+    "full_legacy_profile_tp1_fails_closed_until_qualified": true,
+    "no_legacy_profile_or_legacy_profile_substitution_for_legacy_profile_evidence": true,
     "output_tps_excludes_input_cache_and_rejected_drafts": true,
     "multi_gpu_metrics_never_claimed_as_single_gpu": true,
     "append_only_decision_and_evidence_ledger": true,
@@ -847,7 +847,7 @@
       "committed_output_tokens": "Accepted model output tokens only; report code-output and reasoning-output subsets separately. Exclude input, cached-input, prefill, rejected speculative drafts and tool payload bytes.",
       "code_output_tokens": "Committed output tokens classified as code by the versioned benchmark parser; do not infer code-output volume from total model output."
     },
-    "requested_single_mi300x_code_output_stretch": {
+    "requested_single_four_accelerators_tbd_code_output_stretch": {
       "target_tokens_per_hour": 300000000,
       "required_sustained_tokens_per_second": 83333.333333,
       "status": "UNQUALIFIED_RESEARCH_TARGET",
