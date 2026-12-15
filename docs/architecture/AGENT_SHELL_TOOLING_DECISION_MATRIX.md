@@ -25,7 +25,7 @@ The single-MI300X campaign is a resource profile, not a limit on the general-pur
 | Agent/model/tool traces | Observability only | OpenTelemetry GenAI agent/tool conventions | Correlate trace IDs to durable IDs; traces are not the decision ledger |
 | Evaluation | Separate evaluator service/role | Hermetic replay, hidden holdouts, mutation tests | Implementer cannot own or bypass evaluator holdouts |
 | Artifacts | Content-addressed artifact references | Git objects and immutable artifact store | Ledger stores hashes/metadata; large blobs are stored externally |
-| Inference serving | Separate inference scheduler/API | One vLLM + ROCm + AITER service on MI300X | One engine/replica per benchmark; bounded decode admission |
+| Inference serving | Separate inference scheduler/API | One owner-selected engine adapter for the approved four-accelerator profile | One engine/replica per benchmark; bounded decode admission |
 
 ## 1. Durable execution: database/outbox versus Temporal
 
@@ -137,7 +137,7 @@ Start with deterministic simulations of 1,000 logical tasks and configurable moc
 - duplicate repository code graph;
 - unbounded recursive subagent spawning;
 - cross-GPU inference scheduling or multi-GPU collective management;
-- multiple inference engines sharing the one MI300X during a benchmark;
+- multiple inference engines sharing one benchmark deployment;
 - an A2A network of agents before identity, revocation and budget gates exist.
 
 ## Task 001 implementation sequence
