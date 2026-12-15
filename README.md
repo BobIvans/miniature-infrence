@@ -7,7 +7,7 @@ The first objective is not to maximize raw token counts or agent count. It is to
 ## Current execution order
 
 1. **[Task 001 — Universal Agent Shell and MI300X Credit-Aware Factory Control Plane](docs/roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md)** — first coding-agent assignment. Build one durable control plane for bounded long-running parallel work: goal/task graph, task ledger, leases/fencing, isolated worktrees, ChangeIntent, evaluator, budget governor, inference admission, telemetry, recovery and local scale simulation. No GPU/cloud spend.
-2. **[Task 002 — Single-MI300X Credit-Optimized Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. Establish a pinned one-card ROCm serving lane and a truthful exact-1017 feasibility verdict.
+2. **[Task 002 — Single-MI300X Credit-Optimized Inference Factory](docs/roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md)** — next assignment after Task 001. Qualify Qwen4-35B-A3B as the selected one-card candidate on a pinned ROCm serving lane; full gfx942 serving remains unqualified until proven.
 3. **[Active $100 scope](docs/roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md)** — active hardware, prioritization and archive rules.
 4. **[Active MI300X deployment profile](docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json)** — machine-readable one-card profile. Full 1017 TP1 is BLOCKED_UNQUALIFIED by default.
 5. **[Active work-package backlog](docs/roadmap/WORK_PACKAGE_BACKLOG.json)** — INF-058..INF-082; the dependency DAG is validated.
@@ -29,14 +29,16 @@ The first objective is not to maximize raw token counts or agent count. It is to
 
 ## Hardware and model reality
 
-AMD documents MI300X with 192 GB HBM3 and peak theoretical memory bandwidth of 5.3 TB/s. The current vLLM DeepSeek V4.1 recipe records approximately 476 GiB of checkpoint data and uses TP4 across four physical MI300X cards. It does not establish a full-model TP1 deployment on one card. Engram offload alone does not prove that the remaining model, runtime buffers, graph memory and KV can be served.
+AMD documents MI300X with 192 GB HBM3 and peak theoretical memory bandwidth of 5.3 TB/s. The selected model candidate is **Qwen4-35B-A3B**. Upstream vLLM reports approximately 72.7 GiB BF16 GPU weights plus a 41 GiB host-resident PLE table, or 39.7 GiB FP8 GPU weights plus a 20.5 GiB host PLE table. These are reference recipe figures, not measured MI300X memory use.
+
+The current vLLM codebase contains Qwen4 AMD QSA kernel paths/tests for gfx942, but the official Qwen4 AMD end-to-end serving recipe currently lists MI350X/MI355X, not MI300X. Thus the current state is **KERNEL_PATH_PRESENT / WHOLE_MODEL_UNQUALIFIED**. Full Qwen4 serving on one MI300X is BLOCKED_UNQUALIFIED until a pinned build completes model load, real generation, quality evaluation and sustained soak. See the [Qwen4 MI300X single-card profile](docs/roadmap/QWEN4_MI300X_SINGLE_CARD_PROFILE.md).
 
 Therefore:
-- Exact DeepSeek V4.1-Flash-1017 remains the target checkpoint.
-- Full 1017 on one MI300X is BLOCKED_UNQUALIFIED until a versioned, independently tested profile proves it.
-- A smaller model or V4-0731 can be used only as a clearly named platform control; it is not 1017 evidence.
-- Do not silently substitute FP8 (0909), V4-0731, a derivative quantization or a multi-GPU/per-GPU-normalized result.
-- One physical GPU is the active budget envelope. No MI355X rental or 8× MI300X node is part of this campaign.
+- Qwen4-35B-A3B is the selected candidate; BF16 is the quality reference and official FP8 is a matched throughput candidate.
+- A successful kernel test or checkpoint load is not serving qualification; native 1M context is not a 1M-context MI300X capacity claim.
+- DeepSeek V4.1-Flash-1017 remains a separate blocked/historical target. Its approximately 476-GiB and TP4 facts must not be transferred to Qwen4.
+- Do not silently substitute NVFP4, unofficial quantization, another Qwen revision or multi-GPU/per-GPU-normalized results.
+- One physical GPU remains the active budget envelope. No MI355X rental or 8× MI300X node is part of this campaign.
 
 ## Agent-scale architecture
 
@@ -69,7 +71,9 @@ Historical dual-SKU files remain for source preservation but have archive banner
 
 - [AMD MI300X specifications](https://www.amd.com/en/products/accelerators/instinct/mi300x.html)
 - [AMD ROCm workload optimization](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/workload-optimization.html)
-- [DeepSeek V4.1-Flash-1017 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
+- [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen4 FP8 checkpoint](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)
+- [DeepSeek V4.1-Flash-1017 model card (historical/blocked target)](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
 - [vLLM DeepSeek V4.1 recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
 - [vLLM](https://github.com/vllm-project/vllm)
 - [ROCm AITER](https://github.com/ROCm/aiter)
