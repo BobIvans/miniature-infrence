@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "four-accelerator-execution-profile-pending",
+  "lifecycle": "FROZEN",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "hardware": {
+    "physical_accelerator_count": 4,
+    "exact_sku": "TBD",
+    "architecture": "TBD",
+    "interconnect": "TBD",
+    "per_device_memory_bytes": "probe_after_owner_approval",
+    "host_cpu_ram_storage_network": "TBD"
+  },
+  "model": {
+    "model_id": null,
+    "checkpoint_revision": null,
+    "tokenizer_revision": null,
+    "precision": null,
+    "license_review": "PENDING"
+  },
+  "runtime": {
+    "primary_engine": null,
+    "container_digest": null,
+    "runtime_versions": null,
+    "alternatives": []
+  },
+  "limits": {
+    "max_active_workers": 0,
+    "max_active_inference_requests": 0,
+    "max_cloud_spend_usd": 0,
+    "paid_api_enabled": false,
+    "gpu_launch_enabled": false
+  },
+  "required_owner_inputs": [
+    "exact_4_accelerator_sku_and_topology",
+    "host_cpu_ram_storage_network",
+    "provider_region_and_pricing",
+    "model_checkpoint_tokenizer_and_license",
+    "runtime_precision_kernel_compatibility",
+    "workload_and_quality_acceptance_suite",
+    "budget_duration_and_teardown"
+  ],
+  "release_gates": [
+    "manifest_complete_and_signed_off",
+    "hardware_capability_fingerprint",
+    "model_memory_feasibility",
+    "pinned_runtime_and_container",
+    "independent_quality_baseline",
+    "bounded_scheduler_and_kill_switch",
+    "reproducible_benchmark_receipt"
+  ]
+}
