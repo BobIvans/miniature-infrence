@@ -518,3 +518,15 @@ NetNewUS=Drawdowns	imes UniqueCapitalShare	imes Additionality	imes USDeploymentS
 10. White House, EO 14196, Feb. 3, 2025 — plan for a U.S. sovereign wealth fund, not automatic capital authorization: https://www.whitehouse.gov/presidential-actions/2025/02/a-plan-for-establishing-a-united-states-sovereign-wealth-fund/
 
 **Итог:** $5T ready-to-use cash в 2028 году нельзя подменять токенизацией, гарантиями или AUM. Более сильная, измеримая задача — построить глобальную сеть проверенной ликвидности и капитального доступа, в которой США задают стандарты и якорные рынки, участники добровольно предоставляют средства на прозрачных условиях, а публичная субсидия распределяется через конкурентный аукцион с фиксированным пределом. Zero-rate может быть целевым продуктом для избранных задач, но не бесплатной и неограниченной ценой капитала.
+
+
+---
+
+## Addendum — Swiss 0% policy-rate clarification and $2T TGA concept
+
+- SNB's 0% policy rate is a monetary-policy rate and a tiered remuneration rule for bank sight deposits; it is not zero-cost sovereign borrowing or a universal 0% lending programme.
+- SNB's 2025 annual result was a profit of CHF 26.1B; CHF 53.1B was the exchange-rate-related loss component, not the annual net loss.
+- TGA closed at approximately $924.4B on Dec. 16, 2026. Treasury's Nov. 2 cash assumptions were $850B at end-Dec. 2026 and $1T at end-Mar. 2027. A permanent $2T TGA would therefore be a substantially higher operating-cash policy and requires a separate fiscal and stress-case analysis.
+- TGA cash is not a Pentagon fund and cannot be simultaneously retained as a permanent reserve and spent on defence or technology projects.
+- A $2T liquidity objective should be split into operating cash, callable liquidity capacity and separately appropriated strategic facilities. Cash, commitments, collateral and guarantees must remain distinct.
+- Detailed treatment is now in [Global Financial Infrastructure 2.0](OIEN_GLOBAL_FINANCIAL_RESET_2_US_PITCH_CONFIDENTIAL_CAPITAL_NETWORK_RU.md).
