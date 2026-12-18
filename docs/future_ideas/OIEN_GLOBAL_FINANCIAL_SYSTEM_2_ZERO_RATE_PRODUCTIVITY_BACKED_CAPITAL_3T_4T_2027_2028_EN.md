@@ -560,3 +560,10 @@ All workstreams remain FUTURE / RESEARCH ONLY until separately authorized, owned
 ## 14. Founder-source preservation
 
 This document is an English analytical expansion of Founder Request 8. The original request is separately preserved in the raw capture file. Do not silently rewrite the original request when later correcting assumptions. Distinguish founder hypotheses, sourced facts, scenario calculations and adopted policy decisions.
+
+
+---
+
+## Version note — revised founder targets, 2026-12-18
+
+This document preserves the earlier $3T (2027) / $4T (2028) gross-throughput moonshot. The founder subsequently revised the ambition to **$4T in 2027 and $5T in 2028**, with a separate conditional $1T stretch tranche and a $110T cumulative whole-economy financing-throughput ambition through 2040. See the latest [OIEN 3.0 — Citizen-Governed Capital, Federal Direct Democracy & the $110T Abundance Compact](OIEN_3_CITIZEN_GOVERNED_CAPITAL_DIRECT_DEMOCRACY_4T_5T_110T_2040_EN.md). This earlier file remains unchanged in substance for version history; its $3T/$4T targets are superseded by the newer document.
