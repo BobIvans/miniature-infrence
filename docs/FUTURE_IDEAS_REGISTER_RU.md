@@ -130,3 +130,8 @@
 
 - [OIEN — Global Capital Rails, Incentive Design & the $20T Ceiling Map (RU)](future_ideas/OIEN_GLOBAL_CAPITAL_RAILS_20T_CEILING_MAP_RU.md) — полный каталог финансовых инструментов, стимулов для инвесторов и компаний, модельных диапазонов по каждому каналу, правила против двойного счёта, корректировка $20T цели, проверка старых агрессивных гипотез, worst-case safeguards и тезиса о США как якоре глобального финансово-технологического слоя. FUTURE / RESEARCH ONLY.
 - [OIEN Founder Request Stream — Raw Source Capture](future_ideas/OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt) — дословное сохранение двух последних стратегических запросов основателя. Оригинальный архив 28-сообщенного диалога остаётся отдельным и неизменённым.
+
+
+## OIEN — Global Capital Operating System Moonshot
+
+- [OIEN — Global Capital OS Moonshot (RU)](future_ideas/OIEN_GLOBAL_CAPITAL_OS_MOONSHOT_2027_PLUS_RU.md) — амбициозная концепция США как якоря глобального финансово-технологического слоя: 15 engines, новые финансовые продукты, demand aggregation, collateral mobility, AI productivity receivables, energy-to-compute finance, National Abundance Balance Sheet, сценарная карта wealth unlock и 20 future research workstreams. FUTURE / RESEARCH ONLY.
