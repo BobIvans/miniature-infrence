@@ -603,3 +603,10 @@ $20T в год к 2028 году — не поддерживаемый этими
 - [Founder Request Stream — Raw Source Capture](OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt) — preserves the two follow-up founder requests verbatim.
 
 The earlier link to the original archive should point to `CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt`. The original source capture is preserved separately and should not be overwritten by this analysis.
+
+
+## Political-calendar risk update — 2027–2028
+
+The Trump presidential term continues through the January 20, 2029 constitutional transition, but this is not a unified-government assumption. Reuters reported on December 17, 2026 that the 120th Congress begins January 3, 2027 with Democrats controlling both the House and Senate. Therefore, a new federal fund, new appropriations, or expanded statutory guarantees should be treated as a bipartisan legislative scenario, not an executive-action certainty. The near-term plan should prioritize existing agency authorities and voluntary private financing while keeping new legislation as a separate gated workstream.
+
+Sources: [White House President profile](https://www.whitehouse.gov/presidents/donald-j-trump/) · [National Archives — XX Amendment](https://www.archives.gov/founding-docs/amendments-11-27) · [Reuters, Dec. 17, 2026](https://www.reuters.com/world/us/trump-ends-year-confronting-limits-his-power-2026-12-17/).
