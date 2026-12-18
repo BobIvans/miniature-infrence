@@ -115,3 +115,7 @@
 ## Извлечённые вопросы и единая модель капитала OIEN
 
 - [OIEN — Extracted Founder Thesis & Multi-Rail Capital Bull Case (RU)](future_ideas/OIEN_USER_QUESTIONS_AND_MULTI_RAIL_CAPITAL_BULL_CASE_RU.md) — извлечение 14 исходных вопросов, фильтр сильных/слабых идей AI, ранжирование направлений, multi-rail структура капитала, проверка гипотезы $20T × 70% = $14T, сценарии годового дополнительного финансирования и позиционирование OIEN. FUTURE / RESEARCH ONLY; не является задачей active inference.
+
+## Open Government Abundance & Resilience Flywheel
+
+- [Open Government Abundance & Resilience Flywheel (RU)](future_ideas/OPEN_GOVERNMENT_ABUNDANCE_STABLECOIN_DOLLAR_FLYWHEEL_RU.md) — дословно сохраняет новую формулировку основателя и объединяет её с прежними идеями о федеральном фонде, стейблкоинах, долларовых расчётах, многоуровневом капитале, оборонно-промышленной устойчивости, публичной прозрачности и OIEN. Отделяет риторику unlimited abundance от реальных бюджетных, правовых и физических ограничений. FUTURE / RESEARCH ONLY.
