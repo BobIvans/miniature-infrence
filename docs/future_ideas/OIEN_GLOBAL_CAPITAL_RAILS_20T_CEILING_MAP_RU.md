@@ -5,7 +5,7 @@
 **Версия:** v0.1 / STRATEGY AGGREGATION  
 **Статус:** FUTURE / RESEARCH ONLY. Не является инвестиционным предложением, юридическим заключением, государственным планом или разрешением на сделки.  
 **Связанный PR:** [#128](https://github.com/BobIvans/miniature-infrence/pull/128)  
-**Исходные материалы:** [архив 28-сообщенного диалога](CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt), [новые founder prompts](OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt), [финансовая модель v0.1](OIEN_FINANCIAL_INSTITUTION_BLUEPRINT_2027_2028_BULL_CASE_RU.md), [Open Government flywheel](OPEN_GOVERNMENT_ABUNDANCE_STABLECOIN_DOLLAR_FLYWHEEL_RU.md).
+**Исходные материалы:** [оригинальный экспорт 28-сообщенного диалога](https://github.com/BobIvans/miniature-infrence/blob/main/docs/future_ideas/2026-12-18_global_capital_mobilization_and_ai_investment_capture.txt), [дополнительный source capture по капиталу](CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt), [новые founder prompts](OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt), [финансовая модель v0.1](OIEN_FINANCIAL_INSTITUTION_BLUEPRINT_2027_2028_BULL_CASE_RU.md), [Open Government flywheel](OPEN_GOVERNMENT_ABUNDANCE_STABLECOIN_DOLLAR_FLYWHEEL_RU.md).
 
 ---
 
