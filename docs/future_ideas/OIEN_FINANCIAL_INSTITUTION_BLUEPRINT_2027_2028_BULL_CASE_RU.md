@@ -593,3 +593,13 @@ $20T в год к 2028 году — не поддерживаемый этими
 11. National Archives, 20th Amendment: https://www.archives.gov/electoral-college/provisions
 
 **Итоговая позиция:** сначала доказать модель на нескольких проектах, где есть спрос, разрешения, электричество, качественный заёмщик и прозрачный waterfall. Затем расширять капитал и гарантии на основании результатов. Финансовая система должна быть большой по способности мобилизовать частные инвестиции, но ограниченной по потерям, открытой по отчётности и строгой по дополнительности.
+
+
+---
+
+## Addendum v0.2 — Global capital rails and preserved follow-up requests
+
+- [Global Capital Rails, Incentive Design & the $20T Ceiling Map](OIEN_GLOBAL_CAPITAL_RAILS_20T_CEILING_MAP_RU.md) — consolidated list of funding rails, party incentives, non-additive capacity ranges, collateral eligibility sensitivity, $20T goal definitions, extreme downside containment and future research backlog.
+- [Founder Request Stream — Raw Source Capture](OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt) — preserves the two follow-up founder requests verbatim.
+
+The earlier link to the original archive should point to `CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt`. The original source capture is preserved separately and should not be overwritten by this analysis.
