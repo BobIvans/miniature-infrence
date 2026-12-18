@@ -512,3 +512,15 @@ U.S.-China Economic and Security Review Commission также подчёркив
 Эта система должна обновлять коэффициенты по фактическим сделкам, дефолтам, recovery, срокам строительства, доходности, энергозатратам и рефинансированию. Она не должна автоматически направлять деньги, менять залоги или выдавать гарантии. Все такие решения остаются у уполномоченных институтов и инвестиционных комитетов.
 
 **Вывод:** США могут быть главным организатором и якорем такой глобальной платформы. США не должны пытаться стать единственным владельцем или управляющим всех мировых капиталов. Доверие, добровольность, совместимость и сильная технологическая экосистема — это её главный актив.
+
+
+---
+
+## Master Atlas continuation — all money tools and public abundance vision
+
+The complete expanded index of public, private, institutional, market, collateral, insurance, trade, project-finance, international, tax, digital-settlement, IP/royalty and capital-recycling tools is now maintained in:
+
+- [OIEN — Global Financial System 2.0: Master Money-Tools Atlas & Public Abundance Compact](OIEN_GLOBAL_FINANCIAL_SYSTEM_2_MASTER_MONEY_TOOLS_AND_PUBLIC_ABUNDANCE_COMPACT_RU.md)
+- [Founder Request 7 — raw capture](OIEN_FOUNDER_REQUEST_7_GLOBAL_MONEY_TOOLS_AND_PUBLIC_ABUNDANCE_RAW.txt)
+
+Use the new Atlas as the broad tool taxonomy; this $20T Ceiling Map remains the quantitative ceiling / double-counting / institutional-incentive companion. The Atlas is FUTURE / RESEARCH ONLY and does not make any asset pool, tax expenditure, guarantee, market capitalization or liquidity figure automatically available to the U.S. government.
