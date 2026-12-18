@@ -135,3 +135,8 @@
 ## OIEN — Global Capital Operating System Moonshot
 
 - [OIEN — Global Capital OS Moonshot (RU)](future_ideas/OIEN_GLOBAL_CAPITAL_OS_MOONSHOT_2027_PLUS_RU.md) — амбициозная концепция США как якоря глобального финансово-технологического слоя: 15 engines, новые финансовые продукты, demand aggregation, collateral mobility, AI productivity receivables, energy-to-compute finance, National Abundance Balance Sheet, сценарная карта wealth unlock и 20 future research workstreams. FUTURE / RESEARCH ONLY.
+
+
+## OIEN — $5T Liquidity Readiness & Zero-Rate Access Auction
+
+- [OIEN — $5T Liquidity Readiness & Zero-Rate Access Auction (RU)](future_ideas/OIEN_5T_LIQUIDITY_READINESS_AND_ZERO_RATE_AUCTION_RU.md) — государственная roadmap-модель: cash vs callable credit vs collateral vs guarantees, проверка идеи $5T неиспользуемых средств, reverse auction минимальной публичной субсидии для ограниченного zero-rate кредитования, 2027–2028 миссии, KPI и параллельные исследовательские треки. FUTURE / RESEARCH ONLY.
