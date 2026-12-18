@@ -709,3 +709,14 @@ The broad financial-tool taxonomy is now extended by:
 - [OIEN — Global Financial System 2.0: Zero-Rate, Productivity-Backed Capital & Currency Stability ($3T / $4T, EN)](OIEN_GLOBAL_FINANCIAL_SYSTEM_2_ZERO_RATE_PRODUCTIVITY_BACKED_CAPITAL_3T_4T_2027_2028_EN.md)
 
 It adds monetary/fiscal separation, a targeted zero-borrower-rate auction, productivity-backed repayment sources, currency and inflation stabilizers, the $3T/$4T gross-throughput hypothesis, a public mission draft and a risk/problem register. The target is not net-new money, public cash or a forecast.
+
+
+---
+
+## OIEN 3.0 — Citizen-Governed Capital & Federal Direct Democracy
+
+The latest strategic continuation is:
+- [OIEN 3.0 — Citizen-Governed Capital, Federal Direct Democracy & the $110T Abundance Compact (EN)](OIEN_3_CITIZEN_GOVERNED_CAPITAL_DIRECT_DEMOCRACY_4T_5T_110T_2040_EN.md)
+- [Founder Request 9 — raw capture](OIEN_FOUNDER_REQUEST_9_CITIZEN_DEMOCRACY_4T_5T_110T_RAW.txt)
+
+It revises the latest gross-throughput moonshot to $4T in 2027 and $5T in 2028 ($9T total, not $10T), with a separately verified $1T stretch tranche and a $110T cumulative whole-economy throughput ambition through 2040. It adds citizen agenda/hearing/participatory-budget mechanisms and an Article V option for binding federal direct democracy. These are research targets, not cash, net-new investments or current federal powers.
