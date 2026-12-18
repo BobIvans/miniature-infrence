@@ -531,3 +531,13 @@ Use the new Atlas as the broad tool taxonomy; this $20T Ceiling Map remains the 
 ## $3T / $4T global financing throughput and zero-rate productivity-credit continuation
 
 See [OIEN — Global Financial System 2.0: Zero-Rate, Productivity-Backed Capital & Currency Stability ($3T / $4T, EN)](OIEN_GLOBAL_FINANCIAL_SYSTEM_2_ZERO_RATE_PRODUCTIVITY_BACKED_CAPITAL_3T_4T_2027_2028_EN.md). This is a separate ambitious gross-throughput moonshot, not an update to the programme-level 2027–2028 drawdown / net-new ranges already documented above.
+
+
+---
+
+## OIEN 3.0 — $4T / $5T and $110T Citizen Capital & Direct Democracy continuation
+
+Latest target revision and constitutional pathway:
+- [OIEN 3.0 — Citizen-Governed Capital, Federal Direct Democracy & the $110T Abundance Compact (EN)](OIEN_3_CITIZEN_GOVERNED_CAPITAL_DIRECT_DEMOCRACY_4T_5T_110T_2040_EN.md)
+
+This 2026-12-18 continuation supersedes the earlier $3T/$4T gross-throughput moonshot as the latest founder target. The original $3T/$4T paper remains preserved for version history. The revised $4T + $5T = $9T base target has a separate conditional $1T stretch tranche; the $110T target is cumulative whole-economy gross throughput through 2040, not $110T net-new or federal cash.
