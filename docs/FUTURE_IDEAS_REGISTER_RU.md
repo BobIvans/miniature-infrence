@@ -140,3 +140,9 @@
 ## OIEN — $5T Liquidity Readiness & Zero-Rate Access Auction
 
 - [OIEN — $5T Liquidity Readiness & Zero-Rate Access Auction (RU)](future_ideas/OIEN_5T_LIQUIDITY_READINESS_AND_ZERO_RATE_AUCTION_RU.md) — государственная roadmap-модель: cash vs callable credit vs collateral vs guarantees, проверка идеи $5T неиспользуемых средств, reverse auction минимальной публичной субсидии для ограниченного zero-rate кредитования, 2027–2028 миссии, KPI и параллельные исследовательские треки. FUTURE / RESEARCH ONLY.
+
+
+## OIEN — Global Financial Infrastructure 2.0 and confidential capital network
+
+- [Global Financial Infrastructure 2.0 — U.S. Pitch, Confidential Capital Network & Swiss-Style Zero-Rate Design (RU)](future_ideas/OIEN_GLOBAL_FINANCIAL_RESET_2_US_PITCH_CONFIDENTIAL_CAPITAL_NETWORK_RU.md) — конфиденциальная маршрутизация частного капитала, public accountability без раскрытия приватных портфелей, circular capital / Capital-Class Efficiency, уточнение швейцарской ставки 0%, идея $2T TGA и альтернативные резервы, долларовая инфраструктура, 0% borrower-rate auction, быстрые пилотные фазы и stakeholder value proposition.
+- [Founder Request 6 — полный исходный текст](future_ideas/OIEN_FOUNDER_REQUEST_6_GLOBAL_RESET_ZERO_RATE_TGA_PRIVACY_RAW.txt) — полный архив сообщения об идее Global Financial Reset 2.0, private-data protection, SNB, $2T TGA, Пентагоне и расширении стратегии OIEN.
