@@ -508,3 +508,161 @@ OIEN может расти в сторону B2B/B2G infrastructure software:
 7. Morgan Stanley, *AI Data Centers and the Midterm Elections*, Dec. 2026: https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/ai-data-centers-midterm-elections-ariana-salvatore
 
 **Final framing:** the moonshot is a global financial operating layer that makes more productive projects visible, bankable, investable and measurable. The U.S. could organize and anchor important parts of this network because of its capital markets, dollar infrastructure, technology firms and allied partnerships. Durable success depends on voluntary participation, credible law, fair returns, transparent risk and actual physical capacity—not on control of global wealth or unlimited leverage.
+
+
+---
+
+## 11. Дополнительные frontier mechanisms — новые финансовые продукты и рынки
+
+Эти идеи выходят за рамки классического фонда/гарантии и могут стать самостоятельными продуктами GCOS. Они требуют правовой проверки, пилотов и доказательства спроса.
+
+### 11.1. Competitive Guarantee Auction — аукцион минимальной публичной поддержки
+
+Вместо того чтобы автоматически предоставлять заранее заданную гарантию, qualified lenders and project sponsors конкурируют за ограниченную поддержку:
+- заявитель раскрывает сумму проекта и минимальную необходимую гарантию;
+- участник показывает, сколько private capital он обязуется вложить на каждый доллар ожидаемой бюджетной стоимости поддержки;
+- независимый evaluator проверяет контрфактический сценарий без гарантии;
+- ограниченный public-risk envelope направляется на проекты с наибольшей дополнительностью при приемлемом downside;
+- после выдачи публикуются фактический drawdown, public exposure, performance and recovery.
+
+Ключевая метрика:
+
+[
+PublicEfficiency=rac{Verified NetNew Deployment}{Expected Public Subsidy Cost}
+]
+
+Это не «гарантия всем», а конкурс за право использовать ограниченный public-risk budget. Нужны защита от adverse selection, независимая оценка, анти-картельные правила и запрет на перенос всего риска на налогоплательщика.
+
+### 11.2. Grid-Ready Site Exchange
+
+Создать рынок площадок, которые имеют проверяемые:
+- землю и zoning;
+- grid interconnection position;
+- доступную мощность и график;
+- воду/охлаждение;
+- permits and environmental review;
+- fiber connectivity;
+- EPC and equipment supply;
+- local workforce and tax terms.
+
+Покупатель compute или оператор дата-центра выбирает не «землю на карте», а **проверенную мощность с временным графиком**. Это позволяет объединять capital, offtake and energy finance вокруг наиболее готовых площадок.
+
+### 11.3. Compute Capacity Reservation Market
+
+Покупатели заранее бронируют часть будущей compute-capacity:
+- минимальная резервируемая мощность;
+- цена или коридор цен;
+- SLA и reliability;
+- delivery window;
+- cancellation / substitution / curtailment clauses;
+- кредитное обеспечение покупателя.
+
+Поставщик получает bankable backlog, кредитор — контрактный доход, клиент — приоритет доступа. В перспективе лицензированные участники могли бы создавать вторичные рынки capacity rights. Не начинать с спекулятивных вычислительных деривативов; сначала стандартизировать физический контракт и settlement.
+
+### 11.4. Interconnection Acceleration Finance
+
+Финансировать не только генерирующие объекты и дата-центры, но и «последнюю милю»:
+- трансформаторы;
+- подстанции;
+- высоковольтные выключатели;
+- grid upgrades;
+- transmission and storage;
+- flexible load and demand response.
+
+Возврат может идти через договорные grid-service payments, capacity payments или долю согласованных project revenues — только при наличии юридической основы и разрешений. Это отдельная инфраструктурная категория, которая снимает конкретный bottleneck.
+
+### 11.5. AI Productivity Receivable Exchange
+
+Предприятия регистрируют проверяемые контракты, в рамках которых AI-система:
+- выполняет оплачиваемые задачи;
+- снижает конкретные издержки;
+- ускоряет выпуск;
+- снижает количество ошибок;
+- увеличивает контрактную выручку.
+
+Независимый измеритель фиксирует baseline и результаты. Кредитор может оценить receivables или договорную долю от доказуемой экономии. Не капитализировать прогнозную продуктивность как безусловный долг: выплаты привязаны к фактически измеренным и подтверждённым результатам.
+
+### 11.6. IP Royalty Clearinghouse
+
+Единый registry and valuation standard для:
+- лицензий;
+- патентов;
+- программного обеспечения;
+- специализированных datasets;
+- прав на модели и их коммерческое использование;
+- verified royalty streams.
+
+Роль платформы — подтвердить цепочку прав, размер и историю выплат, ограничения и споры. Финансируются реальные royalties/receivables, а не номинальная стоимость всей интеллектуальной собственности.
+
+### 11.7. Public Upside Warrant Pool
+
+Если публичный капитал берёт на себя ранний риск, соответствующий законный инструмент может предусматривать:
+- warrants;
+- royalty share;
+- contingent repayment;
+- preferred participation;
+- revenue share после достижения заранее определённого успеха.
+
+Это позволяет обществу участвовать в части upside, когда проект стал намного успешнее исходного плана. Не применяется автоматически; условия и права публичного участника должны быть известны заранее.
+
+### 11.8. National Capacity Options Registry
+
+Вместо торговли спекулятивными «AI-токенами» создать реестр контрактных прав на:
+- compute delivery windows;
+- power capacity;
+- storage capacity;
+- semiconductor packaging slots;
+- equipment delivery slots;
+- research compute access.
+
+Сначала это договорные reservation rights между квалифицированными участниками. Любой вторичный оборот или дериватив требует отдельной правовой и рыночной инфраструктуры.
+
+### 11.9. Small-Business AI Retrofit Facility
+
+Отдельное финансирование не только строительства дата-центров, но и внедрения AI в тысячи компаний:
+- software agents;
+- robotics and automation;
+- industrial sensors and connectivity;
+- workflow redesign;
+- secure data infrastructure;
+- staff training and evaluation.
+
+Погашение может зависеть от проверенной экономии или роста производительности. Это расширяет платёжеспособный спрос на compute, потому что финансируется массовое применение AI, а не только его производство.
+
+### 11.10. Research-to-Production Option Ladder
+
+Исследователь получает небольшое финансирование на проверку гипотезы; при достижении метрики открывается следующий транш:
+1. reproducibility;
+2. working prototype;
+3. independent benchmark;
+4. field pilot;
+5. customer contract;
+6. production and scale.
+
+Инвестор покупает право профинансировать следующий этап, а не обязан финансировать всю неопределённую программу сразу. В публичной версии это challenge prizes, research grants and milestone-based contracts; коммерческие права и лицензии оформляются отдельно.
+
+### 11.11. Capital Formation API / Institutional Developer Platform
+
+Банки, фонды, insurers, public agencies and project developers могут подключаться через API:
+- project eligibility;
+- document provenance;
+- collateral checks;
+- risk and DSCR model;
+- investor mandate matching;
+- commitment/drawdown tracking;
+- repayment and reporting.
+
+Это способ сделать GCOS инфраструктурой интеграции, а не приложением, которое заменяет участников.
+
+### 11.12. Public Guarantee Sunset & Repricing Engine
+
+Каждая гарантия должна иметь:
+- фиксированный срок;
+- уменьшаемое покрытие после достижения milestones;
+- регулярный repricing;
+- заранее определённую дату окончания;
+- обязательный private-risk retention;
+- публикацию фактического использования и восстановления.
+
+По мере того как проект становится зрелым, субсидированная часть риска должна уменьшаться, а частный рынок — брать на себя большую долю финансирования. Это снижает зависимость от постоянной государственной поддержки.
+
