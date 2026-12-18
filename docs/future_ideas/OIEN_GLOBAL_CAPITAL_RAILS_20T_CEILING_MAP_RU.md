@@ -524,3 +524,10 @@ The complete expanded index of public, private, institutional, market, collatera
 - [Founder Request 7 — raw capture](OIEN_FOUNDER_REQUEST_7_GLOBAL_MONEY_TOOLS_AND_PUBLIC_ABUNDANCE_RAW.txt)
 
 Use the new Atlas as the broad tool taxonomy; this $20T Ceiling Map remains the quantitative ceiling / double-counting / institutional-incentive companion. The Atlas is FUTURE / RESEARCH ONLY and does not make any asset pool, tax expenditure, guarantee, market capitalization or liquidity figure automatically available to the U.S. government.
+
+
+---
+
+## $3T / $4T global financing throughput and zero-rate productivity-credit continuation
+
+See [OIEN — Global Financial System 2.0: Zero-Rate, Productivity-Backed Capital & Currency Stability ($3T / $4T, EN)](OIEN_GLOBAL_FINANCIAL_SYSTEM_2_ZERO_RATE_PRODUCTIVITY_BACKED_CAPITAL_3T_4T_2027_2028_EN.md). This is a separate ambitious gross-throughput moonshot, not an update to the programme-level 2027–2028 drawdown / net-new ranges already documented above.
