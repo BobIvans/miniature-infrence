@@ -83,3 +83,21 @@ This pointer avoids duplicating the full text in the running source log. The att
 ================================================================================
 END OF USER REQUEST 6 POINTER
 ================================================================================
+
+
+
+================================================================================
+USER REQUEST 7 — GLOBAL FINANCIAL SYSTEM 2.0: ALL MONEY TOOLS & PUBLIC ABUNDANCE VISION
+================================================================================
+
+The full user wording is preserved in:
+`docs/future_ideas/OIEN_FOUNDER_REQUEST_7_GLOBAL_MONEY_TOOLS_AND_PUBLIC_ABUNDANCE_RAW.txt`
+
+Analytical expansion:
+`docs/future_ideas/OIEN_GLOBAL_FINANCIAL_SYSTEM_2_MASTER_MONEY_TOOLS_AND_PUBLIC_ABUNDANCE_COMPACT_RU.md`
+
+The new analysis is a master atlas of public, private, institutional, market, collateral, insurance, trade, project-finance, international, tax, digital-settlement, IP/royalty and capital-recycling tools. It also contains a proposed public-facing Open Government Abundance & Resilience vision with conditional moonshot targets and explicit legal/fiscal guardrails. Treat public language as a hypothetical policy draft, not as an actual Trump statement, adopted policy or guaranteed outcome.
+
+================================================================================
+END OF USER REQUEST 7 POINTER
+================================================================================
