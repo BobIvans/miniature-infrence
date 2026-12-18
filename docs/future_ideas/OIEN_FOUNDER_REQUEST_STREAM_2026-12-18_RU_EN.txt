@@ -121,3 +121,23 @@ Treat all moonshot targets as founder hypotheses, not forecasts or adopted polic
 ================================================================================
 END OF USER REQUEST 8 POINTER
 ================================================================================
+
+
+
+================================================================================
+USER REQUEST 9 — $4T / $5T 2027–2028, $110T BY 2040, PUBLIC-MARKET MONETIZATION AND CITIZEN CAPITAL DEMOCRACY
+================================================================================
+
+The full user wording is preserved in:
+`docs/future_ideas/OIEN_FOUNDER_REQUEST_9_CITIZEN_DEMOCRACY_4T_5T_110T_RAW.txt`
+
+Analytical expansion:
+`docs/future_ideas/OIEN_3_CITIZEN_GOVERNED_CAPITAL_DIRECT_DEMOCRACY_4T_5T_110T_2040_EN.md`
+
+The analysis updates the global-system moonshot to $4T 2027 / $5T 2028 gross verified financing throughput ($9T arithmetic total) with a separate conditional $1T stretch tranche, and a $110T cumulative whole-economy gross-throughput ambition through 2040. It distinguishes those figures from net-new investment and public cash; adds a Swiss-inspired but U.S.-constitutional direct-democracy pathway, citizen agenda and hearing mechanisms, a bounded citizen-directed innovation envelope, app security limitations, IRS/zero-rate distinctions, public-asset collateral rules, orderly-divestment boundaries, and a legislative pathway.
+
+Pump-and-dump manipulation is explicitly excluded. Lawful public-asset management and orderly divestment may be researched independently. All targets and mechanisms remain FUTURE / RESEARCH ONLY.
+
+================================================================================
+END OF USER REQUEST 9 POINTER
+================================================================================
