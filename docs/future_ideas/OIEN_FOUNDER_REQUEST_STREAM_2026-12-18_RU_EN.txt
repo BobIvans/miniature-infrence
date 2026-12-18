@@ -101,3 +101,23 @@ The new analysis is a master atlas of public, private, institutional, market, co
 ================================================================================
 END OF USER REQUEST 7 POINTER
 ================================================================================
+
+
+
+================================================================================
+USER REQUEST 8 — $3T / $4T GLOBAL FINANCIAL SYSTEM 2.0, ZERO-RATE PRODUCTIVITY FINANCE AND CURRENCY STABILITY
+================================================================================
+
+The full user wording is preserved in:
+`docs/future_ideas/OIEN_FOUNDER_REQUEST_8_GLOBAL_3T_4T_ZERO_RATE_STABILITY_RAW.txt`
+
+Analytical expansion:
+`docs/future_ideas/OIEN_GLOBAL_FINANCIAL_SYSTEM_2_ZERO_RATE_PRODUCTIVITY_BACKED_CAPITAL_3T_4T_2027_2028_EN.md`
+
+The new analysis retains the $3T 2027 / $4T 2028 ambition as an unvalidated gross verified network-enabled financing-throughput moonshot, separate from net-new investment, cash, AUM, collateral and public fiscal exposure. It compares the scale with available global investment/issuance and World Bank Group mobilization data; distinguishes SNB's 0% policy rate from U.S. monetary policy; proposes targeted rate-buydown auctions, productivity-backed financing and inflation/FX/fiscal/collateral stabilizers; and lists difficult ideas, failure modes, problems to solve and a public abundance policy vision.
+
+Treat all moonshot targets as founder hypotheses, not forecasts or adopted policy. Preserve the source wording separately from analytical corrections.
+
+================================================================================
+END OF USER REQUEST 8 POINTER
+================================================================================
