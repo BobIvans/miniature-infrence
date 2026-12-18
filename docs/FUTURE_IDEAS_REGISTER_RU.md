@@ -119,3 +119,8 @@
 ## Open Government Abundance & Resilience Flywheel
 
 - [Open Government Abundance & Resilience Flywheel (RU)](future_ideas/OPEN_GOVERNMENT_ABUNDANCE_STABLECOIN_DOLLAR_FLYWHEEL_RU.md) — дословно сохраняет новую формулировку основателя и объединяет её с прежними идеями о федеральном фонде, стейблкоинах, долларовых расчётах, многоуровневом капитале, оборонно-промышленной устойчивости, публичной прозрачности и OIEN. Отделяет риторику unlimited abundance от реальных бюджетных, правовых и физических ограничений. FUTURE / RESEARCH ONLY.
+
+
+## OIEN — финансовый институт и модель капитала 2027–2028
+
+- [OIEN — Financial Institution Blueprint & 2027–2028 Bull-Case Model (RU)](future_ideas/OIEN_FINANCIAL_INSTITUTION_BLUEPRINT_2027_2028_BULL_CASE_RU.md) — первая версия архитектуры федеративного финансового института, формулы капитала/залога/гарантий/DSCR/net-new investment, демонстрационный $1B capital stack, методы оценки Facility и OIEN, условные сценарии funding на конец 2027 и 2028 годов, ограничения и backlog из 12 последующих исследовательских итераций. FUTURE / RESEARCH ONLY; не создаёт active workstreams.
