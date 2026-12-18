@@ -124,3 +124,9 @@
 ## OIEN — финансовый институт и модель капитала 2027–2028
 
 - [OIEN — Financial Institution Blueprint & 2027–2028 Bull-Case Model (RU)](future_ideas/OIEN_FINANCIAL_INSTITUTION_BLUEPRINT_2027_2028_BULL_CASE_RU.md) — первая версия архитектуры федеративного финансового института, формулы капитала/залога/гарантий/DSCR/net-new investment, демонстрационный $1B capital stack, методы оценки Facility и OIEN, условные сценарии funding на конец 2027 и 2028 годов, ограничения и backlog из 12 последующих исследовательских итераций. FUTURE / RESEARCH ONLY; не создаёт active workstreams.
+
+
+## OIEN — глобальные капитал-рейлы и $20T ceiling map
+
+- [OIEN — Global Capital Rails, Incentive Design & the $20T Ceiling Map (RU)](future_ideas/OIEN_GLOBAL_CAPITAL_RAILS_20T_CEILING_MAP_RU.md) — полный каталог финансовых инструментов, стимулов для инвесторов и компаний, модельных диапазонов по каждому каналу, правила против двойного счёта, корректировка $20T цели, проверка старых агрессивных гипотез и worst-case safeguards. FUTURE / RESEARCH ONLY.
+- [OIEN Founder Request Stream — Raw Source Capture](future_ideas/OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt) — дословное сохранение двух последних стратегических запросов основателя. Оригинальный архив 28-сообщенного диалога остаётся отдельным и неизменённым.
