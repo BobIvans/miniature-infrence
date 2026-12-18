@@ -75,7 +75,7 @@ USER REQUEST 6 — GLOBAL FINANCIAL RESET 2.0, CONFIDENTIAL CAPITAL CIRCULATION,
 SWISS-STYLE ZERO RATE, $2T TGA, PENTAGON SAFETY NET AND OIEN PITCH
 ================================================================================
 
-The complete user message is preserved verbatim in:
+The full user message and its quoted historical material are captured in a standalone text file (paragraph and Markdown formatting normalized):
 `docs/future_ideas/OIEN_FOUNDER_REQUEST_6_GLOBAL_RESET_ZERO_RATE_TGA_PRIVACY_RAW.txt`
 
 This pointer avoids duplicating the full text in the running source log. The attached raw file includes the user's quoted prior discussion and the new request. Treat quoted prior assistant statements and their numerical claims as source material, not as verified facts.
