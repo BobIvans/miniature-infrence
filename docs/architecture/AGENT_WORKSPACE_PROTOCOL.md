@@ -1,4 +1,4 @@
-> **Current campaign scope (2026-11-29):** The protocol remains a reusable, provider-neutral design, but the active implementation sequence is [Task 001 — Universal Agent Shell](../roadmap/TASK_001_AGENT_SHELL_AND_MI300X_FACTORY_LEAD.md), followed by [Task 002 — Single-MI300X Inference Factory](../roadmap/TASK_002_MI300X_SINGLE_GPU_CREDIT_INFERENCE_FACTORY.md). Multi-node and multi-SKU language below describes future portability only; it does not authorize or queue MI355X, multi-GPU or remote-memory work under the current $100 MI300X credit campaign. See [active scope](../roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md).
+**CURRENT STATE: FROZEN / DISPATCH DISABLED.** The protocol remains a reusable provider-neutral design. The next campaign expects four physical accelerators; exact hardware, model, runtime and budget remain unapproved. Old task references are not dispatch instructions. See [REPO_EXECUTION_BRIEF_RU.md](../REPO_EXECUTION_BRIEF_RU.md).
 
 # Multi-Agent Workspace and Control-Plane Protocol
 

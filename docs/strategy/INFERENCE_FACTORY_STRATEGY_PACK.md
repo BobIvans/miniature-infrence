@@ -1,4 +1,6 @@
-> **ACTIVE-SCOPE OVERRIDE (2026-11-29).** The broad and dual-SKU strategies in this historical pack are not all active. Execute only the one-MI300X $100 plan in [ACTIVE_SCOPE_MI300X_CREDIT_100.md](../roadmap/ACTIVE_SCOPE_MI300X_CREDIT_100.md). MI355X, multi-GPU, remote-memory and broad multi-engine work is archived. The universal agent-shell direction remains active through Task 001.
+# FUTURE STRATEGY ARCHIVE — MODEL/HARDWARE NEUTRAL
+
+**Status:** FUTURE / HOLD. None of the following strategies is a current implementation task. Revalidate each item against the next approved four-accelerator manifest.
 
 # Inference Factory Strategy Pack
 
@@ -39,10 +41,10 @@ These counts assume every listed stream is continuously decoding. Real coding ag
 
 ### Current evidence guardrails
 
-- DeepSeek-V4.1-Flash is documented as a 552B-backbone MoE with up to 1M context, 196B Engram conditional memory and about 890 bytes per token of global KV cache. The full checkpoint and conditional memory are larger than the active parameter count; do not size the model as if only its 16B decode-active parameters exist.
-- The current vLLM recipe uses TP2 by default for MI355X, with Engram moved to pinned host memory. For MI300X, TP4 is the default; TP2 leaves no usable KV pool in the documented recipe. AgentX presets use several GPUs and different TP/DP/DEP layouts.
+- Treat active parameter count, full checkpoint size, auxiliary tables and cache/state memory as separate quantities; never size a sparse model from active parameters alone.
+- Runtime topology, tensor parallelism and host offload are hardware- and checkpoint-specific; no old TP recipe carries over to the next campaign.
 - Published InferenceX values such as 252,490 tokens/s per GPU are **total-token** figures (input + output) and normalized per GPU from a multi-configuration benchmark frontier. They are not 252,490 newly generated output tokens/s from one isolated physical card.
-- The public evidence reviewed for this pack does not establish 1.2B or 2B committed output tokens/hour on one MI355X. Treat those as research hypotheses. A 1.2B/h total-token counter is a different and weaker claim.
+- Published aggregate/normalized throughput is not a substitute for sustained committed output measurements on the exact approved hardware.
 
 ## 2. Target architecture
 
@@ -69,9 +71,9 @@ The factory should expose these as independently switchable, measurable capabili
 ### A. Model and runtime compatibility
 
 1. Pin model repository/revision, tokenizer, config, checkpoint digest and model-specific feature set.
-2. Establish one reproducible baseline engine first. Use vLLM/ROCm as the first DeepSeek-V4.1-Flash reference path because a concrete current recipe exists.
+2. Establish one reproducible baseline engine first. Use only the runtime selected in the next approved manifest; do not preselect an engine.
 3. Benchmark SGLang, AMD ATOM and TileRT as alternative engines in separate lanes. They are alternatives, not plugins to activate simultaneously inside one serving replica.
-4. Maintain a hardware/engine/model compatibility matrix, including gfx942 vs gfx950, exact ROCm build, supported attention and MoE backends, and known workarounds.
+4. Maintain a hardware/engine/model compatibility matrix, including selected accelerator/model profile vs selected accelerator/model profile, exact ROCm build, supported attention and MoE backends, and known workarounds.
 5. Record cold-start, weight-load, autotune and warmup time separately from steady-state serving.
 
 ### B. Numeric formats and model memory
@@ -93,8 +95,8 @@ The factory should expose these as independently switchable, measurable capabili
 
 ### D. Decode acceleration
 
-17. For DeepSeek V4.1-Flash-1017, start with the native DSpark path; do not assume legacy MTP, EAGLE or DFlash compatibility.
-18. The current ROCm recipe uses a five-token DSpark block and disables adaptive verification; test adaptive verification only after the exact gfx950 build passes startup, correctness and stress gates.
+17. Model-native speculative decoding is a conditional experiment; do not assume compatibility.
+18. Speculative verification and acceptance must be measured for the exact checkpoint/runtime pair.
 19. Treat alternative draft models and learned draft methods as compatibility experiments, not interchangeable drop-in switches.
 20. Count only accepted/committed output tokens. Keep draft, rejected and verification tokens in separate counters.
 
@@ -169,8 +171,6 @@ Every run must include: task/run ID, base code SHA, model revision, tokenizer ha
 
 ## 7. External references
 
-- [DeepSeek-V4.1-Flash model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)
-- [vLLM serving recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash)
 - [vLLM ROCm performance RFC](https://github.com/vllm-project/vllm/issues/56506)
 - [AgentX metrics reference](https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md)
 - [ROCm AITER](https://github.com/ROCm/aiter)
@@ -183,43 +183,7 @@ Every run must include: task/run ID, base code SHA, model revision, tokenizer ha
 Re-check all linked projects at implementation time. The list is a research shortlist, not blanket approval or proof of compatibility.
 
 
-## 8. Single-card feasibility: MI300X and MI355X
 
-The project may pursue a single-accelerator path on either MI300X/gfx942 or MI355X/gfx950, but must distinguish model load from sustained useful output throughput.
+## Hardware and model qualification — future only
 
-Current vLLM recipe facts for DeepSeek-V4.1-Flash 1017:
-
-- The checkpoint is approximately 476 GiB; Engram tables add approximately 183 GiB, with DSpark state and runtime/graph/KV buffers also requiring capacity.
-- The recipe's generic 1017 model planning figure is 614 GB.
-- MI300X (192 GB HBM, gfx942) uses TP4 as its reference profile. TP2 has been measured with -13.51 GiB available KV-cache memory and is not offered. gfx942 lacks FP4 MFMA, so MXFP4 experts use the Triton path. Breakable/piecewise graph capture is disabled; use FULL_DECODE_ONLY and eager prefill.
-- MI355X (288 GB/GiB class HBM, gfx950) uses TP2 with Engram CPU offload as its reference profile. TP4 is an alternative. The TP2 per-rank Engram footprint is offloaded to pinned host RAM. gfx950-specific AITER and breakable-graph paths are available where the pinned build supports them.
-- No current official recipe establishes a complete 1017 TP1 serving profile on either device.
-
-This does **not** prove TP1 impossible. It defines separate research gates:
-
-1. Test whether vLLM/ROCm supports a stable TP1 path for the exact 1017 checkpoint on each architecture.
-2. Evaluate Engram CPU offload and selective routed-expert weight offload through supported host-memory/UVA paths, independently per SKU.
-3. Measure host DRAM capacity, NUMA locality, memory bandwidth, transfer latency and PCIe topology.
-4. Quantify expert access patterns and their effect on TPOT and aggregate committed output TPS.
-5. Compare each TP1/offload candidate against its own supported reference: MI300X TP4 or MI355X TP2.
-6. If TP1 cannot meet memory/quality/performance gates, preserve the negative result and use the supported multi-GPU profile.
-
-A single-GPU-plus-host-memory recipe on another architecture is an architectural precedent only; it is not evidence that the same configuration or speed transfers to gfx942 or gfx950.
-
-### Recalibrating the headline target
-
-The target ladder is arithmetic, not a forecast. A single physical MI300X or MI355X must first establish a real output-only baseline with exact 1017 weights. Treat 20M/h as an initial stretch gate, 100M/h as a stronger research gate, 500M/h as an extreme target, and 1.2B/h or 2B/h as long-range hypotheses until independently reproduced.
-
-Public InferenceX frontiers report per-GPU benchmark tokens/sec for AgentX coding workloads. Their configurations include multi-GPU and disaggregated serving; their TCO is expressed per million total tokens. Those figures cannot be described as committed output tokens from one physical chip. The current vLLM recipe also states the reviewed hardware badges and measurements were taken on 0909 rather than separately rerun on 1017.
-
-Use AgentX's explicit formulas:
-- output token throughput = total output sequence length / benchmark duration;
-- total token throughput = (total input sequence length + total output sequence length) / benchmark duration.
-
-The factory must publish both metrics, plus cached-input and uncached-prefill counters, and may promote a headline only from sustained committed output.
-
-References:
-- [Official vLLM model recipe](https://github.com/vllm-project/recipes/blob/main/models/deepseek-ai/DeepSeek-V4.1-Flash.yaml)
-- [AgentX metric definitions](https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md)
-- [MI355X public InferenceX page (unofficial mirror notice applies)](https://inferencex.semianalysis.com/zh/run/deepseek-v41-flash-on-mi355x)
-- [MI300X public InferenceX page](https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-mi300x)
+All older hardware/model profiles are superseded. Do not copy model-specific settings, GPU SKU assumptions, precision choices, parallelism, graph flags, offload paths or benchmark values into a future campaign. Start from the approved capability manifest and measure the exact configuration.

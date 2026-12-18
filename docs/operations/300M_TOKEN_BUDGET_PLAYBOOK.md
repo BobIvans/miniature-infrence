@@ -1,4 +1,6 @@
-# 300M Coding-Token Budget Playbook
+# Coding-Token Budget Playbook — FUTURE / HOLD
+
+> Исторический бюджетный сценарий не является текущим лимитом, throughput goal или разрешением запускать агентов. Новый budget envelope утверждается владельцем вместе с четырёхускорительным manifest.
 
 ## 1. Treat the allowance as an aggregate resource
 
