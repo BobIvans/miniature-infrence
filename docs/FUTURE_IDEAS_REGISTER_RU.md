@@ -151,3 +151,8 @@
 ## OIEN — $2T liquidity, public exit rails and Confidential Capital Graph
 
 - [OIEN — $2T Liquidity, Public Exit Rails & Confidential Capital Graph](future_ideas/OIEN_2T_LIQUIDITY_PUBLIC_EXIT_AND_CONFIDENTIAL_CAPITAL_GRAPH_SIDEQUEST_RU.md) — отдельный side quest по разделению TGA и инвестиционного фонда, законному выходу из технологических акций, федеральному налоговому режиму, возможной программе citizen liquidity / tax deferral, integrity controls против circular financing, Confidential Global Capital Graph, defense-industrial resilience и allied technology leadership. Уточняет, что $2T TGA нельзя считать капиталом для покупки tech stocks; выделяет законодательные и налоговые вопросы, а также восемь независимых future research tracks. FUTURE / RESEARCH ONLY; не создаёт active workstreams и не меняет утверждённые цели репозитория.
+
+
+## OIEN — National Technology Capital Market & Public Portfolio Monetization
+
+- [OIEN — National Technology Capital Market & Public Portfolio Monetization](future_ideas/OIEN_NATIONAL_TECHNOLOGY_CAPITAL_MARKET_AND_PUBLIC_PORTFOLIO_MONETIZATION_RU.md) — отдельный будущий Rail D: государственный технологический портфель, добровольный публичный инвестиционный инструмент, первичное финансирование новых выпусков, продажа принадлежащих фонду активов, collateralized borrowing и капитал-рециклинг. Разделяет market cap, AUM, free float, trading turnover, borrowing base, sale proceeds и appropriated spending authority; анализирует масштаб $1T/26h, market impact, 31 U.S.C. §323/§3302, market-manipulation boundaries и safeguards против leverage loop. FUTURE / RESEARCH ONLY; не создаёт действующий фонд, торговую программу, заём или право удерживать/расходовать выручку.
