@@ -156,3 +156,9 @@
 ## OIEN — National Technology Capital Market & Public Portfolio Monetization
 
 - [OIEN — National Technology Capital Market & Public Portfolio Monetization](future_ideas/OIEN_NATIONAL_TECHNOLOGY_CAPITAL_MARKET_AND_PUBLIC_PORTFOLIO_MONETIZATION_RU.md) — отдельный будущий Rail D: государственный технологический портфель, добровольный публичный инвестиционный инструмент, первичное финансирование новых выпусков, продажа принадлежащих фонду активов, collateralized borrowing и капитал-рециклинг. Разделяет market cap, AUM, free float, trading turnover, borrowing base, sale proceeds и appropriated spending authority; анализирует масштаб $1T/26h, market impact, 31 U.S.C. §323/§3302, market-manipulation boundaries и safeguards против leverage loop. FUTURE / RESEARCH ONLY; не создаёт действующий фонд, торговую программу, заём или право удерживать/расходовать выручку.
+
+
+## Global Financial Infrastructure 2.0 — system audit and moonshots
+
+- [OIEN — Global Financial Infrastructure 2.0: System Audit & Next Moonshots (RU)](future_ideas/OIEN_GLOBAL_FINANCIAL_RESET_2_SYSTEM_AUDIT_AND_NEXT_MOONSHOTS_RU.md) — сводный аудит уже созданных документов, пять приоритетных механизмов, новые frontier-механизмы, критерии для moonshots и список гипотез, которые нельзя принимать за рабочее финансирование. FUTURE / RESEARCH ONLY.
+- [Founder Request Stream — обновлённые запросы 7 и 8](future_ideas/OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt) — дословно добавлены два последних запроса: о технологическом расширении спроса/частном обеспечении и о Global Financial Reset 2.0.
