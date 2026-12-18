@@ -22,3 +22,16 @@ PRESERVATION NOTE
 ================================================================================
 
 The earlier repository archive remains a separate source capture of the preceding 28-message conversation. This file captures the two strategy-bearing follow-up requests above. Future strategy-bearing prompts can be appended when the user asks to continue documenting this research in the repository. This is a repository workflow, not an automatic background recorder of every chat or message.
+
+
+================================================================================
+SOURCE PROVENANCE
+================================================================================
+
+The original exported 28-message conversation is preserved separately at:
+https://github.com/BobIvans/miniature-infrence/blob/main/docs/future_ideas/2026-12-18_global_capital_mobilization_and_ai_investment_capture.txt
+
+The additional capital-mobilization source capture is preserved at:
+docs/future_ideas/CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt
+
+This request stream is an additive archive. Do not overwrite or merge it into the original export. The analytical documents may correct claims or distinguish assumptions, but must not silently rewrite the user's original prompts.
