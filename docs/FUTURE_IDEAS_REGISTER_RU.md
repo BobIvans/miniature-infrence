@@ -146,3 +146,8 @@
 
 - [Global Financial Infrastructure 2.0 — U.S. Pitch, Confidential Capital Network & Swiss-Style Zero-Rate Design (RU)](future_ideas/OIEN_GLOBAL_FINANCIAL_RESET_2_US_PITCH_CONFIDENTIAL_CAPITAL_NETWORK_RU.md) — конфиденциальная маршрутизация частного капитала, public accountability без раскрытия приватных портфелей, circular capital / Capital-Class Efficiency, уточнение швейцарской ставки 0%, идея $2T TGA и альтернативные резервы, долларовая инфраструктура, 0% borrower-rate auction, быстрые пилотные фазы и stakeholder value proposition.
 - [Founder Request 6 — полный исходный текст](future_ideas/OIEN_FOUNDER_REQUEST_6_GLOBAL_RESET_ZERO_RATE_TGA_PRIVACY_RAW.txt) — полный архив сообщения об идее Global Financial Reset 2.0, private-data protection, SNB, $2T TGA, Пентагоне и расширении стратегии OIEN.
+
+
+## OIEN — $2T liquidity, public exit rails and Confidential Capital Graph
+
+- [OIEN — $2T Liquidity, Public Exit Rails & Confidential Capital Graph](future_ideas/OIEN_2T_LIQUIDITY_PUBLIC_EXIT_AND_CONFIDENTIAL_CAPITAL_GRAPH_SIDEQUEST_RU.md) — отдельный side quest по разделению TGA и инвестиционного фонда, законному выходу из технологических акций, федеральному налоговому режиму, возможной программе citizen liquidity / tax deferral, integrity controls против circular financing, Confidential Global Capital Graph, defense-industrial resilience и allied technology leadership. Уточняет, что $2T TGA нельзя считать капиталом для покупки tech stocks; выделяет законодательные и налоговые вопросы, а также восемь независимых future research tracks. FUTURE / RESEARCH ONLY; не создаёт active workstreams и не меняет утверждённые цели репозитория.
