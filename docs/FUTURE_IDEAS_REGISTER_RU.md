@@ -106,3 +106,8 @@
 ## Дополнительный bull case
 
 - [Open Intelligence Evolution Network — Bull Case (RU)](future_ideas/OPEN_INTELLIGENCE_EVOLUTION_NETWORK_BULL_CASE_RU.md) — сценарная модель дополнительного капитала, реальные ограничения гарантий, позиционирование продукта и путь к первым сделкам. FUTURE / RESEARCH ONLY.
+
+
+## Global wealth-backed AI credit research
+
+- [OIEN — Global Wealth-Backed AI Credit Network (RU)](future_ideas/OIEN_GLOBAL_WEALTH_BACKED_AI_CREDIT_BULL_CASE_RU.md) — продолжение OIEN bull case: технологический рост спроса, частное обеспечение, государственное снижение риска, союзный капитал и сценарии кредитного масштабирования. FUTURE / RESEARCH ONLY.
