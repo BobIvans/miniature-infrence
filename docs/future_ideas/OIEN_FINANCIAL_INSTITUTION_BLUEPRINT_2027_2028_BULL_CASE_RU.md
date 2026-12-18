@@ -9,7 +9,7 @@
 - [Global wealth-backed AI credit network](OIEN_GLOBAL_WEALTH_BACKED_AI_CREDIT_BULL_CASE_RU.md)
 - [Extracted founder thesis & multi-rail capital bull case](OIEN_USER_QUESTIONS_AND_MULTI_RAIL_CAPITAL_BULL_CASE_RU.md)
 - [Open Government Abundance & Resilience Flywheel](OPEN_GOVERNMENT_ABUNDANCE_STABLECOIN_DOLLAR_FLYWHEEL_RU.md)
-- [Архив исходных материалов по мобилизации капитала](CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt)
+- [Оригинальный экспорт 28-сообщенного диалога]( https://github.com/BobIvans/miniature-infrence/blob/main/docs/future_ideas/2026-12-18_global_capital_mobilization_and_ai_investment_capture.txt ) · [дополнительный source capture по капиталу](CAPITAL_MOBILIZATION_AI_INFRASTRUCTURE_SOURCE_2026-12-18_RU_ZH.txt)
 
 ---
 
