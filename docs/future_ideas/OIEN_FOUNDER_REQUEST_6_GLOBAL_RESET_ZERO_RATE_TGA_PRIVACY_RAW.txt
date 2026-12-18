@@ -2,7 +2,7 @@ SOURCE CAPTURE — USER REQUEST 6
 Captured: 2026-12-18
 Repository: BobIvans/miniature-infrence
 Branch: docs/oien-global-wealth-backed-ai-credit-bull-case-2026-12-18
-Status: Exact text supplied in the conversation, including quoted prior material and original wording.
+Status: Full conversational message captured in a standalone plain-text archive. Paragraph layout and Markdown formatting were normalized; embedded quoted prior material is retained as context, not independently verified.
 
 \
 
