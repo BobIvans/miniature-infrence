@@ -128,5 +128,5 @@
 
 ## OIEN — глобальные капитал-рейлы и $20T ceiling map
 
-- [OIEN — Global Capital Rails, Incentive Design & the $20T Ceiling Map (RU)](future_ideas/OIEN_GLOBAL_CAPITAL_RAILS_20T_CEILING_MAP_RU.md) — полный каталог финансовых инструментов, стимулов для инвесторов и компаний, модельных диапазонов по каждому каналу, правила против двойного счёта, корректировка $20T цели, проверка старых агрессивных гипотез и worst-case safeguards. FUTURE / RESEARCH ONLY.
+- [OIEN — Global Capital Rails, Incentive Design & the $20T Ceiling Map (RU)](future_ideas/OIEN_GLOBAL_CAPITAL_RAILS_20T_CEILING_MAP_RU.md) — полный каталог финансовых инструментов, стимулов для инвесторов и компаний, модельных диапазонов по каждому каналу, правила против двойного счёта, корректировка $20T цели, проверка старых агрессивных гипотез, worst-case safeguards и тезиса о США как якоре глобального финансово-технологического слоя. FUTURE / RESEARCH ONLY.
 - [OIEN Founder Request Stream — Raw Source Capture](future_ideas/OIEN_FOUNDER_REQUEST_STREAM_2026-12-18_RU_EN.txt) — дословное сохранение двух последних стратегических запросов основателя. Оригинальный архив 28-сообщенного диалога остаётся отдельным и неизменённым.
