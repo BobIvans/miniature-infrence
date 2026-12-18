@@ -111,3 +111,7 @@
 ## Global wealth-backed AI credit research
 
 - [OIEN — Global Wealth-Backed AI Credit Network (RU)](future_ideas/OIEN_GLOBAL_WEALTH_BACKED_AI_CREDIT_BULL_CASE_RU.md) — продолжение OIEN bull case: технологический рост спроса, частное обеспечение, государственное снижение риска, союзный капитал и сценарии кредитного масштабирования. FUTURE / RESEARCH ONLY.
+
+## Извлечённые вопросы и единая модель капитала OIEN
+
+- [OIEN — Extracted Founder Thesis & Multi-Rail Capital Bull Case (RU)](future_ideas/OIEN_USER_QUESTIONS_AND_MULTI_RAIL_CAPITAL_BULL_CASE_RU.md) — извлечение 14 исходных вопросов, фильтр сильных/слабых идей AI, ранжирование направлений, multi-rail структура капитала, проверка гипотезы $20T × 70% = $14T, сценарии годового дополнительного финансирования и позиционирование OIEN. FUTURE / RESEARCH ONLY; не является задачей active inference.
