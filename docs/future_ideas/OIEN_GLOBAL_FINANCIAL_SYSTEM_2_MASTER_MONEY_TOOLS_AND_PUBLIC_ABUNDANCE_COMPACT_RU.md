@@ -698,3 +698,14 @@ OIEN не должен становиться банком, брокером, х
 ## 14. Founder source preservation
 
 The latest founder prompt is preserved separately in the source log. This strategy document is an analytical expansion, not a verbatim transcript. Original source captures remain unchanged. New assumptions, external facts, and corrections must remain distinguishable from the founder's original concepts.
+
+
+---
+
+## Zero-rate productivity-backed capital and $3T / $4T moonshot
+
+The broad financial-tool taxonomy is now extended by:
+
+- [OIEN — Global Financial System 2.0: Zero-Rate, Productivity-Backed Capital & Currency Stability ($3T / $4T, EN)](OIEN_GLOBAL_FINANCIAL_SYSTEM_2_ZERO_RATE_PRODUCTIVITY_BACKED_CAPITAL_3T_4T_2027_2028_EN.md)
+
+It adds monetary/fiscal separation, a targeted zero-borrower-rate auction, productivity-backed repayment sources, currency and inflation stabilizers, the $3T/$4T gross-throughput hypothesis, a public mission draft and a risk/problem register. The target is not net-new money, public cash or a forecast.
