@@ -6,7 +6,7 @@ miniature-infrence is a developer-side inference and agent-workspace service tha
 
 The first MVP has three outcomes:
 
-1. **Inference:** serve a compatible coding model on AMD hardware where the exact model/GPU recipe permits it; compare MI300X and MI355X configurations honestly.
+1. **Inference:** serve the owner-selected model on the approved four-accelerator topology; exact model/runtime/precision compatibility must be proven against the signed capability manifest.
 2. **Repository awareness:** give agents a low-token, exact-SHA view of code structure, ownership, active claims, tests, blockers and recent changes.
 3. **Reliable swarm:** plan before execution, isolate workers, exchange evidence, review changes independently, run deterministic tests and integrate through one merge queue.
 
@@ -25,7 +25,7 @@ Rules:
 - Use an OpenAI-compatible endpoint so the coding swarm can change backend without changing its orchestration layer.
 - Keep prefix caching, quantization, speculative decoding, batching and custom kernels as separately measured features.
 - Keep an explicit smaller-model smoke-test profile for one-GPU hardware that cannot host the full target checkpoint.
-- Do not claim one-GPU DeepSeek-V4.1-Flash serving merely because a multi-GPU or TP2/TP4 recipe is available.
+- Do not infer the feasibility of one topology, model or parallelism profile from results collected on another configuration.
 
 ### B. Agent control plane
 
