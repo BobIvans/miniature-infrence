@@ -666,3 +666,10 @@ The detailed product and execution extension is maintained in the same umbrella 
 Wave 008 connects 1,000 logical task records, dynamic source-linked memory, consent-bound observations, Codex workers, the separate Miniature one-card and SUPER four-card inference lanes, asynchronous Wan 3.0 video jobs, draft-first TikTok/X distribution, zero-spend ad approvals, verified air-filter and luxury-vehicle workflows, measured low-EMF evidence, a deny-by-default medicine policy, and local real-time Auto-Tune/DSP.
 
 It does not activate workers, GPU jobs, media-provider calls, recording, browser capture, social publishing, advertising spend, commerce orders or financial actions. All remain disabled pending the corresponding owner approvals and acceptance tests.
+
+
+### Wave 008 extension — two music-video pilots and service adapters
+
+The Wave 008 specification now includes two original Russian-rap vertical-video treatments (“Флирт / ночной город” and “Неон / pop-rap energy”), with generation prompts, character continuity, licensed-audio gates and draft-first distribution.
+
+It also adds a replaceable service registry for Solana read-only observations, encrypted private storage and secret handling, vLLM/ROCm inference, Runway/Wan media jobs, local REAPER/Auto-Tune DSP, TikTok/X official APIs and ordinary-commerce adapters. See the dedicated Wave 008 specification and JSON manifest for ownership, limits, acceptance tests and disabled defaults.
