@@ -233,3 +233,9 @@ Reuse canonical owners:
 No new scheduler, memory DB, billing ledger, video engine or RepoIntel graph is added by this addendum.
 
 **Execution boundary:** PR #127 remains OPEN / DRAFT / FROZEN. This document proposes local-first development and experiments; it does not activate the microphone, Chrome capture, Google OAuth, Cloudflare account, AMD credit, agent worker, GPU, Ads, billing, Web3 wallet, signing or external publishing.
+
+
+### B5. Chrome Web Store review and data disclosure
+
+The Chrome Web Store policy update published on 1 July 2026 states that collected user data must be strictly necessary for the extension's disclosed single purpose and that data collection must be prominently disclosed. Any later change in data handling must also be proactively disclosed. Therefore the store listing, onboarding screen, permission prompts and in-extension status must describe the exact saved page/conversation/video data, local/cloud processing, retention and deletion behavior. No secondary profiling or unrelated data collection.
+Source: https://developer.chrome.com/blog/cws-policy-updates-2026
