@@ -538,3 +538,290 @@ Provider adapters do not get direct access to private Vault data. The Context Co
 8. Commerce catalog/lead workflow only after supplier/dealer identity and claims validation.
 
 Avoid simultaneous integration of all vendors before the canonical interfaces and test harness exist. First prove one end-to-end slice, then add replaceable adapters.
+
+
+---
+
+# РАСШИРЕНИЕ: CREATOR SUPER APP — LIVE, MUSIC, FILM, ADS, WEB3 И INFERENCE
+
+> Эта часть продолжает Wave 008 в существующей brainstorming-ветке PR #140. Это архитектурный brainstorming и план реализации, а не утверждение, что подключения, эфиры, запись или рекламные кампании уже работают.
+
+## 20. Единый Creator Super App
+
+Цель — не делать отдельное приложение для каждой функции. Нужна одна панель Creator OS с общим проектом, календарём, медиабиблиотекой, задачами, бюджетами и аналитикой.
+
+### Основные экраны
+
+1. **Studio Home** — активные проекты, задачи, последние записи, состояние inference, очереди рендера и уведомления.
+2. **Live Control Room** — OBS-сцены, эфиры, чат, модерация, субтитры, маркеры, клипы, запись и status каждого канала.
+3. **Vocal & Music Studio** — запись, Auto-Tune, цепочки эффектов, dry/wet, MIDI, аранжировка, stems при наличии прав, мастеринг и версии.
+4. **Video & Film Studio** — сценарий, раскадровка, shot list, AI video jobs, монтаж, цвет, sound design, субтитры, дубляж и мастер-файлы.
+5. **Distribution Hub** — отдельные релизные пакеты и публикации для YouTube, TikTok, Instagram, Twitch и музыкальных DSP.
+6. **Ads & Sponsorships** — брифы, креативы, согласование, кампании, расходы, результаты и договорённости со спонсорами.
+7. **AI / Inference** — доступные локальные и внешние модели, очередь запросов, лимиты, цена, latency, качество и fallback.
+8. **Web3 & Rights** — provenance, лицензии, авторские доли, on-chain receipts и история платежей; без автоматической подписи транзакций.
+9. **Privacy & Vault** — источники, согласия, шифрование, retention, экспорт, отзыв доступа и удаление данных.
+10. **Control & Approvals** — одна очередь подтверждений и глобальная кнопка STOP.
+
+### Общая объектная модель
+
+CreatorProject → Session → MediaAsset → RightsRecord → Task → Event → RenderJob → DistributionPackage → Campaign → AnalyticsSnapshot → RevenueReceipt.
+
+Все сущности получают UUID, версию, владельца, timestamps и связи на исходные файлы. Оригиналы неизменяемы; монтажи, мастера, клипы, переводы и рекламные версии — производные артефакты с хешами и источниками.
+
+## 21. Live streaming и online recording
+
+### Рекомендуемая схема
+
+MIC / INSTRUMENTS → AUDIO INTERFACE → LOCAL DAW + DSP → MONITOR / HEADPHONES
+
+DAW MASTER + CAMERA + SCENES → OBS STUDIO → ENCODER / RTMP → PLATFORM CONNECTORS
+
+OBS / DAW TELEMETRY + AUTHORIZED CHAT EVENTS → EVENT BUS → AI AGENT COPILOTS
+
+Запись должна сохранять:
+- отдельный dry vocal и processed/wet vocal;
+- instrumental, microphone, system audio и assistant TTS на раздельных дорожках, если это разрешено пользователем;
+- локальный master и stream mix;
+- timestamps, markers и scene transitions;
+- OBS profile, DAW project, plugin chain, sample rate, buffer, device и версии;
+- права на каждый использованный музыкальный/видеоматериал.
+
+Платформенный stream key хранится в OS secret store или защищённом Vault и никогда не попадает в Git, логи, prompts или медиаметаданные. Агентам запрещено читать stream key. Пользователь отдельно запускает/останавливает запись и эфир; видимый индикатор показывает, когда идёт capture.
+
+### Агентная команда эфира
+
+- **Live Producer Agent:** предлагает сценарий, порядок сегментов, call-to-action и тайминг.
+- **Scene Director Agent:** предлагает переключение сцен OBS, запускает заранее утверждённые безопасные macro только после разрешения.
+- **Audio Engineer Agent:** наблюдает только разрешённую телеметрию: peak/RMS/LUFS, clipping, buffer underruns, CPU и latency; предлагает настройки, но не меняет звук неожиданно в эфире.
+- **Chat Moderator Agent:** читает только авторизованные сообщения и события; отмечает spam/abuse и предлагает mute/timeout/ban. Автоматические модераторские действия ограничиваются заранее утверждённой политикой и журналируются.
+- **Clip Editor Agent:** находит моменты по маркерам, событиям и opt-in транскрипту; готовит короткие вертикальные клипы и субтитры.
+- **Translation Agent:** готовит RU/EN/LV и другие субтитры/описания; отдельные дорожки и тексты проходят проверку.
+- **Rights Agent:** проверяет права на музыку, footage, голоса, лица, логотипы и рекламные вставки.
+- **Stream Reliability Agent:** следит за dropped frames, bitrate, reconnect, CPU/GPU/RAM и подсказывает безопасный fallback.
+- **Campaign Agent:** сопоставляет утверждённые рекламные креативы и кампании с разрешёнными платформенными метриками.
+
+Никакой агент не должен исполнять произвольные команды, найденные в chat, stream title, донате, субтитрах или внешнем media prompt. Любой внешний текст считается недоверенными данными, а не системной инструкцией.
+
+## 22. Итерационный Auto-Tune и real-time vocal chain
+
+Это локальный DSP-контур — не облачная генерация и не LLM в аудиопотоке.
+
+### Предлагаемый vocal chain
+
+MIC → INPUT GAIN → LIGHT NOISE CONTROL / DE-ESS → AUTO-TUNE → COMPRESSOR → EQ → FX → STREAM BUS + RECORD BUS
+
+Auto-Tune ставится рано в цепочке, до тяжёлой компрессии, реверберации и delay. Сохраняются отдельные dry и processed дорожки.
+
+### Профили на каждый трек/вокалиста
+
+- input type / vocal range;
+- song key и scale;
+- Retune Speed;
+- Humanize и Flex Tune;
+- Modern / Classic;
+- Live / Low Latency / High Quality;
+- formant и vibrato controls, если доступны в выбранной версии;
+- buffer size, sample rate, audio interface и измеренная round-trip latency;
+- bypass map и автоматизация куплет/припев.
+
+### Цикл итерации
+
+1. Записать короткий dry reference take с корректным gain staging и без clipping.
+2. Предложить key/scale и vocal range; автоматическое определение ключа — только стартовая гипотеза.
+3. Создать 2–3 preset-варианта: natural / balanced / hard-tuned.
+4. Сделать A/B прослушивание на локальном мониторинге.
+5. Измерить round-trip latency, CPU, underruns, качество tracking и заметные pitch artifacts.
+6. Сохранить параметры как versioned preset; предыдущий preset можно восстановить.
+7. В прямом эфире разрешать только утверждённые изменения и безопасный bypass.
+8. После записи сделать отдельный HQ mix pass; не менять исходный dry take.
+
+Antares в руководстве от 25 сентября 2026 указывает для AutoTune Advanced Live mode менее 1 ms plugin latency; Low Latency — 2,3 ms в Modern Mode и 0,77 ms в Classic Mode при 48 kHz. Это цифры режима плагина, а не полная задержка микрофон → интерфейс → DAW → наушники. Фактический end-to-end round-trip нужно измерить на конкретном ПК, интерфейсе, буфере и проекте.
+
+AI-агент может предложить настройки, построить A/B тест и подготовить preset. Применение нового пресета в активном stream должно быть видимым и подтверждаться пользователем; в случае audio underrun система возвращается к последнему стабильному preset или dry/bypass маршруту.
+
+## 23. Платформенная матрица: что автоматизировать на самом деле
+
+Один universal connector для всех платформ — плохая абстракция. Нужен единый интерфейс, но отдельные capability contracts, scopes, rate limits, approval rules и тесты для каждой площадки.
+
+| Платформа | Подтверждённая полезная интеграция | Ограничения / решение для MVP |
+|---|---|---|
+| Twitch | EventSub для live events через WebSocket/Webhook/Conduits; чат через EventSub и Twitch API; авторизованные moderation actions | OBS/encoder ведёт эфир; OAuth scopes минимальны. Начать с событий, chat overlay, clip markers и moderation suggestions |
+| YouTube | Live Streaming API создаёт и управляет broadcasts/streams; encoder отправляет поток через ingest/CDN, включая RTMP | Сначала unlisted/private test, затем ручное разрешение на публичный эфир; API quota и channel permissions |
+| Instagram | Webhooks могут сообщать о live comments для принадлежащего аккаунту live media | Live comments требуют permissions, App Review и Advanced Access. Не считать webhook API для старта эфира. Reels publishing — отдельный официальный capability и eligibility gate |
+| TikTok | Content Posting API: authorized direct post или загрузка drafts; status polling/webhooks; в direct post предусмотрен Commercial Music Library route | Это не универсальный LIVE control API. Для LIVE пока использовать разрешённый creator workflow/официальный ingest; прямой постинг требует scopes, UX, audit и соблюдения TikTok developer guidelines |
+| Spotify | Допустимые ссылки/атрибуция и ограниченная работа с разрешёнными metadata/собственными playlist metadata | Не источник звука для нашего live mixer, рекламы, фильмов или ремиксов; не синхронизировать Spotify recordings с видео; не строить голосового AI-агента для управления Spotify playback; не скачивать, скрейпить, использовать контент для обучения/профилирования или webcasting |
+
+### Особое правило Spotify
+
+Spotify Developer Policy запрещает, среди прочего, агентам управлять Spotify по голосу/жесту, non-interactive webcasting, интеграцию потоков Spotify с контентом других сервисов, синхронизацию звукозаписей с видео/рекламой/фильмами, remix/mix/overlap, scraping, обучение AI на Spotify content и использование анализа Spotify для рекламного профилирования. Поэтому:
+- Spotify — это destination/link-out и отдельный artist-release endpoint, а не музыкальный источник Creator Studio.
+- Для live/film/ads используются оригинальные записи или отдельно лицензированные masters и compositions.
+- Для управления плейлистами проверяется конкретный разрешённый scope/use case; voice-agent playback control не включать.
+- Вся аналитика рекламных кампаний строится из разрешённых platform ads insights, а не анализа Spotify listening content.
+
+### Требования к TikTok API
+
+По состоянию документации TikTok от 16 декабря 2026 Content Posting API поддерживает Direct Post и Upload Draft. До прохождения API audit Direct Post ограничен приватным просмотром; также действуют user/creator/post caps. В Developer Guidelines есть ограничения для приложений, которые лишь обслуживают внутреннюю загрузку контента владельца или его команды. Поэтому MVP должен предусматривать ручной export/share в TikTok, а Direct Post включать только после проверки реальной eligibility и app audit.
+
+### Единый платформенный адаптер
+
+Каждая площадка описывает машинно-проверяемые возможности:
+- can_schedule_broadcast;
+- can_create_stream;
+- can_send_encoder_stream;
+- can_read_live_events;
+- can_read_chat;
+- can_post_message;
+- can_moderate_chat;
+- can_upload_video;
+- can_direct_publish;
+- can_upload_draft;
+- can_read_analytics;
+- can_manage_ads.
+
+Значение может быть SUPPORTED, SUPPORTED_WITH_REVIEW, MANUAL_ONLY, NOT_SUPPORTED или UNKNOWN. Никогда не заполнять отсутствующие возможности по аналогии с другой платформой.
+
+## 24. Музыкальные релизы, songs и albums
+
+Сквозной pipeline:
+
+IDEA → DEMO → SONG PROJECT → VOCAL RECORDING → EDIT → MIX → MASTER → RIGHTS CLEARANCE → RELEASE PACKAGE → DISTRIBUTOR → DSP STORES → PROMOTION → ANALYTICS
+
+Для каждого релиза хранить:
+- title/version, author/composer, producer, performers и split approvals;
+- master recording ownership, composition/publishing rights;
+- ISRC/ISWC при наличии и правильном назначении;
+- lyrics/subtitles и права на их публикацию;
+- sample/stem/voice/model licenses и consent;
+- cover art, explicit-content markers, territory, release date;
+- distributor, delivery receipt, takedown/contact process;
+- клипы, visualizers и рекламные masters с отдельными sync/advertising clearances.
+
+AI-generated track не получает автоматически прав на чужой beat, sample, voice или derivative. Сначала оригинальный материал и права, затем дистрибуция через музыкального дистрибьютора/лейбл и отдельные платформенные promotion tools.
+
+## 25. Movies, music videos и long-form production
+
+Проект фильма должен разделять:
+1. Development: concept, script, scene graph, characters, shot list.
+2. Pre-production: casting/voice consent, locations, wardrobe, props, production schedule.
+3. Production: live capture, generated shots, audio, metadata и source provenance.
+4. Post-production: editorial timeline, color, VFX, sound design, dialogue, mix, subtitles, localization.
+5. Rights & release: performer consent, likeness/voice rights, music master/composition sync, footage licenses, model terms, territory and distribution window.
+6. Delivery: platform-specific mezzanine/master files, captions, poster, trailer, press kit and approved campaign assets.
+
+Нужно хранить timeline/EDL/AAF/XML, оригинальные media files, LUT/plugin versions, stems, captions, project manifest и render receipts. Для AI видео jobs — отдельные очереди и стоимость; они не блокируют live DSP.
+
+## 26. Ads, sponsorships и revenue operations
+
+Ads Hub объединяет четыре класса кампаний:
+- музыка: новые синглы, albums, music videos, live sessions, tour announcements;
+- фильмы и медиа: trailers, premieres, episodes, creator clips;
+- AI / inference: demo-video, feature explainer, benchmark story с обязательными accurate metrics;
+- commerce: air filters, обычные товары, luxury-car dealer lead generation после проверки продавца/объявления.
+
+Каждая campaign хранит brief, brand/claim rules, audience eligibility, asset rights, platform policy version, creative versions, spend cap, destination, UTMs, approvals, delivery status, invoices and aggregate analytics.
+
+Режимы:
+- IDEA — brainstorming;
+- DRAFT — креатив создан, не опубликован;
+- LEGAL_REVIEW — проверка claims/rights;
+- OWNER_APPROVAL — бюджет и публикация ждут владельца;
+- SCHEDULED — одобрено и запланировано;
+- ACTIVE — только после отдельного запуска;
+- PAUSED / REJECTED / COMPLETED.
+
+Запрещены fake plays, bought followers, fake comments, artificial engagement, обход ad review и таргетинг по чувствительным персональным данным. Платформенные данные должны быть aggregate и разрешёнными. AI не должен выдавать синтетический отзыв за реальный пользовательский testimonial.
+
+## 27. Web3, creator rights и inference credits
+
+Web3-плоскость должна усиливать provenance и settlement, а не управлять всем Creator OS.
+
+Разрешённые ранние функции:
+- read-only Solana/EVM event and transaction indexing;
+- content hash / timestamp / rights receipt anchoring;
+- royalty split proposal ledger и отчёты по согласованным splits;
+- проверка транзакций и on-chain payment receipts;
+- стоимость inference jobs и usage receipt по провайдерам;
+- подписанные off-chain job receipts для grant/compute-credit accounting.
+
+Ограничения:
+- никаких seed phrases/private keys в Vault, Git, prompts или agent contexts;
+- никаких автономных wallet signatures, token launches, DEX orders, lending или collateral transfers;
+- выплаты артистам и royalty automation — только через проверенного платёжного/лицензированного провайдера и после юридической проверки прав, договоров, налогов и KYC/AML требований;
+- smart contracts проходят независимый аудит и fork/testnet tests до любого mainnet consideration;
+- token balances/volume сами по себе не доказывают доход, право собственности на master или лицензию на контент.
+
+## 28. Набор агентов Creator OS
+
+| Agent | Ответственность | Доступ по умолчанию |
+|---|---|---|
+| Executive Producer | Разбивает команды в Goal/Task DAG и объединяет статусы | Только проекты и задачи |
+| Recording Engineer | Профили Auto-Tune, измерения, A/B и session notes | Audio telemetry; raw audio только при opt-in |
+| Live Director | OBS scenes, run-of-show, markers и recoverability | Предложение; сцены только с разрешённой кнопкой |
+| Chat Moderator | Spam/abuse triage и moderation queue | Минимальные scopes; destructive moderation — approval |
+| Clip/Localization Editor | Highlights, captions, translations, vertical reframes | Разрешённые recordings |
+| Film Editor | Shot continuity, timeline, subtitle/mix packages | Только asset/project scope |
+| Music Release Manager | Metadata, rights, splits, distributor package | Draft-only; release требует одобрения |
+| Ads Strategist | Creative variants, claims, campaign plans | Draft/aggregate analytics |
+| Ads Operator | API campaign object changes | Off by default; approval per budget/change |
+| Rights & Compliance Reviewer | Licenses, likeness, platform rules and claims | Read-only evidence |
+| Web3 Observer | Chain events, hashes, royalty/payment receipts | Read-only RPC |
+| Inference Governor | Model route, queue, latency, quality and cost | No spend permission |
+
+Количество агентов не определяет конкурентность. Сотни задач могут ждать в очереди; живые аудио DSP, видео rendering, model inference, chat events и ads API имеют независимые лимиты и приоритеты.
+
+## 29. Новые workstreams этой brainstorming-волны
+
+| ID | Направление | Критерий готовности |
+|---|---|---|
+| W008-19 | Live Creator Control Room / OBS orchestration | Reproducible scene/session manifests, encrypted stream-key handling, visible record/live state |
+| W008-20 | Live Agent Copilots | EventSub/chat ingestion, moderation suggestions, markers, clipping and translations with consent |
+| W008-21 | Auto-Tune Iteration Engine | Versioned presets, local DAW control, A/B receipts, round-trip latency and safe bypass |
+| W008-22 | Song & Film Production Pipeline | Rights-aware project graph, original masters, timelines, localization and release manifests |
+| W008-23 | Cross-platform Live & Distribution Registry | Capability matrix from official docs, per-platform scopes and verified manual fallbacks |
+| W008-24 | Music / Film / AI App Ads & Sponsorship Hub | Draft variants, rights/claims checks, aggregate insights and separate spend approval |
+| W008-25 | Web3 Creator Rights & Inference Usage Receipts | Read-only chain receipts, content hashes, usage accounting and audited payment boundary |
+
+## 30. Updated implementation sequence
+
+1. **Core event contracts:** extend existing Goal/Task/Event, policy, approvals and ResourceBudget. No new scheduler.
+2. **CreatorProject + Vault:** asset identity, consent, source hash, rights and retention.
+3. **Local Live Studio:** OBS scene/session control, multitrack recording, local DAW bridge and stable Auto-Tune profile loop.
+4. **First live adapter:** Twitch EventSub/chat and YouTube Live scheduling/stream resources; test in private/unlisted mode.
+5. **Instagram/TikTok adapters:** implement only verified documented functions; use manual publish fallbacks where APIs do not expose LIVE or eligibility is missing.
+6. **Stream agents:** captions, event markers, clip drafts, moderation queue and audio telemetry.
+7. **Music/film pipeline:** project manifests, timeline, masters, rights clearance and distributor delivery receipts.
+8. **Campaign hub:** draft ads and sponsorship packages with cost/claim/rights checks.
+9. **Web3 and inference accounting:** read-only provenance, job usage receipts and privacy controls.
+10. **Cross-platform evaluator:** simulate failures, revoked scopes, dropped stream, audio underrun, duplicate webhook, policy reject and global STOP.
+
+### P0 first end-to-end vertical
+
+Один recording project:
+- создать проект;
+- открыть DAW и утверждённый Auto-Tune profile;
+- записать dry + processed tracks локально;
+- запустить private/unlisted test stream через OBS;
+- прочитать Twitch chat events и YouTube broadcast state только с разрешёнными scopes;
+- сохранить markers и создать один draft clip с субтитрами;
+- сохранить файлы и rights/provenance receipts в Vault;
+- подготовить music-video/ad package в состоянии DRAFT;
+- запустить evaluator и восстановить прежний audio profile;
+- не публиковать и не тратить деньги.
+
+Это докажет общую архитектуру до подключения остальных платформ и до запуска 1 000 логических сессий.
+
+## 31. Текущие официальные ссылки
+
+- Twitch EventSub: https://dev.twitch.tv/docs/eventsub/
+- Twitch Chat & Chatbots: https://dev.twitch.tv/docs/chat
+- YouTube Live broadcast/stream implementation: https://developers.google.com/youtube/data/live/guides/implementation/broadcasts-and-streams
+- Instagram webhooks / live_comments: https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram/
+- TikTok Content Posting API Overview (updated 2026-12-16): https://developers.tiktok.com/docs/en/content-posting-api-overview
+- TikTok Content Sharing Guidelines (updated 2026-11-30): https://developers.tiktok.com/docs/en/content-sharing-guidelines
+- Spotify Developer Policy: https://developer.spotify.com/policy
+- Spotify Web API: https://developer.spotify.com/documentation/web-api
+- Antares AutoTune Best Practices (updated 2026-09-25): https://help.antarestech.com/hc/en-us/articles/42858099043092-AutoTune-Best-Practices
+- OBS WebSocket: https://github.com/obsproject/obs-websocket
+- REAPER OSC: https://www.reaper.fm/sdk/osc/osc.php
