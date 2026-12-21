@@ -266,3 +266,12 @@ This is a design document only. No swarm workers were launched, no transaction w
 - X Ads campaign management: https://docs.x.com/x-ads-api/campaign-management
 
 External documentation and protocol support must be rechecked at implementation time. The links do not constitute a security audit, legal opinion or guarantee of availability.
+
+
+## 11. Wealth custody, tax residency and creator economy
+
+See [Wealth Custody, Tax Residency & Creator Economy](../finance/WEALTH_CUSTODY_TAX_AND_CREATOR_ECONOMY_RU.md) for a fact-checked comparison of UAE/Latvia/Singapore/Switzerland, Phantom custody separation, DAC8/CARF and the rights-first Russian-language creator-enterprise concept.
+
+## 12. Reusable X and memory prompts
+
+See [Krypton — X Growth & Universal Memory Prompt Pack](../prompts/X_AND_MEMORY_PROMPTS_RU.md) for source-grounded memory ingestion, architecture reconciliation, X growth and creator campaign prompts.
