@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "wave_id": "KRYPTON-WAVE-008",
+  "title": "Unified Real-Time Agent, Memory, Creator, Commerce & Growth Runtime",
+  "parent_pr": "https://github.com/BobIvans/miniature-infrence/pull/140",
+  "effective_date": "2026-12-21",
+  "status": "PROPOSED",
+  "execution_mode": "DESIGN_ONLY",
+  "interpretation": {
+    "user_term": "wen3",
+    "assumed_provider_model": "Alibaba Wan 3.0",
+    "confidence": "working_assumption",
+    "note": "Keep provider adapter replaceable if the user intended another model."
+  },
+  "canonical_owners": {
+    "BobIvans/miniature-infrence": "global_goal_task_event_policy_budget_routing_evaluator_integration_stop",
+    "BobIvans/super": "deepseek_v4_1_flash_1214_four_mi300x_tp4_inference",
+    "BobIvans/studious-pancake": "existing_repo_intel_market_intelligence_simulation_sender_free_paper_shadow"
+  },
+  "execution": {
+    "dispatch_enabled": false,
+    "gpu_launch_enabled": false,
+    "paid_api_enabled": false,
+    "wan_generation_enabled": false,
+    "social_publish_enabled": false,
+    "ad_spend_enabled": false,
+    "browser_observation_enabled": false,
+    "audio_capture_enabled": false,
+    "commerce_order_acceptance_enabled": false,
+    "medicine_workflows_enabled": false,
+    "wallet_or_financial_actions_enabled": false,
+    "max_logical_sessions": 1000,
+    "max_active_workers": 0,
+    "max_active_inference_requests": 0,
+    "max_gpu_jobs": 0,
+    "max_external_api_calls": 0,
+    "max_ad_spend_usd": 0,
+    "max_paid_generation_spend_usd": 0
+  },
+  "future_pilot_proposal": {
+    "requires_separate_owner_approval": true,
+    "initial_cpu_tool_workers": 8,
+    "initial_single_card_inference_requests": 1,
+    "gpu_jobs_per_approved_allocation": 1,
+    "logical_session_limit": 1000,
+    "note": "Proposal only; these values are not active settings or authorization."
+  },
+  "resource_lanes": [
+    {
+      "id": "miniature-amd-credit",
+      "owner": "BobIvans/miniature-infrence",
+      "hardware": "one_physical_mi300x_gfx942",
+      "sequence": [
+        "Task 001 local control plane",
+        "Task 002 single-card qualification"
+      ],
+      "exact_1017_tp1": "BLOCKED_UNQUALIFIED",
+      "spend_enabled": false
+    },
+    {
+      "id": "super-tp4",
+      "owner": "BobIvans/super",
+      "hardware": "four_physical_mi300x_tp4",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "baseline": "vLLM_ROCm_AITER_candidate_baseline",
+      "exclusive_four_gpu_lease_required": true,
+      "spend_enabled": false
+    },
+    {
+      "id": "local-audio-dsp",
+      "owner": "desktop_audio_adapter",
+      "hardware": "local_audio_interface_cpu_or_device_dsp",
+      "remote_model_in_monitoring_loop": false,
+      "enabled": false
+    },
+    {
+      "id": "wan-video",
+      "owner": "media_provider_adapter",
+      "provider_assumption": "Alibaba Wan 3.0",
+      "execution": "asynchronous_external_job",
+      "enabled": false
+    }
+  ],
+  "memory_tiers": [
+    {
+      "tier": "hot",
+      "contents": "current_task_state_and_request_local_kv",
+      "placement": "gpu_hbm_when_available"
+    },
+    {
+      "tier": "warm",
+      "contents": "recent_summaries_and_reusable_context",
+      "placement": "host_dram_or_pinned_memory_only_when_supported_and_tested"
+    },
+    {
+      "tier": "cold",
+      "contents": "immutable_source_objects_and_task_artifacts",
+      "placement": "encrypted_durable_storage"
+    },
+    {
+      "tier": "search",
+      "contents": "versioned_metadata_graph_and_embeddings",
+      "placement": "rebuildable_derived_indexes"
+    }
+  ],
+  "commerce_policy": {
+    "air_filters": {
+      "status": "PROPOSED",
+      "gates": [
+        "supplier_identity",
+        "product_identity",
+        "filter_class",
+        "CADR",
+        "test_evidence",
+        "truthful_claims",
+        "warranty_and_returns"
+      ],
+      "medical_claims": "deny_unless_lawfully_approved_and_substantiated"
+    },
+    "low_emf_spaces": {
+      "status": "RESEARCH_ONLY",
+      "allowed_framing": "measured_low_emf_environment_with_traceable_measurement_report",
+      "denied_claims": [
+        "absolute_emf_free",
+        "radiation_proof",
+        "unsubstantiated_health_protection_or_treatment"
+      ]
+    },
+    "luxury_vehicles": {
+      "status": "PROPOSED",
+      "mode": "verified_dealer_vehicle_discovery_and_lead_generation",
+      "gates": [
+        "seller_authority",
+        "VIN_identity",
+        "title_and_ownership_checks_where_available",
+        "condition_and_inspection",
+        "price_fees_import_tax_disclosure",
+        "buyer_consent"
+      ],
+      "agent_custody_of_funds": false
+    },
+    "medicines": {
+      "default": "DENY",
+      "prescription_medicines": "DENY",
+      "controlled_or_recreational_drugs": "DENY",
+      "dropshipping": "DENY",
+      "future_otc_exception": "licensed_pharmacy_partner_only_after_local_licensing_product_registration_fulfilment_and_platform_review",
+      "latvia": {
+        "online_distribution": "non_prescription_only_by_pharmacy_with_required_specific_licence_or_notification",
+        "tiktok_ads": "OTC_may_be_allowed_for_registered_products_with_18_plus_restriction; prescription_not_allowed",
+        "x_ads": "DENY_for_latvia_OTC_targeting_because_latvia_is_not_in_current_x_otc_market_list"
+      }
+    }
+  },
+  "media": {
+    "video": {
+      "provider_assumption": "Alibaba Wan 3.0",
+      "mode": "asynchronous",
+      "outputs": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "max_clip_seconds": 30,
+      "paid_calls_enabled": false
+    },
+    "social": {
+      "platforms": [
+        "TikTok",
+        "X"
+      ],
+      "default": "draft_only",
+      "official_apis_only": true,
+      "human_approval_required_for_publish": true,
+      "paid_ads_spend_usd": 0
+    },
+    "music": {
+      "real_time_processing": "local_dsp_only",
+      "cloud_llm_in_monitoring_path": false,
+      "dry_wet_recordings": true,
+      "rights_provenance_required": true,
+      "audio_capture_enabled": false
+    }
+  },
+  "workstreams": [
+    {
+      "id": "W008-01",
+      "owner": "miniature-infrence",
+      "title": "Goal/Event/Task integration contracts",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-02",
+      "owner": "miniature-infrence",
+      "title": "1000 logical-session simulator and resource governor",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-03",
+      "owner": "miniature-infrence+RepoIntel",
+      "title": "Dynamic Memory, Context Compiler and private Vault adapters",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-04",
+      "owner": "miniature-infrence",
+      "title": "Consent-bound observation connectors and secret redaction",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-05",
+      "owner": "miniature-infrence",
+      "title": "Codex/research/implementation/reviewer worker adapters",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-06",
+      "owner": "miniature-infrence",
+      "title": "Single-card AMD credit lane",
+      "status": "BLOCKED_ON_TASK_001_AND_OWNER_APPROVAL"
+    },
+    {
+      "id": "W008-07",
+      "owner": "super",
+      "title": "Four-card TP4 route and exact 1214 benchmark contract",
+      "status": "PROPOSED_SEPARATE_RESOURCE_LANE"
+    },
+    {
+      "id": "W008-08",
+      "owner": "miniature-infrence",
+      "title": "Wan 3.0 asynchronous media job adapter",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-09",
+      "owner": "miniature-infrence",
+      "title": "TikTok/X draft-only publishing connectors",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-10",
+      "owner": "miniature-infrence",
+      "title": "Ads approval, claims and zero-spend budget gate",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-11",
+      "owner": "product-adapter",
+      "title": "Air-filter catalog and supplier evidence",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-12",
+      "owner": "product-adapter",
+      "title": "Low-EMF measurement evidence schema",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "W008-13",
+      "owner": "product-adapter",
+      "title": "Luxury-vehicle verified listing and consented leads",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-14",
+      "owner": "policy-engine",
+      "title": "Medicine deny policy and jurisdiction/platform matrix",
+      "status": "DENY_BY_DEFAULT"
+    },
+    {
+      "id": "W008-15",
+      "owner": "desktop-audio-adapter",
+      "title": "Local real-time audio and Auto-Tune bridge",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-16",
+      "owner": "miniature-infrence",
+      "title": "Independent cross-domain evaluator and aggregate receipts",
+      "status": "PROPOSED"
+    }
+  ],
+  "acceptance": {
+    "logical_scale_simulation": "1000_tasks_with_durable_state_and_bounded_dispatch",
+    "duplicate_event_replay": "idempotent",
+    "lease_fencing": "stale_writer_rejected",
+    "budgets": "parent_child_limits_enforced",
+    "stop": "out_of_band_stop_blocks_dispatch",
+    "vault": "source_hash_provenance_secret_redaction_retention_export_delete_restore",
+    "inference": "exact_hardware_model_runtime_and_separate_input_cached_output_code_counters",
+    "media": "async_job_receipts_rights_and_cost_caps",
+    "social": "draft_only_until_human_approval",
+    "ads": "zero_spend_until_separate_approval",
+    "commerce": "supplier_and_product_evidence_no_unsubstantiated_health_claims",
+    "medicine": "prescription_and_unlicensed_medicine_flows_denied",
+    "audio": "local_monitoring_round_trip_latency_and_underrun_tests",
+    "release": "independent_evaluator_and_human_merge_approval"
+  }
+}
