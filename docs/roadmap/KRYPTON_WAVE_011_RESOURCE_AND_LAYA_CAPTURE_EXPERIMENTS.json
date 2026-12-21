@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-WAVE-011-AMD-CLOUDFLARE-GOOGLE-LAYA-CAPTURE",
+  "date": "2026-12-21",
+  "status": "PROPOSED_RESOURCE_QUALIFICATION",
+  "parent_pr": 150,
+  "related_prs": [
+    127,
+    148,
+    149
+  ],
+  "related_issues": [
+    23,
+    24,
+    25,
+    29,
+    35,
+    36,
+    46,
+    54,
+    55,
+    56,
+    78,
+    79,
+    83,
+    84,
+    122,
+    123
+  ],
+  "resources": {
+    "amd_developer_cloud": {
+      "published_credit_usd": 100,
+      "eligibility": "qualified applicants only; application and AMD approval required",
+      "expiration_days": 30,
+      "gpu_scope": "MI300X only",
+      "storage_and_backup_covered": false,
+      "powered_off_instance_billing_continues": true,
+      "auto_charge_after_exhaustion_if_payment_method_attached": true,
+      "terms_personal_nontransferable_nonsublicensable": true,
+      "third_party_service_allowed": false,
+      "permitted_plan_use": "internal developer/open-source qualification experiments only unless AMD provides a separate written authorization",
+      "account_status": "UNKNOWN_NOT_CONNECTED",
+      "credit_status": "NOT_CONFIRMED",
+      "max_spend_authorized_usd": 0,
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "terms_source": "https://www.amd.com/content/dam/amd/en/documents/developer/cloud/developer-cloud-terms-of-use.pdf"
+    },
+    "cloudflare_free": {
+      "status": "OPTIONAL_NOT_CONNECTED",
+      "workers_requests_per_day": 100000,
+      "worker_cpu_ms_per_request": 10,
+      "kv_requests_per_day": 100000,
+      "kv_writes_deletes_lists_per_day": 1000,
+      "kv_storage_gb": 1,
+      "d1_rows_read_per_day": 5000000,
+      "d1_rows_written_per_day": 100000,
+      "d1_storage_gb": 5,
+      "d1_databases": 10,
+      "r2_standard_storage_gb_month": 10,
+      "r2_class_a_operations_per_month": 1000000,
+      "r2_class_b_operations_per_month": 10000000,
+      "r2_internet_egress_free": true,
+      "workers_ai_neurons_per_day": 10000,
+      "workers_ai_reset_utc": "00:00",
+      "paid_upgrade_allowed": false,
+      "paid_fallback_allowed": false,
+      "quota_exhaustion_action": "QUOTA_EXHAUSTED",
+      "private_raw_user_content_upload_allowed": false
+    },
+    "google": {
+      "local_graph_owner": "Miniature local encrypted memory #25",
+      "drive_api": "selected-file/folder OAuth only",
+      "preferred_scope": "drive.file or another reviewed minimum read-only scope",
+      "export_limit_mb": 10,
+      "full_text_search_api": "Custom Search JSON API closed to new customers; existing customers transition by 2027-01-01",
+      "web_search_mode": "user-visible browser capture or separately approved replaceable provider adapter",
+      "local_search_stack": [
+        "SQLite",
+        "SQLite FTS5",
+        "Nodes table",
+        "Edges table",
+        "source spans and exact citations"
+      ],
+      "cloud_graph_allowed": false
+    },
+    "chrome_laya": {
+      "single_purpose": "Save user-selected browser knowledge and media context into local Laya library",
+      "permissions": [
+        "activeTab",
+        "scripting only if required for visible selected page",
+        "tabCapture only on explicit capture action",
+        "offscreen only when needed",
+        "storage for non-secret preferences"
+      ],
+      "forbidden_permissions": [
+        "cookies",
+        "debugger",
+        "history",
+        "broad_all_urls",
+        "passwords",
+        "browser_profile_files",
+        "session_storage_scraping"
+      ],
+      "capture_default": "OFF",
+      "autosave_default": "OFF",
+      "autosave_scope": "explicit site/tab allowlist after user opt-in",
+      "media_default": "links_metadata_transcript_and_markers_only",
+      "local_transcription_default": true,
+      "local_service_endpoint": "127.0.0.1 only with ephemeral scoped token",
+      "visible_recording_indicator": true,
+      "stop_revoke_required": true,
+      "full_third_party_video_download": false
+    }
+  },
+  "experiments": [
+    {
+      "id": "E0_LOCAL_GRAPH",
+      "status": "proposed",
+      "max_spend_usd": 0,
+      "expected": "SQLite FTS5 + graph search with source citations"
+    },
+    {
+      "id": "E1_GOOGLE_DRIVE_SELECTED_IMPORT",
+      "status": "blocked_pending_user_oauth",
+      "max_spend_usd": 0,
+      "expected": "selected Drive docs exported, hashed and indexed locally"
+    },
+    {
+      "id": "E2_CHROME_SAVE_TO_LAYA",
+      "status": "proposed_dev_build",
+      "max_spend_usd": 0,
+      "expected": "copy selected text, save current page/conversation/result excerpts"
+    },
+    {
+      "id": "E3_SELECTED_TAB_TRANSCRIPT",
+      "status": "proposed_local_only",
+      "max_spend_usd": 0,
+      "expected": "visible selected-tab capture, local transcript timestamps and clip markers"
+    },
+    {
+      "id": "E4_CLOUDFLARE_FREE",
+      "status": "optional_synthetic_data_only",
+      "max_spend_usd": 0,
+      "expected": "thin API/dashboard tests with quota hard-stops"
+    },
+    {
+      "id": "E5_AMD_MI300X",
+      "status": "blocked_pending_credit_and_owner_approval",
+      "max_spend_usd": 0,
+      "expected": "internal exact-checkpoint benchmark and destroy receipt"
+    },
+    {
+      "id": "E6_ORIGINAL_RAP_CLIPS",
+      "status": "proposed_local_only",
+      "max_spend_usd": 0,
+      "expected": "dry/wet vocal, timestamped take, hook markers, three local preview clips"
+    },
+    {
+      "id": "E7_RU_MUSIC_MARKET",
+      "status": "research_only",
+      "max_spend_usd": 0,
+      "expected": "public-source map of Russian/Moscow industry and release routes"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "KLY-P0-04",
+      "owner": "Miniature",
+      "issues": [
+        25,
+        55
+      ],
+      "summary": "Local Google/ChatGPT/Telegram source graph and selected conversation/page save"
+    },
+    {
+      "id": "KLY-P0-05",
+      "owner": "Miniature",
+      "issues": [
+        46,
+        55
+      ],
+      "summary": "Chrome MV3 Save to Laya extension with selected-page capture, current conversation save and optional per-tab autosave"
+    },
+    {
+      "id": "KLY-P1-04",
+      "owner": "Miniature",
+      "issues": [
+        23,
+        35,
+        78,
+        84
+      ],
+      "summary": "User-invoked selected-tab media capture, local real-time transcript, action timeline and future music clip markers"
+    },
+    {
+      "id": "KLY-P4-04",
+      "owner": "Miniature",
+      "issues": [
+        29,
+        79,
+        145
+      ],
+      "summary": "AMD credit application/eligibility and $100 MI300X internal-only experiment with hard spend stop"
+    },
+    {
+      "id": "KLY-P4-05",
+      "owner": "Miniature",
+      "summary": "Cloudflare Workers/D1/R2/Workers AI Free quota qualification using synthetic data only"
+    }
+  ],
+  "policy": {
+    "max_spend_usd": 0,
+    "amd_credit_confirmed": false,
+    "amd_vm_launch_enabled": false,
+    "cloudflare_account_connected": false,
+    "cloudflare_paid_upgrade_enabled": false,
+    "google_oauth_connected": false,
+    "chrome_extension_published": false,
+    "microphone_capture_enabled": false,
+    "tab_capture_enabled": false,
+    "autosave_enabled": false,
+    "background_all_tabs_scan": false,
+    "browser_cookie_access": false,
+    "full_third_party_video_download": false,
+    "cloud_private_memory_upload": false,
+    "social_posting_enabled": false,
+    "ads_spend_usd": 0,
+    "web3_live_enabled": false,
+    "sign_enabled": false,
+    "send_enabled": false,
+    "execution_authority": "NONE"
+  },
+  "acceptance": [
+    "Local graph search returns exact citations and source hashes",
+    "Google Drive indexing only covers user-selected files and minimal OAuth scope",
+    "Google Search snippets are not treated as verified underlying evidence",
+    "Chrome autosave requires explicit per-site/tab grant and can be revoked",
+    "Selected-tab media capture is user-triggered and visibly indicated",
+    "Local ASR creates timestamped transcript segments and user action markers",
+    "Cloudflare quotas hard-stop without paid fallback",
+    "AMD Developer Cloud is used only if credit is approved and only for allowed internal use",
+    "No third-party AMD credit resale or paid SaaS inference endpoint",
+    "Original music takes remain immutable; clip publishing requires rights review and user approval"
+  ]
+}
