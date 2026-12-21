@@ -116,3 +116,18 @@
 - Долгосрочно: отдельный independent streaming product только после каталоговых лицензий, royalty accounting и geo-rights.
 - Архитектуру, роли агентов, пошаговый MVP, права платформ и acceptance metrics см. в [MUSIC_WAVES_CREATOR_PLATFORM_MVP_RU.md](future_ideas/MUSIC_WAVES_CREATOR_PLATFORM_MVP_RU.md).
 - Никакого dispatch, GPU/cloud spend или изменения active scope без отдельного GoalContract и resource manifest.
+
+
+## Krypton Personal Media & Intelligence OS — unified portfolio
+
+**Решение аудита 2026-12-21:** прежние side-project directions объединяются под одной родительской продуктовой целью. Не создавать дублирующие control planes, schedulers, task ledgers или memory graphs.
+
+- Media Studio & Publishing: SoundCloud / YouTube / TikTok adapters, Music Waves and original/licensed media.
+- Universal Memory Vault: ChatGPT export, user-selected PC directories and supported conversation/file library imports.
+- Voice Studio & Desktop Automation: consent-based recording, synchronized audio/video tracks, transcription and approval-based commands.
+- Secure Automation & Endpoint Protection: Defender/SmartScreen integration, malware scanning, sandboxing, signed plugins and rollback.
+- Secure Data Delivery: CDN, caching, compression and prefetch for owned/authorized content; no proxying of third-party traffic.
+- Cryptographic Trust / Optional Web3: off-chain encrypted data, signed/hash receipts and optional public anchoring; blockchain is not encryption.
+- Real-Time Agent Control Plane: one event-driven coordinator, bounded workers, evaluator, approvals and independent STOP.
+
+Discovery/design is authorised; runtime, paid connectors, account actions, recordings, broad PC indexing, deployments and on-chain financial actions remain separately permissioned. See [unified blocker audit](reviews/UNIFIED_SIDE_PROJECT_BLOCKER_AUDIT_2026-12-21_RU.md) and [Music Waves plan](future_ideas/MUSIC_WAVES_CREATOR_PLATFORM_MVP_RU.md).
