@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://krypton.example/schemas/krypton.knowledge-graph-bundle.v1.schema.json",
+  "title": "Krypton Knowledge Graph Bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "krypton.knowledge-graph-bundle.v1"},
+    "source": {
+      "type": "object",
+      "required": ["source_id", "source_sha256", "filename", "size_bytes", "duration_seconds", "source_kind"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "filename": {"type": "string"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "source_kind": {"const": "OBS_SCREEN_RECORDING"}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "node_type", "title", "content", "payload", "source_id", "created_at"],
+        "properties": {
+          "node_id": {"type": "string"},
+          "node_type": {"enum": ["VIDEO_SOURCE", "VIDEO_FRAME", "TRANSCRIPT_SEGMENT", "VIDEO_OBSERVATION", "OBSERVATION", "SCENE", "APPLICATION", "CODE", "ERROR", "IDEA", "TASK_CANDIDATE", "TECHNOLOGY", "DECISION", "QUESTION"]},
+          "title": {"type": "string"},
+          "content": {"type": "string"},
+          "payload": {"type": "object"},
+          "source_id": {"type": "string"},
+          "start_ms": {"type": ["integer", "null"], "minimum": 0},
+          "end_ms": {"type": ["integer", "null"], "minimum": 0},
+          "created_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["edge_id", "source_node_id", "target_node_id", "edge_type"],
+        "properties": {
+          "edge_id": {"type": "string"},
+          "source_node_id": {"type": "string"},
+          "target_node_id": {"type": "string"},
+          "edge_type": {"enum": ["HAS_FRAME", "HAS_TRANSCRIPT_SEGMENT", "DESCRIBES_FRAME", "EVIDENCED_BY_FRAME", "EVIDENCED_BY_VIDEO"]},
+          "payload": {"type": "object"}
+        }
+      }
+    }
+  }
+}
