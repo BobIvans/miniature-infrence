@@ -6,6 +6,7 @@
 
 - `tools/video_intelligence/`: модульный Python worker, CLI, media adapters, source/graph builder, Hermes handoff и импорт анализа.
 - `tools/video_intelligence/select-and-process-obs.ps1`: Windows Open File Dialog, один файл, без сканирования каталогов.
+- `tools/video_intelligence/start-hermes-video-session.ps1`: отдельный интерактивный запуск Hermes video toolset с подтверждением remote upload.
 - `schemas/krypton_video_analysis.schema.json`: контракт observations, которые Hermes может вернуть.
 - `schemas/krypton_video_intelligence_receipt.schema.json`: receipt запуска.
 - `schemas/krypton_knowledge_graph_bundle.schema.json`: export nodes/edges с provenance.
@@ -17,7 +18,7 @@
 
 1. Установить Python 3.12+ и FFmpeg/ffprobe, добавить FFmpeg bin в PATH.
 2. Открыть PowerShell в корне репозитория.
-3. Убедиться, что `python` указывает на нужное окружение.
+3. Проверить CLI и тесты:
 
 ```powershell
 python -m tools.video_intelligence.worker --help
@@ -68,14 +69,23 @@ Loopback HTTP разрешён по умолчанию. Worker не загруж
 
 Hermes `video_analyze` — не локальный FFmpeg. Инструмент отправляет полный выбранный ролик мультимодальному провайдеру и имеет ориентировочный лимит около 50 MB. Используйте этот путь только для файла, который разрешено отправить выбранному провайдеру, после проверки его политики данных и стоимости.
 
+Сгенерируйте handoff-файл локальным ingest. Затем запустите явный handoff launcher:
+
+```powershell
+$Handoff = Get-ChildItem "artifacts\krypton-video-intelligence" -Recurse -Filter "hermes_video_request.md" | Select-Object -First 1
+.\tools\video_intelligence\start-hermes-video-session.ps1 -HandoffPath $Handoff.FullName
+```
+
+Launcher показывает handoff и требует точную фразу `CONFIRM HERMES VIDEO PROVIDER UPLOAD`, прежде чем включить `video` toolset и открыть Hermes chat. Сам вызов `video_analyze` всё равно требует команды пользователя в Hermes; launcher автоматически ничего не загружает.
+
+Вручную Hermes можно настроить так:
+
 ```powershell
 hermes tools enable video
 hermes chat --toolsets video
 ```
 
-После локального ingest файл `artifacts/krypton-video-intelligence/<SHA>/hermes_video_request.md` содержит путь, SHA и prompt формата `krypton.video-analysis.v1`. Скопируйте запрос в Hermes; вызывайте `video_analyze` только после отдельного решения отправить именно этот файл. Worker не вызывает Hermes сам.
-
-Сохраните ответ Hermes как JSON и импортируйте:
+В handoff содержатся путь, SHA и prompt формата `krypton.video-analysis.v1`. Сохраните ответ Hermes как JSON и импортируйте:
 
 ```powershell
 python -m tools.video_intelligence.worker import-analysis `
