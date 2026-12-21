@@ -162,7 +162,9 @@
         "1080p"
       ],
       "max_clip_seconds": 30,
-      "paid_calls_enabled": false
+      "paid_calls_enabled": false,
+      "campaigns_enabled": false,
+      "requires_user_connected_generator": "Runway"
     },
     "social": {
       "platforms": [
@@ -179,7 +181,41 @@
       "cloud_llm_in_monitoring_path": false,
       "dry_wet_recordings": true,
       "rights_provenance_required": true,
-      "audio_capture_enabled": false
+      "audio_capture_enabled": false,
+      "video_campaigns": [
+        {
+          "id": "MUSIC-VIDEO-A-FLIRT-NIGHT-CITY",
+          "title": "Флирт / ночной город",
+          "format": "9:16",
+          "target_duration_seconds": 22,
+          "direction": [
+            "nocturnal urban rap",
+            "wet city reflections",
+            "black and chrome",
+            "amber headlights",
+            "playful romantic tension"
+          ],
+          "cast": "original fictional adult characters only",
+          "soundtrack_policy": "ICEGERGERT — Флирт only if the exact recording is licensed for the territory/post or selected from the platform's authorized music library; otherwise render without it and attach separately licensed/original audio",
+          "generation_prompt": "Original 9:16 cinematic Russian urban-rap music-video visual, 22 seconds, nocturnal European city after rain, reflective asphalt, black and silver palette with amber headlights and subtle red neon, two stylish fictional adult characters exchanging a playful glance outside a modern unbranded coupe, editorial streetwear, luxury-nightlife atmosphere, expressive close-up shots, smooth gimbal push-in, controlled handheld performance shots, fast rhythmic match cuts, tasteful film grain, realistic skin, premium music-video cinematography. Keep the same two original characters and wardrobe consistent across shots. No real celebrities, no lookalikes, no logos, no copied choreography, no visible brand marks, no weapons, no dangerous driving, no text artifacts, no generated lyrics."
+        },
+        {
+          "id": "MUSIC-VIDEO-B-NEON-POP-RAP",
+          "title": "Неон / pop-rap energy",
+          "format": "9:16",
+          "target_duration_seconds": 20,
+          "direction": [
+            "Y2K-inspired pop-rap",
+            "pink cyan lilac neon",
+            "arcade and backstage",
+            "fashion transitions",
+            "playful energy"
+          ],
+          "cast": "original fictional adult performer or duo only",
+          "soundtrack_policy": "original/licensed audio or platform-authorized music catalogue only",
+          "generation_prompt": "Original 9:16 high-energy melodic pop-rap visual, 20 seconds, fictional adult performer in a futuristic Y2K city arcade and glossy backstage corridor, pink, electric blue and lavender lights, playful romantic confidence, fashion-editorial styling, mirror reflections, animated light trails and floating abstract shapes, rhythmic jump cuts, whip-pan transitions, precise beat-synced edits, clean close-ups and wide dance-floor shots, bright polished music-video finish. Preserve character identity and outfit continuity across shots. No real artist likeness, no celebrity face, no cloned voice, no copied choreography, no copyrighted logos, no lyrics or illegible text."
+        }
+      ]
     }
   },
   "workstreams": [
@@ -278,6 +314,32 @@
       "owner": "miniature-infrence",
       "title": "Independent cross-domain evaluator and aggregate receipts",
       "status": "PROPOSED"
+    },
+    {
+      "id": "W008-17",
+      "owner": "creator-media-adapter",
+      "title": "Two original Russian-rap vertical music videos: nocturnal flirt and neon pop-rap",
+      "status": "PROPOSED_DRAFTS_ONLY",
+      "acceptance": [
+        "original fictional adult characters",
+        "no real-artist likeness or voice cloning",
+        "licensed audio or platform-approved catalogue",
+        "9:16 masters plus clean no-music masters",
+        "human approval before upload"
+      ]
+    },
+    {
+      "id": "W008-18",
+      "owner": "miniature-infrence",
+      "title": "Replaceable service registry for Web3 data, privacy Vault, inference providers, DAW/audio, video and social APIs",
+      "status": "PROPOSED",
+      "acceptance": [
+        "common adapter contract",
+        "least privilege and data classification",
+        "cost and idempotency receipts",
+        "read-only Web3 default",
+        "no external action without approval"
+      ]
     }
   ],
   "acceptance": {
@@ -295,5 +357,78 @@
     "medicine": "prescription_and_unlicensed_medicine_flows_denied",
     "audio": "local_monitoring_round_trip_latency_and_underrun_tests",
     "release": "independent_evaluator_and_human_merge_approval"
-  }
+  },
+  "service_registry": [
+    {
+      "domain": "web3",
+      "services": [
+        "Solana RPC/WebSocket",
+        "Yellowstone gRPC via Helius/Triton/QuickNode",
+        "Jupiter quote/route endpoints"
+      ],
+      "default_access": "read_only",
+      "signing": "disabled"
+    },
+    {
+      "domain": "privacy",
+      "services": [
+        "existing Supabase Postgres/Auth/RLS",
+        "Supabase Vault for secrets",
+        "private S3-compatible object store with envelope/client-side encryption"
+      ],
+      "default_access": "least_privilege"
+    },
+    {
+      "domain": "inference",
+      "services": [
+        "vLLM + ROCm + AITER on approved MI300X lanes",
+        "official OpenAI API adapter",
+        "official Gemini API adapter"
+      ],
+      "routing_owner": "Miniature Inference"
+    },
+    {
+      "domain": "music",
+      "services": [
+        "REAPER OSC or documented DAW control",
+        "Antares Auto-Tune local low-latency/live plugin",
+        "local ASR and licensed-media stem tools",
+        "Suno optional for original music"
+      ],
+      "realtime_processing": "local DSP"
+    },
+    {
+      "domain": "video",
+      "services": [
+        "Runway",
+        "replaceable Wan/fal-compatible media adapter"
+      ],
+      "run_mode": "asynchronous"
+    },
+    {
+      "domain": "distribution",
+      "services": [
+        "TikTok Content Posting API",
+        "X API",
+        "X Ads API"
+      ],
+      "default_action": "draft_only"
+    },
+    {
+      "domain": "commerce",
+      "services": [
+        "Shopify or replaceable catalog adapter"
+      ],
+      "scope": "ordinary goods and verified vehicle lead generation only"
+    }
+  ],
+  "external_references": [
+    "https://solana.com/developers/docs/payments/accept-payments/indexing",
+    "https://supabase.com/docs/guides/database/vault",
+    "https://docs.vllm.ai/en/stable/getting_started/installation/gpu/",
+    "https://developers.tiktok.com/docs/en/content-posting-api-overview",
+    "https://developers.tiktok.com/docs/en/content-posting-api-media-requirements",
+    "https://help.antarestech.com/hc/en-us/articles/42858099043092-AutoTune-Best-Practices",
+    "https://www.reaper.fm/sdk/osc/osc.php"
+  ]
 }
