@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-WAVE-002",
+  "parent_goal_id": "KRYPTON-AGENT-FACTORY-FOUNDING-PILOT",
+  "lifecycle": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "parent_prs": [
+    127,
+    131,
+    140,
+    141
+  ],
+  "source_pr": 142,
+  "objective": "Build a privacy-first Russian-language AI operating platform that aggregates user-owned knowledge, routes coding/creator workloads, and supports rights-aware music, lawful advertising, SaaS development and separately governed Web3/commerce products.",
+  "policy": {
+    "private_raw_history_public_repo": false,
+    "private_health_data_public_repo": false,
+    "secrets_or_wallet_keys_in_context": false,
+    "scrape_private_telegram": false,
+    "scrape_browser_sessions_or_cookies": false,
+    "bypass_platform_limits": false,
+    "unlicensed_music_translation_or_remix": false,
+    "cannabis_online_sales_or_delivery_workflow": false,
+    "drug_advertising_or_platform_evasion": false,
+    "autonomous_wallet_signing": false,
+    "live_flashloan_execution_without_separate_approval": false,
+    "auto_merge": false,
+    "dispatch_enabled": false
+  },
+  "workstreams": [
+    {
+      "id": "W2-01",
+      "name": "Private memory importer and source provenance",
+      "status": "parked",
+      "depends_on": [
+        "W1-CORE"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-02",
+      "name": "Encrypted Context Vault and device/key lifecycle",
+      "status": "parked",
+      "depends_on": [
+        "W1-CORE"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-03",
+      "name": "Allowlisted PC Data Harvester and secret exclusion",
+      "status": "parked",
+      "depends_on": [
+        "W2-01",
+        "W2-02"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-04",
+      "name": "Model provider capability registry and offline routing",
+      "status": "parked",
+      "depends_on": [
+        "W1-CORE"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-05",
+      "name": "AMD MI300X four-card TP4 acceptance manifest and benchmark",
+      "status": "parked",
+      "depends_on": [
+        "W2-04",
+        "OWNER-HARDWARE-APPROVAL"
+      ],
+      "gpu_required": true
+    },
+    {
+      "id": "W2-06",
+      "name": "Voice / PC / OBS / local DAW workflow",
+      "status": "parked",
+      "depends_on": [
+        "W1-CORE"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-07",
+      "name": "Russian rap discovery and English/Spanish music localization",
+      "status": "parked",
+      "depends_on": [
+        "W2-01",
+        "RIGHTS-REGISTRY"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-08",
+      "name": "Rights-aware Creator Remix and playlist MVP",
+      "status": "parked",
+      "depends_on": [
+        "W2-07"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-09",
+      "name": "TikTok/X/YouTube official publishing and X Ads drafts",
+      "status": "parked",
+      "depends_on": [
+        "W2-08",
+        "PLATFORM-APPROVAL"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-10",
+      "name": "SaaS build/test/preview and $100 bounded pilot",
+      "status": "parked",
+      "depends_on": [
+        "W1-CORE",
+        "W2-04"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-11",
+      "name": "Studious Pancake read-only and fork flashloan lab",
+      "status": "parked",
+      "depends_on": [
+        "SECURITY-REVIEW"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-12",
+      "name": "Lawful non-controlled commerce B2B software discovery",
+      "status": "parked",
+      "depends_on": [
+        "JURISDICTION-LEGAL-REVIEW"
+      ],
+      "gpu_required": false
+    },
+    {
+      "id": "W2-13",
+      "name": "Netherlands smart-shop/coffeeshop legal product classification",
+      "status": "research_only",
+      "depends_on": [
+        "DUTCH-LEGAL-REVIEW"
+      ],
+      "gpu_required": false
+    }
+  ],
+  "release_gates": [
+    "owner_approved_versioned_goal_contract",
+    "current_active_profile_unfrozen_by_explicit_approval",
+    "exact_hardware_model_runtime_and_license_manifest",
+    "budget_duration_concurrency_and_teardown_limits",
+    "data_classification_provider_allowlist_and_vault_policy",
+    "independent_evaluator_and_rollback",
+    "separate_approval_for_ads_publication_and_financial_actions"
+  ],
+  "aggregation_policy": {
+    "task_receipts_required": true,
+    "isolated_branches_per_task": true,
+    "single_integration_writer": true,
+    "independent_evaluator_required": true,
+    "one_aggregate_draft_pr_per_coherent_wave": true,
+    "merge_requires_human_owner_approval": true
+  }
+}
