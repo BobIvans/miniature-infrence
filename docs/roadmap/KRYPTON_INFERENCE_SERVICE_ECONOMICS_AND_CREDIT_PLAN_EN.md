@@ -14,11 +14,12 @@ A current third-party benchmark mirror reports 35,369 tokens/second per MI300X f
 
 Arithmetic at that measured point:
 
-- One MI300X: 35,369 tokens/s × 3,600 = **127,328,400 tokens/hour** (~127.3 million).
-- One MI300X: ~**7,854 hours** (~327 days) to emit 1 trillion tokens at that constant rate.
-- 1 trillion tokens/hour: ~**7,854 MI300X-equivalent GPUs** at that exact throughput, before overhead and reserve capacity.
-- Four independent one-GPU replicas at the same per-GPU rate: ~**509.3 million tokens/hour**. This is a replica arithmetic scenario, not a claim that a four-card TP4 model-parallel instance scales linearly.
-- A TP4 setup is one distributed model replica across four cards. Its throughput must be measured on the exact hardware, interconnect, runtime, precision, model checkpoint, context mix and concurrency.
+- Benchmark rate: **35,369 tokens/s per MI300X GPU** at the stated operating point.
+- One GPU-equivalent: 35,369 × 3,600 = **127,328,400 total tokens/hour** (~127.3 million).
+- The current vLLM MI300X recipe requires **TP4** for this model; TP2 does not fit. A four-card TP4 replica therefore has a normalized arithmetic estimate of 4 × 35,369 = **141,476 total tokens/s**, or **509,313,600 total tokens/hour** (~509.3 million), if the benchmark's per-GPU rate is sustained across all four ranks.
+- At that normalized rate, one TP4 replica would need ~**1,963.4 hours** (~81.8 days) to reach 1 trillion total tokens.
+- 1 trillion total tokens/hour requires ~**7,854 MI300X-equivalent GPUs**, or ~**1,964 TP4 replicas**, before overhead, failover reserve and output-only adjustment.
+- This TP4 projection is arithmetic scaling of a published per-GPU figure, **not a separately published end-to-end four-card throughput result**. Reproduce it on the exact node, interconnect, runtime, precision, model checkpoint, context mix and concurrency before using it commercially.
 
 Tokens are not lines of code, completed features or accepted software. Code output only becomes useful production output after compilation, tests, security checks, evaluation and human review.
 
@@ -57,11 +58,12 @@ Official references:
 For an illustrative retail cost of $1.30 per MI300X GPU-hour from the benchmark's cost model:
 
 - $100 ÷ $1.30/hour = **76.9 GPU-hours**.
-- 76.9 hours × 127.3284 million tokens/hour = **~9.79 billion benchmark-equivalent total tokens**.
+- A four-GPU TP4 node costs approximately **$5.20 per wall-clock hour** at that rate, so $100 corresponds to **~19.2 TP4 node-hours**.
+- 19.2 hours × 509.3136 million normalized total tokens/hour = **~9.79 billion benchmark-equivalent total tokens**.
 
-This estimate assumes the published throughput and retail hourly rate remain valid, the GPU is continuously busy and there is no setup, downtime, storage, network, orchestration, evaluation or support overhead. AMD does not promise that exact hourly price on its credit page. Confirm the actual third-party instance rate and billing meter before launching.
+This estimate assumes the published per-GPU throughput scales across four TP4 ranks and that the retail hourly rate applies to every GPU. It is an experiment-planning estimate, not a confirmed AMD instance quotation. It assumes continuous load and excludes setup, downtime, storage, network, orchestration, evaluation and support overhead. Confirm the actual four-GPU instance price and billing meter before launching.
 
-The credit is a prototype budget, not the basis for continuous commercial uptime. At the illustrative $1.30/hour rate, continuous use consumes $100 in about 3.2 days. If the credit must last a month, the GPU cannot be kept continuously allocated at this rate.
+The credit is a prototype budget, not the basis for continuous commercial uptime. At the illustrative $5.20/hour TP4 rate, uninterrupted use consumes $100 in about **19.2 hours**. AMD's 30-day validity is the redemption window, not 30 days of continuous four-GPU compute.
 
 ## 4. Google Cloud credits are separate
 
