@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-FOUNDER-PILOT-WAVE-001",
+  "parent_goal_id": "KRYPTON-AGENT-FACTORY-100-USD-FOUNDING-PILOT",
+  "lifecycle": "PROPOSED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "execution_profile": {
+    "repository_state": "FROZEN",
+    "max_active_workers": 0,
+    "max_active_inference_requests": 0,
+    "max_cloud_spend_usd": 0,
+    "paid_api_enabled": false,
+    "gpu_launch_enabled": false,
+    "public_publish_enabled": false,
+    "live_financial_execution_enabled": false
+  },
+  "commercial_hypothesis": {
+    "product": "Krypton Agent Factory Founding Pilot",
+    "proposed_price_usd": 100,
+    "pricing_status": "UNVALIDATED_HYPOTHESIS",
+    "scope": "single-user early-access software license/setup; not hosted inference or unlimited compute",
+    "excludes": [
+      "model/API tokens",
+      "ChatGPT/OpenCode subscriptions",
+      "Cloudroom credits",
+      "AMD GPU-hours",
+      "storage and bandwidth at scale",
+      "media/ad spend",
+      "licensed music and royalties",
+      "financial returns"
+    ]
+  },
+  "provider_candidates": [
+    {
+      "id": "codex_cli",
+      "role": "supervised coding runtime",
+      "auth": "user-initiated supported ChatGPT sign-in or separate API key",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "opencode",
+      "role": "local coding harness/provider adapter",
+      "auth": "documented OAuth/API methods only",
+      "status": "COMPATIBILITY_TEST_REQUIRED"
+    },
+    {
+      "id": "cloudroom",
+      "role": "cloud/local process and sandbox runtime",
+      "auth": "user-owned provider subscriptions; Cloud Credits for cloud compute",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "gemini_interactions",
+      "role": "research/multimodal context adapter",
+      "auth": "official Gemini API",
+      "status": "RESEARCH_REQUIRED"
+    },
+    {
+      "id": "deepseek_api",
+      "role": "cost-aware coding/research model",
+      "auth": "user-owned API credentials",
+      "status": "PAID_USAGE_ONLY"
+    },
+    {
+      "id": "vllm_rocm_mi300x_tp4",
+      "role": "future self-hosted large-model inference",
+      "auth": "approved GPU deployment manifest",
+      "status": "BLOCKED_UNTIL_HARDWARE_APPROVAL"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "W1-CORE",
+      "title": "Offline control-plane contracts and tests",
+      "tasks": [
+        "GoalContract schema audit",
+        "Task/Event Ledger contract audit",
+        "Budget/Policy/Lease/ChangeIntent schemas",
+        "Deterministic STOP and cancellation tests",
+        "Independent EvaluationReceipt contract"
+      ],
+      "acceptance": [
+        "No second scheduler or ledger",
+        "Duplicate events are idempotent",
+        "Stale fencing token cannot commit",
+        "Child budgets cannot exceed parent",
+        "STOP blocks new dispatch"
+      ]
+    },
+    {
+      "id": "W1-VAULT",
+      "title": "Allowlisted personal Knowledge Vault and PC Harvester",
+      "tasks": [
+        "Explicit folder allowlist",
+        "Incremental file watcher",
+        "SHA-256 deduplication",
+        "Source provenance and classification",
+        "Secret exclusion and redaction",
+        "Source-linked search",
+        "Export/restore/delete tests"
+      ],
+      "acceptance": [
+        "No whole-disk crawling",
+        "No credential/session/wallet-secret ingestion",
+        "Raw originals remain immutable",
+        "Repeated ingestion is idempotent",
+        "External provider routing obeys data policy"
+      ]
+    },
+    {
+      "id": "W1-CLI",
+      "title": "Coding runtime compatibility matrix",
+      "tasks": [
+        "Codex CLI sign-in capability test by supported official flow",
+        "OpenCode provider auth compatibility test",
+        "Cloudroom local/cloud runtime separation",
+        "Gemini Interactions adapter contract",
+        "DeepSeek alias/checkpoint provenance contract"
+      ],
+      "acceptance": [
+        "No credential extraction or subscription pooling",
+        "No claim of free unlimited inference",
+        "Provider usage and limits recorded",
+        "Alias version recorded per run",
+        "No paid API call in offline test"
+      ]
+    },
+    {
+      "id": "W1-VOICE",
+      "title": "Voice and local PC workflow design verification",
+      "tasks": [
+        "Transcript draft and explicit Send state",
+        "Audio bus separation",
+        "Local DAW DSP/Auto-Tune routing",
+        "OBS visible recording state",
+        "Headphone TTS mute during recording"
+      ],
+      "acceptance": [
+        "Assistant never interrupts RECORDING",
+        "Audio monitoring has no cloud dependency",
+        "Recording requires explicit start and visible indicator",
+        "No PC action outside allowlist"
+      ]
+    }
+  ],
+  "future_workstreams": [
+    "MI300X TP4 reproducible acceptance benchmark",
+    "Creator Remix Studio and Music Taste Graph",
+    "TikTok/X/YouTube platform connectors",
+    "X Ads draft/approval/analytics connector",
+    "SaaS product factory",
+    "Studious Pancake read-only research and fork/testnet flashloan simulation",
+    "Commerce and separately reviewed regulated verticals"
+  ],
+  "data_policy": {
+    "allowed_sources": [
+      "owner-selected exports",
+      "owner-allowlisted PC folders",
+      "authorized API interactions",
+      "user-selected browser capture",
+      "licensed/original media"
+    ],
+    "prohibited_by_default": [
+      "browser cookies and session databases",
+      "password stores and auth tokens",
+      "SSH/API secrets",
+      "wallet seed/private keys",
+      "private-channel scraping",
+      "unauthorized copyrighted film/audio ingestion"
+    ],
+    "private_data_destination": "user-controlled encrypted Universal Context Vault",
+    "public_repository_policy": "architecture/code only; no personal raw histories, medical history, private messages, closed-channel media or credentials"
+  },
+  "safety_gates": {
+    "financial": [
+      "read-only first",
+      "local fork/testnet simulation",
+      "no automated mainnet execution",
+      "no worker wallet keys",
+      "human approval for every live transaction"
+    ],
+    "publishing": [
+      "draft-only default",
+      "platform app approval and user OAuth required",
+      "human approval for public posts and paid spend"
+    ],
+    "health_commerce": [
+      "public legal/history research only by default",
+      "no unlicensed medicine/controlled-substance procurement or sales"
+    ],
+    "security": [
+      "private network for PC control",
+      "no public OBS/admin/shell ports",
+      "MFA and device revocation"
+    ]
+  },
+  "release_gates": [
+    "owner-approved signed GoalContract",
+    "new versioned hardware/model/runtime manifest where GPU/API is needed",
+    "offline acceptance suite passed",
+    "independent evaluator approval",
+    "privacy/security and data-retention review",
+    "commercial terms/refund/privacy documents approved",
+    "one human-reviewed aggregate PR"
+  ],
+  "pr_aggregation": {
+    "parent_pr": 140,
+    "branch_per_task": true,
+    "task_receipt_required": true,
+    "one_integration_writer": true,
+    "independent_evaluator": true,
+    "one_aggregate_pr_per_coherent_wave": true,
+    "auto_merge": false
+  }
+}
