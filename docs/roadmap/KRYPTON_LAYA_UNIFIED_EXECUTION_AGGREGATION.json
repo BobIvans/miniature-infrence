@@ -36,7 +36,8 @@
     86,
     94,
     122,
-    123
+    123,
+    151
   ],
   "repository_ownership": {
     "miniature": "Global control plane, Laya, Task DAG, event/decision, permissions, budget, STOP, product UX, memory ingestion consumer, PR integration.",
@@ -412,7 +413,8 @@
         46,
         55
       ],
-      "summary": "Chrome MV3 Save to Laya extension with selected-page capture, current conversation save and optional per-tab autosave"
+      "summary": "Chrome MV3 Save to Laya extension with selected-page capture, current conversation save and optional per-tab autosave",
+      "issue": 151
     },
     {
       "id": "KLY-P1-04",
