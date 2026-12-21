@@ -19,12 +19,18 @@
 - не выбирать задачи из backlog или открытых PR;
 - не устанавливать новые inference engines и не скачивать checkpoints;
 - не запускать GPU, облачные инстансы, benchmark или оплачиваемые API;
-- не создавать side-projects, UI, voice, browser, memory, funding или product verticals;
+- не создавать несвязанные side-projects; единая Krypton Personal Media & Intelligence OS разрешена к discovery/design, но не к автоматическому исполнению;
 - не менять main и не сливать PR без отдельного разрешения владельца.
 
-Единственный текущий change request — очистка документов, заморозка backlog и подготовка нейтрального протокола управления.
+Продуктовая цель верхнего уровня теперь — Krypton Personal Media & Intelligence OS. Разрешены архитектура, требования, исследование API, threat models, схемы данных и offline/mock prototypes. Применение модулей к реальным аккаунтам, записям, PC files, платным API и облакам требует отдельного GoalContract и permission/budget gates. Inference/GPU runtime остаётся FROZEN.
 
-## 3. Будущая архитектура — только после утверждения спецификации
+## 3. Родительская продуктовая программа
+
+Ранее отдельные идеи объединяются в одну модульную программу: Media Studio (SoundCloud/YouTube/TikTok/Music Waves), Universal Memory Vault (ChatGPT export + разрешённые папки PC + библиотека файлов), Voice Studio/Desktop Automation, Secure Automation/Endpoint Protection, Secure Data Delivery (CDN/cache/compression для собственных сервисов), Optional Web3 Trust и Real-Time Agent Control Plane. Полный scope и решения по блокировкам находятся в [аудите](reviews/UNIFIED_SIDE_PROJECT_BLOCKER_AUDIT_2026-12-21_RU.md).
+
+Не создавать параллельные task ledgers, schedulers, RepoIntel graphs или memory stores. Модули используют общие платформенные сервисы, а внешние адаптеры изолированы по OAuth scopes, permissions, quotas и budget.
+
+## 4. Будущая архитектура inference/runtime — после утверждения спецификации
 
 1. **Goal / Task Authority** — одна цель, дерево задач, зависимости, приоритеты, acceptance criteria.
 2. **Agent Runtime** — изолированные worktrees/containers, capability registry, task leases, fencing и bounded retries.
@@ -33,7 +39,7 @@
 5. **Evaluator + Integration** — независимые тесты, воспроизводимый replay, ChangeIntent, один интегратор и контролируемый merge.
 6. **Operator Control + Evidence** — команды остановки/паузы, dashboard, audit trail, метрики, бюджет и аварийный halt.
 
-## 4. Обязательные входы для разблокировки
+## 5. Обязательные входы для разблокировки
 
 Владелец должен утвердить один версионированный manifest:
 
@@ -48,7 +54,7 @@
 
 Пока любое обязательное поле отсутствует — `dispatch_enabled=false`.
 
-## 5. Первый будущий implementation sequence
+## 6. Первый будущий implementation sequence
 
 После утверждения manifest выполнять по одному этапу, а не все параллельно:
 
@@ -61,11 +67,11 @@
 - **P2:** контекстное сжатие, RepoIntel retrieval, tool adapters, cache/optimization experiments;
 - **P2:** память навыков, distillation, formal verification, multimodal UI и прочие идеи — только при отдельном доказанном спросе.
 
-## 6. Правило масштаба
+## 7. Правило масштаба
 
 1000 логических задач или сессий — это возможный размер очереди, а не разрешение одновременно запускать 1000 генераций. Фактический active worker/inference limit выводится из измеренного CPU/RAM/GPU/IO/evaluator capacity и бюджета. Начинать с малого, расширять ступенями и иметь global pause/kill switch.
 
-## 7. Источники истины
+## 8. Источники истины
 
 - [Инструкция агентам](../AGENTS.md)
 - [Реестр будущих идей](FUTURE_IDEAS_REGISTER_RU.md)
