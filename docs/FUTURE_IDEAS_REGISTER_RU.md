@@ -106,3 +106,13 @@
 ## Дополнительный bull case
 
 - [Open Intelligence Evolution Network — Bull Case (RU)](future_ideas/OPEN_INTELLIGENCE_EVOLUTION_NETWORK_BULL_CASE_RU.md) — сценарная модель дополнительного капитала, реальные ограничения гарантий, позиционирование продукта и путь к первым сделкам. FUTURE / RESEARCH ONLY.
+
+
+## Music Waves — AI Remix & Creator Platform
+
+**Статус:** FUTURE / DISCOVERY ONLY; не диспетчеризировать.
+- Узкий первый продукт: AI Remix Studio для оригинальной или rights-cleared музыки → несколько коротких audio variants → vertical-video export → human approval.
+- Следующая стадия: собственная Music Waves discovery feed и creator/artist catalogue.
+- Долгосрочно: отдельный independent streaming product только после каталоговых лицензий, royalty accounting и geo-rights.
+- Архитектуру, роли агентов, пошаговый MVP, права платформ и acceptance metrics см. в [MUSIC_WAVES_CREATOR_PLATFORM_MVP_RU.md](future_ideas/MUSIC_WAVES_CREATOR_PLATFORM_MVP_RU.md).
+- Никакого dispatch, GPU/cloud spend или изменения active scope без отдельного GoalContract и resource manifest.
