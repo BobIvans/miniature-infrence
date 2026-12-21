@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-CREATOR-AI-ACTION-STUDIO-WAVE-003",
+  "parent_goal_id": "KRYPTON-AGENT-FACTORY-FOUNDING-PILOT",
+  "parent_prs": [
+    127,
+    140,
+    141,
+    142
+  ],
+  "source_pr": 143,
+  "lifecycle": "PROPOSED",
+  "execution_status": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "objective": "Design a voice-first Creator and AI Action Studio with a Git-managed rights-aware remix pipeline, low-latency local recording, freestyle/rhyme assistance, authorized long-form playback, AI video workflows, and a separately governed multi-chip inference scheduler.",
+  "constraints": {
+    "repository_state": "FROZEN",
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_spend_usd": 0,
+    "paid_apis_enabled": false,
+    "gpu_launch_enabled": false,
+    "public_publish_enabled": false,
+    "ad_spend_enabled": false,
+    "wallet_signing_enabled": false,
+    "live_financial_execution_enabled": false,
+    "auto_merge_enabled": false,
+    "hidden_recording_enabled": false,
+    "unauthorized_stream_extraction_enabled": false,
+    "unlicensed_remix_or_video_sync_enabled": false
+  },
+  "workstreams": [
+    {
+      "id": "W3-A",
+      "name": "Creator Booth foundation: DAW/OBS profiles, visible recording state, takes and local ASR",
+      "status": "parked",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-B",
+      "name": "Freestyle Coach: timestamped transcript, multilingual rhyme, syllable/cadence and between-take suggestions",
+      "status": "parked",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-C",
+      "name": "Industrial Remix Ledger: project schema, rights registry, asset hashes, transformation DAG, DVC/LFS strategy and TaskReceipts",
+      "status": "parked",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-D",
+      "name": "Creator Batch Factory: clip selection, captions, localization, audio/video QA and exports",
+      "status": "parked",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-E",
+      "name": "Voice Action Broker: capability registry, typed permissions, sandbox and evaluator",
+      "status": "parked",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-F",
+      "name": "Authorized long-form playback and playlist hand-off using approved catalogs, local files and licensed sources",
+      "status": "research_only",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-G",
+      "name": "Original music and authorized stem-generation research with model/component license review",
+      "status": "research_only",
+      "gpu_required": false
+    },
+    {
+      "id": "W3-H",
+      "name": "Offline, near-real-time and real-time video rendering evaluation",
+      "status": "research_only",
+      "gpu_required": true
+    },
+    {
+      "id": "W3-I",
+      "name": "Multi-chip inference manifest, TP/EP/PP topology, KV tiering and quality-aware benchmark",
+      "status": "parked",
+      "gpu_required": true,
+      "requires_hardware_approval": true
+    },
+    {
+      "id": "W3-J",
+      "name": "Approved social publishing, advertising drafts, campaign spend gates and analytics",
+      "status": "parked",
+      "gpu_required": false,
+      "requires_platform_approval": true
+    }
+  ],
+  "data_policy": {
+    "public_repo_may_contain": [
+      "architecture",
+      "schemas",
+      "sanitized_manifests",
+      "tests",
+      "source_code",
+      "non-sensitive_task_receipts"
+    ],
+    "public_repo_must_not_contain": [
+      "private_raw_conversations",
+      "health_data",
+      "credentials",
+      "cookies",
+      "wallet_keys",
+      "unlicensed_source_media",
+      "private_third_party_messages"
+    ],
+    "large_media_storage": "content-addressed private object storage with DVC or Git LFS references; keep binaries out of ordinary Git history",
+    "rights_required_before_derivative": true,
+    "rights_required_before_audio_video_sync": true
+  },
+  "provider_policy": {
+    "spotify": "Do not build voice-controlled AI transport, AI ingestion, stream remixing or audiovisual synchronization under current developer policy; require separate policy review and written permission for any changed scope.",
+    "apple_music": "Full playback requires user authorization and a valid subscription; otherwise preview capabilities only where available.",
+    "youtube": "Use official API within its developer policies; do not extract or cache audiovisual content without written authorization.",
+    "local_library": "Only user-owned or otherwise authorized files."
+  },
+  "release_gates": [
+    "owner_approved_versioned_goal_contract",
+    "repo_unfrozen_by_explicit_owner_approval",
+    "approved_data_sources_and_retention_policy",
+    "rights_registry_and_asset_provenance",
+    "local_capture_indicator_and_permission_model",
+    "tested_low_latency_audio_path",
+    "independent_audio_video_code_and_rights_evaluators",
+    "exact_model_runtime_and_component_license_manifest",
+    "hardware_topology_and_budget_approval_for_GPU_work",
+    "platform_app_review_and_separate_publication_approval",
+    "human_confirmation_for_financial_or_irreversible_actions"
+  ],
+  "aggregation_policy": {
+    "task_receipts_required": true,
+    "isolated_branches_per_task": true,
+    "one_integration_writer": true,
+    "independent_evaluator_required": true,
+    "one_aggregate_draft_pr_per_coherent_wave": true,
+    "merge_requires_human_owner_approval": true
+  }
+}
