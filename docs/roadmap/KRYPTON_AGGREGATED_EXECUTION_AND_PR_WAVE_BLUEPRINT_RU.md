@@ -688,3 +688,13 @@ The same Wave 008 spec and machine-readable manifest now define the Creator Supe
 - Read-only Web3 provenance, rights receipts and inference-usage accounting; no autonomous signing or funds movement.
 
 The machine-readable capability states distinguish SUPPORTED, SUPPORTED_WITH_REVIEW, MANUAL_ONLY, NOT_SUPPORTED and UNKNOWN. Do not infer platform capabilities from another platform's API.
+
+
+### Three-repository PR catalogue
+
+The dated GitHub snapshot of all currently open pull requests across the three canonical repositories is maintained here:
+
+- [Three-repository PR inventory (Markdown)](THREE_REPOSITORY_PR_INVENTORY_2026-12-21.md)
+- [Machine-readable PR inventory (JSON)](THREE_REPOSITORY_PR_INVENTORY_2026-12-21.json)
+
+Snapshot totals: 21 open PRs in Miniature Inference, 1 in SUPER, and 63 in Studious Pancake (85 total). The inventory records PR #444 separately as a previously merged Studious Pancake PR, not as an open item. Refresh this catalog before any merge, close, rebase or dispatch decision.
