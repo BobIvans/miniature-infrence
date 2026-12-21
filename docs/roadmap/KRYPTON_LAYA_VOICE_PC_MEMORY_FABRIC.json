@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "workstream_id": "KRYPTON-LAYA-VOICE-PC-MEMORY-FABRIC",
+  "date": "2026-12-21",
+  "status": "PROPOSED",
+  "parent_pr": 148,
+  "integration_issue": 55,
+  "execution": {
+    "documentation_only": true,
+    "dispatch_enabled": false,
+    "voice_listening_enabled": false,
+    "microphone_recording_enabled": false,
+    "browser_actions_enabled": false,
+    "telegram_import_enabled": false,
+    "google_oauth_enabled": false,
+    "max_active_workers": 0,
+    "max_active_inference_requests": 0,
+    "max_gpu_jobs": 0,
+    "max_spend_usd": 0,
+    "auto_merge_enabled": false,
+    "arbitrary_shell_enabled": false,
+    "credential_access_enabled": false
+  },
+  "source_adapters": [
+    {
+      "id": "telegram_desktop_export",
+      "method": "user_initiated_json_or_html_export",
+      "live_personal_history_access": false
+    },
+    {
+      "id": "telegram_bot",
+      "method": "messages_explicitly_sent_or_visible_in_chats_where_bot_is_authorized",
+      "personal_history_access": false
+    },
+    {
+      "id": "chatgpt_export",
+      "method": "user_initiated_account_data_export_json_html",
+      "browser_scraping": false
+    },
+    {
+      "id": "google_drive",
+      "method": "official_api_with_user_oauth_and_least_privilege",
+      "connector_available_in_current_environment": false
+    },
+    {
+      "id": "gmail_calendar",
+      "method": "separate_existing_connectors_and_separate_scopes",
+      "scope": "explicit"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "LPC-A",
+      "name": "Windows local voice shell and typed action broker"
+    },
+    {
+      "id": "LPC-B",
+      "name": "Headphone audio routing, DSP and pitch correction"
+    },
+    {
+      "id": "LPC-C",
+      "name": "Chrome MV3 selected-tab bridge and safe tab lifecycle"
+    },
+    {
+      "id": "LPC-D",
+      "name": "Telegram and ChatGPT export ingestion"
+    },
+    {
+      "id": "LPC-E",
+      "name": "Google Drive OAuth/API import adapter"
+    },
+    {
+      "id": "LPC-F",
+      "name": "Unified provenance-aware memory and Task DAG retrieval"
+    },
+    {
+      "id": "LPC-G",
+      "name": "Bounded multi-agent code/review/evaluator workflow"
+    },
+    {
+      "id": "LPC-H",
+      "name": "Water-filter evidence and product-data adapter"
+    }
+  ],
+  "invariants": {
+    "raw_originals_immutable": true,
+    "user_grant_required_for_capture": true,
+    "no_cookies_or_browser_profile_scraping": true,
+    "no_hidden_history_capture": true,
+    "protected_tabs_never_silently_closed": true,
+    "local_audio_callback_never_waits_for_llm": true,
+    "logical_tasks_separate_from_live_workers": true,
+    "independent_evaluator_required": true,
+    "exact_source_citations_required": true,
+    "unknown_product_claims_fail_closed": true,
+    "finance_and_publishing_require_separate_approval": true
+  }
+}

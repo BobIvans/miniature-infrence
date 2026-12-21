@@ -1,0 +1,118 @@
+{
+  "campaign_id": "KRYPTON-WAVE-009-BABY-CUTE-LIVE-CREATOR",
+  "date": "2026-12-21",
+  "status": "PARKED",
+  "mode": "DOCUMENTATION_ONLY",
+  "parent_pr": "BobIvans/miniature-infrence#143",
+  "integration_issue": "BobIvans/miniature-infrence#55",
+  "track": {
+    "title": "Пузырьки",
+    "international_working_title": "Bubble Lights",
+    "kind": "original_instrumental_demo",
+    "tempo_bpm": 112,
+    "key": "G major",
+    "chords": [
+      "G",
+      "D",
+      "Em",
+      "C"
+    ],
+    "assets": [
+      "baby_cute_instrumental_demo.wav",
+      "baby_cute_instrumental_demo.mp3",
+      "baby_cute_instrumental_demo.mid",
+      "baby_cute_song_lyrics_and_notes.md"
+    ],
+    "vocals_recorded": false,
+    "commercial_master": false
+  },
+  "execution": {
+    "dispatch_enabled": false,
+    "max_active_workers": 0,
+    "max_active_inference_requests": 0,
+    "max_gpu_jobs": 0,
+    "max_spend_usd": 0,
+    "recording_enabled": false,
+    "microphone_capture_enabled": false,
+    "browser_actions_enabled": false,
+    "auto_close_tabs_enabled": false,
+    "streaming_enabled": false,
+    "platform_upload_enabled": false,
+    "direct_publish_enabled": false,
+    "ad_spend_enabled": false,
+    "spotify_stream_ingest_enabled": false,
+    "youtube_offline_cache_enabled": false,
+    "tiktok_direct_post_enabled": false,
+    "flashloan_live_enabled": false,
+    "account_creation_enabled": false,
+    "signing_enabled": false,
+    "send_enabled": false,
+    "borrowing_enabled": false,
+    "funds_spend_enabled": false,
+    "execution_authority": "NONE"
+  },
+  "offline_library_sources": [
+    "original_generated_assets",
+    "user_owned_files",
+    "license_verified_downloads"
+  ],
+  "workstreams": [
+    {
+      "id": "W009-A",
+      "name": "Original single and private asset package",
+      "owner": "Miniature Creator integration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W009-B",
+      "name": "Realtime local vocal DSP and pitch correction",
+      "owner": "Local media runtime adapter",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W009-C",
+      "name": "Crash-safe capture, video and OBS workflow",
+      "owner": "Miniature media capability integration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W009-D",
+      "name": "Voice action broker, command allowlist and Chrome tab sessions",
+      "owner": "Miniature control plane / browser bridge",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W009-E",
+      "name": "Spotify distributor, YouTube upload and TikTok draft adapters",
+      "owner": "Platform connector adapters",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W009-F",
+      "name": "RepoIntel and three-repository swarm integration",
+      "owner": "Miniature control plane; Studious producer; SUPER inference",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W009-G",
+      "name": "AI flashloan research / exact simulation / paper-shadow",
+      "owner": "Studious Pancake existing owners",
+      "status": "PROPOSED"
+    }
+  ],
+  "acceptance": {
+    "test_mode": "OFFLINE_FIXTURES_ONLY",
+    "independent_evaluator_required": true,
+    "original_sources_immutable": true,
+    "unknown_rights_fail_closed": true,
+    "arbitrary_shell_denied": true,
+    "protected_browser_tabs_never_auto_closed": true,
+    "stream_publication_requires_user_approval": true,
+    "web3_live_authority_denied": true
+  },
+  "notes": [
+    "This manifest does not authorize implementation dispatch, cloud/GPU usage, API spend, capture, publication, browser actions or financial operations.",
+    "SUPER remains scoped to its own 4x MI300X DeepSeek-V4.1-Flash-1214 inference architecture.",
+    "Studious Pancake remains the canonical RepoIntel and sender-free flashloan research/simulation owner."
+  ]
+}
