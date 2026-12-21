@@ -141,3 +141,16 @@ GPU inference manifest требуется только тем задачам, к
 8. **P3 — Music Waves / independent streaming:** discovery feed, creator catalogue и licensing/royalty infrastructure.
 
 **Итог:** организационный запрет на product discovery снят и идеи объединены. Runtime остаётся закрытым до отдельных технических/ресурсных разрешений; безопасность, права, приватность и STOP остаются обязательными.
+
+
+## Стратегический архитектурный вывод
+
+Подробная схема объединения wallet, глобальных платежей, encrypted memory, inference/agent fabric, flashloan research и privacy-first creator ads добавлена в [KRYPTON_SECURE_AGENT_WALLET_MEMORY_WEB3_ARCHITECTURE_RU.md](../architecture/KRYPTON_SECURE_AGENT_WALLET_MEMORY_WEB3_ARCHITECTURE_RU.md).
+
+Ключевые решения:
+- сначала подключать существующий Phantom как non-custodial signer; не создавать новую custody wallet и не просить seed phrase;
+- сначала Solana USDC, затем точные поддерживаемые Circle CCTP routes;
+- большие данные — client-side encrypted off-chain; blockchain только для необязательных hash/Merkle receipts;
+- Miniature Inference — общий control/inference plane; Studious Pancake — отдельный Web3 research/evidence/paper-shadow owner;
+- flashloan не является потребительским кредитом и требует atomic repayment;
+- X Ads competition — позднее через privacy-first creator campaign/payout marketplace, не через scraping чужой аудитории.
