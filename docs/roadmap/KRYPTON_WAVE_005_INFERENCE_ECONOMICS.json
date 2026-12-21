@@ -36,7 +36,13 @@
     "estimated_gpu_equivalents_for_one_trillion_tokens_per_hour": 7854,
     "source": "https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-mi300x",
     "source_class": "unofficial benchmark mirror; reproduce before SLA",
-    "caveat": "benchmark total-token accounting must not be treated as output-only tokens without instrumented measurement"
+    "caveat": "benchmark total-token accounting must not be treated as output-only tokens without instrumented measurement",
+    "tp_size": 4,
+    "derived_tp4_total_tokens_per_second": 141476,
+    "derived_tp4_total_tokens_per_hour": 509313600,
+    "estimated_tp4_replicas_for_one_trillion_tokens_per_hour": 1964,
+    "tp4_throughput_status": "arithmetic scaling of per-GPU benchmark, not an independently published end-to-end TP4 measurement",
+    "token_scope": "combined input and output tokens; not output-only generation"
   },
   "credit_plan": {
     "amd_dev_cloud_usd": 100,
@@ -48,7 +54,12 @@
     "google_cloud_trial_usd": 300,
     "google_eligibility": "new eligible customers only",
     "credits_interchangeable": false,
-    "actual_provider_rate_must_be_confirmed": true
+    "actual_provider_rate_must_be_confirmed": true,
+    "illustrative_tp4_node_cost_usd_per_hour": 5.2,
+    "illustrative_tp4_wall_clock_hours_from_100_usd": 19.2308,
+    "illustrative_tp4_token_volume": 9794492308,
+    "gpu_hours_from_100_usd": 76.923,
+    "note": "Uses $1.30 per GPU-hour retail reference; confirm actual four-GPU provider rate before launch."
   },
   "workstreams": [
     {
