@@ -15,7 +15,7 @@
 1. Прочитать [краткий исполнительный бриф](docs/REPO_EXECUTION_BRIEF_RU.md).
 2. Прочитать [инструкцию агентам](AGENTS.md).
 3. Все 25 INF- и 15 MVP-пакетов находятся в parked. Из прежних 69 открытых PR 68 закрыты как FROZEN (ветки сохранены); открыт только PR очистки #126. Не диспетчеризировать старые ветки и backlog.
-4. Единственная допустимая операция до новой спецификации — аудит/очистка документов и подготовка manifest. Никаких GPU/cloud launches, model downloads, paid APIs или side-projects.
+4. Единое направление Krypton Personal Media & Intelligence OS разрешено к product discovery и документационному проектированию. Не создавать разрозненные side-projects: Media Studio, Memory Vault, Voice Studio, Security, Network Delivery и Web3 — модули одной программы. Реальные интеграции, agent dispatch, GPU/cloud launches, model downloads, paid APIs и публикации остаются gated отдельными scope/permission/budget approvals. См. [аудит блокировок](docs/reviews/UNIFIED_SIDE_PROJECT_BLOCKER_AUDIT_2026-12-21_RU.md).
 
 ## Источники управления
 
@@ -32,6 +32,6 @@
 - Не создавать PR на каждую мелочь; выпускать один сжатый PR на завершённый workstream.
 - 1000 логических задач не означают 1000 одновременных inference streams.
 - Любые действия с облаком, секретами, публичными endpoints и расходами требуют явного owner approval.
-- Никакой агент не может самостоятельно выбирать новые проекты или менять active scope.
+- Никакой агент не может самостоятельно расширять родительскую цель, включать новые модули в implementation scope или менять execution limits.
 
 Исторические ветки и Draft PR сохранены как архив идей, пока владелец не выберет и не утвердит новую ограниченную кампанию.
