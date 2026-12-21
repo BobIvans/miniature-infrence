@@ -340,6 +340,48 @@
         "read-only Web3 default",
         "no external action without approval"
       ]
+    },
+    {
+      "id": "W008-19",
+      "owner": "desktop-media-adapter",
+      "title": "Live Creator Control Room and OBS session orchestration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-20",
+      "owner": "miniature-infrence",
+      "title": "Live agent copilots for chat, markers, clipping, captions and reliability",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-21",
+      "owner": "desktop-audio-adapter",
+      "title": "Auto-Tune iteration engine with versioned profiles and local DSP A/B",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-22",
+      "owner": "creator-media-adapter",
+      "title": "Rights-aware song, album, music-video and film production pipeline",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-23",
+      "owner": "platform-adapters",
+      "title": "Cross-platform live and distribution capability registry",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-24",
+      "owner": "campaign-adapter",
+      "title": "Music, film, AI app advertisements and sponsorships hub",
+      "status": "PROPOSED_DRAFT_ONLY"
+    },
+    {
+      "id": "W008-25",
+      "owner": "web3-adapter",
+      "title": "Read-only creator rights, royalty proposals and inference usage receipts",
+      "status": "PROPOSED_READ_ONLY"
     }
   ],
   "acceptance": {
@@ -429,6 +471,243 @@
     "https://developers.tiktok.com/docs/en/content-posting-api-overview",
     "https://developers.tiktok.com/docs/en/content-posting-api-media-requirements",
     "https://help.antarestech.com/hc/en-us/articles/42858099043092-AutoTune-Best-Practices",
-    "https://www.reaper.fm/sdk/osc/osc.php"
+    "https://www.reaper.fm/sdk/osc/osc.php",
+    "https://dev.twitch.tv/docs/eventsub/",
+    "https://dev.twitch.tv/docs/chat",
+    "https://developers.google.com/youtube/data/live/guides/implementation/broadcasts-and-streams",
+    "https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram/",
+    "https://developers.tiktok.com/docs/en/content-posting-api-overview",
+    "https://developers.tiktok.com/docs/en/content-sharing-guidelines",
+    "https://developer.spotify.com/policy",
+    "https://developer.spotify.com/documentation/web-api",
+    "https://help.antarestech.com/hc/en-us/articles/42858099043092-AutoTune-Best-Practices"
+  ],
+  "creator_super_app": {
+    "status": "PROPOSED",
+    "screens": [
+      "Studio Home",
+      "Live Control Room",
+      "Vocal & Music Studio",
+      "Video & Film Studio",
+      "Distribution Hub",
+      "Ads & Sponsorships",
+      "AI / Inference",
+      "Web3 & Rights",
+      "Privacy & Vault",
+      "Control & Approvals"
+    ],
+    "canonical_objects": [
+      "CreatorProject",
+      "Session",
+      "MediaAsset",
+      "RightsRecord",
+      "Task",
+      "Event",
+      "RenderJob",
+      "DistributionPackage",
+      "Campaign",
+      "AnalyticsSnapshot",
+      "RevenueReceipt"
+    ],
+    "live_pipeline": [
+      "local_DAW_DSP_monitoring",
+      "OBS_encoder",
+      "platform_connectors",
+      "authorized_chat_events",
+      "event_bus",
+      "agent_copilots"
+    ],
+    "agent_roles": [
+      "Executive Producer",
+      "Recording Engineer",
+      "Live Director",
+      "Chat Moderator",
+      "Clip/Localization Editor",
+      "Film Editor",
+      "Music Release Manager",
+      "Ads Strategist",
+      "Ads Operator",
+      "Rights & Compliance Reviewer",
+      "Web3 Observer",
+      "Inference Governor"
+    ],
+    "default_policy": "draft_and_suggestion_first",
+    "one_control_plane": "Miniature Inference"
+  },
+  "audio": {
+    "live_vocal_chain": {
+      "path": [
+        "MIC",
+        "INPUT_GAIN",
+        "LIGHT_NOISE_CONTROL_DEESS",
+        "AUTOTUNE",
+        "COMPRESSOR",
+        "EQ",
+        "FX",
+        "STREAM_BUS",
+        "RECORD_BUS"
+      ],
+      "local_dsp_only": true,
+      "cloud_llm_in_monitoring_path": false,
+      "record_dry_and_processed_separately": true,
+      "profiles": [
+        "vocal_range",
+        "key_scale",
+        "retune_speed",
+        "humanize",
+        "flex_tune",
+        "mode",
+        "formant_vibrato_if_supported",
+        "buffer_size",
+        "sample_rate",
+        "audio_interface",
+        "round_trip_latency",
+        "bypass_map"
+      ],
+      "iteration": [
+        "dry_reference_take",
+        "suggest_key_scale",
+        "generate_2_or_3_presets",
+        "local_A_B_listen",
+        "measure_round_trip_cpu_underruns_artifacts",
+        "save_versioned_preset",
+        "human_confirm_live_changes",
+        "HQ_mix_pass"
+      ],
+      "safe_failure": "restore_last_known_good_or_dry_bypass",
+      "plugin_latency_note": "Antares figures are plugin latency only; measure full mic-to-headphones round trip on the actual device"
+    }
+  },
+  "live_streaming": {
+    "studio_encoder": "OBS Studio or equivalent local encoder",
+    "stream_key_storage": "OS secret store or private Vault; never expose to agents",
+    "user_controls": [
+      "explicit_start_recording",
+      "explicit_start_broadcast",
+      "explicit_stop",
+      "visible_capture_indicator",
+      "global_STOP"
+    ],
+    "live_recording": [
+      "local_master",
+      "stream_mix",
+      "dry_vocal",
+      "processed_vocal",
+      "instrumental",
+      "camera",
+      "timestamps",
+      "scene_markers",
+      "project_manifest"
+    ],
+    "ai_agents_do_not_execute_arbitrary_chat_commands": true,
+    "platforms": {
+      "twitch": {
+        "events": "EventSub via WebSocket/Webhook/Conduits",
+        "chat": "EventSub and Twitch API",
+        "stream_encoder": "OBS/external encoder",
+        "moderation": "minimum OAuth scopes; suggestions first; actions constrained and logged",
+        "status": "SUPPORTED_WITH_USER_AUTH"
+      },
+      "youtube": {
+        "live_api": "Create/manage broadcasts and stream resources; encoder sends stream via ingest such as RTMP",
+        "status": "SUPPORTED_WITH_OAUTH_AND_CHANNEL_PERMISSIONS",
+        "first_test": "private_or_unlisted"
+      },
+      "instagram": {
+        "live_comments": "Webhook on owned live media after permissions, App Review and Advanced Access",
+        "start_broadcast": "not_assumed_from_webhook",
+        "reels_publishing": "separate official capability and eligibility review",
+        "status": "SUPPORTED_WITH_REVIEW_OR_MANUAL_FALLBACK"
+      },
+      "tiktok": {
+        "content_posting": "Direct Post or Upload Draft through authorized Content Posting API",
+        "live_control": "no generic public LIVE control capability assumed; verify separately",
+        "unaudited_direct_post": "private viewing restriction and user caps apply",
+        "status": "DRAFT_OR_MANUAL_UNTIL_AUDIT_AND_ELIGIBILITY"
+      },
+      "spotify": {
+        "role": "permitted link-outs and limited attributed metadata where policy allows",
+        "audio_source_for_live_video_ads_or_film": false,
+        "agent_voice_playback_control": false,
+        "sync_sound_recordings_to_visual_media": false,
+        "non_interactive_webcasting": false,
+        "scrape_or_ai_train_or_ad_profile": false,
+        "distribution": "use an independent music distributor/label delivery workflow; not Spotify playback API",
+        "status": "RESTRICTED_LINKOUT_ONLY"
+      }
+    },
+    "ads": {
+      "supported_platform_adapter_candidates": [
+        "TikTok Ads",
+        "X Ads",
+        "Meta Ads",
+        "Google Ads"
+      ],
+      "campaign_types": [
+        "music releases",
+        "albums",
+        "music videos",
+        "live events",
+        "films",
+        "creator clips",
+        "AI inference product demos",
+        "ordinary product campaigns"
+      ],
+      "default_state": "DRAFT",
+      "spend_usd": 0,
+      "sensitive_targeting": false,
+      "fake_engagement": false,
+      "owner_approval_required": true
+    }
+  },
+  "music_release_pipeline": [
+    "idea",
+    "demo",
+    "song_project",
+    "vocal_recording",
+    "edit",
+    "mix",
+    "master",
+    "rights_clearance",
+    "release_package",
+    "distributor_delivery",
+    "DSP_stores",
+    "promotion",
+    "analytics"
+  ],
+  "film_pipeline": [
+    "development",
+    "preproduction",
+    "production",
+    "postproduction",
+    "rights_release",
+    "delivery"
+  ],
+  "web3_creator_rights": {
+    "status": "RESEARCH_AND_READ_ONLY",
+    "allowed": [
+      "read_only_chain_indexing",
+      "content_hash_and_timestamp_receipts",
+      "royalty_split_proposals",
+      "payment_receipts",
+      "inference_usage_receipts"
+    ],
+    "disabled": [
+      "private_key_storage",
+      "agent_wallet_signing",
+      "token_launch",
+      "DEX_orders",
+      "lending",
+      "collateral_transfer",
+      "unreviewed_royalty_payouts"
+    ],
+    "mainnet_contract_actions": "disabled_until_independent_audit_and_owner_approval"
+  },
+  "platform_capability_values": [
+    "SUPPORTED",
+    "SUPPORTED_WITH_REVIEW",
+    "MANUAL_ONLY",
+    "NOT_SUPPORTED",
+    "UNKNOWN"
   ]
 }
