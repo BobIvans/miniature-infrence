@@ -196,6 +196,31 @@
       ],
       "deliverable": "Supplier and product identity evidence, water filter/cartridge validation, ordinary goods catalog",
       "budget_usd": 0
+    },
+    {
+      "id": "P9_LOCAL_GOOGLE_GRAPH_AND_CHROME_CAPTURE",
+      "priority": "P0",
+      "status": "proposed_local_only",
+      "owners": [
+        "Miniature #25",
+        "#46",
+        "#55"
+      ],
+      "deliverable": "Selected Google Drive exports, local SQLite FTS5 graph, current conversation/page save and revocable per-tab autosave",
+      "budget_usd": 0,
+      "network_required": false
+    },
+    {
+      "id": "P10_AMD_CLOUDFLARE_RESOURCE_EXPERIMENTS",
+      "priority": "P1",
+      "status": "blocked_pending_eligibility_and_approval",
+      "owners": [
+        "Miniature #29",
+        "#79",
+        "#145"
+      ],
+      "deliverable": "Qualify Cloudflare Free quotas and AMD $100 MI300X internal developer experiment; no customer inference",
+      "budget_usd": 0
     }
   ],
   "policy": {
@@ -370,6 +395,50 @@
         147
       ],
       "summary": "Inference/market due diligence and ordinary-goods commerce evidence"
+    },
+    {
+      "id": "KLY-P0-04",
+      "owner": "Miniature",
+      "issues": [
+        25,
+        55
+      ],
+      "summary": "Local Google/ChatGPT/Telegram source graph and selected conversation/page save"
+    },
+    {
+      "id": "KLY-P0-05",
+      "owner": "Miniature",
+      "issues": [
+        46,
+        55
+      ],
+      "summary": "Chrome MV3 Save to Laya extension with selected-page capture, current conversation save and optional per-tab autosave"
+    },
+    {
+      "id": "KLY-P1-04",
+      "owner": "Miniature",
+      "issues": [
+        23,
+        35,
+        78,
+        84
+      ],
+      "summary": "User-invoked selected-tab media capture, local real-time transcript, action timeline and future music clip markers"
+    },
+    {
+      "id": "KLY-P4-04",
+      "owner": "Miniature",
+      "issues": [
+        29,
+        79,
+        145
+      ],
+      "summary": "AMD credit eligibility and $100 MI300X internal-only experiment with hard spend stop"
+    },
+    {
+      "id": "KLY-P4-05",
+      "owner": "Miniature",
+      "summary": "Cloudflare Workers/D1/R2/Workers AI Free quota qualification using synthetic data only"
     }
   ],
   "acceptance": [
@@ -384,5 +453,7 @@
     "One canonical Task DAG/EventStore/Memory/cost ledger/RepoIntel ownership remains intact",
     "No GPU, cloud paid API, Ads spend, external post, customer billing, wallet/sign/send/borrow/trade/deployment/merge",
     "No marketing claim exceeds measured model, workload, meter, price and capacity evidence"
-  ]
+  ],
+  "resource_experiment_manifest": "docs/roadmap/KRYPTON_WAVE_011_RESOURCE_AND_LAYA_CAPTURE_EXPERIMENTS.json",
+  "updated_at": "2026-12-21"
 }
