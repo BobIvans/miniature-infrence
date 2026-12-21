@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-INFERENCE-COMMERCIALIZATION-VALIDATION-WAVE-005",
+  "parent_prs": [
+    127,
+    143,
+    144
+  ],
+  "lifecycle": "PROPOSED",
+  "execution_status": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "constraints": {
+    "repository_state": "FROZEN",
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_spend_usd": 0,
+    "paid_apis_enabled": false,
+    "gpu_launch_enabled": false,
+    "public_api_enabled": false,
+    "customer_billing_enabled": false,
+    "stablecoin_payments_enabled": false,
+    "wallet_signing_enabled": false,
+    "asset_transfer_enabled": false,
+    "auto_merge_enabled": false
+  },
+  "benchmark_reference": {
+    "model": "DeepSeek V4.1 Flash",
+    "gpu": "AMD Instinct MI300X",
+    "engine": "vLLM",
+    "precision": "FP4",
+    "workload": "AgentX agentic coding workload",
+    "operating_point_user_tokens_per_second": 50,
+    "aggregate_tokens_per_second_per_gpu": 35369,
+    "derived_tokens_per_hour_per_gpu": 127328400,
+    "estimated_gpu_equivalents_for_one_trillion_tokens_per_hour": 7854,
+    "source": "https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-mi300x",
+    "source_class": "unofficial benchmark mirror; reproduce before SLA",
+    "caveat": "benchmark total-token accounting must not be treated as output-only tokens without instrumented measurement",
+    "tp_size": 4,
+    "derived_tp4_total_tokens_per_second": 141476,
+    "derived_tp4_total_tokens_per_hour": 509313600,
+    "estimated_tp4_replicas_for_one_trillion_tokens_per_hour": 1964,
+    "tp4_throughput_status": "arithmetic scaling of per-GPU benchmark, not an independently published end-to-end TP4 measurement",
+    "token_scope": "combined input and output tokens; not output-only generation"
+  },
+  "credit_plan": {
+    "amd_dev_cloud_usd": 100,
+    "amd_credit_validity_days": 30,
+    "amd_eligible_gpu": "MI300X",
+    "illustrative_gpu_cost_usd_per_hour": 1.3,
+    "illustrative_gpu_hours": 76.923,
+    "illustrative_token_volume": 9794492308,
+    "google_cloud_trial_usd": 300,
+    "google_eligibility": "new eligible customers only",
+    "credits_interchangeable": false,
+    "actual_provider_rate_must_be_confirmed": true,
+    "illustrative_tp4_node_cost_usd_per_hour": 5.2,
+    "illustrative_tp4_wall_clock_hours_from_100_usd": 19.2308,
+    "illustrative_tp4_token_volume": 9794492308,
+    "gpu_hours_from_100_usd": 76.923,
+    "note": "Uses $1.30 per GPU-hour retail reference; confirm actual four-GPU provider rate before launch."
+  },
+  "workstreams": [
+    {
+      "id": "W5-A",
+      "name": "DeepSeek V4.1 Flash MI300X reproduction and correctness",
+      "status": "parked"
+    },
+    {
+      "id": "W5-B",
+      "name": "Throughput, latency, context and concurrency frontier",
+      "status": "parked"
+    },
+    {
+      "id": "W5-C",
+      "name": "Token metering: input, cache hit/miss, output, accepted output",
+      "status": "parked"
+    },
+    {
+      "id": "W5-D",
+      "name": "24/7 serving, queueing, restart, failover and abuse controls",
+      "status": "parked"
+    },
+    {
+      "id": "W5-E",
+      "name": "Private Inference API commercial prototype",
+      "status": "parked"
+    },
+    {
+      "id": "W5-F",
+      "name": "Private Code Agent and TaskReceipt billing",
+      "status": "parked"
+    },
+    {
+      "id": "W5-G",
+      "name": "Read-only Smart Contract Security Review service",
+      "status": "research_only"
+    },
+    {
+      "id": "W5-H",
+      "name": "Stablecoin invoice settlement via authorized provider",
+      "status": "research_only"
+    },
+    {
+      "id": "W5-I",
+      "name": "Customer isolation, privacy, retention and security review",
+      "status": "parked"
+    },
+    {
+      "id": "W5-J",
+      "name": "Unit economics and accepted-task pricing experiments",
+      "status": "parked"
+    }
+  ],
+  "release_gates": [
+    "owner_approved_versioned_goal_contract",
+    "repo_unfrozen_by_explicit_owner_approval",
+    "AMD_credit_approved_and_actual_provider_rate_confirmed",
+    "Google_credit_eligibility_checked_separately",
+    "exact_model_checkpoint_runtime_and_quantization_pinned",
+    "benchmark_reproduced_with_separate_input_output_and_accepted_token_metrics",
+    "customer_tenant_isolation_and_abuse_controls",
+    "model_and_component_licenses_verified",
+    "service_costs_and_unit_economics_reconciled",
+    "MiCA_CASP_payment_flow_classification_completed",
+    "human_approval_before_customer_billing_or_public_API"
+  ],
+  "commercial_exclusions": [
+    "no_claim_of_one_trillion_tokens_per_hour_from_one_GPU",
+    "no_claim_that_tokens_equal_accepted_code",
+    "no_unlimited_or_guaranteed_inference",
+    "no_customer_asset_custody_or_stablecoin_issuance_in_MVP",
+    "no_customer_billing_or_public_API_until_review"
+  ]
+}
