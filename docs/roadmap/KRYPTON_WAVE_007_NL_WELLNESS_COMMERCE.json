@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-NETHERLANDS-WELLNESS-COMMERCE-COMPLIANCE-WAVE-007",
+  "parent_prs": [
+    127,
+    143,
+    144,
+    145,
+    146
+  ],
+  "lifecycle": "PROPOSED",
+  "execution_status": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "constraints": {
+    "repository_state": "FROZEN",
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_spend_usd": 0,
+    "paid_apis_enabled": false,
+    "gpu_launch_enabled": false,
+    "checkout_enabled": false,
+    "drug_catalog_enabled": false,
+    "controlled_substance_ordering_enabled": false,
+    "controlled_substance_delivery_enabled": false,
+    "drug_advertising_enabled": false,
+    "customer_asset_custody_enabled": false,
+    "auto_merge_enabled": false
+  },
+  "product_categories": [
+    {
+      "category": "water_filters_and_cartridges",
+      "status": "candidate",
+      "gates": [
+        "supplier_evidence",
+        "performance_test_data",
+        "consumer_label_review"
+      ]
+    },
+    {
+      "category": "coffee_machines_and_accessories",
+      "status": "candidate",
+      "gates": [
+        "supplier_warranty",
+        "product_information",
+        "returns_compliance"
+      ]
+    },
+    {
+      "category": "ordinary_food",
+      "status": "conditional",
+      "gates": [
+        "food_safety",
+        "traceability",
+        "labelling"
+      ]
+    },
+    {
+      "category": "food_supplements",
+      "status": "conditional",
+      "gates": [
+        "approved_ingredients",
+        "Dutch_labelling",
+        "allowed_claims",
+        "supplier_safety"
+      ]
+    },
+    {
+      "category": "oxygenated_water",
+      "status": "research_only",
+      "gates": [
+        "food_classification",
+        "health_claim_review"
+      ]
+    },
+    {
+      "category": "vaporizer_hardware",
+      "status": "research_only",
+      "gates": [
+        "Dutch_product_law_review",
+        "materials_and_migration_tests"
+      ]
+    },
+    {
+      "category": "prescription_or_fasting_drugs",
+      "status": "blocked"
+    },
+    {
+      "category": "cannabis_and_controlled_psychoactive_substances",
+      "status": "blocked"
+    },
+    {
+      "category": "psilocybin_mushrooms_and_psychoactive_smartshop_products",
+      "status": "blocked_for_commerce_automation"
+    },
+    {
+      "category": "research_chemicals_and_unknown_blends",
+      "status": "blocked"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "W7-A",
+      "name": "SKU classification and controlled-substance fail-closed filter",
+      "status": "parked"
+    },
+    {
+      "id": "W7-B",
+      "name": "Dutch/EU supplements, ingredients, labels and claims compliance",
+      "status": "research_only"
+    },
+    {
+      "id": "W7-C",
+      "name": "Water filter supplier QA, certification and cartridge lifecycle",
+      "status": "parked"
+    },
+    {
+      "id": "W7-D",
+      "name": "Coffee machine catalogue, servicing and content",
+      "status": "parked"
+    },
+    {
+      "id": "W7-E",
+      "name": "Oxygen-water product claims and food compliance assessment",
+      "status": "research_only"
+    },
+    {
+      "id": "W7-F",
+      "name": "Vaporizer material safety and Netherlands product-law research",
+      "status": "research_only"
+    },
+    {
+      "id": "W7-G",
+      "name": "Legal ordinary-goods dropshipping workflow",
+      "status": "parked"
+    },
+    {
+      "id": "W7-H",
+      "name": "Netherlands vlog and localized creator pipeline",
+      "status": "parked"
+    },
+    {
+      "id": "W7-I",
+      "name": "Tax/VAT/consumer rights/returns and licensed PSP classification",
+      "status": "research_only"
+    },
+    {
+      "id": "W7-J",
+      "name": "Wellness safety policy and health-claim moderation",
+      "status": "parked"
+    }
+  ],
+  "gates": [
+    "owner_approved_versioned_goal_contract",
+    "repo_unfrozen_by_explicit_owner_approval",
+    "SKU_level_jurisdiction_and_ingredient_classification",
+    "Dutch_legal_review_for_nonstandard_products",
+    "NVWA_food_safety_labelling_and_claims_checks",
+    "supplier_quality_and_traceability",
+    "tax_VAT_customs_and_consumer_rights_review",
+    "payment_provider_and_MiCA_CASP_classification",
+    "controlled_substance_commerce_automation_remains_disabled",
+    "human_approval_before_listing_advertising_or_external_action"
+  ]
+}
