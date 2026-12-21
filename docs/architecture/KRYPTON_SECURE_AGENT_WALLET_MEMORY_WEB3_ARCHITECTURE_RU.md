@@ -275,3 +275,11 @@ See [Wealth Custody, Tax Residency & Creator Economy](../finance/WEALTH_CUSTODY_
 ## 12. Reusable X and memory prompts
 
 See [Krypton — X Growth & Universal Memory Prompt Pack](../prompts/X_AND_MEMORY_PROMPTS_RU.md) for source-grounded memory ingestion, architecture reconciliation, X growth and creator campaign prompts.
+
+
+## 13. Voice-first accessibility, Smart Pillow and Pure Steel Water/Coffee
+
+Three connected product specifications have been added:
+- [Voice-First Accessibility & Inclusive Advertisement](../accessibility/VOICE_FIRST_ACCESSIBILITY_ADS_WORKFLOW_RU.md) — voice-to-intent, safe desktop automation, recording controls and consent-based ad production.
+- [Smart Pillow & Sleep / Oral Microbiome Research](../health/SMART_PILLOW_SLEEP_ORAL_MICROBIOME_RND_RU.md) — separate sleep sensing, hygiene proxies and saliva sampling/assay.
+- [Pure Steel Water & Coffee Station](../products/PURE_STEEL_WATER_COFFEE_STATION_RU.md) — modular filtration/coffee circuit, full wetted BOM and material/particle testing.
