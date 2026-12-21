@@ -25,7 +25,8 @@
     83,
     84,
     122,
-    123
+    123,
+    151
   ],
   "resources": {
     "amd_developer_cloud": {
@@ -179,7 +180,8 @@
         46,
         55
       ],
-      "summary": "Chrome MV3 Save to Laya extension with selected-page capture, current conversation save and optional per-tab autosave"
+      "summary": "Chrome MV3 Save to Laya extension with selected-page capture, current conversation save and optional per-tab autosave",
+      "issue": 151
     },
     {
       "id": "KLY-P1-04",
