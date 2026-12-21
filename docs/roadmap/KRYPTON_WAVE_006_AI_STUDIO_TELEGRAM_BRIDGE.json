@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-LOCALIZATION-AI-STUDIO-TELEGRAM-BRIDGE-WAVE-006",
+  "parent_prs": [
+    127,
+    143,
+    144,
+    145
+  ],
+  "lifecycle": "PROPOSED",
+  "execution_status": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "constraints": {
+    "repository_state": "FROZEN",
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_spend_usd": 0,
+    "paid_apis_enabled": false,
+    "gpu_launch_enabled": false,
+    "external_account_automation_enabled": false,
+    "consumer_chatgpt_ui_automation_enabled": false,
+    "telegram_send_enabled": false,
+    "browser_cookie_access_enabled": false,
+    "auto_execute_generated_code": false,
+    "auto_merge_enabled": false
+  },
+  "providers": {
+    "google_ai_studio": "official Gemini API / Interactions API adapter; no browser session scraping",
+    "openai": "official API adapter only; separate from consumer ChatGPT account/subscription",
+    "telegram": "official Bot API only; user-initiated bot linking and explicit destination consent",
+    "localization": "provider-neutral; 'Laya' API/provider not verified; adapter remains optional"
+  },
+  "workstreams": [
+    {
+      "id": "W6-A",
+      "name": "RU/EN localization adapter + glossary + preserved code identifiers",
+      "status": "parked"
+    },
+    {
+      "id": "W6-B",
+      "name": "Gemini Interactions API adapter and output receipts",
+      "status": "parked"
+    },
+    {
+      "id": "W6-C",
+      "name": "OpenAI API adapter with separate API billing boundary",
+      "status": "parked"
+    },
+    {
+      "id": "W6-D",
+      "name": "Safe artifact relay: original output, diff, sandbox and evaluator",
+      "status": "parked"
+    },
+    {
+      "id": "W6-E",
+      "name": "Telegram Bot API private status and command relay",
+      "status": "parked"
+    },
+    {
+      "id": "W6-F",
+      "name": "Provider-neutral model router and per-task budgets",
+      "status": "parked"
+    },
+    {
+      "id": "W6-G",
+      "name": "Creator, music and SaaS workflow templates",
+      "status": "research_only"
+    },
+    {
+      "id": "W6-H",
+      "name": "Data classification, redaction and secret scanning",
+      "status": "parked"
+    },
+    {
+      "id": "W6-I",
+      "name": "Export bundle for manual hand-off to consumer ChatGPT threads",
+      "status": "parked"
+    },
+    {
+      "id": "W6-J",
+      "name": "End-to-end offline tests, approval and revoke controls",
+      "status": "parked"
+    }
+  ],
+  "gates": [
+    "owner_approved_versioned_goal_contract",
+    "repo_unfrozen_by_explicit_owner_approval",
+    "provider_terms_model_licenses_and_pricing_verified",
+    "official_api_credentials_in_secret_store",
+    "consumer_chatgpt_sessions_and_browser_cookies_excluded",
+    "telegram_recipient_opt_in_and_bot_privacy_review",
+    "sandbox_network_and_secret_scanning",
+    "data_classification_redaction_and_retention_review",
+    "independent_evaluator",
+    "human_approval_before_merge_send_publish_or_external_action"
+  ]
+}
