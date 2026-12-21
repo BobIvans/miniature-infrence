@@ -673,3 +673,18 @@ It does not activate workers, GPU jobs, media-provider calls, recording, browser
 The Wave 008 specification now includes two original Russian-rap vertical-video treatments (“Флирт / ночной город” and “Неон / pop-rap energy”), with generation prompts, character continuity, licensed-audio gates and draft-first distribution.
 
 It also adds a replaceable service registry for Solana read-only observations, encrypted private storage and secret handling, vLLM/ROCm inference, Runway/Wan media jobs, local REAPER/Auto-Tune DSP, TikTok/X official APIs and ordinary-commerce adapters. See the dedicated Wave 008 specification and JSON manifest for ownership, limits, acceptance tests and disabled defaults.
+
+
+### Wave 008 extension — Creator Super App, live streaming and Auto-Tune
+
+The same Wave 008 spec and machine-readable manifest now define the Creator Super App layer:
+- OBS-centered Live Control Room with online recording, scenes, markers, stream reliability and separate platform connectors.
+- AI live copilots for production, audio telemetry, chat moderation suggestions, clipping, subtitles, translation, rights and campaign analytics.
+- Iterative local Auto-Tune workflow with per-song profiles, A/B presets, dry/wet recording, latency measurement and safe bypass.
+- Song/album release workflow and rights-aware film/music-video production.
+- Twitch EventSub/chat, YouTube Live API, Instagram live_comments webhook and TikTok Content Posting capability contracts, with manual fallbacks where APIs do not expose LIVE controls.
+- Spotify policy boundary: use permitted attributed links/metadata only; do not use Spotify playback/content as the Creator OS broadcast, mixing, remix, video, advertising, or AI-training source.
+- Multi-platform ads/sponsorship hub for music, films, live events, creator clips, AI/inference products and permitted commerce; campaigns remain drafts with $0 spend until separately approved.
+- Read-only Web3 provenance, rights receipts and inference-usage accounting; no autonomous signing or funds movement.
+
+The machine-readable capability states distinguish SUPPORTED, SUPPORTED_WITH_REVIEW, MANUAL_ONLY, NOT_SUPPORTED and UNKNOWN. Do not infer platform capabilities from another platform's API.
