@@ -441,3 +441,100 @@ The desired end state is:
 **one control plane + one source-linked memory system + one event fabric + bounded agent workers + separately admitted inference/media/audio/commerce resources + independent evaluation + one aggregate PR + human approval.**
 
 Maximize verified outcomes and useful throughput, not simultaneous activity for its own sake.
+
+
+## 18. First two Russian-rap vertical music-video productions
+
+These are two original visual treatments for vertical short-form videos. The artist references are used only to communicate broad audience/genre direction (dark contemporary rap, melodic pop-rap, playful hyperpop and glossy nightlife). Do not reproduce an artist's face, voice, signature costume, exact choreography, logo or distinctive music-video scenes. Use original fictional performers and an independently created visual identity.
+
+### Video A — “Флирт / ночной город”
+
+- Format: 9:16 vertical, target 20–25 seconds, cut into 5–7 independently renderable shots.
+- Visual direction: nocturnal city, wet pavement, restrained black/chrome styling, warm car headlights, club reflections, close-up glances, playful romantic tension, controlled camera push-ins and beat-synced cuts.
+- Emotional direction: confident, flirtatious, cinematic, slightly mysterious; avoid violence, weapons, dangerous driving or glamorized illegal behavior.
+- Character direction: two fictional adult characters; no realistic likeness to ICEGERGERT, Egor Kreed, Dora or another real performer.
+- Edit: fast opening hook, 2–3 short performance/scene cuts, visual motif repeated at the transition, short end card.
+- Sound: use “ICEGERGERT — Флирт” only when the exact recording is licensed for the intended post/territory or is selected through the platform's authorized music library. Otherwise generate the video without that recording and attach an independently licensed/original track in the platform editor.
+
+**Video-generation prompt (original visuals):**
+
+> Original 9:16 cinematic Russian urban-rap music-video visual, 22 seconds, nocturnal European city after rain, reflective asphalt, black and silver palette with amber headlights and subtle red neon, two stylish fictional adult characters exchanging a playful glance outside a modern unbranded coupe, editorial streetwear, luxury-nightlife atmosphere, expressive close-up shots, smooth gimbal push-in, controlled handheld performance shots, fast rhythmic match cuts, tasteful film grain, realistic skin, premium music-video cinematography. Keep the same two original characters and wardrobe consistent across shots. No real celebrities, no lookalikes, no logos, no copied choreography, no visible brand marks, no weapons, no dangerous driving, no text artifacts, no generated lyrics.
+
+### Video B — “Неон / pop-rap energy”
+
+- Format: 9:16 vertical, target 18–22 seconds, 6–8 short shots.
+- Visual direction: vibrant Y2K-inspired pop-rap, pink/cyan/lilac neon, glossy arcade and backstage environments, playful graphic overlays, quick fashion transitions, mirrored compositions and animated light trails.
+- Emotional direction: cheeky, romantic, energetic and self-aware; the visual treatment can contrast with Video A while retaining the same content brand.
+- Character direction: fictional adult solo performer or duo; no imitation of a named singer's face or voice.
+- Edit: visual hook in first second, two memorable outfit/location transitions, chorus-like visual peak without quoting lyrics, clean loop ending.
+- Sound: use only an original/licensed track or the platform's authorized music catalogue for the target account and market.
+
+**Video-generation prompt (original visuals):**
+
+> Original 9:16 high-energy melodic pop-rap visual, 20 seconds, fictional adult performer in a futuristic Y2K city arcade and glossy backstage corridor, pink, electric blue and lavender lights, playful romantic confidence, fashion-editorial styling, mirror reflections, animated light trails and floating abstract shapes, rhythmic jump cuts, whip-pan transitions, precise beat-synced edits, clean close-ups and wide dance-floor shots, bright polished music-video finish. Preserve character identity and outfit continuity across shots. No real artist likeness, no celebrity face, no cloned voice, no copied choreography, no copyrighted logos, no lyrics or illegible text.
+
+### Shared production pipeline
+
+1. Create a shot list and a continuity sheet for fictional characters, outfits, lighting and locations.
+2. Generate each shot as a separate media job; keep the prompt, model/version, seed and output hash.
+3. Assemble the strongest shots in a local editor/DAW timeline; cut to the licensed beat after the rights check.
+4. Add subtitles only for user-authored or licensed words. Do not fetch or reproduce full copyrighted lyrics.
+5. Export platform-specific master plus a clean no-music master; check framing, audio clipping, flash/flicker, visual artifacts, rights and disclosure.
+6. Create a TikTok upload draft first. Public posting and any paid promotion still require human approval.
+7. Save both finished videos, shot manifests, audio-license evidence, captions, thumbnail and performance metrics as linked Vault artifacts.
+
+The Runway app is the proposed video-generation interface for these two first clips; it must be connected by the user before it can be used in this chat. The Runway adapter is a provider interface, not a required permanent dependency; keep a replaceable fal/Wan-compatible media adapter behind the same MediaJob contract.
+
+## 19. Service and integration registry
+
+Do not add one vendor for every function. Use a small number of replaceable adapters and retain one authority for scheduling, permissions, memory and budgets.
+
+| Domain | Proposed service / component | Role | Status and boundary |
+|---|---|---|---|
+| Agent orchestration | Miniature Inference | Goal DAG, event/task ledger, leases, budgets, policy, model routing, evaluator and STOP | Canonical; no second scheduler |
+| Code workers | Codex CLI / approved provider adapters | Read/modify/test in isolated worktrees | Capability-scoped workers, not control authority |
+| Private data and project metadata | Existing Supabase Postgres | Metadata, Auth/RLS, task projections and indexes | Existing connection; do not assume project schema is already deployed |
+| Secrets | Supabase Vault or external KMS | Encrypted service credentials and rotation | Use only as secret store; never put secrets in prompts or Git |
+| Private media/object store | Private S3-compatible object storage with envelope/client-side encryption | Original audio/video, exports, source files and immutable artifacts | Candidate; test key management, backup, deletion and regional residency |
+| Memory retrieval | PostgreSQL/pgvector + lexical index + content-addressed object store | Source-linked search and context compiler | Reuse existing RepoIntel for code; no competing graph |
+| Solana/Web3 data | Solana RPC/WebSocket or Yellowstone gRPC through a provider such as Helius, Triton or QuickNode | Read-only account/transaction events and market observations | Candidate adapters; provider quotas, chain/finality and parsed-data provenance required |
+| DEX market context | Jupiter quote/route endpoints plus source-specific pool/indexer feeds | Quotes, route comparison, pool/market metadata | Read-only research first; no signing, transaction submission or live execution |
+| Local AMD inference | vLLM + ROCm + AITER on the approved MI300X lane | Local OpenAI-compatible inference endpoint | One-card Miniature and four-card SUPER remain separate hardware budgets |
+| External inference | Official OpenAI and Gemini APIs through provider-neutral adapters | Fallback/quality comparison for eligible data classes | Per-provider consent, budget, regional and retention policy; no scraping consumer UI |
+| Video generation | Runway app; compatible Wan/fal adapter | Async shot generation and editing | Runway connection required; per-job cost preview and output rights checks |
+| Music generation | Suno or another licensed/original-music provider | Original instrumentals/song drafts | Optional; do not use to clone named artists or reproduce protected recordings |
+| DAW automation | REAPER OSC or documented DAW control interface | Timeline, transport, markers, track and FX parameters | Local authenticated network only; never expose an unauthenticated OSC port publicly |
+| Vocal processing | Antares Auto-Tune low-latency/live mode or compatible local plugin | Real-time pitch correction in headphone monitoring | Local DSP; measure complete interface round-trip latency, not plugin delay alone |
+| Audio analysis | Local ASR/transcription and stem-separation workers | Captions, timestamps, rough mix analysis, authorized stem workflows | Process only user-owned/licensed media |
+| TikTok distribution | Official Content Posting API | Authorized upload drafts and, after audit/approval, Direct Post | Scope/account authorization and API audit required; draft-first |
+| X distribution/ads | Official X API and X Ads API | Posts, campaign drafts, analytics and approved ad operations | Separate paid API/account permissions and explicit spend approval |
+| Commerce | Shopify or a replaceable catalog/checkout adapter for ordinary products | Air-filter catalog, product pages, customer service | Luxury cars are verified dealer leads, not parcel dropshipping |
+| Product analytics | Existing event ledger first; PostHog as optional product analytics adapter | Funnel, job, retention and campaign outcomes | No private-media contents or secrets in analytics |
+
+### Service contracts
+
+All adapters implement a common envelope:
+- capability and provider identity;
+- request schema and idempotency key;
+- data classification and consent reference;
+- budget ceiling and estimated cost before execution;
+- request/response artifact hashes;
+- provider job ID and normalized state;
+- actual usage/cost and timing receipt;
+- retryability, rate-limit and cancellation semantics;
+- rights/compliance result and human approval requirement.
+
+Provider adapters do not get direct access to private Vault data. The Context Compiler creates a policy-checked, minimal context package for a specific request. Revoked credentials must disable new requests immediately and invalidate cached authorization.
+
+### Minimal rollout order
+
+1. Existing GitHub + Supabase + Miniature control contracts.
+2. Private object storage, key management, source hashes and backup/restore.
+3. Read-only Solana observation adapter and event provenance.
+4. vLLM/ROCm inference route manifests and usage receipts.
+5. Local DAW/Auto-Tune bridge and latency tests.
+6. Runway connection and the two video jobs, after rights and budget approval.
+7. TikTok draft upload and X draft/publishing adapter after account/API approvals.
+8. Commerce catalog/lead workflow only after supplier/dealer identity and claims validation.
+
+Avoid simultaneous integration of all vendors before the canonical interfaces and test harness exist. First prove one end-to-end slice, then add replaceable adapters.
