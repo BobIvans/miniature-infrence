@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-CAPABILITY-AGENT-ROUTE-FABRIC-WAVE-004",
+  "parent_prs": [
+    127,
+    143
+  ],
+  "lifecycle": "PROPOSED",
+  "execution_status": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "constraints": {
+    "repository_state": "FROZEN",
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_spend_usd": 0,
+    "paid_apis_enabled": false,
+    "gpu_launch_enabled": false,
+    "public_publish_enabled": false,
+    "wallet_signing_enabled": false,
+    "asset_transfer_enabled": false,
+    "live_financial_execution_enabled": false,
+    "auto_merge_enabled": false,
+    "new_stablecoin_issuance_enabled": false,
+    "customer_asset_custody_enabled": false
+  },
+  "workstreams": [
+    {
+      "id": "W4-A",
+      "name": "Capability schema, registry and policy interface",
+      "status": "parked"
+    },
+    {
+      "id": "W4-B",
+      "name": "Workload identity, mTLS and tenant boundary",
+      "status": "parked"
+    },
+    {
+      "id": "W4-C",
+      "name": "UCAN vs Biscuit proof-of-concept and revocation tests",
+      "status": "research_only"
+    },
+    {
+      "id": "W4-D",
+      "name": "Model/tool route planner and cost-quality scheduler",
+      "status": "parked"
+    },
+    {
+      "id": "W4-E",
+      "name": "Isolated agent runner, egress and artifact receipts",
+      "status": "parked"
+    },
+    {
+      "id": "W4-F",
+      "name": "Read-only Web3 contract analysis and fork simulator adapter",
+      "status": "parked"
+    },
+    {
+      "id": "W4-G",
+      "name": "Owner-controlled transaction preview/signing boundary",
+      "status": "research_only"
+    },
+    {
+      "id": "W4-H",
+      "name": "Stablecoin invoice / authorized payment-provider adapter",
+      "status": "research_only"
+    },
+    {
+      "id": "W4-I",
+      "name": "Privacy threat model, data minimization and selective disclosure",
+      "status": "parked"
+    },
+    {
+      "id": "W4-J",
+      "name": "Security evaluation suite and incident/STOP workflow",
+      "status": "parked"
+    }
+  ],
+  "payment_scope": {
+    "fiat_priced_invoices": true,
+    "stablecoin_settlement_via_authorized_provider_only": true,
+    "new_stablecoin_issuance": false,
+    "customer_asset_custody": false,
+    "exchange_or_transfer_services": false,
+    "yield_or_investment_products": false,
+    "legal_review_required": true
+  },
+  "release_gates": [
+    "owner_approved_versioned_goal_contract",
+    "repo_unfrozen_by_explicit_owner_approval",
+    "capability_attenuation_and_revocation_tests",
+    "tenant_isolation_and_secret_boundary_tests",
+    "independent_security_evaluation",
+    "provider_terms_and_model_licenses_pinned",
+    "jurisdictional_crypto_service_classification",
+    "human_confirmation_for_signing_transfers_deployment_and_irreversible_actions"
+  ],
+  "aggregation_policy": {
+    "task_receipts_required": true,
+    "isolated_branches_per_task": true,
+    "one_integration_writer": true,
+    "independent_evaluator_required": true,
+    "one_aggregate_draft_pr_per_coherent_wave": true,
+    "merge_requires_human_owner_approval": true
+  }
+}
