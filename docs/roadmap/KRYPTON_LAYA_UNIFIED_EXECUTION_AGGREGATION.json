@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-LAYA-UNIFIED-CONVERSATION-AGGREGATION",
+  "date": "2026-12-21",
+  "language": "ru",
+  "status": "PROPOSED",
+  "repository": "BobIvans/miniature-infrence",
+  "canonical_control_plane": "BobIvans/miniature-infrence",
+  "related_prs": [
+    127,
+    140,
+    143,
+    145,
+    148,
+    149
+  ],
+  "related_issues": [
+    22,
+    24,
+    25,
+    27,
+    31,
+    35,
+    36,
+    46,
+    54,
+    55,
+    56,
+    62,
+    73,
+    74,
+    78,
+    79,
+    83,
+    84,
+    86,
+    94,
+    122,
+    123
+  ],
+  "repository_ownership": {
+    "miniature": "Global control plane, Laya, Task DAG, event/decision, permissions, budget, STOP, product UX, memory ingestion consumer, PR integration.",
+    "super": "Dedicated DeepSeek V4.1 Flash 1214 inference runtime and MI300X TP4 benchmarks.",
+    "studious_pancake": "RepoIntel source/graph producer, Web3 market/flashloan research, exact simulation and sender-free paper-shadow."
+  },
+  "objectives": [
+    "Voice-first Windows PC co-pilot with RU/EN/LV support",
+    "Local music playback control, headphone monitoring, real-time VST3 pitch correction and dry/wet recording",
+    "Source-preserving personal knowledge import and search",
+    "Permission-scoped Chrome and PC automation",
+    "Bounded coding/research/creator/utility swarms with independent evaluation and Draft PR output",
+    "Creator workflows for original music, video, podcast, OBS and approved social publishing",
+    "SaaS commercialization with verified metering, dynamic pricing and X acquisition",
+    "Read-only Web3 research, deterministic replay, fork/testnet and paper-shadow",
+    "Evidence-backed ordinary-goods commerce, including water-filter identification",
+    "Resource-aware model/GPU routing and capacity economics"
+  ],
+  "canonical_architecture": {
+    "goal_authority": "Miniature Control Plane",
+    "task_graph": "single canonical Task DAG",
+    "event_ledger": "single canonical EventStore / Decision ledger",
+    "scheduler": "single admission/scheduling authority",
+    "memory": "one canonical encrypted user Vault, source-preserving and permission-filtered",
+    "repo_intel": "Studious Pancake producer, consumed by exact-SHA read-only capsule",
+    "cost_ledger": "Miniature issue #22",
+    "spend_intent": "Miniature issue #31",
+    "evaluator": "independent from implementers",
+    "integration_writer": "single serialized PR integration writer",
+    "stop": "out-of-band, immediate and independent of LLM/GPU"
+  },
+  "phases": [
+    {
+      "id": "MVP_0_LOCAL_VOICE",
+      "priority": "P0",
+      "status": "proposed_local_only",
+      "owners": [
+        "Miniature #24",
+        "#32",
+        "#72",
+        "#73",
+        "#83"
+      ],
+      "deliverable": "Push-to-talk → local ASR → editable transcript → typed allowlisted action preview → receipt / STOP",
+      "budget_usd": 0,
+      "network_required": false
+    },
+    {
+      "id": "MVP_1_AUDIO",
+      "priority": "P1",
+      "status": "proposed_local_only",
+      "owners": [
+        "Miniature #23",
+        "#35",
+        "#78",
+        "#143",
+        "#148"
+      ],
+      "deliverable": "Local DAW/VST3 headphone monitor, dry/wet recording, authorized local player control and OBS consent",
+      "budget_usd": 0
+    },
+    {
+      "id": "MVP_2_MEMORY",
+      "priority": "P2",
+      "status": "proposed_local_only",
+      "owners": [
+        "Miniature #25",
+        "#35",
+        "#55"
+      ],
+      "deliverable": "Selected exports (Telegram/ChatGPT/DeepSeek) + selected files, SHA, redaction, dedupe, citations, searchable knowledge index",
+      "budget_usd": 0
+    },
+    {
+      "id": "MVP_3_PC_CHROME",
+      "priority": "P2",
+      "status": "proposed_local_only",
+      "owners": [
+        "Miniature #46",
+        "#55",
+        "#84"
+      ],
+      "deliverable": "Selected-tab capture, UIA/accessibility, scoped actions, safe tab grouping and replayable playbooks",
+      "budget_usd": 0
+    },
+    {
+      "id": "MVP_4_LOCAL_SWARM",
+      "priority": "P3",
+      "status": "proposed_local_mock",
+      "owners": [
+        "Miniature #36",
+        "#56",
+        "#62",
+        "#94",
+        "#120",
+        "#122",
+        "#123"
+      ],
+      "deliverable": "Bounded 2–3 local/mock workers, isolated worktrees, evaluator, accepted patch and Draft PR preparation",
+      "budget_usd": 0
+    },
+    {
+      "id": "P4_EXTERNAL_CONNECTORS",
+      "priority": "P4",
+      "status": "blocked_pending_approval",
+      "owners": [
+        "Miniature #55",
+        "#146"
+      ],
+      "deliverable": "Official selected-file Drive OAuth and Telegram bot relay; separate scopes, explicit export and privacy gates",
+      "budget_usd": 0
+    },
+    {
+      "id": "P5_INFERENCE_COMPUTE",
+      "priority": "P4",
+      "status": "blocked_pending_approval",
+      "owners": [
+        "Miniature #79",
+        "#145",
+        "SUPER PR #1"
+      ],
+      "deliverable": "Read-only node inventory, exact model/runtime qualification and approved inference endpoint integration",
+      "budget_usd": 0
+    },
+    {
+      "id": "P6_CREATOR_DISTRIBUTION",
+      "priority": "P5",
+      "status": "blocked_pending_approval",
+      "owners": [
+        "Miniature #23",
+        "#54",
+        "#143",
+        "#148",
+        "#149"
+      ],
+      "deliverable": "Original/licensed media production, post drafts, analytics and approval-gated publishing/Ads",
+      "budget_usd": 0
+    },
+    {
+      "id": "P7_WEB3_RESEARCH",
+      "priority": "P5",
+      "status": "read_only_paper_shadow",
+      "owners": [
+        "Studious Pancake existing owners",
+        "Miniature #86"
+      ],
+      "deliverable": "Source-linked market data, exact simulations and paper/shadow evidence only",
+      "budget_usd": 0
+    },
+    {
+      "id": "P8_COMMERCE",
+      "priority": "P5",
+      "status": "research_only",
+      "owners": [
+        "Miniature #147",
+        "Wave 008"
+      ],
+      "deliverable": "Supplier and product identity evidence, water filter/cartridge validation, ordinary goods catalog",
+      "budget_usd": 0
+    }
+  ],
+  "policy": {
+    "execution_authority": "NONE",
+    "live_enabled": false,
+    "sign_enabled": false,
+    "send_enabled": false,
+    "auto_merge": false,
+    "microphone_capture_default": false,
+    "screen_capture_default": false,
+    "browser_cookie_access": false,
+    "hidden_browser_scraping": false,
+    "unrestricted_shell": false,
+    "social_publish_enabled": false,
+    "x_ads_enabled": false,
+    "ad_spend_usd": 0,
+    "customer_billing_enabled": false,
+    "gpu_launch_enabled": false,
+    "cloud_paid_api_enabled": false,
+    "web3_trade_enabled": false,
+    "wallet_signing_enabled": false,
+    "flashloan_borrow_enabled": false,
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_gpu_jobs": 0,
+    "max_spend_usd": 0
+  },
+  "unfreeze_proposal": {
+    "current_pr127_state": "OPEN_DRAFT_FROZEN",
+    "target_scope": "local Windows MVP and offline/mock worker tests only",
+    "permitted_candidate_layers": [
+      "A: local read-only planning",
+      "B: owner-started local PC prototype",
+      "C: local mock workers / synthetic repositories / isolated worktrees"
+    ],
+    "excluded_without_separate_approval": [
+      "real repo writes / Draft PR",
+      "cloud provider/API",
+      "GPU rental / inference",
+      "public post / social publish",
+      "X Ads spend",
+      "customer billing",
+      "wallet/sign/send/borrow/trade",
+      "deployment / merge"
+    ],
+    "required_goal_contract": [
+      "explicit owner approval",
+      "exact local target paths and apps",
+      "visible microphone/capture grant",
+      "offline/local provider only",
+      "max spend USD 0",
+      "max workers 2-3 local/mock",
+      "timeout and cancellation",
+      "STOP test",
+      "no external writes",
+      "independent evaluator"
+    ]
+  },
+  "workstreams": [
+    {
+      "id": "KLY-P0-01",
+      "owner": "Miniature",
+      "issue": 24,
+      "summary": "Laya local push-to-talk and typed action router"
+    },
+    {
+      "id": "KLY-P0-02",
+      "owner": "Miniature",
+      "issue": 32,
+      "summary": "Reuse local microphone/STT and transcript editing"
+    },
+    {
+      "id": "KLY-P0-03",
+      "owner": "Miniature",
+      "issue": 73,
+      "summary": "Reuse Laya Task Language and typed command schema"
+    },
+    {
+      "id": "KLY-P1-01",
+      "owner": "Miniature",
+      "issues": [
+        23,
+        35,
+        78
+      ],
+      "summary": "Music player controls, local audio capture and music event history"
+    },
+    {
+      "id": "KLY-P1-02",
+      "owner": "Miniature",
+      "issues": [
+        143,
+        148
+      ],
+      "summary": "Creator Studio, local VST3 DSP and original audio production workflow"
+    },
+    {
+      "id": "KLY-P2-01",
+      "owner": "Miniature",
+      "issues": [
+        25,
+        55
+      ],
+      "summary": "Immutable user-owned memory imports and hybrid cited retrieval"
+    },
+    {
+      "id": "KLY-P2-02",
+      "owner": "Miniature",
+      "issues": [
+        46,
+        55,
+        84
+      ],
+      "summary": "Chrome selected-tab bridge and reusable safe playbooks"
+    },
+    {
+      "id": "KLY-P3-01",
+      "owner": "Miniature",
+      "issues": [
+        36,
+        56,
+        62
+      ],
+      "summary": "One task DAG with bounded workers, isolated worktrees and resumable tasks"
+    },
+    {
+      "id": "KLY-P3-02",
+      "owner": "Miniature",
+      "issues": [
+        94,
+        120,
+        122,
+        123
+      ],
+      "summary": "Agent events, compression, Mission Cards, decision loop and independent evaluator"
+    },
+    {
+      "id": "KLY-P4-01",
+      "owner": "Miniature",
+      "issues": [
+        22,
+        31,
+        79
+      ],
+      "summary": "Single provider cost ledger, SpendIntent and compute inventory/operations"
+    },
+    {
+      "id": "KLY-P4-02",
+      "owner": "SUPER",
+      "summary": "Exact DeepSeek 1214 TP4 inference implementation and evidence; separate repo PR"
+    },
+    {
+      "id": "KLY-P5-01",
+      "owner": "Miniature",
+      "issues": [
+        54,
+        143,
+        149
+      ],
+      "summary": "Evidence-gated organic X and ads acquisition, campaign approvals and analytics"
+    },
+    {
+      "id": "KLY-P5-02",
+      "owner": "Studious Pancake",
+      "summary": "Read-only RepoIntel / Web3 market data and paper-shadow producer"
+    },
+    {
+      "id": "KLY-P5-03",
+      "owner": "Miniature",
+      "issues": [
+        86,
+        147
+      ],
+      "summary": "Inference/market due diligence and ordinary-goods commerce evidence"
+    }
+  ],
+  "acceptance": [
+    "Voice transcript is editable and actions require validated typed intent",
+    "STOP/cancel works offline without an LLM",
+    "Local audio monitor latency measured; dry source preserved and processed bypass works",
+    "No capture without visible grant; revoke/TTL stops activity",
+    "Imported sources remain immutable, hashed, redacted, cited and deletable",
+    "Chrome bridge uses least privilege and cannot read cookies/session storage",
+    "Workers have isolated worktrees, bounded resources, exact SHA and cancellation",
+    "Independent evaluator blocks failed patches and only creates Draft PR proposals",
+    "One canonical Task DAG/EventStore/Memory/cost ledger/RepoIntel ownership remains intact",
+    "No GPU, cloud paid API, Ads spend, external post, customer billing, wallet/sign/send/borrow/trade/deployment/merge",
+    "No marketing claim exceeds measured model, workload, meter, price and capacity evidence"
+  ]
+}
