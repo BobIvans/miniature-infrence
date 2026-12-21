@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "KCF-1T-777-444",
+  "date": "2026-12-21",
+  "lifecycle": "PROPOSED_DOCUMENTATION_ONLY",
+  "locked_parameters": {
+    "cumulative_output_tokens_target": 1000000000000,
+    "token_metric": "FINAL_GENERATED_OUTPUT_ONLY",
+    "initial_gpu_pool": {
+      "sku": "AMD Instinct MI300X",
+      "count": 4,
+      "baseline_topology": "TP4_SINGLE_REPLICA",
+      "status": "TARGET_NOT_PROVISIONED"
+    },
+    "logical_agent_slots": 777,
+    "work_package_slots": 444,
+    "aggregate_release": "KCF-1T-777-444"
+  },
+  "repository_owners": [
+    {
+      "owner": "Miniature",
+      "repository": "BobIvans/miniature-infrence",
+      "role": "sole_control_plane",
+      "main_sha": "90cd33f218723b62a4f81d5970955d5747d42bf3"
+    },
+    {
+      "owner": "SUPER",
+      "repository": "BobIvans/super",
+      "role": "inference_and_gpu_evidence",
+      "main_sha": "42974bee18536961fe6e0c491265ff9614f215c4"
+    },
+    {
+      "owner": "Studious",
+      "repository": "BobIvans/studious-pancake",
+      "role": "RepoIntel_Web3_research_simulation",
+      "main_sha": "b37533024b147cf407545c28e13e4af53c353366"
+    }
+  ],
+  "logical_agent_role_slots": {
+    "coordinator_control": 1,
+    "coding_implementation": 222,
+    "research_source_audit": 111,
+    "test_independent_evaluation": 111,
+    "repointel_retrieval": 78,
+    "inference_performance": 66,
+    "web3_dex_research": 55,
+    "security_privacy_reliability": 44,
+    "creator_saas_marketing": 44,
+    "product_integration_release": 45
+  },
+  "workstreams": [
+    {
+      "id": "KCF-M01",
+      "owner": "Miniature",
+      "scope": "GoalContract and deterministic task DAG",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M02",
+      "owner": "Miniature",
+      "scope": "EventStore, lifecycle events, checkpoint and resumability",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M03",
+      "owner": "Miniature",
+      "scope": "Worker leases, heartbeats, fencing and bounded scheduler",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M04",
+      "owner": "Miniature",
+      "scope": "Capability security, policy decision/enforcement and revocation",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M05",
+      "owner": "Miniature",
+      "scope": "Canonical memory integration, provenance, redaction and retention",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M06",
+      "owner": "Miniature",
+      "scope": "Laya RU/EN voice intake, local operator UI and STOP",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M07",
+      "owner": "Miniature",
+      "scope": "Chrome selected-tab Save-to-Laya and Telegram export intake",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M08",
+      "owner": "Miniature",
+      "scope": "Screen/video-to-code workflow and timestamped TaskSpec",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M09",
+      "owner": "Miniature",
+      "scope": "Provider-neutral model routing and official free-tier quota accounting",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M10",
+      "owner": "Miniature",
+      "scope": "Hierarchical budgets, spend intent and inference admission",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M11",
+      "owner": "Miniature",
+      "scope": "Repository task adapters and isolated worktree integration",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M12",
+      "owner": "Miniature",
+      "scope": "SaaS app/API, authentication, workspace and tenant boundaries",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M13",
+      "owner": "Miniature",
+      "scope": "X/creator campaign drafts, claims/rights checks and analytics",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M14",
+      "owner": "Miniature",
+      "scope": "Independent evaluator, regression suite and accepted-output scorecard",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-M15",
+      "owner": "Miniature",
+      "scope": "Observability, STOP, release assembly and rollback",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S01",
+      "owner": "SUPER",
+      "scope": "MI300X host fingerprint, ROCm and immutable runtime manifest",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S02",
+      "owner": "SUPER",
+      "scope": "DeepSeek-V4.1-Flash-1214 four-GPU TP4 baseline qualification",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S03",
+      "owner": "SUPER",
+      "scope": "MI300X TP2 model-fit and stable-serving experiment",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S04",
+      "owner": "SUPER",
+      "scope": "Engram, host memory, KV capacity and offload evidence",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S05",
+      "owner": "SUPER",
+      "scope": "OpenAI-compatible serving gateway, output metering and attribution",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S06",
+      "owner": "SUPER",
+      "scope": "Admission, continuous batching, fairness and concurrency frontier",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S07",
+      "owner": "SUPER",
+      "scope": "Prefix cache, chunked prefill and speculative-decoding ablations",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S08",
+      "owner": "SUPER",
+      "scope": "AITER/kernel profiler and supported attention/MoE optimization tests",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S09",
+      "owner": "SUPER",
+      "scope": "Coding-agent model-quality, tool-call and long-context evaluation",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-S10",
+      "owner": "SUPER",
+      "scope": "Benchmark registry, GPU lease, packaging, failure recovery and rollback",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P01",
+      "owner": "Studious",
+      "scope": "Exact Git snapshots, source manifest and byte/hash integrity",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P02",
+      "owner": "Studious",
+      "scope": "Existing parser/AST/SCC owners and explicit language-coverage gaps",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P03",
+      "owner": "Studious",
+      "scope": "Context packs, retrieval modes, tokenizer-aware budgets and citations",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P04",
+      "owner": "Studious",
+      "scope": "SHA-bound RepoIntel capsules and read-only MCP producer",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P05",
+      "owner": "Studious",
+      "scope": "History, coverage, test-impact and technical-debt retrieval",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P06",
+      "owner": "Studious",
+      "scope": "Asset identity, chain registry and source-linked Web3 market evidence",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P07",
+      "owner": "Studious",
+      "scope": "DEX pools, liquidity state, quote provenance and freshness",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P08",
+      "owner": "Studious",
+      "scope": "Flashloan lender/capacity evidence and disabled-provider state",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P09",
+      "owner": "Studious",
+      "scope": "Route graph, multihop research and strategy candidate generation",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P10",
+      "owner": "Studious",
+      "scope": "Exact sender-free transaction/build/simulation and negative fixtures",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P11",
+      "owner": "Studious",
+      "scope": "Paper/shadow lifecycle, replay, receipts and economic outcome truth",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    },
+    {
+      "id": "KCF-P12",
+      "owner": "Studious",
+      "scope": "Security, invariant, provider qualification and independent evidence review",
+      "slot_count": 12,
+      "status": "RESERVED_NOT_DISPATCHED",
+      "package_ids_materialized": false
+    }
+  ],
+  "totals": {
+    "stream_count": 37,
+    "work_package_slots": 444,
+    "miniature_packages": 180,
+    "super_packages": 120,
+    "studious_packages": 144,
+    "logical_agent_slots": 777
+  },
+  "gpu_topology_policy": {
+    "baseline": "4x MI300X TP4 single exclusive lease",
+    "tp2": "CANDIDATE_EXPERIMENT_ONLY; promote only after exact checkpoint fit, positive KV headroom, stable serving, quality and soak evidence",
+    "dp2": "Distinct from TP2; may be evaluated only for smaller models with separate replica qualification",
+    "concurrent_benchmark_leases": 1
+  },
+  "safety": {
+    "current_miniature_pr127": "OPEN_DRAFT_FROZEN",
+    "active_scope_unfreeze": false,
+    "gpu_launch_enabled": false,
+    "inference_enabled": false,
+    "paid_api_enabled": false,
+    "cloud_provisioning_enabled": false,
+    "ads_publish_enabled": false,
+    "wallet_sign_enabled": false,
+    "transaction_send_enabled": false,
+    "live_borrow_enabled": false,
+    "auto_merge_enabled": false,
+    "unrestricted_admin_shell": false,
+    "browser_cookie_access": false,
+    "hidden_capture": false,
+    "telegram_private_session_scraping": false,
+    "provider_quota_evasion": false,
+    "private_media_cloud_upload_default": false,
+    "max_spend_usd": 0,
+    "max_initial_local_mock_workers": 3
+  },
+  "release_contract": {
+    "release_owner": "Miniature",
+    "component_repositories": [
+      "BobIvans/miniature-infrence",
+      "BobIvans/super",
+      "BobIvans/studious-pancake"
+    ],
+    "requires_independent_component_prs": true,
+    "requires_exact_commit_pins": true,
+    "requires_all_ci_and_acceptance_pass": true,
+    "requires_maintainer_approval": true,
+    "release_schema": "krypton.kcf.release.v1"
+  }
+}
