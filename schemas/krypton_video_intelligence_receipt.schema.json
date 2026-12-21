@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://krypton.example/schemas/krypton.video-intelligence.receipt.v1.schema.json",
+  "title": "Krypton Video Intelligence Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "processing", "artifacts", "completed_at"],
+  "properties": {
+    "schema_version": {"const": "krypton.video-intelligence.receipt.v1"},
+    "source": {
+      "type": "object",
+      "required": ["source_id", "source_sha256", "filename", "size_bytes", "duration_seconds", "imported_at", "source_kind", "metadata"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "filename": {"type": "string"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "imported_at": {"type": "string", "format": "date-time"},
+        "source_kind": {"const": "OBS_SCREEN_RECORDING"},
+        "metadata": {"type": "object"}
+      }
+    },
+    "processing": {"type": "object"},
+    "artifacts": {"type": "object"},
+    "completed_at": {"type": "string", "format": "date-time"}
+  }
+}
