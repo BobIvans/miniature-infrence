@@ -512,3 +512,12 @@ Proposed release identity: KCF-1T-777-444, manifest schema krypton.kcf.release.v
 6. Only then request separate approval for four-MI300X infrastructure qualification.
 
 **No runtime code, worker, GPU, Cloudflare/Google account, API key, private media, ad campaign, wallet or transaction was activated by this plan.**
+
+
+## 16. AMD credit and free-provider qualification note (checked 2026-12-21)
+
+The current public AMD Developer Cloud page now describes an initial **25 complimentary hours (approximately US$50)** for accepted qualified applicants, not a guaranteed US$100 credit. The hours expire 10 days after deposit, apply to MI300X only, require AMD approval and a valid credit card, and do not cover attached volumes, object storage or backups. A powered-off instance continues consuming credit/billing until destroyed. See https://www.amd.com/en/developer/resources/cloud-access.html.
+
+This current public offer supersedes older internal planning references to US$100 / 30 days unless the user's own AMD account or written award email shows a different, specifically granted balance and expiry. Before any run, inspect the account's actual hourly price, instance type, remaining hours, storage/egress costs and destruction semantics. Do not start a four-GPU TP4 run unless all four-device cost is explicitly visible and approved. Export artifacts before destroying the instance.
+
+Other free model/API allocations must be recorded per provider, project/account, model, quota window, eligible feature, data policy and allowed use. Free tiers are for compliant personal/developer evaluation unless the provider terms expressly permit customer-facing commercial use. Do not pool consumer subscriptions, rotate accounts, harvest browser sessions, resell free quotas or silently route customer traffic through a developer free tier. Provider quota exhaustion must stop or route to a separately approved paid/provider-owned capacity.
