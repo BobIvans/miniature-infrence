@@ -22,9 +22,8 @@ if ($Dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) {
 }
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "../..")).Path
-$Worker = Join-Path $PSScriptRoot "worker.py"
 $Selected = $Dialog.FileName
-$CliArgs = @($Worker, "ingest", "--input", $Selected, "--output-root", $OutputRoot, "--db", $KnowledgeDb)
+$CliArgs = @("-m", "tools.video_intelligence.worker", "ingest", "--input", $Selected, "--output-root", $OutputRoot, "--db", $KnowledgeDb)
 if ($AsrUrl) { $CliArgs += @("--asr-url", $AsrUrl) }
 if ($VisionUrl) {
     if (-not $VisionModel) { throw "Set KRYPTON_LOCAL_VISION_MODEL when KRYPTON_LOCAL_VISION_URL is configured." }
