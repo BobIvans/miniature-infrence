@@ -283,3 +283,8 @@ Three connected product specifications have been added:
 - [Voice-First Accessibility & Inclusive Advertisement](../accessibility/VOICE_FIRST_ACCESSIBILITY_ADS_WORKFLOW_RU.md) — voice-to-intent, safe desktop automation, recording controls and consent-based ad production.
 - [Smart Pillow & Sleep / Oral Microbiome Research](../health/SMART_PILLOW_SLEEP_ORAL_MICROBIOME_RND_RU.md) — separate sleep sensing, hygiene proxies and saliva sampling/assay.
 - [Pure Steel Water & Coffee Station](../products/PURE_STEEL_WATER_COFFEE_STATION_RU.md) — modular filtration/coffee circuit, full wetted BOM and material/particle testing.
+
+
+## 14. Multi-device capture, creator studio and AI assignment bridge
+
+The unified workflow for Phantom, Spotify/TikTok boundaries, synchronized multi-device recording, encrypted media storage, transcription/translation, English learning, Google AI Studio, Gemini, DeepSeek, ChatGPT export and GitHub assignments is specified in [KRYPTON_MULTIDEVICE_CAPTURE_CREATOR_AI_WORKFLOW_RU.md](KRYPTON_MULTIDEVICE_CAPTURE_CREATOR_AI_WORKFLOW_RU.md).
