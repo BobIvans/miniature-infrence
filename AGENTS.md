@@ -15,7 +15,7 @@
 3. [Реестр будущих идей](docs/FUTURE_IDEAS_REGISTER_RU.md)
 4. [Протокол управления через GitHub](docs/OPERATOR_AND_GITHUB_SWARM_PROTOCOL_RU.md)
 
-Если `DISPATCH_ENABLED=false`, завершить работу после read-only проверки. Не начинать задачу по собственному выбору.
+Если `DISPATCH_ENABLED=false`, не запускать workers и не выполнять runtime-задачи. По явному owner request допускаются документационный review, product discovery, API/capability research и offline/mock prototypes в разрешённых путях; это не включает dispatch или платные действия.
 
 ## 1. Запрещено до утверждения нового scope
 
@@ -23,7 +23,7 @@
 - считать старые PR/ветки активными заданиями;
 - самостоятельно выбирать модель, checkpoint, runtime, GPU SKU, precision или hardware topology;
 - скачивать модели, устанавливать engines, запускать GPU/cloud instances или benchmarks;
-- обращаться к платным APIs, менять credentials, публиковать services или создавать side-projects;
+- самостоятельно включать платные APIs, менять credentials, публиковать services или создавать несвязанные side-projects; единая Krypton Personal Media & Intelligence OS допускается для discovery/design, а каждый исполняемый модуль требует собственного admitted GoalContract и permissions;
 - изменять main, создавать параллельные task ledgers/graphs/merge queues или выполнять merge;
 - выдавать старые throughput targets/benchmarks за ожидаемый результат новой конфигурации.
 
