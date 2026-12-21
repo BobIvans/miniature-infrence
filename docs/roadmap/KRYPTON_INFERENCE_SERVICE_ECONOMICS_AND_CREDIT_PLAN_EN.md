@@ -10,33 +10,38 @@
 
 A single AMD Instinct MI300X cannot generate one trillion DeepSeek tokens in one hour.
 
-A current third-party benchmark mirror reports 35,369 tokens/second per MI300X for DeepSeek V4.1 Flash in FP4 using vLLM on an AgentX coding workload at a 50-token/second per-user operating point (run dated 2026-12-17). This is a benchmark reference, not a guaranteed production SLA or an AMD/DeepSeek official performance promise.
+The InferenceX benchmark page reports 35,369 **total tokens/s per MI300X GPU** at a 50-token/s-per-user AgentX coding-workload operating point, and a peak of 37,965 total tokens/s/GPU across its measured configurations. The run is dated 2026-12-17 and uses vLLM with FP4. These are total-token accounting figures, not output-only committed code tokens, and are not an AMD or DeepSeek SLA.
 
-Arithmetic at that measured point:
+The vLLM recipe provides a four-card MI300X TP4 serving lane and states that TP2 does not fit. It also labels the referenced AgentX MI300X lane as serving the 0909 launch checkpoint; it notes that 1017 and 1214 share format/memory layout, but this is not proof of identical performance or a benchmark of the exact 1214 checkpoint. Revalidate exact checkpoint, runtime and workload before using the figure commercially.
 
-- Benchmark rate: **35,369 tokens/s per MI300X GPU** at the stated operating point.
-- One GPU-equivalent: 35,369 × 3,600 = **127,328,400 total tokens/hour** (~127.3 million).
-- The current vLLM MI300X recipe requires **TP4** for this model; TP2 does not fit. A four-card TP4 replica therefore has a normalized arithmetic estimate of 4 × 35,369 = **141,476 total tokens/s**, or **509,313,600 total tokens/hour** (~509.3 million), if the benchmark's per-GPU rate is sustained across all four ranks.
-- At that normalized rate, one TP4 replica would need ~**1,963.4 hours** (~81.8 days) to reach 1 trillion total tokens.
-- 1 trillion total tokens/hour requires ~**7,854 MI300X-equivalent GPUs**, or ~**1,964 TP4 replicas**, before overhead, failover reserve and output-only adjustment.
-- This TP4 projection is arithmetic scaling of a published per-GPU figure, **not a separately published end-to-end four-card throughput result**. Reproduce it on the exact node, interconnect, runtime, precision, model checkpoint, context mix and concurrency before using it commercially.
+**Normalized arithmetic for a four-card TP4 node (not an output-only or independently guaranteed SLA):**
 
-Tokens are not lines of code, completed features or accepted software. Code output only becomes useful production output after compilation, tests, security checks, evaluation and human review.
+- One MI300X-equivalent: 35,369 × 3,600 = **127,328,400 total tokens/hour** (~127.3 million).
+- Four-card TP4 node, scaling the per-GPU-normalized result: 4 × 35,369 = **141,476 total tokens/s**, or **509,313,600 total tokens/hour** (~509.3 million).
+- At this normalized rate, one TP4 node would need ~**1,963.4 hours** (~81.8 days) to reach 1 trillion total tokens.
+- 1 trillion **total** tokens/hour would require ~**7,854 MI300X-equivalent GPUs**, or ~**1,964 TP4 nodes**, before network/serving overhead, reserve capacity and any adjustment from total tokens to output-only tokens.
+
+The published 37,965 tokens/s/GPU peak would normalize to ~546.7 million total tokens/hour across four GPUs, but it is a peak across different benchmark configurations, not the sustained 50-token/s-per-user operating point. Do not mix the two.
+
+Tokens are not lines of code, completed features or accepted software. Actual code-output goodput is lower than or different from total-token throughput and must be measured separately; useful production output requires compilation, tests, security checks, evaluation and human review.
 
 ## 2. Benchmark basis and limitations
 
 Reference: https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-mi300x
 
 The current page reports:
-- model: DeepSeek V4.1 Flash;
+- model family: DeepSeek V4.1 Flash;
 - GPU: AMD CDNA 3 / MI300X;
 - engine: vLLM;
 - precision: FP4;
 - run date: 2026-12-17;
-- throughput: 35,369 tokens/s/GPU at 50 tokens/s per user for the AgentX agentic coding workload;
-- retail TCO model: $1.30/GPU-hour and approximately $0.010 per million total tokens at that operating point.
+- 35,369 total tokens/s/GPU at 50 tokens/s per user on the AgentX agentic coding workload;
+- peak 37,965 total tokens/s/GPU across the measured configurations;
+- retail TCO model: $1.30/GPU-hour and approximately $0.010 per million total tokens at the 50-token/s-per-user operating point.
 
-The page explicitly identifies itself as an unofficial deployment / mirror and says it is not affiliated with or endorsed by SemiAnalysis. The rates are a planning input, not a provider quotation. Results can move as serving engines and configurations are rebuilt. Reproduce the result before using it in a sales contract.
+The vLLM source recipe provides an MI300X TP4 lane, explains that TP2 does not fit, and identifies the AgentX MI300X lane as based on the 0909 launch checkpoint; it notes shared format/memory layout for 1017 and 1214, but does not prove equal throughput on those checkpoints. Exact-checkpoint reproduction remains required.
+
+InferenceX describes its benchmark page as a benchmark of real MI300X hardware. Treat the results as an independent workload-specific measurement, not an AMD/DeepSeek SLA or an instance-price quotation. Results can change as serving engines and configurations are rebuilt. Reproduce the result before using it in a sales contract.
 
 The benchmark's "total tokens" accounting must not be silently treated as output-only tokens. The future benchmark harness must measure prompt/input, cache-hit input, cache-miss input, generated output, rejected speculative tokens, useful accepted output, failures, retries, and idle time separately.
 
