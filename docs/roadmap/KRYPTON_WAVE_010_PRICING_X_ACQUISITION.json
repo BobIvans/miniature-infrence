@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "aggregation_id": "KRYPTON-PRICING-AND-X-ACQUISITION-WAVE-010",
+  "date": "2026-12-21",
+  "parent_prs": [
+    145,
+    140
+  ],
+  "related_issues": [
+    22,
+    31
+  ],
+  "lifecycle": "PROPOSED",
+  "execution_status": "PARKED",
+  "dispatch_enabled": false,
+  "owner_approval_required": true,
+  "constraints": {
+    "repository_state": "FROZEN",
+    "max_workers": 0,
+    "max_inference_requests": 0,
+    "max_gpu_jobs": 0,
+    "max_spend_usd": 0,
+    "max_ad_spend_usd": 0,
+    "paid_apis_enabled": false,
+    "gpu_launch_enabled": false,
+    "public_api_enabled": false,
+    "customer_billing_enabled": false,
+    "public_checkout_enabled": false,
+    "x_posting_enabled": false,
+    "x_ads_campaign_enabled": false,
+    "payment_settlement_enabled": false,
+    "auto_merge_enabled": false
+  },
+  "pricing_hypotheses": [
+    {
+      "id": "FREE_LOCAL",
+      "label": "Local / Community",
+      "price_usd_per_month": 0,
+      "status": "draft_hypothesis",
+      "hosted_compute": "none_by_default",
+      "sponsored_hosted_credit": "only_from_named_capped_pool",
+      "notes": "No unlimited hosted inference and no assumption that $0 means no compute cost."
+    },
+    {
+      "id": "STARTER_100",
+      "label": "Starter",
+      "price_usd_per_month": 100,
+      "target_monthly_metered_tokens": 100000000,
+      "status": "unqualified_target",
+      "notes": "Not 100M accepted code-output tokens. Exact provider meter, model mix, input/cache/output split and cost must be validated."
+    },
+    {
+      "id": "PRO_1K",
+      "label": "Pro / Team",
+      "starting_price_usd_per_month": 1000,
+      "usage_pricing": "dynamic_itemized",
+      "status": "draft_hypothesis",
+      "notes": "Platform base plus metered model use, concurrency and optional reserved capacity."
+    },
+    {
+      "id": "ENTERPRISE_10K",
+      "label": "Enterprise",
+      "starting_price_usd_per_month": 10000,
+      "usage_pricing": "negotiated_itemized",
+      "status": "draft_hypothesis",
+      "notes": "Private tenant, SSO, audit, support and reserved concurrency only when implemented and tested."
+    },
+    {
+      "id": "RESERVED_SCALE_100K",
+      "label": "Reserved Scale",
+      "starting_price_usd_per_month": 100000,
+      "target_monthly_metered_total_tokens": 1000000000000,
+      "status": "unqualified_capacity_hypothesis",
+      "notes": "1T/month total metered token target only; not 1T/hour and not 1T generated/accepted code output. Requires reproducible capacity proof and a reserved-capacity contract."
+    }
+  ],
+  "canonical_owners": {
+    "product_pricing_and_campaign_governance": "BobIvans/miniature-infrence",
+    "provider_usage_and_cost_ledger": "Miniature issue #22",
+    "payment_quote_and_spend_intent": "Miniature issue #31",
+    "mi300x_capacity_and_unit_economics": "Miniature PR #145",
+    "inference_runtime": "BobIvans/super",
+    "repo_intel_and_web3_evidence": "BobIvans/studious-pancake",
+    "ads_umbrella": "Miniature PR #140"
+  },
+  "metering": {
+    "billable_dimensions": [
+      "provider",
+      "model",
+      "region",
+      "uncached_input_tokens",
+      "cached_input_tokens",
+      "generated_output_tokens",
+      "reserved_gpu_hours",
+      "storage",
+      "egress",
+      "support_tier",
+      "effective_price_timestamp"
+    ],
+    "quality_metrics": [
+      "accepted_output_tokens",
+      "accepted_tasks",
+      "passing_pull_requests",
+      "cost_per_accepted_task"
+    ],
+    "unknown_price_policy": "BLOCK_PAID_WORK",
+    "overage_default": "HARD_STOP",
+    "separate_subsidy_accounting": true,
+    "duplicate_ledger_allowed": false
+  },
+  "x_acquisition": {
+    "first_step": "organic_post_and_waitlist",
+    "paid_platform": "X Ads",
+    "campaign_objective_initial": "website_traffic",
+    "conversion_optimization_requires_validated_event": true,
+    "proposed_test_budget_usd": 25,
+    "approved_test_budget_usd": 0,
+    "spend_authorized": false,
+    "creatives": [
+      "accountable_coding_workflow",
+      "private_repository_and_tested_changes",
+      "transparent_usage_and_cost"
+    ],
+    "primary_metrics": [
+      "qualified_waitlist_signups",
+      "attended_technical_demos",
+      "successful_first_accepted_tasks",
+      "paid_pilot_conversion",
+      "gross_contribution",
+      "cac_payback"
+    ],
+    "claims_prohibited_until_verified": [
+      "unlimited_free_hosted_inference",
+      "100M_accepted_code_output_tokens_per_month",
+      "1T_tokens_per_hour",
+      "superhuman_coding",
+      "guaranteed_sla_without_accepted_test"
+    ]
+  },
+  "workstreams": [
+    {
+      "id": "W10-A",
+      "name": "Approve billable token semantics and public pricing units",
+      "status": "parked"
+    },
+    {
+      "id": "W10-B",
+      "name": "Reuse Miniature #22 and #31 for metering, cost reconciliation and spend approval",
+      "status": "parked"
+    },
+    {
+      "id": "W10-C",
+      "name": "Reproduce exact model/hardware workload and calculate cost per accepted coding task",
+      "status": "parked"
+    },
+    {
+      "id": "W10-D",
+      "name": "Define Starter, Pro, Enterprise and reserved-capacity quotas and overage terms",
+      "status": "parked"
+    },
+    {
+      "id": "W10-E",
+      "name": "Draft pricing page, landing page and transparent capacity calculator",
+      "status": "parked"
+    },
+    {
+      "id": "W10-F",
+      "name": "Prepare organic X post and A/B paid-ad copy",
+      "status": "parked"
+    },
+    {
+      "id": "W10-G",
+      "name": "Validate consent, conversion events, terms and X Ads policy compliance",
+      "status": "parked"
+    },
+    {
+      "id": "W10-H",
+      "name": "Run a bounded X Ads pilot only after explicit spend approval",
+      "status": "blocked_pending_approval"
+    }
+  ],
+  "release_gates": [
+    "exact_checkpoint_and_serving_runtime_pinned",
+    "input_cached_input_output_and_accepted_output_metrics_measured_separately",
+    "100M_and_1T_units_defined_without_hour_month_ambiguity",
+    "provider_costs_reconciled_at_25_50_70_percent_utilization",
+    "cost_per_accepted_task_and_gross_contribution_known",
+    "quotas_overages_and_hard_stops_customer_visible",
+    "single_canonical_usage_ledger_and_spend_intent_reused",
+    "tenant_isolation_privacy_and_support_review_pass",
+    "pricing_page_and_terms_match_claimed_offer",
+    "X_ad_creatives_checked_against_deceptive_claims_policy",
+    "explicit_owner_approval_for_public_launch_and_any_spend"
+  ],
+  "non_goals": [
+    "no_second_billing_or_usage_ledger",
+    "no_new_payment_router_or_wallet",
+    "no_token_issuance",
+    "no_unlimited_free_hosted_compute",
+    "no_1T_output_tokens_per_hour_claim",
+    "no_live_customer_billing_or_checkout",
+    "no_x_posting_or_paid_ads",
+    "no_gpu_launch_or_inference_dispatch",
+    "no_merge_or_unfreeze_of_pr_127"
+  ]
+}
