@@ -654,3 +654,15 @@ Krypton should turn one user command into a bounded, reviewable, reproducible ch
 **capture → understand → plan → route → execute → evaluate → integrate → approve → publish → measure → improve.**
 
 The four-card inference node accelerates eligible model workloads; it does not replace the operating system, local audio path, storage, permissions, integrations or evaluation. The best system is the one that completes more independently accepted useful work at lower total cost and latency, without losing the user's data, rights, security or control.
+
+
+## 13. Wave 008 — unified real-time runtime extension
+
+The detailed product and execution extension is maintained in the same umbrella PR:
+
+- [Wave 008 orchestration specification](KRYPTON_WAVE_008_REALTIME_FACTORY_ORCHESTRATION_RU.md)
+- [Wave 008 machine-readable manifest](KRYPTON_WAVE_008_REALTIME_FACTORY.json)
+
+Wave 008 connects 1,000 logical task records, dynamic source-linked memory, consent-bound observations, Codex workers, the separate Miniature one-card and SUPER four-card inference lanes, asynchronous Wan 3.0 video jobs, draft-first TikTok/X distribution, zero-spend ad approvals, verified air-filter and luxury-vehicle workflows, measured low-EMF evidence, a deny-by-default medicine policy, and local real-time Auto-Tune/DSP.
+
+It does not activate workers, GPU jobs, media-provider calls, recording, browser capture, social publishing, advertising spend, commerce orders or financial actions. All remain disabled pending the corresponding owner approvals and acceptance tests.
