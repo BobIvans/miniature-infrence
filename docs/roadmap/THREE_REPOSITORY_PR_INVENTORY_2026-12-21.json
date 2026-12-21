@@ -1,0 +1,542 @@
+{
+  "snapshot_date": "2026-12-21",
+  "repositories": {
+    "BobIvans/miniature-infrence": [
+      {
+        "number": 147,
+        "title": "docs(commerce): define Netherlands wellness-commerce and controlled-product compliance boundary",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 146,
+        "title": "docs(integration): add Russian localization and safe Gemini, ChatGPT API and Telegram bridge",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 145,
+        "title": "docs(economics): quantify MI300X DeepSeek inference capacity and commercialization plan",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 144,
+        "title": "docs(security): define capability-based swarm agent route fabric and Web3 payment boundary",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 143,
+        "title": "docs(creator): define voice-first AI action and industrial remix studio",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 142,
+        "title": "docs(product): add privacy-first memory, music, Web3 and commerce automation scope (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 141,
+        "title": "docs(product): define Krypton Agent Factory $100 founding pilot and Wave 001",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 140,
+        "title": "docs(roadmap): aggregate Krypton execution, MI300X inference and future PR waves (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 139,
+        "title": "docs(product): six-phone mobile command center, music localization and media ads (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 138,
+        "title": "docs(inference): DeepSeek 1214, Gemini, Codex Go, AMD MI300X and voice workflow (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 137,
+        "title": "docs(product): Persistent Agent Factory, commercial tiers, IP and ads (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 136,
+        "title": "docs(handoff): preserve Krypton conversation context for cross-chat continuation (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 135,
+        "title": "docs(krypton): 2027 business model, pricing, tax and security (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 134,
+        "title": "docs(architecture): define Krypton adaptive model router and evaluation",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 133,
+        "title": "docs(architecture): define Krypton isolated PR factory and evaluator arena",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 132,
+        "title": "docs(architecture): define Krypton hybrid agent execution fabric",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 131,
+        "title": "docs(scope): consolidate side-projects into Krypton platform portfolio",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 130,
+        "title": "docs(music): capture Music Waves creator-platform discovery",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 129,
+        "title": "docs(strategy): audit OIEN global financial reset and prioritize moonshots",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 128,
+        "title": "docs(strategy): explore OIEN global wealth-backed AI credit network",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 127,
+        "title": "chore(repo): freeze backlogs and prepare four-accelerator scope",
+        "state": "open",
+        "draft": true
+      }
+    ],
+    "BobIvans/super": [
+      {
+        "number": 1,
+        "title": "docs: establish provisional SUPER architecture baseline",
+        "state": "open",
+        "draft": true
+      }
+    ],
+    "BobIvans/studious-pancake": [
+      {
+        "number": 733,
+        "title": "docs(research): map institutional AI capital platforms and funding rails",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 732,
+        "title": "docs(intelligence): add MiniAIOS intent delta, goal evaluator and Pocket policy",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 728,
+        "title": "docs(intelligence): define read-only Market Fabric export contract",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 724,
+        "title": "docs: aggregate EU-US AI Web3 platform, experiments and capital roadmap (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 723,
+        "title": "feat(intelligence): export verified SHA-bound RepoIntel context capsules",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 722,
+        "title": "docs(intelligence): define read-only RepoIntel handoff for industrial workflows",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 721,
+        "title": "docs(intelligence): add two-repository RepoIntel shell runbook (RU)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 720,
+        "title": "docs(intelligence): define voice-to-task RepoIntel intake contract",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 719,
+        "title": "docs: add function → problem → tool index",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 718,
+        "title": "docs(OCA-READINESS-AUDIT): strategy and data-source readiness matrix (Solana CPMM/CLMM/DLMM + capital legs)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 717,
+        "title": "feat(OCA-W4C): Web3 strategy intelligence catalogue + strategy_research/web3_data_trace MCP tools (7 operations)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 716,
+        "title": "feat(#683 DISC-01): per-source intake stage receipts + streaming/independence guards",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 715,
+        "title": "feat(#683 ASSET-01): pre-capture identity safety + HARD_BOUND quote admission gate",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 714,
+        "title": "feat(#683 DATA-01): durable per-attempt intake trace, cursor/gap accounting, typed commit blockers",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 713,
+        "title": "feat(OCA-W20): strategy/function performance diagnostics with fault-injection causality gate",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 712,
+        "title": "fix(win): sqlite backup connection leak + POSIX-premise skips (GPR-01a cluster D)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 711,
+        "title": "fix(win): POSIX-normalized path contracts (GPR-01a cluster E)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 710,
+        "title": "test(win): symlink-privilege-aware skips (GPR-01a cluster C)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 709,
+        "title": "feat(OCA-W18): evidence-backed test selection and verification gates",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 708,
+        "title": "fix(win): dir-fsync guards + O_DIRECTORY fallback + os.kill liveness (GPR-01a clusters B+H)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 707,
+        "title": "feat(OCA-W15): typed temporal ontology — bitemporal facts, as-of queries, migration receipts",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 706,
+        "title": "feat(OCA-W10): real paper/shadow runtime event capture (first production producers)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 705,
+        "title": "fix(win): platform-conditional POSIX mode gates + O_BINARY fd reads (GPR-01a cluster A)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 704,
+        "title": "feat(OCA-W2): deterministic OperationEpisode projection over canonical event store",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 703,
+        "title": "feat(OCA-W11B): expanded nine-tool read-only MCP + client handoff (one shared backend)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 702,
+        "title": "feat(OCA-W4B): tokenizer-accurate loss-aware task context retrieval",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 701,
+        "title": "fix(#679 WIN-04): package_smoke wheel probe runs on native Windows",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 700,
+        "title": "feat(OCA-W0B2): polyglot repository graph + full-tree coverage + SHA-bound retrieval",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 699,
+        "title": "docs(#679 DOC-01): runbook capture command section; S7 marked replay-only",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 698,
+        "title": "[integration][NOT FOR MERGE] pre-merge validation of #691-#697 + WIN-04 native receipt",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 697,
+        "title": "feat(#679 PR-4): source crosswalk + refreshed docs pins + meteora-dlmm intake (CAM-03)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 696,
+        "title": "feat(#679 PR-3): align sender-free RPC methods with capture call sites and MPR2602 (CAM-05)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 695,
+        "title": "fix(WIN-03): close OCCDurableLibrary sqlite connections to fix Windows temp cleanup",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 693,
+        "title": "fix(WIN-02): narrow socketpair exemption for Proactor self-pipe under pytest-socket",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 692,
+        "title": "fix(WIN-01): regenerate requirements.lock with Windows uvloop marker",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 690,
+        "title": "feat(OCA-W14): StrategyDataRequirement registry + provider compatibility evaluation",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 689,
+        "title": "feat(OCA-W13): provider capability registry + versioned data contracts (always-disabled)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 688,
+        "title": "feat(OCA-W3): stable rename-safe callsite IDs for log/event emission sites",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 687,
+        "title": "docs(OCA-W1): correlation completeness contract V1 + schema gap matrix + fixtures",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 686,
+        "title": "feat(OCA-W11): unified read-only data plane + allowlisted local MCP (same query backend)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 685,
+        "title": "feat(OCA-W4): adaptive retrieval hardening — task-type router, directory refs, continuation cursor (recall 1.0)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 684,
+        "title": "feat(OCA-W0B): LLM-free deterministic repo graph + task_context/expand_context query service",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 683,
+        "title": "docs: complete data-to-paper readiness assignments and dependency gates",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 682,
+        "title": "docs(OCA-W0C): provider/source/strategy inventory + flashloan data-path dossier",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 681,
+        "title": "bench(OCA-W0A): golden-question corpus + deterministic native retrieval baseline + tool candidate matrix",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 680,
+        "title": "docs(OCA-W0): owners and event-correlation audit (intelligence operating plane)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 679,
+        "title": "[Codex execution] Windows-first CAMPAIGN_START gate and runtime hardening backlog",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 678,
+        "title": "N07: Project 0 (MarginFi 0.1.12) deployment rebind — R02-CAP-D + R03-D (one lender, one PR)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 677,
+        "title": "N06: Jupiter Lend flashloan capacity qualification — R02-CAP-A + R03-A (one lender, one PR)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 676,
+        "title": "feat(intelligence): add OpenLineage RunEvent evidence projection",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 675,
+        "title": "docs(architecture): record NATS JetStream adoption gate",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 674,
+        "title": "docs(architecture): record Debezium CDC adoption gate",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 673,
+        "title": "feat(intelligence): add read-only DataHub-style metadata catalogue",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 672,
+        "title": "feat(contracts): add schema version compatibility gate",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 671,
+        "title": "Campaign-start preflight: RPC profiles template, hash-bound manifest V2, CS-01..10 mapping, source recheck (2026-11-21)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 670,
+        "title": "Windows smoke receipt + baseline pytest classification (2026-11-21)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 669,
+        "title": "N08: Kamino (klend) reserve capacity qualification — R02-CAP-B + R03-B (one lender, one PR)",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 667,
+        "title": "[Codex execution] Integrate governed Sui quotes with flashloan qualification",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 666,
+        "title": "docs(intelligence): define repo knowledge graph + Web3 strategy R&D blueprint",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 665,
+        "title": "[Codex execution] Build Prop AMM competitive toolchain for flashloan routes",
+        "state": "open",
+        "draft": true
+      },
+      {
+        "number": 657,
+        "title": "docs(strategy): finalize SX-18 runtime fanout and W6-12 intelligence",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 655,
+        "title": "R10-2: MarginFi capture-backed FlashCapitalProvider qualification bridge (additive, offline)",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 649,
+        "title": "SX-03: Curve LLAMMA dossier + banded collateral math (additive, research-only)",
+        "state": "open",
+        "draft": false
+      }
+    ]
+  },
+  "historical": [
+    {
+      "repository": "BobIvans/studious-pancake",
+      "number": 444,
+      "title": "MPR-46: isolated signer permit-bound canary gate",
+      "state": "closed",
+      "merged": true
+    }
+  ],
+  "totals": {
+    "open": 85,
+    "miniature": 21,
+    "super": 1,
+    "studious": 63
+  },
+  "recommended_ownership": {
+    "miniature-infrence": "global control plane, agent/PR factory, policy, budget, model routing, evaluator, integration, STOP",
+    "super": "inference runtime and MI300X TP4 experiments",
+    "studious-pancake": "RepoIntel, market intelligence, source/data contracts, Solana research and sender-free paper/shadow",
+    "future krypton-creator-studio": "creator UI, DAW/OBS/media/platform connectors when actual implementation begins"
+  }
+}

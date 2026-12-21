@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "wave_id": "KRYPTON-WAVE-008",
+  "title": "Unified Real-Time Agent, Memory, Creator, Commerce & Growth Runtime",
+  "parent_pr": "https://github.com/BobIvans/miniature-infrence/pull/140",
+  "effective_date": "2026-12-21",
+  "status": "PROPOSED",
+  "execution_mode": "DESIGN_ONLY",
+  "interpretation": {
+    "user_term": "wen3",
+    "assumed_provider_model": "Alibaba Wan 3.0",
+    "confidence": "working_assumption",
+    "note": "Keep provider adapter replaceable if the user intended another model."
+  },
+  "canonical_owners": {
+    "BobIvans/miniature-infrence": "global_goal_task_event_policy_budget_routing_evaluator_integration_stop",
+    "BobIvans/super": "deepseek_v4_1_flash_1214_four_mi300x_tp4_inference",
+    "BobIvans/studious-pancake": "existing_repo_intel_market_intelligence_simulation_sender_free_paper_shadow"
+  },
+  "execution": {
+    "dispatch_enabled": false,
+    "gpu_launch_enabled": false,
+    "paid_api_enabled": false,
+    "wan_generation_enabled": false,
+    "social_publish_enabled": false,
+    "ad_spend_enabled": false,
+    "browser_observation_enabled": false,
+    "audio_capture_enabled": false,
+    "commerce_order_acceptance_enabled": false,
+    "medicine_workflows_enabled": false,
+    "wallet_or_financial_actions_enabled": false,
+    "max_logical_sessions": 1000,
+    "max_active_workers": 0,
+    "max_active_inference_requests": 0,
+    "max_gpu_jobs": 0,
+    "max_external_api_calls": 0,
+    "max_ad_spend_usd": 0,
+    "max_paid_generation_spend_usd": 0
+  },
+  "future_pilot_proposal": {
+    "requires_separate_owner_approval": true,
+    "initial_cpu_tool_workers": 8,
+    "initial_single_card_inference_requests": 1,
+    "gpu_jobs_per_approved_allocation": 1,
+    "logical_session_limit": 1000,
+    "note": "Proposal only; these values are not active settings or authorization."
+  },
+  "resource_lanes": [
+    {
+      "id": "miniature-amd-credit",
+      "owner": "BobIvans/miniature-infrence",
+      "hardware": "one_physical_mi300x_gfx942",
+      "sequence": [
+        "Task 001 local control plane",
+        "Task 002 single-card qualification"
+      ],
+      "exact_1017_tp1": "BLOCKED_UNQUALIFIED",
+      "spend_enabled": false
+    },
+    {
+      "id": "super-tp4",
+      "owner": "BobIvans/super",
+      "hardware": "four_physical_mi300x_tp4",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "baseline": "vLLM_ROCm_AITER_candidate_baseline",
+      "exclusive_four_gpu_lease_required": true,
+      "spend_enabled": false
+    },
+    {
+      "id": "local-audio-dsp",
+      "owner": "desktop_audio_adapter",
+      "hardware": "local_audio_interface_cpu_or_device_dsp",
+      "remote_model_in_monitoring_loop": false,
+      "enabled": false
+    },
+    {
+      "id": "wan-video",
+      "owner": "media_provider_adapter",
+      "provider_assumption": "Alibaba Wan 3.0",
+      "execution": "asynchronous_external_job",
+      "enabled": false
+    }
+  ],
+  "memory_tiers": [
+    {
+      "tier": "hot",
+      "contents": "current_task_state_and_request_local_kv",
+      "placement": "gpu_hbm_when_available"
+    },
+    {
+      "tier": "warm",
+      "contents": "recent_summaries_and_reusable_context",
+      "placement": "host_dram_or_pinned_memory_only_when_supported_and_tested"
+    },
+    {
+      "tier": "cold",
+      "contents": "immutable_source_objects_and_task_artifacts",
+      "placement": "encrypted_durable_storage"
+    },
+    {
+      "tier": "search",
+      "contents": "versioned_metadata_graph_and_embeddings",
+      "placement": "rebuildable_derived_indexes"
+    }
+  ],
+  "commerce_policy": {
+    "air_filters": {
+      "status": "PROPOSED",
+      "gates": [
+        "supplier_identity",
+        "product_identity",
+        "filter_class",
+        "CADR",
+        "test_evidence",
+        "truthful_claims",
+        "warranty_and_returns"
+      ],
+      "medical_claims": "deny_unless_lawfully_approved_and_substantiated"
+    },
+    "low_emf_spaces": {
+      "status": "RESEARCH_ONLY",
+      "allowed_framing": "measured_low_emf_environment_with_traceable_measurement_report",
+      "denied_claims": [
+        "absolute_emf_free",
+        "radiation_proof",
+        "unsubstantiated_health_protection_or_treatment"
+      ]
+    },
+    "luxury_vehicles": {
+      "status": "PROPOSED",
+      "mode": "verified_dealer_vehicle_discovery_and_lead_generation",
+      "gates": [
+        "seller_authority",
+        "VIN_identity",
+        "title_and_ownership_checks_where_available",
+        "condition_and_inspection",
+        "price_fees_import_tax_disclosure",
+        "buyer_consent"
+      ],
+      "agent_custody_of_funds": false
+    },
+    "medicines": {
+      "default": "DENY",
+      "prescription_medicines": "DENY",
+      "controlled_or_recreational_drugs": "DENY",
+      "dropshipping": "DENY",
+      "future_otc_exception": "licensed_pharmacy_partner_only_after_local_licensing_product_registration_fulfilment_and_platform_review",
+      "latvia": {
+        "online_distribution": "non_prescription_only_by_pharmacy_with_required_specific_licence_or_notification",
+        "tiktok_ads": "OTC_may_be_allowed_for_registered_products_with_18_plus_restriction; prescription_not_allowed",
+        "x_ads": "DENY_for_latvia_OTC_targeting_because_latvia_is_not_in_current_x_otc_market_list"
+      }
+    }
+  },
+  "media": {
+    "video": {
+      "provider_assumption": "Alibaba Wan 3.0",
+      "mode": "asynchronous",
+      "outputs": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "max_clip_seconds": 30,
+      "paid_calls_enabled": false,
+      "campaigns_enabled": false,
+      "requires_user_connected_generator": "Runway"
+    },
+    "social": {
+      "platforms": [
+        "TikTok",
+        "X"
+      ],
+      "default": "draft_only",
+      "official_apis_only": true,
+      "human_approval_required_for_publish": true,
+      "paid_ads_spend_usd": 0
+    },
+    "music": {
+      "real_time_processing": "local_dsp_only",
+      "cloud_llm_in_monitoring_path": false,
+      "dry_wet_recordings": true,
+      "rights_provenance_required": true,
+      "audio_capture_enabled": false,
+      "video_campaigns": [
+        {
+          "id": "MUSIC-VIDEO-A-FLIRT-NIGHT-CITY",
+          "title": "Флирт / ночной город",
+          "format": "9:16",
+          "target_duration_seconds": 22,
+          "direction": [
+            "nocturnal urban rap",
+            "wet city reflections",
+            "black and chrome",
+            "amber headlights",
+            "playful romantic tension"
+          ],
+          "cast": "original fictional adult characters only",
+          "soundtrack_policy": "ICEGERGERT — Флирт only if the exact recording is licensed for the territory/post or selected from the platform's authorized music library; otherwise render without it and attach separately licensed/original audio",
+          "generation_prompt": "Original 9:16 cinematic Russian urban-rap music-video visual, 22 seconds, nocturnal European city after rain, reflective asphalt, black and silver palette with amber headlights and subtle red neon, two stylish fictional adult characters exchanging a playful glance outside a modern unbranded coupe, editorial streetwear, luxury-nightlife atmosphere, expressive close-up shots, smooth gimbal push-in, controlled handheld performance shots, fast rhythmic match cuts, tasteful film grain, realistic skin, premium music-video cinematography. Keep the same two original characters and wardrobe consistent across shots. No real celebrities, no lookalikes, no logos, no copied choreography, no visible brand marks, no weapons, no dangerous driving, no text artifacts, no generated lyrics."
+        },
+        {
+          "id": "MUSIC-VIDEO-B-NEON-POP-RAP",
+          "title": "Неон / pop-rap energy",
+          "format": "9:16",
+          "target_duration_seconds": 20,
+          "direction": [
+            "Y2K-inspired pop-rap",
+            "pink cyan lilac neon",
+            "arcade and backstage",
+            "fashion transitions",
+            "playful energy"
+          ],
+          "cast": "original fictional adult performer or duo only",
+          "soundtrack_policy": "original/licensed audio or platform-authorized music catalogue only",
+          "generation_prompt": "Original 9:16 high-energy melodic pop-rap visual, 20 seconds, fictional adult performer in a futuristic Y2K city arcade and glossy backstage corridor, pink, electric blue and lavender lights, playful romantic confidence, fashion-editorial styling, mirror reflections, animated light trails and floating abstract shapes, rhythmic jump cuts, whip-pan transitions, precise beat-synced edits, clean close-ups and wide dance-floor shots, bright polished music-video finish. Preserve character identity and outfit continuity across shots. No real artist likeness, no celebrity face, no cloned voice, no copied choreography, no copyrighted logos, no lyrics or illegible text."
+        }
+      ]
+    }
+  },
+  "workstreams": [
+    {
+      "id": "W008-01",
+      "owner": "miniature-infrence",
+      "title": "Goal/Event/Task integration contracts",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-02",
+      "owner": "miniature-infrence",
+      "title": "1000 logical-session simulator and resource governor",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-03",
+      "owner": "miniature-infrence+RepoIntel",
+      "title": "Dynamic Memory, Context Compiler and private Vault adapters",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-04",
+      "owner": "miniature-infrence",
+      "title": "Consent-bound observation connectors and secret redaction",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-05",
+      "owner": "miniature-infrence",
+      "title": "Codex/research/implementation/reviewer worker adapters",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-06",
+      "owner": "miniature-infrence",
+      "title": "Single-card AMD credit lane",
+      "status": "BLOCKED_ON_TASK_001_AND_OWNER_APPROVAL"
+    },
+    {
+      "id": "W008-07",
+      "owner": "super",
+      "title": "Four-card TP4 route and exact 1214 benchmark contract",
+      "status": "PROPOSED_SEPARATE_RESOURCE_LANE"
+    },
+    {
+      "id": "W008-08",
+      "owner": "miniature-infrence",
+      "title": "Wan 3.0 asynchronous media job adapter",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-09",
+      "owner": "miniature-infrence",
+      "title": "TikTok/X draft-only publishing connectors",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-10",
+      "owner": "miniature-infrence",
+      "title": "Ads approval, claims and zero-spend budget gate",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-11",
+      "owner": "product-adapter",
+      "title": "Air-filter catalog and supplier evidence",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-12",
+      "owner": "product-adapter",
+      "title": "Low-EMF measurement evidence schema",
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "id": "W008-13",
+      "owner": "product-adapter",
+      "title": "Luxury-vehicle verified listing and consented leads",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-14",
+      "owner": "policy-engine",
+      "title": "Medicine deny policy and jurisdiction/platform matrix",
+      "status": "DENY_BY_DEFAULT"
+    },
+    {
+      "id": "W008-15",
+      "owner": "desktop-audio-adapter",
+      "title": "Local real-time audio and Auto-Tune bridge",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-16",
+      "owner": "miniature-infrence",
+      "title": "Independent cross-domain evaluator and aggregate receipts",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-17",
+      "owner": "creator-media-adapter",
+      "title": "Two original Russian-rap vertical music videos: nocturnal flirt and neon pop-rap",
+      "status": "PROPOSED_DRAFTS_ONLY",
+      "acceptance": [
+        "original fictional adult characters",
+        "no real-artist likeness or voice cloning",
+        "licensed audio or platform-approved catalogue",
+        "9:16 masters plus clean no-music masters",
+        "human approval before upload"
+      ]
+    },
+    {
+      "id": "W008-18",
+      "owner": "miniature-infrence",
+      "title": "Replaceable service registry for Web3 data, privacy Vault, inference providers, DAW/audio, video and social APIs",
+      "status": "PROPOSED",
+      "acceptance": [
+        "common adapter contract",
+        "least privilege and data classification",
+        "cost and idempotency receipts",
+        "read-only Web3 default",
+        "no external action without approval"
+      ]
+    },
+    {
+      "id": "W008-19",
+      "owner": "desktop-media-adapter",
+      "title": "Live Creator Control Room and OBS session orchestration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-20",
+      "owner": "miniature-infrence",
+      "title": "Live agent copilots for chat, markers, clipping, captions and reliability",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-21",
+      "owner": "desktop-audio-adapter",
+      "title": "Auto-Tune iteration engine with versioned profiles and local DSP A/B",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-22",
+      "owner": "creator-media-adapter",
+      "title": "Rights-aware song, album, music-video and film production pipeline",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-23",
+      "owner": "platform-adapters",
+      "title": "Cross-platform live and distribution capability registry",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "W008-24",
+      "owner": "campaign-adapter",
+      "title": "Music, film, AI app advertisements and sponsorships hub",
+      "status": "PROPOSED_DRAFT_ONLY"
+    },
+    {
+      "id": "W008-25",
+      "owner": "web3-adapter",
+      "title": "Read-only creator rights, royalty proposals and inference usage receipts",
+      "status": "PROPOSED_READ_ONLY"
+    }
+  ],
+  "acceptance": {
+    "logical_scale_simulation": "1000_tasks_with_durable_state_and_bounded_dispatch",
+    "duplicate_event_replay": "idempotent",
+    "lease_fencing": "stale_writer_rejected",
+    "budgets": "parent_child_limits_enforced",
+    "stop": "out_of_band_stop_blocks_dispatch",
+    "vault": "source_hash_provenance_secret_redaction_retention_export_delete_restore",
+    "inference": "exact_hardware_model_runtime_and_separate_input_cached_output_code_counters",
+    "media": "async_job_receipts_rights_and_cost_caps",
+    "social": "draft_only_until_human_approval",
+    "ads": "zero_spend_until_separate_approval",
+    "commerce": "supplier_and_product_evidence_no_unsubstantiated_health_claims",
+    "medicine": "prescription_and_unlicensed_medicine_flows_denied",
+    "audio": "local_monitoring_round_trip_latency_and_underrun_tests",
+    "release": "independent_evaluator_and_human_merge_approval"
+  },
+  "service_registry": [
+    {
+      "domain": "web3",
+      "services": [
+        "Solana RPC/WebSocket",
+        "Yellowstone gRPC via Helius/Triton/QuickNode",
+        "Jupiter quote/route endpoints"
+      ],
+      "default_access": "read_only",
+      "signing": "disabled"
+    },
+    {
+      "domain": "privacy",
+      "services": [
+        "existing Supabase Postgres/Auth/RLS",
+        "Supabase Vault for secrets",
+        "private S3-compatible object store with envelope/client-side encryption"
+      ],
+      "default_access": "least_privilege"
+    },
+    {
+      "domain": "inference",
+      "services": [
+        "vLLM + ROCm + AITER on approved MI300X lanes",
+        "official OpenAI API adapter",
+        "official Gemini API adapter"
+      ],
+      "routing_owner": "Miniature Inference"
+    },
+    {
+      "domain": "music",
+      "services": [
+        "REAPER OSC or documented DAW control",
+        "Antares Auto-Tune local low-latency/live plugin",
+        "local ASR and licensed-media stem tools",
+        "Suno optional for original music"
+      ],
+      "realtime_processing": "local DSP"
+    },
+    {
+      "domain": "video",
+      "services": [
+        "Runway",
+        "replaceable Wan/fal-compatible media adapter"
+      ],
+      "run_mode": "asynchronous"
+    },
+    {
+      "domain": "distribution",
+      "services": [
+        "TikTok Content Posting API",
+        "X API",
+        "X Ads API"
+      ],
+      "default_action": "draft_only"
+    },
+    {
+      "domain": "commerce",
+      "services": [
+        "Shopify or replaceable catalog adapter"
+      ],
+      "scope": "ordinary goods and verified vehicle lead generation only"
+    }
+  ],
+  "external_references": [
+    "https://solana.com/developers/docs/payments/accept-payments/indexing",
+    "https://supabase.com/docs/guides/database/vault",
+    "https://docs.vllm.ai/en/stable/getting_started/installation/gpu/",
+    "https://developers.tiktok.com/docs/en/content-posting-api-overview",
+    "https://developers.tiktok.com/docs/en/content-posting-api-media-requirements",
+    "https://help.antarestech.com/hc/en-us/articles/42858099043092-AutoTune-Best-Practices",
+    "https://www.reaper.fm/sdk/osc/osc.php",
+    "https://dev.twitch.tv/docs/eventsub/",
+    "https://dev.twitch.tv/docs/chat",
+    "https://developers.google.com/youtube/data/live/guides/implementation/broadcasts-and-streams",
+    "https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram/",
+    "https://developers.tiktok.com/docs/en/content-posting-api-overview",
+    "https://developers.tiktok.com/docs/en/content-sharing-guidelines",
+    "https://developer.spotify.com/policy",
+    "https://developer.spotify.com/documentation/web-api",
+    "https://help.antarestech.com/hc/en-us/articles/42858099043092-AutoTune-Best-Practices"
+  ],
+  "creator_super_app": {
+    "status": "PROPOSED",
+    "screens": [
+      "Studio Home",
+      "Live Control Room",
+      "Vocal & Music Studio",
+      "Video & Film Studio",
+      "Distribution Hub",
+      "Ads & Sponsorships",
+      "AI / Inference",
+      "Web3 & Rights",
+      "Privacy & Vault",
+      "Control & Approvals"
+    ],
+    "canonical_objects": [
+      "CreatorProject",
+      "Session",
+      "MediaAsset",
+      "RightsRecord",
+      "Task",
+      "Event",
+      "RenderJob",
+      "DistributionPackage",
+      "Campaign",
+      "AnalyticsSnapshot",
+      "RevenueReceipt"
+    ],
+    "live_pipeline": [
+      "local_DAW_DSP_monitoring",
+      "OBS_encoder",
+      "platform_connectors",
+      "authorized_chat_events",
+      "event_bus",
+      "agent_copilots"
+    ],
+    "agent_roles": [
+      "Executive Producer",
+      "Recording Engineer",
+      "Live Director",
+      "Chat Moderator",
+      "Clip/Localization Editor",
+      "Film Editor",
+      "Music Release Manager",
+      "Ads Strategist",
+      "Ads Operator",
+      "Rights & Compliance Reviewer",
+      "Web3 Observer",
+      "Inference Governor"
+    ],
+    "default_policy": "draft_and_suggestion_first",
+    "one_control_plane": "Miniature Inference"
+  },
+  "audio": {
+    "live_vocal_chain": {
+      "path": [
+        "MIC",
+        "INPUT_GAIN",
+        "LIGHT_NOISE_CONTROL_DEESS",
+        "AUTOTUNE",
+        "COMPRESSOR",
+        "EQ",
+        "FX",
+        "STREAM_BUS",
+        "RECORD_BUS"
+      ],
+      "local_dsp_only": true,
+      "cloud_llm_in_monitoring_path": false,
+      "record_dry_and_processed_separately": true,
+      "profiles": [
+        "vocal_range",
+        "key_scale",
+        "retune_speed",
+        "humanize",
+        "flex_tune",
+        "mode",
+        "formant_vibrato_if_supported",
+        "buffer_size",
+        "sample_rate",
+        "audio_interface",
+        "round_trip_latency",
+        "bypass_map"
+      ],
+      "iteration": [
+        "dry_reference_take",
+        "suggest_key_scale",
+        "generate_2_or_3_presets",
+        "local_A_B_listen",
+        "measure_round_trip_cpu_underruns_artifacts",
+        "save_versioned_preset",
+        "human_confirm_live_changes",
+        "HQ_mix_pass"
+      ],
+      "safe_failure": "restore_last_known_good_or_dry_bypass",
+      "plugin_latency_note": "Antares figures are plugin latency only; measure full mic-to-headphones round trip on the actual device"
+    }
+  },
+  "live_streaming": {
+    "studio_encoder": "OBS Studio or equivalent local encoder",
+    "stream_key_storage": "OS secret store or private Vault; never expose to agents",
+    "user_controls": [
+      "explicit_start_recording",
+      "explicit_start_broadcast",
+      "explicit_stop",
+      "visible_capture_indicator",
+      "global_STOP"
+    ],
+    "live_recording": [
+      "local_master",
+      "stream_mix",
+      "dry_vocal",
+      "processed_vocal",
+      "instrumental",
+      "camera",
+      "timestamps",
+      "scene_markers",
+      "project_manifest"
+    ],
+    "ai_agents_do_not_execute_arbitrary_chat_commands": true,
+    "platforms": {
+      "twitch": {
+        "events": "EventSub via WebSocket/Webhook/Conduits",
+        "chat": "EventSub and Twitch API",
+        "stream_encoder": "OBS/external encoder",
+        "moderation": "minimum OAuth scopes; suggestions first; actions constrained and logged",
+        "status": "SUPPORTED_WITH_USER_AUTH"
+      },
+      "youtube": {
+        "live_api": "Create/manage broadcasts and stream resources; encoder sends stream via ingest such as RTMP",
+        "status": "SUPPORTED_WITH_OAUTH_AND_CHANNEL_PERMISSIONS",
+        "first_test": "private_or_unlisted"
+      },
+      "instagram": {
+        "live_comments": "Webhook on owned live media after permissions, App Review and Advanced Access",
+        "start_broadcast": "not_assumed_from_webhook",
+        "reels_publishing": "separate official capability and eligibility review",
+        "status": "SUPPORTED_WITH_REVIEW_OR_MANUAL_FALLBACK"
+      },
+      "tiktok": {
+        "content_posting": "Direct Post or Upload Draft through authorized Content Posting API",
+        "live_control": "no generic public LIVE control capability assumed; verify separately",
+        "unaudited_direct_post": "private viewing restriction and user caps apply",
+        "status": "DRAFT_OR_MANUAL_UNTIL_AUDIT_AND_ELIGIBILITY"
+      },
+      "spotify": {
+        "role": "permitted link-outs and limited attributed metadata where policy allows",
+        "audio_source_for_live_video_ads_or_film": false,
+        "agent_voice_playback_control": false,
+        "sync_sound_recordings_to_visual_media": false,
+        "non_interactive_webcasting": false,
+        "scrape_or_ai_train_or_ad_profile": false,
+        "distribution": "use an independent music distributor/label delivery workflow; not Spotify playback API",
+        "status": "RESTRICTED_LINKOUT_ONLY"
+      }
+    },
+    "ads": {
+      "supported_platform_adapter_candidates": [
+        "TikTok Ads",
+        "X Ads",
+        "Meta Ads",
+        "Google Ads"
+      ],
+      "campaign_types": [
+        "music releases",
+        "albums",
+        "music videos",
+        "live events",
+        "films",
+        "creator clips",
+        "AI inference product demos",
+        "ordinary product campaigns"
+      ],
+      "default_state": "DRAFT",
+      "spend_usd": 0,
+      "sensitive_targeting": false,
+      "fake_engagement": false,
+      "owner_approval_required": true
+    }
+  },
+  "music_release_pipeline": [
+    "idea",
+    "demo",
+    "song_project",
+    "vocal_recording",
+    "edit",
+    "mix",
+    "master",
+    "rights_clearance",
+    "release_package",
+    "distributor_delivery",
+    "DSP_stores",
+    "promotion",
+    "analytics"
+  ],
+  "film_pipeline": [
+    "development",
+    "preproduction",
+    "production",
+    "postproduction",
+    "rights_release",
+    "delivery"
+  ],
+  "web3_creator_rights": {
+    "status": "RESEARCH_AND_READ_ONLY",
+    "allowed": [
+      "read_only_chain_indexing",
+      "content_hash_and_timestamp_receipts",
+      "royalty_split_proposals",
+      "payment_receipts",
+      "inference_usage_receipts"
+    ],
+    "disabled": [
+      "private_key_storage",
+      "agent_wallet_signing",
+      "token_launch",
+      "DEX_orders",
+      "lending",
+      "collateral_transfer",
+      "unreviewed_royalty_payouts"
+    ],
+    "mainnet_contract_actions": "disabled_until_independent_audit_and_owner_approval"
+  },
+  "platform_capability_values": [
+    "SUPPORTED",
+    "SUPPORTED_WITH_REVIEW",
+    "MANUAL_ONLY",
+    "NOT_SUPPORTED",
+    "UNKNOWN"
+  ]
+}
