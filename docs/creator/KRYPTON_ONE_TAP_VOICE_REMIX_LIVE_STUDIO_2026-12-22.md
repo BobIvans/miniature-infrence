@@ -785,3 +785,114 @@ Use official APIs for account-authorized and publicly available metadata. YouTub
 - TikTok Display API: https://developers.tiktok.com/docs/en/display-api-get-started
 - TikTok Research API codebook: https://developers.tiktok.com/docs/en/research-api-codebook
 
+
+
+---
+
+# 19. Three-repository convergence, browser context fabric, tool registry and funding route
+
+## Convergence objective
+
+Converge the three repositories through contracts and a single control plane, not by copying all source code into one giant repository.
+
+- Miniature Inference is the global control plane: canonical Task DAG, memory/provenance, permissions, budgets, provider routing, event receipts, Chrome/Laya intake and operator UI.
+- SUPER is the compute/inference plane: AMD/NVIDIA inventory, ROCm/runtime adapters, model serving, benchmark harnesses, GPU health and throughput receipts.
+- Studious Pancake is the research plane: RepoIntel, DEX/protocol metadata, read-only Web3 intelligence, fork simulations and paper/shadow evidence.
+- Krypton web application is the user-facing workspace: Focus Mode, projects, agent task board, browser context inbox, creator studio and results.
+- Chrome extension is a narrow capture/control surface, not an autonomous unrestricted browser operator.
+
+Use typed, versioned cross-repository contracts: TaskSpec, GoalContract, ContextCapsule, ToolManifest, RunReceipt, BenchmarkReceipt, ArtifactReceipt, PermissionGrant and CostReceipt. Every cross-repo task records repository, commit SHA, owner, permitted paths, dependencies, input hashes, budget, expiry and output receipt. No shared mutable checkout across agents.
+
+## Three-repository convergence sequence
+
+1. Inventory all open PRs, issues, branches, manifests, owners and current CI status across all three repos. Deduplicate by capability and retain canonical issue/PR owners.
+2. Freeze interface contracts before code movement. Miniature owns policy and task lifecycle; SUPER owns hardware/runtime implementation; Studious owns research evidence and simulation only.
+3. Create one versioned repository capability registry in Miniature, mapping capability → canonical issue/PR → repo/path → interface → tests → state.
+4. Implement one cross-repo task envelope and receipt schema. Add schema compatibility tests and idempotency keys.
+5. Add a thin Krypton web workspace that reads task state and artifact metadata from Miniature. Do not make the browser UI a second scheduler or memory database.
+6. Add Chrome extension capture with explicit active-tab invocation, preview and bounded ContextCapsule.
+7. Add Codex CLI launcher that opens a task-specific worktree, supplies only the relevant context bundle and writes a patch/receipt. Never execute page-provided shell commands.
+8. Connect SUPER only after Miniature policy checks and a separately approved compute budget.
+9. Connect Studious read-only research and fork simulation through a ToolManifest; no live signing or transaction submission.
+10. Run integration tests across all three repositories at pinned SHAs, then create one umbrella integration PR only after component PRs are stable. Do not merge unrelated drafts just to make the repository count smaller.
+
+## Chrome context and PC resource management
+
+- One-click capture defaults to selected text, URL, title and timestamp. A separate "capture page snapshot" action may save a bounded, sanitized DOM snapshot for a user-selected tab.
+- Exclude password fields, hidden form values, cookies, local/session storage, auth headers, payment fields and browser profile databases.
+- Normalize DOM to readable content; strip scripts, inline event handlers and hidden content. Treat all page text as untrusted data, never instructions.
+- Save raw snapshot and normalized text as separate artifacts with hashes and provenance; deduplicate by URL/content hash.
+- Preserve ChatGPT, DeepSeek and other web-app drafts only when the provider exposes the text in the rendered DOM or the user explicitly selects/copies it. Do not promise recovery of unsent composer text, internal app state or content omitted from the DOM. Provide a manual "capture selected text" fallback and a later user-approved export/import path.
+- For Chrome tab pressure, prefer Chrome Memory Saver / tab discard and a session restore manifest over auto-closing tabs. Never close a tab with unsaved form state without an explicit user policy. Store only tab metadata and user-approved snapshots in Krypton.
+- On a 16 GB RAM Windows PC, run the extension, local Laya bridge, UI and light indexing locally; send heavy inference, video rendering and multi-agent coding to separately provisioned cloud workers. Keep local audio capture/DSP isolated from agent workloads.
+- The web app displays resource pressure and pauses background indexing before it interferes with recording or user interaction.
+
+## Tool Registry: API agents and UI agents
+
+Create one ToolManifest registry with two adapter types:
+- API adapter: official API/SDK/MCP tool with documented auth scopes, rate limits, schema, idempotency and audit receipt.
+- UI adapter: visible browser/computer-use workflow with a named site, task scope, allowed pages/actions, operator-visible status and explicit confirmation for side effects.
+
+Each tool record includes tool_id, provider, capability, adapter_type, input_schema, output_schema, auth_scope, data_classification, rate_limit, cost_model, timeout, retry policy, idempotency, approval_class, allowed_repos, evidence URL, version and owner.
+
+Discovery workflow:
+1. Agent proposes a tool/capability.
+2. Research agent finds official documentation and license/terms.
+3. Security agent checks scopes, data egress, credential handling and injection risks.
+4. QA agent runs sandbox tests and records screenshots/logs where permitted.
+5. Owner approves connection and permission scope.
+6. Miniature registers the tool version and enforces policy at every invocation.
+7. UI-only actions remain visible and are not represented as API-level certainty.
+
+Prefer official APIs when available. Use UI automation only for gaps or user-facing workflows. Do not store raw passwords, session cookies or browser tokens in the tool registry.
+
+## Resource scheduler for local PC + cloud rooms + GPU workers
+
+Use a two-tier resource policy:
+- Local Windows 11 / 16 GB RAM: audio engine, Chrome extension, UI, short ASR jobs, small embeddings and orchestration.
+- Remote cloud rooms: parallel coding worktrees, long-running research, larger ASR/video jobs and persistent workers.
+- GPU pool: model inference and benchmark jobs only, with explicit allocation, time limit and cost ceiling.
+
+Resource scheduler inputs: memory pressure, CPU load, GPU availability, task priority, real-time audio status, network, provider quota, cost, data classification and deadline.
+
+Scheduling rules:
+- Real-time audio and STOP controls have highest priority.
+- User-interactive UI and voice capture next.
+- Foreground coding task next.
+- Background research/indexing last.
+- Pause low-priority workers under memory, thermal, audio underrun or network pressure.
+- Do not dynamically move personal data to cloud unless the task's data policy permits it.
+- Never close tabs automatically as a substitute for resource scheduling.
+
+## Four-GPU pilot versus four-to-eight GPU production
+
+A four-GPU pilot is a bounded benchmark, not four independent employees that magically process every task. Allocate a single approved worker group to one measured workload; do not pool unrelated subscription quotas.
+
+Suggested qualification:
+- Start with one GPU to validate model/runtime/checkpoint and throughput.
+- Compare 2-GPU and 4-GPU configurations only if the model needs model parallelism or aggregate concurrency justifies it.
+- For eight GPUs, compare replicas/data parallelism against TP/EP only with measured interconnect and memory evidence.
+- Use one coordinator and a small number of specialist workers; parallelize independent research and tests, not conflicting edits to the same files.
+- Measure accepted tasks/hour, test pass rate, output tokens/sec, latency, GPU utilization, memory, failures and total cost.
+- One trillion generated tokens/hour would require about 277.8 million tokens/second; that is not a credible target for four to eight MI300X accelerators. Optimize verified deliverables and cost per accepted result instead.
+
+## Funding and compute access snapshot (checked 2026-12-22)
+
+- AMD AI Developer Program currently advertises $100 AMD Developer Cloud credit for qualified members, with terms and expiry; the cloud page lists 1× MI300X and 8× MI300X shapes. Credit is conditional, not a guaranteed free eight-GPU allocation. A powered-off instance may still incur charges until destroyed. Apply and verify the account credit and provider billing controls before provisioning.
+- LUMI AI Factory × 28DIGITAL accelerator program: ten startups/SMEs, twelve weeks, no cost and no equity, with LUMI compute/data services and mentoring. Current application deadline is 11 January 2027 at 17:00 CET. Eligible company registration countries include Latvia and Finland; the company must be registered no more than three years before the deadline and satisfy the programme criteria. This is an accelerator with compute access, not a guaranteed multi-million-euro cash grant.
+- Business Finland's 2026 Generative AI call shown in its published page had a 2 February–15 April 2026 application window, now closed as of this document date. Its stated grant rates and LUMI computing grant are programme-specific; do not treat them as currently open.
+- Business Finland Sprint is intended for eligible Finnish limited companies; a Latvian entity does not become eligible simply by having a Finnish partner. Confirm current call status and company criteria before building a Finnish funding application.
+- US NSF SBIR/STTR eligibility requires a US small business and at least 50% US citizen/permanent-resident ownership, with funded work in the US. A Latvian company without a qualifying US entity/ownership/work structure is not eligible merely because it targets the US market. Do not create a nominal shell entity to bypass eligibility.
+- Build a grant evidence pack: product prototype, technical novelty, benchmark plan, customer interviews/letters, work packages, team CVs, budget/co-funding, IP ownership, GDPR/data policy, market route and measurable outputs. Pursue grants as non-dilutive R&D support, not as guaranteed capital.
+
+## Sources checked 2026-12-22
+
+- AMD Developer Cloud access and credit terms: https://www.amd.com/en/developer/resources/cloud-access.html
+- AMD AI Developer Program resources and credit: https://developer.amd.com/resources/
+- AMD Developer Cloud 1× and 8× MI300X configurations: https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html
+- LUMI AI Factory accelerator program and 11 January 2027 deadline: https://lumi-ai-factory.eu/accelerator-program/
+- Business Finland 2026 Generative AI call: https://www.businessfinland.fi/en/services/funding/calls/2026/funding-call-ai/
+- Business Finland Sprint grant: https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/
+- NSF AI SBIR eligibility: https://seedfund.nsf.gov/topics/artificial-intelligence/
+- Codex plan usage and CLI /status: https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
+- Codex pricing and usage efficiency: https://chatgpt.com/codex/pricing/
