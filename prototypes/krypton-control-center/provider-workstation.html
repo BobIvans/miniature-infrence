@@ -89,7 +89,7 @@ audio,video{width:100%;margin-top:8px}a{color:#9fe0ef}code{color:#d5caff}
     </div>
     <p class="tiny muted" id="capture-chunks">Сегментов: 0 · IndexedDB: ожидает инициализации</p>
     <div class="field"><label for="session-select">Сохранённые сессии</label><select id="session-select"><option value="">Нет загруженных сессий</option></select></div>
-    <div class="btnrow"><button class="btn" id="refresh-sessions">Обновить список</button><button class="btn" id="export-selected-session">Экспортировать выбранную сессию</button></div>
+    <div class="btnrow"><button class="btn" id="refresh-sessions">Обновить список</button><button class="btn" id="export-selected-session">Экспортировать выбранную сессию</button><button class="btn" id="export-selected-manifest">Экспортировать SHA-256 manifest</button><button class="btn danger" id="delete-selected-session">Удалить сессию</button></div>
   </section>
   <section class="card">
     <h3>Сессия → транскрипт → DecisionCards</h3>
@@ -122,11 +122,12 @@ audio,video{width:100%;margin-top:8px}a{color:#9fe0ef}code{color:#d5caff}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-let db=null,stream=null,recorder=null,timer=null,startedAt=0,elapsedBeforePause=0,seq=0,currentSession="",chunks=0,taskPayload=null;
+let db=null,stream=null,recorder=null,timer=null,startedAt=0,elapsedBeforePause=0,seq=0,currentSession="",chunks=0,taskPayload=null,startedAtIso="",writeQueue=Promise.resolve();
 function log(title,detail){const line=document.createElement("div");line.className="event";const strong=document.createElement("strong");strong.textContent=title;const small=document.createElement("small");small.textContent=new Date().toLocaleTimeString("ru-RU")+" · LOCAL · "+detail;line.append(strong,small);$("event-log").prepend(line)}
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("krypton-voice-local-v1",1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains("chunks"))d.createObjectStore("chunks",{keyPath:["sessionId","sequence"]});if(!d.objectStoreNames.contains("sessions"))d.createObjectStore("sessions",{keyPath:"sessionId"})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function tx(store,mode,fn){return new Promise((resolve,reject)=>{const t=db.transaction(store,mode),s=t.objectStore(store);let result;try{result=fn(s)}catch(e){reject(e);return}t.oncomplete=()=>resolve(result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
 function getChunks(session){return new Promise((resolve,reject)=>{const t=db.transaction("chunks","readonly"),req=t.objectStore("chunks").getAll();req.onsuccess=()=>resolve(req.result.filter(x=>x.sessionId===session).sort((a,b)=>a.sequence-b.sequence));req.onerror=()=>reject(req.error)})}
+async function sha256Blob(blob){try{if(!window.crypto||!crypto.subtle)return null;const digest=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return null}}
 function fmt(ms){const n=Math.floor(ms/1000);return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,"0")).join(":")}
 function updateClock(){const elapsed=elapsedBeforePause+(recorder&&recorder.state==="recording"?Date.now()-startedAt:0);$("capture-time").textContent=fmt(elapsed);$("capture-progress").style.width=Math.min(100,elapsed/3600000*100)+"%";if(elapsed>=3600000&&recorder&&recorder.state!=="inactive")stopCapture(true)}
 function mediaType(){return recorder&&recorder.mimeType||"video/webm"}
@@ -136,10 +137,37 @@ try{
 const mode=$("capture-mode").value;let tracks=[];
 if(mode==="mic"||mode==="both"){const mic=await navigator.mediaDevices.getUserMedia({audio:true});tracks=tracks.concat(mic.getAudioTracks())}
 if(mode==="screen"||mode==="both"){const display=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});tracks=tracks.concat(display.getVideoTracks(),display.getAudioTracks());display.getTracks().forEach(t=>t.addEventListener("ended",()=>stopCapture(false)))}
-stream=new MediaStream(tracks);currentSession="ks-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);seq=0;chunks=0;elapsedBeforePause=0;
-await tx("sessions","readwrite",s=>s.put({sessionId:currentSession,startedAt:new Date().toISOString(),mode:mode,state:"RECORDING",targetSeconds:3600}));
-recorder=new MediaRecorder(stream);recorder.ondataavailable=async e=>{if(e.data&&e.data.size){const item={sessionId:currentSession,sequence:seq++,createdAt:new Date().toISOString(),mimeType:e.data.type,blob:e.data};try{await tx("chunks","readwrite",s=>s.put(item));chunks++;$("capture-chunks").textContent="Сегментов: "+chunks+" · локальное IndexedDB"}catch(err){log("Ошибка локального сохранения","хранилище недоступно или переполнено: "+String(err))}}};recorder.onerror=e=>log("MediaRecorder error",String(e.error||"unknown"));
-recorder.onstop=async()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("capture-status").textContent="ЗАПИСЬ ОСТАНОВЛЕНА";$("capture-status").className="badge warn";$("capture-start").disabled=false;$("capture-pause").disabled=true;$("capture-resume").disabled=true;$("capture-stop").disabled=true;clearInterval(timer);timer=null;try{await tx("sessions","readwrite",s=>s.put({sessionId:currentSession,startedAt:new Date(Date.now()-elapsedBeforePause).toISOString(),mode:$("capture-mode").value,state:"STOPPED",segments:chunks}))}catch(e){log("Session metadata update failed",String(e))}await listSessions();log("Сессия остановлена","сегментов: "+chunks+"; экспорт доступен локально")};
+if(!tracks.length)throw new Error("Источник не предоставил ни одного audio/video track.");
+stream=new MediaStream(tracks);currentSession="ks-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);seq=0;chunks=0;elapsedBeforePause=0;writeQueue=Promise.resolve();startedAtIso=new Date().toISOString();
+await tx("sessions","readwrite",s=>s.put({sessionId:currentSession,startedAt:startedAtIso,mode:mode,state:"RECORDING",targetSeconds:3600}));
+recorder=new MediaRecorder(stream);
+recorder.ondataavailable=e=>{
+ if(!e.data||!e.data.size)return;
+ const item={sessionId:currentSession,sequence:seq++,createdAt:new Date().toISOString(),mimeType:e.data.type,blob:e.data};
+ writeQueue=writeQueue.then(async()=>{
+  item.sha256=await sha256Blob(item.blob);
+  await tx("chunks","readwrite",s=>s.put(item));
+  chunks++;
+  $("capture-chunks").textContent="Сегментов: "+chunks+" · SHA-256: "+(item.sha256?"готов":"недоступен")+" · IndexedDB";
+ }).catch(err=>{
+  log("Ошибка локального сохранения","хранилище недоступно/переполнено: "+String(err));
+  if(recorder&&recorder.state!=="inactive")stopCapture(false);
+ });
+};
+recorder.onerror=e=>log("MediaRecorder error",String(e.error||"unknown"));
+recorder.onstop=async()=>{
+ if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+ $("capture-status").textContent="ЗАПИСЬ ОСТАНОВЛЕНА";$("capture-status").className="badge warn";
+ $("capture-start").disabled=false;$("capture-pause").disabled=true;$("capture-resume").disabled=true;$("capture-stop").disabled=true;
+ clearInterval(timer);timer=null;
+ try{
+  await writeQueue;
+  const endedAt=new Date().toISOString();
+  await tx("sessions","readwrite",s=>s.put({sessionId:currentSession,startedAt:startedAtIso,endedAt:endedAt,mode:mode,state:"STOPPED",segments:chunks,durationMs:elapsedBeforePause}));
+ }catch(e){log("Session metadata update failed",String(e))}
+ await listSessions();
+ log("Сессия остановлена","сегментов: "+chunks+"; все чанки сохранены до закрытия сессии");
+};
 recorder.start(10000);startedAt=Date.now();timer=setInterval(updateClock,500);$("capture-status").textContent="ИДЁТ ЗАПИСЬ · LOCAL";$("capture-status").className="badge good";$("capture-start").disabled=true;$("capture-pause").disabled=false;$("capture-stop").disabled=false;$("capture-chunks").textContent="Сегментов: 0 · пишем в IndexedDB";
 log("Запись началась","выбранный источник: "+mode+"; сегменты по 10 секунд");
 }catch(err){alert("Не удалось начать запись: "+err.message);log("Capture failed",err.message);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
@@ -148,9 +176,30 @@ function pauseCapture(){if(!recorder||recorder.state!=="recording")return;elapse
 function resumeCapture(){if(!recorder||recorder.state!=="paused")return;recorder.resume();startedAt=Date.now();$("capture-pause").disabled=false;$("capture-resume").disabled=true;log("Запись продолжена","local")}
 function stopCapture(auto){if(!recorder||recorder.state==="inactive")return;if(recorder.state==="recording")recorder.requestData();recorder.stop();if(auto)log("Достигнут предел 60 минут","автоматическая остановка записи");}
 async function listSessions(){if(!db)return;return new Promise((resolve,reject)=>{const t=db.transaction("sessions","readonly"),req=t.objectStore("sessions").getAll();req.onsuccess=()=>{const rows=req.result.sort((a,b)=>String(b.startedAt).localeCompare(String(a.startedAt)));const select=$("session-select");if(select){select.innerHTML="";if(!rows.length){const o=document.createElement("option");o.value="";o.textContent="Нет сохранённых сессий";select.append(o)}rows.forEach(row=>{const o=document.createElement("option");o.value=row.sessionId;o.textContent=row.startedAt+" · "+row.mode+" · "+row.state;select.append(o)})}resolve(rows)};req.onerror=()=>reject(req.error)})}
+async function exportManifest(sessionId){
+ if(!db){alert("Локальная база недоступна.");return}
+ const session=sessionId||$("session-select").value;
+ if(!session){alert("Выбери сессию.");return}
+ const data=await getChunks(session);
+ const manifest={sessionId:session,generatedAt:new Date().toISOString(),chunkCount:data.length,chunks:data.map(x=>({sequence:x.sequence,createdAt:x.createdAt,mimeType:x.mimeType,bytes:x.blob.size,sha256:x.sha256||null}))};
+ const blob=new Blob([JSON.stringify(manifest,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=session+".manifest.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ log("SHA-256 manifest exported","segments: "+data.length+"; local only");
+}
+async function deleteSession(sessionId){
+ if(!db||!sessionId){alert("Выбери сессию.");return}
+ if(!confirm("Удалить локальную запись и все её сегменты? Это действие необратимо."))return;
+ await new Promise((resolve,reject)=>{
+  const t=db.transaction(["chunks","sessions"],"readwrite"),chunksStore=t.objectStore("chunks"),req=chunksStore.getAll();
+  req.onsuccess=()=>{req.result.filter(x=>x.sessionId===sessionId).forEach(x=>chunksStore.delete([x.sessionId,x.sequence]));t.objectStore("sessions").delete(sessionId)};
+  t.oncomplete=resolve;t.onerror=()=>reject(t.error);
+ });
+ if(currentSession===sessionId){currentSession="";chunks=0}
+ await listSessions();log("Сессия удалена","локальные chunks удалены: "+sessionId);
+}
 async function exportCapture(sessionId){if(!db){alert("Локальная база недоступна.");return}const session=sessionId||$("session-select").value||currentSession;if(!session){alert("Нет выбранной сессии.");return}const data=await getChunks(session);if(!data.length){alert("Нет сохранённых сегментов в этой сессии.");return}const blob=new Blob(data.map(x=>x.blob),{type:data[0].mimeType||"video/webm"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=session+".webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);log("Экспорт записи","сессия "+session+" · сегментов: "+data.length+" · bytes: "+blob.size)}
 $("capture-start").addEventListener("click",startCapture);$("capture-pause").addEventListener("click",pauseCapture);$("capture-resume").addEventListener("click",resumeCapture);$("capture-stop").addEventListener("click",()=>stopCapture(false));
-$("refresh-sessions").addEventListener("click",listSessions);$("export-selected-session").addEventListener("click",()=>exportCapture($("session-select").value));
+$("refresh-sessions").addEventListener("click",listSessions);$("export-selected-session").addEventListener("click",()=>exportCapture($("session-select").value));$("export-selected-manifest").addEventListener("click",()=>exportManifest($("session-select").value));$("delete-selected-session").addEventListener("click",()=>deleteSession($("session-select").value));
 $("draft-decisions").addEventListener("click",()=>{const text=$("transcript-input").value.trim();if(!text){$("transcript-input").focus();return}const items=text.split(/[.!?\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,12);$("decision-preview").replaceChildren();items.forEach((v,i)=>{const d=document.createElement("div");d.className="event";const b=document.createElement("b");b.textContent="Кандидат "+(i+1);const p=document.createElement("div");p.textContent=v;const tag=document.createElement("small");tag.textContent="UNCONFIRMED · требуется проверка человеком";d.append(b,p,tag);$("decision-preview").append(d)});log("Созданы DecisionCard кандидаты","только по вставленному тексту; ASR not connected")});
 $("clear-transcript").addEventListener("click",()=>{$("transcript-input").value="";$("decision-preview").textContent="Очищено";});
 $("make-action-plan").addEventListener("click",()=>{const text=$("action-text").value.trim();if(!text){$("action-text").focus();return}taskPayload={kind:"TASKSPEC_DRAFT",repo:$("action-repo").value,scope:$("action-scope").value,request:text,dispatch_enabled:false,requires_owner_approval:true,external_calls:0,created_at:new Date().toISOString()};$("task-preview").textContent=JSON.stringify(taskPayload,null,2);$("copy-task").disabled=false;log("TaskSpec preview создан",taskPayload.repo+" · "+taskPayload.scope+" · no dispatch")});
