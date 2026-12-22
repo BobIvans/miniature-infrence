@@ -116,7 +116,7 @@ Cross-repo contracts are versioned. Every code task pins repo + base SHA. Every 
 - krypton-surface-manifest.json: modules, phases, owners and feature flags.
 - examples/voice-to-song-to-clips.task.json: illustrative only; it does not dispatch workers or claim real asset rights.
 
-All schemas reject unknown properties. Contract changes require a version bump or explicit compatibility note. Amounts are decimal strings or integer minor units, never binary floating-point money.
+Schemas set additionalProperties=false at the top level and on nested objects where explicitly declared. A future validator must also enforce cross-field policy rules (including non-billable research/promotional capacity, action/approval mode compatibility, scope inheritance, time ordering and approval replay rejection). Contract changes require a version bump or explicit compatibility note. Amounts are decimal strings or integer minor units, never binary floating-point money.
 
 ## 7. Build sequence
 
