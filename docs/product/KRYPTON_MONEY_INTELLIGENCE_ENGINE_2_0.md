@@ -681,3 +681,184 @@ A 1.25% rate would be a very aggressive financing hypothesis and cannot be adver
 - CoreWeave SEC credit agreement disclosure: https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm
 - CME Term SOFR reference table: https://www.global-rates.com/en/interest-rates/cme-term-sofr/
 - Swiss corporate loan product terms: https://www.postfinance.ch/en/business/products/financing/corporate-financing/corporate-loan.html
+
+
+## 29. UAE/EU/Swiss group architecture and tax controls
+
+This section is an architectural planning model, not personal tax advice, a tax opinion, a legal entity recommendation or a licence. Select countries, legal forms and activities only after qualified local advice and actual substance, contracts, people, management and customer footprint are known.
+
+### 29.1 Separate functions; do not use an empty tax shell
+
+Potential group functions to assess:
+- **UAE HoldCo/IP owner:** holding shares and genuinely developed/owned software IP, strategic group governance and documented licensing.
+- **UAE operating SaaS/technology company:** builds and sells Krypton software, workflow automation, software subscriptions and permitted compute services with real UAE management and resources.
+- **EU local operating companies:** each hotel, hospital-support, real-estate or property-services activity in the country where the assets/people/customers are; local VAT, payroll, property, healthcare and consumer rules apply.
+- **Swiss finance partner:** a FINMA-authorised bank or other appropriately licensed institution supplies regulated deposit, custody, investment, credit or payment services. Krypton provides software, data rooms and workflow orchestration under a carefully reviewed outsourcing/technology agreement. Do not brand Krypton as a private bank or accept deposits/lend to the public unless the relevant licence and capital/regulatory requirements are met.
+- **Asset/project SPVs:** ring-fenced property, hotel or compute assets may be held in local entities where commercial, lender and liability rationale supports it; no artificial fragmentation or tax-only entity chain.
+
+A group chart must record beneficial ownership, directors, decision location, staff, premises, IP development and maintenance, customer contracting entity, risk control, funding/capitalisation, intercompany services, transfer pricing and each entity's tax registrations.
+
+### 29.2 UAE 0% tax is conditional
+
+- Standard UAE corporate-tax framework: 0% on taxable income up to AED 375,000 and 9% above that threshold for ordinary taxable persons.
+- A Qualifying Free Zone Person may have 0% on **Qualifying Income**, not all global group profits. Other taxable income may be subject to 9%.
+- Qualification includes adequate UAE substance, qualifying income/activity, transfer-pricing compliance, audited financial statements and other statutory conditions; registration and filing obligations still apply.
+- Do not assume that banking, financing, leasing, property, healthcare or hospitality income qualifies for the Free Zone 0% rate. Test the exact activity, income counterparty, exclusions, de-minimis limits, IP nexus and current Cabinet/Ministerial Decisions before selecting a Free Zone or writing a price/profit forecast.
+- Separate branches or subsidiaries only for real business reasons; artificial splitting to multiply tax thresholds or manipulate qualifying status is not a compliant design.
+- Cross-border services, withholding, VAT, permanent establishment and Pillar Two rules can still matter. The UAE government says foreign banks operating in Dubai are subject to a 20% tax on annual taxable income under Dubai Law No. 1 of 2024, with a credit mechanism for corporate tax paid; do not put a bank subsidiary in a generic 0% SaaS tax model.
+- A founder's personal tax residence is separate from the company's place of incorporation. A UAE company registration does not automatically make a Latvia-resident founder a UAE tax resident or exempt the founder from Latvian tax. VID's published criteria include a Latvian declared residence or at least 183 days in any relevant 12-month period, with treaty tie-breakers and closer personal/economic ties also relevant. A genuine change of residence needs evidence and the applicable authority process.
+
+Official source checkpoints:
+- UAE FTA Free Zone Persons conditions: https://tax.gov.ae/en/faq.aspx?keyword=Free+Zone+Person
+- UAE Ministry of Finance Corporate Tax: https://mof.gov.ae/en/public-finance/tax/corporate-tax-in-the-uae/
+- UAE Government taxation overview and foreign-bank-in-Dubai tax: https://u.ae/en/information-and-services/finance-and-investment/taxation/other-taxes
+- Latvian VID residence determination: https://www.vid.gov.lv/lv/rezidences-statusa-noteiksana
+
+### 29.3 Swiss private banking and credit partner boundary
+
+- A private-bank brand, custody, deposit-taking, lending, investment management, payments and financial intermediation are distinct regulated activities. A technology provider may supply software but must not take control of client assets or market itself as the regulated institution.
+- FINMA explains when accepting public deposits or offering financing on own account can trigger a bank licence. FINMA's bank licensing page identifies at least CHF 10 million paid-up minimum capital plus a Swiss-managed organisation, capital/liquidity/risk management, independent audit and proper governance.
+- A Swiss FinTech licence is not a universal substitute for a bank licence: the specific category is subject to its own limit and cannot simply be assumed to allow deposit-taking while investing funds or paying interest.
+- A lower-cost first product is a **Banking/Financing Partner Workbench**: client onboarding checklist, consent-based data room, GPU asset register, contract verification, borrower cashflow and DSCR model, collateral register, covenants, portfolio monitoring, invoice/payment initiation through the partner and auditable approval history. The licensed partner makes credit decisions, holds deposits and performs regulated services.
+- AI may prepare risk summaries, compare term sheets and alert on covenant breaches; credit approval, suitability decisions, AML decisions and release of funds remain with the authorised institution and accountable personnel.
+- Do not promise 1.25% funding or central-bank pass-through. A policy rate is not a customer credit rate. Price any facility only from a binding term sheet with tenor, benchmark, margin, fees, collateral, drawdown conditions, amortisation, covenants and risk allocation.
+
+Official source checkpoints:
+- FINMA bank licensing: https://www.finma.ch/en/authorisation/banks-and-securities-firms/getting-licensed/banks/
+- FINMA FinTech and financial-service licensing: https://www.finma.ch/en/bewilligung/fintech/
+- SNB current policy rate page and statements: https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/monetary-policy-strategy
+
+## 30. Krypton FacilityOS — hotel, hospital, residence and shared-space operations
+
+### 30.1 One facility platform, separate operating policies
+
+A property owner/operator can use one interface across:
+- luxury hotels, serviced apartments and resorts;
+- hospitals, clinics and care facilities;
+- apartments, residences and mixed-use buildings;
+- social/common rooms, conference/event spaces and coworking areas;
+- swimming pools, spas, gyms and water-treatment equipment.
+
+Each location is an independent tenant/property/workspace with its own staff roles, vendors, approved budgets, data-retention policy, devices, access controls, local law and emergency procedures. Hospital patient systems must be logically and operationally separated from hotel guest systems and general consumer AI.
+
+### 30.2 Facility modules and automations
+
+| Module | AI-assisted workflows | Action gate / safety |
+|---|---|---|
+| Front desk / reservations | availability, room assignment suggestions, multilingual guest messages, check-in task plans | identity checks, payment, room access and refunds follow verified staff/provider policy |
+| Housekeeping | room-turnover queue, priority from checkout/arrival/occupancy, linen/supply prediction | human sign-off for room-ready and guest privacy; do not infer guest presence from covert surveillance |
+| Maintenance | voice/photo fault report, equipment manuals, work order, vendor dispatch and SLA | emergency hazards immediately route to human/on-call response; workers cannot disable safety systems |
+| Procurement | forecast food, linen, filters, medical non-drug supplies, spare parts and approved vendors | purchase orders within an approved amount/vendor/contract; medicine and controlled items require licensed procurement channels |
+| Energy / HVAC | occupancy-aware energy suggestions, temperature/air-quality alarms, load forecasts | safety limits and building-management controllers take precedence; preserve manual override |
+| Water / pools / spa | filtration and pump telemetry, pressure/flow, sensor readings, test schedule, maintenance alerts | chemical dosing and pool safety use certified controllers, verified measurements and qualified staff; AI recommendation alone cannot alter dosing |
+| Apartments | rent/service tickets, repair scheduling, utilities, lease document extraction, resident notifications | access credentials, deposits, eviction, legal notices and refunds need proper authorisation |
+| Social / event rooms | booking, capacity planning, cleaning, AV setup, catering and accessibility requests | capacity, fire exits, alcohol/age rules and safeguarding are enforced outside the LLM |
+| Hospital non-clinical ops | bed/room turnaround logistics, facilities, equipment maintenance, laundry, catering, staff scheduling and non-clinical stock | clinical prioritisation, triage, diagnosis, treatment, medication, patient discharge and medical device settings remain with qualified clinical personnel and validated systems |
+| Finance / revenue ops | occupancy revenue, invoices, approved supplier bills, budget variance, utility costs and monthly reports | no autonomous bank transfer, credit, payroll change or cash release |
+| Security / safety | alarm routing, incident reporting, drill plans, access audit and escalation | fire, life-safety, clinical alarms, emergency access and protective systems remain certified, fail-safe and manually operable |
+
+### 30.3 Voice/typed operating workflow
+
+Examples:
+- "Room 412 checkout is complete. Prepare housekeeping, inspect the minibar, record maintenance issues and notify reception when ready."
+- "The pool circulation pressure is below its safe operating band. Alert facilities, open a work order and keep the system in its certified safe state."
+- "Summarise the next 24 hours of room occupancy, staffing and supply shortages. Draft purchase requests but do not place orders."
+- "Prepare the hospital's non-clinical equipment-maintenance list. Do not change clinical device settings."
+- "Schedule social room B for the residents' event, check accessibility needs, cleaning and capacity, and ask before charging the booking fee."
+
+Input → transcript/typed intent → structured work order → policy and role check → cost/side-effect preview → approval where required → connected system/API/device action → independent confirmation → event/receipt.
+
+### 30.4 Device, API and building integration catalogue
+
+Use vendor-supported interfaces and explicit device identity:
+- Property-management systems (PMS), channel managers and booking/guest services.
+- CMMS/EAM for maintenance and asset lifecycle.
+- ERP/procurement/inventory, supplier catalogues and purchase-order workflow.
+- Accounting, invoicing, POS and payment service providers.
+- Building Management Systems (BMS), BACnet/IP, Modbus gateways through certified integration controllers, HVAC, energy meters, water/pump telemetry and approved pool controllers.
+- Door/access-control platforms, room sensors and guest Wi-Fi only with lawful basis, minimised collection and visible policies.
+- Hospital HIS/EHR/CMMS/RTLS and medical-device systems only through approved interoperability and clinical governance; non-clinical automation is the default.
+- Messaging, voice and notification channels with staff authentication and quiet-hour/escalation rules.
+
+No generic LLM should directly speak unauthenticated BACnet/Modbus commands or operate a clinical/physical actuator. Use typed device adapters, hard interlocks, constrained setpoints, signed command envelopes, local fail-safe controllers and an independent device-state readback.
+
+### 30.5 Facility data model
+
+Core records:
+`Portfolio → Property → Building → Floor → Zone → Room/Asset/Device`
+
+Operational records:
+`WorkOrder, Reservation, OccupancyEvent, Inspection, MaintenancePlan, InventoryItem, Supplier, PurchaseIntent, StaffShift, SafetyIncident, SensorReading, ApprovalReceipt, ActionReceipt`.
+
+Every device action includes property/zone/device ID, current state, target state, permitted range, requestor identity, policy version, action expiry, approval, controller response and post-action reading. Store only necessary occupancy and patient/guest data. A speech recording in a room is never implicitly authorised by a facility-management login.
+
+## 31. Healthcare, property and regulated-service safeguards
+
+- GDPR applies to identifiable guest, employee and patient data. Health information is a special category requiring a valid Article 9 condition and suitable safeguards; use minimisation, role-based access, encryption, retention limits, DPIA where required and clear controller/processor agreements.
+- AI used for medical diagnosis, treatment decisions, patient triage or other medical-device purposes may fall under medical-device and EU AI Act requirements. Do not market a general property AI assistant as a clinical decision system.
+- Clinical staff retain responsibility for diagnosis, treatment, medication and patient discharge; AI can assist with admin/translation/scheduling only within documented hospital governance.
+- High-risk physical systems (fire, access, lifts, pool chemistry, gas, medical equipment and critical HVAC) require certified controllers, safety cases, manual override and tested fail-safe modes.
+- Dubai virtual-asset activities require the relevant VARA licence before conducting regulated VA activities in or from Dubai, excluding DIFC where another regulator applies. For EU clients, MiCA/CASP permissions and the rules of the actual service also apply. Do not assume the UAE licence passports into the EU.
+
+Sources:
+- GDPR official text: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- EU AI Act official text: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+- EU MDR: https://eur-lex.europa.eu/eli/reg/2017/745/oj
+- UAE VARA licensed activities: https://www.vara.ae/en/licenses-and-register/licensed-activities/
+- EU ESMA MiCA transition statement: https://www.esma.europa.eu/sites/default/files/2026-04/ESMA75-113276571-1679_Statement_on_the_end_of_transitional_periods_under_MiCA.pdf
+
+## 32. Group-wide command examples and permission profiles
+
+- **Owner / Portfolio Director:** read portfolio metrics; plan budgets and tasks; approve contracts, large budgets, financing and deployment; no ability to bypass regulated-role gates.
+- **Property Manager:** reservations, work orders, shifts, inventory and quotes for assigned properties; no clinical authority or bank custody.
+- **Hospital Operations Manager:** non-clinical logistics and facilities only; clinical users manage clinical systems.
+- **Facilities Technician:** selected device readings and constrained maintenance actions for assigned zones; no unrestricted control system write.
+- **Finance Controller:** invoices, reconciliations, draft payment batches and budget reports; payment release requires dual control/provider authentication.
+- **Bank Partner Officer:** regulated onboarding, credit and custody through the institution's own authorised systems; Krypton receives only minimum approved status/evidence.
+- **AI Worker:** task-scoped retrieval and draft recommendations only; no autonomous credential escalation, cash transfer, medical decisions, high-risk actuator write or regulated financial operation.
+
+Voice/text command has to resolve the authenticated person, selected property, allowed role, exact asset/action, budget, safety band, approval and cancellation path. Ambiguous property or target = clarify, not guess.
+
+## 33. Implementation sequence for FacilityOS and group operations
+
+**Stage 1 — asset-light technology demonstrator**
+- Build one tenant/property dashboard with rooms/assets/work orders/suppliers.
+- Add voice + typed commands and local event capture.
+- Implement reservation/housekeeping/maintenance mock connectors with deterministic fixtures.
+- Display proposed actions and collect approvals. No live door, medical, pool or payment action.
+
+**Stage 2 — one hotel / serviced-apartment pilot**
+- Connect one PMS and one CMMS using vendor sandbox/test tenant.
+- Automate room-turnover checklist, maintenance intake, energy reporting, supplier drafts and guest message drafts.
+- Human confirms room-ready, guest charges and vendor orders.
+
+**Stage 3 — pools / building systems**
+- Start read-only telemetry; validate sensors and calibration.
+- Alert and produce maintenance tasks; only later support constrained certified-controller setpoints after physical safety review.
+
+**Stage 4 — hospital non-clinical pilot**
+- Begin with facilities, asset maintenance, inventory and scheduling in a non-production environment.
+- Conduct DPIA, security assessment, hospital IT/clinical governance approval and interoperability qualification before any patient-connected data.
+- Do not implement autonomous clinical decisions.
+
+**Stage 5 — bank/finance partnership**
+- Integrate one authorised PSP/bank partner for invoices and account status.
+- Later, if the business model requires lending, custody, investment management or virtual-asset services, contract the appropriate licensed institution or begin a distinct licensing project.
+
+**Stage 6 — multi-country portfolio**
+- Repeat the validated adapters across properties and jurisdictions, preserving tenant/data separation, local supplier contracts, emergency standards, tax rules and local licences.
+
+## 34. Acceptance tests for legal entity and FacilityOS operations
+
+1. UAE entity record includes actual activities, qualifying-income assessment, substance evidence, transfer pricing and audit status; no blanket 0% flag.
+2. Founder tax residency checklist records Latvia declared home, day count, personal/economic ties, treaty evidence and VID process.
+3. Group transfer pricing and permanent establishment review exists for every material cross-border service.
+4. Banking/deposit/lending and crypto services are not exposed in product catalogue unless legal role and licences are recorded and verified.
+5. Facility tenants cannot access another hotel's guest data, another hospital's patient data or another residence's access logs.
+6. Voice/typed action preview identifies authenticated operator, location, resource, exact target, cost, side effect and expiry.
+7. Guest/patient/employee recordings are consented, purpose-limited and not collected by default.
+8. Pool, HVAC, fire, access and medical devices remain in certified safe controllers with human override; model outputs cannot escape allowed ranges.
+9. Hospital workflows are non-clinical unless an explicitly governed, regulated clinical system is separately approved.
+10. Purchase/payment/credit/lease actions enforce amount, counterparty, budget, dual control and idempotent receipts.
+11. Emergency workflow remains available if cloud/model/network is unavailable.
+12. Each automated operation records a verifiable post-action readback, not merely a model claim of success.
