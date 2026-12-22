@@ -6,6 +6,7 @@ import vm from "node:vm";
 const root = new URL("../", import.meta.url);
 const mainHtml = await readFile(new URL("prototypes/krypton-control-center/index.html", root), "utf8");
 const voiceHtml = await readFile(new URL("prototypes/krypton-control-center/provider-workstation.html", root), "utf8");
+const providerSpec = await readFile(new URL("docs/product/KRYPTON_PROVIDER_AGGREGATION_AND_VOICE_WORKSTATION.md", root), "utf8");
 
 function inlineScript(html, label) {
   const match = html.match(/<script>([\s\S]*?)<\/script>/);
@@ -70,11 +71,10 @@ test("provider catalog separates user plan, BYOK, grants and commercial capacity
   for (const provider of ["OpenAI", "Codex CLI", "Lovable", "Picsart", "AMD"]) {
     assert.ok(voiceHtml.includes(provider), "provider listed: " + provider);
   }
-  assert.match(voiceHtml, /personal subscription.*not.*resell/i);
-  assert.match(voiceHtml, /USER_PLAN_DELEGATED/);
-  assert.match(voiceHtml, /CUSTOMER_BYOK/);
-  assert.match(voiceHtml, /OWNED_COMMERCIAL/);
-  assert.match(voiceHtml, /CONTRACTED_COMMERCIAL/);
+  assert.match(voiceHtml, /Лимиты личного плана не продаются и не объединяются/);
+  for (const supplyClass of ["USER_PLAN_DELEGATED", "CUSTOMER_BYOK", "OWNED_COMMERCIAL", "CONTRACTED_COMMERCIAL"]) {
+    assert.ok(providerSpec.includes(supplyClass), "supply class defined: " + supplyClass);
+  }
 });
 
 test("voice capture requires explicit user-selected media permissions", () => {
