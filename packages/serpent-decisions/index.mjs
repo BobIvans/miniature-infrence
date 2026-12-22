@@ -326,7 +326,7 @@ export function createActionPlan(input, { now = Date.now() } = {}) {
   const tenantId = requireString(input.tenantId, "tenantId", 128);
   const workspaceId = requireString(input.workspaceId, "workspaceId", 128);
   const purpose = requireString(input.purpose, "purpose", 1200);
-  const target = validateTarget(target = input.target, fn.targetKinds ?? ["workspace", "repository", "service", "provider", "chain", "market_snapshot"]);
+  const target = validateTarget(input.target, fn.targetKinds ?? ["workspace", "repository", "service", "provider", "chain", "market_snapshot"]);
   if (!exactSet(input.requiredScopes, fn.requiredScopes)) {
     throw new DecisionPolicyError("requiredScopes must exactly match the function registry", "SCOPE_MISMATCH");
   }
