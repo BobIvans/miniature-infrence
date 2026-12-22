@@ -516,3 +516,168 @@ Stages:
 - ESA Space Solutions application criteria and funding ranges: https://business.esa.int/how-to-apply
 - ESA Space Applications / Business Incubation Centres: https://business.esa.int/esa-space-applications
 
+
+
+## 24. Voice-first accessible PC and Web3 action layer
+
+### 24.1 Input channels
+
+Krypton provides equivalent, user-configurable ways to express intent:
+- push-to-talk voice capture with a visible recording indicator;
+- local/offline speech recognition where supported, followed by editable transcript;
+- typed commands and structured form controls;
+- eye-gaze focus/dwell selection through a supported eye tracker;
+- deliberate blink gestures only when the user explicitly enables and calibrates that input;
+- switch scanning, keyboard shortcuts, touch and standard assistive technology APIs.
+
+Do not require speech, fine motor control or a particular disability profile. Support user-selected speech rate, language, contrast, large targets, focus order, screen-reader labels, captions, switch timing and alternative confirmation.
+
+Windows 11 already offers on-device Voice Access for voice control and dictation, plus Eye Control and gaze APIs for supported devices. Krypton should integrate with the operating system's accessibility layer and add cross-app workflows rather than replacing or intercepting these capabilities. Device requirements and privacy permissions must be checked at runtime. References: Microsoft Voice Access (https://support.microsoft.com/en-us/accessibility/windows/voice-access/use-voice-access-to-control-your-pc-author-text-with-your-voice), Eye Control (https://support.microsoft.com/en-us/accessibility/windows/eye-control/eye-control-basics-in-windows), eye-tracking privacy (https://support.microsoft.com/en-us/windows/privacy/windows-eye-tracking-and-privacy), and gaze API overview (https://learn.microsoft.com/en-gb/windows/apps/develop/input/gaze-interactions).
+
+### 24.2 Capture → transcript → typed decision → action
+
+The PC companion runs a traceable workflow:
+1. User activates push-to-talk, types a command, selects a file, or uses calibrated gaze/blink/switch input.
+2. Capture is visibly active; raw recording is stored as a source artifact with local timestamp and hash.
+3. ASR produces an editable transcript with timecodes and confidence; the original recording remains immutable.
+4. The compiler extracts candidate labels, topics, named tasks, decisions and uncertainties. It distinguishes what the user said from the model's interpretation.
+5. The user can confirm, correct, reject or defer a typed DecisionCard. A voice capture is not by itself authorization to perform an external action.
+6. The action planner prepares a readable ActionPlan: exact apps, targets, files, text, repo, commands, dependencies, cost/budget, expected side effects and rollback.
+7. Approved low-risk tasks can run in parallel; the app displays each task's state, output and cancel control.
+8. The result is checked, linked to the original recording and written as an ArtifactReceipt/UsageReceipt plus a new Decision/Event.
+
+### 24.3 Voice/assistive PC command bus
+
+Examples:
+- "Record this meeting note, transcribe it offline, label it as compute-financing research, and prepare three DecisionCards. Do not send anything."
+- "Open my Krypton repo workspace, inspect the selected issue, create a task plan and ask Codex to prepare a Draft PR. Do not merge."
+- "Summarize this video, preserve its source and timestamps, create a short clip draft and wait before publishing."
+- "Compare these two compute quotes and calculate the one-year cost. Do not accept the quote or incur an expense."
+- "Pause all agents and stop outbound sync."
+
+Actions are typed, allow-listed service commands, not arbitrary blind GUI clicking or unrestricted shell. A native desktop companion can use supported Windows UI Automation/accessibility interfaces and a narrowly scoped local IPC protocol. A browser page alone cannot launch arbitrary local commands or read hidden local files.
+
+### 24.4 Parallel action and human control
+
+- Miniature creates one DAG and assigns isolated task IDs, worktree/device/resource leases and inherited grants.
+- Parallelize independent reads, transcription chunks, research, tests and generation tasks; serialize conflicting file edits, payments, account settings and actions against the same external target.
+- Each task reports queued/running/awaiting-owner/completed/failed/cancelled, with provenance and a visible stop/pause action.
+- One global STOP cancels queued work, requests safe cancellation of running work and blocks new admission; every worker must acknowledge or time out as a blocker.
+- The system never interprets accidental voice fragments, stutters, false ASR positives, double blinks or dwell time as consent to pay, publish, merge, delete, trade or sign.
+- For high-impact actions require exact payload review plus an accessible, deliberate confirmation. Provide undo/rollback when technically possible.
+- Eye gaze/blink signals are local input events, not identity proof, user authentication or cryptographic consent. Use a separate authenticated owner session and step-up method for consequential actions.
+- Do not persist raw eye-tracking/gaze streams by default; process locally, minimise retention and allow immediate disable/revoke.
+
+## 25. Solana Actions/Blinks and accessibility-safe Web3 interface
+
+### 25.1 Blinks as a distribution and interaction surface
+
+Use Solana Actions/Blinks as shareable links that return structured action metadata and a transaction for preview. A Blink may be embedded in the Krypton feed, dashboard, creator page or message. It is not a trusted instruction and does not sign a transaction by itself.
+
+Every Web3 Action must show:
+- domain and verified app identity;
+- chain/network and program IDs;
+- exact token mints, account addresses and amounts;
+- destination, fee payer, slippage/expiry and any allowance/authority changes;
+- quote slot/block, timestamp and stale-data state;
+- simulation outcome and all warnings;
+- whether the action changes custody, lending, borrowing or token approvals.
+
+Use Wallet Standard and wallet-held keys. The connected address is only a claim until a server verifies an appropriate signed message. Never collect seed phrases, private keys or wallet export files. The wallet owner, not an AI worker or Blink URL, signs and sends. Sources: Solana Actions/Blinks docs (https://solana.com/developers/docs/tools/actions), wallet signatures and fee payer model (https://solana.com/developers/docs/core/wallets), message authentication (https://solana.com/developers/docs/frontend/messages-and-auth) and production signing safety (https://solana.com/developers/docs/core/transactions/signing-in-production).
+
+### 25.2 Flashloan research versus one-year financing
+
+A DeFi flashloan is an atomic transaction pattern: the loan and repayment must complete within the same transaction, otherwise the transaction reverts. It is not a one-year credit facility and cannot be priced as 1.25% annual lending without changing the product into a different kind of loan.
+
+The Krypton Web3 Lab may:
+- ingest public, timestamped pool/lender/oracle/fee evidence;
+- identify exact chain, token mint, pool/program and lender;
+- construct deterministic local-fork or historical-state fixtures;
+- model loan premium, DEX fees, gas/priority costs, price impact, slippage, reverts, stale state and repayment;
+- compare multiple independent route proposals using the same snapshot;
+- run adversarial evaluation and publish a paper/shadow report;
+- create a human-readable Blink/Action preview for a permitted user-owned operation.
+
+It must not autonomously borrow, swap, deploy a receiver, sign or broadcast transactions. The current Studious Web3 work remains read-only/paper simulation. Real customer-facing lending, exchange, custody, transfer or execution is a separately scoped legal/regulated product and must be provided through a licensed/authorised partner or after required authorisation. An EU MiCA exemption for a fully decentralised arrangement must not be assumed merely because software uses smart contracts or Blinks; assess actual control, intermediation, custody, advice and service facts. EBA's November 2026 report explains MiCA's scope and its exclusion of services provided without an intermediary in a fully decentralised manner, as well as staking/lending/borrowing activities; this is not a blanket exemption for an operator. Reference: https://www.eba.europa.eu/sites/default/files/2026-11/33382389-2e75-4da8-845c-4201664befe9/Report%20on%20use%20of%20EMTs%20and%20other%20selected%20stablecoins%20in%20decentralised%20finance.pdf.
+
+## 26. Compute Finance Market — a CoreWeave-style financing research lane
+
+This section is a product and pricing design, not an offer of credit or a claim that Krypton has lender capital.
+
+### 26.1 Finance the capacity, not speculative token throughput
+
+The opportunity is to match:
+- GPU/accelerator owners seeking equipment or working-capital finance;
+- AI customers with signed/reservable compute demand;
+- hardware vendors, lessors, infrastructure funds and banks;
+- qualified compute operators who can document utilization and cashflows.
+
+Potential structures to research with licensed financing partners:
+- equipment lease or sale-and-leaseback;
+- secured asset-backed term loans;
+- receivables/contract-backed infrastructure finance;
+- customer prepayments or reserved-capacity commitments;
+- vendor financing;
+- project finance for a ring-fenced data-centre/SPV with contracts and collateral.
+
+Krypton can provide a data room, GPU asset register, contract-quality report, demand forecasts, stress tests, covenants/coverage dashboard and lender comparison. It must not present itself as a lender, deposit-taker, investment marketplace, loan broker or arranger without jurisdiction-specific analysis and any required authorisation.
+
+### 26.2 CoreWeave benchmark — disclosed public terms, not a universal quote
+
+CoreWeave's August 10, 2026 announcement and SEC filing describe a $2.6bn delayed-draw term loan facility to finance infrastructure required for customer contracts, including GPU servers. Disclosed SOFR pricing is Term SOFR + 5.50 percentage points; base-rate loans are base rate + 4.50 points. The facility matures on September 1, 2031; the filing also discloses a 0.50% per-annum fee on the average daily undrawn amount. Sources:
+- SEC credit agreement disclosure: https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm
+- Company announcement: https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-2-6-Billion-Loan-Facility-Expanding-Financing-Flexibility-for-AI-Infrastructure/default.aspx
+
+An illustrative one-month benchmark from the published CME Term SOFR table was 4.19074% on 21 December 2026. Adding the disclosed 5.50-point spread gives an indicative 9.69074% annual rate before fees and other terms; the actual loan uses the contractually applicable Term SOFR tenor, draw dates, floors, fees and covenants. Benchmark source: https://www.global-rates.com/en/interest-rates/cme-term-sofr/.
+
+At a constant $100,000,000 principal outstanding for a full year:
+- 1.25% annual interest = $1,250,000 (interest only; excludes fees, taxes and amortisation).
+- 1.25 percentage-point margin over 4.19074% Term SOFR implies 5.44074% = $5,440,740 a year.
+- CoreWeave-style illustrative 9.69074% = $9,690,740 a year.
+These are arithmetic illustrations, not loan offers or predictions of a future benchmark.
+
+A public Swiss SME corporate-loan page from PostFinance/Kamuno states individually assessed interest rates of 3.5–9.9% and an all-in fee of 1.2–2.5% of the loan. It does not establish that the same terms apply to CHF 100m, GPUs or an infrastructure project. Source: https://www.postfinance.ch/en/business/products/financing/corporate-financing/corporate-loan.html. For a CHF 100m scenario the lender must provide a term sheet, currency basis, draw schedule, collateral valuation, covenant package, fees, amortisation and hedging terms.
+
+### 26.3 Krypton differentiation
+
+Do not try to outspend CoreWeave on day one. A differentiated wedge is:
+- serve smaller AI companies, studios, developers and regional operators;
+- aggregate a transparent catalogue of genuinely available owned/contracted capacity;
+- support multi-vendor hardware and mixed local/remote inference;
+- let operators prove capacity with benchmark, uptime, isolation and revenue receipts;
+- finance specific GPUs only against independently verified assets and contracted customer demand;
+- let customers reserve capacity or prepay for a defined service through an authorised payment provider;
+- offer a portable model/coding/media runtime without promising unlimited tokens.
+
+Pricing should be based on verified supply and demand, not on a headline interest rate. Model lender cost, benchmark rate, credit spread, expected loss, collateral haircut, liquidity, arrangement/commitment fees, asset depreciation/obsolescence, insurance, power, cooling, datacentre, egress, operations and utilisation. Compute selling price additionally includes measured cost per accepted task, support, failure reserve and gross-margin target.
+
+A 1.25% rate would be a very aggressive financing hypothesis and cannot be advertised without a funded lender term sheet, loss model, collateral package, borrower credit assessment and legal review. Do not subsidise it from customer funds, grant-restricted credits or unapproved leverage.
+
+## 27. Extra acceptance checks for voice, Web3 and finance
+
+1. A user can operate the primary workflows by voice, typed input, switch scanning or supported eye gaze without a mouse.
+2. Accidental/multiple blinks, partial phrases, ASR uncertainty and dwell jitter never confirm a consequential action.
+3. Captures retain exact audio source, timestamps, transcript version, user corrections and typed DecisionCard lineage.
+4. Parallel task actions are displayed in a DAG with separate cancel states and one global STOP.
+5. No web/desktop action escapes the allow-listed app, target, repo, path, budget or local IPC grant.
+6. A Solana Blink displays the exact transaction summary and simulation outcome and hands signing to the user's wallet; the worker never receives key material.
+7. Flashloan tests run only on deterministic local/historical fixtures and assert atomic repayment/revert behavior; no live mainnet execution.
+8. One-year GPU finance is represented as a term loan/lease/receivables contract, not as a flashloan.
+9. Finance comparisons show benchmark date, currency, rate basis, spread, fees, amortisation and sensitivity. No single advertised 1.25% rate without an enforceable term sheet.
+10. CoreWeave and Swiss comparison rates are clearly identified as disclosed benchmark examples, not indicative Krypton customer offers.
+11. Accessibility inputs are privacy-minimised, locally processed where practical, user-controlled and immediately revocable.
+12. All funding/credit/loan offers are reviewed by humans and originate from an authorised counterparty.
+
+## 28. New references for accessibility, Web3 and financing
+
+- Windows Voice Access: https://support.microsoft.com/en-us/accessibility/windows/voice-access/use-voice-access-to-control-your-pc-author-text-with-your-voice
+- Windows Eye Control: https://support.microsoft.com/en-us/accessibility/windows/eye-control/eye-control-basics-in-windows
+- Windows eye-tracking privacy: https://support.microsoft.com/en-us/windows/privacy/windows-eye-tracking-and-privacy
+- Windows gaze API: https://learn.microsoft.com/en-gb/windows/apps/develop/input/gaze-interactions
+- Solana Actions/Blinks: https://solana.com/developers/docs/tools/actions
+- Solana wallet security: https://solana.com/developers/docs/core/wallets
+- Solana production signing: https://solana.com/developers/docs/core/transactions/signing-in-production
+- EBA DeFi/stablecoin report (Nov 2026): https://www.eba.europa.eu/sites/default/files/2026-11/33382389-2e75-4da8-845c-4201664befe9/Report%20on%20use%20of%20EMTs%20and%20other%20selected%20stablecoins%20in%20decentralised%20finance.pdf
+- CoreWeave SEC credit agreement disclosure: https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm
+- CME Term SOFR reference table: https://www.global-rates.com/en/interest-rates/cme-term-sofr/
+- Swiss corporate loan product terms: https://www.postfinance.ch/en/business/products/financing/corporate-financing/corporate-loan.html
