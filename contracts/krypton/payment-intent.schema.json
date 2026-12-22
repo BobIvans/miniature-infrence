@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Krypton Payment Intent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "payment_id",
+    "workspace_id",
+    "task_id",
+    "payee",
+    "amount_minor",
+    "currency",
+    "method",
+    "idempotency_key",
+    "status",
+    "owner_approval_required",
+    "step_up_required",
+    "agent_may_sign",
+    "agent_may_broadcast",
+    "custody_mode",
+    "created_at",
+    "expires_at"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "krypton.payment/1.0"
+    },
+    "payment_id": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "payee": {
+      "type": "object",
+      "required": [
+        "display_name",
+        "provider_account_ref"
+      ],
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "provider_account_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "amount_minor": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "method": {
+      "enum": [
+        "licensed_payment_provider_invoice",
+        "bank_transfer_invoice",
+        "future_chain_invoice_disabled"
+      ]
+    },
+    "network": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "chain_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "asset_contract": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 16
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "awaiting_owner_approval",
+        "submitted_to_provider",
+        "settled",
+        "failed",
+        "refunded",
+        "expired"
+      ]
+    },
+    "owner_approval_required": {
+      "const": true
+    },
+    "step_up_required": {
+      "const": true
+    },
+    "approval_receipt_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agent_may_sign": {
+      "const": false
+    },
+    "agent_may_broadcast": {
+      "const": false
+    },
+    "custody_mode": {
+      "const": "none"
+    },
+    "provider_receipt_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "description": "Invoice-preparation contract only. Agent signing/broadcast and custody are structurally prohibited. Chain invoice mode is disabled pending separate legal/security review."
+}
