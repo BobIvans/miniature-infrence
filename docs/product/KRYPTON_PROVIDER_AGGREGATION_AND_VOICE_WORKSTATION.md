@@ -165,3 +165,15 @@ Sources:
 The current Control Center is a local demo, not a production service. This contract defines the next provider and capture integrations. PR #127 remains the authoritative dispatch freeze. No app plan credential, Lovable key, Picsart API key, account session, microphone recording or PC action has been connected by this document.
 
 This is a product/technical plan, not a provider partnership, grant award or legal opinion.
+
+
+## 10. Importing prior AI results and projects
+
+Provider authentication and knowledge import are two different capabilities:
+- Signing in with ChatGPT does not by itself grant access to the user's ChatGPT conversations or Memory. The user must explicitly select/copy/export/import the material they want Krypton to index.
+- Lovable Git sync/export gives project source within the user's authorized workspace; link only repositories and projects the owner selects.
+- Picsart results can be imported from the user's account or returned API/CLI/MCP job receipts according to its terms; preserve asset IDs, model ID, prompt/input references, credit cost, licence and output hash where available.
+- Every imported result becomes a SourceAsset with provenance and rights metadata. Do not scrape hidden app DOM or private browser storage to reconstruct history.
+- A unified workbench may display cross-provider results and compare versions, but it does not merge provider balances or make one subscription available to other users.
+
+OpenAI reference on app integrations and plan use: https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites
