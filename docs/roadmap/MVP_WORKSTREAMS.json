@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0.0",
+  "project": "miniature-infrence",
+  "review_date": "2026-11-29",
+  "stacked_on": {
+    "repository": "BobIvans/miniature-infrence",
+    "pull_request": 1,
+    "base_branch": "docs/inference-factory-strategy-pack-v1"
+  },
+  "objectives": [
+    "maximize quality-qualified code generation on AMD GPUs",
+    "connect agents to live repository ownership and knowledge context",
+    "provide a reusable, self-evaluating and safely modifiable agent shell"
+  ],
+  "policies": {
+    "one_owner_per_task": true,
+    "one_worktree_per_implementation_worker": true,
+    "independent_evaluator_required": true,
+    "reuse_existing_studious_repo_intelligence": true,
+    "do_not_create_second_trading_graph_or_execution_authority": true,
+    "agent_sync_claims_are_advisory_until_git_ci_gate": true,
+    "no_signing_sending_borrowing_spending_or_live_promotion": true,
+    "no_automatic_archival_of_protected_gates": true
+  },
+  "roles": [
+    "coordinator-architect",
+    "inference-runtime",
+    "gpu-kernel-performance",
+    "repository-intelligence",
+    "agent-orchestration",
+    "web3-flashloan-domain-review",
+    "security-contract-review",
+    "independent-evaluation",
+    "integration-release"
+  ],
+  "work_packages": [
+    {
+      "id": "MVP-001",
+      "objective": "source-provenance",
+      "title": "Pin the upstream brick set and compatibility matrix",
+      "priority": "P0",
+      "owner_role": "coordinator-architect",
+      "status": "proposed",
+      "depends_on": [],
+      "repositories": [
+        "vllm-project/vllm",
+        "ROCm/aiter",
+        "BichengWang/multi-agents",
+        "dipakkr/agentsync"
+      ],
+      "deliverables": [
+        "exact commit/tag, licence and dependency manifest",
+        "supported GPU/model/ROCm/engine compatibility table",
+        "hold/defer list for unverified repositories"
+      ],
+      "acceptance": [
+        "every selected brick has immutable revision and licence",
+        "no duplicate owner or conflicting serving engine is selected",
+        "source date and compatibility caveats recorded"
+      ]
+    },
+    {
+      "id": "MVP-002",
+      "objective": "inference",
+      "title": "Hardware fingerprint and benchmark receipt",
+      "priority": "P0",
+      "owner_role": "inference-runtime",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-001"
+      ],
+      "repositories": [],
+      "deliverables": [
+        "GPU/VRAM/host RAM/NUMA/PCIe/NIC fingerprint",
+        "ROCm/driver/compiler/container digest receipt",
+        "output/total/cache/prefill and latency result schema"
+      ],
+      "acceptance": [
+        "detects MI300X/MI355X or explicitly reports unsupported",
+        "does not silently fall back to another device or precision",
+        "separates model load success, single-stream decode and sustained throughput"
+      ]
+    },
+    {
+      "id": "MVP-003",
+      "objective": "inference",
+      "title": "vLLM plus AITER reference serving lane",
+      "priority": "P0",
+      "owner_role": "inference-runtime",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-002"
+      ],
+      "repositories": [
+        "vllm-project/vllm",
+        "ROCm/aiter"
+      ],
+      "deliverables": [
+        "pinned model/GPU launch profile",
+        "OpenAI-compatible endpoint and health check",
+        "single-stream, concurrency and soak benchmark receipts"
+      ],
+      "acceptance": [
+        "uses supported upstream TP layout for the exact SKU",
+        "output TPS and code-task quality reported separately from total TPS",
+        "one compatible code-model smoke test works even when full V4.1 is not one-card feasible"
+      ]
+    },
+    {
+      "id": "MVP-004",
+      "objective": "repository-awareness",
+      "title": "Read-only Studious repo-intelligence adapter",
+      "priority": "P0",
+      "owner_role": "repository-intelligence",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-001"
+      ],
+      "repositories": [
+        "BobIvans/studious-pancake"
+      ],
+      "deliverables": [
+        "RepoIntelligenceProvider API",
+        "snapshot/SCC/context-pack/impact queries with exact refs",
+        "coverage and stale-index statuses"
+      ],
+      "acceptance": [
+        "uses existing src/intelligence owners",
+        "each response is bound to repo SHA and source hash/range",
+        "unsupported language and partial scan explicit",
+        "no second graph or raw-market database"
+      ]
+    },
+    {
+      "id": "MVP-005",
+      "objective": "swarm-execution",
+      "title": "multi-agents worker/worktree adapter",
+      "priority": "P0",
+      "owner_role": "agent-orchestration",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-001",
+        "MVP-003"
+      ],
+      "repositories": [
+        "BichengWang/multi-agents"
+      ],
+      "deliverables": [
+        "pinned runner adapter for solo/review/best/plan",
+        "OpenAI-compatible local endpoint configuration",
+        "per-run token/time/patch/artifact receipt"
+      ],
+      "acceptance": [
+        "workers each use an isolated worktree",
+        "local AMD endpoint works through SDK harness or explicitly tested alternative",
+        "unpriced custom endpoint spend remains UNPRICED",
+        "no direct main edits"
+      ]
+    },
+    {
+      "id": "MVP-006",
+      "objective": "swarm-coordination",
+      "title": "AgentSync MCP presence and claim adapter",
+      "priority": "P0",
+      "owner_role": "agent-orchestration",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-001"
+      ],
+      "repositories": [
+        "dipakkr/agentsync"
+      ],
+      "deliverables": [
+        "registration/presence/status bridge",
+        "claim_task/check_conflicts/post_message tool adapter",
+        "task IDs correlated with workstream ledger and repo SHA"
+      ],
+      "acceptance": [
+        "claim lifecycle and heartbeat expiry visible",
+        "overlap warnings serialize work before write",
+        "Git worktrees and protected merge checks remain authoritative"
+      ]
+    },
+    {
+      "id": "MVP-007",
+      "objective": "verification",
+      "title": "Protected clean-checkout evaluator and single merge queue",
+      "priority": "P0",
+      "owner_role": "independent-evaluation",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-004",
+        "MVP-005",
+        "MVP-006"
+      ],
+      "repositories": [],
+      "deliverables": [
+        "immutable test-set manifest",
+        "patch application against exact base SHA",
+        "test/build/type/security gates and reviewer receipt"
+      ],
+      "acceptance": [
+        "candidate cannot change protected tests and count them as validation",
+        "clean checkout reproduces tests",
+        "conflicting patches rejected or serialized",
+        "only authorized maintainer can merge"
+      ]
+    },
+    {
+      "id": "MVP-008",
+      "objective": "inference",
+      "title": "ATOM backend comparison",
+      "priority": "P1",
+      "owner_role": "inference-runtime",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-003"
+      ],
+      "repositories": [
+        "ROCm/ATOM",
+        "ROCm/aiter"
+      ],
+      "deliverables": [
+        "separate ATOM or vLLM-ATOM profile",
+        "matched workload comparison",
+        "support and regression matrix"
+      ],
+      "acceptance": [
+        "same GPU/model/workload and benchmark contract as vLLM baseline",
+        "one engine per replica",
+        "native V4.1 support proven or status BLOCKED"
+      ]
+    },
+    {
+      "id": "MVP-009",
+      "objective": "inference",
+      "title": "SGLang AMD agentic-serving experiment",
+      "priority": "P1",
+      "owner_role": "inference-runtime",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-003"
+      ],
+      "repositories": [
+        "sgl-project/sglang",
+        "ROCm/mori",
+        "kvcache-ai/Mooncake"
+      ],
+      "deliverables": [
+        "pinned ROCm preview image/profile",
+        "prefix-reuse and DSpark benchmark",
+        "batch-composition and code-quality regression report"
+      ],
+      "acceptance": [
+        "preview support distinguished from stable release support",
+        "determinism limitation tested against fixed coding tasks",
+        "MoRI/Mooncake included only if the selected topology requires them"
+      ]
+    },
+    {
+      "id": "MVP-010",
+      "objective": "repository-awareness",
+      "title": "Tree-sitter parser adapter for one missing language",
+      "priority": "P1",
+      "owner_role": "repository-intelligence",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-004"
+      ],
+      "repositories": [
+        "tree-sitter/tree-sitter"
+      ],
+      "deliverables": [
+        "parser adapter behind repo_source interface",
+        "one selected language grammar and fixtures",
+        "coverage delta and exact symbol ranges"
+      ],
+      "acceptance": [
+        "Python AST path remains unchanged",
+        "parse errors and unsupported grammars explicit",
+        "incremental and clean snapshot outputs match"
+      ]
+    },
+    {
+      "id": "MVP-011",
+      "objective": "universal-shell",
+      "title": "Goal-to-task planner and deterministic plan validator",
+      "priority": "P1",
+      "owner_role": "coordinator-architect",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-004",
+        "MVP-005",
+        "MVP-006"
+      ],
+      "repositories": [],
+      "deliverables": [
+        "goal/constraint/budget schema",
+        "validated task DAG schema",
+        "capability and ownership-aware task router"
+      ],
+      "acceptance": [
+        "LLM proposes but deterministic code validates DAG and scopes",
+        "every task has one owner, SHA, budget and acceptance criteria",
+        "unknown capability becomes BLOCKED/RESEARCH, not invented"
+      ]
+    },
+    {
+      "id": "MVP-012",
+      "objective": "self-evaluation",
+      "title": "Component effectiveness and reversible lifecycle",
+      "priority": "P1",
+      "owner_role": "independent-evaluation",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-007",
+        "MVP-011"
+      ],
+      "repositories": [],
+      "deliverables": [
+        "per-component metrics and minimum sample policy",
+        "candidate/active/dormant/archived registry states",
+        "resurrection and rollback receipts"
+      ],
+      "acceptance": [
+        "measures accepted-task lift, cost, regression and trust",
+        "does not auto-archive protected safety/test/evidence gates",
+        "low evidence or low use in unrelated tasks cannot trigger archive"
+      ]
+    },
+    {
+      "id": "MVP-013",
+      "objective": "studious-pilot",
+      "title": "Paired solo-versus-swarm trials on bounded Studious tasks",
+      "priority": "P1",
+      "owner_role": "web3-flashloan-domain-review",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-004",
+        "MVP-007",
+        "MVP-011"
+      ],
+      "repositories": [
+        "BobIvans/studious-pancake"
+      ],
+      "deliverables": [
+        "post-baseline task set",
+        "solo and swarm run receipts",
+        "domain correctness and integration report"
+      ],
+      "acceptance": [
+        "same tasks and equivalent base SHAs used for comparison",
+        "flashloan/strategy owners and safety rules preserved",
+        "accepted patch rate, time, tokens, cost and regressions reported"
+      ]
+    },
+    {
+      "id": "MVP-014",
+      "objective": "release",
+      "title": "Clone/install, recovery and end-to-end MVP qualification",
+      "priority": "P1",
+      "owner_role": "integration-release",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-003",
+        "MVP-007",
+        "MVP-012",
+        "MVP-013"
+      ],
+      "repositories": [],
+      "deliverables": [
+        "reproducible install path",
+        "service restart/recovery evidence",
+        "end-to-end developer workflow report"
+      ],
+      "acceptance": [
+        "fresh clone reproduces workflow",
+        "all external revisions and container images pinned",
+        "no trading execution authority introduced",
+        "all blockers and unsupported configurations visible"
+      ]
+    },
+    {
+      "id": "MVP-015",
+      "objective": "optional-expansion",
+      "title": "Evaluate temporal memory and multi-node KV only after a measured gap",
+      "priority": "P2",
+      "owner_role": "coordinator-architect",
+      "status": "proposed",
+      "depends_on": [
+        "MVP-012",
+        "MVP-014"
+      ],
+      "repositories": [
+        "getzep/graphiti",
+        "ROCm/mori",
+        "kvcache-ai/Mooncake"
+      ],
+      "deliverables": [
+        "measured gap statement",
+        "optional backend comparison",
+        "licence/operations/TCO review"
+      ],
+      "acceptance": [
+        "does not duplicate Studious evidence store",
+        "justified by measured use case",
+        "rollback and data migration plan exist"
+      ]
+    }
+  ]
+}

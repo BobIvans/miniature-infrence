@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "project": "miniature-infrence",
+  "model": {
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "variant": "FP8 (1017)",
+    "control_model_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "control_variant": "FP8 (0909)",
+    "policy": "1017 is the target; 0909 is a separate historical control and cannot substitute for 1017 evidence."
+  },
+  "shared_runtime": {
+    "primary_engine": "vLLM + ROCm + AITER",
+    "api": "OpenAI-compatible",
+    "one_codebase": true,
+    "hardware_profile_resolver": "required",
+    "unsupported_feature_handling": "fail_closed",
+    "benchmark_claims_require_physical_gpu_count": true
+  },
+  "hardware_profiles": [
+    {
+      "id": "mi300x-gfx942-1017-tp4",
+      "hardware": "AMD Instinct MI300X",
+      "architecture": "gfx942",
+      "hbm_per_gpu_gb": 192,
+      "status": "recipe_profile_defined_1017_requalification_required",
+      "reference_tensor_parallel": 4,
+      "physical_gpu_count": 4,
+      "engram_cpu_offload": true,
+      "expert_kernel_policy": "Triton path for MXFP4 experts; gfx942 has no FP4 MFMA",
+      "graph_policy": {
+        "breakable_cuda_graph": false,
+        "mode": "FULL_DECODE_ONLY",
+        "prefill": "eager"
+      },
+      "unsupported_or_unqualified": [
+        "TP2: current recipe reports negative available KV cache memory",
+        "TP1: not supported by current full-model recipe",
+        "MI355X-only mono/indexer/kernel flags"
+      ],
+      "single_gpu_full_1017": "not_supported_by_current_recipe"
+    },
+    {
+      "id": "mi355x-gfx950-1017-tp2",
+      "hardware": "AMD Instinct MI355X",
+      "architecture": "gfx950",
+      "hbm_per_gpu_gb": 288,
+      "hbm_unit_note": "Actual device-reported bytes must be used; marketing GB and recipe GiB are not interchangeable.",
+      "status": "recipe_profile_defined_1017_requalification_required",
+      "reference_tensor_parallel": 2,
+      "physical_gpu_count": 2,
+      "engram_cpu_offload": true,
+      "expert_kernel_policy": "gfx950-specific AITER/CK/Triton candidates; resolve from pinned compatibility manifest",
+      "graph_policy": {
+        "breakable_cuda_graph": true,
+        "mode": "recipe_defined_breakable_graph",
+        "prefill": "recipe_defined"
+      },
+      "decode_policy": {
+        "monokernel_max_rows": 48,
+        "fallback": "regular_decode"
+      },
+      "unsupported_or_unqualified": [
+        "TP1: experimental/unverified",
+        "Do not apply TP4-only assembly/QuickReduce gain to this profile"
+      ],
+      "single_gpu_full_1017": "experimental_unverified"
+    },
+    {
+      "id": "mi355x-gfx950-1017-tp4",
+      "hardware": "AMD Instinct MI355X",
+      "architecture": "gfx950",
+      "hbm_per_gpu_gb": 288,
+      "status": "alternative_recipe_profile_defined_1017_requalification_required",
+      "reference_tensor_parallel": 4,
+      "physical_gpu_count": 4,
+      "engram_cpu_offload": false,
+      "expert_kernel_policy": "AITER/CK/Triton selected by pinned profile and measured workload",
+      "graph_policy": {
+        "breakable_cuda_graph": true,
+        "mode": "recipe_defined_breakable_graph",
+        "prefill": "recipe_defined"
+      },
+      "single_gpu_full_1017": "not_applicable"
+    },
+    {
+      "id": "mi300x-gfx942-1017-tp1",
+      "hardware": "AMD Instinct MI300X",
+      "architecture": "gfx942",
+      "status": "experimental_unverified",
+      "reference_tensor_parallel": 1,
+      "physical_gpu_count": 1,
+      "engram_cpu_offload": true,
+      "additional_requirement": "Selective routed-expert weight offload beyond Engram; full host-memory and KV accounting required.",
+      "single_gpu_full_1017": "unqualified"
+    },
+    {
+      "id": "mi355x-gfx950-1017-tp1",
+      "hardware": "AMD Instinct MI355X",
+      "architecture": "gfx950",
+      "status": "experimental_unverified",
+      "reference_tensor_parallel": 1,
+      "physical_gpu_count": 1,
+      "engram_cpu_offload": true,
+      "additional_requirement": "Selective routed-expert weight offload beyond Engram may be required; full host-memory, graph, workspace and KV accounting required.",
+      "single_gpu_full_1017": "unqualified"
+    }
+  ],
+  "evidence": {
+    "vllm_recipe": "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash",
+    "vllm_mi355x_tracker": "https://github.com/vllm-project/vllm/issues/66587",
+    "sglang_mi355x_tracker": "https://github.com/sgl-project/sglang/issues/49327",
+    "checkpoint_measurement_warning": "The current vLLM recipe says verified hardware badges/measurements were taken on FP8 (0909); FP8 (1017) shares config/tokenizer/footprint but has not been separately rerun.",
+    "exact_1017_hardware_requalification_required": true,
+    "hardware_qualification_status": "The recipe defines the profile shape, but the verified hardware badges/measured results were recorded on FP8 (0909); direct exact-1017 qualification is still required."
+  },
+  "cloud_budget": {
+    "provider": "AMD Developer Cloud",
+    "grant_usd": 100,
+    "eligible_hardware": "MI300X only",
+    "expires_days": 30,
+    "profiles": [
+      {
+        "gpu_count": 1,
+        "purpose": "platform_smoke_tests",
+        "full_1017": false
+      },
+      {
+        "gpu_count": 8,
+        "purpose": "short TP4 1017 validation using four GPUs if budget permits",
+        "full_1017": true
+      }
+    ],
+    "powered_off_instance_still_billed": true,
+    "do_not_launch_without_budget_confirmation": true
+  },
+  "lifecycle": "ARCHIVED",
+  "archived_at": "2026-11-29",
+  "not_for_execution": true,
+  "archive_reason": "Dual-SKU/MI355X and multi-GPU profiles are parked for the current single-MI300X $100 credit campaign.",
+  "active_replacement": "docs/roadmap/MI300X_CREDIT_DEPLOYMENT_PROFILE.json"
+}
