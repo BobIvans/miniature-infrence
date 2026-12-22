@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Krypton Control Center — Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--panel:#101824;--panel2:#141f2d;--line:#223348;--text:#e8f0fa;--muted:#91a4ba;--teal:#45e0c1;--violet:#9b8cff;--amber:#f5bf69;--red:#ff747e;--green:#73e0a1;--shadow:0 12px 40px #0005;font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#193049 0,transparent 42%),var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:#0b111aee;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brandmark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--violet));display:grid;place-items:center;color:#071218;font-weight:900;font-size:17px}.brand strong{letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:11px}
+.navgroup{display:grid;gap:5px}.navlabel{padding:10px 11px 5px;color:#6f849b;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.nav{border:1px solid transparent;background:transparent;color:#aabbd0;text-align:left;padding:10px 11px;border-radius:10px;display:flex;gap:10px;align-items:center}.nav:hover,.nav.active{background:#142538;border-color:#264157;color:var(--text)}.nav.active .ico{color:var(--teal)}.ico{width:18px;text-align:center;color:#8296ac}.sidebar-bottom{margin-top:auto;border:1px solid var(--line);background:#101b28;padding:13px;border-radius:14px}.sidebar-bottom b{display:block;font-size:12px}.sidebar-bottom small{display:block;color:var(--muted);margin-top:5px}
+main{min-width:0;padding:24px clamp(16px,3vw,40px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);font-weight:800}.topbar h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:6px 0 0}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:#bfd0e1;background:#0f1925;font-size:11px;white-space:nowrap}.pill.warn{border-color:#6b542d;color:#ffd18d;background:#302512}.pill.danger{border-color:#66383e;color:#ff9da4;background:#2c151b}.pill.ok{border-color:#285c4b;color:#8ce4b5;background:#10251f}
+.statusstrip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:linear-gradient(160deg,#121e2c,#0f1722);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h2,.card h3{margin:0 0 9px}.card h2{font-size:16px}.card h3{font-size:14px}.muted{color:var(--muted)}.tiny{font-size:11px}.kpi{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:8px 0 2px}.kpi-label{font-size:11px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 12px}.sectionhead h2{font-size:18px;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.btn{border:1px solid #2d455d;background:#18283a;color:var(--text);padding:9px 13px;border-radius:10px;font-weight:700;font-size:12px}.btn:hover:not(:disabled){border-color:var(--teal);background:#1b3444}.btn.primary{border-color:#268f80;background:#12675d;color:#eafffa}.btn.secondary{background:#171c32;border-color:#4a427c}.btn.ghost{background:transparent}.btn.danger{background:#361b24;border-color:#78404b;color:#ffb5bc}.btn.small{padding:6px 9px;font-size:11px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gpu{position:relative;overflow:hidden}.gpu:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--teal),var(--violet))}.gpu-top{display:flex;justify-content:space-between;gap:8px}.gpu-id{font-weight:800;letter-spacing:.07em}.demo{font-size:9px;letter-spacing:.1em;color:var(--amber);border:1px solid #664f2b;border-radius:999px;padding:3px 6px}.role{font-size:12px;color:#c0d0e0;margin:6px 0 12px}.barlabel{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}.bar{height:6px;background:#1f2c3c;border-radius:99px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--violet))}
+.modelbox{display:flex;gap:14px;align-items:flex-start}.modelicon{width:42px;height:42px;border-radius:12px;background:#22233e;color:#b8adff;display:grid;place-items:center;font-size:21px;flex-shrink:0}.modelmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.notice{border:1px solid #6b542d;background:#2a2114;color:#f6d69d;border-radius:12px;padding:11px 13px;font-size:12px}.notice.red{border-color:#693a43;background:#2d171d;color:#ffbdc2}.notice.green{border-color:#285e4c;background:#11251f;color:#9be9bd}.notice.blue{border-color:#2b4a69;background:#142437;color:#b8d7f3}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:#8da2b8;font-size:10px;text-transform:uppercase;letter-spacing:.08em}.table td{color:#d8e3ef}.table tr:last-child td{border-bottom:0}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:10px;color:#aebfd0;white-space:nowrap}.tag.next{color:#9be9bd;border-color:#285e4c}.tag.block{color:#f5c780;border-color:#6b542d}.tag.spec{color:#c1b6ff;border-color:#4a427c}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:11px;color:#a9bdd1;font-weight:700}.field input,.field textarea,.field select{background:#0b131d;border:1px solid #2a4057;border-radius:9px;color:var(--text);padding:10px 11px;width:100%;outline:none}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 2px #45e0c122}
+.task{border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:8px;background:#0d1621}.tasktop{display:flex;justify-content:space-between;gap:8px}.task strong{font-size:12px}.task p{margin:5px 0;color:var(--muted);font-size:11px}.event{border-left:2px solid #2e7d74;padding:2px 0 12px 12px;margin-left:5px}.event strong{font-size:11px}.event small{display:block;color:var(--muted);margin-top:2px}
+.milestone{display:grid;grid-template-columns:50px 1fr auto;align-items:start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.milestone:last-child{border-bottom:0}.milestone b{color:var(--teal);font-size:12px}.milestone h3{font-size:13px;margin:0}.milestone p{font-size:11px;color:var(--muted);margin:4px 0}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}.step{padding:10px 8px;background:#0d1621;border:1px solid var(--line);border-radius:10px;text-align:center}.step b{display:block;font-size:10px}.step small{color:var(--muted);font-size:9px}
+.footer{margin-top:30px;color:#61778d;font-size:10px;text-align:center}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.right{float:right}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#09111bef;backdrop-filter:blur(16px)}.brand,.navlabel,.sidebar-bottom{display:none}.navgroup{display:flex;overflow:auto;gap:5px}.nav{flex:1;min-width:max-content;justify-content:center;padding:9px 10px;font-size:11px}.nav .ico{display:none}main{padding:18px 13px 100px}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top-actions .pill{display:none}.g4,.g3,.g2{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.milestone{grid-template-columns:38px 1fr}.milestone>.tag{grid-column:2}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">K</div><div><strong>KRВPTON</strong><small>CONTROL CENTER · DEMO</small></div></div>
+  <div class="navgroup">
+    <div class="navlabel">Управление</div>
+    <button class="nav active" data-tab="overview"><span class="ico">◈</span>Обзор</button>
+    <button class="nav" data-tab="gpu"><span class="ico">▦</span>4 GPU Fleet</button>
+    <button class="nav" data-tab="swarm"><span class="ico">⌘</span>AI Swarm / Code</button>
+    <button class="nav" data-tab="voice"><span class="ico">◉</span>Голос / PC</button>
+    <div class="navlabel">Продукт</div>
+    <button class="nav" data-tab="creator"><span class="ico">♫</span>Creator Studio</button>
+    <button class="nav" data-tab="market"><span class="ico">◫</span>Compute & Funding</button>
+    <button class="nav" data-tab="roadmap"><span class="ico">⌁</span>Разработка</button>
+  </div>
+  <div class="sidebar-bottom"><b>Один control plane</b><small>Miniature → SUPER workers → Studious evidence. Только локальные демо-действия.</small></div>
+</aside>
+<main>
+<header class="topbar">
+  <div><div class="eyebrow">Krypton · All-in-one AI operating studio</div><h1 id="page-title">Центр управления</h1></div>
+  <div class="top-actions"><span class="pill warn">● РЕЖИМ: ДЕМО</span><button class="btn danger small" id="global-stop">■ ГЛОБАЛЬНЫЙ STOP</button></div>
+</header>
+<div class="statusstrip">
+  <span class="pill warn">4 GPU: НЕ ПОДКЛЮЧЕНЫ</span><span class="pill danger">Dispatch: ЗАПРЕЩЁН</span><span class="pill">PR #127: FROZEN</span><span class="pill">Модель: НЕ ЗАГРУЖЕНА</span>
+</div>
+
+<section class="page active" id="page-overview">
+  <div class="grid g4">
+    <div class="card"><div class="kpi-label">Физические GPU</div><div class="kpi">0 / 4</div><div class="muted tiny">DEMO slots · нет регистрации устройств</div></div>
+    <div class="card"><div class="kpi-label">Активные demo-задачи</div><div class="kpi" id="kpi-tasks">0</div><div class="muted tiny">Локальные данные браузера</div></div>
+    <div class="card"><div class="kpi-label">Подключённые модели</div><div class="kpi">0</div><div class="muted tiny">BYOK / local / cloud: не подключено</div></div>
+    <div class="card"><div class="kpi-label">Внешние действия</div><div class="kpi">0</div><div class="muted tiny">Нет API, платежей или dispatch</div></div>
+  </div>
+  <div class="sectionhead"><div><h2>Панель четырёх ускорителей</h2><p>Кандидатная конфигурация, не обнаруженное оборудование.</p></div><button class="btn small" data-go="gpu">Открыть GPU Fleet →</button></div>
+  <div class="grid g4" id="overview-gpus"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2>DeepSeek V4.1 Flash 1214</h2>
+      <div class="modelbox"><div class="modelicon">✦</div><div><strong>AMD Instinct MI300X ×4 · TP4</strong><div class="muted tiny">Кандидатный serving profile</div><div class="modelmeta"><span class="tag block">NOT QUALIFIED</span><span class="tag">MODEL NOT LOADED</span><span class="tag">ROCm: не проверен</span></div></div></div>
+      <p class="muted tiny">Требуются точный checkpoint/tokenizer SHA, ROCm/container pins, регистрация 4 устройств, hardware GoalContract и независимый smoke/soak.</p>
+    </div>
+    <div class="card">
+      <h2>Интеграционный контракт</h2>
+      <div class="steps"><div class="step"><b>Miniature</b><small>Task DAG</small></div><div class="step"><b>SUPER</b><small>Workers</small></div><div class="step"><b>Studious</b><small>Evidence</small></div><div class="step"><b>Evaluator</b><small>Tests</small></div><div class="step"><b>Owner</b><small>Approval</small></div></div>
+      <p class="muted tiny">Единый scheduler и ledger. Никаких параллельных control planes.</p>
+    </div>
+  </div>
+  <div class="sectionhead"><div><h2>Последние события</h2><p>История этого браузерного демо.</p></div></div>
+  <div class="card" id="overview-events"></div>
+</section>
+
+<section class="page" id="page-gpu">
+  <div class="sectionhead"><div><h2>GPU Fleet · четыре слота</h2><p>Все показатели ниже — синтетические EXAMPLE, не telemetry реальных устройств.</p></div></div>
+  <div class="grid g4" id="gpu-cards"></div>
+  <div class="card" style="margin-top:14px">
+    <div class="sectionhead" style="margin-top:0"><div><h2>DeepSeek V4.1 Flash 1214 · AMD serving</h2><p>Целевой профиль: vLLM + AITER, TP4, Engram CPU offload.</p></div><span class="tag block">CANDIDATE / NOT QUALIFIED</span></div>
+    <div class="grid g3">
+      <div><div class="kpi-label">Checkpoint / tokenizer</div><b>Не закреплены</b></div>
+      <div><div class="kpi-label">ROCm / container digest</div><b>Не проверены</b></div>
+      <div><div class="kpi-label">GPU topology / TP</div><b>Кандидат: 4 × MI300X / TP4</b></div>
+      <div><div class="kpi-label">Engram CPU offload</div><b>Не настроен</b></div>
+      <div><div class="kpi-label">AITER backend</div><b>Не проверен</b></div>
+      <div><div class="kpi-label">Model load</div><b>НЕ ЗАПУЩЕН</b></div>
+    </div>
+    <div class="notice red" style="margin-top:14px">Реальный запуск заблокирован: PR #127 FROZEN; нет подписанного GoalContract/TaskGrant, регистрации hardware IDs и AMD ROCm qualification.</div>
+    <div class="btnrow"><button class="btn" disabled title="PR #127 FROZEN; сначала owner GoalContract и hardware qualification">Запустить 4 GPU · ЗАБЛОКИРОВАНО</button><button class="btn primary" id="simulate-gpu">▶ Симулировать запуск · DEMO</button><button class="btn" id="pause-queue">Пауза очереди</button><button class="btn" id="resume-queue">Продолжить демо</button></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="kpi-label">Output tokens/s · EXAMPLE</div><div class="kpi" id="metric-output">0</div><div class="muted tiny">Generated output only</div></div>
+    <div class="card"><div class="kpi-label">Input / prefill · EXAMPLE</div><div class="kpi">0</div><div class="muted tiny">Не смешивать с output tokens/s</div></div>
+    <div class="card"><div class="kpi-label">GPU-seconds · EXAMPLE</div><div class="kpi" id="metric-gpu-seconds">0</div><div class="muted tiny">Локальная демонстрационная модель</div></div>
+  </div>
+</section>
+
+<section class="page" id="page-swarm">
+  <div class="sectionhead"><div><h2>AI Swarm / Code Control</h2><p>Логические роли и локальные demo-задачи — не реальные agent sessions.</p></div><span class="tag">Один scheduler: Miniature</span></div>
+  <div class="grid g3">
+    <div class="card"><h3>Planner / RepoIntel</h3><p class="muted tiny">Планирование и чтение evidence</p><span class="tag">ROLE TEMPLATE</span></div>
+    <div class="card"><h3>Coder / Test Engineer</h3><p class="muted tiny">Изолированные worktrees и тесты</p><span class="tag">ROLE TEMPLATE</span></div>
+    <div class="card"><h3>Security / Evaluator / Integrator</h3><p class="muted tiny">Независимая проверка и один integration writer</p><span class="tag">ROLE TEMPLATE</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2>Команда для планирования</h2>
+      <div class="field"><label for="intent">Что сделать?</label><textarea id="intent" placeholder="Например: создай локальную библиотеку записей, расшифруй аудио, выдели решения и подготовь Codex-задачи..."></textarea></div>
+      <div class="field"><label for="repo-select">Целевой репозиторий</label><select id="repo-select"><option>BobIvans/miniature-infrence</option><option>BobIvans/super</option><option>BobIvans/studious-pancake</option></select></div>
+      <div class="btnrow"><button class="btn primary" id="make-plan">Создать demo DAG</button><button class="btn" id="add-demo-task">Добавить demo-задачу</button></div>
+      <p class="muted tiny">Не запускает Codex, LLM, CLI, GPU или GitHub Actions. Только состояние текущей страницы.</p>
+    </div>
+    <div class="card">
+      <h2>Состояние очереди</h2><div class="grid g2">
+        <div><div class="kpi-label">Задачи</div><div class="kpi" id="swarm-count">0</div></div>
+        <div><div class="kpi-label">Очередь</div><div class="kpi" id="queue-status">ГОТОВА</div></div>
+      </div>
+      <div class="btnrow"><button class="btn" id="swarm-pause">Пауза</button><button class="btn" id="swarm-resume">Продолжить DEMO</button><button class="btn danger" id="swarm-stop">STOP</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Задачи трёх репозиториев</h2><div id="task-list"></div></div>
+</section>
+
+<section class="page" id="page-voice">
+  <div class="sectionhead"><div><h2>Голос / PC Co-pilot</h2><p>Голосовой интерфейс и action preview. Companion пока не установлен.</p></div></div>
+  <div class="notice blue">Микрофон, распознавание речи и управление Windows пока НЕ ПОДКЛЮЧЕНЫ. Для диктовки можно использовать встроенный Windows Voice Access, затем вставить текст сюда. Ни одна команда не исполнится на компьютере.</div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2>Команда голосом или текстом</h2>
+      <div class="field"><label for="voice-intent">Транскрипт / typed intent</label><textarea id="voice-intent" placeholder="Скажи или напечатай: запиши идею, расшифруй, добавь в библиотеку и подготовь план..."></textarea></div>
+      <div class="btnrow"><button class="btn" id="sample-voice">Вставить пример команды</button><button class="btn primary" id="prepare-action">Подготовить ActionPlan</button></div>
+      <div class="field"><label>Голосовой вход</label><button class="btn" disabled title="Windows companion и mic adapter пока не реализованы">🎙 Микрофон · NOT CONNECTED</button></div>
+    </div>
+    <div class="card">
+      <h2>Предварительный просмотр действия</h2>
+      <div id="action-preview" class="muted tiny">Добавь команду и нажми «Подготовить ActionPlan». Будет создан локальный план без выполнения.</div>
+      <div class="btnrow"><button class="btn" id="save-decision" disabled>Сохранить DecisionCard локально</button><button class="btn" id="clear-action">Очистить</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Локальные DecisionCards</h2><div id="decision-list" class="muted tiny">Пока нет сохранённых решений.</div></div>
+</section>
+
+<section class="page" id="page-creator">
+  <div class="sectionhead"><div><h2>Creator Studio</h2><p>Музыка, подкасты, автотюн и short-form video — проектные функции, не подключённые media engine.</p></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Voice → Song → Clips</h2>
+      <div class="field"><label for="creative-brief">Идея трека / ролика</label><textarea id="creative-brief" placeholder="Русский мелодичный рэп, новый хук, короткий TikTok тизер..."></textarea></div>
+      <div class="field"><label for="creative-style">Направление</label><select id="creative-style"><option>Оригинальный RU melodic rap</option><option>Podcast → highlights</option><option>RU → EN creator clip</option><option>Short humorous ad</option></select></div>
+      <div class="field"><label for="creative-rights"><input id="creative-rights" type="checkbox"> Я владею исходниками или имею разрешение на их использование</label></div>
+      <button class="btn primary" id="draft-creative">Создать локальный creative brief</button>
+      <div id="creative-result" class="muted tiny" style="margin-top:10px">Черновик не генерирует и не публикует аудио/видео.</div>
+    </div>
+    <div class="card">
+      <h2>Live Autotune → Headphones</h2>
+      <div class="steps"><div class="step"><b>Mic</b><small>Input</small></div><div class="step"><b>DSP</b><small>Local FX</small></div><div class="step"><b>Headphones</b><small>Monitor</small></div><div class="step"><b>Dry Track</b><small>Record</small></div><div class="step"><b>AI Jobs</b><small>Async</small></div></div>
+      <p class="muted tiny">Правильный путь: локальный DSP/DAW и ASIO; AI транскрипция/монтаж работают отдельными фоновыми задачами. Не отправляй аудио callback через LLM или сеть.</p>
+      <div class="notice">Быстрый локальный прототип: REAPER + ReaTune в live-input режиме и драйвер ASIO. Для аудиоинтерфейса — фирменный ASIO-драйвер; начни с buffer 128–256 samples и повышай при щелчках/дропаутах.</div>
+      <div class="btnrow"><button class="btn" disabled>Подключить микрофон · NOT CONNECTED</button><button class="btn" disabled>Включить мониторинг · NOT CONNECTED</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-market">
+  <div class="sectionhead"><div><h2>Compute & Funding</h2><p>Предложения — только после проверки доступной мощности, условий перепродажи и затрат.</p></div></div>
+  <div class="grid g3">
+    <div class="card"><div class="kpi-label">AMD Developer Cloud</div><div class="kpi">$100</div><div class="muted tiny">Текущий опубликованный initial credit для qualified developers; не $10k. Дополнительные часы могут рассматриваться отдельно.</div><a class="muted tiny" href="https://developer.amd.com/resources/" target="_blank" rel="noopener">Официальные условия ↗</a></div>
+    <div class="card"><div class="kpi-label">LIAA Innovation Voucher</div><div class="kpi">до €25k</div><div class="muted tiny">45–100% поддержки по программе; зависит от типа услуги, eligibility и наличия бюджета.</div><a class="muted tiny" href="https://liaa.business.gov.lv/en/support-opportunities/aid-innovation-vouchers" target="_blank" rel="noopener">Программа ↗</a></div>
+    <div class="card"><div class="kpi-label">EIC STEP Scale Up 2027</div><div class="kpi">€10–30m</div><div class="muted tiny">Equity-инвестиции для стратегического deep tech scale-up; не стартовый грант.</div><a class="muted tiny" href="https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en" target="_blank" rel="noopener">Условия ↗</a></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Калькулятор гипотезы 1T tokens/hour</h2>
+    <p class="muted tiny">Математика возможной выручки, не capacity forecast. 1 трлн output tokens/hour потребует доказанной инфраструктуры и огромной пропускной способности.</p>
+    <div class="grid g2">
+      <div class="field"><label for="token-volume">Output tokens в час</label><input id="token-volume" type="number" min="0" value="1000000000000"></div>
+      <div class="field"><label for="token-price">Цена за 1 млн output tokens, USD</label><input id="token-price" type="number" min="0" step="0.01" value="0.10"></div>
+    </div>
+    <div class="notice blue">Формула: tokens/hour ÷ 1 000 000 × price per million.</div>
+    <div class="kpi" id="revenue-result">$100,000 / час</div>
+    <div class="muted tiny">Гипотетическая валовая выручка при полностью проданном объёме. Не учитывает GPU, сеть, энергию, support, failed jobs, налоги и маржу.</div>
+  </div>
+  <div class="notice red" style="margin-top:14px">Не продавай ChatGPT Go/Codex personal quotas, грантовые кредиты или промо-баланс как клиентский compute. Только OWNED_COMMERCIAL, CONTRACTED_COMMERCIAL и CUSTOMER_BYOK в пределах условий поставщика.</div>
+</section>
+
+<section class="page" id="page-roadmap">
+  <div class="sectionhead"><div><h2>Разработка · Future PR Board</h2><p>Статусы показывают план и доказанные ограничения, а не завершение реализации.</p></div></div>
+  <div class="notice red">M0: PR #127 FROZEN · dispatch_enabled=false · gpu_or_cloud_launch_enabled=false. PR #165 — OPEN / DRAFT; спецификация и prototype shell не равны production runtime.</div>
+  <div class="card" style="margin-top:14px" id="milestones"></div>
+  <div class="card" style="margin-top:14px">
+    <h2>Репозитории и владельцы</h2>
+    <table class="table"><thead><tr><th>Репозиторий</th><th>Владелец</th><th>Следующая граница</th></tr></thead><tbody>
+      <tr><td class="mono">miniature-infrence</td><td>Control plane</td><td>UI/API, Task DAG, grants, approvals</td></tr>
+      <tr><td class="mono">super</td><td>Workers/runtime</td><td>Codex/media/model/GPU adapters</td></tr>
+      <tr><td class="mono">studious-pancake</td><td>Evidence plane</td><td>Read-only RepoIntel/Web3 evidence</td></tr>
+    </tbody></table>
+    <div class="btnrow"><a class="btn" href="https://github.com/BobIvans/miniature-infrence/pull/165" target="_blank" rel="noopener">PR #165 ↗</a><a class="btn" href="https://github.com/BobIvans/miniature-infrence/pull/127" target="_blank" rel="noopener">Freeze #127 ↗</a></div>
+  </div>
+</section>
+
+<div class="footer">KRYPTON CONTROL CENTER · LOCAL DEMO ONLY · НЕТ ВНЕШНИХ API / GPU DISPATCH / ПЛАТЕЖЕЙ / WALLET SIGNING</div>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+const $=function(id){return document.getElementById(id)};
+const titles={overview:'Центр управления',gpu:'AMD GPU Fleet · 4 слота',swarm:'AI Swarm / Code Control',voice:'Голосовой интерфейс / PC Co-pilot',creator:'Creator Studio',market:'Compute & Funding',roadmap:'Разработка и будущие PR'};
+const gpuData=[
+{id:'GPU-01',role:'Planner / Control',vram:'192 GB',temp:41,load:22,metric:'EXAMPLE'},
+{id:'GPU-02',role:'Coder / Inference',vram:'192 GB',temp:48,load:41,metric:'EXAMPLE'},
+{id:'GPU-03',role:'Media / Audio',vram:'192 GB',temp:37,load:12,metric:'EXAMPLE'},
+{id:'GPU-04',role:'Evaluator / QA',vram:'192 GB',temp:34,load:0,metric:'EXAMPLE'}
+];
+const milestones=[
+['M0','Governance','SPEC','PR #127 freeze сохраняется; PR #165 OPEN/DRAFT.','Miniature','Нет dispatch; новый owner GoalContract нужен отдельно.'],
+['M1','Offline Library','NEXT','Час+ выбранных медиа: chunking, SHA, ASR, labels, timestamp search, DecisionCards.','Miniature #25 / #35','Локальный импорт + resumable processing tests.'],
+['M2','PC + Codex','SPEC','Push-to-talk/typed intent, preview, scoped grant, Windows companion и user-local Codex CLI.','Miniature #84 / #151 · SUPER #2','Authenticated grant и isolated worktree.'],
+['M3','AMD qualification','BLOCKED','4 реальных GPU IDs, ROCm/container/vLLM/checkpoint pins и TP4 smoke/soak.','SUPER · Miniature','Снять freeze отдельным GoalContract; железо не зарегистрировано.'],
+['M4','Three-repo swarm','SPEC','Authenticated TaskGrant, exact-SHA capsules, revocation/replay, evaluator и один writer.','Miniature #164 · SUPER #4 · Studious #736/#723','Подтвердить текущий code state и auth semantics.'],
+['M5','Creator Studio','SPEC','Rights-cleared voice → lyrics/rhyme → DSP/autotune → clips → draft.','Miniature #23 / #35 · SUPER','Сохранить dry/wet tracks, rights receipts и preview.'],
+['M6','Compute & Apps Market','SPEC','Owned/contracted capacity, BYOK, metering, tenant isolation и цены.','Miniature #163 / #165 · SUPER','Измеренные usage/cost receipts и supply contracts.'],
+['M7','Web3 & Finance','BLOCKED','Read-only/paper Web3, flashloan simulation, later licensed partner flows.','Studious Pancake','Нет sign/send/borrow/live trade.'],
+['M8','FacilityOS & Space R&D','SPEC','Non-clinical facility pilot и space-data research/funding.','Miniature #163 / #165','Один customer-backed pilot и safety review.']
+];
+let state={paused:false,stopped:false,tasks:[],events:[],decisions:[],activeAction:''};
+try{const saved=localStorage.getItem('krypton-control-demo-v1');if(saved){const parsed=JSON.parse(saved);state=Object.assign(state,parsed)}}catch(e){}
+function save(){try{localStorage.setItem('krypton-control-demo-v1',JSON.stringify(state))}catch(e){}}
+function event(title,detail){state.events.unshift({time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),title:title,detail:detail,source:'LOCAL DEMO'});state.events=state.events.slice(0,30);save();renderEvents()}
+function gpuCard(g){return '<div class="card gpu"><div class="gpu-top"><span class="gpu-id">'+g.id+'</span><span class="demo">MOCK · EXAMPLE</span></div><div class="role">'+g.role+'</div><div class="muted tiny">AMD Instinct MI300X · CANDIDATE ONLY</div><div class="barlabel"><span>VRAM example</span><b>'+g.vram+'</b></div><div class="bar"><i style="width:0%"></i></div><div class="barlabel"><span>Load example</span><b>'+g.load+'%</b></div><div class="bar"><i style="width:'+g.load+'%"></i></div><div class="barlabel"><span>Temperature example</span><b>'+g.temp+'°C</b></div><div class="muted tiny" style="margin-top:9px">NOT CONNECTED · NOT MEASURED · DISPATCH OFF</div></div>'}
+function renderGpus(){$('gpu-cards').innerHTML=gpuData.map(gpuCard).join('');$('overview-gpus').innerHTML=gpuData.map(function(g){return '<div class="card"><div class="gpu-top"><b>'+g.id+'</b><span class="demo">DEMO</span></div><div class="kpi">'+g.load+'%</div><div class="muted tiny">Example load · not real telemetry</div></div>'}).join('')}
+function renderTasks(){
+$('task-list').innerHTML=state.tasks.length?state.tasks.map(function(t,i){return '<div class="task"><div class="tasktop"><strong>'+escapeHtml(t.title)+'</strong><span class="tag '+(t.status==='STOPPED'?'block':'')+'">'+t.status+'</span></div><p>'+escapeHtml(t.repo)+' · owner: '+escapeHtml(t.owner)+' · budget: '+escapeHtml(t.budget)+'</p><p>Dependency: '+escapeHtml(t.dep)+' · artifact: '+escapeHtml(t.artifact)+'</p></div>'}).join(''):'<p class="muted tiny">Очередь пуста. Добавь demo-задачу или сформируй локальный DAG.</p>';
+$('swarm-count').textContent=state.tasks.length;$('kpi-tasks').textContent=state.tasks.filter(function(t){return t.status!=='STOPPED'}).length;$('queue-status').textContent=state.stopped?'STOP':state.paused?'PAUSE':'DEMO';
+}
+function renderEvents(){const html=state.events.length?state.events.slice(0,8).map(function(e){return '<div class="event"><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.time)+' · '+escapeHtml(e.source)+' · '+escapeHtml(e.detail)+'</small></div>'}).join(''):'<p class="muted tiny">Событий пока нет.</p>';$('overview-events').innerHTML=html}
+function renderDecisions(){$('decision-list').innerHTML=state.decisions.length?state.decisions.map(function(d){return '<div class="task"><strong>'+escapeHtml(d.title)+'</strong><p>'+escapeHtml(d.body)+'</p><p>'+escapeHtml(d.time)+' · STORED IN THIS BROWSER</p></div>'}).join(''):'<span class="muted tiny">Пока нет сохранённых решений.</span>'}
+function renderMilestones(){$('milestones').innerHTML=milestones.map(function(m){return '<div class="milestone"><b>'+m[0]+'</b><div><h3>'+m[1]+'</h3><p>'+m[3]+'</p><p><strong>Owner:</strong> '+m[4]+' · <strong>Gate:</strong> '+m[5]+'</p></div><span class="tag '+(m[2]==='NEXT'?'next':m[2]==='BLOCKED'?'block':'spec')+'">'+m[2]+'</span></div>'}).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function go(tab){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('active',n.dataset.tab===tab)});$('page-'+tab).classList.add('active');$('page-title').textContent=titles[tab]}
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab)})});
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+function addTask(title,repo){if(state.stopped){event('Задача не добавлена','Сначала нажми «Продолжить демо» — STOP остаётся активным');return}const id='DEMO-'+String(state.tasks.length+1).padStart(3,'0');state.tasks.push({id:id,title:title,repo:repo,owner:'Demo Planner',budget:'0.00 EUR',dep:'none',artifact:'mock-only',status:state.paused?'PAUSED':'QUEUED'});event('Создана '+id,title);save();renderTasks()}
+$('add-demo-task').addEventListener('click',function(){addTask('Исследовать выбранный scope / подготовить патч-план',$('repo-select').value)});
+$('make-plan').addEventListener('click',function(){const value=$('intent').value.trim();if(!value){$('intent').focus();return}const repo=$('repo-select').value;addTask('1 · Анализ задачи: '+value.slice(0,72),repo);addTask('2 · Подготовка контекста и критериев проверки',repo);addTask('3 · Независимая оценка draft результата',repo);event('Создан локальный demo DAG','3 узла; никаких внешних вызовов');renderTasks()});
+function pause(){state.paused=true;state.tasks=state.tasks.map(function(t){return t.status==='STOPPED'?t:Object.assign({},t,{status:'PAUSED'})});event('Очередь поставлена на паузу','Только состояние текущего браузерного демо');save();renderTasks()}
+function resume(){state.stopped=false;state.paused=false;state.tasks=state.tasks.map(function(t){return t.status==='STOPPED'?t:Object.assign({},t,{status:'QUEUED'})});event('Демо продолжено','Нет внешних workers или GPU');save();renderTasks()}
+function stop(){state.stopped=true;state.paused=true;state.tasks=state.tasks.map(function(t){return Object.assign({},t,{status:'STOPPED'})});event('ГЛОБАЛЬНЫЙ STOP','Остановлено только локальное демо; физические GPU не подключены');save();renderTasks()}
+$('pause-queue').addEventListener('click',pause);$('resume-queue').addEventListener('click',resume);$('swarm-pause').addEventListener('click',pause);$('swarm-resume').addEventListener('click',resume);$('swarm-stop').addEventListener('click',stop);$('global-stop').addEventListener('click',stop);
+$('simulate-gpu').addEventListener('click',function(){if(state.stopped){event('Симуляция заблокирована','Сначала продолжи demo после STOP');return}state.paused=false;state.tasks.push({id:'GPU-DEMO-'+(state.tasks.length+1),title:'Симуляция распределения четырёх GPU slots',repo:'LOCAL DEMO',owner:'Demo Scheduler',budget:'0.00 EUR',dep:'hardware registration absent',artifact:'synthetic telemetry',status:'SIMULATED'});$('metric-output').textContent='EXAMPLE';$('metric-gpu-seconds').textContent='EXAMPLE';event('ДЕМО-СИМУЛЯЦИЯ','4 синтетических слота; никаких GPU/API вызовов');renderTasks()});
+function prepareAction(){const v=$('voice-intent').value.trim();if(!v){$('voice-intent').focus();return}state.activeAction=v;$('action-preview').innerHTML='<div class="task"><strong>Draft ActionPlan · НЕ ВЫПОЛНЯТЬ</strong><p>'+escapeHtml(v)+'</p><p>Разрешённый scope: только этот браузерный demo. Внешние приложения: 0. Файловые изменения: 0. Платёж: 0. PC control: NOT CONNECTED.</p><p>Следующий этап: проверить transcript → typed DecisionCard → owner review → scoped TaskGrant.</p></div>';$('save-decision').disabled=false;event('Подготовлен ActionPlan','Только preview, без исполнения')}
+$('sample-voice').addEventListener('click',function(){$('voice-intent').value='Запиши идею о четырёх AMD GPU, добавь транскрипт в локальную библиотеку, выдели решения и подготовь coding tasks для Miniature и SUPER. Ничего не отправляй и не запускай.'});
+$('prepare-action').addEventListener('click',prepareAction);
+$('clear-action').addEventListener('click',function(){state.activeAction='';$('voice-intent').value='';$('action-preview').textContent='Добавь команду и нажми «Подготовить ActionPlan». Будет создан локальный план без выполнения.';$('save-decision').disabled=true});
+$('save-decision').addEventListener('click',function(){if(!state.activeAction)return;state.decisions.unshift({title:'Подтверждённая идея · draft',body:state.activeAction,time:new Date().toLocaleString('ru-RU')});event('DecisionCard сохранена','Только localStorage этого браузера');save();renderDecisions();$('save-decision').disabled=true});
+$('draft-creative').addEventListener('click',function(){const brief=$('creative-brief').value.trim();if(!brief){$('creative-brief').focus();return}const rights=$('creative-rights').checked;$('creative-result').innerHTML='<div class="task"><strong>Creative brief · LOCAL DRAFT</strong><p>'+escapeHtml(brief)+'</p><p>Направление: '+escapeHtml($('creative-style').value)+'</p><p>Права: '+(rights?'заявлены пользователем, требуют подтверждения':'не подтверждены — только приватный draft')+'</p><p>Генерация аудио/видео и публикация не выполнялись.</p></div>';event('Creative brief создан','Локальный черновик; rights='+rights)});
+function revenue(){const vol=Math.max(0,Number($('token-volume').value)||0);const price=Math.max(0,Number($('token-price').value)||0);const total=vol/1000000*price;$('revenue-result').textContent=total.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2})+' / час'}
+$('token-volume').addEventListener('input',revenue);$('token-price').addEventListener('input',revenue);
+renderGpus();renderTasks();renderEvents();renderDecisions();renderMilestones();revenue();event('Control Center открыт','Версия self-contained; local demo');renderTasks();
+})();
+</script>
+</body>
+</html>
