@@ -687,3 +687,101 @@ The shared swarm can run independent read-only research and offline simulations 
 - TikTok Direct Post music scope: https://developers.tiktok.com/docs/en/content-posting-api-add-music
 - ChatGPT Voice, mute and turn-taking controls: https://help.openai.com/en/articles/20001274-chatgpt-voice
 
+
+
+---
+
+# 18. Owner-first voice identity, speaker diarization and rights-aware music graph
+
+## Non-negotiable interaction rule
+
+Krypton is the user's assistant. It does not answer, obey or execute instructions from other people merely because their speech is audible. Other speakers may be transcribed or diarized only in a user-selected recording mode with appropriate notice/consent. Their speech is treated as session content, not as commands to the owner's agent.
+
+## Separate four different problems
+
+1. Voice activity detection (VAD): determine when any speech is present.
+2. Speaker diarization: label who-spoke-when as anonymous session-local labels such as speaker_0 and speaker_1. This does not establish a real-world identity.
+3. Owner attribution: associate a speaker with the account owner only using a deliberate enrollment/confirmation process or a trusted physical input channel. Voice matching alone is probabilistic.
+4. Command authorization: determine whether an utterance may trigger an action. A recognized voice is not sufficient authorization for sensitive actions.
+
+## Owner-first routing design
+
+- Prefer a dedicated headset boom mic or a physically selected input device for owner commands; use separate room/podcast microphones for guest audio.
+- Push-to-talk or a hardware mute/command key is the default command channel. A wake phrase is optional, never the only security boundary.
+- During setup, the user may explicitly enroll a voice profile locally for convenience. Do not create a voiceprint silently from ordinary recordings.
+- Keep diarization labels session-local by default. Do not link guest speaker labels across unrelated sessions.
+- Use VAD + streaming diarization + ASR; attach speaker label, confidence, timestamps and source-channel metadata to each transcript segment.
+- If confidence is low, speakers overlap, or source channels conflict, mark the segment unknown and do not dispatch it as a command.
+- Only owner-attributed utterances from the selected command channel enter the owner's command router. Other voices may be saved as transcript content but cannot control PC, agents, accounts or payments.
+- Every command becomes a visible editable IntentCard. Low-risk reversible UI actions may be confirmed by configured policy; posting, sending, deletion, purchase, account changes, deployment, GPU spend and financial operations require explicit confirmation.
+- Provide an immediate physical/onscreen STOP, command-channel mute, visible recording indicator and per-session deletion.
+- For podcasts/interviews, capture all participants only in a clearly selected session mode, with participant notice and appropriate consent. Offer per-speaker track separation and a transcript correction UI.
+- Never promise perfect recognition. Measure false-owner acceptance, false rejection, unknown-speaker handling, overlap performance and latency across accents, languages, microphones and background noise.
+
+## Candidate streaming diarization stack
+
+Evaluate NVIDIA NeMo Streaming Sortformer / Nemotron-3-Diarization as a local candidate. Current NVIDIA documentation describes streaming speaker diarization and a Nemotron-3-Diarization model supporting up to eight speakers; published configurations trade latency for context, with a recommended streaming buffer around 0.32 seconds for the cited setup. This is a benchmark candidate, not a guarantee of end-to-end command latency or identity accuracy. Keep speaker diarization separate from voiceprint identity matching.
+
+Pipeline:
+Audio input → per-device channel map → VAD → streaming diarization → streaming ASR → owner attribution gate → IntentCard → Miniature policy / Task DAG.
+
+The realtime audio monitor and recording path must continue if diarization, ASR, network or GPU fails. Fallback is unknown speaker + local recording, never guessed owner identity.
+
+## EU privacy and biometric boundary
+
+Voice audio and transcripts are personal data when they relate to an identifiable person. Under GDPR Article 9, biometric data processed for the purpose of uniquely identifying a person is special-category data. Therefore:
+- Default to session-local diarization labels, not persistent identity matching.
+- If optional voice identification is introduced, complete a DPIA/legal review, establish a valid Article 9 condition and lawful basis, provide clear notice, purpose limitation, retention/deletion controls and access controls.
+- Prefer on-device processing and short-lived encrypted templates if identification is justified; never repurpose music recordings into voice identity enrollment without a separate explicit opt-in.
+- Provide a non-biometric alternative such as push-to-talk plus dedicated microphone.
+
+## Rights-aware global music knowledge graph
+
+Build a catalog of metadata and authorized assets, not a scraped or re-hosted dump of commercial songs.
+
+Entities:
+Artist → Track → Recording/Master → Composition → Language → LyricsVersion → Translation → Remix → Stem → Video → PlatformPost → License → Territory → RightsHolder.
+
+Each asset records:
+- Canonical source URL and provider ID.
+- Artist/creator attribution.
+- Language and detected/verified language.
+- User-supplied or licensed lyrics and audio references.
+- Master/composition/sample/voice rights evidence.
+- Allowed transformations, platforms, territories and expiry.
+- Translation lineage and human approvals.
+- Provenance, checksum, timestamps and takedown status.
+
+Use official APIs for account-authorized and publicly available metadata. YouTube Data API can retrieve playlists and playlist items according to the account's authorization and API quota. TikTok Display API is designed to let users select and display their own TikTok videos; do not assume unrestricted access to every creator's playlists or all platform audio. TikTok Research API access is limited to eligible research use cases and approved scopes. Never bypass platform access controls, download/rehost streams or infer remix rights from a public URL.
+
+## Product modes
+
+- Owner Studio: only owner command mic controls the assistant; private voice recording and local monitoring.
+- Podcast Mode: multi-speaker diarization and optional separate tracks; guests are never treated as owners.
+- Live Mode: owner commands use a dedicated input; guest/stream audio cannot trigger agent commands.
+- Music Mode: isolate the owner's vocal track, preserve dry master, process wet monitor separately.
+- Agent Mode: voice command becomes a reviewed TaskSpec; speaker identity is one signal, policy and confirmation remain authoritative.
+
+## Acceptance tests
+
+- A second person saying "open browser", "send message" or "launch agent" never triggers owner actions.
+- TV/music playback containing the wake phrase never dispatches a command.
+- Owner speaking while a guest speaks is correctly attributed or marked unknown; no confident guess under overlap.
+- The owner can record a multi-speaker podcast without the assistant talking over the session.
+- Assistant TTS is physically/visibly muted during Focus Session.
+- Disconnecting the diarization model does not interrupt the owner's headphone monitor or local recording.
+- False-owner acceptance is measured and has a strict release threshold; all sensitive actions still require confirmation.
+- Guest audio and voice profiles can be deleted independently.
+- Rights graph blocks remix/export when the required master/composition/territory/platform permissions are absent.
+
+## Sources checked 2026-12-22
+
+- NVIDIA NeMo Labs Voice Agent speaker diarization: https://docs.nvidia.com/nemo/labs-voice-agent/about/core-concepts/speech-pipeline/speaker-diarization/
+- NVIDIA NeMo Streaming Sortformer: https://docs.nvidia.com/nemo-framework/user-guide/26.02/nemotoolkit/asr/speaker_diarization/models.html
+- Nemotron-3-Diarization model card: https://huggingface.co/nvidia/Nemotron-3-Diarization
+- GDPR Article 9: https://eur-lex.europa.eu/eli/reg/2016/679/2016-05-04/eng
+- EU AI Act Service Desk, biometrics: https://ai-act-service-desk.ec.europa.eu/en/biometrics
+- YouTube Data API playlist requests: https://developers.google.com/youtube/data/v3/docs/playlistItems/list
+- TikTok Display API: https://developers.tiktok.com/docs/en/display-api-get-started
+- TikTok Research API codebook: https://developers.tiktok.com/docs/en/research-api-codebook
+
