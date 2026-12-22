@@ -343,3 +343,176 @@ No “unlimited compute” or guaranteed return claims. A target price is not a 
 - OpenAI Services Agreement (account, API key and usage-limit restrictions): https://openai.com/policies/services-agreement/
 
 This specification is not legal, tax, investment or grant-award advice. Recheck laws, programme availability, provider terms and prices before launch or application.
+
+
+## 15. Superpower layer — capabilities that compound
+
+Krypton should feel like a personal and company-wide capability multiplier. These are engineering goals with measurable acceptance criteria, not claims of unlimited money, flawless prediction or autonomous authority.
+
+1. **Persistent external memory:** searchable, source-linked recall across permitted chats, notes, repos, media, decisions and project events. Preserve the raw archive and rejected ideas; never replace the source archive with one lossy summary.
+2. **Offline-first continuity:** capture, transcription, tagging, retrieval and local playback continue without internet; synchronization resumes safely and idempotently.
+3. **Intent-to-execution compiler:** voice/text request → DecisionCard → GoalContract/TaskSpec → dependency DAG → authorized workers → tests/evaluation → artifact and usage receipts.
+4. **Universal app/function fabric:** typed connectors and app manifests make permitted browser APIs, CLI tools, model endpoints, creator platforms, business systems and payment providers composable.
+5. **Org-wide swarm:** a single company operating model with specialized teams, independent evaluators, clear ownership and one serialized integration lane.
+6. **Elastic compute routing:** route each task to local CPU/GPU, owned accelerator, contracted cloud, customer BYOK, or authorized API according to privacy, quality, latency, cost and legal terms.
+7. **Self-improving product loop:** monitor user pain and product metrics, propose features, make isolated prototypes, evaluate, stage and request release approval. No self-changing permissions or production policy.
+8. **Revenue and capital flywheel:** turn useful artifacts into paid pilots/subscriptions/compute/app sales, measure contribution margin, then reinvest a bounded amount into capacity and research.
+9. **Creative intelligence:** generate original hooks, lyrics, audio/video variants and humorous ads; compare against licensed/publicly available trend evidence and measured audience results.
+10. **Global financial observatory:** monitor official macro, payments, FX, stablecoin, tokenization and policy data with event timestamps and confidence labels.
+11. **Frontier/space programme:** build a commercially useful space-data/compute application and research-access funding track; treat personal spaceflight as a long-term, separately funded milestone.
+12. **Human command and safety:** one visible STOP, action preview, revocable grants, audit trail, budget ceilings, privacy controls and human approval at consequential boundaries.
+
+A “superpower” is counted only when a repeatable workflow produces a verified result with measurable improvement (time saved, cost, accuracy, revenue, reliability, or user value).
+
+## 16. The Krypton company swarm — entire organization
+
+Miniature owns the only company Task DAG, scheduler, policy, canonical memory, usage ledger, approval inbox and STOP. Teams are logical roles, not separate schedulers or independent authorities. SUPER runs approved worker tasks; Studious supplies read-only evidence.
+
+| Team / virtual function | Core work | Required output |
+|---|---|---|
+| Executive / Portfolio | goals, priorities, capacity allocation, dependencies | owner-approved GoalContracts and weekly portfolio review |
+| Intelligence / Research | market, technology, policy, competitor, opportunity radar | sourced EvidenceCards with freshness/confidence |
+| Product / Design | customer interviews, UX, PRD, pricing hypotheses | validated FeatureSpecs and acceptance tests |
+| Software Engineering | frontend, backend, integrations, infrastructure | isolated patches, tests and Draft PRs |
+| AI / Model Research | model catalogue, quality/latency/cost benchmarks | pinned model cards and evaluation receipts |
+| Compute Operations | AMD qualification, queues, capacity, reliability | device health and measured usage receipts |
+| Security / Privacy | threat model, grant checks, secret boundaries, abuse testing | independent findings and release gates |
+| QA / Evaluation | unit, contract, integration, adversarial and clean-checkout testing | reproducible evaluation receipts |
+| Creator / Music | writing, rhyme, audio, DSP/autotune, mix, stems | rights-aware audio/artifact versions |
+| Video / Podcast | recording, transcription, editing, shorts, captions | timestamped project assets and previews |
+| Growth / Ads | trend monitoring, creative experiments, landing pages | draft campaigns and incrementality reports |
+| Sales / Customer Success | leads, pilots, onboarding, retention, support | CRM evidence, paid pilot and churn reasons |
+| Finance / Pricing | cost accounting, margins, runway, invoices | reconciled unit economics and price versions |
+| Funding / Partnerships | grants, accelerators, compute access and investors | eligibility matrix and owner-reviewed application pack |
+| App Marketplace | app registry, publisher onboarding, reviews, revenue share | signed manifests, permission declarations and test receipts |
+| Web3 / Financial Intelligence | read-only on-chain data, protocol research, paper simulation | exact-chain evidence and non-executable simulation report |
+| Space / Frontier R&D | satellite-data applications, research compute, mission partnerships | customer-backed feasibility study and funding dossier |
+| Legal / Compliance | platform/provider terms, licences, EU/Latvia rules | jurisdiction- and capability-specific compliance checklist |
+
+### Swarm execution rules
+
+- Every task declares owner team, accountable human, repo/path ownership, input source hashes, dependencies, expected artifact, acceptance tests, budget and expiry.
+- Independent read-only research and CPU fixture tests can run in parallel. Shared-file mutation has one writer; use isolated worktrees and branch leases.
+- A separate evaluator challenges factual claims, rights, security and test quality. The implementer cannot mark their own result independently verified.
+- Children inherit parent scope, expiry and budget; agents cannot enlarge grants, add providers, create spend authority or change policy.
+- Progress is event-driven. Urgent blockers/owner decisions go to the operator; routine progress to Workbench; code/test traces to PR history.
+- Native agent sessions are counted only with real worker/session identifiers and TaskReceipts. Parallel API calls are not autonomous agents.
+- Current PR #127 frozen state and unauthenticated TaskGrant boundary remain hard stops for mutating dispatch and hardware launches.
+
+## 17. Funny Ads Intelligence Lab — observe, predict, create, test
+
+Build an opt-in **Ad Observatory** for public/authorized advertising evidence and Krypton’s own campaign metrics. It should answer: what creative formats are appearing, what makes them engaging, which humour/hook could fit our product, what evidence supports that idea, and what should we test next?
+
+### Inputs and permissions
+
+- X: use authorized Ads API analytics for campaigns/accounts the customer connects, and public organic references only where platform terms allow. X's official analytics documentation supports synchronous short-window reporting for near-real-time optimization and asynchronous jobs for larger historical reporting.
+- TikTok: use Creative Center as a discovery surface for public trends, top ads and creative examples. Use approved TikTok Marketing/Organic/Symphony interfaces for customer-authorized campaign and creative workflows; do not rely on undocumented Creative Center endpoints or scrape authenticated pages.
+- First-party: landing page events, consented product analytics, coupon/referral attribution, conversion and customer feedback.
+- Never covertly track individual viewers, infer sensitive traits, scrape private accounts, collect personal ad profiles or copy another advertiser's protected video/audio.
+
+### Creative generation
+
+For each product or offer, generate a small test set:
+- 3–5 genuinely different concepts, not superficial text permutations;
+- 6–15 second video variants where suitable;
+- one clear hook, one product benefit and one CTA;
+- optional humour, surprise, visual demonstration, creator testimonial or before/after;
+- readable captions and branding early in the video;
+- unique landing-page/campaign IDs for attribution.
+
+X's current official creative guidance recommends concise copy (often 50–100 characters), 6–15 second video variants, captions, a clear CTA and several creative formats to test. These are starting hypotheses, not universal guarantees. TikTok Creative Center exposes Top Ads, trending hashtags and creative tools including Symphony. See links in Section 23.
+
+### Prediction and learning
+
+- Score candidate concepts using disclosed features: opening-frame movement, hook clarity, relevance, pacing, caption readability, originality, brand fit and past first-party campaign outcomes.
+- Return a probability range/confidence label and a reasoned explanation, not a certainty or guaranteed-view forecast.
+- Distinguish public popularity from incremental sales; views and likes alone do not prove profit.
+- Use small, bounded experiments and holdout/control groups where possible. Do not repeatedly optimize toward clickbait, deception, political persuasion or sensitive-attribute targeting.
+- Learn from completion rate, qualified watch time, CTR, conversion, CAC, contribution margin, refunds and negative feedback.
+- Keep a human review before account connection, campaign activation, targeting changes or spending. Prepare paused/draft campaigns only until exact approval and spend caps are supplied.
+
+### Fun-to-watch product surface
+
+Offer a user-facing discovery feed of short, clearly labelled *sponsored / public ad examples* and creative breakdowns where reuse/embedding is permitted. Make it entertaining and educational, with “why this hook works” notes. Do not make a covert viewer surveillance product or republish full ads without rights. The feed can also showcase Krypton-created drafts and invite voluntary feedback.
+
+## 18. Music intelligence, rhyme and remix studio
+
+- Support original Russian rap, melodic trap, club, pop and cross-language writing with syllable counts, stress marks, internal/multisyllabic rhyme families, assonance, consonance, cadence, breath points, hook variation and tempo/beat alignment.
+- The rhyme engine should propose multiple original lines and explain meter/rhyme trade-offs, while preserving the user's own source text and revision history.
+- For an OG Buddha or other named-artist collaboration, use the actual rights-holder-provided stems/lyrics/brief, written asset-level permissions and a human-approved creative direction. A name reference is not proof of permission to use master, publishing, samples, vocal identity or likeness.
+- Do not imitate a living artist's exact voice or distinctive signature style. Translate the reference into broad attributes such as melodic Russian rap, punchy internal rhymes, syncopated flow, playful imagery and bass-forward production, then create original lyrics and sound.
+- Remix workflow: source intake → rights ledger → stem analysis → tempo/key → original composition/arrangement → dry/wet recording → mix/master → clip variants → rights review → owner-approved release.
+- Every output stores source/parent IDs, rights scope, contributor split, territory, term and permitted monetization. Unknown rights mean private draft only.
+
+## 19. Compute-to-cash flywheel and pricing intelligence
+
+Model the business as an auditable loop:
+
+`DISCOVER DEMAND → BUILD/QUALIFY CAPACITY → SELL A DEFINED SERVICE → METER USE → VERIFY VALUE → COLLECT THROUGH PSP → PAY COSTS/TAX → REINVEST APPROVED SURPLUS`
+
+- Compute products can include hosted inference, dedicated GPU hours, coding runs, transcription/media minutes, batch jobs and private team workspaces.
+- Sell only capacity actually provisioned or contractually reserved, after load/soak tests and commercial rights verification.
+- Every quote displays model/checkpoint, hardware, region, performance basis, queue/concurrency, included units, price version, expiry, overage, storage/egress, refund/failed-run policy and service limits.
+- A pricing optimizer may recommend price changes using utilization, supplier cost, demand, support cost, churn, competitor public prices and margin. A human approves price publication and contractual changes.
+- Auto-scale only within an explicitly pre-approved owned/contracted envelope and hard monthly/daily spend ceiling. No credit-card use, leasing, cloud/GPU provisioning or paid API spend outside that envelope.
+- A “compute abundance” dashboard can show actual free idle local/contracted capacity, grant hours remaining, queue time and future reservations. Never label theoretical, borrowed, promotional, personal-plan or unqualified capacity “unlimited”.
+
+## 20. Space and frontier R&D track
+
+Create a credible bridge between today's AI/compute revenue and future participation in the space economy. Focus first on **space-related products that customers and research programmes can fund**, not on promising an affordable personal spaceflight.
+
+### Commercial product lanes
+
+- Satellite/earth-observation data pipelines for climate, agriculture, logistics, coastal/water monitoring and insurance.
+- AI inference on satellite imagery, anomaly detection and time-series intelligence.
+- Edge/distributed compute orchestration for remote sites and intermittently connected infrastructure.
+- Podcast/video/content and education tools for space/science organisations.
+- Secure knowledge, simulation and software automation for aerospace suppliers/research teams.
+- Later: mission software, onboard/ground data processing and qualified hardware partnerships.
+
+### Funding and milestones
+
+ESA Space Solutions says eligible Business Applications activities can receive zero-equity support from €60,000 to €3M+ per activity, with technical/commercial guidance and partner access; eligibility depends on the specific call and a viable space-based business application. ESA also runs Business Incubation Centres for space-connected startups. These are application opportunities, not a grant guarantee or personal space-tourism subsidy.
+
+Stages:
+1. Build an Earth-observation/data prototype using public/licensed datasets.
+2. Find an EU customer with a measurable operational problem.
+3. Prepare a feasibility study and pilot with costs, data rights, validation metrics and commercial plan.
+4. Apply to matching ESA ACCESS / Space Solutions or relevant EU programmes.
+5. Turn the pilot into a paying service; expand to remote/edge compute and aerospace suppliers.
+6. Treat a commercial astronaut/spaceflight experience as a separate long-term personal goal funded from lawful, realized surplus or an explicitly dedicated sponsorship—not from customer funds, grant misuse, leverage or speculative token sales.
+
+## 21. Expanded acceptance tests
+
+1. Three independent repo lanes have task owners, exact SHA pins and one Miniature DAG; no duplicate schedulers or simultaneous writes to shared files.
+2. The org swarm emits a team board with task state, owner, dependencies, budgets, receipts and blockers; no imaginary agent count.
+3. Ad Observatory records each example's source URL, observed date, platform, public/authorized status, rights/reuse status and confidence.
+4. Ad prediction is backtested on held-out first-party outcomes and reports calibration/error; it never promises views or profit.
+5. Each creative experiment has a unique hypothesis, control/variant, budget ceiling, success metric and stop condition.
+6. The music/rhyme engine supports original multi-syllabic rhyme and beat-aligned drafts while preserving source and rights lineage.
+7. A named-artist remix workflow rejects any missing/unknown master, publishing, sample, performer or monetization permission.
+8. Compute price suggestions are tied to measured supply, costs, rights, utilization and margin; no “unlimited” inventory can be published.
+9. Space opportunity claims link to current official programme calls and distinguish space-business grants from personal spaceflight cost.
+10. All growth spend, compute provisioning, paid APIs, app-store publication, merge, production deployment, invoice settlement and financial/crypto actions remain behind the exact approval gates.
+
+## 22. Additional operating metrics
+
+- Org throughput: accepted artifacts per day, clean-checkout pass rate, blocker age, rework rate, decision latency and owner interruption rate.
+- Swarm quality: independently accepted tasks / completed tasks, source citation coverage, security findings, false-positive rate and cost per accepted artifact.
+- Ads: hook hold rate, 3-second/6-second/complete views, qualified watch time, CTR, conversion, CAC, incremental lift, contribution margin and negative-feedback rate.
+- Music: lyric acceptance/edit distance, rhyme/meter quality, vocal latency, DSP underruns, creator repeat use and rights-review pass rate.
+- Compute: sustained output tok/s by model/hardware, p50/p95, utilization, queue time, accepted jobs, cost per accepted job, gross margin and availability.
+- Capital: eligible applications, submission/award status, co-financing, grant-to-revenue dependence, runway and customer-funded R&D share.
+- Space: customer pilots, datasets/rights, validated model accuracy, operational savings, programme fit and recurring contract value.
+
+## 23. Additional current official references
+
+- X Ads creative best practices (short copy, formats, captions and short videos): https://business.x.com/en/advertising/creative-best-practices
+- X Ads API analytics (synchronous and asynchronous reporting): https://github.com/xdevplatform/docs/blob/main/x-ads-api/analytics.mdx
+- X Ads API access and application: https://docs.x.com/x-ads-api/getting-started/step-by-step-guide
+- TikTok Creative Center (Top Ads, trends and creative tools; page updated July 2026): https://ads.tiktok.com/resources/help/article/creative-center
+- TikTok API for Business / Marketing and Organic APIs: https://ads.tiktok.com/resources/help/article/marketing-api
+- ESA Space Solutions funding and current open-call routes: https://business.esa.int/funding
+- ESA Space Solutions application criteria and funding ranges: https://business.esa.int/how-to-apply
+- ESA Space Applications / Business Incubation Centres: https://business.esa.int/esa-space-applications
+
