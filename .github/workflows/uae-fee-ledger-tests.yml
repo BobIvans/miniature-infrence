@@ -1,0 +1,33 @@
+name: UAE fee ledger policy tests
+
+on:
+  pull_request:
+    paths:
+      - "packages/uae-fee-ledger/**"
+      - "tests/uae-fee-ledger.test.mjs"
+      - ".github/workflows/uae-fee-ledger-tests.yml"
+  push:
+    branches:
+      - "feat/uae-dubai-fee-ledger-2026-12-22"
+
+permissions:
+  contents: read
+
+jobs:
+  fee-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check packages/uae-fee-ledger/index.mjs
+          node --check tests/uae-fee-ledger.test.mjs
+      - name: Fee ledger unit tests
+        run: node --test tests/uae-fee-ledger.test.mjs
+      - name: Whitespace check
+        run: git diff --check
