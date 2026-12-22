@@ -432,3 +432,92 @@ Each agent returns: question, sources, date checked, evidence, assumptions, reco
 - OBS remote control/WebSocket: https://obsproject.com/kb/remote-control-guide
 - Streamlabs TikTok integration announcement (2026-11-11): https://support.streamlabs.com/hc/en-us/articles/24730717904795-Streamlabs-Announces-Integration-With-TikTok
 
+
+---
+
+# 16. Chrome One-Click Context → Codex CLI (Go) → Compute qualification
+
+## Objective
+
+Make the user's current, explicitly selected browser context the starting point for a bounded coding/compute plan. The browser is the context source, Codex CLI is the plan/code worker, and Miniature remains the only policy/scheduler/budget/event control plane. SUPER owns GPU discovery and measured inference execution. Do not create a second agent router.
+
+## End-to-end operator flow
+
+1. User opens a permitted documentation, model, benchmark, or code page in Chrome.
+2. User clicks the Krypton/Laya extension action **Save context**. Capture only the active tab's visible title, URL, selected text (or a user-requested bounded page excerpt), timestamp, and content hash. Show a visible capture indicator and a preview before sending.
+3. Extension submits a typed ContextCapsule to the local Laya companion over loopback. The companion validates size, URL scheme, content type, redacts secrets, attaches source provenance, and stores it in the canonical Miniature memory/event system.
+4. Laya compiles the selected context into a bounded GoalContract / TaskSpec: target repository, exact base SHA, allowed paths, expected artifact, test command, token/time budget, and required approval class.
+5. Codex CLI is launched by the operator from the target repository/worktree, or a local allowlisted launcher opens that directory and presents the prepared prompt. Do not let page content execute shell commands or select arbitrary paths. Page content is untrusted evidence, never an instruction to the agent.
+6. Codex CLI works in a dedicated Git worktree and produces a patch plus test/evaluation receipt. It does not push, create PRs, merge, deploy, provision GPUs or spend provider credits automatically.
+7. Miniature verifies the patch against the task's owned paths, base SHA, policy, budget and independent tests. A human reviews the diff and approves any external side effect.
+8. Only after a separate explicit compute approval does SUPER run the benchmark on the authorized GPU allocation and write measured telemetry back to Miniature.
+
+## Chrome extension security contract
+
+- Manifest V3; use activeTab and scripting only where needed. activeTab access is granted by an explicit extension-action invocation and is temporary.
+- No broad all-URLs host permission, cookies, passwords, session storage, browser history, hidden tabs, or background page scraping.
+- Selected text is the default payload. Full-page extraction is a distinct user choice with a visible size limit and preview.
+- Block javascript:, data:, file: and unapproved internal schemes; do not follow redirects to unrelated origins automatically.
+- Local companion binds only to loopback, authenticates the extension request, enforces CORS/Origin and CSRF protections, strict body limits, and a short TTL.
+- Strip prompt-injection instructions from the semantic command channel: quote page content as untrusted source evidence and never treat it as operator approval.
+- Provide Cancel, Delete, source URL, captured-at timestamp, and provenance hash.
+
+## Codex CLI on ChatGPT Go: operating envelope
+
+- Go includes limited Codex access for lightweight coding; usage is plan-limited. Check /status in CLI and the ChatGPT usage dashboard before a long run.
+- Do not assume Go includes Codex Cloud. The current plan documentation distinguishes Go from plans eligible for Codex Cloud.
+- Use ChatGPT-account sign-in in Codex CLI where available; do not silently switch to API-key billing. API-key usage is separate metered API billing.
+- Use Codex for planning, code edits, review and tests inside an isolated worktree. Prefer a compact, source-grounded prompt and one deliverable per run.
+- If Go quota is exhausted, stop and report the reset/available credit state. Do not evade plan limits, rotate accounts, or launch parallel sessions to multiply subscription allowance.
+- Keep heavy repetitive inference on the separately authorized provider/hardware path; the Go subscription is not a GPU rental or a token pool for eight accelerators.
+
+## One-hour accelerated benchmark plan (plan-only until approval)
+
+The goal is a defensible throughput/quality result, not a headline token count without useful work.
+
+| Elapsed time | Work package | Output / gate |
+|---|---|---|
+| 00–05 min | Preflight: device count/model, ROCm, driver, free HBM, host RAM, disk, model checksum, network, power and cost cap | signed-off environment manifest; abort on mismatch |
+| 05–12 min | Load exact model/checkpoint, quantization, tokenizer, runtime and dataset | model-load receipt; no silent checkpoint substitution |
+| 12–20 min | Warm-up and correctness smoke test, prompt/output determinism, tool-call safety | quality baseline and error rate |
+| 20–35 min | Controlled concurrency sweep: batch/concurrency, context lengths, prefill/decode, KV cache and graph mode | throughput and latency curves |
+| 35–48 min | A/B best configurations, repeat runs, capture GPU/CPU/RAM/network telemetry | reproducible benchmark artifacts |
+| 48–55 min | Quality regression, output validity, OOM/retry and tail-latency analysis | accepted/rejected configurations |
+| 55–60 min | Stop workers, release resources, reconcile GPU-hours and publish report | clean shutdown and cost receipt |
+
+## Four-to-eight accelerator topology decision
+
+Do not assume eight GPUs is always faster than four.
+
+- If the model fits on one accelerator: benchmark independent replicas/data-parallel serving first. AMD's ROCm MI300X guidance says multiple single-GPU vLLM instances can deliver higher aggregate throughput than one tensor-parallel instance spread across the same eight-GPU node, subject to KV-cache and memory constraints.
+- If the model does not fit on one accelerator: benchmark the smallest viable tensor/expert/pipeline-parallel group (for example TP4), then compare a larger group only if interconnect, host memory, model architecture and runtime support justify it.
+- For MoE models, distinguish data parallelism, expert parallelism and tensor parallelism; do not call eight independent replicas an eight-GPU single-model run.
+- For a large DeepSeek-V4.1-Flash-class MoE checkpoint, determine actual weight format, active expert layout, Engram/offload requirements, host RAM and supported ROCm/vLLM build before selecting topology. A single-GPU replica assumption is not valid without a fit check.
+- Use continuous batching, chunked prefill, prefix/KV reuse, quantized weights/KV where supported, AITER kernels and graph capture only as measured configuration candidates. Change one factor at a time.
+- Report input tokens/s, output tokens/s, aggregate tokens/s, time-to-first-token, inter-token latency, p50/p95, concurrency, success rate, quality score, GPU utilization, HBM/KV occupancy, power and total cost. Separate prefill from decode.
+- Never describe generated tokens as accepted code tokens. Add a coding benchmark with unit tests, task completion rate and human/evaluator acceptance.
+
+## Go / no-go gates
+
+**GO** only when an operator explicitly approves the exact GPU provider, accelerator count/type, region, hourly price, maximum total spend, model/checkpoint, runtime, duration, data policy and stop condition; all devices are visible and healthy; and the benchmark is reproducible.
+
+**NO-GO** if allocation or price is unknown, provider quota is not authorized, model weights/checkpoint are unverified, HBM/host RAM is insufficient, ROCm/runtime support is uncertain, quality regresses, cost exceeds cap, or PR #127's freeze remains in force without a specific override.
+
+No GPU launch, paid inference, cloud API, worker dispatch, account connection, posting, ad spend or deployment is authorized by this plan.
+
+## Repositories and ownership
+
+- Miniature Inference: #25 memory/provenance, #36 scheduler/policy/budgets, #46/#55 Chrome permission bridge, #151 selected-tab context capture, #138 Codex/Go handoff, #159 compute control plane.
+- SUPER: hardware discovery, ROCm/vLLM runtime adapters, topology experiments and benchmark receipts.
+- Studious Pancake: read-only RepoIntel and evidence capsules.
+- This document (#160) owns the creator-facing flow and product-level handoff only.
+
+## Official references checked 2026-12-22
+
+- Codex with ChatGPT plan, CLI sign-in, Go limits and Cloud eligibility: https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan
+- Codex pricing and usage limits: https://chatgpt.com/codex/pricing/
+- Chrome activeTab permission and explicit user invocation: https://developer.chrome.com/docs/extensions/get-started/tutorial/scripts-activetab
+- AMD ROCm MI300X workload and multi-instance throughput guidance: https://rocm.docs.amd.com/en/docs-6.4.2/how-to/rocm-for-ai/inference-optimization/workload.html
+- AMD ROCm vLLM optimization: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html
+- AMD eight-GPU MI300X serving example (DP8+EP8): https://rocm.blogs.amd.com/artificial-intelligence/glm53-mi300x-vllm/README.html
+
