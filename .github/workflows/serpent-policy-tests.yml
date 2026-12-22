@@ -1,0 +1,36 @@
+name: Serpent policy core
+
+on:
+  pull_request:
+    paths:
+      - "packages/serpent-core/**"
+      - "contracts/krypton/provider-entitlement.schema.json"
+      - "tests/serpent-core.test.mjs"
+      - ".github/workflows/serpent-policy-tests.yml"
+  push:
+    branches:
+      - "feat/serpent-provider-entitlements-personal-ops-2026-12-22"
+
+permissions:
+  contents: read
+
+jobs:
+  policy-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check packages/serpent-core/index.mjs
+          node --check tests/serpent-core.test.mjs
+      - name: Contract JSON parse
+        run: node -e "JSON.parse(require('node:fs').readFileSync('contracts/krypton/provider-entitlement.schema.json', 'utf8'))"
+      - name: Policy tests
+        run: node --test tests/serpent-core.test.mjs
+      - name: Whitespace check
+        run: git diff --check
