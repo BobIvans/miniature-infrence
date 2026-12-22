@@ -285,3 +285,150 @@ Supporting metrics:
 - YouTube monetization eligibility: https://support.google.com/youtube/answer/2490020?hl=en (commercial use requires the necessary rights).
 
 **Evidence caveat:** competitor features above are based on public product pages/help pages retrieved on 2026-12-22. Pricing, API access, regional availability, platform permissions and licensing terms must be rechecked at implementation time.
+
+
+---
+
+# 15. Brand, platform synergy and go-to-market addendum (2026-12-22)
+
+## Brand recommendation
+
+**Krypton — Voice-to-Creation Studio**
+
+Category: a voice-first creator operating studio, not a new social network and not a DAW replacement.
+
+Primary promise: **Say it. Record it. Remix it. Release it.**
+
+Campaign line: **Your voice is the studio. Your ideas are the signal.**
+
+Alternative product naming:
+- Krypton Studio — umbrella product.
+- Krypton OneTake — fastest recording-to-clip workflow.
+- Krypton Live — creator streaming and monitoring.
+- Krypton Remix — licensed/user-owned music and vocal remix.
+- Laya — assistant and control layer, not a separate competing brand.
+
+Keep one brand and one account/project model. Product modules are names inside Krypton.
+
+## Strategic distinction
+
+Do not promise to replace TikTok, YouTube, Twitch or X. They own audience, discovery and social graphs. Krypton owns the creator's production workflow, source project, reusable assets, voice-command interface, cross-platform export and evidence of rights.
+
+Competitive wedge:
+1. Capture one original voice take with one clear action.
+2. Monitor a reversible, low-latency DSP chain through headphones.
+3. Turn the take into multiple versions and formats.
+4. Preserve the dry source and project.
+5. Export to the platforms the creator has permission to use.
+6. Learn which creative version performed best from authorized analytics.
+
+## Platform integration architecture
+
+- YouTube: OAuth-scoped metadata, playlist/project references and Live Streaming API where approved. Use RTMPS for encoder ingestion where supported. Never download or re-host arbitrary YouTube audio/video.
+- TikTok short video: Content Posting API. Direct Post requires approved app/scope and user authorization; until audit passes, direct posts are private-only. Draft Upload is a safer first integration. TikTok's API can add a Commercial Music Library track to a Direct Post only under the documented app/scope requirements; this does not grant rights to use that music on other platforms.
+- TikTok LIVE: treat as capability-gated, account-specific integration. Desktop/third-party LIVE access is not guaranteed by having mobile LIVE access. Begin with local vertical scene and explicit user handoff; enable native connection only for accounts with approved access.
+- Twitch: RTMP/OBS output and EventSub event intake. Simulcast is permitted only under Twitch's current guidelines: Twitch experience must not be degraded, do not direct Twitch viewers away, and do not merge third-party platform activity/chat into the Twitch stream.
+- X: create post/video assets through authorized APIs and use Ads API only after access approval. X's vertical immersive ad format recommends 9:16, concise 15-second creative, captions and a strong opening. X Ads copy guidance favors 50–100 characters and one clear CTA.
+- ChatGPT: treat as a user-controlled planning/coding endpoint, not an unofficial API or a way to automate account limits. Krypton should keep its own transcript/task history and support export/import where permitted. Codex App Server/SDK is the separate coding-agent integration path already researched in existing work.
+- OBS: local scene/mixer/encoder control through authenticated OBS WebSocket. Keep the socket bound to trusted local interfaces and protected by a password; do not expose it publicly.
+
+## Streaming model
+
+Build one canonical local program output plus a separate vertical composition:
+- Program bus: horizontal 16:9 for YouTube/Twitch.
+- Vertical bus: 9:16 for TikTok/short-form destinations.
+- Monitor bus: private headphone mix with mic mute and panic stop.
+- Record bus: local master and isolated stems.
+- Optional platform-specific audio/video variants; do not blindly clone one layout to all destinations.
+- Relay provider is optional, not a mandatory core dependency. Compare direct multi-output bandwidth and relay cost before choosing.
+- Each destination has its own authorization, rights gate, status and start/stop action.
+- No assumption that TikTok LIVE, X live video or every account's streaming endpoint is universally available through a public API.
+
+## Russian rap localization strategy
+
+Do not begin by translating and remixing existing commercial hits without master/composition/synchronization and derivative-work permissions. Do not clone an artist's voice or imply endorsement.
+
+Build a three-lane catalogue:
+1. **Original Krypton tracks:** Russian-first original songs and instrumentals; adapt the user's own lyrics to English while preserving meaning, meter, rhyme, stress and singability.
+2. **Licensed collaborations:** invite Russian-speaking artists/producers to provide masters, stems, composition rights, name/likeness/voice permissions and explicit territory/platform scope. Offer a transparent split-sheet and attribution.
+3. **Fan discovery / commentary:** discuss releases, analyze publicly available metadata and link to official sources without copying/re-hosting protected audio.
+
+For artists such as INSTASAMKA, OG Buda and Baby Cute, treat names as examples of potential market references or future collaboration prospects only. No affiliation, permission or participation is implied. Do not present an AI-generated imitation as their voice or an official translation.
+
+## X launch campaign
+
+Campaign theme: **From Riga to the world — one voice, many formats.**
+
+Organic launch sequence:
+- Post 1: 15-second product demo: raw voice note → clean vocal → beat → vertical export. Use original/cleared audio.
+- Post 2: show dry vs wet A/B and explain that the original recording is preserved.
+- Post 3: show RU → EN lyric adaptation with a side-by-side meter/rhyme review, using original lyrics.
+- Post 4: show one local recording producing horizontal stream scene and vertical clip, with destination approvals visible.
+- Post 5: show the actual workflow evidence: latency measurement, supported devices, export time and rights receipt.
+
+Suggested X ad copy (short variants):
+1. "One voice note. A finished creator asset. Meet Krypton Studio."
+2. "Record in Russian. Adapt for the world. Keep your original voice."
+3. "Your mic, your beat, your workflow. OneTake by Krypton."
+4. "Stop rebuilding the same clip for every platform. Create once, review, export."
+5. "From Riga to the world: voice-first tools for independent creators."
+
+Suggested organic X launch post:
+"Creators shouldn't need five apps to turn one idea into a track, a clip and a live session. We're building Krypton in Riga: record your voice, shape the sound, create vertical and horizontal versions, and keep every source and approval under your control. First prototype soon."
+
+For X ads, test three distinct creative angles (speed, sound quality, cross-platform workflow), with 3–5 creative variants. X's current guidance recommends concise copy, mobile-first visuals, captions, and short vertical video; validate performance rather than assume it.
+
+## Creator acquisition and monetization
+
+Initial cohort: Russian-speaking independent rappers, vocalists, podcasters and video creators in Latvia/EU. Do not start with a mass-market campaign or broad paid spend.
+
+Funnel:
+- Organic demo -> waitlist -> 15-minute guided prototype test -> creator pilot -> paid creator plan.
+- Measure activation (first saved dry vocal), first approved remix, first exported clip, week-four retention and cost per successful project.
+- Ask for permission before using creator outputs as testimonials or ads.
+- Run paid X experiments only after product demo, landing page, conversion event and spend cap are ready; use #54 for campaign drafts, attribution and explicit budget authorization.
+
+## Today's agent research tasks
+
+Assign bounded, evidence-producing tasks through the canonical Miniature Task DAG:
+1. Platform policy agent: current TikTok Content Posting/LIVE, YouTube Live, Twitch simulcast, X API/Ads requirements; return official citations and capability matrix.
+2. Audio engineering agent: Windows 11 input/output, headphone monitoring, latency measurement, DSP chain and dry/wet preservation; no microphone activation without user approval.
+3. Creator competitor agent: feature-by-feature comparison of Moises, Voloco, BandLab, Remixlive, Streamlabs and Restream; distinguish verified facts from hypotheses.
+4. Russian/English songwriting agent: create original demo lyric and singable RU/EN adaptation; do not imitate named artists.
+5. Product agent: clickable Quick Record / Voice Remix / Live Creator prototype and user test plan.
+6. Growth agent: organic X launch posts, 15-second ad scripts, landing page and metrics; draft only, no posting or spend.
+7. Architecture agent: reconcile #87/#89 history with #78/#81/#151/#153/#156/#158/#159/#160; identify exact reusable code, stale docs, dependency chains and conflicts before any new implementation PR.
+
+Each agent returns: question, sources, date checked, evidence, assumptions, recommendation, code/docs impacted, acceptance test, risk and next dependency. No duplicated scheduler or memory system.
+
+## Additional high-synergy features to prioritize
+
+- OneTake: instant capture and undoable vocal chain.
+- Headphone Monitor: independent input, monitor and stream buses with safe feedback prevention.
+- Soundcheck: preflight for clipping, noise, latency, device loss and channel routing.
+- Remix Recipe: versioned, shareable DSP/arrangement preset with plugin/model license metadata.
+- Lyric Fit: RU/EN syllable, stress, rhyme and timing alignment for original or licensed lyrics.
+- Creator Session Memory: session markers, source provenance, lyrics, take notes and task links.
+- Dual Canvas: simultaneous 16:9 and 9:16 compositions.
+- Rights Passport: source, master/composition, sample, voice, territory, platform and expiry permissions.
+- Live Safety: destination-by-destination preflight, mute, panic stop and local recording.
+- Clip Factory: approved highlights and captions from the creator's own session.
+- Performance Loop: compare authorized analytics against the actual creative variant and suggest the next experiment.
+- Voice-to-Agent Handoff: one push-to-talk command becomes a reviewed TaskSpec; assistant speech can be muted without stopping capture or agent work.
+
+## Research sources — checked 2026-12-22
+
+- TikTok Content Posting API overview (updated 2026-12-16): https://developers.tiktok.com/docs/en/content-posting-api-overview
+- TikTok Direct Post and audit/private visibility requirements: https://developers.tiktok.com/docs/en/content-posting-api-get-started
+- TikTok Commercial Music Library Direct Post requirements: https://developers.tiktok.com/docs/en/content-posting-api-add-music
+- TikTok developer guidelines (updated 2026-11-30): https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines
+- YouTube Live Streaming API broadcast/stream implementation: https://developers.google.com/youtube/data/live/guides/implementation
+- YouTube RTMPS/RTMP/HLS/DASH ingestion comparison: https://developers.google.com/youtube/data/live/guides/ingestion-protocol-comparison
+- Twitch Terms of Service, simulcasting section: https://www.twitch.tv/p/en/terms-of-service/
+- Twitch EventSub: https://dev.twitch.tv/docs/eventsub/
+- X Ads vertical video: https://business.x.com/en/products/vertical-video-ads
+- X Ads creative best practices: https://business.x.com/en/advertising/creative-best-practices
+- X Ads API access: https://docs.x.com/x-ads-api/getting-started/step-by-step-guide
+- OBS remote control/WebSocket: https://obsproject.com/kb/remote-control-guide
+- Streamlabs TikTok integration announcement (2026-11-11): https://support.streamlabs.com/hc/en-us/articles/24730717904795-Streamlabs-Announces-Integration-With-TikTok
+
