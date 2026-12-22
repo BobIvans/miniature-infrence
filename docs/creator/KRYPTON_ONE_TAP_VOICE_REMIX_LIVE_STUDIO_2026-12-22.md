@@ -521,3 +521,169 @@ No GPU launch, paid inference, cloud API, worker dispatch, account connection, p
 - AMD ROCm vLLM optimization: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/vllm-v1-optimization.html
 - AMD eight-GPU MI300X serving example (DP8+EP8): https://rocm.blogs.amd.com/artificial-intelligence/glm53-mi300x-vllm/README.html
 
+
+
+---
+
+# 17. Focus-first Creator OS, Telegram vault, simulcast and agent workspaces
+
+## Product principle: never interrupt the creator's thought
+
+The highest-priority UX is a creator-controlled **Focus Session**. During capture, the system must not speak unsolicited responses, read notifications aloud, dispatch agents audibly, or steal focus.
+
+### Focus Session modes
+- **Silent Capture:** mic records only after explicit user start; assistant TTS is hard-muted; incoming ideas are timestamped and transcribed locally or queued.
+- **Think Aloud:** continuous user speech capture with no assistant response until the user says a wake phrase or taps Respond.
+- **Backchannel Off:** no “yes”, “got it”, summaries or filler audio.
+- **Idea Bookmark:** voice phrase such as “save this thought” creates a timestamped note, without interrupting the ongoing recording.
+- **Push-to-respond:** assistant speaks only after a deliberate button or voice command.
+- **Interruptible TTS:** a physical/onscreen STOP button and voice stop phrase immediately silence assistant output.
+- **Duck, never compete:** optional assistant audio ducking is disabled during vocal recording and live performance.
+- **Separate audio buses:** mic input, headphone monitor, assistant TTS, backing track, stream mix and local record are independently controllable.
+- **No self-trigger:** assistant output is excluded from command-mic recognition unless explicitly enabled.
+- **Recovery:** if transcription or network fails, keep local recording and queue later transcription; never discard the raw take.
+- **Session timeline:** each idea, take, bookmark, task, browser capsule and exported clip receives a timestamp and provenance link.
+- **User-defined quiet windows:** no spoken assistant output during specified recording, writing or performance periods.
+
+## Product function catalogue
+
+### A. Voice and idea capture
+1. One-tap record / stop.
+2. Push-to-talk command mode.
+3. Continuous private dictation mode.
+4. No-interruption Think Aloud mode.
+5. Voice bookmarks and “remember this” markers.
+6. Automatic speaker separation for explicitly recorded multi-person sessions.
+7. Russian, English and Latvian transcription.
+8. Editable transcript before agent dispatch.
+9. Phrase-level timestamps and search.
+10. Offline recording queue and reconnect sync.
+11. Separate dry and processed vocal tracks.
+12. Headphone zero/low-latency monitoring with feedback prevention.
+13. Input clipping, noise, device-loss and latency soundcheck.
+14. Take comparison, punch-in, undo and version history.
+15. Export WAV/FLAC/MP3 and project stems where supported.
+
+### B. Music creation and localization
+16. Russian-to-English singable lyric adaptation.
+17. Syllable, stress, rhyme, meter and phrase-length alignment.
+18. Side-by-side literal translation and singable adaptation.
+19. User-approved vocabulary, slang and artist glossary.
+20. Original vocal identity preservation through ordinary audio processing; no unauthorized voice impersonation.
+21. Pitch correction, timing, EQ, compression, de-essing, reverb and saturation as reversible DSP.
+22. Beat and arrangement suggestions.
+23. Tempo/key detection and beat-grid alignment.
+24. Vocal isolation only for owned/licensed sources.
+25. Remix recipes with parameter history.
+26. Stem export and project portability.
+27. Offline local DSP and playback for owned/licensed files.
+28. Sample/source license ledger and territory/platform rights checks.
+29. Draft cover art, captions, lyric video and short-form clips.
+30. A/B preview of dry, wet, translated and original versions.
+
+### C. Live and multi-platform studio
+31. OBS scene control over authenticated local WebSocket.
+32. Separate landscape 16:9 and portrait 9:16 compositions.
+33. Multiple independent output destinations.
+34. Per-destination stream status, bitrate, dropped frames and health.
+35. Independent local recording and stream output.
+36. Per-platform chat panels kept separate where platform terms require it.
+37. Local audio monitor, mute, panic-stop and emergency scene.
+38. Stream preflight for account status, stream key presence, bandwidth and audio rights.
+39. Live captions and optional RU/EN subtitles.
+40. Stream marker → clip candidate → human review.
+41. Guest/collaborator permissions and separate voice tracks.
+42. Cloud relay as an optional costed service, not a required dependency.
+
+### D. PC and browser co-pilot
+43. Chrome selected-tab capture with preview.
+44. Save selected text, source URL and content hash.
+45. Turn a selected page into a cited research brief.
+46. Generate a TaskSpec from a voice command.
+47. Open a project folder or isolated worktree after user approval.
+48. Codex CLI plan/edit/test handoff.
+49. Visible agent activity, tool calls and current file changes.
+50. User retains mouse and keyboard; agents do not seize the desktop.
+51. Allowlisted UI automation for repetitive actions.
+52. Explicit confirmation before sending, posting, deleting, spending or publishing.
+53. Camera gesture control only after opt-in, visible camera state and local processing where feasible.
+54. Eye blink/gesture mappings must be configurable, debounced and never trigger financial or irreversible actions.
+55. Physical keyboard/mouse/STOP control always overrides voice, camera and agent actions.
+
+### E. Agent swarm and memory
+56. One canonical Task DAG with parent/child tasks and dependencies.
+57. Specialist roles: audio engineer, songwriter, translator, video editor, growth analyst, platform-policy researcher, QA and coding agent.
+58. Parallel read/research tasks with source citations and bounded budgets.
+59. Sequential write/execute tasks with file ownership and conflict checks.
+60. Shared task board with queued/running/blocked/review/complete states.
+61. Agent-to-agent handoff through typed artifacts, not free-form hidden chatter.
+62. Long-term session memory with user-editable retention and deletion controls.
+63. Deduplication of ideas and tasks.
+64. Search across voice notes, lyrics, project files, browser capsules and agent reports.
+65. Daily/weekly digest delivered only when requested or scheduled.
+66. No autonomous agent may merge, deploy, publish or spend without a fresh approval.
+
+### F. Telegram as an archive connector
+67. Private Telegram channel as a convenient cloud inbox for user-approved notes and files.
+68. Topic taxonomy: Ideas, Voice Notes, Lyrics, Beats, Research, Clips, Tasks, Receipts and Exports.
+69. Bot-generated captions, transcript, language, tags and source links.
+70. Reply to a voice note to create a task or bookmark.
+71. Search index maintained in Miniature, with Telegram message IDs and file references.
+72. Idempotent sync, retry queue and duplicate detection.
+73. Export and restore manifest; never rely on Telegram as the only copy.
+74. Optional client-side encryption before upload for sensitive material, with keys held outside Telegram.
+75. Per-channel retention policy and user-controlled delete/sync pause.
+76. Bot scopes restricted to the archive channel; never ingest unrelated private chats.
+77. Large media split into parts or uploaded using a supported user/client flow; bot limits must be checked separately.
+
+## Telegram storage: useful archive, not literally unlimited storage
+
+Telegram's FAQ currently describes cloud file sharing without a stated total account quota and per-file limits of up to 2 GB, or 4 GB with Premium. It also supports voice/audio files, cloud sync and Saved Messages. This is not a contractual unlimited-storage SLA, immutable archive, or guaranteed long-term backup. The account itself can be deleted after its configured inactivity period; default inactivity deletion is documented as 18 months. A bot has different upload constraints: the Bot API documentation currently says bots can send files up to 50 MB, while local Bot API server capabilities differ. Verify the exact upload path before building ingestion around it.
+
+Cloud chats and private channels are not end-to-end encrypted Secret Chats. Secret Chats are device-specific and not part of the cloud, so they are unsuitable for a multi-device archive. For sensitive voice notes, encrypt client-side before sending and retain an independent encrypted backup plus a searchable metadata index. Telegram is a convenient secondary archive and inbox, not the only canonical memory or data store.
+
+## Simulcast: YouTube + Twitch + TikTok
+
+- **YouTube + Twitch:** simultaneous streaming is supported in principle. YouTube explicitly documents simulstreaming. Twitch allows simulcasting subject to its current rules.
+- **Twitch conditions:** Twitch viewer experience must be no worse than other platforms; do not direct Twitch viewers away to another stream; do not merge third-party chat/activity into the Twitch stream experience.
+- **TikTok:** availability depends on account eligibility, region, LIVE access and approved integrations. Do not assume every account can use desktop RTMP or a third-party LIVE connection.
+- **Audio/music rights:** rights must cover each destination and use. TikTok Commercial Music Library permissions are TikTok-specific; do not assume a TikTok-cleared track can be sent to Twitch, YouTube or X.
+- **Krypton design:** one canonical program mix, destination-specific outputs and policy gates. Keep chat experiences separate; optionally display chats side-by-side to the operator without injecting combined chat into Twitch output.
+- Always test bandwidth, bitrate, encoder load and platform-specific scene/crop before a public stream.
+
+## Flashloan research and creator streaming: parallel, but isolated
+
+These are two separate products/workflows that may share the same control plane, task DAG, observability and voice interface. They must not share a wallet signer, financial permissions, live process, browser session or stream capture.
+
+**Creator plane:** capture, audio DSP, local video encode, approved stream outputs and media analytics.
+
+**Research plane:** market data ingestion, route discovery, fork/local-chain simulation, flashloan fee/gas/slippage modelling, risk checks, paper/shadow execution and reproducible PnL reports.
+
+**Financial execution gate:** live borrowing, signing, swaps or transaction submission remain disabled by default. Require separate wallet isolation, exact chain/protocol/contract allowlists, maximum notional, maximum loss, gas cap, oracle freshness, simulation match, independent security checks, transaction preview and explicit per-run approval. Never let a voice command, camera gesture or stream event authorize a live financial transaction.
+
+The shared swarm can run independent read-only research and offline simulations while the creator streams. It cannot let trading activity compete with audio/video real-time CPU/GPU budgets. Financial agents get a separate resource quota and no access to the stream microphone or creator account credentials.
+
+## Implementation order
+
+1. Focus Session, TTS hard mute, voice bookmarks and reliable local recording.
+2. Chrome context capsule and searchable voice/session timeline.
+3. Codex CLI worktree handoff and task receipts.
+4. Audio monitor/mix buses and local remix pipeline.
+5. Landscape/portrait scenes and YouTube/Twitch simulcast preflight.
+6. Telegram secondary archive connector with export/restore and independent backup.
+7. RU→EN Singable Translation Engine and rights passport.
+8. Read-only flashloan research and fork simulations as a separate workspace.
+9. Optional camera/gesture control after reliability, consent and false-trigger testing.
+10. TikTok collaboration/API path only after developer approval, account eligibility and rights workflow.
+
+## Current source references
+
+- Twitch Terms, Simulcasting section: https://www.twitch.tv/p/en/terms-of-service/
+- YouTube Help, Stream across platforms: https://support.google.com/youtube/answer/16404722
+- Telegram FAQ, file limits and cloud storage: https://telegram.org/faq
+- Telegram Privacy Policy, Cloud Chats vs Secret Chats: https://telegram.org/privacy
+- Telegram Bot API, file sending limits: https://core.telegram.org/bots/api
+- TikTok Commercial Music Library: https://ads.tiktok.com/resources/help/article/commercial-music-library
+- TikTok Direct Post music scope: https://developers.tiktok.com/docs/en/content-posting-api-add-music
+- ChatGPT Voice, mute and turn-taking controls: https://help.openai.com/en/articles/20001274-chatgpt-voice
+
