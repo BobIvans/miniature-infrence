@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serpent AI — Compute & Personal Ops</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#131923;--line:#263244;--text:#e7edf5;--muted:#93a1b5;--teal:#55d6c2;--violet:#a78bfa;--warn:#f5c46b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#1b2140 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}.wrap{max-width:1180px;margin:auto;padding:28px 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.13em;color:var(--teal)}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--warn);font-size:12px}.hero{padding:42px 0 28px}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.04;margin:10px 0}.hero p{max-width:720px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:linear-gradient(145deg,#171f2c,#111720);border:1px solid var(--line);border-radius:16px;padding:18px}.card h2,.card h3{margin:0 0 8px}.price{font-size:30px;font-weight:800;color:var(--teal)}.muted{color:var(--muted)}.tag{font:11px ui-monospace,monospace;color:var(--violet);text-transform:uppercase;letter-spacing:.12em}.btn{background:var(--teal);color:#071310;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.secondary{background:#242d3c;color:var(--text);border:1px solid var(--line)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}input,select{width:100%;border:1px solid var(--line);background:#0d131c;color:var(--text);border-radius:9px;padding:10px}pre{white-space:pre-wrap;word-break:break-word;background:#0b1118;border:1px solid var(--line);border-radius:10px;padding:12px;color:#c6d3e2;min-height:80px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.section{margin:26px 0}.small{font-size:12px}footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;color:var(--muted);font-size:12px}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="brand">SERPENT AI</div><div class="sub">by KRYPTON · compute, agents & personal operations</div></div><span class="pill">LOCAL DEMO · NO LIVE EXECUTION</span></header>
+<section class="hero"><div class="tag">One control plane · multiple capabilities</div><h1>Code. Create.<br><span style="color:var(--teal)">Get things done.</span></h1><p>Один voice-first AI workspace: coding agents, локальные файлы и GPU, музыка, продукты, доставки и Web3-платежи за вычисления. Каждое внешнее действие остаётся черновиком до подтверждения человеком.</p><div class="row"><button class="btn" onclick="document.querySelector('#tasks').scrollIntoView({behavior:'smooth'})">Создать задачу</button><span class="muted small">Miniature Inference = scheduler · SUPER = workers · Studious Pancake = evidence</span></div></section>
+<section class="grid">
+<article class="card"><div class="tag">Starter</div><div class="price">$5<span class="small"> / month</span></div><h3>Workspace + BYOK</h3><p class="muted">Voice/text intake, memory, task DAG, локальный bridge и BYOK. Нет включённых неограниченных API-токенов.</p></article>
+<article class="card"><div class="tag">Compute</div><div class="price">Metered</div><h3>AI inference</h3><p class="muted">Free API, customer BYOK, owned/contracted GPU и open models — отдельные источники с лицензией, лимитами и реальной себестоимостью.</p></article>
+<article class="card"><div class="tag">Creator</div><div class="price">Studio</div><h3>Music & media</h3><p class="muted">Lyrics RU/EN, музыка, видео и social drafts. Rights/voice consent до генерации и публикации.</p></article>
+<article class="card"><div class="tag">Personal Ops</div><div class="price">Actions</div><h3>Food · Laundry · Delivery</h3><p class="muted">Корзины, запись в прачечную, курьерские окна, календарь и уведомления. Заказ/оплата только после явного подтверждения.</p></article>
+</section>
+<section id="tasks" class="section grid">
+<article class="card"><div class="tag">Task builder</div><h2>Сформировать задачу</h2>
+<label>Тип задачи</label><select id="taskType"><option value="software.code">Code / PR</option><option value="music.compose">Music generation</option><option value="home.food_order">Заказать еду</option><option value="home.laundry_schedule">Запланировать прачечную</option><option value="home.delivery_track">Проверить доставку</option><option value="calendar.schedule">Календарь</option><option value="compute.quote">AI compute quote</option><option value="web3.compute_payment">Web3 compute payment intent</option><option value="finance.compare_funding">Сравнить варианты финансирования</option></select>
+<label>Цель / голосовая расшифровка</label><input id="taskText" placeholder="Например: подготовь заказ продуктов и предложи время доставки">
+<div class="row" style="margin-top:12px"><button class="btn" id="makeTask">Создать draft intent</button><button class="btn secondary" id="copyTask">Copy JSON</button></div><pre id="taskOut">Ничего не отправлено. Это только черновик.</pre>
+</article>
+<article class="card"><div class="tag">Provider entitlements</div><h2>Свободные лимиты — без обхода</h2><p class="muted">Провайдерные квоты привязаны к аккаунту/проекту/модели. 429/403 → пауза и уведомление, а не создание аккаунтов и ротация личности.</p><ul><li>Official free API — provider project scope</li><li>BYOK — изолированный tenant клиента</li><li>Personal ChatGPT/Codex — owner-local only</li><li>Owned/contracted compute — подтверждённые права</li></ul><span class="pill">NO SHARED PERSONAL QUOTA POOL</span></article>
+</section>
+<section class="section grid">
+<article class="card"><div class="tag">P&L</div><h2>Экономика токена</h2><p class="muted">Фиксировать input, cached input, uncached prefill и committed output отдельно. Токены кэша не считаются сгенерированным кодом.</p><pre>customer_price
+− provider/API cost
+− GPU seconds / host RAM / NVMe
+− PSP fee / network fee
+= gross contribution</pre><p class="small muted">Demo only. Нет реальных GPU или provider receipts.</p></article>
+<article class="card"><div class="tag">Web3 billing</div><h2>AI compute invoice</h2><p class="muted">Платёжный провайдер принимает средства напрямую. Serpent создаёт payment intent, сверяет receipt и считает использование. Никаких клиентских депозитов и custodial wallets.</p><pre>invoice → hosted PSP / wallet flow
+→ verified receipt → usage ledger
+→ compute access (approved)</pre><span class="pill">SIGN / SEND / CUSTODY = OFF</span></article>
+<article class="card"><div class="tag">Cross-border tax</div><h2>CH · UAE</h2><p class="muted">Не обещаем «1% Switzerland» или «0% Dubai» как автоматическую ставку. Corporate tax, VAT, substance, source of income и residency — разные расчёты.</p><pre>CH: federal + cantonal + communal CIT
+CH VAT: 8.1%
+
+UAE: 0% band to AED 375k; 9% above
+QFZP: 0% qualifying income only
+UAE VAT: 5%</pre><p class="small muted">Reference only; adviser review required.</p></article>
+</section>
+<footer>Serpent AI / Krypton · Prototype only · No live provider keys, bank accounts, wallets, food orders, bookings, loans, PC control or GPU dispatch. Human approval required for any real-world side effect.</footer>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+let current = null;
+$("makeTask").addEventListener("click", () => {
+  const type = $("taskType").value;
+  const text = $("taskText").value.trim();
+  if (!text) { $("taskOut").textContent = "Добавь цель задачи. Никаких действий не выполняется."; return; }
+  const confirm = ["home.food_order","home.laundry_schedule","home.delivery_track","calendar.schedule","web3.compute_payment"].includes(type);
+  if (type === "music.compose") current = {type, text, status:"BLOCKED_MISSING_RIGHTS", requiresHumanApproval:true, externalExecution:false};
+  else current = {type, text, status:confirm ? "DRAFT_AWAITING_HUMAN" : "DRAFT", requiresHumanApproval:confirm, externalExecution:false, scheduler:"Miniature Inference", createdAt:new Date().toISOString()};
+  $("taskOut").textContent = JSON.stringify(current,null,2);
+});
+$("copyTask").addEventListener("click",async()=>{
+ if(!current){$("taskOut").textContent="Сначала создай черновик.";return;}
+ try{await navigator.clipboard.writeText(JSON.stringify(current,null,2));$("taskOut").textContent+="\n\nCopied.";}catch{$("taskOut").textContent+="\n\nClipboard permission unavailable.";}
+});
+</script></body></html>
