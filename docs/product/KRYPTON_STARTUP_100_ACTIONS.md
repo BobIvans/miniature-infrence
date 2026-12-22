@@ -140,3 +140,49 @@ This plan deliberately distinguishes 100 actionable work items from 100 simultan
 - Revenue per hour = verified billable output tokens/hour ÷ 1,000,000 × realised price per million. This excludes cost, failure, discounts, support, energy, networking and tax; report gross margin separately.
 - A 1T output tokens/hour target means about 277.8 million output tokens/second. A $100,000/hour sales target at that volume implies $0.10 per million output tokens. These are arithmetic targets, not a feasibility claim.
 - "Borrowed capital" is debt principal, not a special 1.25% tax. Interest, arrangement fees, guarantee fees and tax deductibility depend on actual facility and jurisdictions.
+
+
+## Investor outreach shortlist (checked 22 December 2026)
+
+These are potential fit targets, not a claim that applications are open or that any investor has agreed to fund Krypton. Prepare a working prototype, founder profile, customer evidence and a focused use of proceeds before asking for a meeting.
+
+| Target | Public early-stage thesis / indicative ticket | Fit to test |
+|---|---|---|
+| Outlast Fund | Baltic/Nordic pre-seed/seed; €50k–€250k initial tickets; B2B SaaS, AI-native tools, AI infrastructure, digital health, fintech | Strong candidate for a focused offline-first AI workbench / developer productivity product with an actual MVP and user feedback. |
+| Change Ventures | Baltic pre-seed/seed; publicly states initial €100k–€500k tickets | Candidate if founders can show global market, team capability and early traction. |
+| FIRSTPICK | Baltic inception/pre-seed; €100k–€500k initial checks, AI-first software focus | Candidate for a narrow AI coding/creator workflow product rather than a broad mega-platform pitch. |
+| BADideas.fund | CEE/Northern Europe pre-seed/seed; €200k–€1.5m first check; AI and resilience software | Candidate once the pitch has a defensible European AI/software angle, focused GTM and a working product. |
+| LIAA Shipyard / Outlast | Startup programme with a capital layer; LIAA's programme announcement describes €50k+ inception tickets for selected high-potential teams | Early validation / founder execution route; verify current cohort dates, terms and selection. |
+| EIC Accelerator 2027 | Grant plus possible €1m–€10m investment component, subject to deep-tech, SME, maturity and selection rules | Apply only if Krypton can demonstrate genuine technological innovation, defensible IP and the required development/market maturity. |
+| EIC STEP Scale Up 2027 | €10m–€30m equity for strategic tech scale-ups | Later-stage path, not a pre-seed application or a substitute for product-market fit. |
+
+Official pages:
+- Outlast Fund: https://www.outlastfund.com/
+- Change Ventures: https://www.changeventures.com/
+- FIRSTPICK: https://firstpick.fund/
+- BADideas.fund: https://badideas.fund/firm
+- LIAA Shipyard announcement: https://liaa.business.gov.lv/en/news/shipyard-opens-applications-next-batch-and-partners-outlast-fund-back-latvias-next-generation
+- EIC Accelerator 2027: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+- EIC STEP Scale Up: https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en
+
+### Funding request size discipline
+
+Do not ask all targets for €10m or €100m at MVP stage. Build separate asks with evidence:
+- **AMD credit request:** ask for a project-specific additional credit allocation (e.g., $10,000 as a requested ceiling only if AMD is willing to consider it), tied to a measured MI300X qualification plan and public open-source deliverables. AMD publicly documents $100 initial credits and says any additional complementary hours are discretionary.
+- **Pre-seed VC:** prepare a €150k–€300k use-of-proceeds scenario as an internal planning hypothesis, not a market quote. Tie it to a 6–12 month milestone plan, founder runway, 2–3 hires/contractors only if eligible/needed, a validated offline library/voice-to-code product, first paid pilots and model/compute qualification.
+- **LIAA:** scope eligible research/development and highly-qualified employee cost lines separately; no double funding of the same invoice or wage hours.
+- **EIC:** only after technical differentiation, TRL evidence, IP ownership, market validation and applicant/company eligibility are substantiated.
+
+A funding request must include:
+1. one clearly defined problem and customer segment;
+2. working demo + live walkthrough, with honest mock/live labels;
+3. evidence of user interviews, letters of intent or paid pilots (only actual ones);
+4. architecture, security and product roadmap;
+5. benchmark receipts with exact GPU/model/runtime pins (or transparently say none yet);
+6. 18-month budget, hiring plan, milestones and runway;
+7. cap table, incorporation status, IP assignments and founder biographies;
+8. use-of-proceeds and measurable outcomes;
+9. data protection, AI/provider licensing and compute resale-rights plan;
+10. key risks, competition, pricing and gross-margin sensitivity.
+
+No fundraising application, investor email or AMD credit form has been submitted by adding this shortlist.
