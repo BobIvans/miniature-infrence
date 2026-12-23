@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Krypton Usage Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "receipt_id",
+    "task_id",
+    "provider",
+    "capacity_class",
+    "terms_evidence_ref",
+    "period_start",
+    "period_end",
+    "usage",
+    "currency",
+    "billable_to_customer",
+    "customer_charge_eur"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "krypton.usage/1.0"
+    },
+    "receipt_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model_or_runtime": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capacity_class": {
+      "enum": [
+        "CUSTOMER_BYOK",
+        "OWNED_COMMERCIAL",
+        "CONTRACTED_COMMERCIAL",
+        "RESEARCH_GRANT",
+        "PROMOTIONAL_CREDIT"
+      ]
+    },
+    "terms_evidence_ref": {
+      "type": "string"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "usage": {
+      "type": "object",
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "gpu_seconds",
+        "cpu_seconds",
+        "storage_gb_hours",
+        "network_egress_mb"
+      ],
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gpu_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpu_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_gb_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "network_egress_mb": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "currency": {
+      "const": "EUR"
+    },
+    "provider_cost_eur": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "billable_to_customer": {
+      "type": "boolean"
+    },
+    "customer_charge_eur": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$"
+    },
+    "quality_evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "description": "Policy validator must force RESEARCH_GRANT, PROMOTIONAL_CREDIT and CUSTOMER_BYOK to be non-billable capacity (zero capacity resale charge)."
+}

@@ -1,0 +1,203 @@
+{
+  "manifest_version": "krypton.surface/1.0",
+  "product": "Krypton Creative Cloudroom",
+  "updated_on": "2026-12-22",
+  "source_of_truth": {
+    "control_plane": "BobIvans/miniature-infrence",
+    "worker_plane": "BobIvans/super",
+    "evidence_plane": "BobIvans/studious-pancake"
+  },
+  "global_gates": {
+    "dispatch_enabled": false,
+    "gpu_or_cloud_launch_enabled": false,
+    "public_publish_enabled": false,
+    "paid_ads_enabled": false,
+    "payment_settlement_enabled": false,
+    "agent_wallet_signing_enabled": false,
+    "protected_merge_enabled": false
+  },
+  "surfaces": [
+    {
+      "id": "chat_voice",
+      "owner": "miniature-infrence",
+      "status": "CONTRACT_ONLY",
+      "capabilities": [
+        "explicit voice capture",
+        "transcript editing",
+        "selected-file import",
+        "RU/EN/LV intent compilation"
+      ]
+    },
+    {
+      "id": "creative_project",
+      "owner": "miniature-infrence",
+      "status": "CONTRACT_ONLY",
+      "capabilities": [
+        "project timeline",
+        "source and rights ledger",
+        "artifact versions",
+        "cross-media provenance"
+      ]
+    },
+    {
+      "id": "writing_room",
+      "owner": "miniature-infrence",
+      "status": "PROPOSED",
+      "capabilities": [
+        "original lyrics",
+        "rhyme and meter",
+        "translation and adaptation"
+      ]
+    },
+    {
+      "id": "music_room",
+      "owner": "super",
+      "status": "PROPOSED",
+      "capabilities": [
+        "audio processing jobs",
+        "vocal takes",
+        "stems and mix artifacts",
+        "local monitoring adapter"
+      ]
+    },
+    {
+      "id": "clip_room",
+      "owner": "super",
+      "status": "PROPOSED",
+      "capabilities": [
+        "short-form edit",
+        "captions",
+        "vertical variants",
+        "preview exports"
+      ]
+    },
+    {
+      "id": "creator_workspace",
+      "owner": "miniature-infrence",
+      "status": "PROPOSED",
+      "capabilities": [
+        "library",
+        "channels",
+        "draft feed",
+        "calendar",
+        "analytics"
+      ]
+    },
+    {
+      "id": "cloudroom_app_builder",
+      "owner": "miniature-infrence",
+      "status": "CONTRACT_ONLY",
+      "capabilities": [
+        "TaskSpec compiler",
+        "Codex worker adapter",
+        "isolated worktrees",
+        "draft PR and test reporting"
+      ]
+    },
+    {
+      "id": "compute_catalog",
+      "owner": "miniature-infrence",
+      "status": "PROPOSED",
+      "capabilities": [
+        "provider/model catalog",
+        "terms and region",
+        "quotes",
+        "metered usage receipts"
+      ]
+    },
+    {
+      "id": "web3_intelligence",
+      "owner": "studious-pancake",
+      "status": "PROPOSED",
+      "capabilities": [
+        "public token/contract/pool identity",
+        "source provenance",
+        "offline simulations"
+      ]
+    },
+    {
+      "id": "payments",
+      "owner": "miniature-infrence",
+      "status": "CONTRACT_ONLY",
+      "capabilities": [
+        "invoice preparation",
+        "idempotency",
+        "provider settlement evidence"
+      ],
+      "restricted_actions": [
+        "agent signing",
+        "wallet custody",
+        "transaction broadcast"
+      ]
+    },
+    {
+      "id": "growth_factory",
+      "owner": "miniature-infrence",
+      "status": "PROPOSED",
+      "capabilities": [
+        "organic assets",
+        "campaign drafts",
+        "UTM metadata",
+        "read-only analytics"
+      ],
+      "restricted_actions": [
+        "campaign activation",
+        "unapproved spend"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "A",
+      "name": "Contracts and project spine",
+      "status": "PROPOSED",
+      "deliverables": [
+        "validate schemas",
+        "project/source/rights/artifact IDs",
+        "chat-first task plan",
+        "grant/approval validation"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Creator vertical slice",
+      "status": "PROPOSED",
+      "deliverables": [
+        "voice note to editable brief",
+        "lyrics and localization draft",
+        "authorized audio draft",
+        "clip/caption preview"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Coding and compute integrations",
+      "status": "PROPOSED",
+      "deliverables": [
+        "Codex adapter behind Miniature grants",
+        "worker conformance",
+        "provider quote and metered receipt"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Distribution and network",
+      "status": "BLOCKED",
+      "deliverables": [
+        "official platform APIs",
+        "moderation/reporting/blocking/appeals",
+        "rights and takedown operations"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Payments and future Web3 settlement",
+      "status": "BLOCKED",
+      "deliverables": [
+        "legal/security review",
+        "authorized payment provider",
+        "step-up and reconciliation evidence"
+      ]
+    }
+  ]
+}

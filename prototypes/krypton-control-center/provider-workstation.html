@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src blob:">
+<title>Krypton Provider & Voice Workstation</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1018;--panel:#121e2c;--panel2:#172638;--line:#294158;--text:#eaf2fa;--muted:#9bb0c5;--teal:#55e0c3;--violet:#a99aff;--amber:#f7c779;--red:#ff7f88;--green:#80e3ac;font:14px/1.5 system-ui,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#193a50 0,transparent 45%),var(--bg);color:var(--text)}
+main{max-width:1280px;margin:auto;padding:28px 20px 70px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap}.eyebrow{color:var(--teal);font-size:11px;letter-spacing:.15em;font-weight:800}.top h1{margin:8px 0;font-size:clamp(24px,4vw,36px)}.muted{color:var(--muted)}.tiny{font-size:11px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.badge{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:#c1d2e3;background:#101b28}.badge.warn{color:var(--amber);border-color:#6e5730}.badge.bad{color:#ffabb2;border-color:#713b43}.badge.good{color:var(--green);border-color:#286149}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:linear-gradient(160deg,#142132,#101924);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.card h2{margin:0 0 8px;font-size:17px}.card h3{margin:0 0 5px;font-size:14px}.section{margin:26px 0 12px}.section h2{margin:0;font-size:19px}.section p{margin:4px 0;color:var(--muted);font-size:12px}
+.btn{border:1px solid #35516c;border-radius:10px;background:#1a2e42;color:var(--text);padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer}.btn:hover:not(:disabled){border-color:var(--teal)}.btn.primary{background:#11685d;border-color:#238b7f}.btn.danger{background:#3a1c24;border-color:#83424a;color:#ffc2c6}.btn:disabled{opacity:.42;cursor:not-allowed}
+.notice{padding:12px 14px;border:1px solid #34516e;background:#13283d;border-radius:12px;font-size:12px;color:#c6dcf3}.notice.warn{border-color:#745b31;background:#2e2516;color:#ffdfa9}.notice.red{border-color:#793c45;background:#301a20;color:#ffc1c6}.notice.green{border-color:#28634d;background:#11251f;color:#a6f1c2}
+input,textarea,select{width:100%;padding:10px;border:1px solid #334b63;border-radius:9px;background:#0b141f;color:var(--text);font:inherit}textarea{min-height:110px;resize:vertical}label{display:block;color:#aabed2;font-size:11px;font-weight:700;margin-bottom:6px}.field{margin:12px 0}
+.provider{display:flex;flex-direction:column;gap:9px;min-height:190px}.provider .topline{display:flex;justify-content:space-between;align-items:center;gap:8px}.provider p{color:var(--muted);font-size:12px;margin:0}.provider a{color:#96d8ea;font-size:11px}.status{font-size:10px;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.timer{font-size:34px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}.track{height:7px;background:#25384b;border-radius:100px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--violet));width:0}
+.events{max-height:230px;overflow:auto}.event{padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.event small{display:block;color:var(--muted)}
+.table{border-collapse:collapse;width:100%;font-size:11px}.table th,.table td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:#8ea7bf}
+audio,video{width:100%;margin-top:8px}a{color:#9fe0ef}code{color:#d5caff}
+@media(max-width:850px){.g3,.g2{grid-template-columns:1fr}main{padding:20px 13px 50px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div><div class="eyebrow">KRYPTON · PROVIDER ROUTER + VOICE WORKSTATION</div><h1>Единая AI-станция</h1><p class="muted">Голос → библиотека → решения → код / музыка / приложения / compute. Все коннекторы отключены до явного подключения.</p></div>
+<div class="row"><span class="badge warn">DEMO / LOCAL-FIRST</span><span class="badge bad">GPU DISPATCH: OFF</span><a class="btn" href="index.html">← Control Center</a></div>
+</header>
+<div class="notice red" style="margin-top:16px">PR #127 FROZEN. Эта страница не объединяет персональные квоты, не читает cookies/session tokens, не отправляет AI-запросы и не выполняет PC-команды. Подключение только через официальные пользовательские или server-side API.</div>
+
+<div class="section"><h2>1. Provider & account connector registry</h2><p>Один каталог возможностей, отдельные права, отдельные балансы и usage receipts.</p></div>
+<div class="grid g3">
+  <article class="card provider">
+    <div class="topline"><h3>OpenAI · ChatGPT Go / Plus / Pro</h3><span class="status">USER PLAN</span></div>
+    <p>Официальный Sign in with ChatGPT для задач самого пользователя, если разрешены scopes. Codex CLI работает в его локальной сессии. Лимиты личного плана не продаются и не объединяются.</p>
+    <p><b>Доступ:</b> индивидуальная авторизация · consent для фоновых задач · usage caps.</p>
+    <a href="https://openai.com/policies/sign-in-with-chatgpt-terms/" target="_blank" rel="noopener">Условия Sign in with ChatGPT ↗</a>
+    <button class="btn" disabled title="OAuth connector пока не реализован; не вводи пароль или токен на этой демо-странице">Подключить личный аккаунт · NOT CONNECTED</button>
+  </article>
+  <article class="card provider">
+    <div class="topline"><h3>Codex CLI</h3><span class="status">LOCAL COMPANION</span></div>
+    <p>Пользовательская Windows-сессия, isolated Git worktree, scoped TaskGrant и тесты. Нельзя запускать команды из браузера.</p>
+    <p><b>Доступ:</b> локальный companion · подтверждение задачи · ограниченный repo/path.</p>
+    <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">Codex usage ↗</a>
+    <button class="btn" disabled title="Windows companion ещё не реализован">Подключить Codex CLI · NOT CONNECTED</button>
+  </article>
+  <article class="card provider">
+    <div class="topline"><h3>Lovable</h3><span class="status">API / MCP</span></div>
+    <p>API для управления и публикации существующих проектов; AI build/edit через MCP. Workspace API keys требуют соответствующего плана/роли; хранить только на сервере.</p>
+    <p><b>Доступ:</b> user-selected project · Git sync · deployment receipt.</p>
+    <a href="https://docs.lovable.dev/api-reference/introduction" target="_blank" rel="noopener">Lovable API docs ↗</a>
+    <button class="btn" disabled title="OAuth/API adapter не подключён; ключи нельзя вставлять в браузер">Подключить Lovable · NOT CONNECTED</button>
+  </article>
+  <article class="card provider">
+    <div class="topline"><h3>Picsart API / CLI / MCP</h3><span class="status">BYOK / USER LOGIN</span></div>
+    <p>Каталог image/video/audio/text моделей. Платная генерация должна показывать цену до запуска. API key только server-side; CLI/MCP по авторизации пользователя.</p>
+    <p><b>Доступ:</b> отдельный Picsart balance · model cost quote · result receipt.</p>
+    <a href="https://picsart.com/api-platform/docs" target="_blank" rel="noopener">Picsart API docs ↗</a>
+    <button class="btn" disabled title="Picsart API/MCP connector ещё не реализован">Подключить Picsart · NOT CONNECTED</button>
+  </article>
+  <article class="card provider">
+    <div class="topline"><h3>AMD / LUMI / GPU cloud</h3><span class="status">RESEARCH / COMMERCIAL</span></div>
+    <p>Разделять $100 AMD promo credit, restricted research hours и owned/contracted commercial capacity. Только последняя категория может продаваться при наличии прав.</p>
+    <p><b>Доступ:</b> hardware/runtime qualification · quota expiry · usage proof.</p>
+    <a href="https://developer.amd.com/resources/" target="_blank" rel="noopener">AMD Developer resources ↗</a>
+    <button class="btn" disabled title="GPU provisioning заморожен PR #127">Подключить compute · DISABLED</button>
+  </article>
+  <article class="card provider">
+    <div class="topline"><h3>Local / customer BYOK</h3><span class="status">PERMITTED PATH</span></div>
+    <p>Локальные модели и ключи самого клиента. Krypton может продавать маршрутизацию, интерфейс, память, проверку и task orchestration.</p>
+    <p><b>Доступ:</b> tenant isolation · server-side secrets · provider terms.</p>
+    <button class="btn" disabled title="Backend secret manager не реализован">Настроить BYOK · NOT CONNECTED</button>
+  </article>
+</div>
+
+<div class="section"><h2>2. Часовая запись голоса и выбранного экрана</h2><p>Явное разрешение пользователя, локальное chunked storage, pause/resume/stop. Не скрытая запись ПК.</p></div>
+<div class="grid g2">
+  <section class="card">
+    <div class="row"><span id="capture-status" class="badge warn">ЗАПИСЬ НЕ АКТИВНА</span><span class="badge">TARGET: 60 MIN</span></div>
+    <div class="timer" id="capture-time">00:00:00</div>
+    <div class="track"><i id="capture-progress"></i></div>
+    <div class="field"><label for="capture-mode">Источник</label><select id="capture-mode"><option value="mic">Только микрофон</option><option value="screen">Выбранное окно / экран + доступный аудиопоток</option><option value="both">Микрофон + выбранное окно / экран</option></select></div>
+    <div class="notice">Браузер может запросить микрофон и/или выбранный экран. Возможность захвата системного звука зависит от браузера, ОС и выбранного окна. Запись хранится в IndexedDB этого браузерного профиля до экспорта/удаления.</div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn primary" id="capture-start">● Начать запись</button>
+      <button class="btn" id="capture-pause" disabled>Пауза</button>
+      <button class="btn" id="capture-resume" disabled>Продолжить</button>
+      <button class="btn danger" id="capture-stop" disabled>Остановить</button>
+    </div>
+    <p class="tiny muted" id="capture-chunks">Сегментов: 0 · IndexedDB: ожидает инициализации</p>
+    <div class="field"><label for="session-select">Сохранённые сессии</label><select id="session-select"><option value="">Нет загруженных сессий</option></select></div>
+    <div class="btnrow"><button class="btn" id="refresh-sessions">Обновить список</button><button class="btn" id="export-selected-session">Экспортировать выбранную сессию</button><button class="btn" id="export-selected-manifest">Экспортировать SHA-256 manifest</button><button class="btn danger" id="delete-selected-session">Удалить сессию</button></div>
+  </section>
+  <section class="card">
+    <h3>Сессия → транскрипт → DecisionCards</h3>
+    <p class="muted tiny">Реального ASR backend пока нет. Можно вставить локальный транскрипт для проверки перехода к решениям.</p>
+    <div class="field"><label for="transcript-input">Транскрипт / заметки</label><textarea id="transcript-input" placeholder="Вставь транскрипт с таймкодами или краткую заметку..."></textarea></div>
+    <div class="btnrow"><button class="btn primary" id="draft-decisions">Создать черновики решений</button><button class="btn" id="clear-transcript">Очистить</button></div>
+    <div id="decision-preview" class="muted tiny" style="margin-top:12px">Новых DecisionCards пока нет.</div>
+  </section>
+</div>
+<div class="section"><h2>3. Voice-to-Code ActionPlan</h2><p>Команда становится планом, не прямым исполнением. Выбери репозиторий и scope.</p></div>
+<div class="grid g2">
+  <section class="card">
+    <div class="field"><label for="action-text">Голосовой запрос или текст</label><textarea id="action-text" placeholder="Например: проверь PR, найди тесты, составь план реализации и подготовь отдельный worktree. Не меняй main и не запускай оплату."></textarea></div>
+    <div class="field"><label for="action-repo">Репозиторий</label><select id="action-repo"><option>BobIvans/miniature-infrence</option><option>BobIvans/super</option><option>BobIvans/studious-pancake</option></select></div>
+    <div class="field"><label for="action-scope">Тип задачи</label><select id="action-scope"><option>Read-only research / PR inspection</option><option>Code plan / tests proposal</option><option>Creator media draft</option><option>Web3 read-only / paper research</option><option>Compute quote comparison</option></select></div>
+    <button class="btn primary" id="make-action-plan">Составить TaskSpec preview</button>
+  </section>
+  <section class="card">
+    <h3>Preview / разрешения</h3>
+    <div id="task-preview" class="muted tiny">План действий появится здесь.</div>
+    <button class="btn" id="copy-task" disabled>Скопировать TaskSpec JSON</button>
+    <p class="tiny muted">Execution отключён: нет authenticated TaskGrant, Windows companion и снятия PR #127 freeze.</p>
+  </section>
+</div>
+<div class="section"><h2>4. Локальная лента событий</h2><p>Только действия этой страницы и источники LOCAL.</p></div>
+<div class="card events" id="event-log"><div class="muted tiny">Ожидание событий.</div></div>
+<div class="section"><div class="notice warn">Важно: это browser prototype. IndexedDB не является защищённым корпоративным хранилищем. Не записывай чужие разговоры, секреты или медицинскую информацию без законного основания, согласия и подходящих мер защиты.</div></div>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let db=null,stream=null,recorder=null,timer=null,startedAt=0,elapsedBeforePause=0,seq=0,currentSession="",chunks=0,taskPayload=null,startedAtIso="",writeQueue=Promise.resolve();
+function log(title,detail){const line=document.createElement("div");line.className="event";const strong=document.createElement("strong");strong.textContent=title;const small=document.createElement("small");small.textContent=new Date().toLocaleTimeString("ru-RU")+" · LOCAL · "+detail;line.append(strong,small);$("event-log").prepend(line)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("krypton-voice-local-v1",1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains("chunks"))d.createObjectStore("chunks",{keyPath:["sessionId","sequence"]});if(!d.objectStoreNames.contains("sessions"))d.createObjectStore("sessions",{keyPath:"sessionId"})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function tx(store,mode,fn){return new Promise((resolve,reject)=>{const t=db.transaction(store,mode),s=t.objectStore(store);let result;try{result=fn(s)}catch(e){reject(e);return}t.oncomplete=()=>resolve(result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
+function getChunks(session){return new Promise((resolve,reject)=>{const t=db.transaction("chunks","readonly"),req=t.objectStore("chunks").getAll();req.onsuccess=()=>resolve(req.result.filter(x=>x.sessionId===session).sort((a,b)=>a.sequence-b.sequence));req.onerror=()=>reject(req.error)})}
+async function sha256Blob(blob){try{if(!window.crypto||!crypto.subtle)return null;const digest=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return null}}
+function fmt(ms){const n=Math.floor(ms/1000);return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,"0")).join(":")}
+function updateClock(){const elapsed=elapsedBeforePause+(recorder&&recorder.state==="recording"?Date.now()-startedAt:0);$("capture-time").textContent=fmt(elapsed);$("capture-progress").style.width=Math.min(100,elapsed/3600000*100)+"%";if(elapsed>=3600000&&recorder&&recorder.state!=="inactive")stopCapture(true)}
+function mediaType(){return recorder&&recorder.mimeType||"video/webm"}
+async function startCapture(){
+if(!window.MediaRecorder||!navigator.mediaDevices){alert("Этот браузер не поддерживает MediaRecorder / mediaDevices.");return}
+try{
+const mode=$("capture-mode").value;let tracks=[];
+if(mode==="mic"||mode==="both"){const mic=await navigator.mediaDevices.getUserMedia({audio:true});tracks=tracks.concat(mic.getAudioTracks())}
+if(mode==="screen"||mode==="both"){const display=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});tracks=tracks.concat(display.getVideoTracks(),display.getAudioTracks());display.getTracks().forEach(t=>t.addEventListener("ended",()=>stopCapture(false)))}
+if(!tracks.length)throw new Error("Источник не предоставил ни одного audio/video track.");
+stream=new MediaStream(tracks);currentSession="ks-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);seq=0;chunks=0;elapsedBeforePause=0;writeQueue=Promise.resolve();startedAtIso=new Date().toISOString();
+await tx("sessions","readwrite",s=>s.put({sessionId:currentSession,startedAt:startedAtIso,mode:mode,state:"RECORDING",targetSeconds:3600}));
+recorder=new MediaRecorder(stream);
+recorder.ondataavailable=e=>{
+ if(!e.data||!e.data.size)return;
+ const item={sessionId:currentSession,sequence:seq++,createdAt:new Date().toISOString(),mimeType:e.data.type,blob:e.data};
+ writeQueue=writeQueue.then(async()=>{
+  item.sha256=await sha256Blob(item.blob);
+  await tx("chunks","readwrite",s=>s.put(item));
+  chunks++;
+  $("capture-chunks").textContent="Сегментов: "+chunks+" · SHA-256: "+(item.sha256?"готов":"недоступен")+" · IndexedDB";
+ }).catch(err=>{
+  log("Ошибка локального сохранения","хранилище недоступно/переполнено: "+String(err));
+  if(recorder&&recorder.state!=="inactive")stopCapture(false);
+ });
+};
+recorder.onerror=e=>log("MediaRecorder error",String(e.error||"unknown"));
+recorder.onstop=async()=>{
+ if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+ $("capture-status").textContent="ЗАПИСЬ ОСТАНОВЛЕНА";$("capture-status").className="badge warn";
+ $("capture-start").disabled=false;$("capture-pause").disabled=true;$("capture-resume").disabled=true;$("capture-stop").disabled=true;
+ clearInterval(timer);timer=null;
+ try{
+  await writeQueue;
+  const endedAt=new Date().toISOString();
+  await tx("sessions","readwrite",s=>s.put({sessionId:currentSession,startedAt:startedAtIso,endedAt:endedAt,mode:mode,state:"STOPPED",segments:chunks,durationMs:elapsedBeforePause}));
+ }catch(e){log("Session metadata update failed",String(e))}
+ await listSessions();
+ log("Сессия остановлена","сегментов: "+chunks+"; все чанки сохранены до закрытия сессии");
+};
+recorder.start(10000);startedAt=Date.now();timer=setInterval(updateClock,500);$("capture-status").textContent="ИДЁТ ЗАПИСЬ · LOCAL";$("capture-status").className="badge good";$("capture-start").disabled=true;$("capture-pause").disabled=false;$("capture-stop").disabled=false;$("capture-chunks").textContent="Сегментов: 0 · пишем в IndexedDB";
+log("Запись началась","выбранный источник: "+mode+"; сегменты по 10 секунд");
+}catch(err){alert("Не удалось начать запись: "+err.message);log("Capture failed",err.message);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+}
+function pauseCapture(){if(!recorder||recorder.state!=="recording")return;elapsedBeforePause+=Date.now()-startedAt;recorder.pause();$("capture-pause").disabled=true;$("capture-resume").disabled=false;log("Запись на паузе","local")}
+function resumeCapture(){if(!recorder||recorder.state!=="paused")return;recorder.resume();startedAt=Date.now();$("capture-pause").disabled=false;$("capture-resume").disabled=true;log("Запись продолжена","local")}
+function stopCapture(auto){if(!recorder||recorder.state==="inactive")return;if(recorder.state==="recording"){elapsedBeforePause+=Date.now()-startedAt;recorder.requestData();}recorder.stop();if(auto)log("Достигнут предел 60 минут","автоматическая остановка записи");}
+async function listSessions(){if(!db)return;return new Promise((resolve,reject)=>{const t=db.transaction("sessions","readonly"),req=t.objectStore("sessions").getAll();req.onsuccess=()=>{const rows=req.result.sort((a,b)=>String(b.startedAt).localeCompare(String(a.startedAt)));const select=$("session-select");if(select){select.innerHTML="";if(!rows.length){const o=document.createElement("option");o.value="";o.textContent="Нет сохранённых сессий";select.append(o)}rows.forEach(row=>{const o=document.createElement("option");o.value=row.sessionId;o.textContent=row.startedAt+" · "+row.mode+" · "+row.state;select.append(o)})}resolve(rows)};req.onerror=()=>reject(req.error)})}
+async function exportManifest(sessionId){
+ if(!db){alert("Локальная база недоступна.");return}
+ const session=sessionId||$("session-select").value;
+ if(!session){alert("Выбери сессию.");return}
+ const data=await getChunks(session);
+ const manifest={sessionId:session,generatedAt:new Date().toISOString(),chunkCount:data.length,chunks:data.map(x=>({sequence:x.sequence,createdAt:x.createdAt,mimeType:x.mimeType,bytes:x.blob.size,sha256:x.sha256||null}))};
+ const blob=new Blob([JSON.stringify(manifest,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=session+".manifest.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ log("SHA-256 manifest exported","segments: "+data.length+"; local only");
+}
+async function deleteSession(sessionId){
+ if(!db||!sessionId){alert("Выбери сессию.");return}
+ if(!confirm("Удалить локальную запись и все её сегменты? Это действие необратимо."))return;
+ await new Promise((resolve,reject)=>{
+  const t=db.transaction(["chunks","sessions"],"readwrite"),chunksStore=t.objectStore("chunks"),req=chunksStore.getAll();
+  req.onsuccess=()=>{req.result.filter(x=>x.sessionId===sessionId).forEach(x=>chunksStore.delete([x.sessionId,x.sequence]));t.objectStore("sessions").delete(sessionId)};
+  t.oncomplete=resolve;t.onerror=()=>reject(t.error);
+ });
+ if(currentSession===sessionId){currentSession="";chunks=0}
+ await listSessions();log("Сессия удалена","локальные chunks удалены: "+sessionId);
+}
+async function exportCapture(sessionId){if(!db){alert("Локальная база недоступна.");return}const session=sessionId||$("session-select").value||currentSession;if(!session){alert("Нет выбранной сессии.");return}const data=await getChunks(session);if(!data.length){alert("Нет сохранённых сегментов в этой сессии.");return}const blob=new Blob(data.map(x=>x.blob),{type:data[0].mimeType||"video/webm"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=session+".webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);log("Экспорт записи","сессия "+session+" · сегментов: "+data.length+" · bytes: "+blob.size)}
+$("capture-start").addEventListener("click",startCapture);$("capture-pause").addEventListener("click",pauseCapture);$("capture-resume").addEventListener("click",resumeCapture);$("capture-stop").addEventListener("click",()=>stopCapture(false));
+$("refresh-sessions").addEventListener("click",listSessions);$("export-selected-session").addEventListener("click",()=>exportCapture($("session-select").value));$("export-selected-manifest").addEventListener("click",()=>exportManifest($("session-select").value));$("delete-selected-session").addEventListener("click",()=>deleteSession($("session-select").value));
+$("draft-decisions").addEventListener("click",()=>{const text=$("transcript-input").value.trim();if(!text){$("transcript-input").focus();return}const items=text.split(/[.!?\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,12);$("decision-preview").replaceChildren();items.forEach((v,i)=>{const d=document.createElement("div");d.className="event";const b=document.createElement("b");b.textContent="Кандидат "+(i+1);const p=document.createElement("div");p.textContent=v;const tag=document.createElement("small");tag.textContent="UNCONFIRMED · требуется проверка человеком";d.append(b,p,tag);$("decision-preview").append(d)});log("Созданы DecisionCard кандидаты","только по вставленному тексту; ASR not connected")});
+$("clear-transcript").addEventListener("click",()=>{$("transcript-input").value="";$("decision-preview").textContent="Очищено";});
+$("make-action-plan").addEventListener("click",()=>{const text=$("action-text").value.trim();if(!text){$("action-text").focus();return}taskPayload={kind:"TASKSPEC_DRAFT",repo:$("action-repo").value,scope:$("action-scope").value,request:text,dispatch_enabled:false,requires_owner_approval:true,external_calls:0,created_at:new Date().toISOString()};$("task-preview").textContent=JSON.stringify(taskPayload,null,2);$("copy-task").disabled=false;log("TaskSpec preview создан",taskPayload.repo+" · "+taskPayload.scope+" · no dispatch")});
+$("copy-task").addEventListener("click",async()=>{if(!taskPayload)return;await navigator.clipboard.writeText(JSON.stringify(taskPayload,null,2));log("TaskSpec скопирован","clipboard; no execution")});
+openDB().then(()=>{log("IndexedDB готов","локальная база записи открыта");return listSessions()}).catch(e=>{log("IndexedDB unavailable",String(e));$("capture-start").disabled=true});
+window.addEventListener("beforeunload",e=>{if(recorder&&recorder.state!=="inactive"){e.preventDefault();e.returnValue=""}});
+})();
+</script>
+</body></html>
