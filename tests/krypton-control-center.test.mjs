@@ -35,8 +35,11 @@ test("main dashboard clearly discloses demo and frozen dispatch", () => {
 
 test("GPU telemetry is synthetic and real launch is disabled", () => {
   assert.match(mainHtml, /MOCK · EXAMPLE/);
-  assert.match(mainHtml, /NOT CONNECTED · NOT MEASURED · DISPATCH OFF/);
-  assert.match(mainHtml, /hardware registration/);
+  assert.match(mainHtml, /AMD Instinct MI300X · CANDIDATE ONLY/);
+  assert.match(mainHtml, /0 \/ 4/);
+  assert.match(mainHtml, /NOT QUALIFIED/);
+  assert.match(mainHtml, /Запустить 4 GPU · ЗАБЛОКИРОВАНО/);
+  assert.match(mainHtml, /Реальный запуск заблокирован: PR #127 FROZEN/);
   assert.match(mainHtml, /id="simulate-gpu"/);
 });
 
