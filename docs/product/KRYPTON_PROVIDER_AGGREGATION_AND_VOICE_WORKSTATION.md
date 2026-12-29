@@ -101,6 +101,54 @@ VOICE/TEXT → TRANSCRIPT → DECISION CANDIDATE → USER CONFIRM → TASKSPEC �
 
 Support keyboard, switch control, screen readers, large targets, captioned feedback and supported eye-gaze input in addition to voice. Gaze/blink is input selection only, not identity proof or cryptographic consent. High-impact actions need deliberate accessible confirmation through an authenticated session.
 
+## 4.1 Browser voice transport and durable task STOP
+
+**Status:** acceptance contract only. No GPT-Live or Realtime session is connected by this document. The two transports below are separate adapters and must not share endpoint, token, or lifecycle assumptions.
+
+### Choose one transport adapter
+
+- **GPT-Live WebRTC:** the browser creates the peer connection and SDP offer; the authenticated Krypton backend exchanges it through `POST /v1/live/sessions` using a server-held project API key. Keep the opaque Live session ID on the server and bind it to the authenticated user, workspace, conversation and Miniature task context. The browser receives only the negotiated transport response.
+- **GPT-Live sideband:** when backend transcript observation, private tools or server-side controls are needed, attach a backend sideband WebSocket to the existing session. It is a second connection to the same session, not a second session or scheduler. Persist the session ID and application binding before attaching. The sideband may replay a short recent event window; deduplicate replayed events by provider `event_id` where present and use application-generated correlation/idempotency IDs for tool actions.
+- **Realtime API WebRTC:** use a separate adapter. The browser first calls an authenticated Krypton endpoint; the backend mints a short-lived Realtime client secret with its standard API key and returns only that ephemeral secret. The browser connects using the ephemeral secret. The standard API key and all tool/provider credentials remain server-side.
+- Do not mix GPT-Live's `/v1/live/sessions` server-mediated SDP flow with the Realtime API client-secret flow. Store neither standard keys nor ephemeral secrets in URLs, source code, logs, exported ContextCards, localStorage or sessionStorage. Start microphone capture only from a visible user action and stop/release tracks when the session ends.
+
+### Miniature owns tools, tasks and STOP
+
+- A provider session is transport state, not task authority. Every delegated tool action must resolve to one authenticated user/workspace/session binding and one Miniature-owned Task DAG task.
+- Assign exactly one execution owner to each tool/action (browser or backend). If both the WebRTC data channel and sideband observe the same call, execute it once; duplicate/replayed events must not create duplicate tasks or side effects.
+- Before a tool starts and again before any result is committed, re-read Miniature task state, capability scope, budget, lease/revocation state and global STOP. A voice instruction, model tool call, transcript, provider event or successful transport handshake cannot grant or expand permissions.
+- If session identity is mismatched, authorization is missing/expired/revoked, sideband state is uncertain, or the Miniature authority check is unavailable, fail closed: do not start a new tool, do not commit a patch, and emit a bounded blocked/cancelled receipt.
+- A session reconnect must re-authenticate the caller, re-bind the same session to the same user/workspace, restore only known application state, and deduplicate replayed events. Never replay a non-idempotent tool call solely because a transport reconnected.
+- Miniature's canonical ActionGrant/ApprovalReceipt ↔ SUPER TaskGrant signature, key-rotation, nonce/replay, revocation and STOP contract remains unresolved. Therefore this section does not authorize coding mutation, dispatch, payment, publishing, deployment or any other external write. PR #127's frozen zero-dispatch/zero-launch policy remains authoritative.
+
+### Interruption is not durable task cancellation
+
+- On an `audio_interrupted` or equivalent interruption event, stop Krypton-owned playback and discard queued audio for the interrupted response. This is a playback/UI action only.
+- An interruption does **not** prove that a running function tool or application-owned worker stopped, and it does not undo an already-completed side effect. Route explicit task cancellation through Miniature, cancel the application-owned job where supported, re-check STOP before commit, and discard late results from cancelled or superseded tasks.
+- Keep separate states for `AUDIO_INTERRUPTED`, `TASK_CANCEL_REQUESTED`, `TASK_CANCELLED`, `STOPPED`, and `RESULT_DISCARDED`. Do not collapse them into one “stopped” flag.
+- On graceful provider-session close, wait for the provider's final close event before recording final session usage when available. Session close is not a substitute for cancelling Miniature tasks or worker jobs.
+- Krypton can control only Krypton-owned audio. It cannot silence, inspect, intercept or control ChatGPT's built-in Voice Mode from an external app.
+
+### Required offline conformance fixtures
+
+| Fixture | Expected result |
+|---|---|
+| Unauthenticated caller or wrong user/workspace/session binding | Reject session/tool request; no task created |
+| Missing, expired or revoked Miniature grant | No worker/tool execution; BLOCKED receipt |
+| Same tool event observed on browser and sideband | Exactly one owner executes; duplicate is ignored |
+| Sideband reconnect replays an event with the same `event_id` | Deduplicate; no repeated action |
+| Sideband disconnect or unknown task state | Fail closed; no new tool and no result commit |
+| STOP before tool start | Tool is not invoked |
+| STOP during an application-owned job | Cancellation requested; late result discarded; no commit |
+| `audio_interrupted` while a tool is running | Playback queue cleared; task remains separately tracked until Miniature cancellation/verification |
+| Provider session closes while a task is pending | Session usage finalization and task cancellation are tracked independently |
+| Standard API key or tool credential canary in browser bundle, URL or logs | Test fails; secret must remain server-side |
+| Saved-text/local TTS playback with no model request | Zero provider/model calls during ordinary playback |
+
+These are **planned acceptance cases**, not tests currently implemented or passed. A future adapter must run them with fake transports and fake tools before any separately approved live integration. It must also prove that browser interruption, backend cancellation, STOP fencing, provider-session close and actual audio playback are distinct observable outcomes.
+
+**Official references checked 2026-12-29:** [GPT-Live WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc), [GPT-Live server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls), [Realtime API](https://developers.openai.com/api/docs/guides/realtime), [Agents SDK interruption semantics](https://openai.github.io/openai-agents-js/guides/voice-agents/build/).
+
 ## 5. Music studio / songs / remix versions
 
 - A Session can contain separate mic, reference track, instrument/stem, guest, dry vocal, live monitored vocal and final mix tracks.
