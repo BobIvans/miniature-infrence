@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Krypton Task Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "task_id",
+    "goal_id",
+    "workspace_id",
+    "submitted_at",
+    "source",
+    "creative_intent",
+    "execution",
+    "requested_capabilities",
+    "budget",
+    "policy",
+    "status"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "krypton.task/1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "goal_id": {
+      "type": "string"
+    },
+    "parent_task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modality",
+        "source_refs"
+      ],
+      "properties": {
+        "modality": {
+          "enum": [
+            "text",
+            "voice",
+            "mixed",
+            "file"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "kind",
+              "selected_by_owner"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "text",
+                  "audio",
+                  "video",
+                  "image",
+                  "document",
+                  "repository",
+                  "public_url",
+                  "conversation_export"
+                ]
+              },
+              "uri": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "selected_by_owner": {
+                "const": true
+              },
+              "consent_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "creative_intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "output_type",
+        "brief",
+        "locales",
+        "pipeline_stages",
+        "rights_review"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string"
+        },
+        "output_type": {
+          "enum": [
+            "song",
+            "music_video",
+            "short_clip",
+            "social_campaign",
+            "web_app",
+            "research_brief",
+            "compute_job",
+            "web3_report"
+          ]
+        },
+        "brief": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "locales": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "pipeline_stages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "transcription",
+              "lyrics",
+              "rhyme",
+              "translation",
+              "music_arrangement",
+              "voice_recording",
+              "audio_mix",
+              "video_edit",
+              "captions",
+              "cover_art",
+              "localization",
+              "code",
+              "research",
+              "compute",
+              "rights_review",
+              "quality_review",
+              "distribution_draft",
+              "analytics"
+            ]
+          }
+        },
+        "asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rights_review": {
+          "enum": [
+            "not_required",
+            "pending",
+            "passed",
+            "failed",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker_profiles",
+        "change_intent_id"
+      ],
+      "properties": {
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "repository",
+              "base_sha"
+            ],
+            "properties": {
+              "repository": {
+                "type": "string"
+              },
+              "base_sha": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{40}$"
+              }
+            }
+          }
+        },
+        "worker_profiles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "codex_cli",
+              "codex_sdk",
+              "codex_app_server",
+              "super_worker",
+              "studious_evidence",
+              "media_adapter",
+              "research_worker"
+            ]
+          }
+        },
+        "change_intent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worktree_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "repo.read",
+          "repo.create_branch",
+          "repo.write_scoped_worktree",
+          "repo.create_draft_pr",
+          "repo.comment_issue",
+          "code.run_allowlisted_tests",
+          "media.generate_draft",
+          "media.edit_user_owned_assets",
+          "creator.save_draft",
+          "provider.quote_read",
+          "web3.read_public",
+          "payment.prepare_invoice",
+          "content.publish",
+          "repo.merge",
+          "deploy.production",
+          "ads.activate",
+          "payment.settle",
+          "wallet.sign",
+          "web3.broadcast",
+          "secrets.read",
+          "provider.provision"
+        ]
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "max_spend_eur",
+        "max_runtime_seconds",
+        "max_agent_concurrency",
+        "max_tool_calls"
+      ],
+      "properties": {
+        "currency": {
+          "const": "EUR"
+        },
+        "max_spend_eur": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$"
+        },
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_agent_concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_grant_id",
+        "policy_version",
+        "approval_profile"
+      ],
+      "properties": {
+        "action_grant_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "approval_profile": {
+          "enum": [
+            "chat_first",
+            "strict",
+            "read_only"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "RESEARCHED",
+        "READY",
+        "CLAIMED",
+        "IMPLEMENTING",
+        "REVIEW",
+        "EVALUATING",
+        "ACCEPTED",
+        "REJECTED",
+        "BLOCKED"
+      ]
+    }
+  }
+}

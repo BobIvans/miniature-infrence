@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Krypton Action Approval Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "approval_id",
+    "task_id",
+    "action_id",
+    "action_digest",
+    "target",
+    "approver_id",
+    "method",
+    "approved_at",
+    "expires_at",
+    "nonce",
+    "single_use"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "krypton.approval/1.0"
+    },
+    "approval_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "action_id": {
+      "type": "string"
+    },
+    "action_digest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "target": {
+      "type": "string"
+    },
+    "amount_minor": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "approver_id": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "typed_chat_confirmation",
+        "passkey",
+        "security_key",
+        "provider_hosted_authorization"
+      ]
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 16
+    },
+    "single_use": {
+      "const": true
+    },
+    "consumed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

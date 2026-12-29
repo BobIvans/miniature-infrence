@@ -1,0 +1,73 @@
+{
+  "contract_version": "krypton.task/1.0",
+  "task_id": "KRYPTON-CREATIVE-001",
+  "goal_id": "KRYPTON-VOICE-TO-CLIPS",
+  "parent_task_id": null,
+  "workspace_id": "example-workspace",
+  "submitted_at": "2026-12-22T14:00:00Z",
+  "source": {
+    "modality": "voice",
+    "source_refs": [
+      {
+        "source_id": "voice-note-001",
+        "kind": "audio",
+        "uri": "owner-selected://voice-note-001",
+        "sha256": null,
+        "selected_by_owner": true,
+        "consent_ref": "consent-record-001"
+      }
+    ]
+  },
+  "creative_intent": {
+    "project_id": "creative-project-001",
+    "output_type": "short_clip",
+    "brief": "Create an original Russian-language song concept and three short video drafts from the owner's selected voice note. Produce English localization and captions. Do not publish.",
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "pipeline_stages": [
+      "transcription",
+      "lyrics",
+      "rhyme",
+      "translation",
+      "music_arrangement",
+      "audio_mix",
+      "video_edit",
+      "captions",
+      "localization",
+      "rights_review",
+      "quality_review"
+    ],
+    "asset_ids": [
+      "voice-note-001"
+    ],
+    "rights_review": "pending"
+  },
+  "execution": {
+    "worker_profiles": [
+      "research_worker",
+      "super_worker",
+      "media_adapter"
+    ],
+    "change_intent_id": null
+  },
+  "requested_capabilities": [
+    "media.generate_draft",
+    "media.edit_user_owned_assets",
+    "creator.save_draft"
+  ],
+  "budget": {
+    "currency": "EUR",
+    "max_spend_eur": "0.00",
+    "max_runtime_seconds": 1800,
+    "max_agent_concurrency": 4,
+    "max_tool_calls": 80
+  },
+  "policy": {
+    "action_grant_id": null,
+    "policy_version": "krypton-policy/1.0",
+    "approval_profile": "chat_first"
+  },
+  "status": "PROPOSED"
+}
