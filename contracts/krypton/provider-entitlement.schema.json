@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://krypton.example/contracts/provider-entitlement.schema.json",
+  "title": "Serpent AI Provider Entitlement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entitlementId", "providerId", "providerClass", "accountOwnerId", "tenantId", "status", "commercialUseAllowed"],
+  "properties": {
+    "entitlementId": { "type": "string", "minLength": 1 },
+    "providerId": { "type": "string", "minLength": 1 },
+    "providerClass": { "enum": ["official_free_api", "customer_byok", "platform_owned_commercial", "contracted_commercial", "local_open_model", "personal_consumer_subscription", "promotional_credit", "research_grant"] },
+    "accountOwnerId": { "type": "string", "minLength": 1 },
+    "tenantId": { "type": "string", "minLength": 1 },
+    "projectRef": { "type": ["string", "null"] },
+    "status": { "enum": ["active", "paused", "expired", "revoked"] },
+    "credentialRef": { "type": ["string", "null"], "description": "Opaque Secret Manager/local CLI reference only; never raw credentials." },
+    "commercialUseAllowed": { "type": "boolean", "default": false },
+    "contractRef": { "type": ["string", "null"] },
+    "modelLicenseId": { "type": ["string", "null"] },
+    "modelCommercialUseAllowed": { "type": "boolean", "default": false },
+    "quotaSnapshot": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "properties": {
+        "rpm": { "type": ["integer", "null"], "minimum": 0 },
+        "tpm": { "type": ["integer", "null"], "minimum": 0 },
+        "rpd": { "type": ["integer", "null"], "minimum": 0 },
+        "tpd": { "type": ["integer", "null"], "minimum": 0 },
+        "providerProjectRef": { "type": ["string", "null"] },
+        "capturedAt": { "type": "string", "format": "date-time" },
+        "source": { "enum": ["provider_api", "provider_dashboard_manual", "contract", "local_telemetry"] }
+      }
+    },
+    "observedAt": { "type": ["string", "null"], "format": "date-time" },
+    "verifiedAt": { "type": ["string", "null"], "format": "date-time" },
+    "hardwareVerified": { "type": "boolean", "default": false },
+    "runtime": { "enum": ["api", "owner_local_cli", "local_open_model"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "providerClass": { "enum": ["platform_owned_commercial", "contracted_commercial"] } } },
+      "then": { "properties": { "commercialUseAllowed": { "const": true }, "contractRef": { "type": "string", "minLength": 1 } }, "required": ["contractRef"] }
+    },
+    {
+      "if": { "properties": { "providerClass": { "const": "local_open_model" } } },
+      "then": { "properties": { "modelLicenseId": { "type": "string", "minLength": 1 }, "modelCommercialUseAllowed": { "const": true } }, "required": ["modelLicenseId"] }
+    }
+  ],
+  "not": { "anyOf": [
+    { "required": ["apiKey"] }, { "required": ["accessToken"] }, { "required": ["refreshToken"] },
+    { "required": ["password"] }, { "required": ["privateKey"] }, { "required": ["seedPhrase"] }
+  ] }
+}
